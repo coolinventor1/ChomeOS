@@ -99,6 +99,16 @@ static inline int mtk_mdp_master_bind(struct device *dev)
 	int status;
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
+	/* create a component for myself so that clocks can be toggled in
+	 * clock_on().
+	 */
+	status = mtk_mdp_comp_init(&mdp->comp_self, dev);
+	if (status) {
+		dev_err(dev, "Failed to initialize component: %d\n", status);
+		return status;
+	}
+	mtk_mdp_register_component(mdp, &mdp->comp_self);
+
 	status = component_bind_all(dev, mdp);
 	if (status)
 		return status;
@@ -121,6 +131,7 @@ static inline void mtk_mdp_master_unbind(struct device *dev)
 	pm_runtime_disable(dev);
 	mtk_mdp_unregister_m2m_device(mdp);
 	component_unbind_all(dev, mdp);
+	mtk_mdp_unregister_component(mdp, &mdp->comp_self);
 }
 
 static const struct component_master_ops mtk_mdp_com_ops = {

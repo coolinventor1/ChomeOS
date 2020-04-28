@@ -25,4 +25,6 @@ struct mtk_mdp_comp {
 void mtk_mdp_comp_clock_on(struct mtk_mdp_comp *comp);
 void mtk_mdp_comp_clock_off(struct mtk_mdp_comp *comp);
 
+int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev);
+
 #endif /* __MTK_MDP_COMP_H__ */

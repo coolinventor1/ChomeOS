@@ -111,30 +111,10 @@ static const struct component_ops mtk_mdp_component_ops = {
 	.unbind = mtk_mdp_comp_unbind,
 };
 
-static int mtk_mdp_comp_probe(struct platform_device *pdev)
+int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 {
-	struct device *dev = &pdev->dev;
-	struct device_node *vpu_node;
-	int status;
-	struct mtk_mdp_comp *comp;
-	struct device_node *node = dev->of_node;
 	int i;
-
-	vpu_node = of_parse_phandle(dev->of_node, "mediatek,vpu", 0);
-	if (vpu_node) {
-		/* the device tree node with a mediatek,vpu property is deeme
-		 *  the MDP "master" device, we don't want to add a component
-		 * for it in this function because the initialization for the
-		 * master is done elsewhere.
-		 */
-		dev_info(dev, "vpu node found, not probing\n");
-		return -ENODEV;
-	}
-
-	comp = devm_kzalloc(dev, sizeof(*comp), GFP_KERNEL);
-	if (!comp) {
-		return -ENOMEM;
-	}
+	struct device_node *node = dev->of_node;
 	comp->regs = of_iomap(node, 0);
 	comp->dev = dev;
 
@@ -152,6 +132,36 @@ static int mtk_mdp_comp_probe(struct platform_device *pdev)
 		    MTK_MDP_RDMA)
 			break;
 	}
+	return 0;
+}
+
+static int mtk_mdp_comp_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *vpu_node;
+	int status;
+	struct mtk_mdp_comp *comp;
+
+	vpu_node = of_parse_phandle(dev->of_node, "mediatek,vpu", 0);
+	if (vpu_node) {
+		/* the device tree node with a mediatek,vpu property is deeme
+		 *  the MDP "master" device, we don't want to add a component
+		 * for it in this function because the initialization for the
+		 * master is done elsewhere.
+		 */
+		dev_info(dev, "vpu node found, not probing\n");
+		return -ENODEV;
+	}
+
+	comp = devm_kzalloc(dev, sizeof(*comp), GFP_KERNEL);
+	if (!comp) {
+		return -ENOMEM;
+	}
+	status = mtk_mdp_comp_init(comp, dev);
+	if (status) {
+		dev_err(dev, "Failed to initialize component: %d\n", status);
+		return status;
+	}
 
 	dev_set_drvdata(dev, comp);
 
@@ -160,6 +170,7 @@ static int mtk_mdp_comp_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", status);
 		return status;
         }
+
 	return 0;
 }
 

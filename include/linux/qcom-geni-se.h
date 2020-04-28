@@ -44,6 +44,8 @@ struct geni_icc_path {
  * @to_core:	ICC path structure for geni to core
  * @from_cpu:	ICC path structure for cpu to geni
  * @to_ddr:	ICC path structure for geni to ddr
+ * @opp_table:		Pointer to the OPP table
+ * @has_opp_table:	Specifies if the SE has an OPP table
  */
 struct geni_se {
 	void __iomem *base;
@@ -55,6 +57,8 @@ struct geni_se {
 	struct geni_icc_path to_core;
 	struct geni_icc_path from_cpu;
 	struct geni_icc_path to_ddr;
+	struct opp_table *opp_table;
+	bool has_opp_table;
 };
 
 /* Common SE registers */

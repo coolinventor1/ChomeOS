@@ -227,6 +227,8 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 
 	flush_workqueue(mdp->job_wq);
 	destroy_workqueue(mdp->job_wq);
+	flush_workqueue(mdp->wdt_wq);
+	destroy_workqueue(mdp->wdt_wq);
 
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
 		mtk_mdp_comp_deinit(&pdev->dev, mdp->comp[i]);

@@ -2091,7 +2091,7 @@ mtk_cam_dev_node_desc capture_queues[] = {
 		.dma_port = R_LCSO,
 		.fmts = meta_fmts,
 		.default_fmt_idx = 3,
-		.max_buf_count = 10,
+		.max_buf_count = 30,
 		.ioctl_ops = &mtk_cam_v4l2_meta_cap_ioctl_ops,
 	},
 	{

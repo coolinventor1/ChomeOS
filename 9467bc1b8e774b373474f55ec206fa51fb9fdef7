@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d385f59c_a2c0b36a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-28T01:49:06Z",
+      "side": 1,
+      "message": "you\u0027ll want proper unwinding in this bind() function -\u003e\n  if comp_init fails, return\n  if bind_all fails, unregister \u0026 de-init then return\n  if m2m_device fails, unbind_all, unregister \u0026 de-init then return",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "9467bc1b8e774b373474f55ec206fa51fb9fdef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "323fd388_f900fc07",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-28T01:49:06Z",
+      "side": 1,
+      "message": "de-init first then unregister",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 52
+      },
+      "revId": "9467bc1b8e774b373474f55ec206fa51fb9fdef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

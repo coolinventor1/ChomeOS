@@ -21,7 +21,9 @@
 
         aliases {
 		ovl0 = &ovl0;
+		ovl_2l2 = &ovl2_2l;
 		rdma0 = &rdma0;
+		rdma4 = &rdma4;
 	};
 
 	/* chosen */
@@ -516,6 +518,16 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
 		};
 
+		ovl2_2l: ovl@14014000 {
+			compatible = "mediatek,mt8192-disp-ovl-2l";
+			reg = <0 0x14014000 0 0x1000>;
+			interrupts = <GIC_SPI 268 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&mmsys CLK_MM_DISP_OVL2_2L>;
+			iommus = <&iommu0 M4U_PORT_L1_OVL_2L_RDMA2>,
+				 <&iommu0 M4U_PORT_L1_OVL_2L_RDMA2_HDR>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
+		};
+
 		rdma0: rdma@14007000 {
 			compatible = "mediatek,mt8192-disp-rdma";
 			reg = <0 0x14007000 0 0x1000>;
@@ -525,6 +537,16 @@
 			mediatek,larb = <&larb0>;
 			mediatek,rdma_fifo_size = <5>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
+		};
+
+		rdma4: rdma@14015000 {
+			compatible = "mediatek,mt8192-disp-rdma";
+			reg = <0 0x14015000 0 0x1000>;
+			interrupts = <GIC_SPI 269 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&mmsys CLK_MM_DISP_RDMA4>;
+			mediatek,larb = <&larb1>;
+			mediatek,rdma_fifo_size = <5>; /* Unsure? */
+			iommus = <&iommu0 M4U_PORT_L1_DISP_RDMA4>;
 		};
 
 		iommu0: m4u@1401d000 {

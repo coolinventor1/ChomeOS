@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d030b32_5bcea75a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-29T18:55:12Z",
+      "side": 1,
+      "message": "also swap these as discussed in CL:2149312",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "89f8cdbb7f08f9956473e4b52559853b3148339b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

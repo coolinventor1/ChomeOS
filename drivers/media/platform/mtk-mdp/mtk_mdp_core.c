@@ -90,12 +90,32 @@ static void mtk_mdp_reset_handler(void *priv)
 	queue_work(mdp->wdt_wq, &mdp->wdt_work);
 }
 
+void mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
+				struct mtk_mdp_comp *comp)
+{
+	INIT_LIST_HEAD(&comp->node);
+	list_add(&mdp->comp_list, &comp->node);
+}
+
+void mtk_mdp_unregister_component(struct mtk_mdp_dev *mdp,
+				 struct mtk_mdp_comp *comp)
+{
+	struct mtk_mdp_comp *comp_node, *tmp;
+	list_for_each_entry_safe(comp_node, tmp, &mdp->comp_list, node) {
+		if (comp_node == comp) {
+			list_del(&comp->node);
+			break;
+		}
+	}
+}
+
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
 	struct device_node *node, *parent;
-	int i, ret = 0;
+	struct mtk_mdp_comp *comp;
+	int ret = 0;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
@@ -103,6 +123,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	mdp->id = pdev->id;
 	mdp->pdev = pdev;
+	INIT_LIST_HEAD(&mdp->comp_list);
 	INIT_LIST_HEAD(&mdp->ctx_list);
 
 	mutex_init(&mdp->lock);
@@ -123,7 +144,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		const struct of_device_id *of_id;
 		enum mtk_mdp_comp_type comp_type;
 		int comp_id;
-		struct mtk_mdp_comp *comp;
 
 		of_id = of_match_node(mtk_mdp_comp_dt_ids, node);
 		if (!of_id)
@@ -148,11 +168,12 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 			ret = -ENOMEM;
 			goto err_comp;
 		}
-		mdp->comp[comp_id] = comp;
 
 		ret = mtk_mdp_comp_init(dev, node, comp, comp_id);
 		if (ret)
 			goto err_comp;
+
+		mtk_mdp_register_component(mdp, comp);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -208,8 +229,11 @@ err_alloc_wdt_wq:
 err_alloc_job_wq:
 
 err_comp:
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_deinit(dev, mdp->comp[i]);
+	while (!list_empty(&mdp->comp_list)) {
+		comp = list_first_entry(&mdp->comp_list, struct mtk_mdp_comp, node);
+		mtk_mdp_unregister_component(mdp, comp); comp);
+		mtk_mdp_comp_deinit(dev, comp)
+	}
 
 	dev_dbg(dev, "err %d\n", ret);
 	return ret;
@@ -230,8 +254,11 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	flush_workqueue(mdp->wdt_wq);
 	destroy_workqueue(mdp->wdt_wq);
 
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_deinit(&pdev->dev, mdp->comp[i]);
+	while (!list_empty(&mdp->comp_list)) {
+		comp = list_first_entry(&mdp->comp_list, struct mtk_mdp_comp, node);
+		mtk_mdp_unregister_component(mdp, comp); comp);
+		mtk_mdp_comp_deinit(&pdev->dev, comp)
+	}
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
 	return 0;

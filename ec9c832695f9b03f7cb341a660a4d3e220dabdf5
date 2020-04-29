@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0911331_fd516231",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-04-29T19:14:40Z",
+      "side": 1,
+      "message": "kernel",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "ec9c832695f9b03f7cb341a660a4d3e220dabdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a1e94c_74db669f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-04-29T19:14:40Z",
+      "side": 1,
+      "message": "as is, this would need to be a CHROMIUM patch, but please submit this upstream first.  You\u0027ll also need to split it into two patches, one to add the tracing Api and one to change the trace statement.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "ec9c832695f9b03f7cb341a660a4d3e220dabdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

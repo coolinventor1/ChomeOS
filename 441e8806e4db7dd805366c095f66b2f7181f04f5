@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c8021f_3f9cd9d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:16:11Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#the-canonical-patch-format\n\nThere needs to be a \"subsystem:\" here.\n\nI like to do `git log --oneline \u003cfilename\u003e` to get a sense of what previous patches have used in the past for the same files I am touching.",
+      "revId": "441e8806e4db7dd805366c095f66b2f7181f04f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

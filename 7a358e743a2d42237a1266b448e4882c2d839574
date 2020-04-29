@@ -263,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "d151434c_32986d80",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-04-29T07:33:49Z",
+      "side": 1,
+      "message": "\"mediatek,\u003cchip\u003e-disp-gamma\" \t\t- gamma correction\nalready exist in binding file",
+      "parentUuid": "2242096e_7fb7e3c7",
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a854241c_98aec0ab",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 6

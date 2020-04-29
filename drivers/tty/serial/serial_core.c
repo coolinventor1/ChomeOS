@@ -2101,6 +2101,17 @@ static int serial_match_port(struct device *dev, void *data)
 	return dev->devt == devt; /* Actually, only one tty per port */
 }
 
+void uart_port_set_wakeup_capable(struct uart_driver *drv,
+				  struct uart_port *uport, bool enable)
+{
+	struct device *tty_dev;
+	struct uart_match match = { uport, drv };
+
+	tty_dev = device_find_child(uport->dev, &match, serial_match_port);
+	if (tty_dev)
+		device_set_wakeup_capable(tty_dev, enable);
+}
+
 int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
 {
 	struct uart_state *state = drv->state + uport->line;

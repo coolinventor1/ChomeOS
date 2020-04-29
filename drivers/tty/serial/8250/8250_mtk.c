@@ -565,6 +565,8 @@ static int mtk8250_probe(struct platform_device *pdev)
 	if (data->line < 0)
 		return data->line;
 
+	serial8250_port_set_wakeup_capable(data->line, false);
+
 	data->rx_wakeup_irq = platform_get_irq(pdev, 1);
 	device_init_wakeup(&pdev->dev, true);
 

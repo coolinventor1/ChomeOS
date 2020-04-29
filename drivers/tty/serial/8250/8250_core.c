@@ -742,6 +742,15 @@ int __init early_serial_setup(struct uart_port *port)
 	return 0;
 }
 
+void serial8250_port_set_wakeup_capable(int line, bool enable)
+{
+	struct uart_8250_port *up = &serial8250_ports[line];
+	struct uart_port *port = &up->port;
+
+	uart_port_set_wakeup_capable(&serial8250_reg, port, enable);
+}
+EXPORT_SYMBOL(serial8250_port_set_wakeup_capable);
+
 /**
  *	serial8250_suspend_port - suspend one serial port
  *	@line:  serial line number

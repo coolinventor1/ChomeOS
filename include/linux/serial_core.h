@@ -426,6 +426,8 @@ int uart_match_port(struct uart_port *port1, struct uart_port *port2);
 /*
  * Power Management
  */
+void uart_port_set_wakeup_capable(struct uart_driver *reg,
+				  struct uart_port *port, bool enable);
 int uart_suspend_port(struct uart_driver *reg, struct uart_port *port);
 int uart_resume_port(struct uart_driver *reg, struct uart_port *port);
 

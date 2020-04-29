@@ -22,6 +22,30 @@
       "revId": "78067a8e4e2817701fb8b56697266e2bf13d0f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107cc3f5_2441774a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-29T17:57:34Z",
+      "side": 1,
+      "message": "Please see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2133176/2/drivers/extcon/extcon-tcss-cros-ec.h#84 for more context.\n\nOnce you complete an S3 cycle, the port status information before entering S3 becomes stale after entering S3. Hence, we make a clean start, just like we start with a fresh boot.\n\nNumber of ports (is a fixed information that) is obtained during probe.",
+      "parentUuid": "135867de_0cfaea0d",
+      "range": {
+        "startLine": 757,
+        "startChar": 1,
+        "endLine": 757,
+        "endChar": 4
+      },
+      "revId": "78067a8e4e2817701fb8b56697266e2bf13d0f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

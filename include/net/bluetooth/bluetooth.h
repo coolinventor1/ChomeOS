@@ -134,6 +134,8 @@ __printf(1, 2)
 void bt_warn_ratelimited(const char *fmt, ...);
 __printf(1, 2)
 void bt_err_ratelimited(const char *fmt, ...);
+__printf(1, 2)
+void bt_dbg_ratelimited(const char *fmt, ...);
 
 void bt_set_debug(bool enabled);
 
@@ -152,7 +154,8 @@ static inline const char *basename(const char *path)
 				basename(__FILE__), __func__, ##__VA_ARGS__)
 #define BT_DBG(fmt, ...)	bt_dbg("%s:%s() " fmt "\n",		\
 				basename(__FILE__), __func__, ##__VA_ARGS__)
-
+#define BT_DBG_RATELIMITED(fmt, ...) bt_dbg_ratelimited("%s:%s() " fmt "\n", \
+				basename(__FILE__), __func__, ##__VA_ARGS__)
 #define BT_ERR_RATELIMITED(fmt, ...) bt_err_ratelimited(fmt "\n", ##__VA_ARGS__)
 
 #define bt_dev_info(hdev, fmt, ...)				\
@@ -168,6 +171,8 @@ static inline const char *basename(const char *path)
 	bt_warn_ratelimited("%s: " fmt, (hdev)->name, ##__VA_ARGS__)
 #define bt_dev_err_ratelimited(hdev, fmt, ...)			\
 	BT_ERR_RATELIMITED("%s: " fmt, (hdev)->name, ##__VA_ARGS__)
+#define bt_dev_dbg_ratelimited(hdev, fmt, ...)			\
+	BT_DBG_RATELIMITED("%s: " fmt, (hdev)->name, ##__VA_ARGS__)
 
 /* Connection and socket states */
 enum {

@@ -236,6 +236,25 @@ void bt_err_ratelimited(const char *format, ...)
 }
 EXPORT_SYMBOL(bt_err_ratelimited);
 
+void bt_dbg_ratelimited(const char *format, ...)
+{
+	struct va_format vaf;
+	va_list args;
+
+	if (likely(!debug_enabled))
+		return;
+
+	va_start(args, format);
+
+	vaf.fmt = format;
+	vaf.va = &args;
+
+	printk_ratelimited(KERN_DEBUG pr_fmt("%pV"), &vaf);
+
+	va_end(args);
+}
+EXPORT_SYMBOL(bt_dbg_ratelimited);
+
 void bt_set_debug(bool enabled)
 {
 	if (debug_enabled == enabled)

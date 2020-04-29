@@ -1244,7 +1244,7 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 	struct device *dev = &ctx->client->dev;
 
 	/* hpd changed */
-	DRM_DEV_DEBUG_DRIVER(dev, "dp_hpd_change_default_func: %d\n",
+	DRM_DEV_INFO(dev, "dp_hpd_change_default_func: %d\n",
 			     (u32)on);
 
 	if (on == 0) {
@@ -1262,6 +1262,14 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 {
 	int intr_vector, status;
 	struct device *dev = &ctx->client->dev;
+
+	/* Change force on */
+	if (1) {
+		DRM_DEV_INFO(dev, "Fake hpd\n");
+		dp_hpd_change_handler(ctx, 0);
+		dp_hpd_change_handler(ctx, 1);
+		return 0;
+	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "power_status=%d\n",
 			     (u32)atomic_read(&ctx->power_status));
@@ -1533,13 +1541,13 @@ static enum drm_connector_status anx7625_detect(struct drm_connector *connector,
 	struct anx7625_data *ctx = connector_to_anx7625(connector);
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm detect\n");
+	DRM_DEV_INFO(dev, "drm detect\n");
 
 	if (ctx->pdata.internal_panel)
 		return connector_status_connected;
 
-	if (!ctx->hpd_status)
-		return connector_status_disconnected;
+	//if (!ctx->hpd_status)
+	//	return connector_status_disconnected;
 
 	return connector_status_connected;
 }
@@ -1565,7 +1573,7 @@ static int anx7625_attach_dsi(struct anx7625_data *ctx)
 		.node = NULL,
 	};
 
-	DRM_DEV_DEBUG_DRIVER(dev, "attach dsi\n");
+	DRM_DEV_INFO(dev, "attach %s\n", ctx->pdata.dsi_supported ? "dsi" : "dpi");
 
 	if (ctx->pdata.dsi_supported)
 		mipi_host_node = ctx->pdata.node.mipi_dsi_host_node;
@@ -1579,7 +1587,9 @@ static int anx7625_attach_dsi(struct anx7625_data *ctx)
 
 	host = of_find_mipi_dsi_host_by_node(mipi_host_node);
 	if (!host) {
-		DRM_ERROR("failed to find dsi host.\n");
+		DRM_ERROR("failed to find %s host (%pOFn).\n",
+			ctx->pdata.dsi_supported ? "dsi" : "dpi",
+			mipi_host_node);
 		return -EINVAL;
 	}
 
@@ -1663,11 +1673,13 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		return err;
 	}
 
-	err = anx7625_attach_dsi(ctx);
-	if (err) {
-		DRM_ERROR("Failed to attach to dsi : %d\n", err);
-		drm_connector_unregister(&ctx->connector);
-		return err;
+	if (ctx->pdata.dsi_supported) {
+		err = anx7625_attach_dsi(ctx);
+		if (err) {
+			DRM_ERROR("Failed to attach to dsi : %d\n", err);
+			drm_connector_unregister(&ctx->connector);
+			return err;
+		}
 	}
 
 	ctx->bridge_attached = 1;

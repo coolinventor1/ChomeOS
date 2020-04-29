@@ -1827,6 +1827,16 @@ static int qca_init_regulators(struct qca_power *qca,
 	return 0;
 }
 
+static bool qca_prevent_wake(struct hci_dev *hdev)
+{
+	struct hci_uart *hu = hci_get_drvdata(hdev);
+
+	/* Since driver wakes on serial RX, depend on wakeup state of serdev
+	 * device to decide whether to prevent wakeup.
+	 */
+	return !device_may_wakeup(&hu->serdev->dev);
+}
+
 static int qca_serdev_probe(struct serdev_device *serdev)
 {
 	struct qca_serdev *qcadev;
@@ -1905,6 +1915,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
 	hdev = qcadev->serdev_hu.hdev;
 	set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
 	hdev->shutdown = qca_power_off;
+	hdev->prevent_wake = qca_prevent_wake;
 
 	return 0;
 }

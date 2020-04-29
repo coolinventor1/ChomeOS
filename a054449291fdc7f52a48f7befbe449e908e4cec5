@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e06398e0_fbb1664b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-04-29T03:36:02Z",
+      "side": 1,
+      "message": "lower case",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "a054449291fdc7f52a48f7befbe449e908e4cec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60b5934_2ed69e56",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-04-29T03:36:02Z",
+      "side": 1,
+      "message": "Redundant, global variable is zero-initialized.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "a054449291fdc7f52a48f7befbe449e908e4cec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

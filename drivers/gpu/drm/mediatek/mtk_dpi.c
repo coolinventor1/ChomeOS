@@ -135,6 +135,9 @@ static void mtk_dpi_sw_reset(struct mtk_dpi *dpi, bool reset)
 
 static void mtk_dpi_enable(struct mtk_dpi *dpi)
 {
+	pr_info("%s", __func__);
+	/* BIST mode */
+	writel(0x41, dpi->regs + 0xF00);
 	mtk_dpi_mask(dpi, DPI_EN, EN, EN);
 }
 
@@ -788,6 +791,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to get irq: %d\n", dpi->irq);
 		return -EINVAL;
 	}
+
+	dev_info(dev, "Probe bridge node: %pOF\n", dev->of_node);
 
 	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
 					  NULL, &dpi->bridge);

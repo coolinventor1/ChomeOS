@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "8185f4d9_e62c21f1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-04-29T04:34:32Z",
+      "side": 1,
+      "message": "OD also use dither function, so keep common part in this file looks reasonable.",
+      "parentUuid": "9aa4b070_1e025a7b",
+      "revId": "0469b49e3e337efa005b8ded809286679410aa99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f15128ba_1074f120",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
         "patchSetId": 4

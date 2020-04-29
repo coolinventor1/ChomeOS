@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "135867de_0cfaea0d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-29T13:22:39Z",
+      "side": 1,
+      "message": "why do we need to call this function here?\nAre we loosing the tcss_info initially stored data ?\nif we loose, then we may need to call the number of ports function cros_ec_pd_get_num_port?",
+      "range": {
+        "startLine": 757,
+        "startChar": 1,
+        "endLine": 757,
+        "endChar": 4
+      },
+      "revId": "78067a8e4e2817701fb8b56697266e2bf13d0f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

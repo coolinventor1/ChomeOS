@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72077ea7_44171403",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T07:37:51Z",
+      "side": 1,
+      "message": "nit: multi-line comments like this:\n\n /*\n  * blah blah blah.\n  * More blah blah blaah.\n  */\n\n https://www.kernel.org/doc/html/v4.10/process/coding-style.html#commenting",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "a724bb5d9ee8afc2c9c6a5455caef0c253c4479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

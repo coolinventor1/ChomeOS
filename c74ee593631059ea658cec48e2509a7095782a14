@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "f57be60b_0470fe9a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T03:50:43Z",
+      "side": 1,
+      "message": "I\u0027ve moved handing a failing vb2_dma_contig_set_max_seg_size into an earlier change.",
+      "parentUuid": "29069150_c16aee9a",
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ca84de0_2763bd63",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 15

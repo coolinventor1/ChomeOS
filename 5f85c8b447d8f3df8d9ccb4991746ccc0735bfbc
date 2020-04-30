@@ -204,6 +204,24 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a71619e_c100d004",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-30T12:23:12Z",
+      "side": 1,
+      "message": "Some extra pointers:\n - The reserved memory nodes are parsed in rmem_dma_setup() and saved for later.\nhttps://elixir.bootlin.com/linux/v4.19.118/source/kernel/dma/coherent.c#L381\n - The actual pool is created when the device is initialized and that happens in rmem_dma_device_init().\nhttps://elixir.bootlin.com/linux/v4.19.118/source/kernel/dma/coherent.c#L348\n - The problematic code that hardcodes uncached (write-combine) mapping is in dma_init_coherent_memory():\nhttps://elixir.bootlin.com/linux/v4.19.118/source/kernel/dma/coherent.c#L56\nOn Kukui we didn\u0027t need the kernel mapping, so we left it as is, but here we\u0027ll need to make it possible to create a cached mapping.\n\nThere is also a question on how to sync the memory. dma_sync_single_for_*() currently doesn\u0027t work with reserved memory, because the existing implementations of DMA ops on ARM64 assume that the memory is mapped in the kernel direct memory mapping, which is not the case here, because the reserved memory code creates a separate mapping.",
+      "parentUuid": "25741156_a29b608e",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

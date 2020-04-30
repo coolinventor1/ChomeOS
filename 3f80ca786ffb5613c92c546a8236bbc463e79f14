@@ -22,6 +22,30 @@
       "revId": "3f80ca786ffb5613c92c546a8236bbc463e79f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4edda4_71866f29",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-04-30T17:25:49Z",
+      "side": 1,
+      "message": "Discussed offline, since these are multiples of 0.625ms, these should ideally be 0x12 and 0x400.  Since our test infrastructure doesn\u0027t use directed advertisement, we may use a shorter interval until we can figure out a good way to test.  The power (while still an improvement opportunity) should be within an acceptable range.",
+      "parentUuid": "4a193b10_edb40069",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "3f80ca786ffb5613c92c546a8236bbc463e79f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "932f3790_2bb128f8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ac1cc0_8635bb67",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 59
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9534c3f5_b35b6b00",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 15
@@ -68,6 +92,30 @@
       "revId": "c74ee593631059ea658cec48e2509a7095782a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c58cbc_f0007b7a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9534c3f5_b35b6b00",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "1c5887f7_b967bb85",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953f89b6_807608ad",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 31
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e0c3ca3_54988308",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 15
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1b378871_3db7c4cf",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0c3ca3_54988308",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ed1664_16105781",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 15
@@ -137,6 +233,30 @@
       "revId": "c74ee593631059ea658cec48e2509a7095782a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821d5cd9_3633130f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ed1664_16105781",
+      "range": {
+        "startLine": 222,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "405da9d7_f1c9193d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "This was accidentally deleted by this patch, so I\u0027ve added it back in.",
+      "parentUuid": "8ca84de0_2763bd63",
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "923f81f7_6b53d8ac",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 15
@@ -194,6 +332,30 @@
       "revId": "c74ee593631059ea658cec48e2509a7095782a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affd800a_cbef1121",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923f81f7_6b53d8ac",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 29
+      },
+      "revId": "c74ee593631059ea658cec48e2509a7095782a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

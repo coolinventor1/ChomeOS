@@ -22,6 +22,30 @@
       "revId": "c271ad5508988998895773f334dffd52dd55e662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bef1bb66_57fe3e25",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-04-30T01:56:24Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "778e7536_89f1f989",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 71
+      },
+      "revId": "c271ad5508988998895773f334dffd52dd55e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

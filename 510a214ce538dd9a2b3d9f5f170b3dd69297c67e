@@ -34,6 +34,24 @@
       "revId": "510a214ce538dd9a2b3d9f5f170b3dd69297c67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb4da038_ff80fadc",
+        "filename": "drivers/tty/serial/8250/8250_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2020-04-30T22:29:03Z",
+      "side": 1,
+      "message": "It would be better if there was a signal that we could block on. Perhaps such signal does not exist.",
+      "parentUuid": "0122414e_1e05be81",
+      "revId": "510a214ce538dd9a2b3d9f5f170b3dd69297c67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

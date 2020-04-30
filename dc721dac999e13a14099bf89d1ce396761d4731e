@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d716ebdc_efbd0e68",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-30T09:25:19Z",
+      "side": 1,
+      "message": "no extra blank line",
+      "revId": "dc721dac999e13a14099bf89d1ce396761d4731e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

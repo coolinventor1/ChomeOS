@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa401c33_1283f922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000821
+      },
+      "writtenOn": "2020-04-30T13:07:04Z",
+      "side": 1,
+      "message": "BUG\u003db:154891697",
+      "revId": "e83244dbece4d90cfe8da9349dcf0b561f47c961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

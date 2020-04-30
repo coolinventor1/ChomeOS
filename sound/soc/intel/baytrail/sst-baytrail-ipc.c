@@ -12,6 +12,7 @@
  * more details.
  */
 
+#define DEBUG
 #include <linux/types.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
@@ -313,7 +314,7 @@ static irqreturn_t sst_byt_irq_thread(int irq, void *context)
 	struct sst_dsp *sst = (struct sst_dsp *) context;
 	struct sst_byt *byt = sst_dsp_get_thread_context(sst);
 	struct sst_generic_ipc *ipc = &byt->ipc;
-	u64 header;
+	u64 header, mask, old, new;
 	unsigned long flags;
 
 	spin_lock_irqsave(&sst->spinlock, flags);
@@ -332,10 +333,32 @@ static irqreturn_t sst_byt_irq_thread(int irq, void *context)
 		 * processed the message and can accept new. Clear data part
 		 * of the header
 		 */
-		sst_dsp_shim_update_bits64_unlocked(sst, SST_IPCD,
-			SST_BYT_IPCD_DONE | SST_BYT_IPCD_BUSY |
-			IPC_HEADER_DATA(IPC_HEADER_DATA_MASK),
-			SST_BYT_IPCD_DONE);
+		/* inline the sst_dsp_shim_update_bits64_unlocked function */
+		mask = SST_BYT_IPCD_DONE | SST_BYT_IPCD_BUSY |
+			IPC_HEADER_DATA(IPC_HEADER_DATA_MASK);
+		old = sst_dsp_shim_read64_unlocked(sst, SST_IPCD);
+		new = (old & (~mask)) | (SST_BYT_IPCD_DONE & mask);
+
+		if (old != new)
+			sst_dsp_shim_write64_unlocked(sst, SST_IPCD, new);
+
+		/*
+		 * workaround, give it a second chance if the second read
+		 * of SST_IPCD register is different value
+		 */
+		if (old != header) {
+			dev_dbg(ipc->dev, "%s: header 0x%llx old 0x%llx\n",
+				__func__, header, old);
+			if (old & SST_BYT_IPCD_BUSY) {
+				if (old & IPC_NOTIFICATION) {
+					/* message from ADSP */
+					sst_byt_process_notification(byt, &flags);
+				} else {
+					/* reply from ADSP */
+					sst_byt_process_reply(byt, old);
+				}
+			}
+		}
 		/* unmask message request interrupts */
 		sst_dsp_shim_update_bits64_unlocked(sst, SST_IMRX,
 			SST_BYT_IMRX_REQUEST, 0);

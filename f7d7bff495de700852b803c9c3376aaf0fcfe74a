@@ -2,6 +2,142 @@
   "comments": [
     {
       "key": {
+        "uuid": "c6d2b62e_4ed9524e",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "Could not find anything about this one. Could you explain please?",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403ad40f_d275b734",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "Guess you meant some enum, not VIRTIO_VIDOE_CMD_IMAGE_FORMAT",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc68b310_86c0dfe2",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "I would not agree with coded format type. I think it is either bitstream or ENcoded then.",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60bd744_1c797ada",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2421f93_6d0f87b7",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "This was not needed AFAIR?",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d63b53f_69b78f0c",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "So still in many commands there is a type and an id. I see no need to remove the header.",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ec606b_6dbc4403",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18405d6f_ce549268",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2aa0dfa_ce517f96",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 3

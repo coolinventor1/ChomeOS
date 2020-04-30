@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8cab1e5_edc8d75e",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-04-30T15:33:23Z",
+      "side": 0,
+      "message": "Is there any strong motivation for this change? Just FYI, this will require a massive rework of virtio_video_vq.c",
+      "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

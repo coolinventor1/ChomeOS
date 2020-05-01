@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dfcf248_34b9cdbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-05-01T04:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe5363e_92172784",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "cdd5eb446eb5560b0f62ef705d3bd2fbcd4d6dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d86cdab4_9a6936c7",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 9

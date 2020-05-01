@@ -12,14 +12,16 @@
  * @clk:	clocks required for component
  * @regs:	Mapped address of component registers.
  * @id:		component ID
+ * @dev:	component's device
  */
 struct mtk_mdp_comp {
 	struct list_head	node;
 	struct clk		*clk[2];
+	struct device		*dev;
 };
 
-void mtk_mdp_comp_clock_on(struct device *dev, struct mtk_mdp_comp *comp);
-void mtk_mdp_comp_clock_off(struct device *dev, struct mtk_mdp_comp *comp);
+void mtk_mdp_comp_clock_on(struct mtk_mdp_comp *comp);
+void mtk_mdp_comp_clock_off(struct mtk_mdp_comp *comp);
 
 int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev);
 void mtk_mdp_comp_deinit(struct mtk_mdp_comp *comp);

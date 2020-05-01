@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9af38c9_5a1bf3ad",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-01T07:24:06Z",
+      "side": 1,
+      "message": "Ah, sorry. This will be only used when importing virtio objects. (e.g. virtio-gpu\u0027s buffer)\nSo, we don\u0027t need to have this in the first version which only support guest pages. I will separate this into another commit later.\n\nFYI, this is a command for an existing resource to update its virtio-object.\nSpecifically, we\u0027ll use REASSIGN_OBJECT to replace this abuse of resource_create.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2060511/10/drivers/media/virtio/virtio_video_device.c#20\n\nI didn\u0027t suggest this command in the mailing list, as no discussion had started at my patch yet...\nhttps://lore.kernel.org/lkml/20200325104039.196058-2-keiichiw@chromium.org/",
+      "parentUuid": "c6d2b62e_4ed9524e",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "403ad40f_d275b734",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b15478_463e39b7",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-01T07:24:06Z",
+      "side": 1,
+      "message": "You\u0027re right. This should be VIRTIO_VIDEO_IMAGE_FORMAT. Thanks.",
+      "parentUuid": "403ad40f_d275b734",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ff343c7d_29d8fa0b",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-01T07:24:06Z",
+      "side": 1,
+      "message": "Either of them sounds good. Thanks for the suggestion. Renamed to bitstream",
+      "parentUuid": "fc68b310_86c0dfe2",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e60bd744_1c797ada",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f728cfad_e2e8296d",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-01T07:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60bd744_1c797ada",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2421f93_6d0f87b7",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2020-04-30T15:33:23Z",
       "side": 1,
       "message": "This was not needed AFAIR?",
+      "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30dc7873_7a046b04",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-01T07:24:06Z",
+      "side": 1,
+      "message": "I added this to have a state which is either of\n* V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLED is on,\n* V4L2_CID_MPEG_VIDEO_MB_RC_ENABLED is on, or\n* neither is enabled.\n\nIsn\u0027t it needed? Please correct me if I\u0027m wrong.\n(I\u0027m sorry if this contradicts with my previous comments in the mailing list...)",
+      "parentUuid": "a2421f93_6d0f87b7",
       "revId": "f7d7bff495de700852b803c9c3376aaf0fcfe74a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b36ccd49_54375b7e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-01T14:13:41Z",
+      "side": 1,
+      "message": "Ping.",
+      "parentUuid": "0955806b_996d92b8",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bfcdb59_a09c9b43",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10
@@ -189,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "8fa5c093_00e48068",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-01T14:13:41Z",
+      "side": 1,
+      "message": "Okay, could you move this to the probe function then to match what other drivers do?\n\nIn general, probe is the function to initialize clocks and runtime PM and it\u0027s where kernel developers expect to see it. Moving such code to different functions and/or files makes it more difficult to navigate through the driver code.",
+      "parentUuid": "86e493a6_50cadd3a",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33857647_349e8170",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10
@@ -218,6 +260,24 @@
       "side": 1,
       "message": "mtk_vcodec_release_enc_pm called in remove, pm_disable called in remove already",
       "parentUuid": "33857647_349e8170",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2656b7bd_3087e57b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-01T14:13:41Z",
+      "side": 1,
+      "message": "Okay, please move it there, for consistency with other drivers.",
+      "parentUuid": "c73ef4b7_5e410c9a",
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -268,6 +328,30 @@
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d732f46_d683b00d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-01T14:13:41Z",
+      "side": 1,
+      "message": "The problem is that you\u0027re trying to align to a *bad* coding style that adds unnecessary abstractions. The kernel has its own generic abstractions for the operations done here and those should be used directly.\n\nThere are other unnecessary abstractions present in this driver and those should be removed too, but it can be done in separate patches. For now it would be good to avoid adding further technical debt.",
+      "parentUuid": "77c6d6cf_445e3e10",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

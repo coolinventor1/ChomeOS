@@ -574,6 +574,7 @@ static int mmc_sdio_pre_init(struct mmc_host *host, u32 ocr,
 
 	sdio_reset(host);
 	mmc_go_idle(host);
+	mmc_set_clock(host, host->f_min);
 	mmc_send_if_cond(host, ocr);
 	return mmc_send_io_op_cond(host, 0, NULL);
 }

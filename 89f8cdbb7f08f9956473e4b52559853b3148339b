@@ -22,6 +22,30 @@
       "revId": "89f8cdbb7f08f9956473e4b52559853b3148339b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c9e1fe_25c38fe1",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2020-05-04T22:29:32Z",
+      "side": 1,
+      "message": "you mean like below :\n\nstatic const u8 tcss_mode_states[][PMC_IPC_TOTAL_MODES] \u003d {\n\n\t{ 0, TO_REQ(PMC_IPC_DIS_REQ_RES), TO_REQ(PMC_IPC_SFMODE_REQ_RES),\n\t  TO_REQ(PMC_IPC_SFMODE_REQ_RES) | TO_REQ(PMC_IPC_ALTMODE_REQ_RES), },\n\n\n\t{ TO_REQ(PMC_IPC_CONN_REQ_RES),0,  TO_REQ(PMC_IPC_CONN_REQ_RES) |\n\t  TO_REQ(PMC_IPC_SFMODE_REQ_RES), TO_REQ(PMC_IPC_CONN_REQ_RES) |\n\t  TO_REQ(PMC_IPC_SFMODE_REQ_RES) | TO_REQ(PMC_IPC_ALTMODE_REQ_RES), },\n\n\n\n\t{ TO_REQ(PMC_IPC_CONN_REQ_RES), TO_REQ(PMC_IPC_DIS_REQ_RES) ,0,\n\t  TO_REQ(PMC_IPC_ALTMODE_REQ_RES), },\n\n\t{ TO_REQ(PMC_IPC_SFMODE_REQ_RES) | TO_REQ(PMC_IPC_CONN_REQ_RES),\n          TO_REQ(PMC_IPC_DIS_REQ_RES) , TO_REQ(PMC_IPC_SFMODE_REQ_RES),\n\t  TO_REQ(PMC_IPC_ALTMODE_REQ_RES), },",
+      "parentUuid": "8d030b32_5bcea75a",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "89f8cdbb7f08f9956473e4b52559853b3148339b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

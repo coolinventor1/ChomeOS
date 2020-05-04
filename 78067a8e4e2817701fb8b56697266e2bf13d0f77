@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "73a8d5a6_3123e604",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-05-04T07:41:37Z",
+      "side": 1,
+      "message": "I think this function should be under #ifdef CONFIG_PM_SLEEP, please check",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 7
+      },
+      "revId": "78067a8e4e2817701fb8b56697266e2bf13d0f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "135867de_0cfaea0d",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7

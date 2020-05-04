@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be58bb47_e00c1363",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-05-04T18:05:08Z",
+      "side": 1,
+      "message": "kbuild bot found the uninitialized var in case of EVENT_ON, maybe\nint ret \u003d 0;",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63669d2a_de835d50",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-05-04T18:05:08Z",
+      "side": 1,
+      "message": "Looks like the original commit http://crrev.com/c/417067 used 10ms, though the commit didn\u0027t explain where the number comes from. I\u0027m guessing this is to wait for a stable FLL. Does the resume pop get worse if the 20ms delay is removed/shortened?  Not sure why TRIGGER_START case doesn\u0027t need the delay.",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2317d60d_1d1c6331",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_ssm4567.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-05-04T18:05:08Z",
+      "side": 1,
+      "message": "same as the other machine driver",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

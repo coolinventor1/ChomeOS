@@ -1159,8 +1159,6 @@
 		reg-names = "port0";
 		#address-cells = <3>;
 		#size-cells = <2>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pcie_pinmux>;
 		clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
 			<&infracfg CLK_INFRA_PCIE_TL_96M>,
 			<&infracfg CLK_INFRA_PCIE_TL_32K>,
@@ -1176,6 +1174,7 @@
 		bus-range = <0x00 0xff>;
 		ranges = <0x82000000 0 0x12000000
 			  0x0 0x12000000 0 0x1000000>;
+		status = "disabled";
 
 		pcie0: pcie@0,0 {
 			device_type = "pci";
@@ -1198,18 +1197,3 @@
 		};
 	};
 };
-
-&pio {
-	pcie_pinmux: pcie_pinmux {
-		pcie_wake {
-			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
-		};
-		pcie_pereset {
-			pinmux = <PINMUX_GPIO64__FUNC_PCIE_PERESET_N>;
-		};
-		pcie_clkreq {
-			pinmux = <PINMUX_GPIO65__FUNC_PCIE_CLKREQ_N>;
-		};
-	};
-};
-

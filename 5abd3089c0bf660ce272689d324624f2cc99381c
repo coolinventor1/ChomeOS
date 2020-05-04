@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8734c87_66b7502b",
+        "filename": "drivers/gpu/drm/amd/display/dc/calcs/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2020-05-04T18:00:29Z",
+      "side": 1,
+      "message": "This is fine, just note it may be clearer to have:\n\nifeq ($(cc-name),gcc)\n\n(\"if gcc\" rather than \"if not clang\")",
+      "revId": "5abd3089c0bf660ce272689d324624f2cc99381c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

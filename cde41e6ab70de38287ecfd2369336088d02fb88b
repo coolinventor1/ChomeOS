@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "227632b1_1be7fbe6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-05-04T08:46:58Z",
+      "side": 1,
+      "message": "Dear Tomasz,\nwe call pm_runtime_get_sync/pm_runtime_put_sync in start streaming and stop streaming instead. The reason call load_firmware in \"open\" is to make sure vpu/scp firmware is ready when user call \"open driver\" API, otherwise, user will get some unpredictable errors even though open driver successfully.",
+      "parentUuid": "b36ccd49_54375b7e",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bfcdb59_a09c9b43",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10
@@ -231,6 +255,24 @@
     },
     {
       "key": {
+        "uuid": "40885e48_3c5ab85c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-05-04T08:46:58Z",
+      "side": 1,
+      "message": "move to probe function",
+      "parentUuid": "8fa5c093_00e48068",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33857647_349e8170",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 10
@@ -281,6 +323,24 @@
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63dc007c_47b4f004",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-05-04T08:46:58Z",
+      "side": 1,
+      "message": "move to remove",
+      "parentUuid": "2656b7bd_3087e57b",
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -352,6 +412,30 @@
       "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65ba2e3_e01ba08d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-05-04T08:46:58Z",
+      "side": 1,
+      "message": "remove these functions, call pm_runtime_* directly",
+      "parentUuid": "1d732f46_d683b00d",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "cde41e6ab70de38287ecfd2369336088d02fb88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

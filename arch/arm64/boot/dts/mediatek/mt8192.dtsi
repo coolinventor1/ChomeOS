@@ -12,7 +12,9 @@
 #include <dt-bindings/pinctrl/mt6873-pinfunc.h>
 #include <dt-bindings/power/mt8192-power.h>
 #include <dt-bindings/gpio/gpio.h>
+/*
 #include <dt-bindings/reset-controller/mt8192-resets.h>
+*/
 
 / {
 	compatible = "mediatek,mt6873";
@@ -1113,8 +1115,6 @@
 		reg-names = "port0";
 		#address-cells = <3>;
 		#size-cells = <2>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pcie_pinmux>;
 		clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
 			<&infracfg CLK_INFRA_PCIE_TL_96M>,
 			<&infracfg CLK_INFRA_PCIE_TL_32K>,
@@ -1123,13 +1123,17 @@
 			<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
 		clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
 			 "sys_ck3", "axi_ck0", "pipe_ck0";
+		/* TODO: Add reset back */
+/*
 		resets = <&infracfg
 			 MT8192_INFRACFG_AO_PEXTP_PHY_SW_RST>;
 		reset-names = "phy_rst";
+*/
 		interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
 		bus-range = <0x00 0xff>;
 		ranges = <0x82000000 0 0x12000000
 			  0x0 0x12000000 0 0x1000000>;
+		status = "disabled";
 
 		pcie0: pcie@0,0 {
 			device_type = "pci";
@@ -1152,18 +1156,3 @@
 		};
 	};
 };
-
-&pio {
-	pcie_pinmux: pcie_pinmux {
-		pcie_wake {
-			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
-		};
-		pcie_pereset {
-			pinmux = <PINMUX_GPIO64__FUNC_PCIE_PERESET_N>;
-		};
-		pcie_clkreq {
-			pinmux = <PINMUX_GPIO65__FUNC_PCIE_CLKREQ_N>;
-		};
-	};
-};
-

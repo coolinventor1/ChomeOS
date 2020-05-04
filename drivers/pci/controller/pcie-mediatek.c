@@ -998,8 +998,10 @@ static int mtk_pcie_startup_port_v3(struct mtk_pcie_port *port)
 	err = readl_poll_timeout(port->base + PCIE_DATA_LINK_STATUS_V3, val,
 			!!(val & PCIE_DATA_LINKUP_V3), 20,
 			200 * USEC_PER_MSEC);
-	if (err)
+	if (err) {
+		dev_err(port->pcie->dev, "%s timeout.", __func__);
 		return -ETIMEDOUT;
+	}
 
 	/* set INT mask */
 	writel(INTX_MASK_V3, port->base + PCIE_INT_MASK_V3);
@@ -1103,6 +1105,8 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 	struct mtk_pcie *pcie = port->pcie;
 	struct device *dev = pcie->dev;
 	int err;
+
+	dev_info(dev, "%s %d\n", __func__, port->slot);
 
 	err = clk_prepare_enable(port->sys_ck);
 	if (err) {
@@ -1591,6 +1595,7 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 
 		ret = soc->startup(port);
 		if (ret) {
+			dev_info(dev, "%s %d\n", __func__, port->slot);
 			pr_notice("Port%d link down\n", port->slot);
 			phy_power_off(port->phy);
 			clk_disable_unprepare(port->sys_ck);

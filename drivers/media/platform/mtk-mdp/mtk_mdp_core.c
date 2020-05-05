@@ -187,8 +187,12 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->vpu_dev = vpu_get_plat_device(pdev);
-	vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
-			    VPU_RST_MDP);
+	ret = vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
+				  VPU_RST_MDP);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to register reset handler\n");
+		goto err_wdt_reg;
+	}
 
 	platform_set_drvdata(pdev, mdp);
 
@@ -204,6 +208,8 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	return 0;
 
 err_set_max_seg_size:
+
+err_wdt_reg:
 
 err_m2m_register:
 	v4l2_device_unregister(&mdp->v4l2_dev);

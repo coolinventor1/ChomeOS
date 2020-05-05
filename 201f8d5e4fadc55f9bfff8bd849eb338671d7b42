@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daac9a64_6fa852ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-05T08:38:53Z",
+      "side": 1,
+      "message": "Explain why you moved this from 8250_mtk to here:\n 1. To simplify and make the code more generic.\n 2. So that there is a single power/wakeup node.",
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5740d8_13b00f02",
+        "filename": "drivers/tty/serial/serial_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-05T08:38:53Z",
+      "side": 1,
+      "message": "\u003e\u003d? I think irq \u003d\u003d 0 is valid.",
+      "range": {
+        "startLine": 2110,
+        "startChar": 29,
+        "endLine": 2110,
+        "endChar": 30
+      },
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

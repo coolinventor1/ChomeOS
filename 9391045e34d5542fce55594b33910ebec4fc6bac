@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbbf29d7_72a551c7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-05T12:29:33Z",
+      "side": 1,
+      "message": "Need to check the return value.",
+      "revId": "9391045e34d5542fce55594b33910ebec4fc6bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842d09f1_8e028e0f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-05T12:29:33Z",
+      "side": 1,
+      "message": "Need to put runtime PM in the error path as well.",
+      "revId": "9391045e34d5542fce55594b33910ebec4fc6bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c61464f_2673c854",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-05T12:29:33Z",
+      "side": 1,
+      "message": "Is there a reason to use the _sync variant here?",
+      "revId": "9391045e34d5542fce55594b33910ebec4fc6bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "ac89865a_a6c2d53a",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-05T09:53:16Z",
+      "side": 1,
+      "message": "8250_mtk.c shouldn\u0027t in this CL and this line is removed in the next CL.\nThis file is marked as unchanged. I guess I didn\u0027t remove it correctly....",
+      "parentUuid": "c7e423fb_af851de1",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a5740d8_13b00f02",
         "filename": "drivers/tty/serial/serial_core.c",
         "patchSetId": 2
@@ -76,6 +100,30 @@
       "writtenOn": "2020-05-05T08:38:53Z",
       "side": 1,
       "message": "\u003e\u003d? I think irq \u003d\u003d 0 is valid.",
+      "range": {
+        "startLine": 2110,
+        "startChar": 29,
+        "endLine": 2110,
+        "endChar": 30
+      },
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e155e6ae_bf1b0b16",
+        "filename": "drivers/tty/serial/serial_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-05T09:53:16Z",
+      "side": 1,
+      "message": "Because for those drivers who don\u0027t initialize the wakeup_irq, the wakeup_irq value will be 0. I can\u0027t tell whether the wakeup_irq is initialized to 0 or it\u0027s just uninitialized.\n\nIIUC, every driver will first assign the irq value and then call uart_add_one_port()[1].\nFor example, omap-serial.c allocates the uart_omap_port struct[2] which contains uart_port struce, assigns the values[3] and the call uart_add_one_port()[4].\n\nSince irq 0 should be reserved for the internal system timer, it should be ok to skip it?\n\nI can add a comment about this.\n\n[1] https://elixir.bootlin.com/linux/v4.19/source/drivers/tty/serial/serial_core.c#L2712\n[2] https://elixir.bootlin.com/linux/v4.19/source/drivers/tty/serial/omap-serial.c#L1666\n[3] https://elixir.bootlin.com/linux/v4.19/source/drivers/tty/serial/omap-serial.c#L1679\n[4] https://elixir.bootlin.com/linux/v4.19/source/drivers/tty/serial/omap-serial.c#L1750",
+      "parentUuid": "5a5740d8_13b00f02",
       "range": {
         "startLine": 2110,
         "startChar": 29,

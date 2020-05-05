@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4d8c955d_5fb9117b",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-05-05T14:29:54Z",
+      "side": 1,
+      "message": "great thanks.",
+      "parentUuid": "f1e41d5e_9edff0c5",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63669d2a_de835d50",
         "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Not sure why and when I changed this to 20ms.\nThere is no difference for 10ms though.\n\nThere is also similar comment in upstream review for this:\nhttps://lore.kernel.org/lkml/3ad44b75-387f-da75-d7b2-3a16ed00550c@linux.intel.com/\n\"is there a reason why you\u0027d need a msleep for resume and not for start?\"\n\nI think if this is for stabilizing FLL we also need it for START.",
       "parentUuid": "63669d2a_de835d50",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a20e00_18a9985c",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-05-05T14:29:54Z",
+      "side": 1,
+      "message": "I checked the nau88l25 datasheet again but didn\u0027t find any delay timing requirement for the FLL. In general we want to avoid sleep in the trigger callbacks as much as possible without sacrificing audio quality, because the delay here directly increases playback/capture latency. Is there any pop or glitch if the 20ms delay is removed? If not, I think we can remove the delay.",
+      "parentUuid": "d7661134_543fdc3e",
       "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

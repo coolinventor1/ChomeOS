@@ -34,6 +34,24 @@
       "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba9541c_c33f2c2b",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-05-05T13:04:31Z",
+      "side": 0,
+      "message": "I guess I missed that part of the email thread. Your second point is valid, I agree.",
+      "parentUuid": "9ce76463_34de9f07",
+      "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

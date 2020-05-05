@@ -896,7 +896,7 @@
 					};
 
 					target: trip-point@1 {
-						temperature = <80000>;
+						temperature = <75000>;
 						hysteresis = <2000>;
 						type = "passive";
 					};

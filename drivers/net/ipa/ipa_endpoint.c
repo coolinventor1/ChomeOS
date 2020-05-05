@@ -837,6 +837,9 @@ int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb)
 		goto err_trans_free;
 	trans->data = skb;	/* transaction owns skb now */
 
+
+print_hex_dump(KERN_INFO, "=> SEND ", DUMP_PREFIX_OFFSET, 16, 1,
+	       skb->data, skb->len, false);
 	gsi_trans_commit(trans, !netdev_xmit_more());
 
 	return 0;

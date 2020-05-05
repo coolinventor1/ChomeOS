@@ -127,6 +127,8 @@ void ipa_modem_skb_rx(struct net_device *netdev, struct sk_buff *skb)
 		stats->rx_packets++;
 		stats->rx_bytes += skb->len;
 
+print_hex_dump(KERN_INFO, "=> RECV ", DUMP_PREFIX_OFFSET, 16, 1,
+	       skb->data, skb->len, false);
 		(void)netif_receive_skb(skb);
 	} else {
 		stats->rx_dropped++;

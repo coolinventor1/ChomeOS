@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe53092e_8a4d7b8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-05-05T07:01:22Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t make the DT binding list them out starting at 1 instead? That\u0027s been done with other bindings.",
+      "revId": "f80b75dc816e4a2f2479b099f0cb5405b72de932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

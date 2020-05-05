@@ -471,6 +471,10 @@
 	};
 };
 
+&qca_wifi {
+	qcom,ath10k-calibration-variant = "GO_JUNIPER";
+};
+
 &sound {
 	mediatek,headset-codec = <&ts3a227e>;
 };

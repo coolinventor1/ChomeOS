@@ -34,6 +34,11 @@ ap_h1_spi: &spi0 {};
 	};
 };
 
+&sn65dsi86_out {
+	data-lanes = <0 1>;
+	lane-polarities = <1 0>;
+};
+
 /* PINCTRL - board-specific pinctrl */
 
 &tlmm {

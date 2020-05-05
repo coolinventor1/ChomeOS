@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "850ef963_74bee8e4",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-05T08:42:32Z",
+      "side": 1,
+      "message": "_optional",
+      "range": {
+        "startLine": 568,
+        "startChar": 23,
+        "endLine": 568,
+        "endChar": 39
+      },
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e423fb_af851de1",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-05T08:42:32Z",
+      "side": 1,
+      "message": "why? I think it was better off in mtk8250_probe.\n\nAnd maybe use platform_get_resource(pdev, IORESOURCE_IRQ, 1); for consistency?",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "201f8d5e4fadc55f9bfff8bd849eb338671d7b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a5740d8_13b00f02",
         "filename": "drivers/tty/serial/serial_core.c",
         "patchSetId": 2

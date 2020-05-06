@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "aaf30170_74f373a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 42
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-06T01:45:05Z",
+      "side": 1,
+      "message": "[eizan: \u003cadd note here why there are conflicts and how you resolved them.\u003e]",
+      "revId": "73b2b47e678943d1b465e523495366495d5b3c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab5971c9_550764b1",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 42

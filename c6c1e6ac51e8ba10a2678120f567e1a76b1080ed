@@ -22,6 +22,30 @@
       "revId": "c6c1e6ac51e8ba10a2678120f567e1a76b1080ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a86149f_5286814e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-05-06T18:13:10Z",
+      "side": 1,
+      "message": "Ack.\nAt the least, it will alert us something needs to be looked at from the EC side.",
+      "parentUuid": "1cef02f7_adeabebf",
+      "range": {
+        "startLine": 743,
+        "startChar": 2,
+        "endLine": 743,
+        "endChar": 42
+      },
+      "revId": "c6c1e6ac51e8ba10a2678120f567e1a76b1080ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -77,6 +77,26 @@ enum ssusb_uwk_vers {
 	SSUSB_UWK_V3,
 };
 
+static void xhci_mtk_seal_work(struct work_struct *work)
+{
+	struct xhci_hcd_mtk *mtk = container_of(work, struct xhci_hcd_mtk, seal.work);
+	struct usb_hcd *hcd = mtk->hcd;
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+
+	xhci_info(xhci, "spm unseals xHCI controller\n");
+	pm_runtime_resume(mtk->dev);
+}
+
+static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
+{
+	irqreturn_t		rc= IRQ_HANDLED;
+	struct xhci_hcd_mtk *mtk = __hcd;
+
+	schedule_delayed_work(&mtk->seal, 0);
+
+	return rc;
+}
+
 static int xhci_mtk_host_enable(struct xhci_hcd_mtk *mtk)
 {
 	struct mu3c_ippc_regs __iomem *ippc = mtk->ippc_regs;
@@ -442,6 +462,7 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	struct usb_hcd *hcd;
 	int ret = -ENODEV;
 	int irq;
+	int seal_irq;
 
 	if (usb_disabled())
 		return -ENODEV;
@@ -479,13 +500,9 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
-	device_enable_async_suspend(dev);
-
 	ret = xhci_mtk_ldos_enable(mtk);
 	if (ret)
-		goto disable_pm;
+		return ret;
 
 	ret = xhci_mtk_clks_enable(mtk);
 	if (ret)
@@ -494,6 +511,12 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0) {
 		ret = irq;
+		goto disable_clk;
+	}
+
+	seal_irq = platform_get_irq(pdev, 1);
+	if (seal_irq < 0) {
+		ret = seal_irq;
 		goto disable_clk;
 	}
 
@@ -567,6 +590,22 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	if (ret)
 		goto dealloc_usb2_hcd;
 
+	INIT_DELAYED_WORK(&mtk->seal, xhci_mtk_seal_work);
+	snprintf(mtk->seal_descr, sizeof(mtk->seal_descr), "seal%s:usb%d",
+				hcd->driver->description, hcd->self.busnum);
+	ret = request_irq(seal_irq, &xhci_mtk_seal_irq, IRQF_SHARED,
+			mtk->seal_descr, mtk);
+	if (ret != 0) {
+		dev_err(hcd->self.controller,
+				"seal request interrupt %d failed\n",
+				seal_irq);
+		goto dealloc_usb2_hcd;
+	}
+
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+	device_enable_async_suspend(dev);
+
 	return 0;
 
 dealloc_usb2_hcd:
@@ -588,9 +627,6 @@ disable_clk:
 disable_ldos:
 	xhci_mtk_ldos_disable(mtk);
 
-disable_pm:
-	pm_runtime_put_sync(dev);
-	pm_runtime_disable(dev);
 	return ret;
 }
 
@@ -660,8 +696,94 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	return 0;
 }
 
+static int __maybe_unused xhci_mtk_bus_status(struct usb_hcd  *hcd)
+{
+	int ret = 0;
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+	struct xhci_hub *rhub;
+	struct xhci_bus_state *bus_state;
+	int ports;
+	u32	suspended_ports;
+
+	rhub       = &xhci->usb3_rhub;
+	bus_state  = &rhub->bus_state;
+	ports      = rhub->num_ports;
+	suspended_ports  = bus_state->suspended_ports;
+	suspended_ports ^= (BIT(ports) - 1);
+	suspended_ports &= (BIT(ports) - 1);
+	if (suspended_ports) {
+		ret = -EBUSY;
+		xhci_info(xhci, "USB30: suspended_ports(%i) = 0x%08X\n",
+				  ports, suspended_ports);
+		goto ebusy;
+	}
+
+	rhub       = &xhci->usb2_rhub;
+	bus_state  = &rhub->bus_state;
+	ports      = rhub->num_ports;
+	suspended_ports  = bus_state->suspended_ports;
+	suspended_ports ^= (BIT(ports) - 1);
+	suspended_ports &= (BIT(ports) - 1);
+	if (suspended_ports) {
+		ret = -EBUSY;
+		xhci_info(xhci, "USB20: suspended_ports(%i) = 0x%08X\n",
+				  ports, suspended_ports);
+	}
+
+ebusy:
+	return ret;
+}
+
+static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
+{
+	int  ret = 0;
+	bool wakeup = device_may_wakeup(dev);
+	struct usb_hcd  *hcd = dev_get_drvdata(dev);
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+
+	ret = xhci_mtk_bus_status(hcd);
+	if (wakeup && !ret) {
+		ret = xhci_mtk_suspend(dev);
+		xhci_dbg(xhci, "%s: arm seals xHCI controller %i\n", __func__, ret);
+	}
+
+	xhci_info(xhci, "%s: wakeup = %i, ret = %i\n", __func__, wakeup, ret);
+
+	return ret;
+}
+
+static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
+{
+	int  ret = 0;
+	bool wakeup = device_may_wakeup(dev);
+	struct usb_hcd  *hcd = dev_get_drvdata(dev);
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+
+    /*
+        * Maybe need one extra interrupt to process it!!!
+        *  Who to process these module reinitilization after SPM wakeup
+        *  case 1: himself wakeup, therefore xHCI need reinitilizate also.
+        *  case 2: other-wakeup-source wakeup, therefore, xHCI need reinit
+        *  case 3: user active
+        */
+
+	ret = xhci_mtk_bus_status(hcd);
+	if (wakeup && !ret) {
+		ret = xhci_mtk_resume(dev);
+		xhci_dbg(xhci, "%s: arms unseals xHCI controller %i\n", __func__, ret);
+	}
+
+	xhci_info(xhci, "%s: wakeup = %i, ret = %i\n", __func__, wakeup, ret);
+
+	return ret;
+}
+
+
 static const struct dev_pm_ops xhci_mtk_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(xhci_mtk_suspend, xhci_mtk_resume)
+	SET_RUNTIME_PM_OPS(xhci_mtk_runtime_suspend,
+			   xhci_mtk_runtime_resume,
+			   NULL)
 };
 #define DEV_PM_OPS IS_ENABLED(CONFIG_PM) ? &xhci_mtk_pm_ops : NULL
 

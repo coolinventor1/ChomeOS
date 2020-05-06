@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a2efd7b_7fc3470a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-05-06T21:59:10Z",
+      "side": 1,
+      "message": "This is almost guaranteed to mess someone up since I think there are plans to pick this some of the DRM changes here.  See b:155410017.  +a few graphics people to help make a call.\n\nI guess it depends on how important it is getting this panel working right now.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 77
+      },
+      "revId": "053acebae21fd50fca94dc0ac4dbbb09d34105c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

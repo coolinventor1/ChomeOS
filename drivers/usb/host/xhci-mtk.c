@@ -660,8 +660,76 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	return 0;
 }
 
+static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
+{
+	int  ret = 0;
+	bool wakeup = device_may_wakeup(dev);
+
+	if (wakeup)
+		ret = xhci_mtk_suspend(dev);
+
+	return ret;
+}
+
+static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
+{
+	int  ret = 0;
+	bool wakeup = device_may_wakeup(dev);
+
+    /* Todo:
+        * Maybe need one extra interrupt to process it!!!!
+        *  Who to process these module reinitilization after SPM wakeup
+        *  case 1: himself wakeup, therefore xHCI need reinitilizate also.
+        *  case 2: other-wakeup-source wakeup, therefore, xHCI need re-initi
+        *  case 3: user active
+        */
+
+	if (wakeup)
+		ret = xhci_mtk_resume(dev);
+
+	return ret;
+}
+
+static int __maybe_unused xhci_mtk_runtime_idle(struct device *dev)
+{
+	int ret = 0;
+	struct usb_hcd  *hcd = dev_get_drvdata(dev);
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+	struct xhci_hub *rhub;
+	struct xhci_bus_state *bus_state;
+	int ports;
+	u32	suspended_ports;
+
+	rhub       = &xhci->usb3_rhub;
+	bus_state  = &rhub->bus_state;
+	ports      = rhub->num_ports;
+	suspended_ports  = bus_state->suspended_ports;
+	suspended_ports ^= (BIT(ports)-1);
+	suspended_ports &= (BIT(ports)-1);
+	if (suspended_ports) {
+		ret = -EBUSY;
+		goto ebusy;
+	}
+
+	rhub       = &xhci->usb2_rhub;
+	bus_state  = &rhub->bus_state;
+	ports      = rhub->num_ports;
+	suspended_ports  = bus_state->suspended_ports;
+	suspended_ports ^= (BIT(ports)-1);
+	suspended_ports &= (BIT(ports)-1);
+	if (suspended_ports)
+		ret = -EBUSY;
+
+ebusy:
+	return ret;
+}
+
+
 static const struct dev_pm_ops xhci_mtk_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(xhci_mtk_suspend, xhci_mtk_resume)
+	SET_RUNTIME_PM_OPS(xhci_mtk_runtime_suspend,
+			   xhci_mtk_runtime_resume,
+			   xhci_mtk_runtime_idle)
 };
 #define DEV_PM_OPS IS_ENABLED(CONFIG_PM) ? &xhci_mtk_pm_ops : NULL
 

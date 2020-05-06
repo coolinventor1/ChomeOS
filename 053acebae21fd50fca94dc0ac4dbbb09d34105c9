@@ -22,6 +22,30 @@
       "revId": "053acebae21fd50fca94dc0ac4dbbb09d34105c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42559e3b_4113e69b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-05-06T23:22:59Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s super-important, it might have been more useful a few months ago. I saw that this patch finally landed and thought we could as well pull it in since I/we tracked it all this time :)",
+      "parentUuid": "9a2efd7b_7fc3470a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 77
+      },
+      "revId": "053acebae21fd50fca94dc0ac4dbbb09d34105c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

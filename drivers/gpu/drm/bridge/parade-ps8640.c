@@ -91,6 +91,28 @@ static int ps8640_bridge_vdo_control(struct ps8640 *ps_bridge,
 static void ps8640_pre_enable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	int ret;
+
+	ret = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
+					ps_bridge->supplies);
+	if (ret < 0) {
+		DRM_ERROR("cannot enable regulators %d\n", ret);
+		return;
+	}
+
+	ret = ps8640_bridge_vdo_control(ps_bridge, ENABLE);
+	if (ret) {
+		DRM_ERROR("failed to enable VDO: %d\n", ret);
+		goto err_regulators_disable;
+	}
+
+err_regulators_disable:
+	regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
+			       ps_bridge->supplies);
+}
+
+static void ps8640_edid_init(struct ps8640 *ps_bridge)
+{
 	struct i2c_client *client = ps_bridge->page[PAGE2_TOP_CNTL];
 	unsigned long timeout;
 	int ret, status;
@@ -146,12 +168,6 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 					status & ~MCS_EN);
 	if (ret < 0) {
 		DRM_ERROR("failed write PAGE2_MCS_EN: %d\n", ret);
-		goto err_regulators_disable;
-	}
-
-	ret = ps8640_bridge_vdo_control(ps_bridge, ENABLE);
-	if (ret) {
-		DRM_ERROR("failed to enable VDO: %d\n", ret);
 		goto err_regulators_disable;
 	}
 
@@ -312,6 +328,10 @@ static int ps8640_probe(struct i2c_client *client)
 	i2c_set_clientdata(client, ps_bridge);
 
 	drm_bridge_add(&ps_bridge->bridge);
+
+	/* edid init requires panel prepare first */
+	drm_panel_prepare(panel);
+	ps8640_edid_init(ps_bridge);
 
 	return 0;
 }

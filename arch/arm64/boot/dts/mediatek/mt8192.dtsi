@@ -170,6 +170,14 @@
 		};
 	};
 
+	pio: pinctrl@1000b000 {
+		compatible = "mediatek,mt8192-pinctrl";
+		interrupt-controller;
+		#interrupt-cells = <4>;
+		interrupts = <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-parent = <&gic>;
+	};
+
 	pmu-a55 {
 		compatible = "arm,cortex-a55-pmu";
 		interrupt-parent = <&gic>;
@@ -299,7 +307,8 @@
 					     "mediatek,mtk-xhci";
 				reg = <0 0x11200000 0 0x1000>;
 				reg-names = "mac";
-				interrupts = <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH 0>;
+				interrupts-extended = <&gic GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH 0>,
+						      <&pio 211 IRQ_TYPE_LEVEL_LOW 223 0>;
 				clocks = <&clk26m>,
 					 <&clk26m>, <&clk26m>,
 					 <&clk26m>, <&clk26m>;

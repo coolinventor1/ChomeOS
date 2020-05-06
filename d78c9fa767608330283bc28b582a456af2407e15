@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9e4ad7f_23385ecd",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-06T11:18:14Z",
+      "side": 1,
+      "message": "Well, my concern here is that you\u0027re not really supposed to call panel_prepare in _probe (as prepare is supposed to be about starting up the video stream).",
+      "revId": "d78c9fa767608330283bc28b582a456af2407e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

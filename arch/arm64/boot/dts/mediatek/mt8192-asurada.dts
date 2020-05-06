@@ -117,6 +117,23 @@
 
 		gpio = <&pio 127 GPIO_ACTIVE_HIGH>;
 	};
+
+	usb_vbus_5v0: fixedregulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-type = "voltage";
+		regulator-always-on;
+	};
+
+	usb_vbus_3v3: fixedregulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "usb vbus";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
 };
 
 &uart0 {
@@ -642,4 +659,26 @@
 		interrupts = <171 IRQ_TYPE_EDGE_RISING>;
 	};
 
+};
+
+&ssusb {
+	vusb33-supply = <&usb_vbus_3v3>;
+	vbus-supply = <&usb_vbus_5v0>;
+	dr_mode = "host";
+
+	maximum-speed = "high-speed";
+
+	/* TODO: Check all these parameters. */
+	/*usb3-lpm-capable;*/
+
+	/* wakeup-source; */
+	/* mediatek,u3p-dis-msk = <0x1>; */
+
+	/*mediatek,usb3-drd;*/
+
+	enable-manual-drd;
+	/*usb-role-switch;*/
+	/*extcon = <&extcon_usb>;*/
+
+	status = "okay";
 };

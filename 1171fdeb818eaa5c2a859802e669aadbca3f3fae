@@ -16,6 +16,24 @@
       "revId": "1171fdeb818eaa5c2a859802e669aadbca3f3fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac88dae_db6db925",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-06T03:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a376597b_fbac5371",
+      "revId": "1171fdeb818eaa5c2a859802e669aadbca3f3fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -68,6 +68,30 @@
       "revId": "ec9c832695f9b03f7cb341a660a4d3e220dabdf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47d8770_4d395fb0",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1348612
+      },
+      "writtenOn": "2020-05-06T22:11:19Z",
+      "side": 1,
+      "message": "I changed the solution to use printk_ratelimited directly similar to what bt_dbg does to by pass a similar problem, unlike other bt_err/warn methods, bt_dbg doesn\u0027t call pr_* methods, instead it calls printk directly, so for this bt_dbg_ratelimited method I just do the same. I verified on a eve device and it works:\n\n2020-05-06T14:57:08.004293-07:00 WARNING kernel: [  151.965785] bt_dbg_ratelimited: 6499 callbacks suppressed\n2020-05-06T14:57:08.004335-07:00 DEBUG kernel: [  151.965805] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbcd8c0, sk ffff8800711d7800\n2020-05-06T14:57:08.004340-07:00 DEBUG kernel: [  151.965816] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbce100, sk ffff880433f05c00\n2020-05-06T14:57:08.004344-07:00 DEBUG kernel: [  151.965822] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbce3c0, sk ffff880433f05800\n2020-05-06T14:57:08.004349-07:00 DEBUG kernel: [  151.965829] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbce940, sk ffff880433f06800\n2020-05-06T14:57:08.004353-07:00 DEBUG kernel: [  151.965835] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbcec00, sk ffff88043ba3bc00\n2020-05-06T14:57:08.004357-07:00 DEBUG kernel: [  151.965841] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbceec0, sk ffff880446350800\n2020-05-06T14:57:08.004360-07:00 DEBUG kernel: [  151.965847] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88040bbcf180, sk ffff880437818000\n2020-05-06T14:57:08.004364-07:00 DEBUG kernel: [  151.965853] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88042f158840, sk ffff88045ea00800\n2020-05-06T14:57:08.004367-07:00 DEBUG kernel: [  151.965859] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff88045cfca100, sk ffff880433eed800\n2020-05-06T14:57:08.004370-07:00 DEBUG kernel: [  151.965865] Bluetooth: af_bluetooth.c:bt_sock_poll() sock ffff880414d14b00, sk ffff8803f7239400\n2020-05-06T14:57:08.004373-07:00 DEBUG kernel: [  151.966020] Bluetooth: hci_sock.c:hci_sock_sendmsg() sock ffff88040bbcd340 sk ffff8800711d5400",
+      "parentUuid": "553d0f89_86f9099d",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 21
+      },
+      "revId": "ec9c832695f9b03f7cb341a660a4d3e220dabdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

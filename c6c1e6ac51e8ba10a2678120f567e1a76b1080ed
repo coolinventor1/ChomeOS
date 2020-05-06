@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cef02f7_adeabebf",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-06T07:09:03Z",
+      "side": 1,
+      "message": "Perhaps a warning if there is a failure here? I guess there is not much else we can do.",
+      "range": {
+        "startLine": 743,
+        "startChar": 2,
+        "endLine": 743,
+        "endChar": 42
+      },
+      "revId": "c6c1e6ac51e8ba10a2678120f567e1a76b1080ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

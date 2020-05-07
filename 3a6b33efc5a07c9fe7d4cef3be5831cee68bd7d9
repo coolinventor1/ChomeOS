@@ -70,6 +70,30 @@
       "revId": "3a6b33efc5a07c9fe7d4cef3be5831cee68bd7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6175287_bc13c806",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-05-07T23:26:27Z",
+      "side": 1,
+      "message": "Ah, I see what you\u0027re saying.  We actually query the panel and ask how many lanes it supports.  ...but you\u0027re right, if you plugged a 4-lane capable panel into trogdor things would break.  OK, I can move it there whenever we\u0027re ready to submit.",
+      "parentUuid": "b4457afc_9f0081ee",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "3a6b33efc5a07c9fe7d4cef3be5831cee68bd7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

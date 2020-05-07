@@ -473,6 +473,7 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	u32 horizontal_backporch_byte;
 	u32 horizontal_frontporch_byte;
 	u32 dsi_tmp_buf_bpp, data_phy_cycles;
+	int hbp_byte = 0;
 	struct mtk_phy_timing *timing = &dsi->phy_timing;
 
 	struct videomode *vm = &dsi->vm;
@@ -525,21 +526,51 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	} else {
 		if ((vm->hfront_porch + vm->hback_porch) * dsi_tmp_buf_bpp >
 		    data_phy_cycles * dsi->lanes + 12) {
+			printk(KERN_INFO "%s: meet with calculated condition\n",
+				__func__);
 			horizontal_frontporch_byte =
 				vm->hfront_porch * dsi_tmp_buf_bpp -
 				(data_phy_cycles * dsi->lanes + 12) *
 				vm->hfront_porch /
 				(vm->hfront_porch + vm->hback_porch);
-			horizontal_backporch_byte = horizontal_backporch_byte -
+			printk(KERN_INFO "%s: before cal, hbp_byte=%d\n",
+				__func__, horizontal_backporch_byte);
+			printk(KERN_INFO "%s: data_phy_cycles(%d) "
+				"* dsi->lanes(%d) + 12 = %d\n", __func__,
+				data_phy_cycles, dsi->lanes,
+				data_phy_cycles * dsi->lanes + 12);
+			printk(KERN_INFO "%s: hback_porch=%d, "
+				"hfront_porch=%d\n", __func__,
+				vm->hback_porch, vm->hfront_porch);
+			printk(KERN_INFO "%s: %d\n", __func__,
+				(data_phy_cycles * dsi->lanes + 12) * \
+				vm->hback_porch / (vm->hfront_porch + \
+				vm->hback_porch));
+			horizontal_backporch_byte = \
+			hbp_byte = horizontal_backporch_byte -
 				(data_phy_cycles * dsi->lanes + 12) *
 				vm->hback_porch /
 				(vm->hfront_porch + vm->hback_porch);
+			printk(KERN_INFO "%s: calculated unsigned hbp_byte="
+				"0x%x, signed hbp_byte=%d\n", __func__,
+				horizontal_backporch_byte, hbp_byte);
+
+			if(hbp_byte < 0) {
+				printk(KERN_INFO "%s: hbp_byte is negative, "
+				"before adjust: hfp_byte=%d, hbp_byte=%d\n",
+				__func__, horizontal_frontporch_byte, hbp_byte);
+				horizontal_frontporch_byte -= (8 - hbp_byte);
+				horizontal_backporch_byte = 8;
+			}
 		} else {
 			DRM_WARN("HFP less than d-phy, FPS will under 60Hz\n");
 			horizontal_frontporch_byte = vm->hfront_porch *
 						     dsi_tmp_buf_bpp;
 		}
 	}
+	printk(KERN_INFO "%s: final hsync_active_byte=%d, hbp_byte=%d, "
+		"hfp_byte=%d\n", __func__, horizontal_sync_active_byte,
+		horizontal_backporch_byte, horizontal_frontporch_byte);
 
 	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
 	writel(horizontal_backporch_byte, dsi->regs + DSI_HBP_WC);

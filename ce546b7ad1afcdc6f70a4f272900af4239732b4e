@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "5b51dab3_ebe23342",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-07T20:54:56Z",
+      "side": 1,
+      "message": "The documentation [1] doesn\u0027t seem to be explicit about this, but I\u0027d say that the CCF propagation is a Linux thing and DT shouldn\u0027t be aware of this.\n\nThat said, if there is no reason to expose the parent clock to the drivers, it shouldn\u0027t be mentioned in the vcodec binding documentation. This reminds me that this series is missing an update to the latter. Irui, would you be able to fix that? :)\n\n[1] https://elixir.bootlin.com/linux/latest/source/Documentation/devicetree/bindings/clock/clock-bindings.txt",
+      "parentUuid": "9cc77f88_505cd9e3",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 43
+      },
+      "revId": "ce546b7ad1afcdc6f70a4f272900af4239732b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a365ff0_9543ce62",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 3

@@ -166,28 +166,37 @@ static int psp_v10_0_ring_create(struct psp_context *psp,
 	unsigned int psp_ring_reg = 0;
 	struct psp_ring *ring = &psp->km_ring;
 	struct amdgpu_device *adev = psp->adev;
+	uint32_t c2pmsg81 = 0;
 
+	c2pmsg81 = RREG32_SOC15(MP0, 0, mmMP0_SMN_C2PMSG_81);
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	/* Write low address of the ring to C2PMSG_69 */
 	psp_ring_reg = lower_32_bits(ring->ring_mem_mc_addr);
 	WREG32_SOC15(MP0, 0, mmMP0_SMN_C2PMSG_69, psp_ring_reg);
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	/* Write high address of the ring to C2PMSG_70 */
 	psp_ring_reg = upper_32_bits(ring->ring_mem_mc_addr);
 	WREG32_SOC15(MP0, 0, mmMP0_SMN_C2PMSG_70, psp_ring_reg);
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	/* Write size of ring to C2PMSG_71 */
 	psp_ring_reg = ring->ring_size;
 	WREG32_SOC15(MP0, 0, mmMP0_SMN_C2PMSG_71, psp_ring_reg);
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	/* Write the ring initialization command to C2PMSG_64 */
 	psp_ring_reg = ring_type;
 	psp_ring_reg = psp_ring_reg << 16;
 	WREG32_SOC15(MP0, 0, mmMP0_SMN_C2PMSG_64, psp_ring_reg);
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 
 	/* There might be handshake issue with hardware which needs delay */
 	mdelay(20);
 
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	/* Wait for response flag (bit 31) in C2PMSG_64 */
 	ret = psp_wait_for(psp, SOC15_REG_OFFSET(MP0, 0, mmMP0_SMN_C2PMSG_64),
 			   0x80000000, 0x8000FFFF, false);
 
+	printk(KERN_CRIT"mmMP0_SMN_C2PMSG_81 = 0x%X @ %d\n",c2pmsg81,__LINE__);
 	return ret;
 }
 

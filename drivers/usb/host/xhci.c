@@ -2782,9 +2782,9 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 	    xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
 		if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK))
 			xhci_free_host_resources(xhci, ctrl_ctx);
-		spin_unlock_irqrestore(&xhci->lock, flags);
-		xhci_warn(xhci, "Not enough bandwidth\n");
-		return -ENOMEM;
+		//spin_unlock_irqrestore(&xhci->lock, flags);
+		xhci_warn(xhci, "Not enough bandwidth IGNORING\n");
+		//return -ENOMEM;
 	}
 
 	slot_ctx = xhci_get_slot_ctx(xhci, command->in_ctx);

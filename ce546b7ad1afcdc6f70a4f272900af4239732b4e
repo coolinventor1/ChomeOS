@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0f800116_cf0af6f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-07T15:54:37Z",
+      "side": 1,
+      "message": "Should be `arm64: dts: mt8173:`\n\nAlso, tag with `CHROMIUM:`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "ce546b7ad1afcdc6f70a4f272900af4239732b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc7751c_b00a81d6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +59,52 @@
       "writtenOn": "2020-05-07T14:36:05Z",
       "side": 1,
       "message": "Please explain why. For example:\n\nThere are two separate hardware encoder blocks inside MT8173. Split the current mtk-vcodec-enc node to match the hardware architecture.",
+      "revId": "ce546b7ad1afcdc6f70a4f272900af4239732b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca1bc43_86de7c9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-07T15:54:37Z",
+      "side": 1,
+      "message": "needs a BUG\u003d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "ce546b7ad1afcdc6f70a4f272900af4239732b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc77f88_505cd9e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-07T15:54:37Z",
+      "side": 1,
+      "message": "@tfiga -\u003e do we really need both of these clocks here?\n\nShouldn\u0027t \"venc_sel\" be sufficient, as that is the actual clock driving the block.  The \"_src\" clk is actually the parent clock of venc_sel.  So won\u0027t it be selected and enabled automatically via the \"assigned-clock-parents\" mechanism and CCF propagation?",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 43
+      },
       "revId": "ce546b7ad1afcdc6f70a4f272900af4239732b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -6,6 +6,8 @@
  * Author: Bard Liao <bardliao@realtek.com>
  */
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -825,6 +827,16 @@ static void rt5682_reset(struct rt5682_priv *rt5682)
 	if (!rt5682->is_sdw)
 		regmap_write(rt5682->regmap, RT5682_I2C_MODE, 1);
 }
+
+static void rt5682_hack(struct rt5682_priv *rt5682)
+{
+	printk(KERN_ERR "@@ rt5682_hack\n");
+	regmap_write(rt5682->regmap, 0x00c0, 0x4160);//#rng00C0 #rv4160 #rd0//IRQ_pinshare
+	regmap_write(rt5682->regmap, 0x0064, 0x0008);//#rng0064 #rv0008 #rd0//Power Management for Analog(JD)
+	regmap_write(rt5682->regmap, 0x009F, 0xd000);//#rng009F #rvD000 #rd0//IRQ_JD_debounce
+	regmap_write(rt5682->regmap, 0x00b7, 0x8000);//#rng00B7 #rv8000 #rd0//JD inv /IRQ
+}
+
 /**
  * rt5682_sel_asrc_clk_src - select ASRC clock source for a set of filters
  * @component: SoC audio component device.
@@ -1103,6 +1115,9 @@ static void rt5682_jack_detect_handler(struct work_struct *work)
 		container_of(work, struct rt5682_priv, jack_detect_work.work);
 	int val, btn_type;
 
+
+	printk(KERN_ERR "@@ rt5682_jack_detect_handler\n");
+
 	while (!rt5682->component)
 		usleep_range(10000, 15000);
 
@@ -1113,13 +1128,16 @@ static void rt5682_jack_detect_handler(struct work_struct *work)
 
 	val = snd_soc_component_read32(rt5682->component, RT5682_AJD1_CTRL)
 		& RT5682_JDH_RS_MASK;
+	printk(KERN_ERR "@@ val = 0x%x\n", val);
 	if (!val) {
 		/* jack in */
 		if (rt5682->jack_type == 0) {
+			printk(KERN_ERR "@@ jack was out\n");
 			/* jack was out, report jack type */
 			rt5682->jack_type =
 				rt5682_headset_detect(rt5682->component, 1);
 		} else {
+			printk(KERN_ERR "@@ jack already in\n");
 			/* jack is already in, report button event */
 			rt5682->jack_type = SND_JACK_HEADSET;
 			btn_type = rt5682_button_detect(rt5682->component);
@@ -1162,6 +1180,7 @@ static void rt5682_jack_detect_handler(struct work_struct *work)
 			}
 		}
 	} else {
+		printk(KERN_ERR "@@ with val, jack out\n");
 		/* jack out */
 		rt5682->jack_type = rt5682_headset_detect(rt5682->component, 0);
 	}
@@ -3210,6 +3229,11 @@ static int rt5682_i2c_probe(struct i2c_client *i2c,
 			dev_err(&i2c->dev, "Failed to reguest IRQ: %d\n", ret);
 
 	}
+
+	// Hack setting registers for IRQ.
+	// Not using hack
+	if (0)
+		rt5682_hack(rt5682);
 
 	return devm_snd_soc_register_component(&i2c->dev,
 					&soc_component_dev_rt5682,

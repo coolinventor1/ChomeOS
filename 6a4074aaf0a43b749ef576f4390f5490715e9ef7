@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "012c4236_59b836e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-07T01:27:34Z",
+      "side": 1,
+      "message": "nit: Can you be a bit more specific about what device you tested on here, and with which kernel.  In this case, something like \"hana with hana-kernelnext (chromeos-4.19) kernel\" is sufficient.\n\nThe take-away here is this CL will be seen by lots of people working on many different projects, so we want to make it easier for them to scope this TEST item at a glance.\n\nAlso, in this case, I think the orignal CHROMIUM version of the patch actually had a more detailed TEST which is relevant here:\n\nTEST\u003dvideo_decode_accelerator_test doesn\u0027t hang on STREAMON",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "6a4074aaf0a43b749ef576f4390f5490715e9ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

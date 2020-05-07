@@ -34,6 +34,24 @@
       "revId": "f80b75dc816e4a2f2479b099f0cb5405b72de932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934a830b_a246ea93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-05-07T01:15:06Z",
+      "side": 1,
+      "message": "\u003e Do you think I should spin the patch series at this point for it?\n\nYeah! If the datasheet talks about gpios starting at 1 then it seems like we should do that in the binding too.\n\nCheck out PM8XXX_GPIO_PHYSICAL_OFFSET in drivers/pinctrl/qcom/pinctrl-ssbi-gpio.c for an example. The binding says 1 but then it\u0027s translated to 0 in the driver.",
+      "parentUuid": "a2844616_dace4564",
+      "revId": "f80b75dc816e4a2f2479b099f0cb5405b72de932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

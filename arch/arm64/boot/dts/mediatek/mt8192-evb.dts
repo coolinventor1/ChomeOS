@@ -40,6 +40,24 @@
 			 <&infracfg CLK_INFRA_SSPM>,
 			 <&infracfg CLK_INFRA_MCUPM>;
 	};
+
+        mmc_fixed_3v3: regulator@0 {
+                compatible = "regulator-fixed";
+                regulator-name = "mmc_power";
+                regulator-min-microvolt = <3300000>;
+                regulator-max-microvolt = <3300000>;
+                enable-active-high;
+                regulator-always-on;
+        };
+
+        mmc_fixed_1v8_io: regulator@1 {
+                compatible = "regulator-fixed";
+                regulator-name = "mmc_io";
+                regulator-min-microvolt = <1800000>;
+                regulator-max-microvolt = <1800000>;
+                enable-active-high;
+                regulator-always-on;
+        };
 };
 
 &dpi0 {
@@ -151,6 +169,7 @@
 &uart0 {
 	status = "okay";
 };
+
 &i2c0 {
 	status = "okay";
 	clock-frequency = <100000>;
@@ -179,4 +198,16 @@
 &i2c5 {
 	status = "okay";
 	clock-frequency = <100000>;
+};
+
+&mmc0 {
+        status = "okay";
+        bus-width = <8>;
+        max-frequency = <1000000>;
+        cap-mmc-highspeed;
+        no-sdio;
+        no-sd;
+        vmmc-supply = <&mmc_fixed_3v3>;
+        vqmmc-supply = <&mmc_fixed_1v8_io>;
+        non-removable;
 };

@@ -16,6 +16,24 @@
       "revId": "f80b75dc816e4a2f2479b099f0cb5405b72de932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2844616_dace4564",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-05-07T00:07:49Z",
+      "side": 1,
+      "message": "Do you think I should spin the patch series at this point for it?  I don\u0027t know how important this is.  It\u0027s slightly confusing to specify 0 instead of 1, but in general it feels like the GPIO subsystem really expects things to start at 0 and it feels like a little bit of a hack to just pretend that I have 5 GPIOs and disallow doing anything with GPIO 0.  ...or is there a nicer way to do this?",
+      "parentUuid": "fe53092e_8a4d7b8d",
+      "revId": "f80b75dc816e4a2f2479b099f0cb5405b72de932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

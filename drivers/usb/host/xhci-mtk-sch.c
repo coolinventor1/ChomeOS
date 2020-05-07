@@ -639,12 +639,12 @@ int xhci_mtk_add_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 
 	ret = check_sch_bw(udev, sch_bw, sch_ep);
 	if (ret) {
-		xhci_err(xhci, "Not enough bandwidth!\n");
-		if (is_fs_or_ls(udev->speed))
-			drop_tt(udev);
+		xhci_err(xhci, "Not enough bandwidth! IGNORING\n");
+//		if (is_fs_or_ls(udev->speed))
+//			drop_tt(udev);
 
-		kfree(sch_ep);
-		return -ENOSPC;
+//		kfree(sch_ep);
+//		return -ENOSPC;
 	}
 
 	list_add_tail(&sch_ep->endpoint, &sch_bw->bw_ep_list);

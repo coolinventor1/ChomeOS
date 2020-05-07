@@ -12,6 +12,7 @@
 #include <dt-bindings/pinctrl/mt6873-pinfunc.h>
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/power/mt8192-power.h>
+#include <dt-bindings/reset-controller/mt8192-resets.h>
 
 / {
 	compatible = "mediatek,mt6873";
@@ -258,6 +259,7 @@
 			compatible = "mediatek,mt8192-infracfg", "syscon";
 			reg = <0 0x10001000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		pericfg: pericfg@10003000 {

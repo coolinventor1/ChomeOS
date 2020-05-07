@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "1ec43d75_3686368a",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-05-07T16:09:29Z",
+      "side": 1,
+      "message": "I just checked. There is no much difference without this msleep().\n\nThough in both cases there are some minor \"crack\" probably due non-zero while stoping the steam. Not sure if this should be handled by the codec or Cras but just for record there is still some room to play in this spot.\nI really want to close this CL and if we want tu pursuit this zero cros issue (which was present even with msleep()) I propose to open new bug (need to check how well other platforms/codecs are behaving in this respect).\n\nI will remove the msleep() in next version and upstream that as well.",
+      "parentUuid": "07a20e00_18a9985c",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2317d60d_1d1c6331",
         "filename": "sound/soc/intel/boards/skl_nau88l25_ssm4567.c",
         "patchSetId": 2

@@ -22,6 +22,30 @@
       "revId": "3a6b33efc5a07c9fe7d4cef3be5831cee68bd7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2a0949_9f5462fc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-05-07T00:08:29Z",
+      "side": 1,
+      "message": "We can, but why?  The default is to be identity mapped and that\u0027s what we want for trogdor.  Only reason I have to add it here is that you\u0027re not supposed to specify lane-polarities without data-lanes.",
+      "parentUuid": "850f3b06_59756797",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "3a6b33efc5a07c9fe7d4cef3be5831cee68bd7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

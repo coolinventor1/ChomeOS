@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "fd6d895b_3c8f01bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-08T11:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6656a743_52fe35b6",
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f2b123f_963d59e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 4
@@ -105,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "d3dc5ed5_09b8914d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-08T11:39:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2b123f_963d59e1",
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c76cfd7f_7516ba11",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 4
@@ -116,6 +152,30 @@
       "writtenOn": "2020-05-08T10:52:53Z",
       "side": 1,
       "message": "mt8183 only support avc enc. then, it should be \"mediatek, mt8183-vcodec-avc-enc\"?\n\nBTW, is \"mediatek, mt8183-avc-enc\" OK? then it can be finished in one line.",
+      "range": {
+        "startLine": 429,
+        "startChar": 26,
+        "endLine": 429,
+        "endChar": 43
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca2e3bf_cc74a0cf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-08T11:39:48Z",
+      "side": 1,
+      "message": "I think we can fix mt8183 in another CL? This CL is for separating mt8173.",
+      "parentUuid": "c76cfd7f_7516ba11",
       "range": {
         "startLine": 429,
         "startChar": 26,

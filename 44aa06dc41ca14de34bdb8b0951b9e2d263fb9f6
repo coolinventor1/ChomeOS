@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d857fa20_c76725d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-08T12:15:25Z",
+      "side": 1,
+      "message": "\"separate mtk-vcodec-enc node\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eedadcb8_49a80836",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

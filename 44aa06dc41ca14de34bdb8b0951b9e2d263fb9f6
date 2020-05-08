@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eedadcb8_49a80836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "which issue?",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a6a38f_ebf754d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "what is this?",
+      "range": {
+        "startLine": 14,
+        "startChar": 39,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016e09f1_1ccd6883",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "this patch don\u0027t instead it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6656a743_52fe35b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "How about:\n\nMTK H264 Encoder(VENC_SYS) and VP8 Encoder(VENC_LT_SYS) are two independent hardware instance. they have their owner interrupt, register mapping, and there special clocks.\n\nThis patch seperate the two enc. this is a preparing patch for adding device_link between the larbs and venc-device. It\u0027s mainly for fixing the problem:\nhttp://lists.infradead.org/pipermail/linux-mediatek/2019-September/023219.html",
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2b123f_963d59e1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "Don\u0027t forget to change the binding.",
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76cfd7f_7516ba11",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-05-08T10:52:53Z",
+      "side": 1,
+      "message": "mt8183 only support avc enc. then, it should be \"mediatek, mt8183-vcodec-avc-enc\"?\n\nBTW, is \"mediatek, mt8183-avc-enc\" OK? then it can be finished in one line.",
+      "range": {
+        "startLine": 429,
+        "startChar": 26,
+        "endLine": 429,
+        "endChar": 43
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

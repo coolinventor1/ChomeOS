@@ -208,6 +208,30 @@
       "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f70b1b8_7829ab65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-08T13:05:19Z",
+      "side": 1,
+      "message": "DT is subject to backwards compatibility. One can\u0027t just remove support for one compatible string without appropriate measures. So I wouldn\u0027t recommend changing the compatible string for 8183 if just for cosmetic reasons.",
+      "parentUuid": "aca2e3bf_cc74a0cf",
+      "range": {
+        "startLine": 429,
+        "startChar": 26,
+        "endLine": 429,
+        "endChar": 43
+      },
+      "revId": "44aa06dc41ca14de34bdb8b0951b9e2d263fb9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6aa53998_04be00b7",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-05-10T20:34:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d8c955d_5fb9117b",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63669d2a_de835d50",
         "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
         "patchSetId": 2
@@ -123,6 +141,24 @@
       "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d95f23_4825bbf4",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-05-10T20:34:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ec43d75_3686368a",
+      "revId": "f60f3424d05ae6642b5a5b8b6a3c9972f306284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

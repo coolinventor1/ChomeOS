@@ -326,8 +326,18 @@ drm_setclientcap(struct drm_device *dev, void *data, struct drm_file *file_priv)
 		break;
 	case DRM_CLIENT_CAP_ATOMIC:
 		if (!drm_core_check_feature(dev, DRIVER_ATOMIC))
+<<<<<<< HEAD   (3b1bc3 UPSTREAM: ASoC: SOF: Fix memory leak in sof_dfsentry_write)
 			return -EOPNOTSUPP;
 		if (req->value > 1)
+=======
+			return -EINVAL;
+		/* The modesetting DDX has a totally broken idea of atomic. */
+		if (current->comm[0] == 'X' && req->value == 1) {
+			pr_info("broken atomic modeset userspace detected, disabling atomic\n");
+			return -EOPNOTSUPP;
+		}
+		if (req->value > 2)
+>>>>>>> BRANCH (033c4e Linux 4.19.122)
 			return -EINVAL;
 		file_priv->atomic = req->value;
 		file_priv->universal_planes = req->value;

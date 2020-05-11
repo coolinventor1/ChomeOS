@@ -51,6 +51,9 @@ void mtk_gamma_set(struct mtk_ddp_comp *comp, struct drm_crtc_state *state,
 	u32 lut_base;
 	u32 word;
 
+	pr_info("comp %d, skip gamma setting\n", comp->id);
+	return;
+
 	if (state->gamma_lut) {
 		reg = readl(comp->regs + DISP_GAMMA_CFG);
 		reg = reg | GAMMA_LUT_EN;

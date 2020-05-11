@@ -1237,8 +1237,13 @@ static void sdhci_set_power_reg(struct sdhci_host *host, unsigned char mode,
 		sdhci_writeb(host, 0, SDHCI_POWER_CONTROL);
 }
 
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
 void sdhci_set_power_noreg(struct sdhci_host *host, unsigned char mode,
 			   unsigned short vdd)
+=======
+void sdhci_set_power(struct sdhci_host *host, unsigned char mode,
+		     unsigned short vdd)
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 {
 	u8 pwr = 0;
 
@@ -1302,6 +1307,7 @@ void sdhci_set_power_noreg(struct sdhci_host *host, unsigned char mode,
 			mdelay(10);
 	}
 }
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
 EXPORT_SYMBOL_GPL(sdhci_set_power_noreg);
 
 void sdhci_set_power(struct sdhci_host *host, unsigned char mode,
@@ -1313,6 +1319,22 @@ void sdhci_set_power(struct sdhci_host *host, unsigned char mode,
 		sdhci_set_power_reg(host, mode, vdd);
 }
 EXPORT_SYMBOL_GPL(sdhci_set_power);
+=======
+EXPORT_SYMBOL_GPL(sdhci_set_power);
+
+static void __sdhci_set_power(struct sdhci_host *host, unsigned char mode,
+			      unsigned short vdd)
+{
+	struct mmc_host *mmc = host->mmc;
+
+	if (host->ops->set_power)
+		host->ops->set_power(host, mode, vdd);
+	else if (!IS_ERR(mmc->supply.vmmc))
+		sdhci_set_power_reg(host, mode, vdd);
+	else
+		sdhci_set_power(host, mode, vdd);
+}
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 
 /*****************************************************************************\
  *                                                                           *
@@ -1461,10 +1483,14 @@ static void sdhci_do_set_ios(struct sdhci_host *host, struct mmc_ios *ios)
 		}
 	}
 
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
 	if (host->ops->set_power)
 		host->ops->set_power(host, ios->power_mode, ios->vdd);
 	else
 		sdhci_set_power(host, ios->power_mode, ios->vdd);
+=======
+	__sdhci_set_power(host, ios->power_mode, ios->vdd);
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 
 	if (host->ops->platform_send_init_74_clocks)
 		host->ops->platform_send_init_74_clocks(host, ios->power_mode);

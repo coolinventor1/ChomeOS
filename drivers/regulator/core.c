@@ -1156,6 +1156,7 @@ static int set_machine_constraints(struct regulator_dev *rdev,
 		if (ret < 0) {
 			rdev_err(rdev, "failed to set over current protection\n");
 			return ret;
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
 		}
 	}
 
@@ -1167,6 +1168,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
 		if (ret < 0) {
 			rdev_err(rdev, "failed to set active discharge\n");
 			return ret;
+=======
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 		}
 	}
 
@@ -4025,6 +4028,11 @@ regulator_register(const struct regulator_desc *regulator_desc,
 unset_supplies:
 	unset_regulator_supplies(rdev);
 	regulator_ena_gpio_free(rdev);
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
+=======
+
+wash:
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 	device_unregister(&rdev->dev);
 	/* device core frees rdev */
 	goto out;

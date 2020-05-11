@@ -313,7 +313,11 @@ static void pxav3_set_power(struct sdhci_host *host, unsigned char mode,
 	struct mmc_host *mmc = host->mmc;
 	u8 pwr = host->pwr;
 
+<<<<<<< HEAD   (5dd8ef UPSTREAM: ACPI / property: Fix acpi_graph_get_remote_endpoin)
 	sdhci_set_power_noreg(host, mode, vdd);
+=======
+	sdhci_set_power(host, mode, vdd);
+>>>>>>> BRANCH (65ba93 CHROMIUM: Revert "net: ipv6: Fix processing of RAs in presen)
 
 	if (host->pwr == pwr)
 		return;

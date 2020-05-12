@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44034471_df156593",
+        "filename": "arch/x86/entry/vdso/vclock_gettime.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1374661
+      },
+      "writtenOn": "2020-05-12T15:54:58Z",
+      "side": 1,
+      "message": "was this hunk intentional?",
+      "revId": "c8bc45fa6dc21aa32f67f88577de999ae4875d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

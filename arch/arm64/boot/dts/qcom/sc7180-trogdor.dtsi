@@ -611,6 +611,12 @@ edp_brij_i2c: &i2c2 {
 	};
 };
 
+&msm_dp {
+	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
+	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+};
+
+
 ap_sar_sensor_i2c: &i2c5 {
 	status = "okay";
 	clock-frequency = <400000>;

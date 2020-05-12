@@ -1105,6 +1105,16 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 	struct device *dev = pcie->dev;
 	int err;
 
+	dev_info(dev, "%s %d HACK SPM registers\n", __func__, port->slot);
+	{
+		void __iomem *spm = devm_ioremap(dev, 0x10006000, 0x1000);
+		int val;
+		val = readl(spm + 0xcc);
+		dev_info(dev, "%s val=%08x\n", __func__, val);
+		writel(0x0f800000 | val, spm + 0xcc);
+		dev_info(dev, "%s val=%08x\n", __func__, readl(spm + 0xcc));
+	}
+
 	err = clk_prepare_enable(port->mainpll_ck);
 	if (err) {
 		dev_err(dev, "failed to enable mainpll_ck clock\n");

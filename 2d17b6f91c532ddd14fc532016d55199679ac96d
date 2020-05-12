@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecb1d599_6faa44c5",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-12T06:21:30Z",
+      "side": 1,
+      "message": "```\nif (PTR_ERR(mt-\u003esvs_pll) !\u003d -EPROBE_DEFER)\n    pr_err(\"Failed to get SVS PLL clock\\n\");\nreturn PTR_ERR(mt-\u003esvs_pll);\n```",
+      "parentUuid": "5d7f2432_5250628e",
+      "range": {
+        "startLine": 1768,
+        "startChar": 9,
+        "endLine": 1768,
+        "endChar": 12
+      },
+      "revId": "2d17b6f91c532ddd14fc532016d55199679ac96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b91d40e_55169748",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 1

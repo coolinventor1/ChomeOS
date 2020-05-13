@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff3e529e_78a4922d",
+        "filename": "drivers/gpu/arm/valhall/gpu/mali_kbase_gpu_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-13T11:59:54Z",
+      "side": 1,
+      "message": "Super dirty hack....",
+      "revId": "24191ec524c7fd6c9cb25806c5832f9f46f7cdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

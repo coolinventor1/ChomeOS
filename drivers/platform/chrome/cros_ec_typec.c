@@ -373,7 +373,9 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 	if (ret < 0)
 		return ret;
 
-	if (resp.version_mask & EC_VER_MASK(1))
+	if (resp.version_mask & EC_VER_MASK(2))
+		typec->cmd_ver = 2;
+	else if (resp.version_mask & EC_VER_MASK(1))
 		typec->cmd_ver = 1;
 	else
 		typec->cmd_ver = 0;

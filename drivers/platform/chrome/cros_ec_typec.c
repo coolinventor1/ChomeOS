@@ -350,11 +350,11 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	dev_dbg(typec->dev, "Polarity %d: 0x%hhx\n", port_num, resp.polarity);
 	dev_dbg(typec->dev, "State %d: %s\n", port_num, resp.state);
 
-	if (typec->cmd_ver == 1)
-		cros_typec_set_port_params_v1(typec, port_num, &resp);
-	else
+	if (typec->cmd_ver == 0)
 		cros_typec_set_port_params_v0(typec, port_num,
 			(struct ec_response_usb_pd_control *) &resp);
+	else
+		cros_typec_set_port_params_v1(typec, port_num, &resp);
 
 	return 0;
 }
@@ -373,7 +373,9 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 	if (ret < 0)
 		return ret;
 
-	if (resp.version_mask & EC_VER_MASK(1))
+	if (resp.version_mask & EC_VER_MASK(2))
+		typec->cmd_ver = 2;
+	else if (resp.version_mask & EC_VER_MASK(1))
 		typec->cmd_ver = 1;
 	else
 		typec->cmd_ver = 0;

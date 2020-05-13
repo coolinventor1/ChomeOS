@@ -73,7 +73,7 @@
 
 #if defined(CONFIG_PM_RUNTIME) || \
 	(defined(CONFIG_PM) && LINUX_VERSION_CODE >= KERNEL_VERSION(3, 19, 0))
-#define KBASE_PM_RUNTIME 1
+//#define KBASE_PM_RUNTIME 1
 #endif
 
 /** Enable SW tracing when set */

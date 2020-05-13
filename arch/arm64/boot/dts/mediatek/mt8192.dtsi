@@ -469,11 +469,55 @@
 			status = "disabled";
 		};
 
+		mali@13000000 {
+			compatible = "mediatek,mali", "arm,mali-valhall","arm,mali-bifrost";
+			reg = <0 0x13000000 0 0x4000>;
+			interrupts =
+				<GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 364 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 365 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 366 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 367 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names =
+				"GPU",
+	                        "MMU",
+	                        "JOB",
+	                        "EVENT",
+				"PWR";
+
+			clocks =
+				<&mfgcfg CLK_MFG_BG3D>,
+				<&topckgen CLK_TOP_MFG_PLL_SEL>,
+				<&apmixedsys CLK_APMIXED_MFGPLL>, /* Check, was &topckgen TOP_MFGPLL_CK */
+				<&topckgen CLK_TOP_MFG_REF_SEL>;
+			/* I think those are actually power domains, not clocks:
+				<&scpsys SCP_SYS_MFG0>,
+				<&scpsys SCP_SYS_MFG1>,
+				<&scpsys SCP_SYS_MFG2>,
+				<&scpsys SCP_SYS_MFG3>,
+				<&scpsys SCP_SYS_MFG4>,
+				<&scpsys SCP_SYS_MFG5>,
+				<&scpsys SCP_SYS_MFG6>;*/
+			clock-names =
+				"subsys_bg3d",
+				"clk_mux",              /* switch main/sub */
+				"clk_main_parent",      /* main pll freq */
+				"clk_sub_parent";       /* default 218.4 MHz */
+#if 0
+				"mtcmos_mfg0",          /* ASYNC */
+				"mtcmos_mfg1",          /* MFG_TOP */
+				"mtcmos_mfg2",          /* Shader Stack0 */
+				"mtcmos_mfg3",          /* Shader Stack2 tile 0 */
+				"mtcmos_mfg4",          /* Shader Stack2 tile 1 */
+				"mtcmos_mfg5",          /* Shader Stack4 */
+				"mtcmos_mfg6";          /* Shader Stack6 */
+#endif
+		};
+
 		mfgcfg: mfgcfg@13fbf000 {
 			compatible = "mediatek,mt8192-mfgcfg", "syscon";
 			reg = <0 0x13fbf000 0 0x1000>;
 			#clock-cells = <1>;
-			status = "disabled";
 		};
 
 		mmsys: mmsys@14000000 {

@@ -225,7 +225,7 @@
 	pinctrl-names = "default", "dpimode";
 	pinctrl-0 = <&dpi_pin_default>;
 	pinctrl-1 = <&dpi_pin_func>;
-	status = "okay";
+//	status = "okay";
 
 	ports {
 		port {

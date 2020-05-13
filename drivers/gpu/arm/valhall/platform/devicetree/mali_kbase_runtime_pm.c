@@ -53,6 +53,9 @@ static void disable_gpu_power_control(struct kbase_device *kbdev)
 {
 	unsigned int i;
 
+	if (1)
+		return;
+
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (WARN_ON(kbdev->clocks[i] == NULL))
 			;

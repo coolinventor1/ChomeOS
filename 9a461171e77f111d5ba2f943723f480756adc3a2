@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaa4f6cf_4157f7a5",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-05-13T15:35:32Z",
+      "side": 1,
+      "message": "I was expecting to use runtime PM to be honest, maybe I\u0027m wrong.\n\nWhat about doing this in _probe:\n\n        ...\n\n\tret \u003d regulator_bulk_enable(ARRAY_SIZE(ps_bridge-\u003esupplies),\n\t\t\t\t    ps_bridge-\u003esupplies);\n\tif (ret \u003c 0) {\n\t\tDRM_ERROR(\"cannot enable regulators %d\\n\", ret);\n\t\treturn ret;\n\t}\n\n\tgpiod_set_value(ps_bridge-\u003egpio_reset, 1);\n\tusleep_range(2000, 2500);\n\tgpiod_set_value(ps_bridge-\u003egpio_reset, 0);\n        /* Set the chip in power down mode *7\n\tgpiod_set_value(ps_bridge-\u003egpio_powerdown, 1);\n\n        ...\n\n\nstatic const struct dev_pm_ops ps8640_pm_ops \u003d {\n\tSET_RUNTIME_PM_OPS(ps8640_runtime_suspend, ps8640_runtime_resume, NULL)\n};\n\nWhere ps8640_runtime_suspend and ps8640_runtime_resume plays with the powerdown pin only.\n\nstatic int __maybe_unused ps8640_runtime_suspend(struct device *dev)\n{\n\tstruct ps8640 *ps_bridge \u003d dev_get_drvdata(dev);\n\n\tgpiod_set_value(ps_bridge-\u003egpio_powerdown, 1);\n\n\treturn 0;\n}\n\nstatic int __maybe_unused ps8640_runtime_resume(struct device *dev)\n{\n\tstruct ps8640 *ps_bridge \u003d dev_get_drvdata(dev);\n\n\tgpiod_set_value(ps_bridge-\u003egpio_powerdown, 0);\n\n\treturn 0;\n}\n\nAnd then play with pm_runtime_get_sync() and pm_runtime_put() calls in .get_edid, .pre_enable, and whenever is needed\n\nAlso call drm_prepare_panel() in .get_edid for now (as a workaround to trigger upstream discussion)",
+      "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc67727_5c45085b",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-05-13T15:35:32Z",
+      "side": 1,
+      "message": "Right we need this hack for now. IMO this is not the proper way but I suspect there is no way right now. I\u0027d expect the core doing this, so this code will allow us to discuss with the maintainer the proper way. So let\u0027s call drm_panel_prepare in this driver for now.",
+      "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bc6cf4_40109fd5",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-05-13T15:35:32Z",
+      "side": 1,
+      "message": "Call resume here looks weird.",
+      "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

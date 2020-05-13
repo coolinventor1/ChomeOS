@@ -334,8 +334,8 @@ int kbase_hw_set_issues_mask(struct kbase_device *kbdev)
 		issues = kbase_hw_get_issues_for_new_id(kbdev);
 		if (issues == NULL) {
 			dev_err(kbdev->dev,
-				"Unknown GPU ID %x", gpu_id);
-			return -EINVAL;
+				"!impl Unknown GPU ID %x", gpu_id);
+			//return -EINVAL;
 		}
 
 #if !MALI_CUSTOMER_RELEASE
@@ -395,9 +395,10 @@ int kbase_hw_set_issues_mask(struct kbase_device *kbdev)
 			issues = base_hw_issues_model_tE2x;
 			break;
 		default:
+			issues = NULL;
 			dev_err(kbdev->dev,
-				"Unknown GPU ID %x", gpu_id);
-			return -EINVAL;
+				"impl Unknown GPU ID %x", gpu_id);
+			//return -EINVAL;
 		}
 	}
 
@@ -417,6 +418,9 @@ int kbase_hw_set_issues_mask(struct kbase_device *kbdev)
 			GPU_ID2_VERSION_MINOR_SHIFT,
 		(gpu_id & GPU_ID2_VERSION_STATUS) >>
 			GPU_ID2_VERSION_STATUS_SHIFT);
+
+	if (issues == NULL)
+		return 0;
 
 	for (; *issues != BASE_HW_ISSUE_END; issues++)
 		set_bit(*issues, &kbdev->hw_issues_mask[0]);

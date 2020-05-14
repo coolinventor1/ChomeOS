@@ -234,6 +234,7 @@ int pwm_backlight_brightness_default(struct device *dev,
 		if (retval > UINT_MAX)
 			return -EINVAL;
 		data->levels[i] = (unsigned int)retval;
+		// pr_err("eb %u %u", i, data->levels[i]);
 	}
 
 	data->dft_brightness = data->max_brightness / 2;
@@ -634,6 +635,10 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 		 * sets the max_brightness value.
 		 */
 		pb->scale = data->max_brightness;
+	}
+		
+	for (i = 0; i <= data->max_brightness; i++) {
+		pr_err("eb %u %u", i, data->levels[i]);
 	}
 
 	pb->lth_brightness = data->lth_brightness * (state.period / pb->scale);

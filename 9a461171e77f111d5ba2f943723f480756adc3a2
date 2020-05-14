@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d59e896f_477c6fd9",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-14T18:22:40Z",
+      "side": 1,
+      "message": "Discuss with drinkcat@, although experiment seems fine not to turn on/off reset gpio and regulator, it might be better to keep all the original power on flow.",
+      "parentUuid": "eaa4f6cf_4157f7a5",
+      "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dc67727_5c45085b",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cd9732_e5a487f6",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-14T18:22:40Z",
+      "side": 1,
+      "message": "Change to use runtime pm. With runtime PM called in get_edid, we don\u0027t need system PM just because it\u0027s executed earlier than get_edid",
+      "parentUuid": "63bc6cf4_40109fd5",
+      "revId": "9a461171e77f111d5ba2f943723f480756adc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -52,6 +52,23 @@
       "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a135355d_34655920",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-05-14T11:17:29Z",
+      "side": 0,
+      "message": "What is the reason to remove tag? We use quite intensively.",
+      "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

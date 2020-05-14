@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "983ec847_85cb74c7",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-05-14T11:17:29Z",
+      "side": 1,
+      "message": "We recently discover a serious design issue with this approach that has hit one of our projects hard. Let me explain:\n\n1. Encoder case\n2. User app does reqbufs with DMABUF flag.\n3. User app submits frames to encode, each frame has a different fd, might be a completely new buffer.\n4. Driver receives this buffer via queue() and does this check to verify whether it is a known dmabuf:\nhttps://elixir.bootlin.com/linux/latest/source/drivers/media/common/videobuf2/videobuf2-core.c#L1163\n5. When the check fails, it does cleanup.\n6. BUG: As we got rid of the flexible resource detach/destroy calls, host side has no way to know the resource has a new memory region. The new sgt is never propagated to the host.\n\nSo I guess we need to get back at least attach/detach back. Any better ideas are welcome of course.",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

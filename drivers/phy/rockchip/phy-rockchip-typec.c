@@ -381,9 +381,18 @@ struct rockchip_typec_phy {
 	const struct rockchip_usb3phy_port_cfg *port_cfgs;
 	/* mutex to protect access to individual PHYs */
 	struct mutex lock;
+	struct notifier_block extcon_nb;
 
 	bool flip;
 	u8 mode;
+
+	/*
+	 * The latest Type C state obtained from connection notifiers.
+	 * This is the same format as @rockchip_typec_phy.mode, but
+	 * with negative error return value support.
+	 */
+	int new_mode;
+
 };
 
 struct phy_reg {
@@ -803,7 +812,7 @@ static void tcphy_phy_deinit(struct rockchip_typec_phy *tcphy)
 	clk_disable_unprepare(tcphy->clk_ref);
 }
 
-static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
+static int tcphy_get_new_mode_extcon(struct rockchip_typec_phy *tcphy)
 {
 	struct extcon_dev *edev = tcphy->extcon;
 	union extcon_property_value property;
@@ -868,28 +877,27 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
 	const struct rockchip_usb3phy_port_cfg *cfg = tcphy->port_cfgs;
 	const struct usb3phy_reg *reg = &cfg->pipe_status;
-	int timeout, new_mode, ret = 0;
+	int timeout, ret = 0;
 	u32 val;
 
 	mutex_lock(&tcphy->lock);
 
-	new_mode = tcphy_get_mode(tcphy);
-	if (new_mode < 0) {
-		ret = new_mode;
+	if (tcphy->new_mode < 0) {
+		ret = tcphy->new_mode;
 		goto unlock_ret;
 	}
 
 	/* DP-only mode; fall back to USB2 */
-	if (!(new_mode & (MODE_DFP_USB | MODE_UFP_USB))) {
+	if (!(tcphy->new_mode & (MODE_DFP_USB | MODE_UFP_USB))) {
 		tcphy_cfg_usb3_to_usb2_only(tcphy, true);
 		goto unlock_ret;
 	}
 
-	if (tcphy->mode == new_mode)
+	if (tcphy->mode == tcphy->new_mode)
 		goto unlock_ret;
 
 	if (tcphy->mode == MODE_DISCONNECT) {
-		ret = tcphy_phy_init(tcphy, new_mode);
+		ret = tcphy_phy_init(tcphy, tcphy->new_mode);
 		if (ret)
 			goto unlock_ret;
 	}
@@ -898,7 +906,8 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 	for (timeout = 0; timeout < 100; timeout++) {
 		regmap_read(tcphy->grf_regs, reg->offset, &val);
 		if (!(val & BIT(reg->enable_bit))) {
-			tcphy->mode |= new_mode & (MODE_DFP_USB | MODE_UFP_USB);
+			tcphy->mode |= tcphy->new_mode &
+					(MODE_DFP_USB | MODE_UFP_USB);
 
 			/* enable usb3 host */
 			tcphy_cfg_usb3_to_usb2_only(tcphy, false);
@@ -946,34 +955,33 @@ static int rockchip_dp_phy_power_on(struct phy *phy)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
 	const struct rockchip_usb3phy_port_cfg *cfg = tcphy->port_cfgs;
-	int new_mode, ret = 0;
+	int ret = 0;
 	u32 val;
 
 	mutex_lock(&tcphy->lock);
 
-	new_mode = tcphy_get_mode(tcphy);
-	if (new_mode < 0) {
-		ret = new_mode;
+	if (tcphy->new_mode < 0) {
+		ret = tcphy->new_mode;
 		goto unlock_ret;
 	}
 
-	if (!(new_mode & MODE_DFP_DP)) {
+	if (!(tcphy->new_mode & MODE_DFP_DP)) {
 		ret = -ENODEV;
 		goto unlock_ret;
 	}
 
-	if (tcphy->mode == new_mode)
+	if (tcphy->mode == tcphy->new_mode)
 		goto unlock_ret;
 
 	/*
 	 * If the PHY has been power on, but the mode is not DP only mode,
 	 * re-init the PHY for setting all of 4 lanes to DP.
 	 */
-	if (new_mode == MODE_DFP_DP && tcphy->mode != MODE_DISCONNECT) {
+	if (tcphy->new_mode == MODE_DFP_DP && tcphy->mode != MODE_DISCONNECT) {
 		tcphy_phy_deinit(tcphy);
-		ret = tcphy_phy_init(tcphy, new_mode);
+		ret = tcphy_phy_init(tcphy, tcphy->new_mode);
 	} else if (tcphy->mode == MODE_DISCONNECT) {
-		ret = tcphy_phy_init(tcphy, new_mode);
+		ret = tcphy_phy_init(tcphy, tcphy->new_mode);
 	}
 	if (ret)
 		goto unlock_ret;
@@ -1094,6 +1102,21 @@ static void typec_phy_pre_init(struct rockchip_typec_phy *tcphy)
 	property_enable(tcphy, &cfg->usb3tousb2_en, 0);
 
 	tcphy->mode = MODE_DISCONNECT;
+	tcphy->new_mode = tcphy->mode;
+}
+
+static int tcphy_update_extcon_state(struct notifier_block *nb,
+				   unsigned long state,
+				   void *param)
+{
+	struct rockchip_typec_phy *tcphy = container_of(nb,
+						struct rockchip_typec_phy,
+						extcon_nb);
+	mutex_lock(&tcphy->lock);
+	tcphy->new_mode = tcphy_get_new_mode_extcon(tcphy);
+	mutex_unlock(&tcphy->lock);
+
+	return NOTIFY_OK;
 }
 
 static int rockchip_typec_phy_probe(struct platform_device *pdev)
@@ -1160,6 +1183,14 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 				dev_err(dev, "Invalid or missing extcon\n");
 			return PTR_ERR(tcphy->extcon);
 		}
+	}
+
+	tcphy->extcon_nb.notifier_call = tcphy_update_extcon_state;
+	ret = devm_extcon_register_notifier_all(dev, tcphy->extcon,
+						&tcphy->extcon_nb);
+	if (ret < 0) {
+		dev_err(dev, "Failed to register extcon notifier\n");
+		return ret;
 	}
 
 	pm_runtime_enable(dev);

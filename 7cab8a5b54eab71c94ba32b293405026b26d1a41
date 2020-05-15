@@ -88,6 +88,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed9da97_d66ab381",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-05-15T15:00:17Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand the question about QUEUE_DESTOROY_RESOURCES. What would destruction look like? Do you mean, we send reassign with no mem entries and it means destroy? But this would mean we destroy buffers one by one. We already had that before.\n\nRegarding that \"resource_id\" field will be removed, it is honestly a disputable change I don\u0027t agree with, like a change for a sake of change. If we had done that from the very beginning, no problem. But changing it now does not give any benefits but only pain. GPU lives with guest-side id allocations, feels pretty good and does not plan to change anything.",
+      "parentUuid": "39ad3629_c4d8ba70",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

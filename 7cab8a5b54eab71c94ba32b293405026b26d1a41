@@ -52,6 +52,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14be6a37_5c26943b",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-15T11:59:34Z",
+      "side": 1,
+      "message": "I reused ResourceCreate for this purpose in the current implementation instead of adding a new feature:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2060511/10/drivers/media/virtio/virtio_video_device.c#235\n\nThough this workaround works in v3 protocol, it won\u0027t in v4, as \"resource_id\" field will be removed from \"struct virtio_video_resource_create\" to generate IDs in the host side.",
+      "parentUuid": "cabafe1c_905af786",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

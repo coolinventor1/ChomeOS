@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9abc47cd_dfd7c5ac",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-15T10:15:22Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 2
+      },
+      "revId": "0fa76946643accb7dca493d166ceb91e94a63a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf465791_5cd2fb45",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 5

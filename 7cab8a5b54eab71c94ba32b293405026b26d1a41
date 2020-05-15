@@ -70,6 +70,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ad3629_c4d8ba70",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-15T12:04:09Z",
+      "side": 1,
+      "message": "If we add this reassignment command, will QUEUE_DESTOROY_RESOURCES be no longer needed? Or, we still have usecases?",
+      "parentUuid": "14be6a37_5c26943b",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

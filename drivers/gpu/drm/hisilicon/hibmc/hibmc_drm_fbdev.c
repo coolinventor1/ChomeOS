@@ -134,7 +134,7 @@ out_release_fbi:
 out_unpin_bo:
 	drm_gem_vram_unpin(gbo);
 out_unref_gem:
-	drm_gem_object_put_unlocked(gobj);
+	drm_gem_object_put(gobj);
 
 	return ret;
 }

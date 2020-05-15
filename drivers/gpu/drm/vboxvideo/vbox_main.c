@@ -21,7 +21,7 @@ static void vbox_user_framebuffer_destroy(struct drm_framebuffer *fb)
 	struct vbox_framebuffer *vbox_fb = to_vbox_framebuffer(fb);
 
 	if (vbox_fb->obj)
-		drm_gem_object_put_unlocked(vbox_fb->obj);
+		drm_gem_object_put(vbox_fb->obj);
 
 	drm_framebuffer_cleanup(fb);
 	kfree(fb);

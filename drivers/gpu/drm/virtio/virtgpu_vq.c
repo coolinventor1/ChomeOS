@@ -950,7 +950,7 @@ static void virtio_gpu_cmd_resource_create_cb(struct virtio_gpu_device *vgdev,
 
 finish_pending:
 	obj->create_callback_done = true;
-	drm_gem_object_put_unlocked(&obj->gem_base);
+	drm_gem_object_put(&obj->gem_base);
 	wake_up_all(&vgdev->resp_wq);
 }
 
@@ -1182,7 +1182,7 @@ static void virtio_gpu_cmd_resource_uuid_cb(struct virtio_gpu_device *vgdev,
 	}
 	spin_unlock(&vgdev->resource_export_lock);
 
-	drm_gem_object_put_unlocked(&obj->gem_base);
+	drm_gem_object_put(&obj->gem_base);
 	wake_up_all(&vgdev->resp_wq);
 }
 

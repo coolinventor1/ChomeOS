@@ -139,7 +139,7 @@ void vbox_fbdev_fini(struct vbox_private *vbox)
 		drm_gem_vram_kunmap(gbo);
 		drm_gem_vram_unpin(gbo);
 
-		drm_gem_object_put_unlocked(afb->obj);
+		drm_gem_object_put(afb->obj);
 		afb->obj = NULL;
 	}
 	drm_fb_helper_fini(&vbox->fb_helper);

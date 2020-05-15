@@ -22,6 +22,30 @@
       "revId": "58765290b460e2c3a50fa3c0219cc96b3407dab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ad997d_12cd6ab4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-15T13:50:23Z",
+      "side": 1,
+      "message": "The above is non-standard either way. There should be \"(cherry picked from ...) right after line 26. This is also used by other scripts, so it is desirable to use that format. Best is to always use fromupstream.py to apply patches to avoid such problems.",
+      "parentUuid": "e6a7987e_ced584a5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 92
+      },
+      "revId": "58765290b460e2c3a50fa3c0219cc96b3407dab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -69,6 +69,24 @@
       "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07d2445_eb115a3b",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-15T11:24:36Z",
+      "side": 0,
+      "message": "Oh, I didnt\u0027 know that. Since this field was named \"debug\" in the initial version, I don\u0027t think it\u0027s an important field.\n\nBut, why is this field necessary? Can\u0027t the device identify a required stream type from the combination of existing fields?\nIf existing fields in this struct are not enough, I wonder if we should add an enum field instead of a tag where arbitrary string can be stored.",
+      "parentUuid": "a135355d_34655920",
+      "revId": "b706d7212c3a2ffeae28e2db2642f2291fe13b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

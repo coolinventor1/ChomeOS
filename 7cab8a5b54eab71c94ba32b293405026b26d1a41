@@ -16,6 +16,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44691f1_40583e8d",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-15T11:24:36Z",
+      "side": 1,
+      "message": "Thank you for reporting it.\n\nHow about having a command that replace a buffer for an existing resource? Does it solve the problem?\nIt\u0027s what CMD_RESOURCE_REASSIGN_OBJECT does for virtio objects. I thought this operation is needed only for a case we import shared DMABufs, but we may need this for guest pages as well?\n\n\nWe may be able to have a new command like CMD_RESOURE_REASSIGN_ENTRIES instead of CMD_RESOURCE_REASSIGN_OBJECT as follows:\n\n/* VIRTIO_VIDEO_CMD_RESOURCE_REASSIGN_ENTRY */\nstruct virtio_video_resource_reassign_entries {\n\t__le32 cmd_type; /* VIRTIO_VIDEO_CMD_TYPE_* */\n\t__le32 stream_id;\n\t__le32 resource_id;\n\t/**\n\t * Followed by either\n\t * - struct virtio_video_mem_entry entries[]\n\t *   for VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES\n\t * - struct virtio_video_object_entry entries[]\n\t *   for VIRTIO_VIDEO_MEM_TYPE_VIRTIO_OBJECT\n\t */\n};\n\nstruct virtio_video_resource_reassign_entries_resp {\n\t__le32 result;\n};\n\n\nWDTY?",
+      "parentUuid": "983ec847_85cb74c7",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

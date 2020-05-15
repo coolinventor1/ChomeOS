@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb0cacfc_93b6d670",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-15T00:14:42Z",
+      "side": 1,
+      "message": "nit: tabs",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 13
+      },
+      "revId": "246e46fcb6f033986053bbdbe24971f26f981135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d07af12_c2c419f8",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-15T00:14:42Z",
+      "side": 1,
+      "message": "I\u0027m super unfamiliar with all this, but this seems like patching over another issue. Why is the buffer removed twice in the first place?",
+      "revId": "246e46fcb6f033986053bbdbe24971f26f981135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -2579,7 +2579,7 @@ static int da7219_i2c_probe(struct i2c_client *i2c,
 			    const struct i2c_device_id *id)
 {
 	struct da7219_priv *da7219;
-	unsigned int system_active, system_status;
+	unsigned int system_active, val;
 	int i, ret;
 
 	da7219 = devm_kzalloc(&i2c->dev, sizeof(struct da7219_priv),
@@ -2598,6 +2598,14 @@ static int da7219_i2c_probe(struct i2c_client *i2c,
 
 	regcache_cache_bypass(da7219->regmap, true);
 
+	ret = regmap_read(da7219->regmap, DA7219_CHIP_ID1, &val);
+	if (ret < 0 || val != 0x23)
+	{
+		dev_err(&i2c->dev, "Error: reading Chip ID1 0x%x ret %d\n", val, ret);
+		return -ENODEV;
+	}
+	dev_info(&i2c->dev, "da7219 Chip ID1 0x%x\n", val);
+
 	/* Disable audio paths if still active from previous start */
 	regmap_read(da7219->regmap, DA7219_SYSTEM_ACTIVE, &system_active);
 	if (system_active) {
@@ -2608,8 +2616,8 @@ static int da7219_i2c_probe(struct i2c_client *i2c,
 
 		for (i = 0; i < DA7219_SYS_STAT_CHECK_RETRIES; ++i) {
 			regmap_read(da7219->regmap, DA7219_SYSTEM_STATUS,
-				    &system_status);
-			if (!system_status)
+				    &val);
+			if (!val)
 				break;
 
 			msleep(DA7219_SYS_STAT_CHECK_DELAY);

@@ -1333,6 +1333,11 @@
 			#size-cells = <2>;
 			ranges;
 
+			assigned-clocks = <&topckgen CLK_TOP_USB_TOP_SEL>,
+					  <&topckgen CLK_TOP_SSUSB_XHCI_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D5_D4>,
+						 <&topckgen CLK_TOP_UNIVPLL_D5_D4>;
+
 			usb_host0: xhci@11200000 {
 				compatible = "mediatek,mt6873-xhci",
 					     "mediatek,mtk-xhci";

@@ -124,6 +124,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b947b9_534dbed6",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-05-18T08:47:53Z",
+      "side": 1,
+      "message": "DESTROY_RESOURCES: Ah, ok, thanks. Than it\u0027s fine.\n\nid: Yes, in the end it\u0027s true, we need to try to improve things as much as possible of course until it is finalized. Later it will be much more difficult.\n\nA bit of a side topic: does your team plan for DRM content playback already? If yes, do you see any extra features that would be required?",
+      "parentUuid": "cdee3bbb_79123717",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

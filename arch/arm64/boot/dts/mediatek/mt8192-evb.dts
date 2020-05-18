@@ -33,6 +33,13 @@
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x80000000>;
 	};
+
+	bring-up {
+		compatible = "mediatek,clk-bring-up";
+		clocks = <&topckgen CLK_TOP_I2C_SEL>,
+			 <&infracfg CLK_INFRA_SSPM>,
+			 <&infracfg CLK_INFRA_MCUPM>;
+	};
 };
 
 &dpi0 {

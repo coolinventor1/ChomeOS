@@ -536,6 +536,9 @@
 			iommus = <&iommu0 M4U_PORT_L0_OVL_RDMA0>,
 				 <&iommu0 M4U_PORT_L0_OVL_RDMA0_HDR>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
+			assigned-clocks = <&topckgen CLK_TOP_DISP_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
+
                 };
 
                 mutex: mutex@14001000 {

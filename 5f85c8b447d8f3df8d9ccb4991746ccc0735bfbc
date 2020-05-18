@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "127424d6_eb2c9e5a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-18T08:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b9038f0_031eb2b4",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2052e8d2_6be2149d",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e0f33c_8da54464",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-18T08:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b43c17_83788537",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "75823074_848234bc",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-18T08:39:58Z",
+      "side": 1,
+      "message": "removed. In the next patchset, one can set up two reserved-memory nodes, one for coherent and the other one for non-coherent.",
+      "parentUuid": "952cc28c_9d73f198",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a51f39ea_479a9be4",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 1
@@ -133,6 +205,24 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be0c738_eaa1a34e",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-18T08:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51f39ea_479a9be4",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -222,6 +312,24 @@
       "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7983b315_56ee9ccd",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-05-18T08:39:58Z",
+      "side": 1,
+      "message": "In the next patchset, I used MEMREMAP_WB to map the reserved-memory and removed the `no-map` property so that it can be direct memory mapping and use arch_sync_dma_for_*.\n\nhttps://elixir.bootlin.com/linux/v5.4/source/kernel/iomem.c#L95\nhttps://elixir.bootlin.com/linux/v5.4/source/arch/arm64/mm/dma-mapping.c#L19\n\nBut I\u0027m not sure if removing `no-map` property will cause other problems.",
+      "parentUuid": "9a71619e_c100d004",
+      "revId": "5f85c8b447d8f3df8d9ccb4991746ccc0735bfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

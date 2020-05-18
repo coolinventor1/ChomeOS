@@ -39,6 +39,24 @@
       "revId": "246e46fcb6f033986053bbdbe24971f26f981135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53245512_fde5e4f4",
+        "filename": "drivers/media/v4l2-core/v4l2-mem2mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-18T15:30:42Z",
+      "side": 1,
+      "message": "The double remove comes from: \nempty_flush_buf is removed in here:\nhttps://crrev.com/c/1936057/11/drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c#1144\n\nbut later is removed again in line 940 in the same file.\n\nI\u0027m not sure if we should toggle the is_flush in the if block at line 1144, or just check if it\u0027s already removed in line 940, or some check like this patch",
+      "parentUuid": "9d07af12_c2c419f8",
+      "revId": "246e46fcb6f033986053bbdbe24971f26f981135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

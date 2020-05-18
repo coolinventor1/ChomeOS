@@ -106,6 +106,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdee3bbb_79123717",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-18T05:20:43Z",
+      "side": 1,
+      "message": "For QUEUE_DESTROY_RESOURCES: Ah, I was confused. DESTROY_RESOURCES is still necessary since we need to destroy all resources at once when REQBUFS(0) is called as we already discussed. Please ignore my question.\n\nFor \"resource_id\" field:\nHmm, I thought we agreed on the change of generating IDs in the host device, as we discussed it in the meeting in January. My apologies. Okay, let\u0027s discuss this in the mailing list and listen to others\u0027 opinions.\nhttps://markmail.org/message/yi6544dbjp4zng3d\n\nNote that the change to generate \"resource_id\"s in host side and the change to add RESOURCE_REASSIGN_ENTRIES are orthogonal. Even if we eventually decide to generate resource_id in the guest side like the current design, I\u0027ll still want to have the REASSIGN_ENTRIES command instead of abusing RESOURCE_CREATE, as they\u0027re different operations.\n\nI\u0027m really sorry that this protocol change may cause modification on your code. However, I don\u0027t think we should give up pursuing a better design because of existing but unmerged code.",
+      "parentUuid": "5ed9da97_d66ab381",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

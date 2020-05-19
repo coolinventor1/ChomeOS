@@ -14,6 +14,7 @@
 struct mfg_base {
 	struct clk_bulk_data *clks;
 	int num_clks;
+	void __iomem *g_mfg_base;
 	bool is_powered;
 };
 

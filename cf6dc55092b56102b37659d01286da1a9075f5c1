@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ade5b091_336c2706",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-05-19T09:01:03Z",
+      "side": 1,
+      "message": "some pins\u0027s pull controls are not controlled by PU+PD registers, (they seems controlled by PUPD register e.g. MTK8192\u0027s PAD_EINT10)\nI think this function should check for those cases and control them by PUPD registor like\nthe way mtk_pinconf_adv_pull_set() does.",
+      "revId": "cf6dc55092b56102b37659d01286da1a9075f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5e67a6_98447f89",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-05-19T09:01:03Z",
+      "side": 1,
+      "message": "Can you elaborate what is MTK_PIN_CONFIG_PD_ADV for?\nWhy this is always \"MTK_PIN_CONFIG_PU_ADV\" here?",
+      "revId": "cf6dc55092b56102b37659d01286da1a9075f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

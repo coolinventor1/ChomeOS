@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "510f06e3_7f6f5171",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mt6873.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-05-19T09:17:42Z",
+      "side": 1,
+      "message": "I guess this array for PINCTRL_PIN_REG_SR should be newly defined?",
+      "revId": "cf6dc55092b56102b37659d01286da1a9075f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ade5b091_336c2706",
         "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
         "patchSetId": 7

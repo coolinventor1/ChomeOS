@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a21de86_23d619e3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-05-19T07:25:25Z",
+      "side": 1,
+      "message": "Could you add a small comment explaining why we need to do this, to prevent people from \"simplifying\" the code back to its previous version?",
+      "revId": "34e66912457116a8dc29a730126d853d10ae7e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d7b211_122eb436",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-05-19T07:25:25Z",
+      "side": 1,
+      "message": "I believe you can also test for `b \u003d\u003d \u0026ctx-\u003eempty_flush_buf` but your call. :)",
+      "revId": "34e66912457116a8dc29a730126d853d10ae7e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a14dde0_a0dddbfc",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-19T03:24:10Z",
+      "side": 1,
+      "message": "Do we need symmetric call to panel-\u003efuncs-\u003epost_disable(panel); in ps8640_bridge_poweroff()?",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "ed68af5e87aa9fabeb558e5bae5b4eca8955dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

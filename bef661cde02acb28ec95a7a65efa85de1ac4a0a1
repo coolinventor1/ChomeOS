@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ce2466_390521d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-19T08:54:46Z",
+      "side": 1,
+      "message": "removing",
+      "range": {
+        "startLine": 960,
+        "startChar": 19,
+        "endLine": 960,
+        "endChar": 25
+      },
+      "revId": "bef661cde02acb28ec95a7a65efa85de1ac4a0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

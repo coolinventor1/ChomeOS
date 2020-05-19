@@ -605,6 +605,9 @@ static int intel_hdcp_auth(struct intel_digital_port *intel_dig_port,
 		if (!wait_for(I915_READ(PORT_HDCP_STATUS(port)) &
 		    (HDCP_STATUS_RI_MATCH | HDCP_STATUS_ENC), 1))
 			break;
+
+		/* Maybe the sink is lazy, give it some more time */
+		usleep_range(10000, 50000);
 	}
 
 	if (i == tries) {

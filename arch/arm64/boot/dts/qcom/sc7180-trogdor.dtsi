@@ -653,6 +653,10 @@ hp_i2c: &i2c9 {
 	status = "okay";
 };
 
+&ipa {
+	status = "okay";
+};
+
 &remoteproc_mpss {
 	status = "okay";
 	compatible = "qcom,sc7180-mss-pil";

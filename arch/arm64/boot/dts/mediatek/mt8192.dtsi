@@ -479,6 +479,17 @@
 				<&infracfg CLK_INFRA_MSDC0_SRC>;
 			clock-names = "source", "hclk", "source_cg";
 			status = "disabled";
+
+			assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
+					  <&topckgen CLK_TOP_MSDC30_1_SEL>,
+					  <&topckgen CLK_TOP_MSDC30_2_SEL>;
+/*					  <&topckgen CLK_TOP_MSDC50_0_H_SEL>,
+					  <&topckgen CLK_TOP_AES_MSDCFDE_SEL>;*/
+			assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL>,
+						 <&topckgen CLK_TOP_MSDCPLL_D2>,
+						 <&topckgen CLK_TOP_MSDCPLL_D2>;
+/*					  	 <&topckgen CLK_TOP_MAINPLL_D4_D2>,
+						 <&topckgen CLK_TOP_UNIVPLL_D6>;*/
 		};
 
 		mmc1: mmc@11f70000 {

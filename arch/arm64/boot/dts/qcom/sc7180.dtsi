@@ -63,11 +63,6 @@
 			clock-frequency = <32764>;
 			#clock-cells = <0>;
 		};
-
-		wlan_fw_mem: memory@94100000 {
-			reg = <0 0x94100000 0 0x200000>;
-			no-map;
-		};
 	};
 
 	reserved_memory: reserved-memory {
@@ -118,6 +113,11 @@
 
 			qcom,client-id = <1>;
 			qcom,vmid = <15>;
+		};
+
+		wlan_fw_mem: memory@94100000 {
+			reg = <0 0x94100000 0 0x200000>;
+			no-map;
 		};
 	};
 

@@ -952,8 +952,10 @@ static void vb2ops_venc_stop_streaming(struct vb2_queue *q)
 		/* STREAMOFF on the CAPTURE queue completes any ongoing flush */
 		if (ctx->is_flushing) {
 			mtk_v4l2_debug(1, "STREAMOFF called while flushing");
-			v4l2_m2m_buf_remove_by_buf(&ctx->m2m_ctx->out_q_ctx,
+			if (!list_empty(&ctx->m2m_ctx->out_q_ctx.rdy_queue)) {
+				v4l2_m2m_src_buf_remove_by_buf(ctx->m2m_ctx,
 						   &ctx->empty_flush_buf.vb);
+			}
 			ctx->is_flushing = false;
 		}
 	} else {

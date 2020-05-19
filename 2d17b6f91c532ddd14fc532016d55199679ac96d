@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "031de5ea_dbfa71c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-19T12:28:58Z",
+      "side": 1,
+      "message": "Note that we would generally avoid mixing .dtsi \u0026 .c changes in the same upstream patch, but for this CHROMIUM special case it is probably ok, at least I can\u0027t think of any reason not to.",
+      "revId": "2d17b6f91c532ddd14fc532016d55199679ac96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95537044_7a0a8154",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 1

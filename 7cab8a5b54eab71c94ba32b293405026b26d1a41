@@ -142,6 +142,24 @@
       "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4716f099_2d63177e",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-05-19T05:37:26Z",
+      "side": 1,
+      "message": "DRM content playback: We have a plan but haven\u0027t started implementation.\nacourbot@ should have more background.\n\nIn my understanding, we don\u0027t need extra features so much in virtio-video protocol and driver because the guest driver shouldn\u0027t be trusted to handle DRM contents. Some flags like \"is_protected\" may be required, though.\n\nInstead, I suppose extra features should be added in the host decoder and/or places where buffers are allocated.",
+      "parentUuid": "e4b947b9_534dbed6",
+      "revId": "7cab8a5b54eab71c94ba32b293405026b26d1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

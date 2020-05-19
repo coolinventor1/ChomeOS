@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b578e2_66cb159f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-05-19T06:50:55Z",
+      "side": 1,
+      "message": "This looks correct, but I still wouldn\u0027t rule out that userspace may queue new CAPTURE buffers before calling STREAMOFF. If this happens, the list won\u0027t be empty, but the empty buffer may still have been processed by the worker and the same bug would happen.\n\nSo although it is a bit more complex, I think it would be safer to use v4l2_m2m_for_each_src_buf_safe() to enumerate all the source buffers, and remove the flush buffer if it is found to be there. Would that work?",
+      "revId": "cf5c0fef71eb6fa2bf7433ad1a9c2fb1d5302921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

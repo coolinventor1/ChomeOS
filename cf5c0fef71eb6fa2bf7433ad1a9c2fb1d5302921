@@ -16,6 +16,24 @@
       "revId": "cf5c0fef71eb6fa2bf7433ad1a9c2fb1d5302921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f977bb8_16fd4fcd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-19T07:22:25Z",
+      "side": 1,
+      "message": "This would work too. Done.",
+      "parentUuid": "e5b578e2_66cb159f",
+      "revId": "cf5c0fef71eb6fa2bf7433ad1a9c2fb1d5302921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -645,6 +645,10 @@ hp_i2c: &i2c9 {
 	};
 };
 
+&ipa {
+	status = "okay";
+};
+
 &mdp {
 	status = "okay";
 };

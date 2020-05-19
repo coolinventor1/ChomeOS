@@ -22,6 +22,30 @@
       "revId": "ed68af5e87aa9fabeb558e5bae5b4eca8955dec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aaa589b_6bdd214d",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-05-19T08:50:17Z",
+      "side": 1,
+      "message": "Yes, makes sense to be coherent.",
+      "parentUuid": "5a14dde0_a0dddbfc",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "ed68af5e87aa9fabeb558e5bae5b4eca8955dec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

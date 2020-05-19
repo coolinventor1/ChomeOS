@@ -12,10 +12,13 @@
  * GNU General Public License for more details.
  */
 
+#define DEBUG
+
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_util.h"
 #include "vdec_ipi_msg.h"
 #include "vdec_vpu_if.h"
+#include <linux/crc32.h>
 
 static void handle_init_ack_msg(struct vdec_vpu_ipi_init_ack *msg)
 {
@@ -140,8 +143,10 @@ int vpu_dec_start(struct vdec_vpu_inst *vpu, uint32_t *data, unsigned int len)
 	struct vdec_ap_ipi_dec_start msg;
 	int i;
 	int err = 0;
+	u32 data_crc32 = crc32(0, (char*)data, len * sizeof(uint32_t));
 
 	mtk_vcodec_debug_enter(vpu);
+	mtk_vcodec_debug(vpu, "data crc=%x len=%u", data_crc32, len);
 
 	if (len > ARRAY_SIZE(msg.data)) {
 		mtk_vcodec_err(vpu, "invalid len = %d\n", len);

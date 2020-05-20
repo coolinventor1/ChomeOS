@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c8a23d8_c2d3fe07",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12214eab_29b6ba9c",
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "437d395b_416de622",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "80325c1f_37c8a57f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437d395b_416de622",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ad83b0e_6ac2a4b5",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d220c1_58047465",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad83b0e_6ac2a4b5",
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92232be1_0ccc4417",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bc656a_8958ef9e",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "89bf724e_586071be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a78c6c_d39658b3",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 4
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f0d943c_1ebf3ff1",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 6
@@ -176,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "086e3478_3fc63180",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23c7a19_c4b09089",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "293d8639_9fdab39c",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 6
@@ -196,6 +328,30 @@
       "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94886e09_2a6ec2bd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293d8639_9fdab39c",
+      "range": {
+        "startLine": 94,
+        "startChar": 31,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "a712ade3_0e107660",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2575e4fe_db00541b",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2242096e_7fb7e3c7",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 6
@@ -281,6 +461,24 @@
     },
     {
       "key": {
+        "uuid": "9a230cde_832f2435",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d151434c_32986d80",
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a854241c_98aec0ab",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 6
@@ -301,6 +499,30 @@
       "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bfb1ba_041082fa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a854241c_98aec0ab",
+      "range": {
+        "startLine": 546,
+        "startChar": 22,
+        "endLine": 546,
+        "endChar": 56
+      },
+      "revId": "7a358e743a2d42237a1266b448e4882c2d839574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

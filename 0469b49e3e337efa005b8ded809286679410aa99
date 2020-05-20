@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96757f6d_e3086944",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9232cf1_ec513836",
+      "range": {
+        "startLine": 228,
+        "startChar": 64,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "0469b49e3e337efa005b8ded809286679410aa99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa4b070_1e025a7b",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 4
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "5568c88e_af4c3543",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8185f4d9_e62c21f1",
+      "revId": "0469b49e3e337efa005b8ded809286679410aa99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15128ba_1074f120",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
         "patchSetId": 4
@@ -80,6 +122,30 @@
       "revId": "0469b49e3e337efa005b8ded809286679410aa99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef4f967_3f558e8b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15128ba_1074f120",
+      "range": {
+        "startLine": 233,
+        "startChar": 19,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "0469b49e3e337efa005b8ded809286679410aa99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

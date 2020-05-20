@@ -22,6 +22,30 @@
       "revId": "a48531b06eacf5d758a24dd0dd0372cbe436e551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295c51b0_cd61f071",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-05-20T07:45:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cd28c7_794c877e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "a48531b06eacf5d758a24dd0dd0372cbe436e551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

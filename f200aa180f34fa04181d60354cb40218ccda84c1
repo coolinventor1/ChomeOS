@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d540630_769b89e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-05-20T07:46:31Z",
+      "side": 1,
+      "message": "Filed b/157105984 and noted here.",
+      "parentUuid": "a193f83e_8caed047",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "f200aa180f34fa04181d60354cb40218ccda84c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0861d827_1c95afd1",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2f30dbcf_27a60555",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-05-20T07:46:31Z",
+      "side": 1,
+      "message": "Done. But note, the original code in 3.18 has these long lines.",
+      "parentUuid": "0861d827_1c95afd1",
+      "range": {
+        "startLine": 1089,
+        "startChar": 0,
+        "endLine": 1091,
+        "endChar": 0
+      },
+      "revId": "f200aa180f34fa04181d60354cb40218ccda84c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b5f37a5_58aaf380",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "f200aa180f34fa04181d60354cb40218ccda84c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98dd7a7_5f510ae9",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-05-20T07:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5f37a5_58aaf380",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 51
+      },
+      "revId": "f200aa180f34fa04181d60354cb40218ccda84c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

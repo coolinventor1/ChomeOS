@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaa96bdd_53997078",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-05-20T08:42:11Z",
+      "side": 1,
+      "message": "Move these values directly to three settings in device tree?",
+      "revId": "944a23f574e9405a51166ef8041aef60212454a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

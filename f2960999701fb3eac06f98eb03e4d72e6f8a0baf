@@ -16,6 +16,24 @@
       "revId": "f2960999701fb3eac06f98eb03e4d72e6f8a0baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463fa528_17b807d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2020-05-20T17:41:39Z",
+      "side": 1,
+      "message": "I think testing protected content playback on external monitor should not be attached with enabling this property. If we really want to have to test then test toggling  HDCP DRM property is something.",
+      "parentUuid": "cf95ef96_fae07b9c",
+      "revId": "f2960999701fb3eac06f98eb03e4d72e6f8a0baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

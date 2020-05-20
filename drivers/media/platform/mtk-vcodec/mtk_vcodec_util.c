@@ -20,13 +20,13 @@
 #include "mtk_vpu.h"
 
 /* For encoder, this will enable logs in venc/*/
-bool mtk_vcodec_dbg;
+bool mtk_vcodec_dbg = 1;
 EXPORT_SYMBOL(mtk_vcodec_dbg);
 
 /* The log level of v4l2 encoder or decoder driver.
  * That is, files under mtk-vcodec/.
  */
-int mtk_v4l2_dbg_level;
+int mtk_v4l2_dbg_level = 3;
 EXPORT_SYMBOL(mtk_v4l2_dbg_level);
 
 void __iomem *mtk_vcodec_get_reg_addr(struct mtk_vcodec_ctx *data,

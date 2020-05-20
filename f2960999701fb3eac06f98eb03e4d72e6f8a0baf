@@ -34,6 +34,24 @@
       "revId": "f2960999701fb3eac06f98eb03e4d72e6f8a0baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44499662_652a5b35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2020-05-20T19:30:01Z",
+      "side": 1,
+      "message": "I was able to confirm that the Content Protection property is set correctly via modetest.\n\nEchoing Deepak\u0027s comment, enabling this property is necessary to enable HDCP. It\u0027s likely sufficient as well. If we\u0027re unable to play back protected content after this is enabled, then that would represent a bug.",
+      "parentUuid": "463fa528_17b807d0",
+      "revId": "f2960999701fb3eac06f98eb03e4d72e6f8a0baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

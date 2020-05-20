@@ -13,6 +13,9 @@
 * GNU General Public License for more details.
 */
 
+#define DEBUG
+#include <linux/crc32.h>
+
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
@@ -352,6 +355,8 @@ static void mtk_vdec_worker(struct work_struct *work)
 	int ret;
 	struct mtk_video_dec_buf *dst_buf_info, *src_buf_info;
 	struct vb2_v4l2_buffer *dst_vb2_v4l2, *src_vb2_v4l2;
+	uint32_t cksum = 0;
+	int plane;
 
 	src_buf = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	if (src_buf == NULL) {
@@ -383,11 +388,15 @@ static void mtk_vdec_worker(struct work_struct *work)
 	pfb->base_c.size = ctx->picinfo.fb_sz[1];
 	pfb->status = 0;
 	mtk_v4l2_debug(3, "===>[%d] vdec_if_decode() ===>", ctx->id);
+	for(plane = 0; plane < src_buf->num_planes; plane++) {
+		char *data = vb2_plane_vaddr(src_buf, plane);
+		cksum = crc32(cksum, data, src_buf->planes[plane].length);
+	}
 	mtk_v4l2_debug(3,
-			"id=%d Framebuf  pfb=%p VA=%p Y_DMA=%llx C_DMA=%llx Size=0x%lx",
+			"id=%d Framebuf  pfb=%p VA=%p Y_DMA=%llx C_DMA=%llx Size=0x%lx cksum=%x",
 			dst_buf->index, pfb,
 			pfb->base_y.va, (u64)pfb->base_y.dma_addr,
-			(u64)pfb->base_c.dma_addr, pfb->base_y.size);
+			(u64)pfb->base_c.dma_addr, pfb->base_y.size, cksum);
 
 	if (src_buf_info->lastframe) {
 		mtk_v4l2_debug(1, "Got empty flush input buffer.");

@@ -3390,7 +3390,7 @@ int power_control_init(struct kbase_device *kbdev)
 	unsigned int i;
 #if defined(CONFIG_REGULATOR)
 	static const char *regulator_names[] = {
-		"mali", "shadercores"
+		"mali", "shadercores", "bleh", "blah"
 	};
 	BUILD_BUG_ON(ARRAY_SIZE(regulator_names) < BASE_MAX_NR_CLOCKS_REGULATORS);
 #endif /* CONFIG_REGULATOR */
@@ -3445,6 +3445,7 @@ int power_control_init(struct kbase_device *kbdev)
 			break;
 		}
 
+		dev_info(kbdev->dev, "Enabling clock %d.\n", i);
 		err = clk_prepare_enable(kbdev->clocks[i]);
 		if (err) {
 			dev_err(kbdev->dev,
@@ -3456,7 +3457,7 @@ int power_control_init(struct kbase_device *kbdev)
 	}
 	if (err == -EPROBE_DEFER) {
 		while ((i > 0) && (i < BASE_MAX_NR_CLOCKS_REGULATORS)) {
-			clk_disable_unprepare(kbdev->clocks[--i]);
+			//clk_disable_unprepare(kbdev->clocks[--i]);
 			clk_put(kbdev->clocks[i]);
 		}
 		goto clocks_probe_defer;
@@ -3524,8 +3525,8 @@ void power_control_term(struct kbase_device *kbdev)
 
 	for (i = 0; i < BASE_MAX_NR_CLOCKS_REGULATORS; i++) {
 		if (kbdev->clocks[i]) {
-			if (__clk_is_enabled(kbdev->clocks[i]))
-				clk_disable_unprepare(kbdev->clocks[i]);
+//			if (__clk_is_enabled(kbdev->clocks[i]))
+//				clk_disable_unprepare(kbdev->clocks[i]);
 			clk_put(kbdev->clocks[i]);
 			kbdev->clocks[i] = NULL;
 		} else

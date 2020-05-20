@@ -537,7 +537,9 @@
 				"mtcmos_mfg4",          /* Shader Stack2 tile 1 */
 				"mtcmos_mfg5",          /* Shader Stack4 */
 				"mtcmos_mfg6";          /* Shader Stack6 */
-#endif
+		#endif
+			assigned-clocks = <&topckgen CLK_TOP_MFG_PLL_SEL>;
+			assigned-clock-parents = <&apmixedsys CLK_APMIXED_MFGPLL>;
 		};
 
 		mfgcfg: mfgcfg@13fbf000 {

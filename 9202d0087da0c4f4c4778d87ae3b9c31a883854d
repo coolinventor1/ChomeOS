@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23ef1ee9_1899725d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-21T23:49:02Z",
+      "side": 1,
+      "message": "Hmm, interesting. So there are other upstream drivers which are doing something similar (https://elixir.bootlin.com/linux/v5.7-rc6/source/drivers/phy/rockchip/phy-rockchip-typec.c#L1154).\n\nNote: Just trying to understand the rationale here, I realize past transgressions won\u0027t justify repeats 😊",
+      "parentUuid": "616659e6_a5656b8f",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c465659_c6aa1d1f",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-05-21T22:50:37Z",
       "side": 1,
       "message": "What about DEVICE?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ccbcebe_6191e140",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-21T23:49:02Z",
+      "side": 1,
+      "message": "Hmm, the v4.4 code didn\u0027t seem to care about DEVICE (I think the PHY driver disambiguates whether it is a device or host by reading the extcon state separately), I think we can make the notifier listen to all states and filter EXTCON_USB and EXTCON_USB_HOST if that is desirable.",
+      "parentUuid": "2c465659_c6aa1d1f",
       "range": {
         "startLine": 71,
         "startChar": 28,
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "4a8b4379_2cec63cd",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-21T23:49:02Z",
+      "side": 1,
+      "message": "I intentionally left out the hacks and special case handling from this initial patch set (a lot of the comments around those sounded like they were specific to the rockchip device).\n\nI suppose we can add those in with follow up CLs? My testing on 5.4 has been very limited thus far.",
+      "parentUuid": "52097d61_567a20a0",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecd47523_3edd464d",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2
@@ -87,6 +147,24 @@
       "writtenOn": "2020-05-21T23:27:00Z",
       "side": 1,
       "message": "That hits the same problem we had in 4.4, that caused us to protect this code with a mutex: Extcon may immediately send a notification, and the worker may run in parallel.",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8083073e_c76ee085",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-21T23:49:02Z",
+      "side": 1,
+      "message": "Ack.\n\nFWIU this shouldn\u0027t be a problem here because:\n1. If there is no edev, then there is no worker and we can call of_populate())\n2. If there is a worker, the populate/depopulate is always called from the scheduled work. So it should be getting serialized there?\n\nI guess there is an edge case (during suspend/resume) where the notifier might still execute. I\u0027m hoping we can just get by with setting a \"suspended\" flag and checking for the in the notifier? we can call cancel_work_sync() in the suspend path after setting suspended \u003d true.\n\nOf course, if none of that works out, we can add the mutex.",
+      "parentUuid": "ecd47523_3edd464d",
       "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

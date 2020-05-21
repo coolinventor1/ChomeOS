@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4764398f_8758f43e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-21T23:59:17Z",
+      "side": 1,
+      "message": "I seem to be missing the \n        if (!device_property_read_bool(dev, \"extcon\"))\n\t\treturn 0;\nin the code you point to. But you are right, other code uses it, as does extcon_get_edev_by_phandle() itself. Which leads to the question why you feel the need to duplicate that code. You should just check the return value from extcon_get_edev_by_phandle() and return without error message if it is -ENODEV.",
+      "parentUuid": "23ef1ee9_1899725d",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c465659_c6aa1d1f",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2

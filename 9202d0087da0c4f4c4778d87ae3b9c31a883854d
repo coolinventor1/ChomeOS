@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c465659_c6aa1d1f",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2020-05-21T22:50:37Z",
+      "side": 1,
+      "message": "What about DEVICE?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

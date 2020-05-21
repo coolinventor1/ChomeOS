@@ -39,6 +39,57 @@
       "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537e8be8_6b0363e2",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-21T23:27:00Z",
+      "side": 1,
+      "message": "Question is if the reset handling in 5.4 is sufficient. In 4.4 we needed the complex otg reset handling. This will have to be well tested.",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52097d61_567a20a0",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-21T23:27:00Z",
+      "side": 1,
+      "message": "Any idea if the freezer problem we had in 4.4 has been resolved ?",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd47523_3edd464d",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-21T23:27:00Z",
+      "side": 1,
+      "message": "That hits the same problem we had in 4.4, that caused us to protect this code with a mutex: Extcon may immediately send a notification, and the worker may run in parallel.",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

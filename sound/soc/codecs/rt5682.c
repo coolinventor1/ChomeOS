@@ -1064,9 +1064,8 @@ static int rt5682_set_jack_detect(struct snd_soc_component *component,
 			snd_soc_component_update_bits(component,
 				RT5682_SAR_IL_CMD_1, RT5682_SAR_POW_MASK,
 				RT5682_SAR_POW_EN);
-			/* Hack IRQ to be GPIO function. */
 			regmap_update_bits(rt5682->regmap, RT5682_GPIO_CTRL_1,
-				RT5682_GP1_PIN_MASK, RT5682_GP1_PIN_GPIO1);
+				RT5682_GP1_PIN_MASK, RT5682_GP1_PIN_IRQ);
 			regmap_update_bits(rt5682->regmap, RT5682_RC_CLK_CTRL,
 				RT5682_POW_IRQ | RT5682_POW_JDH |
 				RT5682_POW_ANA, RT5682_POW_IRQ |
@@ -1221,8 +1220,6 @@ static const struct snd_kcontrol_new rt5682_snd_controls[] = {
 	SOC_DOUBLE_TLV("STO1 ADC Boost Gain Volume", RT5682_STO1_ADC_BOOST,
 		RT5682_STO1_ADC_L_BST_SFT, RT5682_STO1_ADC_R_BST_SFT,
 		3, 0, adc_bst_tlv),
-
-	SOC_SINGLE("GPIO1 Switch", RT5682_GPIO_CTRL_2, 14, 1, 0)
 };
 
 

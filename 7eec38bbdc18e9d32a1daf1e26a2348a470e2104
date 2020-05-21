@@ -16,6 +16,24 @@
       "revId": "7eec38bbdc18e9d32a1daf1e26a2348a470e2104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2be48e9_a898296d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-05-21T14:15:05Z",
+      "side": 1,
+      "message": "Let me fix it here so I don\u0027t forget it when upstreaming. Thanks for noticing.",
+      "parentUuid": "43f65084_caadaef8",
+      "revId": "7eec38bbdc18e9d32a1daf1e26a2348a470e2104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

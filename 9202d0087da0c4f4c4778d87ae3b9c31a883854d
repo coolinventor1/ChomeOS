@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "5c18ae83_e35c2be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-22T01:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0184db_48bbf81e",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c465659_c6aa1d1f",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2
@@ -240,6 +258,24 @@
       "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9b99df_21cc9a59",
+        "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-22T01:28:38Z",
+      "side": 1,
+      "message": "Pushed a new patch which (I think) handles this with just a \"suspended\" flag.",
+      "parentUuid": "8083073e_c76ee085",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e96d71ba_43633a20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-22T00:12:28Z",
+      "side": 1,
+      "message": "Yeah, I was confused by that part itself too, initially. Here is why I think it is there:\n\n- extcon_get_edev_by_phandle() can fail with -EPROBE_DEFER. That means the extcon_device is present and defined in the DT node, but it hasn\u0027t been initialized yet, so we should fail our (i.e dwc3) probe and try again later (by returning EPROBE_DEFER ourselves).\n\n- platforms can also chose to not use extcon at all (so the DT node isn\u0027t present). In that case we should just return 0 (the device_property_read_bool checks whether the property is defined in the DT node).",
+      "parentUuid": "4764398f_8758f43e",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c465659_c6aa1d1f",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2

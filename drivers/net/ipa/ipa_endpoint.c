@@ -519,8 +519,11 @@ static void ipa_endpoint_init_hdr_metadata_mask(struct ipa_endpoint *endpoint)
 	offset = IPA_REG_ENDP_INIT_HDR_METADATA_MASK_N_OFFSET(endpoint_id);
 
 	/* Note that HDR_ENDIANNESS indicates big endian header fields */
-	if (!endpoint->toward_ipa && endpoint->data->qmap)
+	if (!endpoint->toward_ipa && endpoint->data->qmap) {
 		val = cpu_to_be32(IPA_ENDPOINT_QMAP_METADATA_MASK);
+		printk(" === endpoint %u be32 mux_id mask is 0x%08x\n",
+		       endpoint->endpoint_id, val);
+	}
 
 	iowrite32(val, endpoint->ipa->reg_virt + offset);
 }
@@ -740,6 +743,9 @@ int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb)
 		goto err_trans_free;
 	trans->data = skb;	/* transaction owns skb now */
 
+	printk(" === ep %u TX %u mux_id %hhu\n", endpoint->endpoint_id,
+	       skb->len, *((char *)skb->data + 1));
+
 	gsi_trans_commit(trans, !netdev_xmit_more());
 
 	return 0;
@@ -938,6 +944,12 @@ static bool ipa_endpoint_skb_build(struct ipa_endpoint *endpoint,
 		skb_reserve(skb, NET_SKB_PAD);
 		skb_put(skb, len);
 	}
+
+	printk(" === ep %u RX len %u header %02hhu %02hhu %02hhu %02hhu "
+	       "(mux_id %hhu)\n", endpoint->endpoint_id, skb->len,
+	       *((char *)skb->data + 0), *((char *)skb->data + 1),
+	       *((char *)skb->data + 2), *((char *)skb->data + 3),
+	       *((char *)skb->data + 1));
 
 	/* Receive the buffer (or record drop if unable to build it) */
 	ipa_modem_skb_rx(endpoint->netdev, skb);

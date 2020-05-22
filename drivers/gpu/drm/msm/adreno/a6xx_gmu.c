@@ -141,7 +141,11 @@ void a6xx_gmu_set_freq(struct msm_gpu *gpu, struct dev_pm_opp *opp)
 
 	gmu->freq = gmu->gpu_freqs[perf_index];
 
-	dev_pm_opp_set_bw(&gpu->pdev->dev, opp);
+	/*
+	 * Eventually we will want to scale the path vote with the frequency but
+	 * for now leave it at max so that the performance is nominal.
+	 */
+	icc_set_bw(gpu->icc_path, 0, MBps_to_icc(7216));
 }
 
 unsigned long a6xx_gmu_get_freq(struct msm_gpu *gpu)

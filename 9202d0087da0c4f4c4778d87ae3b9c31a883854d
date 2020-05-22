@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "fb0184db_48bbf81e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-22T00:26:28Z",
+      "side": 1,
+      "message": "Sorry, I misread your comment. My apologies. Yeah, I think we can just return without error after handling -ENODEV. I will incorporate this in the new patch version.\n\nThanks!",
+      "parentUuid": "e96d71ba_43633a20",
+      "revId": "9202d0087da0c4f4c4778d87ae3b9c31a883854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c465659_c6aa1d1f",
         "filename": "drivers/usb/dwc3/dwc3-of-simple.c",
         "patchSetId": 2

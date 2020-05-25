@@ -160,6 +160,7 @@
 
 &gpu {
 /*
+	supply-names = "mali","mali_sram";
 	mali-supply = <&mt8192_vgpu_reg>;
 	mali_sram-supply = <&mt8192_vsram_gpu_reg>;
 */

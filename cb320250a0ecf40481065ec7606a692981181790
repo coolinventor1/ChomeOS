@@ -16,6 +16,24 @@
       "revId": "cb320250a0ecf40481065ec7606a692981181790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9585781a_36d92d97",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-05-25T12:33:47Z",
+      "side": 0,
+      "message": "We have a bug for revert https://b.corp.google.com/issues/157296071\nI think we can create another one for investigation of the root cause and fix up-streaming.\nWill this be OK?",
+      "parentUuid": "0234fef5_911b56ca",
+      "revId": "cb320250a0ecf40481065ec7606a692981181790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

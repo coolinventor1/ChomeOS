@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d9ea6f_76b2f1cd",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:06:50Z",
+      "side": 1,
+      "message": "kzalloc",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfb9b6f_a779aae0",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:06:50Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to print an error on alloc error (ditto above), core will do that for you.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 21
+      },
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2246e0_cac9bf4b",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:06:50Z",
+      "side": 1,
+      "message": "kzalloc",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca85c404_79003e12",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:06:50Z",
+      "side": 1,
+      "message": "To answer your question in the other bug, I think this makes sense, as having mapped memory will make bouncing copies easier (and faster).",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

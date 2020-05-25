@@ -475,27 +475,17 @@
                                 "clk_sub_parent",
                                 "subsys_mfg_cg";
 
-                        power-domains = <&scpsys MT8192_POWER_DOMAIN_MFG2>;
-                };
-
-                gpu_core1: mali_gpu_core1 {
-                        compatible = "mediatek,gpu_core1";
-                        power-domains = <&scpsys MT8192_POWER_DOMAIN_MFG3>;
-                };
-
-                gpu_core2: mali_gpu_core2 {
-                        compatible = "mediatek,gpu_core2";
-                        power-domains = <&scpsys MT8192_POWER_DOMAIN_MFG4>;
-                };
-
-                gpu_core3: mali_gpu_core3 {
-                        compatible = "mediatek,gpu_core3";
-                        power-domains = <&scpsys MT8192_POWER_DOMAIN_MFG5>;
-                };
-
-                gpu_core4: mali_gpu_core4 {
-                        compatible = "mediatek,gpu_core4";
-                        power-domains = <&scpsys MT8192_POWER_DOMAIN_MFG6>;
+			power-domains =
+				<&scpsys MT8192_POWER_DOMAIN_MFG2>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG3>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG4>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG5>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG6>;
+			power-domain-names = "core0",
+					     "core1",
+					     "core2",
+					     "core3",
+					     "core4";
                 };
 
                 gpu_opp_table: opp_table0 {

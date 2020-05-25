@@ -557,7 +557,6 @@
 			compatible = "mediatek,mt8192-mfgcfg", "syscon";
 			reg = <0 0x13fbf000 0 0x1000>;
 			#clock-cells = <1>;
-			status = "disabled";
 		};
 
 		mmsys: mmsys@14000000 {

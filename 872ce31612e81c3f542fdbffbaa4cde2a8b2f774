@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e9b255a3_cfd8be8f",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:09:41Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 999,
+        "startChar": 18,
+        "endLine": 999,
+        "endChar": 22
+      },
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f06d61_67a28fd7",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:09:41Z",
+      "side": 1,
+      "message": "I think you can directly call that inside the if statement above.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 1,
+        "endLine": 1007,
+        "endChar": 21
+      },
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d9ea6f_76b2f1cd",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2

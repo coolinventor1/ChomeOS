@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f616d38_14fc1067",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this and most of the functions in this file be static?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5343b51_8f2fe635",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Do we need some out of bounds check here?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58ea1a79_79616373",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Do we need some sanity check of dma_addr here?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb3af86_a74937c0",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "nit: Does this simple operation deserve its own function?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f5330c8_2551de6a",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -13,6 +81,149 @@
       "writtenOn": "2020-05-25T02:16:15Z",
       "side": 1,
       "message": "Why is !dev_is_dma_coherent(dev) not added here?\n\n(not sure myself, just looking at symmetry)",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3ee23d_f25152cf",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "dma_direct_sync_single_for_cpu() should check it itself anyway.",
+      "parentUuid": "9f5330c8_2551de6a",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef95ded3_b0b073d2",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "This copy should be also done only if (!(attrs \u0026 DMA_ATTR_SKIP_CPU_SYNC)).",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20ae4f6_47eb61da",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be possible to replace the sync+copy block with a conditional call to dma_bounced_sync_single_for_cpu()?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210839be_c84caed4",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "A note about portability: On some architectures, e.g. 32-bit ARM, not all memory has the kernel identity mapping. In such case the memory needs to be mapped first to be copied.\n\nFor an example, please see the implementation of how such pages are handled when zeroing allocated DMA memory in ARM DMA mapping ops:\nhttps://elixir.bootlin.com/linux/latest/source/arch/arm/mm/dma-mapping.c#L265",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb3f322_90484461",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "The copy should be skipped if (attrs \u0026 DMA_ATTR_SKIP_CPU_SYNC).",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11180b7c_ba656155",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Why not use dma_direct_sync_single_for_device() and remove the explicit check for !dev_is_dma_coherent(dev)?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46076c52_2bf2fcb8",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Actually, couldn\u0027t we replace the whole block of copy+sync with a call to dma_bounced_sync_single_for_device() if (!(attrs \u0026 DMA_ATTR_SKIP_CPU_SYNC))?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd181491_54ed9da2",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Do we perhaps want to do some sanity check whether the DMA address really belongs to a bounced buffer?",
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +247,98 @@
         "endLine": 141,
         "endChar": 33
       },
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0246c916_1da37254",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Yeah, this is weird, but the direct DMA ops seem to be doing the same [1] and this call seems to be only implemented on some mips platforms [2].\n\n[1] https://elixir.bootlin.com/linux/latest/source/kernel/dma/direct.c#L286\n[2] https://elixir.bootlin.com/linux/v5.7-rc7/ident/arch_sync_dma_for_cpu_all",
+      "parentUuid": "5f55d2ab_1d9532e5",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a69fcb3_581db8cd",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Could we instead just call dma_direct_sync_single_for_cpu()?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d67fb827_654e7d47",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b2a95e_6ce3f1ab",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e054d21_37dc7622",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:11:25Z",
+      "side": 1,
+      "message": "AFAIK .mmap only applies to memory allocated using .alloc, so if the latter is not present, the former also doesn\u0027t make sense.",
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5330c8_2551de6a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:16:15Z",
+      "side": 1,
+      "message": "Why is !dev_is_dma_coherent(dev) not added here?\n\n(not sure myself, just looking at symmetry)",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f55d2ab_1d9532e5",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-25T02:16:15Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 33
+      },
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

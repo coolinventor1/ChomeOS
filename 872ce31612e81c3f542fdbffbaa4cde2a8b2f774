@@ -48,6 +48,40 @@
     },
     {
       "key": {
+        "uuid": "350f394a_3f63a0a1",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "Why do we need to try with 0 first?",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557a67d4_e6a8598d",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "Would we perhaps want to check if the device has an \"iommus\" property and print a warning, since we would ignore the IOMMU?",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d9ea6f_76b2f1cd",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -59,6 +93,81 @@
       "writtenOn": "2020-05-25T02:06:50Z",
       "side": 1,
       "message": "kzalloc",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56858c2a_7ee1e808",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "Also sizeof(*mem) to avoid repeating the type.",
+      "parentUuid": "46d9ea6f_76b2f1cd",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a65f8c_139e9f47",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "No need to print errors explicitly on failed allocations, because the allocator already prints one, with a backtrace.",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c3547e_8b8ada40",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "Nothing to clean up at this point, so we can just return -ENOMEM;",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfd8527_5d8cb6fb",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "sizeof(*mem-\u003eorig_addr) to avoid explicitly repeating the type.",
+      "range": {
+        "startLine": 238,
+        "startChar": 38,
+        "endLine": 238,
+        "endChar": 52
+      },
       "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +197,23 @@
     },
     {
       "key": {
+        "uuid": "d0c3acae_6647c47f",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "The code at the out: label seems to also call kfree(mem-\u003eorig_addr). While it is not an error to do so, it would generally look cleaner if each clean-up step had its own label. Then it would be also easier to tell that the clean up is complete.",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac2246e0_cac9bf4b",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -99,6 +225,41 @@
       "writtenOn": "2020-05-25T02:06:50Z",
       "side": 1,
       "message": "kzalloc",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbcc5bf_f08caf85",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "Or maybe rather kcalloc(BITS_TO_LONGS(mem-\u003epages), sizeof(*mem-\u003ebitmap))?\n\nBut actually, we probably want to use bitmap_zalloc() here. :)",
+      "parentUuid": "ac2246e0_cac9bf4b",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c92b9d8_4e6b38d3",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-25T15:34:57Z",
+      "side": 1,
+      "message": "We could use bitmap_free() here for symmetry with bitmap_zalloc().",
       "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

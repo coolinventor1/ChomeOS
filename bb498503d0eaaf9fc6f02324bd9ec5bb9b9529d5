@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2da0530f_b344d8d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-05-26T17:12:14Z",
+      "side": 1,
+      "message": "the patch was probably part of the interconnect stack at some point, will change to the USB umbrella bug",
+      "parentUuid": "cc81d2ee_f4c7e748",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "bb498503d0eaaf9fc6f02324bd9ec5bb9b9529d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1be68ec_94edd5b8",
         "filename": "Documentation/devicetree/bindings/usb/qcom,dwc3.yaml",
         "patchSetId": 12

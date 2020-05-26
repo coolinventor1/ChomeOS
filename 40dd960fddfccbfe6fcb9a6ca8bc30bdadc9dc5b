@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5821b0ba_122149d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-05-26T17:52:14Z",
+      "side": 1,
+      "message": "Why is this w/ @google.com address? Others in the series are @chromium.org",
+      "revId": "40dd960fddfccbfe6fcb9a6ca8bc30bdadc9dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

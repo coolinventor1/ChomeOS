@@ -457,6 +457,19 @@
 			status = "disabled";
 		};
 
+		mmc1: mmc@11f70000 {
+			compatible = "mediatek,mt8192-mmc";
+			reg = <0 0x11f70000 0 0x1000>,
+			      <0 0x11c70000 0 0x1000>;
+			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&topckgen CLK_TOP_MSDC30_1_SEL>,
+				<&msdc_top CLK_MSDC_TOP_H_MST_1P>,
+				<&msdc_top CLK_MSDC_TOP_SRC_1P>;
+			clock-names = "source", "hclk", "source_cg";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
+			status = "disabled";
+		};
+
 		ufsphy: phy@11fa0000 {
 			compatible = "mediatek,mt8183-ufsphy";
 			reg = <0 0x11fa0000 0 0xc000>;

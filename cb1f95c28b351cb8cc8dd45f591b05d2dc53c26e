@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00799fd0_347aef32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-05-26T15:05:42Z",
+      "side": 1,
+      "message": "Add to make the bot happy.\nSigned-off-by: Shirish S \u003cshirish.s@amd.com\u003e",
+      "revId": "cb1f95c28b351cb8cc8dd45f591b05d2dc53c26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

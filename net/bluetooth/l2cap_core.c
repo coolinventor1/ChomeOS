@@ -64,6 +64,11 @@ static void l2cap_send_disconn_req(struct l2cap_chan *chan, int err);
 static void l2cap_tx(struct l2cap_chan *chan, struct l2cap_ctrl *control,
 		     struct sk_buff_head *skbs, u8 event);
 
+static struct l2cap_chan *l2cap_connect(struct l2cap_conn *conn,
+					struct l2cap_cmd_hdr *cmd,
+					u8 *data, u8 rsp_code, u8 amp_id,
+					bool queue_if_fail);
+
 static inline u8 bdaddr_type(u8 link_type, u8 bdaddr_type)
 {
 	if (link_type == LE_LINK) {
@@ -1860,6 +1865,56 @@ static void l2cap_retrans_timeout(struct work_struct *work)
 	l2cap_tx(chan, NULL, NULL, L2CAP_EV_RETRANS_TO);
 	l2cap_chan_unlock(chan);
 	l2cap_chan_put(chan);
+}
+
+static void l2cap_add_pending_encrypt_conn(struct l2cap_conn *conn,
+					   struct l2cap_cmd_hdr *cmd,
+					   struct l2cap_conn_req *req,
+					   u8 rsp_code, u8 amp_id)
+{
+	struct pending_conn *pend = kzalloc(sizeof(*pend), GFP_KERNEL);
+
+	pend->cmd = kzalloc(sizeof(*cmd), GFP_KERNEL);
+	memcpy(pend->cmd, cmd, sizeof(*cmd));
+	pend->req = kzalloc(sizeof(*req), GFP_KERNEL);
+	memcpy(pend->req, req, sizeof(*req));
+	pend->rsp_code = rsp_code;
+	pend->amp_id = amp_id;
+
+	list_add_tail(&pend->list, &conn->pending_conns);
+	queue_delayed_work(conn->hcon->hdev->workqueue,
+			   &conn->remove_pending_encrypt_conn,
+			   PENDING_ENCRYPT_CONN_TIMEOUT);
+}
+
+void l2cap_process_pending_encrypt_conn(struct hci_conn *hcon)
+{
+	struct l2cap_conn *conn = hcon->l2cap_data;
+	struct list_head *pos;
+	struct list_head *tmp;
+
+	if (!conn)
+		return;
+
+	list_for_each_safe(pos, tmp, &conn->pending_conns) {
+		struct pending_conn *pend = list_entry(pos, struct pending_conn,
+						       list);
+
+		l2cap_connect(conn, pend->cmd, (u8 *)pend->req, pend->rsp_code,
+			      pend->amp_id, false);
+		list_del(pos);
+		kfree(pend->cmd);
+		kfree(pend->req);
+		kfree(pend);
+	}
+}
+
+static void l2cap_remove_pending_encrypt_conn(struct work_struct *work)
+{
+	struct l2cap_conn *conn = container_of(work, struct l2cap_conn,
+					    remove_pending_encrypt_conn.work);
+
+	l2cap_process_pending_encrypt_conn(conn->hcon);
 }
 
 static void l2cap_streaming_send(struct l2cap_chan *chan,
@@ -3829,7 +3884,8 @@ static inline int l2cap_command_rej(struct l2cap_conn *conn,
 
 static struct l2cap_chan *l2cap_connect(struct l2cap_conn *conn,
 					struct l2cap_cmd_hdr *cmd,
-					u8 *data, u8 rsp_code, u8 amp_id)
+					u8 *data, u8 rsp_code, u8 amp_id,
+					bool queue_if_fail)
 {
 	struct l2cap_conn_req *req = (struct l2cap_conn_req *) data;
 	struct l2cap_conn_rsp rsp;
@@ -3855,8 +3911,15 @@ static struct l2cap_chan *l2cap_connect(struct l2cap_conn *conn,
 	/* Check if the ACL is secure enough (if not SDP) */
 	if (psm != cpu_to_le16(L2CAP_PSM_SDP) &&
 	    !hci_conn_check_link_mode(conn->hcon)) {
-		conn->disc_reason = HCI_ERROR_AUTH_FAILURE;
-		result = L2CAP_CR_SEC_BLOCK;
+		if (!queue_if_fail) {
+			conn->disc_reason = HCI_ERROR_AUTH_FAILURE;
+			result = L2CAP_CR_SEC_BLOCK;
+			goto response;
+		}
+
+		l2cap_add_pending_encrypt_conn(conn, cmd, req, rsp_code,
+					       amp_id);
+		result = L2CAP_CR_PEND;
 		goto response;
 	}
 
@@ -3977,7 +4040,7 @@ static int l2cap_connect_req(struct l2cap_conn *conn,
 		mgmt_device_connected(hdev, hcon, 0, NULL, 0);
 	hci_dev_unlock(hdev);
 
-	l2cap_connect(conn, cmd, data, L2CAP_CONN_RSP, 0);
+	l2cap_connect(conn, cmd, data, L2CAP_CONN_RSP, 0, true);
 	return 0;
 }
 
@@ -4547,7 +4610,7 @@ static int l2cap_create_channel_req(struct l2cap_conn *conn,
 	/* For controller id 0 make BR/EDR connection */
 	if (req->amp_id == AMP_ID_BREDR) {
 		l2cap_connect(conn, cmd, data, L2CAP_CREATE_CHAN_RSP,
-			      req->amp_id);
+			      req->amp_id, true);
 		return 0;
 	}
 
@@ -4562,7 +4625,7 @@ static int l2cap_create_channel_req(struct l2cap_conn *conn,
 	}
 
 	chan = l2cap_connect(conn, cmd, data, L2CAP_CREATE_CHAN_RSP,
-			     req->amp_id);
+			     req->amp_id, true);
 	if (chan) {
 		struct amp_mgr *mgr = conn->hcon->amp_mgr;
 		struct hci_conn *hs_hcon;
@@ -7106,8 +7169,11 @@ static struct l2cap_conn *l2cap_conn_add(struct hci_conn *hcon)
 
 	INIT_LIST_HEAD(&conn->chan_l);
 	INIT_LIST_HEAD(&conn->users);
+	INIT_LIST_HEAD(&conn->pending_conns);
 
 	INIT_DELAYED_WORK(&conn->info_timer, l2cap_info_timeout);
+	INIT_DELAYED_WORK(&conn->remove_pending_encrypt_conn,
+			  l2cap_remove_pending_encrypt_conn);
 
 	skb_queue_head_init(&conn->pending_rx);
 	INIT_WORK(&conn->pending_rx_work, process_pending_rx);

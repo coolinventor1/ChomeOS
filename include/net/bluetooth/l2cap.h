@@ -654,6 +654,9 @@ struct l2cap_conn {
 	struct mutex		chan_lock;
 	struct kref		ref;
 	struct list_head	users;
+
+	struct delayed_work	remove_pending_encrypt_conn;
+	struct list_head	pending_conns;
 };
 
 struct l2cap_user {
@@ -678,6 +681,16 @@ struct l2cap_pinfo {
 	struct bt_sock		bt;
 	struct l2cap_chan	*chan;
 	struct sk_buff		*rx_busy_skb;
+};
+
+#define PENDING_ENCRYPT_CONN_TIMEOUT	msecs_to_jiffies(2000) /* 2 seconds */
+
+struct pending_conn {
+	struct list_head list;
+	struct l2cap_cmd_hdr *cmd;
+	struct l2cap_conn_req *req;
+	u8 rsp_code;
+	u8 amp_id;
 };
 
 enum {
@@ -947,5 +960,7 @@ void l2cap_conn_put(struct l2cap_conn *conn);
 
 int l2cap_register_user(struct l2cap_conn *conn, struct l2cap_user *user);
 void l2cap_unregister_user(struct l2cap_conn *conn, struct l2cap_user *user);
+
+void l2cap_process_pending_encrypt_conn(struct hci_conn *hcon);
 
 #endif /* __L2CAP_H */

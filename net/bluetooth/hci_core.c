@@ -3183,6 +3183,67 @@ done:
 	return ret ? notifier_from_errno(-EBUSY) : NOTIFY_STOP;
 }
 
+static void hci_add_pending_acl(struct hci_dev *hdev, struct sk_buff *skb,
+				__u16 handle, __u16 flags)
+{
+	struct pending_acl *acl = kzalloc(sizeof(*acl), GFP_KERNEL);
+
+	acl->handle = handle;
+	acl->flags = flags;
+	acl->skb = skb;
+
+	list_add_tail(&acl->list, &hdev->pending_acls);
+	queue_delayed_work(hdev->workqueue, &hdev->remove_pending_acl,
+			   PENDING_ACL_TIMEOUT);
+}
+
+void hci_process_pending_acl(struct hci_dev *hdev, struct hci_conn *conn)
+{
+	struct list_head *pos;
+	struct list_head *tmp;
+	bool reset_timer = false;
+
+	list_for_each_safe(pos, tmp, &hdev->pending_acls) {
+		struct pending_acl *acl = list_entry(pos, struct pending_acl,
+						      list);
+
+		if (acl->handle != conn->handle)
+			continue;
+
+		l2cap_recv_acldata(conn, acl->skb, acl->flags);
+		list_del(pos);
+		kfree(acl);
+		reset_timer = true;
+	}
+
+	if (reset_timer)
+		mod_delayed_work(hdev->workqueue, &hdev->remove_pending_acl,
+				 PENDING_ACL_TIMEOUT);
+}
+
+/* Remove the oldest pending ACL packet upon timeout */
+static void hci_remove_pending_acl(struct work_struct *work)
+{
+	struct hci_dev *hdev = container_of(work, struct hci_dev,
+					    remove_pending_acl.work);
+	struct pending_acl *oldest =
+			list_first_entry_or_null(&hdev->pending_acls,
+						 struct pending_acl, list);
+	if (!oldest)
+		return;
+
+	bt_dev_err(hdev, "ACL packet for unknown connection handle %d",
+		   oldest->handle);
+
+	list_del(hdev->pending_acls.next);
+	kfree_skb(oldest->skb);
+	kfree(oldest);
+
+	if (!list_empty(&hdev->pending_acls))
+		queue_delayed_work(hdev->workqueue, &hdev->remove_pending_acl,
+				   PENDING_ACL_TIMEOUT);
+}
+
 /* Alloc HCI device */
 struct hci_dev *hci_alloc_dev(void)
 {
@@ -3252,6 +3313,7 @@ struct hci_dev *hci_alloc_dev(void)
 	INIT_LIST_HEAD(&hdev->conn_hash.list);
 	INIT_LIST_HEAD(&hdev->adv_instances);
 	INIT_LIST_HEAD(&hdev->blocked_keys);
+	INIT_LIST_HEAD(&hdev->pending_acls);
 
 	INIT_WORK(&hdev->rx_work, hci_rx_work);
 	INIT_WORK(&hdev->cmd_work, hci_cmd_work);
@@ -3261,6 +3323,7 @@ struct hci_dev *hci_alloc_dev(void)
 	INIT_WORK(&hdev->suspend_prepare, hci_prepare_suspend);
 
 	INIT_DELAYED_WORK(&hdev->power_off, hci_power_off);
+	INIT_DELAYED_WORK(&hdev->remove_pending_acl, hci_remove_pending_acl);
 
 	skb_queue_head_init(&hdev->rx_q);
 	skb_queue_head_init(&hdev->cmd_q);
@@ -4335,11 +4398,8 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
 		l2cap_recv_acldata(conn, skb, flags);
 		return;
 	} else {
-		bt_dev_err(hdev, "ACL packet for unknown connection handle %d",
-			   handle);
+		hci_add_pending_acl(hdev, skb, handle, flags);
 	}
-
-	kfree_skb(skb);
 }
 
 /* SCO data packet */

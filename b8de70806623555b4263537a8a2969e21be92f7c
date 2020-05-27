@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b942bdc9_054085b6",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4402,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2020-05-27T02:37:42Z",
+      "side": 1,
+      "message": "This is an invalid case in UART.\nSuggest to restrict it only to USB case, or even more generic, add a driver API to return whether its supports serialization of command and data path.",
+      "revId": "b8de70806623555b4263537a8a2969e21be92f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

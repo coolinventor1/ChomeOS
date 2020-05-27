@@ -16,6 +16,24 @@
       "revId": "b8de70806623555b4263537a8a2969e21be92f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57eb24ae_0fdbb81c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4402,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-05-27T14:50:19Z",
+      "side": 1,
+      "message": "While that\u0027s a correct assertion, this layer is transport agnostic.  If this is detected on a UART device, the code would still handle it generically or timeout accordingly.\n\nNote that I didn\u0027t comment, but a similar condition also exist around the encryption state change which would need to be handle in almost an identical way \"encryption pending acl\"...",
+      "parentUuid": "b942bdc9_054085b6",
+      "revId": "b8de70806623555b4263537a8a2969e21be92f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

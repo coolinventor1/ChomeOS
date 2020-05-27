@@ -394,8 +394,6 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		return ret;
 
-	pr_err("%s %s\n", __func__, scpd->data->name);
-
 	ret = scpsys_clk_enable(scpd->clk, MAX_CLKS);
 	if (ret)
 		goto err_clk;
@@ -434,8 +432,6 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err_sram;
 
-	pr_err("%s %s done\n", __func__, scpd->data->name);
-
 	return 0;
 
 err_sram:
@@ -458,8 +454,6 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	u32 val;
 	int ret, tmp;
 
-	pr_err("%s %s SKIPPING\n", __func__, scpd->data->name);
-	/* This makes booting slow, and breaks msdc unless we add the power domain */
 	if (1)
 		return 0;
 
@@ -501,8 +495,6 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	ret = scpsys_regulator_disable(scpd);
 	if (ret < 0)
 		goto out;
-
-	pr_err("%s %s done\n", __func__, scpd->data->name);
 
 	return 0;
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "344204ea_a649f318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2020-05-27T16:24:18Z",
+      "side": 1,
+      "message": "Please test with command  ls -l /sys/bus/acpi/devices/INT3404:00/ and as per commit message details.",
+      "revId": "0fec94818da1f16daf254e6e8738ea6305444cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

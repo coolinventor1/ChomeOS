@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5c32ce2_8edcf508",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-27T14:00:25Z",
+      "side": 1,
+      "message": "nit: The typical kernel convention is to use the imperative form for describing things, i.e.\n\n   Change CONFIG_VIRTIO_WL to tristate [...].\n\nIt is also a good practice to explain why the change is being made, e.g.\n\n   There is no good reason for the virtio-wl driver not to be buildable as a module. [...]",
+      "revId": "8c482a34f4ad72973dadc6986c28159f7dfe2e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f96b6da_cb7dc714",
         "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2020-05-27T04:43:48Z",
       "side": 1,
       "message": "I wonder if it would make sense to split this into a separate CL so that it can be merged with the original CL at the next kernel uprev, as \u0027Fixes: cea7ac75b048 (\"CHROMIUM: drm/virtio: Add interfaces to share dma bufs via virtwl.\")\u0027.\nOr maybe just add that tag to this commit description.",
+      "revId": "8c482a34f4ad72973dadc6986c28159f7dfe2e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f77cc84_a38a644a",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-05-27T14:00:25Z",
+      "side": 1,
+      "message": "Agreed. In general, the kernel practice is to split the changes related to separate components (i.e. virtio-gpu and virtio-wl here) into separate patches.\n\nIt doesn\u0027t matter in practice I guess, but if changing the other things already, I\u0027d also make this EXPORT_SYMBOL_GPL() to prevent a misuse of the symbol by some proprietary code.",
+      "parentUuid": "8f96b6da_cb7dc714",
       "revId": "8c482a34f4ad72973dadc6986c28159f7dfe2e5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

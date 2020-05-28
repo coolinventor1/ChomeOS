@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "278be781_f7b86d80",
+        "filename": "drivers/mailbox/mtk-cmdq-debug.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-05-28T08:33:42Z",
+      "side": 1,
+      "message": "OK, got it.",
+      "parentUuid": "c725a025_84afcad7",
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db1bae43_ae6b596d",
         "filename": "drivers/mailbox/mtk-cmdq-debug.c",
         "patchSetId": 52

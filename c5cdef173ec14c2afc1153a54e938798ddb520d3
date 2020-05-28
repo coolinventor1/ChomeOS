@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "677c75b7_bccf7bdc",
+        "filename": "drivers/mailbox/mtk-cmdq-debug.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-05-28T08:35:38Z",
+      "side": 1,
+      "message": "If I\u0027m driver owner, I would not print event name in debug message, I would just print event number. The idea is equal to print error number rather than a string. You could use error number to find out what the error is.",
+      "parentUuid": "c725a025_84afcad7",
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db1bae43_ae6b596d",
         "filename": "drivers/mailbox/mtk-cmdq-debug.c",
         "patchSetId": 52

@@ -415,7 +415,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	int ret;
 
 	tcss_req[0] = req_type | tcss_info->usb3_port << EC_USB3_PORT_SHIFT;
-
+	dev_info(info->dev, "port = %d Mux mode request= %d\n", port, req_type);
 	switch (req_type) {
 	case PMC_IPC_CONN_REQ_RES:
 		tcss_req[1] = tcss_info->usb2_port |
@@ -505,6 +505,35 @@ err:
 	return -EIO;
 }
 
+
+static int handle_dual_role_data_swap(struct cros_ec_tcss_info *info,
+					struct cros_ec_tcss_data *prev_data,
+					struct cros_ec_tcss_data *curr_data,
+					u8 port)
+{
+	int ret = 0;
+
+	/*
+	 * Set HPD level = 0 before doing disconnect followed by USB mode
+	 */
+	if (prev_data->conn_mode == PMC_IPC_ALT_MODE &&
+		curr_data->mux_info.hpd_lvl != prev_data->mux_info.hpd_lvl) {
+
+		ret = cros_ec_tcss_req(info, PMC_IPC_HPD_REQ_RES,
+					       port, &curr_data->mux_info);
+		if (ret < 0)
+			return ret;
+	}
+	ret = cros_ec_tcss_req(info, PMC_IPC_DIS_REQ_RES,
+					       port, &curr_data->mux_info);
+	if (ret < 0)
+		return ret;
+
+	prev_data->conn_mode = PMC_IPC_DISCONNECT_MODE;
+
+	return ret;
+}
+
 static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info, u8 port)
 {
 	struct cros_ec_tcss_data *tcss_info;
@@ -520,15 +549,25 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info, u8 port)
 	if (ret < 0)
 		return ret;
 
+	/*
+	 * Call data role swap function if the facing port is different
+	 */
+	if (tcss_info->mux_info.ufp != port_data.mux_info.ufp) {
+		ret = handle_dual_role_data_swap(info,
+				tcss_info, &port_data, port);
+		if (ret < 0)
+			return ret;
+	}
+
 	next_seq = cros_ec_tcss_get_next_state_req(&port_data, tcss_info);
 	if (!next_seq)
 		return 0;
 
-	dev_dbg(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
+	dev_info(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
 		port, port_data.mux_info.ufp, port_data.mux_info.dp,
 		port_data.mux_info.usb, port_data.mux_info.polarity);
 
-	dev_dbg(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
+	dev_info(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
 		port_data.mux_info.hpd_lvl, port_data.mux_info.hpd_irq,
 		port_data.mux_info.dp_mode, port_data.conn_mode);
 

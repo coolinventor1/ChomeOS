@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e956525_f08316ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 52
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-28T08:08:18Z",
+      "side": 1,
+      "message": "add b:156570472 as well",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db1bae43_ae6b596d",
         "filename": "drivers/mailbox/mtk-cmdq-debug.c",
         "patchSetId": 52

@@ -1479,18 +1479,3 @@
 		};
 	};
 };
-
-
-&pio {
-	pcie_pinmux: pcie_pinmux {
-		pcie_wake {
-			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
-		};
-		pcie_pereset {
-			pinmux = <PINMUX_GPIO64__FUNC_PCIE_PERESET_N>;
-		};
-		pcie_clkreq {
-			pinmux = <PINMUX_GPIO65__FUNC_PCIE_CLKREQ_N>;
-		};
-	};
-};

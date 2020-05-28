@@ -746,6 +746,19 @@
 			};
 		};
 
+		nor_flash: spi@11234000 {
+			compatible = "mediatek,mt8173-nor";
+			reg = <0 0x11234000 0 0xe0>;
+			clocks = <&topckgen CLK_TOP_SFLASH_SEL>, <&infracfg CLK_INFRA_FLASHIF_SFLASH>;
+			clock-names = "spi", "sf";
+			assigned-clocks = <&topckgen CLK_TOP_SFLASH_SEL>;
+			assigned-clock-parents = <&clk26m>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			interrupts = <GIC_SPI 431 IRQ_TYPE_LEVEL_HIGH 0>;
+			status = "disabled";
+		};
+
 		ufshci@11270000 {
 			compatible = "mediatek,mt8183-ufshci";
 			reg = <0 0x11270000 0 0x2300>;

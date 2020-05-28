@@ -45,6 +45,30 @@
       "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed78110e_b5202b45",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-05-28T07:47:15Z",
+      "side": 1,
+      "message": "Yeah... We can remove it.",
+      "parentUuid": "ac09a907_7142a9cf",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 29
+      },
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

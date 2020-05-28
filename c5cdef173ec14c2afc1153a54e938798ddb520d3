@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db1bae43_ae6b596d",
+        "filename": "drivers/mailbox/mtk-cmdq-debug.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-28T07:33:41Z",
+      "side": 1,
+      "message": "tab indent. Also seems not used as this is only called in cmdq_dump_pkt, which is not used.",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 1
+      },
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac09a907_7142a9cf",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-28T07:33:41Z",
+      "side": 1,
+      "message": "Is this function used?",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 29
+      },
+      "revId": "c5cdef173ec14c2afc1153a54e938798ddb520d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

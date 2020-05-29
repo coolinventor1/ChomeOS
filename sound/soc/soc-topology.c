@@ -20,6 +20,7 @@
 //  This file only manages the core ALSA and ASoC components, all other bespoke
 //  firmware topology data is passed to component drivers for bespoke handling.
 
+#define DEBUG
 #include <linux/kernel.h>
 #include <linux/export.h>
 #include <linux/list.h>
@@ -280,6 +281,8 @@ static int soc_tplg_vendor_load(struct soc_tplg *tplg,
 {
 	if (tplg->pass != SOC_TPLG_PASS_VENDOR)
 		return 0;
+
+	dev_dbg(tplg->dev, "ASoC: loading vendor\n");
 
 	return soc_tplg_vendor_load_(tplg, hdr);
 }
@@ -1129,8 +1132,7 @@ static int soc_tplg_kcontrol_elems_load(struct soc_tplg *tplg,
 		return 0;
 	}
 
-	dev_dbg(tplg->dev, "ASoC: adding %d kcontrols at 0x%lx\n", hdr->count,
-		soc_tplg_get_offset(tplg));
+	dev_dbg(tplg->dev, "ASoC: loading %d kcontrols\n", le32_to_cpu(hdr->count));
 
 	for (i = 0; i < le32_to_cpu(hdr->count); i++) {
 
@@ -1203,6 +1205,8 @@ static int soc_tplg_dapm_graph_elems_load(struct soc_tplg *tplg,
 		return 0;
 	}
 
+	dev_dbg(tplg->dev, "ASoC: loading %d DAPM routes\n", count);
+
 	if (soc_tplg_check_elem_count(tplg,
 		sizeof(struct snd_soc_tplg_dapm_graph_elem),
 		count, le32_to_cpu(hdr->payload_size), "graph")) {
@@ -1211,9 +1215,6 @@ static int soc_tplg_dapm_graph_elems_load(struct soc_tplg *tplg,
 			count);
 		return -EINVAL;
 	}
-
-	dev_dbg(tplg->dev, "ASoC: adding %d DAPM routes for index %d\n", count,
-		hdr->index);
 
 	/* allocate memory for pointer to array of dapm routes */
 	routes = kcalloc(count, sizeof(struct snd_soc_dapm_route *),
@@ -1269,6 +1270,13 @@ static int soc_tplg_dapm_graph_elems_load(struct soc_tplg *tplg,
 		else
 			routes[i]->control = elem->control;
 
+		if (routes[i]->control)
+			dev_dbg(tplg->dev, "ASoC: creating DAPM route '%s' -> '%s' -> '%s'\n",
+				routes[i]->source, routes[i]->control, routes[i]->sink);
+		else
+			dev_dbg(tplg->dev, "ASoC: creating DAPM route '%s' -> '%s'\n",
+				routes[i]->source, routes[i]->sink);
+
 		/* add route dobj to dobj_list */
 		routes[i]->dobj.type = SND_SOC_DOBJ_GRAPH;
 		routes[i]->dobj.ops = tplg->ops;
@@ -1323,7 +1331,7 @@ static struct snd_kcontrol_new *soc_tplg_dapm_widget_dmixer_create(
 		tplg->pos += (sizeof(struct snd_soc_tplg_mixer_control) +
 			      le32_to_cpu(mc->priv.size));
 
-		dev_dbg(tplg->dev, " adding DAPM widget mixer control %s at %d\n",
+		dev_dbg(tplg->dev, " adding DAPM widget mixer control '%s' at %d\n",
 			mc->hdr.name, i);
 
 		kc[i].private_value = (long)sm;
@@ -1409,7 +1417,7 @@ static struct snd_kcontrol_new *soc_tplg_dapm_widget_denum_create(
 		tplg->pos += (sizeof(struct snd_soc_tplg_enum_control) +
 				ec->priv.size);
 
-		dev_dbg(tplg->dev, " adding DAPM widget enum control %s\n",
+		dev_dbg(tplg->dev, " adding DAPM widget enum control '%s'\n",
 			ec->hdr.name);
 
 		kc[i].private_value = (long)se;
@@ -1521,7 +1529,7 @@ static struct snd_kcontrol_new *soc_tplg_dapm_widget_dbytes_create(
 			      le32_to_cpu(be->priv.size));
 
 		dev_dbg(tplg->dev,
-			"ASoC: adding bytes kcontrol %s with access 0x%x\n",
+			" adding DAPM widget bytes kcontrol '%s' with access 0x%x\n",
 			be->hdr.name, be->hdr.access);
 
 		kc[i].private_value = (long)sbe;
@@ -1581,8 +1589,8 @@ static int soc_tplg_dapm_widget_create(struct soc_tplg *tplg,
 		SNDRV_CTL_ELEM_ID_NAME_MAXLEN)
 		return -EINVAL;
 
-	dev_dbg(tplg->dev, "ASoC: creating DAPM widget %s id %d\n",
-		w->name, w->id);
+	dev_dbg(tplg->dev, "ASoC: creating DAPM widget %s '%s'\n",
+		snd_soc_dapm_get_widget_type(get_widget_id(w->id)), w->name);
 
 	memset(&template, 0, sizeof(template));
 
@@ -1621,7 +1629,7 @@ static int soc_tplg_dapm_widget_create(struct soc_tplg *tplg,
 	}
 
 	control_hdr = (struct snd_soc_tplg_ctl_hdr *)tplg->pos;
-	dev_dbg(tplg->dev, "ASoC: template %s has %d controls of type %x\n",
+	dev_dbg(tplg->dev, "ASoC: template '%s' has %d controls of type %x\n",
 		w->name, w->num_kcontrols, control_hdr->type);
 
 	switch (le32_to_cpu(control_hdr->ops.info)) {
@@ -1727,7 +1735,7 @@ static int soc_tplg_dapm_widget_elems_load(struct soc_tplg *tplg,
 	if (tplg->pass != SOC_TPLG_PASS_WIDGET)
 		return 0;
 
-	dev_dbg(tplg->dev, "ASoC: adding %d DAPM widgets\n", count);
+	dev_dbg(tplg->dev, "ASoC: loading %d DAPM widgets\n", count);
 
 	for (i = 0; i < count; i++) {
 		widget = (struct snd_soc_tplg_dapm_widget *) tplg->pos;
@@ -1807,6 +1815,7 @@ static int soc_tplg_dai_create(struct soc_tplg *tplg,
 	struct snd_soc_pcm_stream *stream;
 	struct snd_soc_tplg_stream_caps *caps;
 	int ret;
+	char buf[64];
 
 	dai_drv = kzalloc(sizeof(struct snd_soc_dai_driver), GFP_KERNEL);
 	if (dai_drv == NULL)
@@ -1816,16 +1825,27 @@ static int soc_tplg_dai_create(struct soc_tplg *tplg,
 		dai_drv->name = kstrdup(pcm->dai_name, GFP_KERNEL);
 	dai_drv->id = le32_to_cpu(pcm->dai_id);
 
+	dev_dbg(tplg->comp->dev, "ASoC: creating dai '%s' id %d\n", dai_drv->name,
+		dai_drv->id);
+
 	if (pcm->playback) {
 		stream = &dai_drv->playback;
 		caps = &pcm->caps[SND_SOC_TPLG_STREAM_PLAYBACK];
 		set_stream_info(stream, caps);
+		dev_dbg(tplg->comp->dev, "ASoC: playback '%s' formats 0x%x%s rates 0x%x channels [%d:%d] rate [%d:%d]\n",
+			stream->stream_name, stream->formats, snd_pcm_format_name_str(buf, stream->formats) ? buf : "",
+			stream->rates, stream->channels_min, stream->channels_max,
+			stream->rate_min, stream->rate_max);
 	}
 
 	if (pcm->capture) {
 		stream = &dai_drv->capture;
 		caps = &pcm->caps[SND_SOC_TPLG_STREAM_CAPTURE];
 		set_stream_info(stream, caps);
+		dev_dbg(tplg->comp->dev, "ASoC: capture '%s' formats 0x%x%s rates 0x%x channels [%d:%d] rate [%d:%d]\n",
+			stream->stream_name, stream->formats, snd_pcm_format_name_str(buf, stream->formats) ? buf : "",
+			stream->rates, stream->channels_min, stream->channels_max,
+			stream->rate_min, stream->rate_max);
 	}
 
 	if (pcm->compress)
@@ -1919,6 +1939,13 @@ static int soc_tplg_fe_link_create(struct soc_tplg *tplg,
 		set_link_flags(link,
 			       le32_to_cpu(pcm->flag_mask),
 			       le32_to_cpu(pcm->flags));
+
+	dev_dbg(tplg->dev, "ASoC: creating dai link '%s' id %d%s%s%s%s\n",
+		link->name, link->id,
+		link->symmetric_rates ? " symmetric_rates" : "",
+		link->symmetric_channels ? " symmetric_channels" : "",
+		link->symmetric_samplebits ? " symmetric_samplebits" : "",
+		link->ignore_suspend ? " ignore_suspend" : "");
 
 	/* pass control to component driver for optional further init */
 	ret = soc_tplg_dai_link_load(tplg, link, NULL);
@@ -2037,6 +2064,8 @@ static int soc_tplg_pcm_elems_load(struct soc_tplg *tplg,
 	if (tplg->pass != SOC_TPLG_PASS_PCM_DAI)
 		return 0;
 
+	dev_dbg(tplg->dev, "ASoC: loading %d FE DAIs and DAI links\n", count);
+
 	/* check the element size and count */
 	pcm = (struct snd_soc_tplg_pcm *)tplg->pos;
 	size = le32_to_cpu(pcm->size);
@@ -2089,8 +2118,6 @@ static int soc_tplg_pcm_elems_load(struct soc_tplg *tplg,
 		if (!abi_match)
 			kfree(_pcm); /* free the duplicated one */
 	}
-
-	dev_dbg(tplg->dev, "ASoC: adding %d PCM DAIs\n", count);
 
 	return 0;
 }
@@ -2206,12 +2233,51 @@ static int link_new_ver(struct soc_tplg *tplg,
 	return 0;
 }
 
+struct dai_format_map {
+	unsigned int format;
+	unsigned int mask;
+	const char *name;
+};
+
+static const struct dai_format_map format_map[] = {
+	{SND_SOC_DAIFMT_I2S, SND_SOC_DAIFMT_FORMAT_MASK, "I2S"},
+	{SND_SOC_DAIFMT_RIGHT_J, SND_SOC_DAIFMT_FORMAT_MASK, "RIGHT_J"},
+	{SND_SOC_DAIFMT_LEFT_J, SND_SOC_DAIFMT_FORMAT_MASK, "LEFT_J"},
+	{SND_SOC_DAIFMT_DSP_A, SND_SOC_DAIFMT_FORMAT_MASK, "DSP_A"},
+	{SND_SOC_DAIFMT_DSP_B, SND_SOC_DAIFMT_FORMAT_MASK, "DSP_B"},
+	{SND_SOC_DAIFMT_AC97, SND_SOC_DAIFMT_FORMAT_MASK, "AC97"},
+	{SND_SOC_DAIFMT_PDM, SND_SOC_DAIFMT_FORMAT_MASK, "PDM"},
+	{SND_SOC_DAIFMT_CONT, SND_SOC_DAIFMT_CLOCK_MASK, "CONT"},
+	/* {SND_SOC_DAIFMT_GATED, SND_SOC_DAIFMT_CLOCK_MASK, "GATED"}, */
+	/* {SND_SOC_DAIFMT_NB_NF, SND_SOC_DAIFMT_INV_MASK, "NB_NF"}, */
+	{SND_SOC_DAIFMT_NB_IF, SND_SOC_DAIFMT_INV_MASK, "NB_IF"},
+	{SND_SOC_DAIFMT_IB_NF, SND_SOC_DAIFMT_INV_MASK, "IB_NF"},
+	{SND_SOC_DAIFMT_IB_IF, SND_SOC_DAIFMT_INV_MASK, "IB_IF"},
+	{SND_SOC_DAIFMT_CBM_CFM, SND_SOC_DAIFMT_MASTER_MASK, "CBM_CFM"},
+	{SND_SOC_DAIFMT_CBS_CFM, SND_SOC_DAIFMT_MASTER_MASK, "CBS_CFM"},
+	{SND_SOC_DAIFMT_CBM_CFS, SND_SOC_DAIFMT_MASTER_MASK, "CBM_CFS"},
+	{SND_SOC_DAIFMT_CBS_CFS, SND_SOC_DAIFMT_MASTER_MASK, "CBS_CFS"}
+};
+
+static int get_dai_format_name(char *buf, unsigned int format)
+{
+	int i, cnt = 0;
+
+	for (i = 0; i < ARRAY_SIZE(format_map); i++) {
+		if ((format & format_map[i].mask) == format_map[i].format)
+			cnt += sprintf(buf + cnt, " %s", format_map[i].name);
+	}
+
+	return cnt;
+}
+
 /* Find and configure an existing physical DAI link */
 static int soc_tplg_link_config(struct soc_tplg *tplg,
 	struct snd_soc_tplg_link_config *cfg)
 {
 	struct snd_soc_dai_link *link;
 	const char *name, *stream_name;
+	char buf[64];
 	size_t len;
 	int ret;
 
@@ -2249,6 +2315,14 @@ static int soc_tplg_link_config(struct soc_tplg *tplg,
 			       le32_to_cpu(cfg->flag_mask),
 			       le32_to_cpu(cfg->flags));
 
+	dev_dbg(tplg->dev, "ASoC: updating dai link '%s' id %d dai_fmt 0x%x%s%s%s%s%s\n",
+		link->name, link->id, link->dai_fmt,
+		get_dai_format_name(buf, link->dai_fmt) ? buf : "",
+		link->symmetric_rates ? " symmetric_rates" : "",
+		link->symmetric_channels ? " symmetric_channels" : "",
+		link->symmetric_samplebits ? " symmetric_samplebits" : "",
+		link->ignore_suspend ? " ignore_suspend" : "");
+
 	/* pass control to component driver for optional further init */
 	ret = soc_tplg_dai_link_load(tplg, link, cfg);
 	if (ret < 0) {
@@ -2283,6 +2357,8 @@ static int soc_tplg_link_elems_load(struct soc_tplg *tplg,
 			le32_to_cpu(hdr->payload_size);
 		return 0;
 	};
+
+	dev_dbg(tplg->dev, "ASoC: loading %d BE DAI link configs\n", count);
 
 	/* check the element size and count */
 	link = (struct snd_soc_tplg_link_config *)tplg->pos;
@@ -2414,6 +2490,8 @@ static int soc_tplg_dai_elems_load(struct soc_tplg *tplg,
 	if (tplg->pass != SOC_TPLG_PASS_BE_DAI)
 		return 0;
 
+	dev_dbg(tplg->dev, "ASoC: loading %d BE DAI configs\n", count);
+
 	/* config the existing BE DAIs */
 	for (i = 0; i < count; i++) {
 		dai = (struct snd_soc_tplg_dai *)tplg->pos;
@@ -2426,7 +2504,6 @@ static int soc_tplg_dai_elems_load(struct soc_tplg *tplg,
 		tplg->pos += (sizeof(*dai) + le32_to_cpu(dai->priv.size));
 	}
 
-	dev_dbg(tplg->dev, "ASoC: Configure %d BE DAIs\n", count);
 	return 0;
 }
 
@@ -2490,6 +2567,8 @@ static int soc_tplg_manifest_load(struct soc_tplg *tplg,
 
 	if (tplg->pass != SOC_TPLG_PASS_MANIFEST)
 		return 0;
+
+	dev_dbg(tplg->dev, "ASoC: loading manifest\n");
 
 	manifest = (struct snd_soc_tplg_manifest *)tplg->pos;
 

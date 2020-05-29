@@ -145,6 +145,65 @@ static int dapm_down_seq[] = {
 	[snd_soc_dapm_post] = 15,
 };
 
+struct dapm_widget_type_map {
+	enum snd_soc_dapm_type type;
+	const char *name;
+};
+
+static const struct dapm_widget_type_map widget_type_map[] = {
+	{snd_soc_dapm_input, "input"},
+	{snd_soc_dapm_output, "output"},
+	{snd_soc_dapm_mux, "mux"},
+	{snd_soc_dapm_demux, "demux"},
+	{snd_soc_dapm_mixer, "mixer"},
+	{snd_soc_dapm_mixer_named_ctl, "mixer_named_ctl"},
+	{snd_soc_dapm_pga, "pga"},
+	{snd_soc_dapm_out_drv, "out_drv"},
+	{snd_soc_dapm_adc, "adc"},
+	{snd_soc_dapm_dac, "dac"},
+	{snd_soc_dapm_micbias, "micbias"},
+	{snd_soc_dapm_mic, "mic"},
+	{snd_soc_dapm_hp, "hp"},
+	{snd_soc_dapm_spk, "spk"},
+	{snd_soc_dapm_line, "line"},
+	{snd_soc_dapm_switch, "switch"},
+	{snd_soc_dapm_vmid, "vmid"},
+	{snd_soc_dapm_pre, "pre"},
+	{snd_soc_dapm_post, "post"},
+	{snd_soc_dapm_supply, "supply"},
+	{snd_soc_dapm_pinctrl, "pinctrl"},
+	{snd_soc_dapm_regulator_supply, "regulator_supply"},
+	{snd_soc_dapm_clock_supply, "clock_supply"},
+	{snd_soc_dapm_aif_in, "aif_in"},
+	{snd_soc_dapm_aif_out, "aif_out"},
+	{snd_soc_dapm_siggen, "siggen"},
+	{snd_soc_dapm_sink, "sink"},
+	{snd_soc_dapm_dai_in, "dai_in"},
+	{snd_soc_dapm_dai_out, "dai_out"},
+	{snd_soc_dapm_dai_link, "dai_link"},
+	{snd_soc_dapm_kcontrol, "kcontrol"},
+	{snd_soc_dapm_buffer, "buffer"},
+	{snd_soc_dapm_scheduler, "scheduler"},
+	{snd_soc_dapm_effect, "effect"},
+	{snd_soc_dapm_src, "src"},
+	{snd_soc_dapm_asrc, "asrc"},
+	{snd_soc_dapm_encoder, "encoder"},
+	{snd_soc_dapm_decoder, "decoder"},
+};
+
+const char *snd_soc_dapm_get_widget_type(enum snd_soc_dapm_type type)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(widget_type_map); i++) {
+		if (type == widget_type_map[i].type)
+			return widget_type_map[i].name;
+	}
+
+	return NULL;
+}
+EXPORT_SYMBOL_GPL(snd_soc_dapm_get_widget_type);
+
 static void dapm_assert_locked(struct snd_soc_dapm_context *dapm)
 {
 	if (dapm->card && dapm->card->instantiated)

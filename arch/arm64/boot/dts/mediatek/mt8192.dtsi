@@ -1221,6 +1221,51 @@
 			clock-names = "parent-clk", "sel-clk", "spi-clk";
 		};
 
+		pcie: pcie@11230000 {
+			compatible = "mediatek,mt8192-pcie";
+			device_type = "pci";
+			reg = <0 0x11230000 0 0x2000>;
+			reg-names = "port0";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
+				<&infracfg CLK_INFRA_PCIE_TL_96M>,
+				<&infracfg CLK_INFRA_PCIE_TL_32K>,
+				<&infracfg CLK_INFRA_PCIE_PERI_26M>,
+				<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
+				<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
+			clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
+				 "sys_ck3", "axi_ck0", "pipe_ck0";
+			resets = <&infracfg
+				 MT8192_INFRACFG_AO_PEXTP_PHY_SW_RST>;
+			reset-names = "phy_rst";
+			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
+			bus-range = <0x00 0xff>;
+			ranges = <0x82000000 0 0x12000000
+				  0x0 0x12000000 0 0x1000000>;
+			status = "okay";
+
+			pcie0: pcie@0,0 {
+				device_type = "pci";
+				reg = <0x0000 0 0 0 0>;
+				#address-cells = <3>;
+				#size-cells = <2>;
+				ranges;
+				num-lanes = <1>;
+				#interrupt-cells = <1>;
+				interrupt-map-mask = <0 0 0 7>;
+				interrupt-map = <0 0 0 1 &pcie_intc0 0>,
+					   <0 0 0 2 &pcie_intc0 1>,
+					   <0 0 0 3 &pcie_intc0 2>,
+					   <0 0 0 4 &pcie_intc0 3>;
+				pcie_intc0: interrupt-controller {
+					interrupt-controller;
+					#address-cells = <0>;
+					#interrupt-cells = <1>;
+				};
+			};
+		};
+
 		nor_flash: spi@11234000 {
 			compatible = "mediatek,mt8173-nor";
 			reg = <0 0x11234000 0 0xe0>;
@@ -1229,51 +1274,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";
-		};
-	};
-
-	pcie: pcie@11230000 {
-		compatible = "mediatek,margaux-pcie";
-		device_type = "pci";
-		reg = <0 0x11230000 0 0x2000>;
-		reg-names = "port0";
-		#address-cells = <3>;
-		#size-cells = <2>;
-		clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
-			<&infracfg CLK_INFRA_PCIE_TL_96M>,
-			<&infracfg CLK_INFRA_PCIE_TL_32K>,
-			<&infracfg CLK_INFRA_PCIE_PERI_26M>,
-			<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
-			<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
-		clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
-			 "sys_ck3", "axi_ck0", "pipe_ck0";
-		resets = <&infracfg
-			 MT8192_INFRACFG_AO_PEXTP_PHY_SW_RST>;
-		reset-names = "phy_rst";
-		interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
-		bus-range = <0x00 0xff>;
-		ranges = <0x82000000 0 0x12000000
-			  0x0 0x12000000 0 0x1000000>;
-		status = "disabled";
-
-		pcie0: pcie@0,0 {
-			device_type = "pci";
-			reg = <0x0000 0 0 0 0>;
-			#address-cells = <3>;
-			#size-cells = <2>;
-			ranges;
-			num-lanes = <1>;
-			#interrupt-cells = <1>;
-			interrupt-map-mask = <0 0 0 7>;
-			interrupt-map = <0 0 0 1 &pcie_intc0 0>,
-				   <0 0 0 2 &pcie_intc0 1>,
-				   <0 0 0 3 &pcie_intc0 2>,
-				   <0 0 0 4 &pcie_intc0 3>;
-			pcie_intc0: interrupt-controller {
-				interrupt-controller;
-				#address-cells = <0>;
-				#interrupt-cells = <1>;
-			};
 		};
 	};
 };

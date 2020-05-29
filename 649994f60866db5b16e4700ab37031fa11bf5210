@@ -16,6 +16,24 @@
       "revId": "649994f60866db5b16e4700ab37031fa11bf5210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8b65a1_1b96d52e",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-29T00:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3904feac_872a7efd",
+      "revId": "649994f60866db5b16e4700ab37031fa11bf5210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

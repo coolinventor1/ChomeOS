@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c84a521_163ba79c",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-05-29T01:41:27Z",
+      "side": 1,
+      "message": "Why schedule dump? When client driver receive an error, it may destroy channel and all command buffer is gone. So I think dump buffer should be done by client driver rather than cmdq driver.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 23
+      },
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5efd14ba_69b71408",
         "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
         "patchSetId": 55

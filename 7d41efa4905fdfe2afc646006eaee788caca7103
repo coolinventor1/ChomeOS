@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5efd14ba_69b71408",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-05-29T01:26:14Z",
+      "side": 1,
+      "message": "Why once? If both client driver A and client driver B has timeout, you just print one of them? I guess the reason is: client driver does not know timeout happen, so it keep send packet to cmdq, so the timeout handler frequently happen. If so, I think client driver should implement its own timeout handler, when timeout, it should stop sending packet to cmdq.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

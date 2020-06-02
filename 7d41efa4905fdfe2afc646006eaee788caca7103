@@ -69,6 +69,30 @@
       "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b996fbb_ae75ca05",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-06-02T09:41:20Z",
+      "side": 1,
+      "message": "I will change it as WARN()",
+      "parentUuid": "5efd14ba_69b71408",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

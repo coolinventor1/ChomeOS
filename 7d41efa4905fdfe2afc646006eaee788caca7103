@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e5088cb_a27ab332",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-06-02T09:45:02Z",
+      "side": 1,
+      "message": "CK~~ There is not racing condition because we will copy the command buffer to another variable.",
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c84a521_163ba79c",
         "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
         "patchSetId": 55

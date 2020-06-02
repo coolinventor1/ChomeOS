@@ -31,6 +31,7 @@ static int rtw8822c_read_efuse(struct rtw_dev *rtwdev, u8 *log_map)
 	struct rtw_efuse *efuse = &rtwdev->efuse;
 	struct rtw8822c_efuse *map;
 	int i;
+	u8 efuse_pdn_pull, efuse_pin14;
 
 	map = (struct rtw8822c_efuse *)log_map;
 
@@ -47,6 +48,14 @@ static int rtw8822c_read_efuse(struct rtw_dev *rtwdev, u8 *log_map)
 	efuse->thermal_meter_k =
 			(map->path_a_thermal + map->path_b_thermal) >> 1;
 	efuse->power_track_type = (map->tx_pwr_calibrate_rate >> 4) & 0xf;
+
+	efuse_pdn_pull = log_map[0x0b];
+	efuse_pin14 = log_map[0x0c];
+	if (efuse_pdn_pull != 0x05 || efuse_pin14 != 0x11) {
+		rtw_err(rtwdev, "efuse GPIO14 voltage leakage, 0x0b=0x%02x 0x0c=0x%02x\n",
+			efuse_pdn_pull, efuse_pin14);
+		return -EINVAL;
+	}
 
 	for (i = 0; i < 4; i++)
 		efuse->txpwr_idx_table[i] = map->txpwr_idx_table[i];

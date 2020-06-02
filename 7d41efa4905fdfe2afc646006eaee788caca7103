@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7b5080d_d2b74e10",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2020-06-02T09:40:13Z",
+      "side": 1,
+      "message": "Client driver can not get the curr_pa if they want to dump the error commend. So I think it\u0027s better to dump the commend buffer by CMDQ driver.",
+      "parentUuid": "5c84a521_163ba79c",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 23
+      },
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5efd14ba_69b71408",
         "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
         "patchSetId": 55

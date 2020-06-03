@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58d68a41_0782d05d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2f345f_f721ccb8",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ddd5b7_1df6297b",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ceb517_745a33d3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ddd5b7_1df6297b",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 0
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "975c8f32_e68cd377",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e323e29d_563f0cbb",
+      "range": {
+        "startLine": 509,
+        "startChar": 11,
+        "endLine": 509,
+        "endChar": 37
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00125dc1_7969a6c3",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e69993c_3548bc3b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00125dc1_7969a6c3",
+      "range": {
+        "startLine": 510,
+        "startChar": 5,
+        "endLine": 510,
+        "endChar": 41
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "43d8996a_471bf533",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f0574a_597b2067",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 12
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e0ca486_07822117",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d28c6464_604a06f3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e0ca486_07822117",
+      "range": {
+        "startLine": 514,
+        "startChar": 8,
+        "endLine": 514,
+        "endChar": 12
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a83e71d6_47e8e5ee",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff20fc3_4b6a5cb6",
+      "range": {
+        "startLine": 516,
+        "startChar": 1,
+        "endLine": 518,
+        "endChar": 4
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "263d186f_beecf1a8",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac63da8_81491fd7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "263d186f_beecf1a8",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 63
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "36d1e93d_ddc5344d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5adad4a_e1340e4f",
+      "range": {
+        "startLine": 523,
+        "startChar": 12,
+        "endLine": 523,
+        "endChar": 40
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed0640b8_e14b4b60",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -229,6 +445,30 @@
       "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f0c223_a0213f91",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1344536
+      },
+      "writtenOn": "2020-06-03T17:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0640b8_e14b4b60",
+      "range": {
+        "startLine": 552,
+        "startChar": 1,
+        "endLine": 554,
+        "endChar": 4
+      },
+      "revId": "9d69bccbd124f57fed019bec52e1b62fbba7b27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

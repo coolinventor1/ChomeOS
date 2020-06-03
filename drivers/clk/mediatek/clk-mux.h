@@ -9,18 +9,14 @@
 
 #include <linux/clk-provider.h>
 
-struct mtk_clk_mux {
-	struct clk_hw hw;
-	struct regmap *regmap;
-	const struct mtk_mux *data;
-	spinlock_t *lock;
-};
+#define OFS_INVALID	(0xffffffffUL)
 
 struct mtk_mux {
 	int id;
 	const char *name;
 	const char * const *parent_names;
 	unsigned int flags;
+	unsigned int mtk_flags;
 
 	u32 mux_ofs;
 	u32 set_ofs;
@@ -29,22 +25,15 @@ struct mtk_mux {
 
 	u8 mux_shift;
 	u8 mux_width;
-	u8 gate_shift;
+	s8 gate_shift;
 	s8 upd_shift;
-
-	const struct clk_ops *ops;
 
 	signed char num_parents;
 };
 
-extern const struct clk_ops mtk_mux_ops;
-extern const struct clk_ops mtk_mux_clr_set_upd_ops;
-extern const struct clk_ops mtk_mux_gate_ops;
-extern const struct clk_ops mtk_mux_gate_clr_set_upd_ops;
-
-#define GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents, _mux_ofs,		\
-			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
-			_gate, _upd_ofs, _upd, _flags, _ops) {		\
+#define MUX_GATE2(_id, _name, _parents, _mux_ofs,			\
+		  _mux_set_ofs, _mux_clr_ofs, _shift, _width,		\
+		  _gate, _upd_ofs, _upd, _flags) {			\
 		.id = _id,						\
 		.name = _name,						\
 		.mux_ofs = _mux_ofs,					\
@@ -58,24 +47,26 @@ extern const struct clk_ops mtk_mux_gate_clr_set_upd_ops;
 		.parent_names = _parents,				\
 		.num_parents = ARRAY_SIZE(_parents),			\
 		.flags = _flags,					\
-		.ops = &_ops,						\
 	}
 
 #define MUX_GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents, _mux_ofs,	\
 			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
 			_gate, _upd_ofs, _upd, _flags)			\
-		GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents, _mux_ofs,	\
+		MUX_GATE2(_id, _name, _parents, _mux_ofs,	\
 			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
-			_gate, _upd_ofs, _upd, _flags,			\
-			mtk_mux_gate_clr_set_upd_ops)
+			_gate, _upd_ofs, _upd, _flags)
 
 #define MUX_GATE_CLR_SET_UPD(_id, _name, _parents, _mux_ofs,		\
 			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
 			_gate, _upd_ofs, _upd)				\
-		MUX_GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents,	\
-			_mux_ofs, _mux_set_ofs, _mux_clr_ofs, _shift,	\
-			_width, _gate, _upd_ofs, _upd,			\
-			CLK_SET_RATE_PARENT)
+		MUX_GATE2(_id, _name, _parents, _mux_ofs,	\
+			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
+			_gate, _upd_ofs, _upd, CLK_SET_RATE_PARENT)
+
+#define MUX_SIMPLE(_id, _name, _parents, _reg, _shift, _width)		\
+		MUX_GATE2(_id, _name, _parents, _reg,			\
+			  OFS_INVALID, OFS_INVALID, _shift, _width,	\
+			  -1, OFS_INVALID, -1, CLK_SET_RATE_PARENT)
 
 struct clk *mtk_clk_register_mux(const struct mtk_mux *mux,
 				 struct regmap *regmap,

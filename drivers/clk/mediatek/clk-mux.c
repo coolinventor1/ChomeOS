@@ -12,42 +12,85 @@
 #include "clk-mtk.h"
 #include "clk-mux.h"
 
+struct mtk_clk_mux {
+	struct clk_hw hw;
+	struct regmap *regmap;
+	const struct mtk_mux *data;
+
+	spinlock_t *lock;
+};
+
 static inline struct mtk_clk_mux *to_mtk_clk_mux(struct clk_hw *hw)
 {
 	return container_of(hw, struct mtk_clk_mux, hw);
 }
 
+static bool is_simple_type(struct mtk_clk_mux *mux)
+{
+	return (mux->data->set_ofs == OFS_INVALID);
+}
+
+static u8 get_parent(struct mtk_clk_mux *mux)
+{
+	u32 val, mask = GENMASK(mux->data->mux_width - 1, 0);
+
+	regmap_read(mux->regmap, mux->data->mux_ofs, &val);
+	return (val >> mux->data->mux_shift) & mask;
+}
+
+static void set_parent(struct mtk_clk_mux *mux, u8 index)
+{
+	u32 val, orig, mask = GENMASK(mux->data->mux_width - 1, 0);
+
+	if (is_simple_type(mux)) {
+		regmap_update_bits(mux->regmap, mux->data->mux_ofs,
+				   mask << mux->data->mux_shift,
+				   index << mux->data->mux_shift);
+	} else {
+		regmap_read(mux->regmap, mux->data->mux_ofs, &orig);
+		val = (orig & ~(mask << mux->data->mux_shift))
+				| (index << mux->data->mux_shift);
+
+		if (val != orig) {
+			regmap_write(mux->regmap, mux->data->clr_ofs,
+					mask << mux->data->mux_shift);
+			regmap_write(mux->regmap, mux->data->set_ofs,
+					index << mux->data->mux_shift);
+
+			if (mux->data->upd_shift >=0)
+				regmap_write(mux->regmap, mux->data->upd_ofs,
+						BIT(mux->data->upd_shift));
+		}
+	}
+}
+
 static int mtk_clk_mux_enable(struct clk_hw *hw)
 {
 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-	u32 mask = BIT(mux->data->gate_shift);
+	u32 mask;
 
-	return regmap_update_bits(mux->regmap, mux->data->mux_ofs,
-			mask, ~mask);
+	if (is_simple_type(mux)) {
+		mask = BIT(mux->data->gate_shift);
+		return regmap_update_bits(mux->regmap, mux->data->mux_ofs,
+					  mask, ~mask);
+	} else	{
+		return regmap_write(mux->regmap, mux->data->clr_ofs,
+				    BIT(mux->data->gate_shift));
+	}
 }
 
 static void mtk_clk_mux_disable(struct clk_hw *hw)
 {
 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-	u32 mask = BIT(mux->data->gate_shift);
+	u32 mask;
 
-	regmap_update_bits(mux->regmap, mux->data->mux_ofs, mask, mask);
-}
-
-static int mtk_clk_mux_enable_setclr(struct clk_hw *hw)
-{
-	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-
-	return regmap_write(mux->regmap, mux->data->clr_ofs,
-			BIT(mux->data->gate_shift));
-}
-
-static void mtk_clk_mux_disable_setclr(struct clk_hw *hw)
-{
-	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-
-	regmap_write(mux->regmap, mux->data->set_ofs,
-			BIT(mux->data->gate_shift));
+	if (is_simple_type(mux)) {
+		mask = BIT(mux->data->gate_shift);
+		regmap_update_bits(mux->regmap, mux->data->mux_ofs, mask, mask);
+	} else {
+		regmap_write(mux->regmap, mux->data->set_ofs,
+			     BIT(mux->data->gate_shift));
+	}
 }
 
 static int mtk_clk_mux_is_enabled(struct clk_hw *hw)
@@ -62,20 +105,12 @@ static int mtk_clk_mux_is_enabled(struct clk_hw *hw)
 
 static u8 mtk_clk_mux_get_parent(struct clk_hw *hw)
 {
-	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-	u32 mask = GENMASK(mux->data->mux_width - 1, 0);
-	u32 val;
-
-	regmap_read(mux->regmap, mux->data->mux_ofs, &val);
-	val = (val >> mux->data->mux_shift) & mask;
-
-	return val;
+	return get_parent(to_mtk_clk_mux(hw));
 }
 
 static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 {
 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-	u32 mask = GENMASK(mux->data->mux_width - 1, 0);
 	unsigned long flags = 0;
 
 	if (mux->lock)
@@ -83,9 +118,7 @@ static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 	else
 		__acquire(mux->lock);
 
-	regmap_update_bits(mux->regmap, mux->data->mux_ofs,
-			   mask << mux->data->mux_shift,
-			   index << mux->data->mux_shift);
+	set_parent(mux, index);
 
 	if (mux->lock)
 		spin_unlock_irqrestore(mux->lock, flags);
@@ -95,65 +128,17 @@ static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 	return 0;
 }
 
-static int mtk_clk_mux_set_parent_setclr_lock(struct clk_hw *hw, u8 index)
-{
-	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
-	u32 mask = GENMASK(mux->data->mux_width - 1, 0);
-	u32 val, orig;
-	unsigned long flags = 0;
-
-	if (mux->lock)
-		spin_lock_irqsave(mux->lock, flags);
-	else
-		__acquire(mux->lock);
-
-	regmap_read(mux->regmap, mux->data->mux_ofs, &orig);
-	val = (orig & ~(mask << mux->data->mux_shift))
-			| (index << mux->data->mux_shift);
-
-	if (val != orig) {
-		regmap_write(mux->regmap, mux->data->clr_ofs,
-				mask << mux->data->mux_shift);
-		regmap_write(mux->regmap, mux->data->set_ofs,
-				index << mux->data->mux_shift);
-
-		if (mux->data->upd_shift >= 0)
-			regmap_write(mux->regmap, mux->data->upd_ofs,
-					BIT(mux->data->upd_shift));
-	}
-
-	if (mux->lock)
-		spin_unlock_irqrestore(mux->lock, flags);
-	else
-		__release(mux->lock);
-
-	return 0;
-}
-
-const struct clk_ops mtk_mux_ops = {
+static const struct clk_ops mtk_mux_ops = {
 	.get_parent = mtk_clk_mux_get_parent,
 	.set_parent = mtk_clk_mux_set_parent_lock,
 };
 
-const struct clk_ops mtk_mux_clr_set_upd_ops = {
-	.get_parent = mtk_clk_mux_get_parent,
-	.set_parent = mtk_clk_mux_set_parent_setclr_lock,
-};
-
-const struct clk_ops mtk_mux_gate_ops = {
+static const struct clk_ops mtk_mux_gate_ops = {
 	.enable = mtk_clk_mux_enable,
 	.disable = mtk_clk_mux_disable,
 	.is_enabled = mtk_clk_mux_is_enabled,
 	.get_parent = mtk_clk_mux_get_parent,
 	.set_parent = mtk_clk_mux_set_parent_lock,
-};
-
-const struct clk_ops mtk_mux_gate_clr_set_upd_ops = {
-	.enable = mtk_clk_mux_enable_setclr,
-	.disable = mtk_clk_mux_disable_setclr,
-	.is_enabled = mtk_clk_mux_is_enabled,
-	.get_parent = mtk_clk_mux_get_parent,
-	.set_parent = mtk_clk_mux_set_parent_setclr_lock,
 };
 
 struct clk *mtk_clk_register_mux(const struct mtk_mux *mux,
@@ -172,7 +157,11 @@ struct clk *mtk_clk_register_mux(const struct mtk_mux *mux,
 	init.flags = mux->flags | CLK_SET_RATE_PARENT;
 	init.parent_names = mux->parent_names;
 	init.num_parents = mux->num_parents;
-	init.ops = mux->ops;
+
+	if (mux->gate_shift >= 0)
+		init.ops = &mtk_mux_gate_ops;
+	else
+		init.ops = &mtk_mux_ops;
 
 	clk_mux->regmap = regmap;
 	clk_mux->data = mux;

@@ -77,6 +77,18 @@ extern const struct clk_ops mtk_mux_gate_clr_set_upd_ops;
 			_width, _gate, _upd_ofs, _upd,			\
 			CLK_SET_RATE_PARENT)
 
+#define MUX_SIMPLE(_id, _name, _parents, _reg, _shift, _width) {	\
+		.id = _id,						\
+		.name = _name,						\
+		.mux_ofs = _reg,					\
+		.mux_shift = _shift,					\
+		.mux_width = _width,					\
+		.parent_names = _parents,				\
+		.num_parents = ARRAY_SIZE(_parents),			\
+		.flags = CLK_SET_RATE_PARENT,				\
+		.ops = &mtk_mux_ops,					\
+	}
+
 struct clk *mtk_clk_register_mux(const struct mtk_mux *mux,
 				 struct regmap *regmap,
 				 spinlock_t *lock);

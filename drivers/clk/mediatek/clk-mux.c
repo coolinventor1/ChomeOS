@@ -83,8 +83,9 @@ static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 	else
 		__acquire(mux->lock);
 
-	regmap_update_bits(mux->regmap, mux->data->mux_ofs, mask,
-		index << mux->data->mux_shift);
+	regmap_update_bits(mux->regmap, mux->data->mux_ofs,
+			   mask << mux->data->mux_shift,
+			   index << mux->data->mux_shift);
 
 	if (mux->lock)
 		spin_unlock_irqrestore(mux->lock, flags);

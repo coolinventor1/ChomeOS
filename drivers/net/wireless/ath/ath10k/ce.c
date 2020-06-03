@@ -414,12 +414,13 @@ static inline void ath10k_ce_copy_complete_inter_enable(struct ath10k *ar,
 							u32 ce_ctrl_addr)
 {
 	struct ath10k_hw_ce_host_ie *host_ie = ar->hw_ce_regs->host_ie;
+	struct ath10k_hw_ce_host_wm_regs *wm_regs = ar->hw_ce_regs->wm_regs;
 
 	u32 host_ie_addr = ath10k_ce_read32(ar, ce_ctrl_addr +
 					    ar->hw_ce_regs->host_ie_addr);
 
 	ath10k_ce_write32(ar, ce_ctrl_addr + ar->hw_ce_regs->host_ie_addr,
-			  host_ie_addr | host_ie->copy_complete->mask);
+			  (host_ie_addr & ~wm_regs->wm_mask) | host_ie->copy_complete->mask);
 }
 
 static inline void ath10k_ce_copy_complete_intr_disable(struct ath10k *ar,
@@ -483,11 +484,14 @@ static inline void ath10k_ce_engine_int_status_clear(struct ath10k *ar,
 
 static inline bool ath10k_ce_engine_int_status_check(struct ath10k *ar,
 						     u32 ce_ctrl_addr,
-						     unsigned int mask)
+						     unsigned int mask, u32 *val)
 {
 	struct ath10k_hw_ce_host_wm_regs *wm_regs = ar->hw_ce_regs->wm_regs;
 
-	return ath10k_ce_read32(ar, ce_ctrl_addr + wm_regs->addr) & mask;
+	trace_printk("DOUG: ar=%px, about to read from %#x, state=%d\n", ar, (int)ce_ctrl_addr + wm_regs->addr, ar->state);
+	*val = ath10k_ce_read32(ar, ce_ctrl_addr + wm_regs->addr);
+	trace_printk("DOUG: ar=%px, done read from %#x, state=%d\n", ar, (int)ce_ctrl_addr + wm_regs->addr, ar->state);
+	return *val & mask;
 }
 
 /*
@@ -1307,11 +1311,12 @@ void ath10k_ce_per_engine_service(struct ath10k *ar, unsigned int ce_id)
 	struct ath10k_ce_pipe *ce_state = &ce->ce_states[ce_id];
 	struct ath10k_hw_ce_host_wm_regs *wm_regs = ar->hw_ce_regs->wm_regs;
 	u32 ctrl_addr = ce_state->ctrl_addr;
+	u32 val;
 
 	spin_lock_bh(&ce->ce_lock);
 
 	if (ath10k_ce_engine_int_status_check(ar, ctrl_addr,
-					      wm_regs->cc_mask)) {
+					      wm_regs->cc_mask, &val)) {
 		/* Clear before handling */
 		ath10k_ce_engine_int_status_clear(ar, ctrl_addr,
 						  wm_regs->cc_mask);
@@ -1325,6 +1330,8 @@ void ath10k_ce_per_engine_service(struct ath10k *ar, unsigned int ce_id)
 			ce_state->send_cb(ce_state);
 
 		spin_lock_bh(&ce->ce_lock);
+	} else {
+		pr_info("Not CC, but %#x\n", (int)val);
 	}
 
 	/*
@@ -1349,6 +1356,7 @@ void ath10k_ce_per_engine_service_any(struct ath10k *ar)
 	u32 intr_summary;
 
 	intr_summary = ath10k_ce_interrupt_summary(ar);
+//	trace_printk("DOUG: inter_summary=%#x, per_ce_irq=%d\n", intr_summary, ar->hw_params.per_ce_irq);
 
 	for (ce_id = 0; intr_summary && (ce_id < CE_COUNT); ce_id++) {
 		if (intr_summary & (1 << ce_id))

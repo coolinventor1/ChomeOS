@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4bba216_24e80d7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-03T22:03:53Z",
+      "side": 1,
+      "message": "I think this description is totally wrong.  It looks like we _don\u0027t_ enable the misc interrupts, so presumably the code in this function trying to clear them doesn\u0027t matter.\n\n...but I think that the code might actually be useful.  Specifically because we have \"per_ce_irq \u003d true\" then I think we get called all the time regardless of whether we have an interrupts.  It seems like we should be checking whether the interrupt is actually there before calling the callbacks.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "416ca7c57547c3f84d5c10786bcef3f4723fd776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec38c9e6_eb5712bc",
+        "filename": "drivers/net/wireless/ath/ath10k/ce.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-03T22:03:53Z",
+      "side": 1,
+      "message": "This read sometimes crashes for me with a NoC error.  I think it\u0027s basically b:157104464",
+      "range": {
+        "startLine": 490,
+        "startChar": 8,
+        "endLine": 490,
+        "endChar": 58
+      },
+      "revId": "416ca7c57547c3f84d5c10786bcef3f4723fd776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

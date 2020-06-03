@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37039a97_fe835fa6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-03T07:48:22Z",
+      "side": 1,
+      "message": "Occasionally, I see this:\n\n[    1.913141] anx7625 3-0058: [drm:anx7625_i2c_probe] *ERROR* failed to parse devicetree.\n\nI wonder if this is because you need to handle -EPROBEDEFER?",
+      "revId": "94a8c8f43b41c976612a042f9031b2a9d535dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

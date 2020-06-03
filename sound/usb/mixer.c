@@ -1114,6 +1114,7 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
 			cval->res = 384;
 		}
 		break;
+<<<<<<< HEAD   (65d3cf UPSTREAM: drm/i915/perf: destroy stream on sample_flags mism)
 
 	case USB_ID(0x0b0e, 0x0412): /* Jabra Speakerphone 410 */
 	case USB_ID(0x0b0e, 0x0420): /* Jabra Speakerphone 510 */
@@ -1121,6 +1122,14 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
 			cval->min = -8765; /* -36 dB + 1 step (0xdc00 - 451) */
 			cval->max = 1597;  /*  +8 dB - 1 step (0x0800 - 451) */
 			cval->res = 451;   /* 25 steps between -36 and +8 dB */
+=======
+	case USB_ID(0x0495, 0x3042): /* ESS Technology Asus USB DAC */
+		if ((strstr(kctl->id.name, "Playback Volume") != NULL) ||
+			strstr(kctl->id.name, "Capture Volume") != NULL) {
+			cval->min >>= 8;
+			cval->max = 0;
+			cval->res = 1;
+>>>>>>> BRANCH (95a386 Linux 4.4.226)
 		}
 		break;
 	}

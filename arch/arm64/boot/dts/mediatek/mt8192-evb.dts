@@ -281,6 +281,10 @@
 	};
 };
 
+&mt6359pregulator {
+	vtest-supply = <&mt6315_7_vbuck1>;
+};
+
 &gpu {
 /*
 	supply-names = "mali","mali_sram";

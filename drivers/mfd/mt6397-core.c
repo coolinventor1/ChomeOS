@@ -61,6 +61,10 @@ static const struct resource mt6323_pwrc_resources[] = {
 	DEFINE_RES_MEM(MT6323_PWRC_BASE, MT6323_PWRC_SIZE),
 };
 
+static const struct resource mt6359p_charger_irqs[] = {
+	DEFINE_RES_IRQ_NAMED(MT6359P_IRQ_CHRDET_EDGE, "mt6359p-chr-edge"),
+};
+
 static const struct mfd_cell mt6323_devs[] = {
 	{
 		.name = "mt6323-rtc",
@@ -104,7 +108,9 @@ static const struct mfd_cell mt6358_devs[] = {
 static const struct mfd_cell mt6359p_devs[] = {
 	{
 		.name = "mt6359p-regulator",
-		.of_compatible = "mediatek,mt6359p-regulator"
+		.of_compatible = "mediatek,mt6359p-regulator",
+		.resources = mt6359p_charger_irqs,
+		.num_resources = ARRAY_SIZE(mt6359p_charger_irqs),
 	},
 };
 

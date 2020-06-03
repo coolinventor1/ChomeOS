@@ -797,6 +797,62 @@ static struct mt6359p_regulator_info mt6359p_regulators[] = {
 			   MT6359P_RG_LDO_VSRAM_OTHERS_SSHUB_VOSEL_SHIFT),
 };
 
+static irqreturn_t mt6359p_chr_edge(int irq, void *data)
+{
+	struct mt6397_chip *pmic = (struct mt6397_chip *)data;
+
+	dev_err(pmic->dev, "[%s] cid %x\n", __func__, pmic->chip_id);
+
+	return IRQ_HANDLED;
+}
+
+#include <linux/kthread.h>
+static struct task_struct *test_kthread;
+static int test_thread_handler(void *data)
+{
+	int ret, irq;
+	struct regulator *vtest = NULL;
+	struct platform_device *pdev = data;
+	struct device *dev = &pdev->dev;
+	struct mt6397_chip *mt6397;
+
+	pr_notice("[%s] %d\n", __func__, __LINE__);
+	msleep(5*1000);
+	mt6397 = dev_get_drvdata(pdev->dev.parent);
+	irq = platform_get_irq_byname(pdev, "mt6359p-chr-edge");
+	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+					mt6359p_chr_edge, 0,
+					"mt6359p-chr-edge", mt6397);
+	if (ret)
+		pr_notice("[%s] %d, fail to register irq\n", __func__, __LINE__);
+	else
+		pr_notice("[%s] %d, success to register irq %d\n", __func__, __LINE__, irq);
+
+	vtest = devm_regulator_get(dev, "vtest");
+	while(1) {
+		pr_notice("[%s] %d\n", __func__, __LINE__);
+		if (IS_ERR(vtest))
+			pr_notice("[%s] %d, get vtest fail\n", __func__, __LINE__);
+		else {
+			pr_notice("[%s] %d, vtest enable\n", __func__, __LINE__);
+			ret = regulator_enable(vtest);
+			msleep(5*1000);
+			pr_notice("[%s] %d, vtest disable\n", __func__, __LINE__);
+			//ret = regulator_disable(vtest);
+			msleep(5*1000);
+			pr_notice("[%s] %d, vtest REGULATOR_MODE_FAST\n", __func__, __LINE__);
+			ret = regulator_set_mode(vtest, REGULATOR_MODE_FAST);
+			msleep(5*1000);
+			pr_notice("[%s] %d, vtest REGULATOR_MODE_NORMAL\n", __func__, __LINE__);
+			ret = regulator_set_mode(vtest, REGULATOR_MODE_NORMAL);
+			msleep(5*1000);
+			pr_notice("[%s] %d, vtest REGULATOR_MODE_IDLE\n", __func__, __LINE__);
+			ret = regulator_set_mode(vtest, REGULATOR_MODE_IDLE);
+		}
+	}
+	return 0;
+}
+
 static int mt6359p_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
@@ -818,6 +874,8 @@ static int mt6359p_regulator_probe(struct platform_device *pdev)
 			return PTR_ERR(rdev);
 		}
 	}
+
+	test_kthread = kthread_run(test_thread_handler, (void *)pdev, "regulator_test");
 
 	return 0;
 }

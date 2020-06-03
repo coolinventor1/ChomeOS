@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ca468a4_3bc09ca0",
+        "filename": "drivers/mailbox/mtk-cmdq-debug.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-06-03T06:11:20Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "7d41efa4905fdfe2afc646006eaee788caca7103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e5088cb_a27ab332",
         "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
         "patchSetId": 55

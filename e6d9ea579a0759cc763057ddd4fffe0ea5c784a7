@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2438341_67745a27",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-06-04T20:55:24Z",
+      "side": 1,
+      "message": "Alignment is still missing.\nPlease run ./scripts/checkpatch.pl --strict \u003cPATCH\u003e to ensure there are no errors / warnings.",
+      "range": {
+        "startLine": 518,
+        "startChar": 2,
+        "endLine": 518,
+        "endChar": 63
+      },
+      "revId": "e6d9ea579a0759cc763057ddd4fffe0ea5c784a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6e3ec477_6c8ca7d3",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T17:01:19Z",
+      "side": 1,
+      "message": "sk_buffs are slab allocated, meaning they are pre-allocated into fixed size blocks and don\u0027t require a call to malloc each time. Instead, you call alloc_skb which will give you memory from this pool of memory (release skbs just puts it back into the pool and doesn\u0027t call free).\n\nIn this case, the ACL data you get is already in an SKB so you can reuse the `cb` section to add your own data to it.\n\nYou can see the `cb` struct for bluetooth here: https://github.com/torvalds/linux/blob/master/include/net/bluetooth/bluetooth.h#L357\n\nMy suggestion was to add the handle and flags into `struct hci_ctrl`.\n\nYou can see how to add skb to sk_buff_head in hci_recv_frame: https://github.com/torvalds/linux/blob/master/net/bluetooth/hci_core.c#L3695\n\nhci_rx_work shows how to dequeue and use skbs: https://github.com/torvalds/linux/blob/master/net/bluetooth/hci_core.c#L4662\n\nOne complication of using skbs is that there doesn\u0027t seem to be a `list_foreach`. However, you can probably just skb_dequeue and skb_queue_tail to rebuild the queue. \n\nMake sure that if you\u0027re modifying the queue in two places that both of them are work items and they both run on `hdev-\u003eworkqueue`. Work structs are scheduled one at a time. If you\u0027re modifying it from something in the driver path (i.e. hci_recv_frame), it will be in interrupt context and may run concurrent to work items.",
+      "parentUuid": "6e2a0d45_fd9297a3",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd1c00cc_12a388a7",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Hmm, It is true that HCI connect evt will come in order, but I\u0027m not sure the ACL packets will also be in order. Suppose the following scenario:\nHCI conn A\nHCI conn B\nACL B\nACL A\n\nBut because of the race, this is what is received:\nACL B\nACL A\nHCI conn A\nHCI conn B",
       "parentUuid": "bd1c00cc_12a388a7",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa17d0c_a087eb14",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T17:01:19Z",
+      "side": 1,
+      "message": "In that case, this logic remains sound.",
+      "parentUuid": "6151fa03_29267bec",
       "revId": "167df08dead94593299d040590aab36da963d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

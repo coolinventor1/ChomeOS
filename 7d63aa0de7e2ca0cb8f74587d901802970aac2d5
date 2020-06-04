@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8fd5e29_22c65e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-06-04T07:53:22Z",
+      "side": 1,
+      "message": "prepend: \"ASoC\"",
+      "revId": "7d63aa0de7e2ca0cb8f74587d901802970aac2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fec5864_eefeffbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-06-04T07:53:22Z",
+      "side": 1,
+      "message": "updates",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "7d63aa0de7e2ca0cb8f74587d901802970aac2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c2dac2_4592993c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-06-04T07:53:22Z",
+      "side": 1,
+      "message": "Adds",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "7d63aa0de7e2ca0cb8f74587d901802970aac2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26430d3_519f06e5",
+        "filename": "Documentation/devicetree/bindings/sound/mt6358.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-06-04T07:53:22Z",
+      "side": 1,
+      "message": "Move it to optional properties.  Also tell that default value is 0.",
+      "revId": "7d63aa0de7e2ca0cb8f74587d901802970aac2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

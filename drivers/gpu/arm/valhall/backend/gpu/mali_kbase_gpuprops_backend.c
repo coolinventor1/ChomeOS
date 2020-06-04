@@ -38,6 +38,11 @@ void kbase_backend_gpuprops_get(struct kbase_device *kbdev,
 
 	/* Fill regdump with the content of the relevant registers */
 	regdump->gpu_id = kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_ID));
+	if (regdump->gpu_id == 0x90930000) {
+		u32 new_id = 0x90910000;
+		dev_err(kbdev->dev, "gpu_id=%08x HACK to %08x", regdump->gpu_id, new_id);
+		regdump->gpu_id = new_id;
+	}
 
 	regdump->l2_features = kbase_reg_read(kbdev,
 				GPU_CONTROL_REG(L2_FEATURES));

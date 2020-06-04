@@ -521,22 +521,19 @@
 
                         opp-358000000 {
                                 opp-hz = /bits/ 64 <358000000>;
-                                opp-microvolt = <606250>, /* Supply 0 */
-                                                <750000>; /* Supply 1 */
+                                opp-microvolt = <606250>;
                                 opp-core-mask = /bits/ 64 <0xf>;
                         };
 
                         opp-688000000 {
                                 opp-hz = /bits/ 64 <688000000>;
-                                opp-microvolt = <706250>, /* Supply 0 */
-                                                <750000>; /* Supply 1 */
+                                opp-microvolt = <706250>;
                                 opp-core-mask = /bits/ 64 <0xf>;
                         };
 
                         opp-950000000 {
                                 opp-hz = /bits/ 64 <950000000>;
-                               opp-microvolt = <843750>, /* Supply 0 */
-                                               <843750>; /* Supply 1 */
+                               opp-microvolt = <843750>;
                                opp-core-mask = /bits/ 64 <0xf>;
                         };
                 };

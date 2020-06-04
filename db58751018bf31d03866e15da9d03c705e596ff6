@@ -71,6 +71,78 @@
     },
     {
       "key": {
+        "uuid": "07d7c185_3df1cdf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957027a3_1185548c",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "db58751018bf31d03866e15da9d03c705e596ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f3819a0_c3ae36d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eeca4c2_13059011",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "db58751018bf31d03866e15da9d03c705e596ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78d0f4e2_5e8540e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb33e75_800e7ca7",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "db58751018bf31d03866e15da9d03c705e596ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a80ef5a0_832605d6",
         "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "db58751018bf31d03866e15da9d03c705e596ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2de34c_3cc08456",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6358.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80ef5a0_832605d6",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "db58751018bf31d03866e15da9d03c705e596ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

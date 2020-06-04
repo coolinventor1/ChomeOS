@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37712471_cd6d6cdc",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T01:20:43Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of allocating on the data path.\n\nsk_buff has a `char cb[48]` allocation that can be used by the owner and it can be accessed by `bt_cb`.\n\nLook for `#define bt_cb`",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1c00cc_12a388a7",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T01:20:43Z",
+      "side": 1,
+      "message": "We have two options here:\n* Discard all ACL packets that don\u0027t match the currently completed hci_conn\n* Keep those old ACL packets and continue waiting for either a timeout or another hci connection complete\n\nSince the ordering of hci connection completes should also match the acl sends, I would expect that we would never have a scenario where ACL packets are sent with handles intermixed.\n\nSo something simpler might be:\n* Dequeue ACL packet\n* If handle doesn\u0027t match conn complete, drop it\n* If handle matches, switch to l2cap_recv_acldata\n* Continue receiving while handle matches and exit on the first handle that doesn\u0027t match\n\nIf the hci completion can come out of order, then this implementation is probably better.\n\n(I suggest this specifically because if you switch to using sk_buff callbacks, you may not be able to use list_for_each and have to do while (skb \u003d skb_pull)).",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5e2171_d3d6bac3",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T01:20:43Z",
+      "side": 1,
+      "message": "I feel like we should be dropping all acl events with the handle of the oldest ACL handle. Since we are trying to fix a race between the bulk transport and control transport, we shouldn\u0027t expect to fix packets that take longer than PENDING_ACL_TIMEOUT for the connection completion to arrive.",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfe456b2_731f103c",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T01:20:43Z",
+      "side": 1,
+      "message": "Prefer to use skb instead of allocating.",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c38ea5_a7848ba6",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-04T01:20:43Z",
+      "side": 1,
+      "message": "This looks like a good usecase for skb using while(skb \u003d skb_pull(...)).",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

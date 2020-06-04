@@ -22,6 +22,30 @@
       "revId": "8b1352849eeb116df95b3da7d72ef1780b963da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90bfb0d2_6d8b2c0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2020-06-04T20:08:58Z",
+      "side": 1,
+      "message": "Conflicts occurred in two files:\narch/x86/events/intel/rapl.c\n    The upstream has two entries for INTEL_FAM6_COMETLAKE_L and INTEL_FAM6_COMETLAKE; but v5.4 does not.\narch/x86/events/intel/uncore.c\n    The upstream does NOT have support for INTEL_FAM6_TIGERLAKE_L and INTEL_FAM6_TIGERLAKE; but v5.4 does.",
+      "parentUuid": "9b5998ce_a3c64f1d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "8b1352849eeb116df95b3da7d72ef1780b963da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

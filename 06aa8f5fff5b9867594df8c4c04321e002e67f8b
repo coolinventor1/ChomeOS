@@ -22,6 +22,30 @@
       "revId": "06aa8f5fff5b9867594df8c4c04321e002e67f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298c2e0c_20caaea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2020-06-04T20:25:53Z",
+      "side": 1,
+      "message": "drivers/edac/amd64_edac.c:\n\nThe original patch modifies a line for AMD Fam19h (quoted below) which does not exist in v5.4:\n{ X86_VENDOR_AMD, 0x19, X86_MODEL_ANY,\tX86_FEATURE_ANY, 0 },",
+      "parentUuid": "054a02cd_be68522f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "06aa8f5fff5b9867594df8c4c04321e002e67f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

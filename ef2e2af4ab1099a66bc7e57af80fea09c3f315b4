@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c0307e82_49869c53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-04T08:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15e2f4f_6858b8bd",
+      "revId": "ef2e2af4ab1099a66bc7e57af80fea09c3f315b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "053f3c8a_1e82cd32",
         "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
         "patchSetId": 4
@@ -63,6 +81,30 @@
       "revId": "ef2e2af4ab1099a66bc7e57af80fea09c3f315b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3485873a_0ee9bad0",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-04T08:24:33Z",
+      "side": 1,
+      "message": "Ack. Read again and there\u0027s no return on error in between so doesn\u0027t matter.",
+      "parentUuid": "aaffe354_f432eab4",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "ef2e2af4ab1099a66bc7e57af80fea09c3f315b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "8b1352849eeb116df95b3da7d72ef1780b963da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52787983_7a5178ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-06-04T20:28:57Z",
+      "side": 1,
+      "message": "Can you add that info to the commit message",
+      "parentUuid": "90bfb0d2_6d8b2c0d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "8b1352849eeb116df95b3da7d72ef1780b963da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

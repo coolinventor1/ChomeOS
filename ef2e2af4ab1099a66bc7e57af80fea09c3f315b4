@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c15e2f4f_6858b8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-04T07:23:26Z",
+      "side": 1,
+      "message": "Can you describe more precisely what was wrong about the return code?",
+      "revId": "ef2e2af4ab1099a66bc7e57af80fea09c3f315b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "053f3c8a_1e82cd32",
         "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
         "patchSetId": 4
@@ -13,6 +30,30 @@
       "writtenOn": "2020-06-04T06:50:36Z",
       "side": 1,
       "message": "Question apart from this CL: should this be put to the end of function just like what line 248 does (which makes more sense to myself, but IDK), or it is WAI/doesn\u0027t matter?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "ef2e2af4ab1099a66bc7e57af80fea09c3f315b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaffe354_f432eab4",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-04T07:23:26Z",
+      "side": 1,
+      "message": "I\u0027d assume these 2 functions can\u0027t be called at the same time, so that should not really matter.",
+      "parentUuid": "053f3c8a_1e82cd32",
       "range": {
         "startLine": 136,
         "startChar": 0,

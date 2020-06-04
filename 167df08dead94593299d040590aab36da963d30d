@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6e2a0d45_fd9297a3",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T16:18:46Z",
+      "side": 1,
+      "message": "Hi Abhishek,\nIt looks like I still don\u0027t get how do we use the sk_buff for this.\n\nFirst, how we can use sk_buff without allocating any space? Shouldn\u0027t we at least have a list/queue that store which acl packets are pending?\n\nI get the point that we can store some data on sk_buff-\u003ecb, do you mean I should put the flags and handle into that part? How do I make sure that anything I put there won\u0027t collide with whatever data might be there already?\n\nOr perhaps what you mean is I should have a struct sk_buff on hdev, then enqueue the pending acls with skb_put and dequeue it with skb_pull? If so I don\u0027t think sk_buff-\u003ecb will be much of a help.\n\nOr perhaps I should have a struct sk_buff_head on hdev, then enqueue the pending acls as a struct sk_buff with skb_queue_tail? If so, would that also count as allocating space for the new sk_buffs?\n\nCould you elaborate more on the idea of using sk_buff for this?",
+      "parentUuid": "8737a9ec_8eba4af0",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd1c00cc_12a388a7",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2

@@ -493,7 +493,6 @@ int ipu6_isys_phy_ready(struct ipu_isys *isys, unsigned int phy_id)
 
 	dev_warn(&isys->adev->dev, "PHY%d ready timeout\n", phy_id);
 
-	return 0;
 	return -ETIMEDOUT;
 }
 
@@ -630,7 +629,7 @@ int ipu6_isys_phy_config(struct ipu_isys *isys)
 }
 
 void __maybe_unused ipu6_isys_phy_dump_status(struct ipu_isys *isys,
-					     struct ipu_isys_csi2_config *cfg)
+					      struct ipu_isys_csi2_config *cfg)
 {
 	unsigned int port, phy_id, nlanes;
 	struct ipu_bus_device *adev = to_ipu_bus_device(&isys->adev->dev);

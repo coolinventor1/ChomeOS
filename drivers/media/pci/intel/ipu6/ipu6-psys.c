@@ -222,7 +222,10 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 	struct ipu_psys_kcmd *kcmd;
 	struct ipu_psys_kbuffer *kpgbuf;
 	unsigned int i;
-	int ret, prevfd = 0;
+	int ret, prevfd, fd;
+
+	prevfd = -1;
+	fd = -1;
 
 	if (cmd->bufcount > IPU_MAX_PSYS_CMD_BUFFERS)
 		return NULL;
@@ -239,10 +242,30 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 	INIT_LIST_HEAD(&kcmd->list);
 
 	mutex_lock(&fh->mutex);
-	kpgbuf = ipu_psys_lookup_kbuffer(fh, cmd->pg, true);
-	mutex_unlock(&fh->mutex);
-	if (!kpgbuf || !kpgbuf->sgt)
+	fd = cmd->pg;
+	kpgbuf = ipu_psys_lookup_kbuffer(fh, fd);
+	if (!kpgbuf || !kpgbuf->sgt) {
+		dev_err(&psys->adev->dev, "%s kbuf %p with fd %d not found.\n",
+			__func__, kpgbuf, fd);
+		mutex_unlock(&fh->mutex);
 		goto error;
+	}
+
+	/* check and remap if possibe */
+	ret = ipu_psys_mapbuf_with_lock(fd, fh, kpgbuf);
+	if (ret) {
+		dev_err(&psys->adev->dev, "%s remap failed\n", __func__);
+		mutex_unlock(&fh->mutex);
+		goto error;
+	}
+
+	kpgbuf = ipu_psys_lookup_kbuffer(fh, fd);
+	if (!kpgbuf || !kpgbuf->sgt) {
+		WARN(1, "kbuf not found or unmapped.\n");
+		mutex_unlock(&fh->mutex);
+		goto error;
+	}
+	mutex_unlock(&fh->mutex);
 
 	kcmd->pg_user = kpgbuf->kaddr;
 	kcmd->kpg = __get_pg_buf(psys, kpgbuf->len);
@@ -317,10 +340,32 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 		}
 
 		mutex_lock(&fh->mutex);
-		kcmd->kbufs[i] =
-			ipu_psys_lookup_kbuffer(fh,
-						kcmd->buffers[i].base.fd, true);
+		fd = kcmd->buffers[i].base.fd;
+		kpgbuf = ipu_psys_lookup_kbuffer(fh, fd);
+		if (!kpgbuf || !kpgbuf->sgt) {
+			dev_err(&psys->adev->dev,
+				"%s kcmd->buffers[%d] %p fd %d not found.\n",
+				__func__, i, kpgbuf, fd);
+			mutex_unlock(&fh->mutex);
+			goto error;
+		}
+
+		ret = ipu_psys_mapbuf_with_lock(fd, fh, kpgbuf);
+		if (ret) {
+			dev_err(&psys->adev->dev, "%s remap failed\n",
+				__func__);
+			mutex_unlock(&fh->mutex);
+			goto error;
+		}
+
+		kpgbuf = ipu_psys_lookup_kbuffer(fh, fd);
+		if (!kpgbuf || !kpgbuf->sgt) {
+			WARN(1, "kbuf not found or unmapped.\n");
+			mutex_unlock(&fh->mutex);
+			goto error;
+		}
 		mutex_unlock(&fh->mutex);
+		kcmd->kbufs[i] = kpgbuf;
 		if (!kcmd->kbufs[i] || !kcmd->kbufs[i]->sgt ||
 		    kcmd->kbufs[i]->len < kcmd->buffers[i].bytes_used)
 			goto error;

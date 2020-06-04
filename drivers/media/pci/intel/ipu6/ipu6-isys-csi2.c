@@ -236,7 +236,7 @@ static int ipu_isys_csi2_phy_config_by_port(struct ipu_isys *isys,
 	return 0;
 }
 
-static int ipu_isys_csi2_rx_control(struct ipu_isys *isys)
+static void ipu_isys_csi2_rx_control(struct ipu_isys *isys)
 {
 	void __iomem *base = isys->adev->isp->base;
 	u32 val, reg;
@@ -262,7 +262,6 @@ static int ipu_isys_csi2_rx_control(struct ipu_isys *isys)
 	val = readl(base + reg);
 	val |= 0x1;
 	writel(0x1, base + CSI2_HUB_GPREG_SIP1_CSI_RX_B_CONTROL);
-	return 0;
 }
 
 static int ipu_isys_csi2_set_port_cfg(struct v4l2_subdev *sd, unsigned int port,
@@ -273,25 +272,34 @@ static int ipu_isys_csi2_set_port_cfg(struct v4l2_subdev *sd, unsigned int port,
 	unsigned int sip = port / 2;
 	unsigned int index;
 
+	switch (nlanes) {
+	case 1:
+		index = 5;
+		break;
+	case 2:
+		index = 6;
+		break;
+	case 4:
+		index = 1;
+		break;
+	default:
+		dev_err(&isys->adev->dev, "lanes nr %u is unsupported\n",
+			nlanes);
+		return -EINVAL;
+	}
+
 	dev_info(&isys->adev->dev, "port config for port %u with %u lanes\n",
 		 port, nlanes);
-
-	if (nlanes == 1)
-		index = 5;
-	if (nlanes == 2)
-		index = 6;
-	if (nlanes == 4)
-		index = 1;
-
 	writel(csi2_port_cfg[index][2],
 	       isys->pdata->base + CSI2_HUB_GPREG_SIP_FB_PORT_CFG(sip));
+
 	return 0;
 }
 
-static int ipu_isys_csi2_set_timing(struct v4l2_subdev *sd,
-				    struct ipu_isys_csi2_timing timing,
-				    unsigned int port,
-				    unsigned int nlanes)
+static void ipu_isys_csi2_set_timing(struct v4l2_subdev *sd,
+				     struct ipu_isys_csi2_timing timing,
+				     unsigned int port,
+				     unsigned int nlanes)
 {
 	u32 port_base;
 	void __iomem *reg;
@@ -324,8 +332,6 @@ static int ipu_isys_csi2_set_timing(struct v4l2_subdev *sd,
 		reg += CSI2_SIP_TOP_CSI_RX_DLY_CNT_SETTLE_DLANE(i);
 		writel(timing.dsettle, reg);
 	}
-
-	return 0;
 }
 #endif
 
@@ -406,9 +412,13 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 	/* 9'b00010.1000 for 400Mhz isys freqency */
 	writel(0x28, isys->pdata->base + CSI2_HUB_GPREG_DPHY_TIMER_INCR);
 	/* set port cfg and rx timing */
-	ret = ipu_isys_csi2_set_timing(sd, timing, port, nlanes);
+	ipu_isys_csi2_set_timing(sd, timing, port, nlanes);
+
 	ret = ipu_isys_csi2_set_port_cfg(sd, port, nlanes);
-	ret = ipu_isys_csi2_rx_control(isys);
+	if (ret)
+		return ret;
+
+	ipu_isys_csi2_rx_control(isys);
 #endif
 
 	/* enable all error related irq */

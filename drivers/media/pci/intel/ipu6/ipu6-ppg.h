@@ -7,12 +7,19 @@
 #define IPU6_PPG_H
 
 #include "ipu-psys.h"
+/* starting from '2' in case of someone passes true or false */
+enum SCHED_LIST {
+	SCHED_START_LIST = 2,
+	SCHED_STOP_LIST
+};
 
 int ipu_psys_ppg_get_bufset(struct ipu_psys_kcmd *kcmd,
 			    struct ipu_psys_ppg *kppg);
 struct ipu_psys_kcmd *ipu_psys_ppg_get_stop_kcmd(struct ipu_psys_ppg *kppg);
-void ipu_psys_scheduler_update_list(struct ipu_psys_ppg *kppg, bool add,
-				    bool start);
+void ipu_psys_scheduler_remove_kppg(struct ipu_psys_ppg *kppg,
+				    enum SCHED_LIST type);
+void ipu_psys_scheduler_add_kppg(struct ipu_psys_ppg *kppg,
+				 enum SCHED_LIST type);
 int ipu_psys_ppg_start(struct ipu_psys_ppg *kppg);
 int ipu_psys_ppg_resume(struct ipu_psys_ppg *kppg);
 int ipu_psys_ppg_stop(struct ipu_psys_ppg *kppg);

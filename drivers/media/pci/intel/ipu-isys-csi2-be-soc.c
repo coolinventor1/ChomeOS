@@ -214,7 +214,6 @@ int ipu_isys_csi2_be_soc_init(struct ipu_isys_csi2_be_soc *csi2_be_soc,
 		 IPU_ISYS_ENTITY_PREFIX " CSI2 BE SOC %d", index);
 	v4l2_set_subdevdata(&csi2_be_soc->asd.sd, &csi2_be_soc->asd);
 
-	mutex_lock(&csi2_be_soc->asd.mutex);
 	rval = v4l2_device_register_subdev(&isys->v4l2_dev,
 					   &csi2_be_soc->asd.sd);
 	if (rval) {
@@ -222,7 +221,6 @@ int ipu_isys_csi2_be_soc_init(struct ipu_isys_csi2_be_soc *csi2_be_soc,
 		goto fail;
 	}
 
-	mutex_unlock(&csi2_be_soc->asd.mutex);
 	snprintf(csi2_be_soc->av.vdev.name, sizeof(csi2_be_soc->av.vdev.name),
 		 IPU_ISYS_ENTITY_PREFIX " BE SOC capture %d", index);
 

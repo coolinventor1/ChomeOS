@@ -12,9 +12,31 @@ enum ipu_psys_power_gating_state {
 	PSYS_POWER_GATED
 };
 
-static LIST_HEAD(start_list);
-static LIST_HEAD(stop_list);
-static DEFINE_MUTEX(sched_list_lock);
+struct sched_list {
+	struct list_head list;
+	/* to protect the list */
+	struct mutex lock;
+};
+
+static struct sched_list start_list = {
+	.list	= LIST_HEAD_INIT(start_list.list),
+	.lock	= __MUTEX_INITIALIZER(start_list.lock),
+};
+
+static struct sched_list stop_list = {
+	.list	= LIST_HEAD_INIT(stop_list.list),
+	.lock	= __MUTEX_INITIALIZER(stop_list.lock),
+};
+
+static struct sched_list *get_sc_list(enum SCHED_LIST type)
+{
+	/* for debug purposes */
+	WARN_ON(type != SCHED_START_LIST && type != SCHED_STOP_LIST);
+
+	if (type == SCHED_START_LIST)
+		return &start_list;
+	return &stop_list;
+}
 
 static bool is_kppg_in_list(struct ipu_psys_ppg *kppg, struct list_head *head)
 {
@@ -28,67 +50,71 @@ static bool is_kppg_in_list(struct ipu_psys_ppg *kppg, struct list_head *head)
 	return false;
 }
 
-void ipu_psys_scheduler_update_list(struct ipu_psys_ppg *kppg, bool add,
-				    bool start)
+void ipu_psys_scheduler_remove_kppg(struct ipu_psys_ppg *kppg,
+				    enum SCHED_LIST type)
+{
+	struct sched_list *sc_list = get_sc_list(type);
+	struct ipu_psys_ppg *tmp0, *tmp1;
+	struct ipu_psys *psys = kppg->fh->psys;
+
+	mutex_lock(&sc_list->lock);
+	list_for_each_entry_safe(tmp0, tmp1, &sc_list->list, sched_list) {
+		if (tmp0 == kppg) {
+			dev_dbg(&psys->adev->dev,
+				 "remove from %s list, kppg(%d 0x%p) state %d\n",
+				 type == SCHED_START_LIST ? "start" : "stop",
+				 kppg->kpg->pg->ID, kppg, kppg->state);
+			list_del_init(&kppg->sched_list);
+		}
+	}
+	mutex_unlock(&sc_list->lock);
+}
+
+void ipu_psys_scheduler_add_kppg(struct ipu_psys_ppg *kppg,
+				 enum SCHED_LIST type)
 {
 	int cur_pri = kppg->pri_base + kppg->pri_dynamic;
-	struct list_head *list = start ? &start_list : &stop_list;
+	struct sched_list *sc_list = get_sc_list(type);
 	struct ipu_psys *psys = kppg->fh->psys;
 	struct ipu_psys_ppg *tmp0, *tmp1;
-	bool found = false;
 
 	dev_dbg(&psys->adev->dev,
-		"%s in %s list, kppg(%d 0x%p) state %d prio(%d %d) fh 0x%p\n",
-		add ? "add" : "delete", start ? "start" : "stop",
+		"add to %s list, kppg(%d 0x%p) state %d prio(%d %d) fh 0x%p\n",
+		type == SCHED_START_LIST ? "start" : "stop",
 		kppg->kpg->pg->ID, kppg, kppg->state,
 		kppg->pri_base, kppg->pri_dynamic, kppg->fh);
 
-	mutex_lock(&sched_list_lock);
-	if (list_empty(list)) {
-		if (add)
-			list_add(&kppg->sched_list, list);
-		else
-			dev_dbg(&psys->adev->dev, "sched list is empty\n");
-		mutex_unlock(&sched_list_lock);
-		return;
+	mutex_lock(&sc_list->lock);
+	if (list_empty(&sc_list->list)) {
+		list_add(&kppg->sched_list, &sc_list->list);
+		goto out;
 	}
 
-	if (add && is_kppg_in_list(kppg, list)) {
+	if (is_kppg_in_list(kppg, &sc_list->list)) {
 		dev_dbg(&psys->adev->dev, "kppg already in list\n");
-		mutex_unlock(&sched_list_lock);
-		return;
+		goto out;
 	}
 
-	list_for_each_entry_safe(tmp0, tmp1, list, sched_list) {
+	list_for_each_entry_safe(tmp0, tmp1, &sc_list->list, sched_list) {
 		int tmp_pri = tmp0->pri_base + tmp0->pri_dynamic;
 
 		dev_dbg(&psys->adev->dev,
 			"found kppg(%d 0x%p), state %d pri(%d %d) fh 0x%p\n",
 			tmp0->kpg->pg->ID, tmp0, tmp0->state,
 			tmp0->pri_base, tmp0->pri_dynamic, tmp0->fh);
-		if (add) {
-			if (start && tmp_pri > cur_pri) {
-				list_add(&kppg->sched_list,
-					 tmp0->sched_list.prev);
-				found = true;
-				break;
-			} else if (!start && tmp_pri < cur_pri) {
-				list_add(&kppg->sched_list,
-					 tmp0->sched_list.prev);
-				found = true;
-				break;
-			}
-		} else {
-			if (kppg == tmp0) {
-				list_del(&tmp0->sched_list);
-				break;
-			}
+
+		if (type == SCHED_START_LIST && tmp_pri > cur_pri) {
+			list_add(&kppg->sched_list, tmp0->sched_list.prev);
+			goto out;
+		} else if (type == SCHED_STOP_LIST && tmp_pri < cur_pri) {
+			list_add(&kppg->sched_list, tmp0->sched_list.prev);
+			goto out;
 		}
 	}
 
-	if (add && !found)
-		list_add_tail(&kppg->sched_list, list);
-	mutex_unlock(&sched_list_lock);
+	list_add_tail(&kppg->sched_list, &sc_list->list);
+out:
+	mutex_unlock(&sc_list->lock);
 }
 
 static int ipu_psys_detect_resource_contention(struct ipu_psys_ppg *kppg)
@@ -139,11 +165,11 @@ static void ipu_psys_scheduler_ppg_sort(struct ipu_psys *psys, bool *stopping)
 			mutex_lock(&kppg->mutex);
 			if (kppg->state == PPG_STATE_START ||
 			    kppg->state == PPG_STATE_RESUME) {
-				ipu_psys_scheduler_update_list(kppg, true,
-							       true);
+				ipu_psys_scheduler_add_kppg(kppg,
+							    SCHED_START_LIST);
 			} else if (kppg->state == PPG_STATE_RUNNING) {
-				ipu_psys_scheduler_update_list(kppg, true,
-							       false);
+				ipu_psys_scheduler_add_kppg(kppg,
+							    SCHED_STOP_LIST);
 			} else if (kppg->state == PPG_STATE_SUSPENDING ||
 				   kppg->state == PPG_STATE_STOPPING) {
 				/* there are some suspending/stopping ppgs */
@@ -160,29 +186,32 @@ static void ipu_psys_scheduler_ppg_sort(struct ipu_psys *psys, bool *stopping)
 
 static void ipu_psys_scheduler_update_start_ppg_priority(void)
 {
+	struct sched_list *sc_list = get_sc_list(SCHED_START_LIST);
 	struct ipu_psys_ppg *kppg;
 
-	mutex_lock(&sched_list_lock);
-	if (!list_empty(&start_list))
-		list_for_each_entry(kppg, &start_list, sched_list)
+	mutex_lock(&sc_list->lock);
+	if (!list_empty(&sc_list->list))
+		list_for_each_entry(kppg, &sc_list->list, sched_list)
 			kppg->pri_dynamic--;
-	mutex_unlock(&sched_list_lock);
+	mutex_unlock(&sc_list->lock);
 }
 
 static bool ipu_psys_scheduler_switch_ppg(struct ipu_psys *psys)
 {
+	struct sched_list *sc_list = get_sc_list(SCHED_STOP_LIST);
 	struct ipu_psys_ppg *kppg;
 	bool resched = false;
 
-	mutex_lock(&sched_list_lock);
-	if (list_empty(&stop_list)) {
+	mutex_lock(&sc_list->lock);
+	if (list_empty(&sc_list->list)) {
 		/* some ppgs are RESUMING/STARTING */
 		dev_dbg(&psys->adev->dev, "no candidated stop ppg\n");
-		mutex_unlock(&sched_list_lock);
+		mutex_unlock(&sc_list->lock);
 		return false;
 	}
-	kppg = list_first_entry(&stop_list, struct ipu_psys_ppg, sched_list);
-	mutex_unlock(&sched_list_lock);
+	kppg = list_first_entry(&sc_list->list, struct ipu_psys_ppg,
+				sched_list);
+	mutex_unlock(&sc_list->lock);
 
 	mutex_lock(&kppg->mutex);
 	if (!(kppg->state & PPG_STATE_STOP)) {
@@ -204,22 +233,23 @@ static bool ipu_psys_scheduler_switch_ppg(struct ipu_psys *psys)
  */
 static bool ipu_psys_scheduler_ppg_start(struct ipu_psys *psys)
 {
+	struct sched_list *sc_list = get_sc_list(SCHED_START_LIST);
 	struct ipu_psys_ppg *kppg, *kppg0;
 	bool stopping_existed = false;
 	int ret;
 
 	ipu_psys_scheduler_ppg_sort(psys, &stopping_existed);
 
-	mutex_lock(&sched_list_lock);
-	if (list_empty(&start_list)) {
+	mutex_lock(&sc_list->lock);
+	if (list_empty(&sc_list->list)) {
 		dev_dbg(&psys->adev->dev, "no ppg to start\n");
-		mutex_unlock(&sched_list_lock);
+		mutex_unlock(&sc_list->lock);
 		return false;
 	}
 
 	list_for_each_entry_safe(kppg, kppg0,
-				 &start_list, sched_list) {
-		mutex_unlock(&sched_list_lock);
+				 &sc_list->list, sched_list) {
+		mutex_unlock(&sc_list->lock);
 
 		ret = ipu_psys_detect_resource_contention(kppg);
 		if (ret < 0) {
@@ -252,13 +282,13 @@ static bool ipu_psys_scheduler_ppg_start(struct ipu_psys *psys)
 				ipu_psys_ppg_resume(kppg);
 			mutex_unlock(&kppg->mutex);
 
-			ipu_psys_scheduler_update_list(kppg, false, true);
+			ipu_psys_scheduler_remove_kppg(kppg,
+						       SCHED_START_LIST);
 			ipu_psys_scheduler_update_start_ppg_priority();
 		}
-
-		mutex_lock(&sched_list_lock);
+		mutex_lock(&sc_list->lock);
 	}
-	mutex_unlock(&sched_list_lock);
+	mutex_unlock(&sc_list->lock);
 
 	return false;
 }
@@ -313,12 +343,12 @@ static bool ipu_psys_scheduler_ppg_halt(struct ipu_psys *psys)
 			mutex_lock(&kppg->mutex);
 			if (kppg->state & PPG_STATE_STOP) {
 				ipu_psys_ppg_stop(kppg);
-				ipu_psys_scheduler_update_list(kppg, false,
-							       false);
+				ipu_psys_scheduler_remove_kppg(kppg,
+							       SCHED_STOP_LIST);
 			} else if (kppg->state == PPG_STATE_SUSPEND) {
 				ipu_psys_ppg_suspend(kppg);
-				ipu_psys_scheduler_update_list(kppg, false,
-							       false);
+				ipu_psys_scheduler_remove_kppg(kppg,
+							       SCHED_STOP_LIST);
 			} else if (kppg->state == PPG_STATE_SUSPENDING ||
 				   kppg->state == PPG_STATE_STOPPING) {
 				stopping_exit = true;

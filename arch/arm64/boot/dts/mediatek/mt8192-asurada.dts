@@ -6,6 +6,7 @@
 /dts-v1/;
 #include "mt8192.dtsi"
 #include <dt-bindings/gpio/gpio.h>
+#include "mt6359p.dtsi"
 
 / {
 	model = "MediaTek Asurada rev1 board";
@@ -623,6 +624,11 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_pinmux>;
+};
+
+&pmic {
+	interrupt-parent = <&pio>;
+	interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
 };
 
 &spi1 {

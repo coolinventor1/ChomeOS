@@ -468,6 +468,83 @@
 			clock-names = "unipro", "mp";
 		};
 
+		gpu: mali@13000000 {
+                        compatible = "mediatek,mali", "arm,mali-valhall";
+                        reg = <0 0x13000000 0 0x4000>;
+                        interrupts =
+                                <GIC_SPI 363 IRQ_TYPE_LEVEL_HIGH 0>,
+                                <GIC_SPI 364 IRQ_TYPE_LEVEL_HIGH 0>,
+                                <GIC_SPI 365 IRQ_TYPE_LEVEL_HIGH 0>,
+                                <GIC_SPI 366 IRQ_TYPE_LEVEL_HIGH 0>,
+                                <GIC_SPI 367 IRQ_TYPE_LEVEL_HIGH 0>;
+                        interrupt-names =
+                                "GPU",
+                                "MMU",
+                                "JOB",
+                                "EVENT",
+                                "PWR";
+
+                        /*
+                         * Note: the properties below are not part of the
+                         * upstream binding.
+                         */
+                        clocks =
+                                <&apmixedsys CLK_APMIXED_MFGPLL>,
+                                <&topckgen CLK_TOP_MFG_PLL_SEL>,
+                                <&topckgen CLK_TOP_MFG_REF_SEL>,
+                                <&mfgcfg CLK_MFG_BG3D>;
+                        clock-names =
+                                "clk_main_parent",
+                                "clk_mux",
+                                "clk_sub_parent",
+                                "subsys_mfg_cg";
+
+			power-domains =
+				<&scpsys MT8192_POWER_DOMAIN_MFG2>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG3>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG4>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG5>,
+				<&scpsys MT8192_POWER_DOMAIN_MFG6>;
+			power-domain-names = "core0",
+					     "core1",
+					     "core2",
+					     "core3",
+					     "core4";
+                };
+
+                gpu_opp_table: opp_table0 {
+                        /*
+                         * Note: "operating-points-v2-mali" compatible and the
+                         * opp-core-mask properties are not part of upstream
+                         * binding.
+                         */
+
+                        compatible = "operating-points-v2", "operating-points-v2-mali";
+                        opp-shared;
+
+                        opp-358000000 {
+                                opp-hz = /bits/ 64 <358000000>;
+                                opp-microvolt = <606250>, /* Supply 0 */
+                                                <750000>; /* Supply 1 */
+                                opp-core-mask = /bits/ 64 <0xf>;
+                        };
+
+                        opp-688000000 {
+                                opp-hz = /bits/ 64 <688000000>;
+                                opp-microvolt = <706250>, /* Supply 0 */
+                                                <750000>; /* Supply 1 */
+                                opp-core-mask = /bits/ 64 <0xf>;
+                        };
+
+                        opp-950000000 {
+                                opp-hz = /bits/ 64 <950000000>;
+                               opp-microvolt = <843750>, /* Supply 0 */
+                                               <843750>; /* Supply 1 */
+                               opp-core-mask = /bits/ 64 <0xf>;
+                        };
+                };
+
+
 		mfgcfg: mfgcfg@13fbf000 {
 			compatible = "mediatek,mt8192-mfgcfg", "syscon";
 			reg = <0 0x13fbf000 0 0x1000>;

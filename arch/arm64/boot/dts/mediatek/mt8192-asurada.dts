@@ -742,6 +742,34 @@
 	};
 };
 
+
+/* for CORE */
+&mt6359p_vgpu11_reg {
+	regulator-always-on;
+};
+
+/* for APU */
+&mt6359p_vproc1_reg {
+	regulator-always-on;
+};
+
+/* for EMMC */
+&mt6359p_vufs_reg {
+	regulator-always-on;
+};
+
+&mt6359p_vemc_reg {
+	regulator-always-on;
+};
+
+&mt6359p_vaud18_reg {
+	regulator-always-on;
+};
+
+&mt6359p_vrf12_reg {
+	regulator-always-on;
+};
+
 #include <arm/cros-ec-keyboard.dtsi>
 #include <arm/cros-ec-sbs.dtsi>
 

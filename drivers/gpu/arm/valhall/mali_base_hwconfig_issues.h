@@ -409,7 +409,7 @@ static const enum base_hw_issue base_hw_issues_tNAx_r0p0[] = {
 	BASE_HW_ISSUE_TTRX_3083,
 	BASE_HW_ISSUE_TTRX_3470,
 	BASE_HW_ISSUE_TTRX_3464,
-	BASE_HW_ISSUE_TTRX_3485,
+/*	BASE_HW_ISSUE_TTRX_3485, * We do not need FW WA. */
 	BASE_HW_ISSUE_END
 };
 

@@ -2175,7 +2175,7 @@
 			nvmem-cells = <&qusb2p_hstx_trim>;
 		};
 
-		usb_1_qmpphy: phy-wrapper@88e9000 {
+		usb_1_qmpoldphy: phy-wrapper@88e9000 {
 			compatible = "qcom,sc7180-qmp-usb3-phy";
 			reg = <0 0x088e9000 0 0x18c>,
 			      <0 0x088e8000 0 0x38>;
@@ -2196,7 +2196,7 @@
 				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
 			reset-names = "phy", "common";
 
-			usb_1_ssphy: phy@88e9200 {
+			usb_1_ssphyold: phy@88e9200 {
 				reg = <0 0x088e9200 0 0x128>,
 				      <0 0x088e9400 0 0x200>,
 				      <0 0x088e9c00 0 0x218>,
@@ -2208,6 +2208,51 @@
 				clocks = <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
 				clock-names = "pipe0";
 				clock-output-names = "usb3_phy_pipe_clk_src";
+			};
+		};
+
+		usb_1_qmpphy: phy-wrapper@88e8000 {
+			compatible = "qcom,sc7180-qmp-usb3-dp-phy";
+			reg = <0 0x088e9000 0 0x18c>, // usb pll (or serdes)
+			      <0 0x088e8000 0 0x38>, // dp com
+			      <0 0x088ea000 0 0x40>;  // dp pll (or serdes)
+			status = "disabled";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+
+			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
+				 <&gcc GCC_USB_PHY_CFG_AHB2PHY_CLK>,
+				 <&gcc GCC_USB3_PRIM_CLKREF_CLK>,
+				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>;
+			clock-names = "aux", "cfg_ahb", "ref", "com_aux";
+
+			resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
+				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
+			reset-names = "phy", "common";
+
+			usb_1_ssphy: usb3-phy@88e9200 {
+				reg = <0 0x088e9200 0 0x128>, // tx0
+				      <0 0x088e9400 0 0x200>, // rx0
+				      <0 0x088e9c00 0 0x218>, // pcs
+				      <0 0x088e9600 0 0x128>, // tx1
+				      <0 0x088e9800 0 0x200>, // rx1
+				      <0 0x088e9a00 0 0x18>;  // pcs misc
+				#clock-cells = <0>;
+				#phy-cells = <0>;
+				clocks = <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
+				clock-names = "pipe0";
+				clock-output-names = "usb3_phy_pipe_clk_src";
+			};
+
+			dp_phy: dp-phy@88ea200 {
+				reg = <0 0x088ea200 0 0x200>, // tx0
+				      <0 0x088ea400 0 0x200>, // rx0
+				      <0 0x088eaa00 0 0x200>, // dp phy
+				      <0 0x088ea600 0 0x200>, // tx1
+				      <0 0x088ea800 0 0x200>; // rx1
+				#clock-cells = <1>;
+				#phy-cells = <0>;
 			};
 		};
 
@@ -2531,6 +2576,9 @@
 				"core_usb_pipe_clk", "ctrl_link_clk",
 				"ctrl_link_iface_clk", "ctrl_pixel_clk",
 				"crypto_clk", "pixel_clk_rcg";
+
+			phy = <&dp_phy>;
+			phy-names = "dp";
 
 			pll-node = <&dp_pll>;
 

@@ -14,6 +14,8 @@
 #include <sound/pcm.h>
 #include "local.h"
 
+#define CODEC_READ_RETRY_MAX 3
+
 static void setup_fg_nodes(struct hdac_device *codec);
 static int get_codec_vendor_name(struct hdac_device *codec);
 
@@ -973,8 +975,19 @@ static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
 {
 	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
 	unsigned int res;
+	int ret, count;
 
-	if (snd_hdac_exec_verb(hdac, cmd, flags, &res))
+	for (count = 0; count < CODEC_READ_RETRY_MAX; count++) {
+		ret = snd_hdac_exec_verb(hdac, cmd, flags, &res);
+		if (ret) {
+			dev_dbg(&hdac->dev, "fail to read codec(%d), cmd 0x%x ret %d\n",
+				count, cmd, ret);
+			msleep(10);
+		} else
+			break;
+	}
+
+	if (count == CODEC_READ_RETRY_MAX)
 		return -1;
 
 	return res;
@@ -984,8 +997,14 @@ static int codec_write(struct hdac_device *hdac, hda_nid_t nid,
 			int flags, unsigned int verb, unsigned int parm)
 {
 	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
+	int ret;
 
-	return snd_hdac_exec_verb(hdac, cmd, flags, NULL);
+	ret = snd_hdac_exec_verb(hdac, cmd, flags, NULL);
+	if (ret)
+		dev_dbg(&hdac->dev, "fail to write codec, cmd 0x%x ret %d\n",
+			cmd, ret);
+
+	return ret;
 }
 
 /**

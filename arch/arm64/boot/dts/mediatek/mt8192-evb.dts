@@ -6,6 +6,7 @@
 /dts-v1/;
 #include <dt-bindings/gpio/gpio.h>
 #include "mt8192.dtsi"
+#include "mt6359.dtsi"
 
 / {
 	model = "MediaTek MT8192 evaluation board";
@@ -164,6 +165,11 @@
 			pinmux = <PINMUX_GPIO40__FUNC_DISP_PWM>;
 		};
 	};
+};
+
+&pmic {
+        interrupt-parent = <&pio>;
+        interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
 };
 
 &pwm0 {

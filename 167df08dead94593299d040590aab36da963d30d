@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8737a9ec_8eba4af0",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T10:06:09Z",
+      "side": 1,
+      "message": "Thanks, I will look into sk_buff",
+      "parentUuid": "37712471_cd6d6cdc",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd1c00cc_12a388a7",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-04T01:20:43Z",
       "side": 1,
       "message": "We have two options here:\n* Discard all ACL packets that don\u0027t match the currently completed hci_conn\n* Keep those old ACL packets and continue waiting for either a timeout or another hci connection complete\n\nSince the ordering of hci connection completes should also match the acl sends, I would expect that we would never have a scenario where ACL packets are sent with handles intermixed.\n\nSo something simpler might be:\n* Dequeue ACL packet\n* If handle doesn\u0027t match conn complete, drop it\n* If handle matches, switch to l2cap_recv_acldata\n* Continue receiving while handle matches and exit on the first handle that doesn\u0027t match\n\nIf the hci completion can come out of order, then this implementation is probably better.\n\n(I suggest this specifically because if you switch to using sk_buff callbacks, you may not be able to use list_for_each and have to do while (skb \u003d skb_pull)).",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6151fa03_29267bec",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T10:06:09Z",
+      "side": 1,
+      "message": "Hmm, It is true that HCI connect evt will come in order, but I\u0027m not sure the ACL packets will also be in order. Suppose the following scenario:\nHCI conn A\nHCI conn B\nACL B\nACL A\n\nBut because of the race, this is what is received:\nACL B\nACL A\nHCI conn A\nHCI conn B",
+      "parentUuid": "bd1c00cc_12a388a7",
       "revId": "167df08dead94593299d040590aab36da963d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9f405539_7e11b1a3",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T10:06:09Z",
+      "side": 1,
+      "message": "Agreed, we should do that instead.",
+      "parentUuid": "8f5e2171_d3d6bac3",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfe456b2_731f103c",
         "filename": "net/bluetooth/l2cap_core.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cf8b77bd_28e0ee82",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T10:06:09Z",
+      "side": 1,
+      "message": "I will look into skb",
+      "parentUuid": "dfe456b2_731f103c",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85c38ea5_a7848ba6",
         "filename": "net/bluetooth/l2cap_core.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2020-06-04T01:20:43Z",
       "side": 1,
       "message": "This looks like a good usecase for skb using while(skb \u003d skb_pull(...)).",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e297fd9c_1e816cda",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-04T10:06:09Z",
+      "side": 1,
+      "message": "I will look into skb",
+      "parentUuid": "85c38ea5_a7848ba6",
       "revId": "167df08dead94593299d040590aab36da963d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9972cc18_e45c9315",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-05T03:50:57Z",
+      "side": 1,
+      "message": "Thanks. It is starting to make sense now.",
+      "parentUuid": "6e3ec477_6c8ca7d3",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd1c00cc_12a388a7",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2

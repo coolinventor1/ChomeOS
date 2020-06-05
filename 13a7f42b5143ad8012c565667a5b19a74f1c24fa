@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "553c9019_1dbf84a1",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "Is there any explanation for the derivation of 400kbps\nvalue?  Is that factor / value intended to dominate when\nbandwidth is very low?",
+      "range": {
+        "startLine": 130,
+        "startChar": 66,
+        "endLine": 130,
+        "endChar": 73
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ec6d2c_9e376739",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "What is the divide by 8 representing?  My [somewhat failing]\nmemory is that the ARL code adopts Linux tc convention that\n\u0027b\u0027 in \u0027kbps\u0027 is Bytes.  So I\u0027m interpreting the mention of\n400kbps in the function comment as 400KBytes/s, but this\nformula appears to convert 400Kbits/s into 50KBytes/s?",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f8dee9_c90311b1",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "Remove extra space.",
+      "range": {
+        "startLine": 457,
+        "startChar": 32,
+        "endLine": 457,
+        "endChar": 34
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a1d67b_51df21c4",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "I\u0027m a little confused the comment leads me to believe this\naction only applies to ingress mode, but the code block\ndoesn\u0027t actually discriminate on ingress vs. egress?\nDoes this effectively only impact ingress mode because egress\nignores rate_delta value?",
+      "range": {
+        "startLine": 531,
+        "startChar": 6,
+        "endLine": 531,
+        "endChar": 22
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a884b4_b30fc042",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "s/increae/increase/",
+      "range": {
+        "startLine": 531,
+        "startChar": 29,
+        "endLine": 531,
+        "endChar": 36
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692969f7_5ded91cd",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "I\u0027m not following this comment... you\u0027re saying the params.min_rate\nhas been previously scaled to 70% of connection speed so you\u0027re\ntrying to scale that up so that params.rate is 100% of the real\nconfigured min_rate?  I\u0027m not seeing where connection speed is\nreferenced or min_rate is scaled.  I see in lines 1327-1329 min_rate\nappears to get set directly based on whatever value tc sends down\n(scaled from Bps to KBps).",
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b17909b_51a98a32",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T22:14:33Z",
+      "side": 1,
+      "message": "Why is this \u0027unsigned long\u0027 rather than using the\nktime_t typedef like the other timestamp values?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

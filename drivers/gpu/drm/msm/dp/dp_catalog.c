@@ -95,12 +95,14 @@ struct dp_catalog_private {
 
 static inline u32 dp_read_aux(struct dp_catalog_private *catalog, u32 offset)
 {
+	//pr_info("%s %#x and %#x\n", __func__, offset, readl(catalog->io->phy_io.base + 0x18));
 	return readl_relaxed(catalog->io->dp_aux.base + offset);
 }
 
 static inline void dp_write_aux(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x and %#x\n", __func__, offset, data, readl(catalog->io->phy_io.base + 0x18));
 	/*
 	 * To make sure aux reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -110,12 +112,14 @@ static inline void dp_write_aux(struct dp_catalog_private *catalog,
 
 static inline u32 dp_read_ahb(struct dp_catalog_private *catalog, u32 offset)
 {
+	//pr_info("%s %#x and %#x\n", __func__, offset, readl(catalog->io->phy_io.base + 0x18));
 	return readl_relaxed(catalog->io->dp_ahb.base + offset);
 }
 
 static inline void dp_write_ahb(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x and %#x\n", __func__, offset, data, readl(catalog->io->phy_io.base + 0x18));
 	/*
 	 * To make sure phy reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -126,6 +130,7 @@ static inline void dp_write_ahb(struct dp_catalog_private *catalog,
 static inline void dp_write_phy(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	/*
 	 * To make sure phy reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -136,6 +141,7 @@ static inline void dp_write_phy(struct dp_catalog_private *catalog,
 static inline u32 dp_read_phy(struct dp_catalog_private *catalog,
 			       u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	/*
 	 * To make sure phy reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -146,36 +152,42 @@ static inline u32 dp_read_phy(struct dp_catalog_private *catalog,
 static inline void dp_write_pll(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	writel_relaxed(data, catalog->io->dp_pll_io.base + offset);
 }
 
 static inline void dp_write_ln_tx0(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	writel_relaxed(data, catalog->io->ln_tx0_io.base + offset);
 }
 
 static inline void dp_write_ln_tx1(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	writel_relaxed(data, catalog->io->ln_tx1_io.base + offset);
 }
 
 static inline u32 dp_read_ln_tx0(struct dp_catalog_private *catalog,
 			       u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	return readl_relaxed(catalog->io->ln_tx0_io.base + offset);
 }
 
 static inline u32 dp_read_ln_tx1(struct dp_catalog_private *catalog,
 			       u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	return readl_relaxed(catalog->io->ln_tx1_io.base + offset);
 }
 
 static inline void dp_write_usb_cm(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	/*
 	 * To make sure usb reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -186,6 +198,7 @@ static inline void dp_write_usb_cm(struct dp_catalog_private *catalog,
 static inline u32 dp_read_usb_cm(struct dp_catalog_private *catalog,
 			       u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	/*
 	 * To make sure usb reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -196,6 +209,7 @@ static inline u32 dp_read_usb_cm(struct dp_catalog_private *catalog,
 static inline void dp_write_p0(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	/*
 	 * To make sure interface reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -206,6 +220,7 @@ static inline void dp_write_p0(struct dp_catalog_private *catalog,
 static inline u32 dp_read_p0(struct dp_catalog_private *catalog,
 			       u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	/*
 	 * To make sure interface reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -215,12 +230,14 @@ static inline u32 dp_read_p0(struct dp_catalog_private *catalog,
 
 static inline u32 dp_read_link(struct dp_catalog_private *catalog, u32 offset)
 {
+	//pr_info("%s %#x\n", __func__, offset);
 	return readl_relaxed(catalog->io->dp_link.base + offset);
 }
 
 static inline void dp_write_link(struct dp_catalog_private *catalog,
 			       u32 offset, u32 data)
 {
+	//pr_info("%s %#x %#x\n", __func__, offset, data);
 	/*
 	 * To make sure link reg writes happens before any other operation,
 	 * this function uses writel() instread of writel_relaxed()
@@ -672,7 +689,7 @@ bool dp_catalog_ctrl_mainlink_ready(struct dp_catalog *dp_catalog)
 		DRM_ERROR("mainlink not ready\n");
 		return false;
 	}
-
+	pr_info("DP main link ready\n");
 	return true;
 }
 
@@ -767,8 +784,7 @@ void dp_catalog_ctrl_phy_reset(struct dp_catalog *dp_catalog)
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
-	dp_write_ahb(catalog, REG_DP_PHY_CTRL,
-			DP_PHY_CTRL_SW_RESET_PLL | DP_PHY_CTRL_SW_RESET);
+	dp_write_ahb(catalog, REG_DP_PHY_CTRL, DP_PHY_CTRL_SW_RESET_PLL);
 	usleep_range(1000, 1100); /* h/w recommended delay */
 	dp_write_ahb(catalog, REG_DP_PHY_CTRL, 0x0);
 }
@@ -801,7 +817,9 @@ int dp_catalog_ctrl_update_vx_px(struct dp_catalog *dp_catalog,
 	/* TODO: Update for all lanes instead of just first one */
 	opts_dp->voltage[0] = v_level;
 	opts_dp->pre[0] = p_level;
+	opts_dp->set_voltages = 1;
 	phy_configure(phy, &dp_io->phy_opts);
+	opts_dp->set_voltages = 0;
 
 	return 0;
 }

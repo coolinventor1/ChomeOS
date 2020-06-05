@@ -124,6 +124,7 @@ static int dp_power_clk_init(struct dp_power_private *power)
 	core = &power->parser->mp[DP_CORE_PM];
 	ctrl = &power->parser->mp[DP_CTRL_PM];
 
+#if 0
 	if (power->parser->pll && power->parser->pll->get_provider) {
 		rc = power->parser->pll->get_provider(power->parser->pll,
 				&power->link_provider, &power->pixel_provider);
@@ -133,6 +134,7 @@ static int dp_power_clk_init(struct dp_power_private *power)
 			return 0;
 		}
 	}
+#endif
 
 	rc = msm_dss_get_clk(dev, core->clk_config, core->num_clk);
 	if (rc) {

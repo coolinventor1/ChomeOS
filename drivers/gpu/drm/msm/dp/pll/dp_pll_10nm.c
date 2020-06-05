@@ -264,7 +264,8 @@ static int dp_pll_10nm_register(struct dp_pll_10nm *pll_10nm)
 	int num = 0;
 	int ret;
 
-	DRM_DEBUG_DP("DP->id = %d", pll_10nm->id);
+	pr_info("DP->id = %d", pll_10nm->id);
+	return 0;
 
 	hw_data = devm_kzalloc(dev, sizeof(*hw_data) +
 			       NUM_PROVIDED_CLKS * sizeof(struct clk_hw *),

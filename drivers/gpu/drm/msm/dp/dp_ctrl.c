@@ -1285,7 +1285,7 @@ static int dp_ctrl_setup_main_link(struct dp_ctrl_private *ctrl, bool train)
 }
 
 static void dp_ctrl_set_clock_rate(struct dp_ctrl_private *ctrl,
-				   char *name, u32 rate)
+				   char *name, unsigned long rate)
 {
 	u32 num = ctrl->parser->mp[DP_CTRL_PM].num_clk;
 	struct dss_clk *cfg = ctrl->parser->mp[DP_CTRL_PM].clk_config;
@@ -1295,7 +1295,7 @@ static void dp_ctrl_set_clock_rate(struct dp_ctrl_private *ctrl,
 		cfg++;
 	}
 
-	DRM_DEBUG_DP("setting rate=%d on clk=%s\n", rate, name);
+	DRM_INFO("setting rate=%lu on clk=%s\n", rate, name);
 
 	if (num)
 		cfg->rate = rate;
@@ -1314,14 +1314,14 @@ static int dp_ctrl_enable_mainlink_clocks(struct dp_ctrl_private *ctrl)
 	dp_power_set_link_clk_parent(ctrl->power);
 	dp_power_set_pixel_clk_parent(ctrl->power);
 
+	opts_dp->lanes = ctrl->link->link_params.num_lanes;
 	opts_dp->link_rate = ctrl->link->link_params.rate / 100;
 	dp_ctrl_set_clock_rate(ctrl, "ctrl_link_clk",
-					ctrl->link->link_params.rate);
+					ctrl->link->link_params.rate * 1000);
 
 	dp_ctrl_set_clock_rate(ctrl, "ctrl_pixel_clk",
-					ctrl->dp_ctrl.pixel_rate);
+					ctrl->dp_ctrl.pixel_rate * 1000);
 
-	/* TODO: Update for all lanes instead of just first one */
 	phy_configure(phy, &dp_io->phy_opts);
 	phy_power_on(phy);
 	
@@ -1409,12 +1409,12 @@ static int dp_ctrl_reinitialize_mainlink(struct dp_ctrl_private *ctrl)
 	 * link clock might have been adjusted as part of the
 	 * link maintenance.
 	 */
-	phy_power_off(phy);
 	ret = dp_power_clk_enable(ctrl->power, DP_CTRL_PM, false);
 	if (ret) {
 		DRM_ERROR("Failed to disable clocks. ret=%d\n", ret);
 		return ret;
 	}
+	phy_power_off(phy);
 	/* hw recommended delay before re-enabling clocks */
 	msleep(20);
 

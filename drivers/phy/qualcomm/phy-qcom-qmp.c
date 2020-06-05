@@ -1518,6 +1518,7 @@ struct qmp_phy {
 	enum phy_mode mode;
 	unsigned int dp_aux_cfg;
 	struct phy_configure_opts_dp dp_opts;
+	struct qmp_phy_dp_clks *dp_clks;
 };
 
 struct qmp_phy_dp_clks {
@@ -2128,7 +2129,6 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	       QSERDES_V3_COM_CLKBUF_RX_DRIVE_L,
 	       qphy->serdes + QSERDES_V3_COM_BIAS_EN_CLKBUFLR_EN);
 
-	/*
 	pr_info("It is %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
 	writel(0x00, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0);
 	writel(0x13, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1);
@@ -2151,14 +2151,13 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG7));
 	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG8));
 	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG9));
-	*/
 
 	writel(PHY_AUX_STOP_ERR_MASK | PHY_AUX_DEC_ERR_MASK |
 	       PHY_AUX_SYNC_ERR_MASK | PHY_AUX_ALIGN_ERR_MASK |
 	       PHY_AUX_REQ_ERR_MASK,
 	       qphy->pcs + QSERDES_V3_DP_PHY_AUX_INTERRUPT_MASK);
 
-	//pr_info("It is again %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
+	pr_info("It is again %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
 }
 
 static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
@@ -2335,17 +2334,6 @@ static int qcom_qmp_dp_phy_init(struct phy *phy)
 	return 0;
 }
 
-static int qcom_qmp_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
-{
-	const struct phy_configure_opts_dp *dp_opts = &opts->dp;
-	struct qmp_phy *qphy = phy_get_drvdata(phy);
-	pr_info("%s", __func__);
-
-	memcpy(&qphy->dp_opts, dp_opts, sizeof(*dp_opts));
-
-	return 0;
-}
-
 static const u8 vm_pre_emphasis[4][4] = {
 	{0x00, 0x0B, 0x12, 0xFF},       /* pe0, 0 db */
 	{0x00, 0x0A, 0x12, 0xFF},       /* pe1, 3.5 db */
@@ -2433,10 +2421,27 @@ static void qcom_qmp_phy_configure_dp_tx(struct qmp_phy *qphy)
 	writel(bias_en, qphy->tx2 + QSERDES_V3_TX_TRANSCEIVER_BIAS_EN);
 }
 
+static int qcom_qmp_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+{
+	const struct phy_configure_opts_dp *dp_opts = &opts->dp;
+	struct qmp_phy *qphy = phy_get_drvdata(phy);
+	pr_info("%s lanes %d rate %d %s\n", __func__, dp_opts->lanes, dp_opts->link_rate, dp_opts->set_voltages ? "vx update" : "");
+
+	memcpy(&qphy->dp_opts, dp_opts, sizeof(*dp_opts));
+	if (qphy->dp_opts.set_voltages) {
+		qcom_qmp_phy_configure_dp_tx(qphy);
+		qphy->dp_opts.set_voltages = 0;
+	}
+
+	return 0;
+}
+
 static int qcom_qmp_phy_configure_dp_phy(struct qmp_phy *qphy)
 {
+	const struct qmp_phy_dp_clks *dp_clks = qphy->dp_clks;
 	const struct phy_configure_opts_dp *dp_opts = &qphy->dp_opts;
 	u32 val, phy_vco_div, status;
+	unsigned long pixel_freq;
 
 	val = DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
 	      DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN;
@@ -2466,20 +2471,29 @@ static int qcom_qmp_phy_configure_dp_phy(struct qmp_phy *qphy)
 	/* dependent on the vco frequency */
 	switch (dp_opts->link_rate) {
 	case 1620:
+		phy_vco_div = 0x1;
+		pixel_freq = 1620000000UL / 2;
+		break;
 	case 2700:
 		phy_vco_div = 0x1;
+		pixel_freq = 2700000000UL / 2;
 		break;
 	case 5400:
 		phy_vco_div = 0x2;
+		pixel_freq = 5400000000UL / 4;
 		break;
 	case 8100:
 		phy_vco_div = 0x0;
+		pixel_freq = 8100000000UL / 6;
 		break;
 	default:
 		/* Other link rates aren't supported */
 		return -EINVAL;
 	}
 	writel(phy_vco_div, qphy->pcs + QSERDES_V3_DP_PHY_VCO_DIV);
+
+	clk_set_rate(dp_clks->dp_link_hw.clk, dp_opts->link_rate * 100000);
+	clk_set_rate(dp_clks->dp_pixel_hw.clk, pixel_freq);
 
 	writel(0x04, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2);
 	writel(0x01, qphy->pcs + QSERDES_V3_DP_PHY_CFG);
@@ -3134,6 +3148,24 @@ static int phy_pipe_clk_register(struct qcom_qmp *qmp, struct device_node *np)
  *              for DP pixel clock
  *
  */
+static int qcom_qmp_dp_pixel_clk_determine_rate(struct clk_hw *hw,
+						struct clk_rate_request *req)
+{
+	pr_info("pet rate %lu\n", req->rate);
+
+	switch (req->rate) {
+	case 1620000000UL / 2:
+	case 2700000000UL / 2:
+	/*
+	case 5400000000UL / 4:
+	case 8100000000UL / 6:
+	*/
+		return 0;
+	default:
+		return -EINVAL;
+	}
+}
+
 static unsigned long
 qcom_qmp_dp_pixel_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 {
@@ -3160,8 +3192,24 @@ qcom_qmp_dp_pixel_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 }
 
 static const struct clk_ops qcom_qmp_dp_pixel_clk_ops = {
+	.determine_rate = qcom_qmp_dp_pixel_clk_determine_rate,
 	.recalc_rate = qcom_qmp_dp_pixel_clk_recalc_rate,
 };
+
+static int qcom_qmp_dp_link_clk_determine_rate(struct clk_hw *hw,
+					       struct clk_rate_request *req)
+{
+	pr_info("det rate %lu\n", req->rate);
+	switch (req->rate) {
+	case 162000000:
+	case 270000000:
+	case 540000000:
+	case 810000000:
+		return 0;
+	default:
+		return -EINVAL;
+	}
+}
 
 static unsigned long
 qcom_qmp_dp_link_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
@@ -3186,6 +3234,7 @@ qcom_qmp_dp_link_clk_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 }
 
 static const struct clk_ops qcom_qmp_dp_link_clk_ops = {
+	.determine_rate = qcom_qmp_dp_link_clk_determine_rate,
 	.recalc_rate = qcom_qmp_dp_link_clk_recalc_rate,
 };
 
@@ -3218,6 +3267,7 @@ static int phy_dp_clks_register(struct qcom_qmp *qmp, struct qmp_phy *qphy,
 		return -ENOMEM;
 
 	dp_clks->qphy = qphy;
+	qphy->dp_clks = dp_clks;
 
 	init.ops = &qcom_qmp_dp_link_clk_ops;
 	init.name = "qmp_dp_phy_pll_link_clk";

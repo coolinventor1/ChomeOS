@@ -2700,6 +2700,7 @@ static int qcom_qmp_phy_enable(struct phy *phy)
 	int ret;
 
 	dev_vdbg(qmp->dev, "Initializing QMP phy\n");
+	dev_info(qmp->dev, "%s", __func__);
 
 	if (cfg->no_pcs_sw_reset) {
 		/*
@@ -2821,8 +2822,10 @@ err_lane_rst:
 static int qcom_qmp_phy_disable(struct phy *phy)
 {
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
+	struct qcom_qmp *qmp = qphy->qmp;
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 
+	dev_info(qmp->dev, "%s", __func__);
 	clk_disable_unprepare(qphy->pipe_clk);
 
 	/* PHY reset */

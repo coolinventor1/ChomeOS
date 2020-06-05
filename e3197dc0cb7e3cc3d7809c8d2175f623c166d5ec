@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38058d49_47c067ab",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3749,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:51:43Z",
+      "side": 1,
+      "message": "aside: I recall from memory that these values are documented in bluez (under mgmt-api.txt). It\u0027s annoying that there\u0027s no in kernel documentation for this information. It makes it hard to develop context for this code and makes these look like magic numbers. Could you leave a note somewhere that says these are documented in bluez\u0027s mgmt-api.txt?",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48407830_7c184207",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3880,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:51:43Z",
+      "side": 1,
+      "message": "I suggest we create a macro `#define TO_TLV(x) ((struct mgmt_system_paramter_tlv*)(x))` and rewrite this as `u8 len \u003d TO_TLV(buffer)-\u003elength;`",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d6bdc8_c6d33a4b",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:51:43Z",
+      "side": 1,
+      "message": "For consistency and readability, `u16 type \u003d le16_to_cpu(TO_TLV(buffer)-\u003etype);`",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd1a9ae_dcac7027",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3949,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:51:43Z",
+      "side": 1,
+      "message": "This is a casting bug (you\u0027re casting a u8 as u16, not casting the pointer to u16* and dereferencing).\n\nSuggest macro: `#define TLV_VALUE_CAST(tlv, type) *((type*)TO_TLV(tlv)-\u003evalue)`\nThen, `const u16 val \u003d TLV_VALUE_CAST(buffer, u16)`.",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -8344,6 +8344,43 @@ static void ath10k_sta_statistics(struct ieee80211_hw *hw,
 	ath10k_mac_sta_get_peer_stats_info(ar, sta, sinfo);
 }
 
+static void ath10k_mac_event_callback(struct ieee80211_hw *hw,
+				  struct ieee80211_vif *vif,
+				  const struct ieee80211_event *event)
+{
+	struct ath10k *ar;
+
+	ar = hw->priv;
+	ath10k_info(ar, "%s event type %d\n", __func__, event->type);
+
+	if (event->type == MLME_EVENT) {
+		ath10k_info(ar, "%s event data %d status %d reason %d\n",
+			__func__, event->u.mlme.data,
+			event->u.mlme.status, event->u.mlme.reason);
+	}
+}
+
+static int ath10k_mac_notify_disassoc(struct ieee80211_hw *hw,
+				  u16 reason)
+{
+	struct ath10k *ar;
+	unsigned long time_left;
+
+	ar = hw->priv;
+	ath10k_info(ar, "%s reason %d\n", __func__, reason);
+
+	if (reason == WLAN_REASON_DISASSOC_DUE_TO_INACTIVITY) {
+		ath10k_info(ar, "simulating soft firmware crash due to WLAN_REASON_DISASSOC_DUE_TO_INACTIVITY\n");
+		ath10k_wmi_force_fw_hang(ar, WMI_FORCE_FW_HANG_ASSERT, 0);
+
+		reinit_completion(&ar->dump_fw_done);
+		time_left = wait_for_completion_timeout(&ar->dump_fw_done, 10 * HZ);
+		ath10k_info(ar, "%s time_left %d\n", __func__, time_left);
+	}
+
+	return 0;
+}
+
 static const struct ieee80211_ops ath10k_ops = {
 	.tx				= ath10k_mac_op_tx,
 	.wake_tx_queue			= ath10k_mac_op_wake_tx_queue,
@@ -8397,6 +8434,8 @@ static const struct ieee80211_ops ath10k_ops = {
 #ifdef CONFIG_MAC80211_DEBUGFS
 	.sta_add_debugfs		= ath10k_sta_add_debugfs,
 #endif
+	.event_callback			= ath10k_mac_event_callback,
+	.notify_disassoc		= ath10k_mac_notify_disassoc,
 };
 
 #define CHAN2G(_channel, _freq, _flags) { \

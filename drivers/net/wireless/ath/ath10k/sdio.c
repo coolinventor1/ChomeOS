@@ -2519,6 +2519,7 @@ void ath10k_sdio_fw_crashed_dump(struct ath10k *ar)
 	ath10k_sdio_dump_memory(ar, crash_data, fast_dump);
 
 	ath10k_sdio_hif_enable_intrs(ar);
+	complete(&ar->dump_fw_done);
 
 	queue_work(ar->workqueue, &ar->restart_work);
 }

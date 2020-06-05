@@ -134,6 +134,24 @@
     },
     {
       "key": {
+        "uuid": "39e3d7cb_685e10ec",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-05T23:01:37Z",
+      "side": 1,
+      "message": "I just looked at chrome-interal:3018515 and do see where\nthe current minrate value specified to \u0027tc qdisc arl\u0027 is\ntypically 70% of the measured WAN speed test value.  So\nI think I better understand this comment now.  However\neven when limited to gWifi use I think building in assumption\nin kernel module on how the minrate was calculated to\nreverse engineer the connection speed is not desireable,\nany change in Upstart script minrate calculation\nwould require a related kernel module change.  And looking\nlonger term to upstreaming ARL I don\u0027t see a good method\nto guestimate how a system admin chose minrate.  Maybe\nan explicit \u0027connection speed\u0027 parameter is needed if\nparams.rate needs to accurately reflect that value?  My\n[fading] memory is ARL should not be overly sensitive to\nthis value; isn\u0027t it only used at startup (or after long\nidle)?",
+      "parentUuid": "692969f7_5ded91cd",
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b17909b_51a98a32",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 1

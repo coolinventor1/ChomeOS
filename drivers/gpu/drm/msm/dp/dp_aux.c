@@ -438,7 +438,7 @@ void dp_aux_init(struct dp_aux *dp_aux, struct dp_aux_cfg *aux_cfg)
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
 	dp_aux_reset_phy_config_indices(aux_cfg);
-	dp_catalog_aux_setup(aux->catalog, aux_cfg);
+	//dp_catalog_aux_setup(aux->catalog, aux_cfg);
 	dp_catalog_aux_reset(aux->catalog);
 	dp_catalog_aux_enable(aux->catalog, true);
 	aux->retry_cnt = 0;

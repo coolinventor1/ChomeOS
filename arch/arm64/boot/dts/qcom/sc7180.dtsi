@@ -2577,7 +2577,10 @@
 				"ctrl_link_iface_clk", "ctrl_pixel_clk",
 				"crypto_clk", "pixel_clk_rcg";
 
-			phy = <&dp_phy>;
+			assigned-clocks = <&dispcc DISP_CC_MDSS_DP_LINK_CLK_SRC>,
+					  <&dispcc DISP_CC_MDSS_DP_PIXEL_CLK_SRC>;
+			assigned-clock-parents = <&dp_phy 0>, <&dp_phy 1>;
+			phys = <&dp_phy>;
 			phy-names = "dp";
 
 			pll-node = <&dp_pll>;
@@ -2627,8 +2630,8 @@
 				 <&gcc GCC_DISP_GPLL0_CLK_SRC>,
 				 <&dsi_phy 0>,
 				 <&dsi_phy 1>,
-				 <&dp_pll 0>,
-				 <&dp_pll 1>;
+				 <&dp_phy 0>,
+				 <&dp_phy 1>;
 			clock-names = "bi_tcxo",
 				      "gcc_disp_gpll0_clk_src",
 				      "dsi0_phy_pll_out_byteclk",

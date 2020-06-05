@@ -91,11 +91,10 @@ struct dp_pll_10nm_pclksel {
 	container_of(_hw, struct dp_pll_10nm_pclksel, hw)
 
 static const struct clk_parent_data disp_cc_parent_data_0[] = {
-	{ .fw_name = "bi_tcxo" },
+	{ .fw_name = "xo", .name = "bi_tcxo" },
 	{ .fw_name = "dp_phy_pll_link_clk", .name = "dp_phy_pll_link_clk" },
 	{ .fw_name = "dp_phy_pll_vco_div_clk",
 				.name = "dp_phy_pll_vco_div_clk"},
-	{ .fw_name = "core_bi_pll_test_se", .name = "core_bi_pll_test_se" },
 };
 
 static int dp_pll_mux_set_parent_10nm(struct clk_hw *hw, u8 val)

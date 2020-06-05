@@ -4,6 +4,7 @@
  */
 
 #include <linux/of_gpio.h>
+#include <linux/phy/phy.h>
 
 #include "dp_parser.h"
 
@@ -133,6 +134,12 @@ static int dp_parser_ctrl_res(struct dp_parser *parser)
 
 	if (msm_dss_ioremap_byname(pdev, &io->qfprom_io, "qfprom_physical"))
 		pr_warn("unable to remap dp qfprom resources\n");
+
+	io->phy = devm_phy_get(&pdev->dev, "dp");
+	if (IS_ERR(io->phy)) {
+		rc = PTR_ERR(io->phy);
+		goto err;
+	}
 
 	return 0;
 err:

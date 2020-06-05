@@ -392,6 +392,8 @@ void dp_power_client_deinit(struct dp_power *dp_power)
 
 int dp_power_set_link_clk_parent(struct dp_power *dp_power)
 {
+	return 0;
+#if 0
 	int rc = 0;
 	struct dp_power_private *power;
 	u32 num;
@@ -433,10 +435,13 @@ int dp_power_set_link_clk_parent(struct dp_power *dp_power)
 	}
 exit:
 	return rc;
+#endif
 }
 
 int dp_power_set_pixel_clk_parent(struct dp_power *dp_power)
 {
+	return 0;
+#if 0
 	int rc = 0;
 	struct dp_power_private *power;
 
@@ -453,6 +458,7 @@ int dp_power_set_pixel_clk_parent(struct dp_power *dp_power)
 				__clk_get_name(power->pixel_provider),
 				__clk_get_name(power->pixel_clk_rcg));
 	}
+#endif
 
 	return 0;
 }

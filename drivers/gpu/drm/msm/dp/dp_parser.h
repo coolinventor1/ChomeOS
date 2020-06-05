@@ -6,6 +6,9 @@
 #ifndef _DP_PARSER_H_
 #define _DP_PARSER_H_
 
+#include <linux/phy/phy.h>
+#include <linux/phy/phy-dp.h>
+
 #include "pll/dp_pll.h"
 
 #define DP_LABEL "MDSS DP DISPLAY"
@@ -78,6 +81,8 @@ struct dp_io {
 	struct dss_io_data qfprom_io;
 	struct dss_io_data dp_pll_io;
 	struct dss_io_data usb3_dp_com;
+	struct phy *phy;
+	union phy_configure_opts phy_opts;
 };
 
 /**

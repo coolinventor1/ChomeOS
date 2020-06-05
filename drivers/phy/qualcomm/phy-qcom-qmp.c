@@ -1872,7 +1872,6 @@ static const struct qmp_phy_cfg sc7180_dpphy_cfg = {
 	.vreg_list		= qmp_phy_vreg_l,
 	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
 
-	.no_pcs_sw_reset	= true,
 	.has_phy_dp_com_ctrl	= true,
 	.is_dual_lane_phy	= true,
 
@@ -2102,6 +2101,8 @@ static int qcom_qmp_phy_serdes_init(struct qmp_phy *qphy)
 
 static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 {
+	pr_info("%s", __func__);
+
 	writel(DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
 	       DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN,
 	       qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL);
@@ -2127,6 +2128,8 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	       QSERDES_V3_COM_CLKBUF_RX_DRIVE_L,
 	       qphy->serdes + QSERDES_V3_COM_BIAS_EN_CLKBUFLR_EN);
 
+	/*
+	pr_info("It is %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
 	writel(0x00, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0);
 	writel(0x13, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1);
 	writel(0x24, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2);
@@ -2138,10 +2141,24 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	writel(0xbb, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG8);
 	writel(0x03, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG9);
 
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG3));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG4));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG5));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG6));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG7));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG8));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG9));
+	*/
+
 	writel(PHY_AUX_STOP_ERR_MASK | PHY_AUX_DEC_ERR_MASK |
 	       PHY_AUX_SYNC_ERR_MASK | PHY_AUX_ALIGN_ERR_MASK |
 	       PHY_AUX_REQ_ERR_MASK,
 	       qphy->pcs + QSERDES_V3_DP_PHY_AUX_INTERRUPT_MASK);
+
+	//pr_info("It is again %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
 }
 
 static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
@@ -2275,6 +2292,7 @@ static int qcom_qmp_dp_phy_init(struct phy *phy)
 	struct qcom_qmp *qmp = qphy->qmp;
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 	int ret;
+	dev_info(qmp->dev, "%s", __func__);
 
 	dev_vdbg(qmp->dev, "Initializing QMP phy\n");
 
@@ -2321,6 +2339,7 @@ static int qcom_qmp_dp_phy_configure(struct phy *phy, union phy_configure_opts *
 {
 	const struct phy_configure_opts_dp *dp_opts = &opts->dp;
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
+	pr_info("%s", __func__);
 
 	memcpy(&qphy->dp_opts, dp_opts, sizeof(*dp_opts));
 
@@ -2512,6 +2531,7 @@ static int qcom_qmp_dp_phy_power_on(struct phy *phy)
 	void __iomem *status;
 	unsigned int mask, val, ready;
 	int ret;
+	dev_info(qmp->dev, "%s", __func__);
 
 	qcom_qmp_phy_serdes_init(qphy);
 
@@ -2569,12 +2589,11 @@ static int qcom_qmp_dp_phy_power_on(struct phy *phy)
 	if (cfg->has_pwrdn_delay)
 		usleep_range(cfg->pwrdn_delay_min, cfg->pwrdn_delay_max);
 
-	/* Pull PHY out of reset state */
-	if (!cfg->no_pcs_sw_reset)
-		qphy_clrbits(pcs, cfg->regs[QPHY_SW_RESET], SW_RESET);
-
-	/* start SerDes and Phy-Coding-Sublayer */
 	if (cfg->type != PHY_TYPE_DP) {
+		/* Pull PHY out of reset state */
+		if (!cfg->no_pcs_sw_reset)
+			qphy_clrbits(pcs, cfg->regs[QPHY_SW_RESET], SW_RESET);
+		/* start SerDes and Phy-Coding-Sublayer */
 		qphy_setbits(pcs, cfg->regs[QPHY_START_CTRL], cfg->start_ctrl);
 
 		if (cfg->type == PHY_TYPE_UFS) {
@@ -2614,6 +2633,8 @@ static int qcom_qmp_dp_phy_calibrate(struct phy *phy)
 	const u8 cfg1_settings[] = { 0x13, 0x23, 0x1d };
 	u8 val;
 
+	pr_info("%s", __func__);
+
 	qphy->dp_aux_cfg++;
 	qphy->dp_aux_cfg %= ARRAY_SIZE(cfg1_settings);
 	val = cfg1_settings[qphy->dp_aux_cfg];
@@ -2628,16 +2649,18 @@ static int qcom_qmp_dp_phy_power_off(struct phy *phy)
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 
-	clk_disable_unprepare(qphy->pipe_clk);
+	pr_info("%s", __func__);
 
-	/* PHY reset */
-	if (!cfg->no_pcs_sw_reset)
-		qphy_setbits(qphy->pcs, cfg->regs[QPHY_SW_RESET], SW_RESET);
+	clk_disable_unprepare(qphy->pipe_clk);
 
 	if (cfg->type == PHY_TYPE_DP) {
 		/* Assert DP PHY power down */
 		writel(DP_PHY_PD_CTL_PSR_PWRDN, qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL);
 	} else {
+		/* PHY reset */
+		if (!cfg->no_pcs_sw_reset)
+			qphy_setbits(qphy->pcs, cfg->regs[QPHY_SW_RESET], SW_RESET);
+
 		/* stop SerDes and Phy-Coding-Sublayer */
 		qphy_clrbits(qphy->pcs, cfg->regs[QPHY_START_CTRL], cfg->start_ctrl);
 
@@ -2652,6 +2675,8 @@ static int qcom_qmp_dp_phy_exit(struct phy *phy)
 {
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
+
+	pr_info("%s", __func__);
 
 	if (cfg->has_lane_rst)
 		reset_control_assert(qphy->lane_rst);
@@ -3172,7 +3197,7 @@ qcom_qmp_dp_clks_hw_get(struct of_phandle_args *clkspec, void *data)
 		return ERR_PTR(-EINVAL);
 	}
 
-	if (idx == 1)
+	if (idx == 0)
 		return &dp_clks->dp_link_hw; 
 
 	return &dp_clks->dp_pixel_hw;

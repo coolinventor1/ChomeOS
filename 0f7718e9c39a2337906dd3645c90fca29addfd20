@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec4906f_a6ade754",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2020-06-06T02:18:24Z",
+      "side": 1,
+      "message": "The delta for this \u0027else\u0027 block differs from the patch to the\n4.14-gw kernel patch; is that on purpose?",
+      "revId": "0f7718e9c39a2337906dd3645c90fca29addfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

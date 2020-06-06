@@ -16,6 +16,24 @@
       "revId": "fa279c28cb91afcee48aa9ebe9961fa3bfa99725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063a5f3c_c818de1c",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 0,
+      "message": "One reason to remove the clearOnRead is the QoS monitor read it very often, which cause the max_bw reported in most samples are not useful.\n\nARL get start restarted every time a speedtest is done.",
+      "parentUuid": "bdffdca7_91988b11",
+      "revId": "fa279c28cb91afcee48aa9ebe9961fa3bfa99725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84c00fd5_5bc6a89e",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "At very low rate, like ~ 1 Mbits/ps, it is get to reach 92% of the rate to be quality as system under load, as 8% a quite small number when the rate is at the very low end.\n\nOn the other hand, I think it is preferable to Let ARL to try higher rate more often after it  rate has dropped to minimum.\n\n400Kbits is a reasonable number and tests show it work well.",
+      "parentUuid": "553c9019_1dbf84a1",
+      "range": {
+        "startLine": 130,
+        "startChar": 66,
+        "endLine": 130,
+        "endChar": 73
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93ec6d2c_9e376739",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9e24ec81_4920cd46",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "yes, bw_est is in KBytes. 400kbps is in kbits/per sec. I will fix the comment.",
+      "parentUuid": "93ec6d2c_9e376739",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27f8dee9_c90311b1",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6304f2_355b905f",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f8dee9_c90311b1",
+      "range": {
+        "startLine": 457,
+        "startChar": 32,
+        "endLine": 457,
+        "endChar": 34
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "69fa541c_b80b3024",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a884b4_b30fc042",
+      "range": {
+        "startLine": 531,
+        "startChar": 29,
+        "endLine": 531,
+        "endChar": 36
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0cdc529_1dd3255c",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "For egress mode, the rate_delta is re-calculated in the next few lines (start at line 544)",
+      "parentUuid": "d6a1d67b_51df21c4",
+      "range": {
+        "startLine": 531,
+        "startChar": 6,
+        "endLine": 531,
+        "endChar": 22
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "692969f7_5ded91cd",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 1
@@ -152,6 +272,24 @@
     },
     {
       "key": {
+        "uuid": "99bbb5d5_7295a69a",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "That\u0027s all correct. I intended to introduce a new parameter for the starting rate, but that requires an iproute2/tc change. I will defer that for the upstream version.\n\nThe correct start rate is not that critical, as ARL should be able to adapt to the actually rate, however, that will take a bit of time and user generated traffic load.",
+      "parentUuid": "39e3d7cb_685e10ec",
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b17909b_51a98a32",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 1
@@ -163,6 +301,30 @@
       "writtenOn": "2020-06-05T22:14:33Z",
       "side": 1,
       "message": "Why is this \u0027unsigned long\u0027 rather than using the\nktime_t typedef like the other timestamp values?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "13a7f42b5143ad8012c565667a5b19a74f1c24fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5a4ba1_f6ae8250",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-06-06T00:58:04Z",
+      "side": 1,
+      "message": "state_start_t is using jiffies, instead of high resolution timer, which is in the unit of nano seconds.\n\nstate_start_t is used to time the state transition, like restore rate in IDLE state 20 minutes, so jiffies measure in HZ is more suitable scale.",
+      "parentUuid": "3b17909b_51a98a32",
       "range": {
         "startLine": 60,
         "startChar": 1,

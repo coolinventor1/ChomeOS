@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "9efc0778_09fc5697",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "Done\n\nBtw we can use skb_queue_walk_safe() to iterate the sk_buffs.",
+      "parentUuid": "9972cc18_e45c9315",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd1c00cc_12a388a7",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -144,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "f37538ef_ea8b84db",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fa17d0c_a087eb14",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f5e2171_d3d6bac3",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -176,6 +212,24 @@
       "revId": "167df08dead94593299d040590aab36da963d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b727207_ea2a6e22",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f405539_7e11b1a3",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +268,24 @@
     },
     {
       "key": {
+        "uuid": "84c5da77_de18436e",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8b77bd_28e0ee82",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85c38ea5_a7848ba6",
         "filename": "net/bluetooth/l2cap_core.c",
         "patchSetId": 2
@@ -246,6 +318,24 @@
       "revId": "167df08dead94593299d040590aab36da963d30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9585372f_5ffd29be",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e297fd9c_1e816cda",
+      "revId": "167df08dead94593299d040590aab36da963d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "b8de70806623555b4263537a8a2969e21be92f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd283584_7dec97ab",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4402,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-08T15:54:15Z",
+      "side": 1,
+      "message": "For now I left the UART case untouched.",
+      "parentUuid": "57eb24ae_0fdbb81c",
+      "revId": "b8de70806623555b4263537a8a2969e21be92f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

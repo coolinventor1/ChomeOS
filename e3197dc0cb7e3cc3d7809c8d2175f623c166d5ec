@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dbd9a7e8_b613e870",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3749,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-08T14:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38058d49_47c067ab",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48407830_7c184207",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389efcd6_33d47636",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3880,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-08T14:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48407830_7c184207",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7a9223a7_ac8a6922",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-08T14:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d6bdc8_c6d33a4b",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bd1a9ae_dcac7027",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-05T22:51:43Z",
       "side": 1,
       "message": "This is a casting bug (you\u0027re casting a u8 as u16, not casting the pointer to u16* and dereferencing).\n\nSuggest macro: `#define TLV_VALUE_CAST(tlv, type) *((type*)TO_TLV(tlv)-\u003evalue)`\nThen, `const u16 val \u003d TLV_VALUE_CAST(buffer, u16)`.",
+      "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b8e6b6_0e9deb24",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3949,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-08T14:32:39Z",
+      "side": 1,
+      "message": "(facepalm), I clearly need to test this more carefully. Thanks for the good catch, I also like your suggestion.",
+      "parentUuid": "1bd1a9ae_dcac7027",
       "revId": "e3197dc0cb7e3cc3d7809c8d2175f623c166d5ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

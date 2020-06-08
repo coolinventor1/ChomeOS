@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a0d599d_853ae8a8",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-08T18:35:32Z",
+      "side": 1,
+      "message": "This is inconsistent even in this file but I think `u16` is preferable to `__u16`.\n\nThe only clarification I found was in another file where it said `__u16` is used to avoid overlapping with userspace definitions and should be used in header files exported to userspace. This isn\u0027t true in this case.",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251709cb_e281a8ec",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-08T18:35:32Z",
+      "side": 1,
+      "message": "Maybe do the same as below: `hci_handle(__le16_to_cpu(hdr-\u003ehandle));`",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12caa18c_f936a0b5",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-08T18:35:32Z",
+      "side": 1,
+      "message": "nit: No need to separate the container_of call because it\u0027s just doing some pointer arithmetic on the `work` pointer. You can just put `struct hci_dev *hdev \u003d container_of...`",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

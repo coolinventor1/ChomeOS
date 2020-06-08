@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a1a93c1_77958164",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-08T20:09:56Z",
+      "side": 1,
+      "message": "One thing we\u0027re missing is a check to make sure we don\u0027t exceed the bounds of the sk_buff cb array.\n\nCan you add a static assert to check this? Weirdly enough, there is no static assert defined in Linux kernel. You can use this (found it in a non-upstreamed file in the repo):\n\n  #if (GCC_VERSION_AT_LEAST(4, 6) || \\\n         (defined(__clang__) \u0026\u0026 __has_extension(c_static_assert)))\n  #define static_assert _Static_assert\n  #else\n  #define static_assert(expr, message) \\\n          extern int _static_assert_failed[2*!!(expr) - 1] __attribute__((unused))\n  #endif\n\nThe static assert should probably be on `bt_skb_cb` (i.e. static_assert(sizeof(bt_skb_cb) \u003c 40); sizeof(((struct sk_buff *)(0)-\u003ecb)) may also work but I\u0027m not 100% sure)",
+      "revId": "abcebd29fb306fdfe1548c2ef7f2a24eca4e5f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

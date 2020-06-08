@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f21775d8_63cb736b",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-08T20:03:00Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you need this here too since you made the comment above.",
+      "revId": "dba312d35fb4f0adc50721ac6879995702b4d097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

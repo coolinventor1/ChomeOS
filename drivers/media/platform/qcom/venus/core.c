@@ -21,6 +21,8 @@
 #include "firmware.h"
 #include "pm_helpers.h"
 
+#include "linux/delay.h"
+
 static void venus_event_notify(struct venus_core *core, u32 event)
 {
 	struct venus_inst *inst;
@@ -57,34 +59,83 @@ static void venus_sys_error_handler(struct work_struct *work)
 {
 	struct venus_core *core =
 			container_of(work, struct venus_core, work.work);
+	const struct venus_pm_ops *pm_ops = core->pm_ops;
 	int ret = 0;
+
+	ret = pm_runtime_get_sync(core->dev);
+	VDBGH("pm_runtime_get_sync: ret: %d\n", ret);
+
+	ret = hfi_core_deinit(core, true);
+	VDBGH("hfi_core_deinit: ret: %d\n", ret);
 
 	dev_warn(core->dev, "system error has occurred, starting recovery!\n");
 
-	pm_runtime_get_sync(core->dev);
-
-	hfi_core_deinit(core, true);
 	mutex_lock(&core->lock);
+
+	ret = venus_shutdown(core);
+	VDBGH("venus_shutdown: ret: %d\n", ret);
+
+	/* wait the encoder & decoder to suspend */
+	while (pm_runtime_active(core->dev_dec) ||
+	       pm_runtime_active(core->dev_enc))
+		msleep(100);
+
+again:
+	ret = pm_runtime_put_sync(core->dev);
+	VDBGH("pm_runtime_put_sync: ret: %d\n", ret);
+
+	if (ret == -EBUSY) {
+		VDBGH("dec: suspended:%d, active:%d\n",
+			pm_runtime_status_suspended(core->dev_dec),
+			pm_runtime_active(core->dev_dec));
+		VDBGH("enc: suspended:%d, active:%d\n",
+			pm_runtime_status_suspended(core->dev_enc),
+			pm_runtime_active(core->dev_enc));
+		msleep(3000);
+		goto again;
+	}
+
+	if (core->pm_ops->vdec_put)
+		core->pm_ops->vdec_put(core->dev_dec);
+
+	if (core->pm_ops->venc_put)
+		core->pm_ops->vdec_put(core->dev_dec);
+
+	if (pm_ops->core_put)
+		pm_ops->core_put(core->dev);
+
 	hfi_destroy(core);
-	venus_shutdown(core);
 
-	pm_runtime_put_sync(core->dev);
+	msleep(100);
 
-	ret |= hfi_create(core, &venus_core_ops);
+	/* restart */
 
-	pm_runtime_get_sync(core->dev);
+	if (pm_ops->core_get) {
+		ret = pm_ops->core_get(core->dev);
+		VDBGH("pm_ops->core_get ret:%d\n", ret);
+	}
 
-	ret |= venus_boot(core);
+	ret = hfi_create(core, &venus_core_ops);
+	VDBGH("hfi_create: ret: %d\n", ret);
 
-	ret |= hfi_core_resume(core, true);
+	ret = pm_runtime_get_sync(core->dev);
+	VDBGH("pm_runtime_get_sync: ret: %d\n", ret);
+
+	ret = venus_boot(core);
+	VDBGH("venus_boot: ret: %d\n", ret);
+
+	ret = hfi_core_resume(core, true);
+	VDBGH("hfi_core_resume: ret: %d\n", ret);
 
 	enable_irq(core->irq);
 
 	mutex_unlock(&core->lock);
 
-	ret |= hfi_core_init(core);
+	ret = hfi_core_init(core);
+	VDBGH("hfi_core_init: ret: %d\n", ret);
 
-	pm_runtime_put_sync(core->dev);
+	ret = pm_runtime_put_sync(core->dev);
+	VDBGH("pm_runtime_put_sync: ret: %d\n", ret);
 
 	if (ret) {
 		disable_irq_nosync(core->irq);

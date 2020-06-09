@@ -65,7 +65,6 @@ static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
 			.seq_type	=
 				IPA_SEQ_PKT_PROCESS_NO_DEC_NO_UCP_DMAP,
 			.config = {
-				.checksum	= true,
 				.qmap		= true,
 				.status_enable	= true,
 				.tx = {
@@ -88,7 +87,6 @@ static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
 		.endpoint = {
 			.seq_type	= IPA_SEQ_INVALID,
 			.config = {
-				.checksum	= true,
 				.qmap		= true,
 				.aggregation	= true,
 				.rx = {

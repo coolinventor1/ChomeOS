@@ -22,6 +22,30 @@
       "revId": "143ff4e110c5cb30d7d77fc312e8195da79125c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e49580_dd968bc5",
+        "filename": "sound/soc/intel/boards/bdw-rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2020-06-09T02:38:53Z",
+      "side": 1,
+      "message": "should have been removed during merging conflict. i should double check the patch. sorry for the error here.",
+      "parentUuid": "1e0a062d_9be5a714",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 43
+      },
+      "revId": "143ff4e110c5cb30d7d77fc312e8195da79125c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

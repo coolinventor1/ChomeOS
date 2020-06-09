@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7aeefd9_e6434c04",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-09T07:36:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a0d599d_853ae8a8",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "251709cb_e281a8ec",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "32c72293_2f712971",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-09T07:36:09Z",
+      "side": 1,
+      "message": "We can do so, but then we also need to change line 3206 to \nflags \u003d hci_flags(__le16_to_cpu(hdr-\u003ehandle));\n\nwhich to me looks a little ugly because we are repeating ourselves.",
+      "parentUuid": "251709cb_e281a8ec",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12caa18c_f936a0b5",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2020-06-08T18:35:32Z",
       "side": 1,
       "message": "nit: No need to separate the container_of call because it\u0027s just doing some pointer arithmetic on the `work` pointer. You can just put `struct hci_dev *hdev \u003d container_of...`",
+      "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4041f71_9e5a89e0",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-06-09T07:36:09Z",
+      "side": 1,
+      "message": "Yes, but I feel doing that makes the code looks uglier as we will have instructions mixed in with the other declaration, and particularly because the instruction will take 2 lines of code (it exceeds the 80 char limit).",
+      "parentUuid": "12caa18c_f936a0b5",
       "revId": "d1cbb28e60ce4820feec8fe136883bf92de8296f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

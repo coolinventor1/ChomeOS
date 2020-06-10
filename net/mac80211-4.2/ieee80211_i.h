@@ -2110,6 +2110,44 @@ s64 skblen_to_ns(u32 rate, unsigned int len);
 
 extern const struct ethtool_ops ieee80211_ethtool_ops;
 
+static inline int ieee80211_data_hdr_len(struct sk_buff *skb)
+{
+	struct ieee80211_hdr *hdr = (void *)skb->data;
+	__le16 fc = hdr->frame_control;
+	int hdr_len;
+
+	if (ieee80211_has_a4(fc))
+		return 0;
+
+	if (ieee80211_is_data_qos(fc))
+		hdr_len = 26;
+	else
+		hdr_len = 24;
+
+	return hdr_len;
+}
+
+static inline bool ieee80211_is_eapol(struct sk_buff *skb)
+{
+	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+	int hdr_len;
+	u16 skb_etype;
+	__le16 fc = hdr->frame_control;
+
+	if (ieee80211_is_data(fc)) {
+		hdr_len = ieee80211_data_hdr_len(skb);
+		if (hdr_len && skb->len >= hdr_len + 8) {
+			skb_etype =
+			 be16_to_cpu(*(__be16 *)&skb->data[hdr_len + 6]);
+			if (skb_etype == ETH_P_PAE)
+				return true;
+			else
+				return false;
+		}
+	}
+	return false;
+}
+
 #ifdef CONFIG_MAC80211_NOINLINE
 #define debug_noinline noinline
 #else

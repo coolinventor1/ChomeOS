@@ -725,6 +725,27 @@ void ieee80211_tx_status(struct ieee80211_hw *hw, struct sk_buff *skb)
 	WIFI_DIAG_TX_STATUS_LOCAL_DBG(local, skb, "");
 #endif
 
+	if (ieee80211_is_eapol(skb)) {
+		bool tx_success;
+		u16 sn;
+		u8 *ra;
+		const char *dev_name;
+
+		ra = hdr->addr1;
+		sn = (__le16_to_cpu(hdr->seq_ctrl) & IEEE80211_SCTL_SEQ) >> 4;
+		dev_name = wiphy_name(local->hw.wiphy);
+		tx_success =
+			 (info->flags & IEEE80211_TX_STAT_NOACK_TRANSMITTED) ||
+			 (info->flags & IEEE80211_TX_STAT_ACK);
+
+		if (tx_success)
+			pr_info("%s: STA %pM SN=%u Eapol TX SENT\n",
+				dev_name, ra, sn);
+		else
+			pr_info("%s: STA %pM SN=%u Eapol TX FAIL\n",
+				dev_name, ra, sn);
+	}
+
 	rates_idx = ieee80211_tx_get_rates(hw, info, &retry_count);
 
 	rcu_read_lock();

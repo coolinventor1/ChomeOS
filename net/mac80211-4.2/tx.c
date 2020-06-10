@@ -1902,9 +1902,24 @@ void ieee80211_xmit(struct ieee80211_sub_if_data *sdata,
 	}
 
 	ieee80211_set_qos_hdr(sdata, skb);
+
 #ifdef CONFIG_MAC80211_WIFI_DIAG
 	WIFI_DIAG_SET_TX_INFO(local, sta, skb);
 #endif
+
+	if (ieee80211_is_eapol(skb)) {
+		u8 *addr;
+		const char *dev_name;
+
+		if (!IS_ERR_OR_NULL(sta)) {
+			addr = sta->addr;
+			dev_name = sta->sdata->name;
+		} else {
+			addr = hdr->addr1;
+			dev_name = wiphy_name(local->hw.wiphy);
+		}
+		pr_info("%s: STA %pM Eapol TX", dev_name, addr);
+	}
 	ieee80211_tx(sdata, sta, skb, false);
 }
 

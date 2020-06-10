@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d552734b_4cc13ec0",
+        "filename": "drivers/opp/of.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1290852
+      },
+      "writtenOn": "2020-06-10T10:58:55Z",
+      "side": 1,
+      "message": "we would want to move the of_node_put(np) to within the if (opp_table) to make sure we reduce the refcount of the node (when the opp_table is present).",
+      "revId": "b3b99a56e2f1ce765f45cede3de7ca902b4d3ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

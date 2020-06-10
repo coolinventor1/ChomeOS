@@ -35,6 +35,25 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	mt6360_ldo3_reg: regulator@0 {
+	        compatible = "regulator-fixed";
+	        regulator-name = "mmc1_io";
+		/* TODO: This should be adjustable. */
+	        regulator-min-microvolt = <3300000>;
+	        regulator-max-microvolt = <3300000>;
+	        enable-active-high;
+	        regulator-always-on;
+	};
+
+	mt6360_ldo5_reg: regulator@0 {
+	        compatible = "regulator-fixed";
+	        regulator-name = "mmc1_power";
+	        regulator-min-microvolt = <3300000>;
+	        regulator-max-microvolt = <3300000>;
+	        enable-active-high;
+	        regulator-always-on;
+	};
+
 	panel: panel {
 		compatible = "auo,b116xw03";
 		power-supply = <&pp3300_panel>;
@@ -294,6 +313,31 @@
 				<PINMUX_GPIO109__FUNC_DPI_DE>,
 				<PINMUX_GPIO112__FUNC_DPI_CK>;
 				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
+	mmc1_pins_default: mmc1default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO54__FUNC_MSDC1_DAT0>,
+				 <PINMUX_GPIO56__FUNC_MSDC1_DAT1>,
+				 <PINMUX_GPIO55__FUNC_MSDC1_DAT2>,
+				 <PINMUX_GPIO53__FUNC_MSDC1_DAT3>,
+				 <PINMUX_GPIO52__FUNC_MSDC1_CMD>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_4mA>;
+			mediatek,pull-up-adv = <2>;
+		};
+
+		pins_clk {
+			pinmux = <PINMUX_GPIO51__FUNC_MSDC1_CLK>;
+			drive-strength = <MTK_DRIVE_4mA>;
+			mediatek,pull-down-adv = <2>;
+		};
+
+		pins_insert {
+			pinmux = <PINMUX_GPIO17__FUNC_GPIO17>;
+			input-enable;
+			bias-pull-up;
 		};
 	};
 

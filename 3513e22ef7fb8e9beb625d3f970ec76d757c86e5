@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95470238_eac11afb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-10T23:03:02Z",
+      "side": 1,
+      "message": "Is this intentional? If so, I think the tag FROMGIT would be better, since UPSTREAM is used for patches that are in the Linux kernel master tree.",
+      "range": {
+        "startLine": 21,
+        "startChar": 74,
+        "endLine": 21,
+        "endChar": 83
+      },
+      "revId": "3513e22ef7fb8e9beb625d3f970ec76d757c86e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc3a57f_b5aa2264",
+        "filename": "drivers/power/supply/power_supply_sysfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-10T23:03:02Z",
+      "side": 1,
+      "message": "Looks like the maintainer\u0027s git has these in all caps.\n\nIf a backport leads to conflicts which one needs to resolve, we prepend \"BACKPORT: \" to the commit title message.\n\nSo, in this case, since this CL is pulled from a maintainer\u0027s git repo, *and* there was a conflict, the tags would be \"BACKPORT: FROMGIT: power: supply: ....\"\n\nThere\u0027s a helpful guide explaining this here: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "3513e22ef7fb8e9beb625d3f970ec76d757c86e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

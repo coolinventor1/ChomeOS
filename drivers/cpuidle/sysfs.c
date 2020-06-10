@@ -248,6 +248,20 @@ static struct cpuidle_state_attr attr_##_name = __ATTR(_name, 0444, show, NULL)
 #define define_one_state_rw(_name, show, store) \
 static struct cpuidle_state_attr attr_##_name = __ATTR(_name, 0644, show, store)
 
+#define define_store_state_function(_name) \
+static ssize_t store_state_##_name(struct cpuidle_state *state, \
+			 struct cpuidle_state_usage *state_usage, \
+			 const char *buf, size_t size) \
+{ \
+	unsigned long value; \
+	int err; \
+	err = kstrtoul(buf, 0, &value); \
+	if (err) \
+		return err; \
+	state->_name = value; \
+	return size; \
+}
+
 #define define_show_state_function(_name) \
 static ssize_t show_state_##_name(struct cpuidle_state *state, \
 			 struct cpuidle_state_usage *state_usage, char *buf) \
@@ -294,6 +308,7 @@ static ssize_t show_state_##_name(struct cpuidle_state *state, \
 
 define_show_state_function(exit_latency)
 define_show_state_function(target_residency)
+define_store_state_function(target_residency)
 define_show_state_function(power_usage)
 define_show_state_ull_function(usage)
 define_show_state_ull_function(time)
@@ -307,7 +322,7 @@ define_show_state_ull_function(below)
 define_one_state_ro(name, show_state_name);
 define_one_state_ro(desc, show_state_desc);
 define_one_state_ro(latency, show_state_exit_latency);
-define_one_state_ro(residency, show_state_target_residency);
+define_one_state_rw(residency, show_state_target_residency, store_state_target_residency);
 define_one_state_ro(power, show_state_power_usage);
 define_one_state_ro(usage, show_state_usage);
 define_one_state_ro(time, show_state_time);

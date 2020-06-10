@@ -2093,6 +2093,8 @@ static int qcom_qmp_phy_serdes_init(struct qmp_phy *qphy)
 
 static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 {
+	pr_info("%s", __func__);
+
 	writel(DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
 	       DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN,
 	       qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL);
@@ -2118,6 +2120,8 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	       QSERDES_V3_COM_CLKBUF_RX_DRIVE_L,
 	       qphy->serdes + QSERDES_V3_COM_BIAS_EN_CLKBUFLR_EN);
 
+	pr_info("It is %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
+
 	writel(0x00, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0);
 	writel(0x13, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1);
 	writel(0x24, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2);
@@ -2128,12 +2132,26 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	writel(0x03, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG7);
 	writel(0xbb, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG8);
 	writel(0x03, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG9);
+
 	qphy->dp_aux_cfg = 0;
+
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG3));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG4));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG5));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG6));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG7));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG8));
+	pr_info("Aux are %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG9));
 
 	writel(PHY_AUX_STOP_ERR_MASK | PHY_AUX_DEC_ERR_MASK |
 	       PHY_AUX_SYNC_ERR_MASK | PHY_AUX_ALIGN_ERR_MASK |
 	       PHY_AUX_REQ_ERR_MASK,
 	       qphy->pcs + QSERDES_V3_DP_PHY_AUX_INTERRUPT_MASK);
+
+	pr_info("It is again %#x\n", readl(qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL));
 }
 
 static const u8 vm_pre_emphasis[4][4] = {
@@ -2343,6 +2361,8 @@ static int qcom_qmp_dp_phy_calibrate(struct phy *phy)
 	const u8 cfg1_settings[] = { 0x13, 0x23, 0x1d };
 	u8 val;
 
+	pr_info("%s", __func__);
+
 	qphy->dp_aux_cfg++;
 	qphy->dp_aux_cfg %= ARRAY_SIZE(cfg1_settings);
 	val = cfg1_settings[qphy->dp_aux_cfg];
@@ -2483,6 +2503,9 @@ static int qcom_qmp_phy_init(struct phy *phy)
 	struct qcom_qmp *qmp = qphy->qmp;
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 	int ret;
+
+	dev_info(qmp->dev, "%s %s", __func__, cfg->type == PHY_TYPE_DP ? "dp" : "usb");
+
 	dev_vdbg(qmp->dev, "Initializing QMP phy\n");
 
 	if (cfg->no_pcs_sw_reset) {
@@ -2534,6 +2557,8 @@ static int qcom_qmp_phy_power_on(struct phy *phy)
 	void __iomem *status;
 	unsigned int mask, val, ready;
 	int ret;
+
+	dev_info(qmp->dev, "%s %s", __func__, cfg->type == PHY_TYPE_DP ? "dp" : "usb");
 
 	qcom_qmp_phy_serdes_init(qphy);
 
@@ -2632,6 +2657,8 @@ static int qcom_qmp_phy_power_off(struct phy *phy)
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 
+	pr_info("%s %s", __func__, cfg->type == PHY_TYPE_DP ? "dp" : "usb");
+
 	clk_disable_unprepare(qphy->pipe_clk);
 
 	if (cfg->type == PHY_TYPE_DP) {
@@ -2656,6 +2683,8 @@ static int qcom_qmp_phy_exit(struct phy *phy)
 {
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
+
+	pr_info("%s %s", __func__, cfg->type == PHY_TYPE_DP ? "dp" : "usb");
 
 	if (cfg->has_lane_rst)
 		reset_control_assert(qphy->lane_rst);

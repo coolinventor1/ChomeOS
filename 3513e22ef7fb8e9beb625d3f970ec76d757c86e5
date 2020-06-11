@@ -45,6 +45,30 @@
       "revId": "3513e22ef7fb8e9beb625d3f970ec76d757c86e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97416ef_899f13ee",
+        "filename": "drivers/power/supply/power_supply_sysfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2020-06-11T15:16:29Z",
+      "side": 1,
+      "message": "gotcha, will fix!",
+      "parentUuid": "bcc3a57f_b5aa2264",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "3513e22ef7fb8e9beb625d3f970ec76d757c86e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

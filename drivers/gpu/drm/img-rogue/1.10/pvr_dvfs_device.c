@@ -484,8 +484,8 @@ PVRSRV_ERROR InitDVFS(PPVRSRV_DEVICE_NODE psDeviceNode)
 	psDVFSDevice->psDevFreq->policy.user.min_freq = min_freq;
 	psDVFSDevice->psDevFreq->policy.user.max_freq = max_freq;
 #else
-	psDVFSDevice->psDevFreq->min_freq = min_freq;
-	psDVFSDevice->psDevFreq->max_freq = max_freq;
+	dev_pm_qos_update_request(&psDVFSDevice->psDevFreq->user_min_freq_req, min_freq);
+	dev_pm_qos_update_request(&psDVFSDevice->psDevFreq->user_max_freq_req, max_freq);
 #endif
 
 	err = devfreq_register_opp_notifier(psDev, psDVFSDevice->psDevFreq);

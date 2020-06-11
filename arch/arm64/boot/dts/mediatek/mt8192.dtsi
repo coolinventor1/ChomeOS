@@ -1377,33 +1377,6 @@
 			#clock-cells = <1>;
 		};
 
-		pwrap: pwrap@10026000 {
-		compatible = "mediatek,mt6873-pwrap";
-		reg = <0 0x10026000 0 0x1000>;
-		reg-names = "pwrap";
-		interrupts = <GIC_SPI 220 IRQ_TYPE_LEVEL_HIGH>;
-		#ifdef CONFIG_FPGA_EARLY_PORTING
-			clocks = <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>;
-		#else
-			clocks = <&infracfg_ao CLK_INFRA_PMIC_AP>,
-				 <&infracfg_ao CLK_INFRA_PMIC_TMR>,
-				 <&topckgen CLK_TOP_PWRAP_ULPOSC_SEL>,
-				 <&topckgen CLK_TOP_OSC_D10>;
-		#endif
-			clock-names = "spi", "wrap", "ulposc", "ulposc_osc";
-
-		main_pmic: mt6359-pmic {
-			compatible = "mediatek,mt6359-pmic";
-			interrupt-parent = <&pio>;
-			interrupts = <214 IRQ_TYPE_LEVEL_HIGH 214 0>;
-			status = "okay";
-
-			pmic_oc_debug: pmic-oc-debug {
-				compatible = "mediatek,pmic-oc-debug";
-			};
-		};
-	};
-
 		dsi0: dsi@14010000 {
 			compatible = "mediatek,mt8183-dsi";
 			reg = <0 0x14010000 0 0x1000>;

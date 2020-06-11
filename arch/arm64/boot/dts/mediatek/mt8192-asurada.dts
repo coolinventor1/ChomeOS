@@ -160,11 +160,9 @@
 };
 
 &gpu {
-/*
 	supply-names = "mali","mali_sram";
-	mali-supply = <&mt8192_vgpu_reg>;
-	mali_sram-supply = <&mt8192_vsram_gpu_reg>;
-*/
+	mali-supply = <&mt6315_7_vbuck1>;
+	mali_sram-supply = <&mt6359p_vsram_others_reg>;
 	operating-points-v2 = <&gpu_opp_table>;
 	power_model@0 {
 		compatible = "arm,mali-simple-power-model";

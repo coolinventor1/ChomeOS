@@ -358,6 +358,11 @@ int module_finalize(const Elf32_Ehdr *hdr, const Elf_Shdr *sechdrs,
 			maps[ARM_SEC_UNLIKELY].txt_sec = s;
 		else if (strcmp(".text.hot", secname) == 0)
 			maps[ARM_SEC_HOT].txt_sec = s;
+		else if (strncmp(".text.hot.", secname, strlen(".text.hot.")))
+			maps[ARM_SEC_HOT].txt_sec = s;
+		else if (strncmp(".ARM.exidx.text.hot.", secname,
+			 strlen(".ARM.exidx.text.hot.")) == 0)
+			maps[ARM_SEC_HOT].unw_sec = s;
 	}
 
 	for (i = 0; i < ARM_SEC_MAX; i++)

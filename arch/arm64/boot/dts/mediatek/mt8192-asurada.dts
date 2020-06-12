@@ -712,6 +712,10 @@
 	};
 };
 
+&mt6359pregulator {
+	vtest-supply = <&mt6315_7_vbuck1>;
+};
+
 /* for CORE */
 &mt6359p_vgpu11_reg {
 	regulator-always-on;

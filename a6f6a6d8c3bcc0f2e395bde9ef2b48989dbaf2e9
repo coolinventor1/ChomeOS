@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6871519_6fbedde1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-12T03:51:59Z",
+      "side": 1,
+      "message": "I\u0027d consider making this CHROMIUM or putting the SCHED_FEAT() bits into a CHROMIUM patch if you want to keep things pure",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a6f6a6d8c3bcc0f2e395bde9ef2b48989dbaf2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f3b995_493f5e8d",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3909,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-12T03:51:59Z",
+      "side": 1,
+      "message": "some differences from the list version -- do we want to  keep that?",
+      "range": {
+        "startLine": 3908,
+        "startChar": 0,
+        "endLine": 3909,
+        "endChar": 9
+      },
+      "revId": "a6f6a6d8c3bcc0f2e395bde9ef2b48989dbaf2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

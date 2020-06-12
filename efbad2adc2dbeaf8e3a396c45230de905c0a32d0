@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f5fe651_ca928fe4",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6513,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-12T04:27:02Z",
+      "side": 1,
+      "message": "I probably just lack understanding but why this instead of sched_core_cookie_match() ?",
+      "range": {
+        "startLine": 6513,
+        "startChar": 8,
+        "endLine": 6513,
+        "endChar": 57
+      },
+      "revId": "efbad2adc2dbeaf8e3a396c45230de905c0a32d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

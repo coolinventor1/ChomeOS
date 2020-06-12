@@ -16,6 +16,24 @@
       "revId": "e3655f0711962c3ef2cba2140b258b0828a3f9c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd90bb4_82b59780",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T10:01:27Z",
+      "side": 1,
+      "message": "There are no current device tree that use this property, so there\u0027s no need to change device tree.",
+      "parentUuid": "4874d5e1_a8da62d1",
+      "revId": "e3655f0711962c3ef2cba2140b258b0828a3f9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

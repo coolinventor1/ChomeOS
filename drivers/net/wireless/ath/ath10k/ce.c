@@ -1322,6 +1322,7 @@ void ath10k_ce_per_engine_service(struct ath10k *ar, unsigned int ce_id)
 	ath10k_ce_engine_int_status_clear(ar, ctrl_addr, wm_regs->wm_mask);
 
 	spin_unlock_bh(&ce->ce_lock);
+	mdelay(3);
 }
 EXPORT_SYMBOL(ath10k_ce_per_engine_service);
 

@@ -22,6 +22,30 @@
       "revId": "efbad2adc2dbeaf8e3a396c45230de905c0a32d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab7470e_8a7d63de",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6513,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-12T13:15:41Z",
+      "side": 1,
+      "message": "sched_core_cookie_match() does 2 things:\n1. The equality check you quoted\n2. Checks if the entire core is idle (because a fully idle core also matches any task). \n\nHowever, if we reach this point of code, the entire core is not fully-idle (because otherwise select_idle_core() would have returned a CPU). So the equality check is sufficient. It would also needlessly slow down the code if we checked for idle core here because we know there is not one.",
+      "parentUuid": "7f5fe651_ca928fe4",
+      "range": {
+        "startLine": 6513,
+        "startChar": 8,
+        "endLine": 6513,
+        "endChar": 57
+      },
+      "revId": "efbad2adc2dbeaf8e3a396c45230de905c0a32d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

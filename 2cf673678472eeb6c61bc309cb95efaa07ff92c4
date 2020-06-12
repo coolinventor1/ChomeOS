@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17509a0a_33547605",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 7178,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-12T00:31:26Z",
+      "side": 1,
+      "message": "This part doesn\u0027t match the list version - any reason it\u0027s necessary?",
+      "range": {
+        "startLine": 7177,
+        "startChar": 0,
+        "endLine": 7178,
+        "endChar": 17
+      },
+      "revId": "2cf673678472eeb6c61bc309cb95efaa07ff92c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

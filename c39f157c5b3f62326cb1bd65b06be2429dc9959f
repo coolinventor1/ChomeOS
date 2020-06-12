@@ -22,6 +22,30 @@
       "revId": "c39f157c5b3f62326cb1bd65b06be2429dc9959f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c60a76_d61d030a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-12T03:58:24Z",
+      "side": 1,
+      "message": "After reset is called, this driver will be unloaded and reloaded (if BT comes back up). No need to reset any internal data.",
+      "parentUuid": "8e991e03_67938f5a",
+      "range": {
+        "startLine": 584,
+        "startChar": 2,
+        "endLine": 584,
+        "endChar": 24
+      },
+      "revId": "c39f157c5b3f62326cb1bd65b06be2429dc9959f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

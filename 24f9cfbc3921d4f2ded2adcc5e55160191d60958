@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "128b1e23_f02d2665",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-06-15T06:33:34Z",
+      "side": 1,
+      "message": "Did someone disable -Werror, or is this file not built at all ?",
+      "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

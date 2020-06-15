@@ -1,0 +1,423 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbacc89a_3356f016",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "nit: sort the headers?",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7345d6_7140dc4c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Tab(s).",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1106654d_9bbe36b6",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "nit: one more tab?",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4f09548_ccac5777",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Use tabs for line 135-149.",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 41
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e5834a_95774bb9",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "I don\u0027t find usage of neither ACK/NACK so not sure if this makes sense:\nUnless there\u0027s a reason, maybe we should have different value for SPMI_OP_ST_BUSY and SPMI_OP_ST_NACK, or a comment here if there\u0027s reason.",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 20
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e4a7e1_7ed00946",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Nit: a newline.",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 1
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478c4084_61440f4d",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Nit: a newline.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 1
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae460d3c_86bad6dc",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Nit: lowercase to align other hex code (or uppercase others)",
+      "range": {
+        "startLine": 420,
+        "startChar": 21,
+        "endLine": 420,
+        "endChar": 22
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0853955_57ee7db7",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Nit: lowercase. (and below)",
+      "range": {
+        "startLine": 492,
+        "startChar": 30,
+        "endLine": 492,
+        "endChar": 31
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11fef6e3_89d56550",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "But bc can not be \u003e\u003d 0x10 according to the previous checker? Why (bc\u00263)+1 instead of len?\nIn addition a nit: 0x3",
+      "range": {
+        "startLine": 528,
+        "startChar": 22,
+        "endLine": 528,
+        "endChar": 33
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9515ce22_0a360d1f",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Nit: lowercase. (and below)",
+      "range": {
+        "startLine": 563,
+        "startChar": 30,
+        "endLine": 563,
+        "endChar": 31
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e638618_5c638b64",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "same question/nit to above.",
+      "range": {
+        "startLine": 585,
+        "startChar": 22,
+        "endLine": 585,
+        "endChar": 33
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee71dd7_0fb55d0c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Just to make sure, so there\u0027s no need to goto err_put_ctrl in these 3 cases?",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7315deb3_72cdb60b",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Add dev_notice to log the error?",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 9
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b7148a_075c9853",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "goto err_put_ctrl? (I don\u0027t know if ctrl should be put if clock is not prepared though)",
+      "range": {
+        "startLine": 785,
+        "startChar": 9,
+        "endLine": 785,
+        "endChar": 12
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292d5dd4_c21b0677",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "But clock should be prepared here, err_domain_remove? (and below)",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f6281f0_96305d6c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Why asking is_pmif_init_done() but doesn\u0027t check its value? Do you mean to set PMIF init done?",
+      "range": {
+        "startLine": 813,
+        "startChar": 7,
+        "endLine": 813,
+        "endChar": 24
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8189251_8ca1eba2",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "Maybe put them above to where ctrl is allocated.",
+      "range": {
+        "startLine": 819,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 39
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7271b5ef_1762f4da",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-15T08:47:18Z",
+      "side": 1,
+      "message": "What if PMIF has not yet done its init? Do we need to handle anything here (at least a warning)?",
+      "range": {
+        "startLine": 828,
+        "startChar": 1,
+        "endLine": 828,
+        "endChar": 2
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

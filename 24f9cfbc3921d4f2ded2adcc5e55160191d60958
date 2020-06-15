@@ -16,6 +16,24 @@
       "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03089aa3_b5755b97",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T10:35:25Z",
+      "side": 1,
+      "message": "We surely didn\u0027t disable -Werror, at least not on purpose!\n\nThis file should be built with the next config option.",
+      "parentUuid": "128b1e23_f02d2665",
+      "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

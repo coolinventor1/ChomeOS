@@ -34,6 +34,24 @@
       "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30ff09a7_c4797164",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T10:49:40Z",
+      "side": 1,
+      "message": "I don\u0027t see any warning with this:\nemerge-kukui -av chromeos-kernel-4_19\n\nAnd the code is clearly built.\n\nI\u0027ll drop the spurious parameter \u003d\u003e https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2246398",
+      "parentUuid": "03089aa3_b5755b97",
+      "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -144,11 +144,14 @@ static int mt6873_mt6359_spk_amp_event(struct snd_soc_dapm_widget *w,
 
 static const struct snd_soc_dapm_widget mt6873_mt6359_widgets[] = {
 	SND_SOC_DAPM_SPK(EXT_SPK_AMP_W_NAME, mt6873_mt6359_spk_amp_event),
-	SND_SOC_DAPM_SPK("Speakers", NULL),
+	SND_SOC_DAPM_SPK("Left Spk", NULL),
+	SND_SOC_DAPM_SPK("Right Spk", NULL),
 };
 
 static const struct snd_soc_dapm_route mt6873_mt6359_routes[] = {
-	{"Speakers", NULL, "SPO"},
+		/* speaker */
+	{ "Left Spk", NULL, "Left SPO" },
+	{ "Right Spk", NULL, "Right SPO" },
 #if 0
 	{EXT_SPK_AMP_W_NAME, NULL, "LINEOUT L"},
 	{EXT_SPK_AMP_W_NAME, NULL, "Headphone L Ext Spk Amp"},
@@ -166,7 +169,8 @@ static const struct snd_kcontrol_new mt6873_mt6359_controls[] = {
 		     mt6873_spk_i2s_in_type_get, NULL),
 	SOC_ENUM_EXT("EXT_SPEAKER_MODE", ext_spk_mode_enum[0],
 		     ext_spk_mode_get, ext_spk_mode_set),
-	SOC_DAPM_PIN_SWITCH("Speakers"),
+	SOC_DAPM_PIN_SWITCH("Left Spk"),
+	SOC_DAPM_PIN_SWITCH("Right Spk"),
 };
 
 /*
@@ -564,7 +568,9 @@ SND_SOC_DAILINK_DEFS(ap_dmic_ch34,
 
 SND_SOC_DAILINK_DEFS(i2s3,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2S3")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("rt1015.1-0028", "rt1015-aif")),
+	DAILINK_COMP_ARRAY(
+	/* Left */	COMP_CODEC("rt1015.1-0028", "rt1015-aif"),
+	/* For Right */	COMP_CODEC("rt1015.1-0029", "rt1015-aif")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(i2s0,
@@ -1323,7 +1329,16 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 	},
 #endif
 };
-
+static struct snd_soc_codec_conf rt1015_amp_conf[] = {
+	{
+		.dlc = COMP_CODEC_CONF("rt1015.1-0028"),
+		.name_prefix = "Left",
+	},
+	{
+		.dlc = COMP_CODEC_CONF("rt1015.1-0029"),
+		.name_prefix = "Right",
+	},
+};
 static struct snd_soc_card mt6873_mt6359_soc_card = {
 	.name = "mt6873-mt6359",
 	.owner = THIS_MODULE,
@@ -1336,6 +1351,8 @@ static struct snd_soc_card mt6873_mt6359_soc_card = {
 	.num_dapm_widgets = ARRAY_SIZE(mt6873_mt6359_widgets),
 	.dapm_routes = mt6873_mt6359_routes,
 	.num_dapm_routes = ARRAY_SIZE(mt6873_mt6359_routes),
+	.codec_conf = rt1015_amp_conf,
+	.num_configs = ARRAY_SIZE(rt1015_amp_conf),
 };
 
 static int mt6873_mt6359_dev_probe(struct platform_device *pdev)

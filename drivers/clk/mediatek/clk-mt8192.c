@@ -963,10 +963,6 @@ static const struct mtk_gate_regs infra5_cg_regs = {
 	GATE_MTK(_id, _name, _parent, &infra1_cg_regs, _shift,	\
 		&mtk_clk_gate_ops_setclr)
 
-#define GATE_INFRA1_I(_id, _name, _parent, _shift)			\
-	GATE_MTK(_id, _name, _parent, &infra1_cg_regs, _shift,	\
-		&mtk_clk_gate_ops_setclr_inv)
-
 #define GATE_INFRA2(_id, _name, _parent, _shift)			\
 	GATE_MTK(_id, _name, _parent, &infra2_cg_regs, _shift,	\
 		&mtk_clk_gate_ops_setclr)
@@ -1021,11 +1017,11 @@ static const struct mtk_gate infra_clks[] = {
 	GATE_INFRA1(CLK_INFRA_MSDC0_SRC, "infra_msdc0_src", "msdc50_0_sel", 6),
 	GATE_INFRA1(CLK_INFRA_GCPU, "infra_gcpu", "axi_sel", 8),
 	GATE_INFRA1(CLK_INFRA_TRNG, "infra_trng", "axi_sel", 9),
-	GATE_INFRA1_I(CLK_INFRA_AUXADC, "infra_auxadc", "clk26m", 10),
+	GATE_INFRA1(CLK_INFRA_AUXADC, "infra_auxadc", "clk26m", 10),
 	GATE_INFRA1(CLK_INFRA_CPUM, "infra_cpum", "axi_sel", 11),
 	GATE_INFRA1(CLK_INFRA_CCIF1_AP, "infra_ccif1_ap", "axi_sel", 12),
 	GATE_INFRA1(CLK_INFRA_CCIF1_MD, "infra_ccif1_md", "axi_sel", 13),
-	GATE_INFRA1_I(CLK_INFRA_AUXADC_MD, "infra_auxadc_md", "clk26m", 14),
+	GATE_INFRA1(CLK_INFRA_AUXADC_MD, "infra_auxadc_md", "clk26m", 14),
 	GATE_INFRA1(CLK_INFRA_PCIE_TL_26M, "infra_pcie_tl_26m", "axi_sel", 15),
 	GATE_INFRA1(CLK_INFRA_MSDC1_SRC, "infra_msdc1_src", "msdc30_1_sel", 16),
 	GATE_INFRA1(CLK_INFRA_MSDC2_SRC, "infra_msdc2_src", "msdc30_2_sel", 17),

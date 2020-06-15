@@ -70,6 +70,24 @@
       "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cef20ff5_1a61c2b1",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T22:47:58Z",
+      "side": 1,
+      "message": "huh what does W\u003d1 do differently?!",
+      "parentUuid": "a62fdf45_86f3b3f5",
+      "revId": "24f9cfbc3921d4f2ded2adcc5e55160191d60958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "80b2d079_39c560c4",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "You keep using indirection tables (enum \u003d\u003e array \u003d\u003e regs). Is that really necessary? If there is a single chip supported right now, you could just directly define PMIF_SWINF_3_STA \u003d 0x0CE8, and add such indirection code when a second chip is added?\n\n(if you plan to upstream more than one, maybe it\u0027s ok)",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e5834a_95774bb9",
         "filename": "drivers/spmi/spmi-mtk-pmif.c",
         "patchSetId": 5
@@ -105,6 +122,57 @@
         "endLine": 209,
         "endChar": 20
       },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb23a80_915a523a",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d206d488_ec80f18e",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc705221_c3b5a76f",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "unused?",
       "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -134,6 +202,80 @@
     },
     {
       "key": {
+        "uuid": "da4c71f3_896ad5af",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 291,
+        "startChar": 12,
+        "endLine": 291,
+        "endChar": 16
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03163696_6d26d1ce",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "Reverse:\n\n  if (!pmif_is_fsm_vldclr(arb))\n    return;\n\n  offset \u003d ...;\n  write(...);",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4601ba_5e2c085d",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "This looks like a reimplementation of readl_poll_timeout, please use that instead.",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e779a27c_1b692a7b",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "This comment isn\u0027t really useful, drop it (and the ones below).",
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "478c4084_61440f4d",
         "filename": "drivers/spmi/spmi-mtk-pmif.c",
         "patchSetId": 5
@@ -150,6 +292,29 @@
         "startChar": 0,
         "endLine": 333,
         "endChar": 1
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e513c21_43c69fa6",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "BIT(14)\n\nAlso, please define this constant.\n\n(some with a lot more below)",
+      "range": {
+        "startLine": 359,
+        "startChar": 15,
+        "endLine": 359,
+        "endChar": 17
       },
       "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -180,6 +345,98 @@
     },
     {
       "key": {
+        "uuid": "4c29d8ad_c29537f2",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "please define all these magic values",
+      "range": {
+        "startLine": 421,
+        "startChar": 18,
+        "endLine": 421,
+        "endChar": 23
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d3b328_c1941f54",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "not needed (and a lot more in this file)",
+      "range": {
+        "startLine": 431,
+        "startChar": 10,
+        "endLine": 431,
+        "endChar": 16
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7addf4b8_046a9765",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 432,
+        "startChar": 7,
+        "endLine": 432,
+        "endChar": 11
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cde0193_a1814da8",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "why return an int if you always return 0 anyway?",
+      "range": {
+        "startLine": 462,
+        "startChar": 7,
+        "endLine": 462,
+        "endChar": 10
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0853955_57ee7db7",
         "filename": "drivers/spmi/spmi-mtk-pmif.c",
         "patchSetId": 5
@@ -197,6 +454,46 @@
         "endLine": 492,
         "endChar": 31
       },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6834692d_1923512e",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "this whole file is riddle with:\noffset \u003d arb-\u003eregs[reg] + (0x40 * arb-\u003eap_swinf_no);\n\nCan you merge that in some function?",
+      "range": {
+        "startLine": 510,
+        "startChar": 10,
+        "endLine": 510,
+        "endChar": 66
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94302e26_5cc3a07b",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "Isn\u0027t write always 0x0? Or am I missing something...",
       "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -249,6 +546,29 @@
     },
     {
       "key": {
+        "uuid": "0be2e778_f017f2ca",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "Lots of copy-paste with pmif_spmi_read_cmd, can you merge?",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 17
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e638618_5c638b64",
         "filename": "drivers/spmi/spmi-mtk-pmif.c",
         "patchSetId": 5
@@ -265,6 +585,29 @@
         "startChar": 22,
         "endLine": 585,
         "endChar": 33
+      },
+      "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9dabc0e_85a3648c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-15T09:17:07Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 603,
+        "startChar": 16,
+        "endLine": 603,
+        "endChar": 21
       },
       "revId": "9b53aa7bca0be1bae41f326c0c7c67ead9409149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

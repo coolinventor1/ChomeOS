@@ -38,7 +38,7 @@ static unsigned int xlate_cpufreq_to_devfreq(struct devfreq_passive_data *data,
 	if (IS_ERR(cpu_opp))
 		return 0;
 
-	opp = dev_pm_opp_xlate_opp(cpu_state->opp_table,
+	opp = dev_pm_opp_xlate_required_opp(cpu_state->opp_table,
 				   devfreq->opp_table, cpu_opp);
 	dev_pm_opp_put(cpu_opp);
 
@@ -62,10 +62,13 @@ static unsigned int xlate_cpufreq_to_devfreq(struct devfreq_passive_data *data,
 				dev_max = freq_table[0];
 			}
 		} else {
-			if (devfreq->max_freq <= devfreq->min_freq)
+			if (devfreq->user_max_freq_req.data.freq.qos->max_freq.target_value
+			    <= devfreq->user_min_freq_req.data.freq.qos->min_freq.target_value)
 				return 0;
-			dev_min = devfreq->min_freq;
-			dev_max = devfreq->max_freq;
+			dev_min =
+			devfreq->user_min_freq_req.data.freq.qos->min_freq.target_value;
+			dev_max =
+			devfreq->user_max_freq_req.data.freq.qos->max_freq.target_value;
 		}
 		cpu_percent = ((cpu_freq - cpu_min) * 100) / cpu_max - cpu_min;
 		freq = dev_min + mult_frac(dev_max - dev_min, cpu_percent, 100);
@@ -131,7 +134,7 @@ static int get_target_freq_with_devfreq(struct devfreq *devfreq,
 	}
 
 	if (devfreq->opp_table && parent_devfreq->opp_table)
-		opp = dev_pm_opp_xlate_opp(parent_devfreq->opp_table,
+		opp = dev_pm_opp_xlate_required_opp(parent_devfreq->opp_table,
 					   devfreq->opp_table, p_opp);
 	if (opp) {
 		*freq = dev_pm_opp_get_freq(opp);

@@ -333,6 +333,15 @@
 			#clock-cells = <1>;
 		};
 
+		systimer: timer@10017000 {
+			compatible = "mediatek,mt8192-timer",
+				     "mediatek,mt6765-timer";
+			reg = <0 0x10017000 0 0x1000>;
+			interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&topckgen CLK_TOP_CSW_F26M_D2>;
+			clock-names = "clk13m";
+		};
+
 		pwrap: pwrap@10026000 {
 			compatible = "mediatek,mt6873-pwrap";
 			reg = <0 0x10026000 0 0x1000>;

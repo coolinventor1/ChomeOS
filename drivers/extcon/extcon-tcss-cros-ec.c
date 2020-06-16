@@ -372,8 +372,15 @@ static void cros_ec_tcss_init_port_status(struct cros_ec_tcss_info *info,
 	      (IOM_REG_LEN * (tcss_info->usb3_port - 1));
 
 	status = ioread32(reg);
-	if (!(status & IOM_PORT_STATUS_CONNECTED))
+
+	if (!(status & IOM_PORT_STATUS_CONNECTED)) {
+		/*
+		 * Set the previous connection mode based on IOM port
+		 * connection status.
+		 */
+		tcss_info->conn_mode = PMC_IPC_DISCONNECT_MODE;
 		return;
+	}
 
 	activity_type = (status & IOM_PORT_STATUS_ACTIVITY_TYPE_MASK) >>
 			IOM_PORT_STATUS_ACTIVITY_TYPE_SHIFT;

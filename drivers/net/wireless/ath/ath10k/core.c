@@ -680,6 +680,131 @@ static unsigned int ath10k_core_get_fw_feature_str(char *buf,
 	return scnprintf(buf, buf_len, "%s", ath10k_core_fw_feature_str[feat]);
 }
 
+int ath10k_core_reg_access_history_init(struct ath10k *ar, u32 max_entries)
+{
+	ar->reg_access_history.record = vmalloc(max_entries * sizeof(struct ath10k_reg_access_entry));
+	if (!ar->reg_access_history.record) {
+		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
+		return -ENOMEM;
+	}
+
+	ar->reg_access_history.max_entries = max_entries;
+	atomic_set(&ar->reg_access_history.index, 0);
+	spin_lock_init(&ar->reg_access_history.hist_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(ath10k_core_reg_access_history_init);
+
+int ath10k_core_wmi_cmd_history_init(struct ath10k *ar, u32 max_entries)
+{
+	ar->wmi_cmd_history.record = vmalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
+	if (!ar->wmi_cmd_history.record) {
+		ath10k_err(ar, "Failed to allocate memory for wmi cmd history\n");
+		return -ENOMEM;
+	}
+
+	ar->wmi_cmd_history.max_entries = max_entries;
+	atomic_set(&ar->wmi_cmd_history.index, 0);
+	spin_lock_init(&ar->wmi_cmd_history.hist_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(ath10k_core_wmi_cmd_history_init);
+
+int ath10k_core_wmi_event_history_init(struct ath10k *ar, u32 max_entries)
+{
+	ar->wmi_event_history.record = vmalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
+	if (!ar->wmi_event_history.record) {
+		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
+		return -ENOMEM;
+	}
+
+	ar->wmi_event_history.max_entries = max_entries;
+	atomic_set(&ar->wmi_event_history.index, 0);
+	spin_lock_init(&ar->wmi_event_history.hist_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(ath10k_core_wmi_event_history_init);
+
+int ath10k_core_ce_event_history_init(struct ath10k *ar, u32 max_entries)
+{
+	ar->ce_event_history.record = vmalloc(max_entries * sizeof(struct ath10k_ce_event_entry));
+	if (!ar->ce_event_history.record) {
+		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
+		return -ENOMEM;
+	}
+
+	ar->ce_event_history.max_entries = max_entries;
+	atomic_set(&ar->ce_event_history.index, 0);
+	spin_lock_init(&ar->ce_event_history.hist_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(ath10k_core_ce_event_history_init);
+
+void ath10k_record_reg_access(struct ath10k *ar, u32 offset, u32 val, bool write)
+{
+	struct ath10k_reg_access_entry *entry;
+	u32 idx;
+
+	idx = ath10k_core_get_next_idx(atomic_read(&ar->reg_access_history.index),
+				       ar->reg_access_history.max_entries);
+	atomic_set(&ar->reg_access_history.index, idx);
+	entry = &ar->reg_access_history.record[idx];
+
+	entry->timestamp = ath10k_core_get_timestamp();
+	entry->write = write;
+	entry->offset = offset;
+	entry->val = val;
+}
+EXPORT_SYMBOL(ath10k_record_reg_access);
+
+void ath10k_record_wmi_event(struct ath10k *ar, enum ath10k_wmi_type type, u32 id, unsigned char *data)
+{
+	struct ath10k_wmi_event_entry *entry;
+	u32 idx;
+
+	if (type == ATH10K_WMI_EVENT) {
+	spin_lock_bh(&ar->wmi_event_history.hist_lock);
+	idx = ath10k_core_get_next_idx(atomic_read(&ar->wmi_event_history.index),
+				       ar->wmi_event_history.max_entries);
+	atomic_set(&ar->wmi_event_history.index, idx);
+	entry = &ar->wmi_event_history.record[idx];
+	spin_unlock_bh(&ar->wmi_event_history.hist_lock);
+	} else {
+	spin_lock_bh(&ar->wmi_cmd_history.hist_lock);
+	idx = ath10k_core_get_next_idx(atomic_read(&ar->wmi_cmd_history.index),
+				       ar->wmi_cmd_history.max_entries);
+	atomic_set(&ar->wmi_cmd_history.index, idx);
+	entry = &ar->wmi_cmd_history.record[idx];
+	spin_unlock_bh(&ar->wmi_cmd_history.hist_lock);
+	}
+
+	entry->timestamp = ath10k_core_get_timestamp();
+	entry->type = type;
+	entry->id = id;
+	memcpy(&entry->data, data + 4, ATH10K_WMI_DATA_LEN);
+}
+EXPORT_SYMBOL(ath10k_record_wmi_event);
+
+void ath10k_record_ce_event(struct ath10k *ar, enum ath10k_ce_event event_type, int ce_id)
+{
+	struct ath10k_ce_event_entry *entry;
+	u32 idx;
+
+	idx = ath10k_core_get_next_idx(atomic_read(&ar->ce_event_history.index),
+				       ar->ce_event_history.max_entries);
+	atomic_set(&ar->ce_event_history.index, idx);
+	entry = &ar->ce_event_history.record[idx];
+
+	entry->timestamp = ath10k_core_get_timestamp();
+	entry->event_type = event_type;
+	entry->ce_id = ce_id;
+}
+EXPORT_SYMBOL(ath10k_record_ce_event);
+
 void ath10k_core_get_fw_features_str(struct ath10k *ar,
 				     char *buf,
 				     size_t buf_len)

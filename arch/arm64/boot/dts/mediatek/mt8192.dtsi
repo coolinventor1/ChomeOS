@@ -1265,6 +1265,7 @@
 				 <&topckgen CLK_TOP_SPI_SEL>,
 				 <&infracfg CLK_INFRA_SPI1>;
 			clock-names = "parent-clk", "sel-clk", "spi-clk";
+			status = "disabled";
 		};
 
 		spi5: spi5@11019000 {
@@ -1275,6 +1276,7 @@
 				 <&topckgen CLK_TOP_SPI_SEL>,
 				 <&infracfg CLK_INFRA_SPI5>;
 			clock-names = "parent-clk", "sel-clk", "spi-clk";
+			status = "disabled";
 		};
 
 		pcie: pcie@11230000 {

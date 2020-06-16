@@ -1061,7 +1061,7 @@ static void msdc_track_cmd_data(struct msdc_host *host,
 				struct mmc_command *cmd, struct mmc_data *data)
 {
 	if (host->error)
-		dev_dbg(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
+		dev_err(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
 			__func__, cmd->opcode, cmd->arg, host->error);
 }
 
@@ -1150,7 +1150,7 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 		}
 	}
 	if (cmd->error)
-		dev_dbg(host->dev,
+		dev_err(host->dev,
 				"%s: cmd=%d arg=%08X; rsp %08X; cmd_error=%d\n",
 				__func__, cmd->opcode, cmd->arg, rsp[0],
 				cmd->error);
@@ -1344,9 +1344,9 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 			else if (events & MSDC_INT_DATCRCERR)
 				data->error = -EILSEQ;
 
-			dev_dbg(host->dev, "%s: cmd=%d; blocks=%d",
+			dev_err(host->dev, "%s: cmd=%d; blocks=%d",
 				__func__, mrq->cmd->opcode, data->blocks);
-			dev_dbg(host->dev, "data_error=%d xfer_size=%d\n",
+			dev_err(host->dev, "data_error=%d xfer_size=%d\n",
 				(int)data->error, data->bytes_xfered);
 		}
 
@@ -2233,6 +2233,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	dev_err(&pdev->dev, "<debug log> enter %s, at %d\n", __func__, __LINE__);
 	if (!pdev->dev.of_node) {
 		dev_err(&pdev->dev, "No DT found\n");
 		return -EINVAL;
@@ -2263,18 +2264,22 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	}
 
 	ret = mmc_regulator_get_supply(mmc);
-	if (ret)
+	if (ret) {
+		dev_err(&pdev->dev, "<debug log> get regulator failed, ret = %d\n", ret);
 		goto host_free;
+	}
 
 	host->src_clk = devm_clk_get(&pdev->dev, "source");
 	if (IS_ERR(host->src_clk)) {
 		ret = PTR_ERR(host->src_clk);
+		dev_err(&pdev->dev, "<debug log> get src clk failed, ret = %d\n", ret);
 		goto host_free;
 	}
 
 	host->h_clk = devm_clk_get(&pdev->dev, "hclk");
 	if (IS_ERR(host->h_clk)) {
 		ret = PTR_ERR(host->h_clk);
+		dev_err(&pdev->dev, "<debug log> get hclk failed, ret = %d\n", ret);
 		goto host_free;
 	}
 
@@ -2390,12 +2395,15 @@ static int msdc_drv_probe(struct platform_device *pdev)
 
 	return 0;
 end:
+	dev_err(&pdev->dev, "<debug log> end: enter %s, at %d\n", __func__, __LINE__);
 	pm_runtime_disable(host->dev);
 release:
+	dev_err(&pdev->dev, "<debug log> release: enter %s, at %d\n", __func__, __LINE__);
 	platform_set_drvdata(pdev, NULL);
 	msdc_deinit_hw(host);
 	msdc_gate_clock(host);
 release_mem:
+	dev_err(&pdev->dev, "<debug log> release_mem: enter %s, at %d\n", __func__, __LINE__);
 	if (host->dma.gpd)
 		dma_free_coherent(&pdev->dev,
 			2 * sizeof(struct mt_gpdma_desc),
@@ -2405,8 +2413,10 @@ release_mem:
 			MAX_BD_NUM * sizeof(struct mt_bdma_desc),
 			host->dma.bd, host->dma.bd_addr);
 host_free:
+	dev_err(&pdev->dev, "<debug log> host_free: enter %s, at %d\n", __func__, __LINE__);
 	mmc_free_host(mmc);
 
+	dev_err(&pdev->dev, "<debug log> enter %s, at %d, ret = %d\n", __func__, __LINE__, ret);
 	return ret;
 }
 

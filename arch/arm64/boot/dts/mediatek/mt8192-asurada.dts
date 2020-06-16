@@ -177,6 +177,8 @@
 	no-sd;
 	vmmc-supply = <&mt6359p_vemc_reg>;
 	vqmmc-supply = <&mt6359p_vio18_reg>;
+	assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>;
+	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL>;
 	non-removable;
 };
 

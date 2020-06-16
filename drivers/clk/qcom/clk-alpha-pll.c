@@ -181,6 +181,12 @@ static int wait_for_pll(struct clk_alpha_pll *pll, u32 mask, bool inverse,
 	}
 
 	WARN(1, "%s failed to %s!\n", name, action);
+	regmap_read(pll->clkr.regmap, PLL_MODE(pll), &val);
+	pr_err("PLL MODE 0x%x\n", val);
+	regmap_read(pll->clkr.regmap, PLL_L_VAL(pll), &val);
+	pr_err("PLL_L_VAL 0x%x\n", val);
+	regmap_read(pll->clkr.regmap, PLL_CAL_L_VAL(pll), &val);
+	pr_err("PLL_CAL_L_VAL 0x%x\n", val);
 	return -ETIMEDOUT;
 }
 

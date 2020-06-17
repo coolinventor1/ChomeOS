@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3cd542f_68c36fbf",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5945,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-17T00:39:19Z",
+      "side": 1,
+      "message": "is this the proper style?  Should some of the parameters be on the first line?",
+      "range": {
+        "startLine": 5945,
+        "startChar": 3,
+        "endLine": 5945,
+        "endChar": 55
+      },
+      "revId": "8c0d0bdb96c0b1193ac2272e35b153c9ca25b647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "8c0d0bdb96c0b1193ac2272e35b153c9ca25b647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c29ff1_4f08f5bb",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5945,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-17T00:53:11Z",
+      "side": 1,
+      "message": "You\u0027re right, checkpatch is complaining. Will fix before I upstream.",
+      "parentUuid": "b3cd542f_68c36fbf",
+      "range": {
+        "startLine": 5945,
+        "startChar": 3,
+        "endLine": 5945,
+        "endChar": 55
+      },
+      "revId": "8c0d0bdb96c0b1193ac2272e35b153c9ca25b647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -393,6 +393,7 @@ static inline u32 ath10k_ce_gen_interrupt_summary(struct ath10k *ar)
 		}
 	}
 
+	ath10k_record_ce_event(ar, ATH10K_IRQ_SUMMARY, irq_summary);
 	return irq_summary;
 }
 

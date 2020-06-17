@@ -1312,6 +1312,7 @@ void ath10k_ce_per_engine_service(struct ath10k *ar, unsigned int ce_id)
 		return;
 	}
 
+	ath10k_record_ce_event(ar, ATH10K_CE_SERVICE, ce_id);
 	/*
 	 * Clear before handling
 	 *

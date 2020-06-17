@@ -219,6 +219,7 @@ static void sd_send_cmd_get_rsp(struct realtek_pci_sdmmc *host,
 	int rsp_type;
 	int stat_idx;
 	bool clock_toggled = false;
+	u32 relink_time, val;
 
 	dev_dbg(sdmmc_dev(host), "%s: SD/MMC CMD %d, arg = 0x%08x\n",
 			__func__, cmd_idx, arg);
@@ -322,6 +323,45 @@ out:
 	if (err && clock_toggled)
 		rtsx_pci_write_register(pcr, SD_BUS_STAT,
 				SD_CLK_TOGGLE_EN | SD_CLK_FORCE_STOP, 0);
+
+	/*
+	 * If card has PCIe availability and WP if off,
+	 * reader switch to PCIe mode.
+	 */
+	val = rtsx_pci_readl(pcr, RTSX_BIPR);
+	if (cmd->opcode == 8 && ((cmd->resp[0] >> 8) & 0x10)
+		&& !(val & SD_WRITE_PROTECT)) {
+		/* Set relink_time for changing to PCIe card */
+		relink_time = 0x8FFF;
+
+		rtsx_pci_write_register(pcr, 0xFF01, 0xFF, relink_time);
+		rtsx_pci_write_register(pcr, 0xFF02, 0xFF, relink_time >> 8);
+		rtsx_pci_write_register(pcr, 0xFF03, 0x01, relink_time >> 16);
+
+		rtsx_pci_write_register(pcr, PETXCFG, 0x80, 0x80);
+		rtsx_pci_write_register(pcr, LDO_VCC_CFG0,
+			RTS5261_LDO1_OCP_THD_MASK,
+			pcr->option.sd_800mA_ocp_thd);
+
+		if (pcr->ops->disable_auto_blink)
+			pcr->ops->disable_auto_blink(pcr);
+
+		/* For PCIe/NVMe mode can't enter delink issue */
+		pcr->hw_param.interrupt_en &= ~(SD_INT_EN);
+		rtsx_pci_writel(pcr, RTSX_BIER, pcr->hw_param.interrupt_en);
+
+		rtsx_pci_write_register(pcr, RTS5260_AUTOLOAD_CFG4,
+			RTS5261_AUX_CLK_16M_EN, RTS5261_AUX_CLK_16M_EN);
+		rtsx_pci_write_register(pcr, RTS5261_FW_CFG0,
+			RTS5261_FW_ENTER_EXPRESS, RTS5261_FW_ENTER_EXPRESS);
+		rtsx_pci_write_register(pcr, RTS5261_FW_CFG1,
+			RTS5261_MCU_BUS_SEL_MASK | RTS5261_MCU_CLOCK_SEL_MASK
+			| RTS5261_MCU_CLOCK_GATING | RTS5261_DRIVER_ENABLE_FW,
+			RTS5261_MCU_CLOCK_SEL_16M | RTS5261_MCU_CLOCK_GATING
+			| RTS5261_DRIVER_ENABLE_FW);
+		cmd->error = -EPERM;
+		host->eject = true;
+	}
 }
 
 static int sd_read_data(struct realtek_pci_sdmmc *host, struct mmc_command *cmd,
@@ -607,6 +647,7 @@ static int sd_change_phase(struct realtek_pci_sdmmc *host,
 {
 	struct rtsx_pcr *pcr = host->pcr;
 	u16 SD_VP_CTL = 0;
+
 	dev_dbg(sdmmc_dev(host), "%s(%s): sample_point = %d\n",
 			__func__, rx ? "RX" : "TX", sample_point);
 
@@ -896,6 +937,8 @@ static int sd_power_on(struct realtek_pci_sdmmc *host)
 {
 	struct rtsx_pcr *pcr = host->pcr;
 	int err;
+	u8 val;
+	u32 relink_time;
 
 	if (host->power_state == SDMMC_POWER_ON)
 		return 0;
@@ -917,6 +960,41 @@ static int sd_power_on(struct realtek_pci_sdmmc *host)
 	err = rtsx_pci_card_power_on(pcr, RTSX_SD_CARD);
 	if (err < 0)
 		return err;
+
+	if (PCI_PID(pcr) == PID_5261) {
+		rtsx_pci_read_register(pcr, RTS5261_FW_CFG_INFO0, &val);
+		if (val & RTS5261_FW_EXPRESS_TEST_MASK) {
+			relink_time = 0x8FFF;
+
+			rtsx_pci_write_register(pcr, 0xFF01, 0xFF, relink_time);
+			rtsx_pci_write_register(pcr, 0xFF02, 0xFF, relink_time >> 8);
+			rtsx_pci_write_register(pcr, 0xFF03, 0x01, relink_time >> 16);
+
+			rtsx_pci_write_register(pcr, PETXCFG, 0x80, 0x80);
+			rtsx_pci_write_register(pcr, LDO_VCC_CFG0,
+				RTS5261_LDO1_OCP_THD_MASK,
+				pcr->option.sd_800mA_ocp_thd);
+
+			if (pcr->ops->disable_auto_blink)
+				pcr->ops->disable_auto_blink(pcr);
+
+			/* For PCIe/NVMe mode can't enter delink issue */
+			pcr->hw_param.interrupt_en &= ~(SD_INT_EN);
+			rtsx_pci_writel(pcr, RTSX_BIER, pcr->hw_param.interrupt_en);
+
+			rtsx_pci_write_register(pcr, RTS5260_AUTOLOAD_CFG4,
+				RTS5261_AUX_CLK_16M_EN, RTS5261_AUX_CLK_16M_EN);
+			rtsx_pci_write_register(pcr, RTS5261_FW_CFG0,
+				RTS5261_FW_ENTER_EXPRESS, RTS5261_FW_ENTER_EXPRESS);
+			rtsx_pci_write_register(pcr, RTS5261_FW_CFG1,
+				RTS5261_MCU_BUS_SEL_MASK | RTS5261_MCU_CLOCK_SEL_MASK
+				| RTS5261_MCU_CLOCK_GATING | RTS5261_DRIVER_ENABLE_FW,
+				RTS5261_MCU_CLOCK_SEL_16M | RTS5261_MCU_CLOCK_GATING
+				| RTS5261_DRIVER_ENABLE_FW);
+			host->eject = true;
+			return -EPERM;
+		}
+	}
 
 	err = rtsx_pci_write_register(pcr, CARD_OE, SD_OUTPUT_EN, SD_OUTPUT_EN);
 	if (err < 0)
@@ -1126,6 +1204,8 @@ static int sdmmc_get_cd(struct mmc_host *mmc)
 	dev_dbg(sdmmc_dev(host), "%s: RTSX_BIPR = 0x%08x\n", __func__, val);
 	if (val & SD_EXIST)
 		cd = 1;
+	if (pcr->extra_caps & EXTRA_CAPS_SD_EXPRESS)
+		mmc->caps2 |= MMC_CAP2_SD_EXPRESS;
 
 	mutex_unlock(&pcr->pcr_mutex);
 
@@ -1336,6 +1416,10 @@ static void init_extra_caps(struct realtek_pci_sdmmc *host)
 		mmc->caps |= MMC_CAP_1_8V_DDR;
 	if (pcr->extra_caps & EXTRA_CAPS_MMC_8BIT)
 		mmc->caps |= MMC_CAP_8_BIT_DATA;
+	if (pcr->extra_caps & EXTRA_CAPS_SD_EXPRESS)
+		mmc->caps2 |= MMC_CAP2_SD_EXPRESS;
+	if (pcr->extra_caps & EXTRA_CAPS_NO_MMC)
+		mmc->caps2 |= MMC_CAP2_NO_MMC;
 }
 
 static void realtek_init_host(struct realtek_pci_sdmmc *host)

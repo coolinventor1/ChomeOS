@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c86bcf13_442fec67",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-17T00:35:39Z",
+      "side": 1,
+      "message": "these may need to be rebased upstream.",
+      "range": {
+        "startLine": 706,
+        "startChar": 33,
+        "endLine": 706,
+        "endChar": 39
+      },
+      "revId": "e1d2add375a44aba847660422097edb14e3d8ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

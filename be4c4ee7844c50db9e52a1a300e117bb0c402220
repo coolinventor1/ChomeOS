@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b911e175_71da2203",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-17T18:38:45Z",
+      "side": 1,
+      "message": "Since this solution is checking the current TCSS state in order to initiate the role swap, I assume an equivalent solution will be there in the PMC mux agent driver?\n\nAs mentioned earlier, The cros-ec-typec driver is not supposed to know about PMC IPC specific terms and implementation, so this would have to be handled in the mux agent code.\n\nJust wanted to state the expectations here, so that we don\u0027t regress on this when we use cros-ec-typec + Mux agent.",
+      "revId": "be4c4ee7844c50db9e52a1a300e117bb0c402220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

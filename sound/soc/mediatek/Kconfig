@@ -159,3 +159,17 @@ config SND_SOC_MT8183_DA7219_MAX98357A
 	  with the DA7219 MAX98357A audio codec and HDMI codec.
 	  Select Y if you have such device.
 	  If unsure select "N".
+
+config SND_SOC_MT8183_DA7219_RT1015
+	tristate "ASoC Audio driver for MT8183 with DA7219 RT1015 codec"
+	depends on SND_SOC_MT8183
+	select SND_SOC_BT_SCO
+	select SND_SOC_DA7219
+	select SND_SOC_MT6358
+	select SND_SOC_RT1015
+	select SND_SOC_HDMI_CODEC
+	help
+	  This adds ASoC driver for Mediatek MT8183 boards
+	  with the DA7219 RT1015 audio codec and HDMI codec.
+	  Select Y if you have such device.
+	  If unsure select "N".

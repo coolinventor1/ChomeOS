@@ -362,11 +362,11 @@ static void vb2ops_vdec_stateless_buf_queue(struct vb2_buffer *vb)
 
 }
 
-static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
+static void mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 {
 	bool res_chg;
 
-	return vdec_if_decode(ctx, NULL, NULL, &res_chg);
+	vdec_if_decode(ctx, NULL, NULL, &res_chg);
 }
 
 static const struct v4l2_ctrl_ops mtk_vcodec_dec_ctrl_ops = {

@@ -230,7 +230,7 @@ static void mtk_vdec_queue_res_chg_event(struct mtk_vcodec_ctx *ctx)
 	v4l2_event_queue_fh(&ctx->fh, &ev_src_ch);
 }
 
-static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
+static void mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 {
 	bool res_chg;
 	int ret = 0;
@@ -241,8 +241,6 @@ static int mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 
 	clean_display_buffer(ctx);
 	clean_free_buffer(ctx);
-
-	return 0;
 }
 
 static void mtk_vdec_update_fmt(struct mtk_vcodec_ctx *ctx,

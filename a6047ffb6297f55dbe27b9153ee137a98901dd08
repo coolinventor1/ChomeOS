@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3eae058_239c3734",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-18T13:54:24Z",
+      "side": 1,
+      "message": "Could you add a pointer to the \"upstream submission\", e.g. a patchwork link?",
+      "revId": "a6047ffb6297f55dbe27b9153ee137a98901dd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

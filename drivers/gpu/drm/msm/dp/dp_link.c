@@ -44,6 +44,8 @@ struct dp_link_private {
 	u8 link_status[DP_LINK_STATUS_SIZE];
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static int dp_aux_link_power_up(struct drm_dp_aux *aux,
 					struct dp_link_info *link)
 {
@@ -582,6 +584,7 @@ static int dp_link_parse_phy_test_params(struct dp_link_private *link)
 	}
 
 	link->dp_link.phy_params.phy_test_pattern_sel = data & 0x07;
+xlog(__func__, 1,0,0, 0,data );
 
 	DRM_DEBUG_DP("phy_test_pattern_sel = 0x%x\n", data);
 
@@ -627,6 +630,7 @@ static int dp_link_parse_request(struct dp_link_private *link)
 	int ret = 0;
 	u8 data;
 	ssize_t rlen;
+xlog(__func__, 0,0,0,0,0);
 
 	/**
 	 * Read the device service IRQ vector (Byte 0x201) to determine
@@ -641,6 +645,7 @@ static int dp_link_parse_request(struct dp_link_private *link)
 
 	DRM_DEBUG_DP("device service irq vector = 0x%x\n", data);
 
+xlog(__func__, 1,0,0,0,data);
 	if (!(data & DP_AUTOMATED_TEST_REQUEST)) {
 		DRM_DEBUG_DP("no test requested\n");
 		return 0;
@@ -663,6 +668,8 @@ static int dp_link_parse_request(struct dp_link_private *link)
 
 	DRM_DEBUG_DP("Test:(0x%x) requested\n", data);
 	link->request.test_requested = data;
+xlog(__func__, 2,0,0,0,data);
+
 	if (link->request.test_requested == DP_TEST_LINK_PHY_TEST_PATTERN) {
 		ret = dp_link_parse_phy_test_params(link);
 		if (ret)
@@ -701,6 +708,7 @@ end:
 				DP_TEST_EDID_CHECKSUM_WRITE;
 	}
 
+xlog(__func__, 3,0,0,0,0);
 	return ret;
 }
 
@@ -748,6 +756,9 @@ static void dp_link_parse_sink_status_field(struct dp_link_private *link)
 		link->link_status);
 	if (len < DP_LINK_STATUS_SIZE)
 		DRM_ERROR("DP link status read failed\n");
+
+xlog(__func__, link->link_status[0], link->link_status[1], link->link_status[2], link->link_status[3], link->link_status[4]);
+
 	dp_link_parse_request(link);
 }
 
@@ -893,6 +904,7 @@ static int dp_link_process_phy_test_pattern_request(
 {
 	int ret = 0;
 
+xlog(__func__, 1,0,0, 0,0 );
 	if (!(link->request.test_requested & DP_TEST_LINK_PHY_TEST_PATTERN)) {
 		DRM_DEBUG_DP("no phy test\n");
 		return -EINVAL;
@@ -922,6 +934,7 @@ static int dp_link_process_phy_test_pattern_request(
 
 	if (ret)
 		DRM_ERROR("parse_vx_px failed. ret=%d\n", ret);
+xlog(__func__, 2,0,0, 0,ret );
 
 	return ret;
 }
@@ -972,6 +985,9 @@ static int dp_link_process_link_status_update(struct dp_link_private *link)
  */
 static int dp_link_process_ds_port_status_change(struct dp_link_private *link)
 {
+
+xlog(__func__, link->link_status[0], link->link_status[1], link->link_status[2], link->link_status[3], link->link_status[4]);
+
 	if (get_link_status(link->link_status, DP_LANE_ALIGN_STATUS_UPDATED) &
 					DP_DOWNSTREAM_PORT_STATUS_CHANGED)
 		goto reset;
@@ -1033,13 +1049,17 @@ int dp_link_process_request(struct dp_link *dp_link)
 
 	dp_link_parse_sink_status_field(link);
 
+xlog(__func__, 0,0,0,0, link->request.test_requested);
+
 	if (link->request.test_requested == DP_TEST_LINK_EDID_READ) {
 		dp_link->sink_request |= DP_TEST_LINK_EDID_READ;
+xlog(__func__, 1,0,0,0,0x1111);
 		return ret;
 	}
 
 	ret = dp_link_process_ds_port_status_change(link);
 	if (!ret) {
+xlog(__func__, 1,0,0,0,0x2222);
 		dp_link->sink_request |= DS_PORT_STATUS_CHANGED;
 		return ret;
 	}
@@ -1047,18 +1067,21 @@ int dp_link_process_request(struct dp_link *dp_link)
 	ret = dp_link_process_link_training_request(link);
 	if (!ret) {
 		dp_link->sink_request |= DP_TEST_LINK_TRAINING;
+xlog(__func__, 1,0,0,0,0x3333);
 		return ret;
 	}
 
 	ret = dp_link_process_phy_test_pattern_request(link);
 	if (!ret) {
 		dp_link->sink_request |= DP_TEST_LINK_PHY_TEST_PATTERN;
+xlog(__func__, 1,0,0,0,0x4444);
 		return ret;
 	}
 
 	ret = dp_link_process_link_status_update(link);
 	if (!ret) {
 		dp_link->sink_request |= DP_LINK_STATUS_UPDATED;
+xlog(__func__, 1,0,0,0,0x5555);
 		return ret;
 	}
 
@@ -1071,6 +1094,7 @@ int dp_link_process_request(struct dp_link *dp_link)
 		dp_link->sink_request |= DP_TEST_LINK_AUDIO_PATTERN;
 		return -EINVAL;
 	}
+xlog(__func__, 3,0,0,0, dp_link->sink_request);
 
 	return ret;
 }

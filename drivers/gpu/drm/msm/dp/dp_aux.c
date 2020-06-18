@@ -32,6 +32,8 @@ struct dp_aux_private {
 	struct drm_dp_aux dp_aux;
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static const char *dp_aux_get_error(u32 aux_error)
 {
 	switch (aux_error) {
@@ -453,8 +455,10 @@ void dp_aux_init(struct drm_dp_aux *dp_aux)
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
+xlog(__func__, 1,0,0,0,0);
 	dp_catalog_aux_enable(aux->catalog, true);
 	aux->retry_cnt = 0;
+xlog(__func__, 2,0,0,0,0);
 }
 
 void dp_aux_deinit(struct drm_dp_aux *dp_aux)

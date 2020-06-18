@@ -63,6 +63,8 @@ struct dp_catalog_private {
 	u8 aux_lut_cfg_index[PHY_AUX_CFG_MAX];
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static inline u32 dp_read_aux(struct dp_catalog_private *catalog, u32 offset)
 {
 	offset += MSM_DP_CONTROLLER_AUX_OFFSET;
@@ -572,6 +574,8 @@ void dp_catalog_ctrl_hpd_config(struct dp_catalog *dp_catalog)
 	dp_write_aux(catalog, REG_DP_DP_HPD_CTRL, DP_DP_HPD_CTRL_HPD_EN);
 }
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 u32 dp_catalog_hpd_get_state_status(struct dp_catalog *dp_catalog)
 {
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
@@ -581,6 +585,7 @@ u32 dp_catalog_hpd_get_state_status(struct dp_catalog *dp_catalog)
 	status = dp_read_aux(catalog, REG_DP_DP_HPD_INT_STATUS);
 	status >>= DP_DP_HPD_STATE_STATUS_BITS_SHIFT;
 	status &= DP_DP_HPD_STATE_STATUS_BITS_MASK;
+xlog(__func__, 1,0,0,0,status);
 
 	return status;
 }
@@ -653,6 +658,7 @@ void dp_catalog_ctrl_send_phy_pattern(struct dp_catalog *dp_catalog,
 
 	/* Make sure to clear the current pattern before starting a new one */
 	dp_write_link(catalog, REG_DP_STATE_CTRL, 0x0);
+xlog(__func__, 1,0,0, 0, pattern );
 
 	switch (pattern) {
 	case DP_PHY_TEST_PATTERN_D10_2:
@@ -717,6 +723,7 @@ void dp_catalog_ctrl_send_phy_pattern(struct dp_catalog *dp_catalog,
 		DRM_DEBUG_DP("No valid test pattern requested:0x%x\n", pattern);
 		break;
 	}
+xlog(__func__, 2,0,0, 0,0 );
 }
 
 u32 dp_catalog_ctrl_read_phy_pattern(struct dp_catalog *dp_catalog)

@@ -23,6 +23,9 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vcodec_fw.h"
 
+#define MTK_VCODEC_ENC_AVC_NAME	"mtk-vcodec-enc"
+#define MTK_VCODEC_ENC_VP8_NAME	"mtk-venc-vp8"
+
 module_param(mtk_v4l2_dbg_level, int, S_IRUGO | S_IWUSR);
 module_param(mtk_vcodec_dbg, bool, S_IRUGO | S_IWUSR);
 
@@ -346,7 +349,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	dev->encode_workqueue =
-			alloc_ordered_workqueue(MTK_VCODEC_ENC_NAME,
+			alloc_ordered_workqueue(dev->venc_pdata->name,
 						WQ_MEM_RECLAIM |
 						WQ_FREEZABLE);
 	if (!dev->encode_workqueue) {
@@ -384,7 +387,7 @@ err_enc_pm:
 
 static const struct mtk_vcodec_enc_pdata mt8173_avc_pdata = {
 	.chip = MTK_MT8173,
-	.name = MTK_VCODEC_ENC_NAME,
+	.name = MTK_VCODEC_ENC_AVC_NAME,
 	.capture_formats = mtk_video_formats_capture_mt8173_h264,
 	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_mt8173_h264),
 	.output_formats = mtk_video_formats_output_mt8173,
@@ -396,7 +399,7 @@ static const struct mtk_vcodec_enc_pdata mt8173_avc_pdata = {
 
 static const struct mtk_vcodec_enc_pdata mt8173_vp8_pdata = {
 	.chip = MTK_MT8173,
-	.name = MTK_VENC_VP8_NAME,
+	.name = MTK_VCODEC_ENC_VP8_NAME,
 	.capture_formats = mtk_video_formats_capture_mt8173_vp8,
 	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_mt8173_vp8),
 	.output_formats = mtk_video_formats_output_mt8173,
@@ -408,7 +411,7 @@ static const struct mtk_vcodec_enc_pdata mt8173_vp8_pdata = {
 
 static const struct mtk_vcodec_enc_pdata mt8183_pdata = {
 	.chip = MTK_MT8183,
-	.name = MTK_VCODEC_ENC_NAME,
+	.name = MTK_VCODEC_ENC_AVC_NAME,
 	.uses_ext = true,
 	.capture_formats = mtk_video_formats_capture_mt8183,
 	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_mt8183),
@@ -453,7 +456,7 @@ static struct platform_driver mtk_vcodec_enc_driver = {
 	.probe	= mtk_vcodec_probe,
 	.remove	= mtk_vcodec_enc_remove,
 	.driver	= {
-		.name	= MTK_VCODEC_ENC_NAME,
+		.name	= MTK_VCODEC_ENC_AVC_NAME,
 		.of_match_table = mtk_vcodec_enc_match,
 	},
 };

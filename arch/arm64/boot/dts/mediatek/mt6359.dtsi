@@ -5,6 +5,10 @@
 
 &pwrap {
 	pmic: pmic {
+		compatible = "mediatek,mt6359";
+		interrupt-controller;
+		#interrupt-cells = <2>;
+
 		mt6359regulator: mt6359regulator {
 			compatible = "mediatek,mt6359-regulator";
 			mt6359_vs1_buck_reg: buck_vs1 {
@@ -20,7 +24,6 @@
 				regulator-max-microvolt = <1193750>;
 				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <200>;
-				regulator-always-on;
 				regulator-allowed-modes = <0 1 2>;
 			};
 			mt6359_vmodem_buck_reg: buck_vmodem {
@@ -29,7 +32,6 @@
 				regulator-max-microvolt = <1100000>;
 				regulator-ramp-delay = <10760>;
 				regulator-enable-ramp-delay = <200>;
-				regulator-always-on;
 			};
 			mt6359_vpu_buck_reg: buck_vpu {
 				regulator-name = "vpu";
@@ -45,7 +47,6 @@
 				regulator-max-microvolt = <1193750>;
 				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <200>;
-				regulator-always-on;
 				regulator-allowed-modes = <0 1 2>;
 			};
 			mt6359_vs2_buck_reg: buck_vs2 {
@@ -67,7 +68,6 @@
 				regulator-max-microvolt = <1193750>;
 				regulator-ramp-delay = <7500>;
 				regulator-enable-ramp-delay = <200>;
-				regulator-always-on;
 				regulator-allowed-modes = <0 1 2>;
 			};
 			mt6359_vproc1_buck_reg: buck_vproc1 {
@@ -76,7 +76,6 @@
 				regulator-max-microvolt = <1193750>;
 				regulator-ramp-delay = <7500>;
 				regulator-enable-ramp-delay = <200>;
-				regulator-always-on;
 				regulator-allowed-modes = <0 1 2>;
 			};
 			mt6359_vcore_sshub_buck_reg: buck_vcore_sshub {
@@ -147,7 +146,6 @@
 				regulator-min-microvolt = <2800000>;
 				regulator-max-microvolt = <2800000>;
 				regulator-enable-ramp-delay = <120>;
-				regulator-always-on;
 			};
 			mt6359_vcn13_ldo_reg: ldo_vcn13 {
 				regulator-name = "vcn13";
@@ -180,7 +178,6 @@
 				regulator-max-microvolt = <1193750>;
 				regulator-ramp-delay = <5000>;
 				regulator-enable-ramp-delay = <240>;
-				regulator-always-on;
 			};
 			mt6359_vefuse_ldo_reg: ldo_vefuse {
 				regulator-name = "vefuse";
@@ -201,12 +198,17 @@
 				regulator-max-microvolt = <1700000>;
 				regulator-enable-ramp-delay = <480>;
 			};
+			mt6359_vrfck_1_ldo_reg: ldo_vrfck_1 {
+				regulator-name = "vrfck";
+				regulator-min-microvolt = <1240000>;
+				regulator-max-microvolt = <1600000>;
+				regulator-enable-ramp-delay = <480>;
+			};
 			mt6359_vbif28_ldo_reg: ldo_vbif28 {
 				regulator-name = "vbif28";
 				regulator-min-microvolt = <2800000>;
 				regulator-max-microvolt = <2800000>;
 				regulator-enable-ramp-delay = <240>;
-				regulator-always-on;
 			};
 			mt6359_vio28_ldo_reg: ldo_vio28 {
 				regulator-name = "vio28";
@@ -218,6 +220,12 @@
 			mt6359_vemc_ldo_reg: ldo_vemc {
 				regulator-name = "vemc";
 				regulator-min-microvolt = <2900000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-enable-ramp-delay = <240>;
+			};
+			mt6359_vemc_1_ldo_reg: ldo_vemc_1 {
+				regulator-name = "vemc";
+				regulator-min-microvolt = <2500000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-enable-ramp-delay = <240>;
 			};
@@ -245,14 +253,12 @@
 				regulator-min-microvolt = <800000>;
 				regulator-max-microvolt = <1200000>;
 				regulator-enable-ramp-delay = <240>;
-				regulator-always-on;
 			};
 			mt6359_vrf18_ldo_reg: ldo_vrf18 {
 				regulator-name = "vrf18";
 				regulator-min-microvolt = <1700000>;
 				regulator-max-microvolt = <1810000>;
 				regulator-enable-ramp-delay = <120>;
-				regulator-always-on;
 			};
 			mt6359_vsram_md_ldo_reg: ldo_vsram_md {
 				regulator-name = "vsram_md";
@@ -260,14 +266,12 @@
 				regulator-max-microvolt = <1100000>;
 				regulator-ramp-delay = <10760>;
 				regulator-enable-ramp-delay = <240>;
-				regulator-always-on;
 			};
 			mt6359_vufs_ldo_reg: ldo_vufs {
 				regulator-name = "vufs";
 				regulator-min-microvolt = <1700000>;
 				regulator-max-microvolt = <1900000>;
 				regulator-enable-ramp-delay = <1920>;
-				regulator-always-on;
 			};
 			mt6359_vm18_ldo_reg: ldo_vm18 {
 				regulator-name = "vm18";

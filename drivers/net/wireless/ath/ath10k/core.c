@@ -682,7 +682,7 @@ static unsigned int ath10k_core_get_fw_feature_str(char *buf,
 
 int ath10k_core_reg_access_history_init(struct ath10k *ar, u32 max_entries)
 {
-	ar->reg_access_history.record = vmalloc(max_entries * sizeof(struct ath10k_reg_access_entry));
+	ar->reg_access_history.record = vzalloc(max_entries * sizeof(struct ath10k_reg_access_entry));
 	if (!ar->reg_access_history.record) {
 		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
 		return -ENOMEM;
@@ -698,7 +698,7 @@ EXPORT_SYMBOL(ath10k_core_reg_access_history_init);
 
 int ath10k_core_wmi_cmd_history_init(struct ath10k *ar, u32 max_entries)
 {
-	ar->wmi_cmd_history.record = vmalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
+	ar->wmi_cmd_history.record = vzalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
 	if (!ar->wmi_cmd_history.record) {
 		ath10k_err(ar, "Failed to allocate memory for wmi cmd history\n");
 		return -ENOMEM;
@@ -714,7 +714,7 @@ EXPORT_SYMBOL(ath10k_core_wmi_cmd_history_init);
 
 int ath10k_core_wmi_event_history_init(struct ath10k *ar, u32 max_entries)
 {
-	ar->wmi_event_history.record = vmalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
+	ar->wmi_event_history.record = vzalloc(max_entries * sizeof(struct ath10k_wmi_event_entry));
 	if (!ar->wmi_event_history.record) {
 		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
 		return -ENOMEM;
@@ -730,7 +730,7 @@ EXPORT_SYMBOL(ath10k_core_wmi_event_history_init);
 
 int ath10k_core_ce_event_history_init(struct ath10k *ar, u32 max_entries)
 {
-	ar->ce_event_history.record = vmalloc(max_entries * sizeof(struct ath10k_ce_event_entry));
+	ar->ce_event_history.record = vzalloc(max_entries * sizeof(struct ath10k_ce_event_entry));
 	if (!ar->ce_event_history.record) {
 		ath10k_err(ar, "Failed to allocate memory for ce event history\n");
 		return -ENOMEM;

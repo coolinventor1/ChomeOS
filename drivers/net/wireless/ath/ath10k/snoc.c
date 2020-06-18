@@ -1621,6 +1621,49 @@ static const struct of_device_id ath10k_snoc_dt_match[] = {
 };
 MODULE_DEVICE_TABLE(of, ath10k_snoc_dt_match);
 
+
+extern void *ath10k_ptr;
+
+static int ath10k_panic_handler(struct notifier_block *this,
+			       unsigned long event, void *unused)
+{
+	struct ath10k *ar = ath10k_ptr;
+	int i;
+
+	pr_info("reg_access_history.index: %d", atomic_read(&ar->reg_access_history.index));
+	for (i = 0; i < ar->reg_access_history.max_entries; i++) {
+		struct ath10k_reg_access_entry *record = &(ar->reg_access_history.record[i]);
+		pr_info("%#018llx: %#010x %#010x (%u)\n", record->timestamp, record->offset, record->val, (unsigned int)record->write);
+	}
+
+	pr_info("ce_event_history.index: %d", atomic_read(&ar->ce_event_history.index));
+	for (i = 0; i < ar->ce_event_history.max_entries; i++) {
+		struct ath10k_ce_event_entry *record = &(ar->ce_event_history.record[i]);
+		pr_info("%#018llx: %#010x (%u)\n", record->timestamp, record->ce_id, (unsigned int)record->event_type);
+	}
+
+	pr_info("wmi_event_history.index: %d", atomic_read(&ar->wmi_event_history.index));
+	for (i = 0; i < ar->wmi_event_history.max_entries; i++) {
+		struct ath10k_wmi_event_entry *record = &(ar->wmi_event_history.record[i]);
+		pr_info("%#018llx: %#010x (%u): %*ph\n", record->timestamp, record->id, (unsigned int)record->type, ATH10K_WMI_DATA_LEN, record->data);
+	}
+
+	pr_info("wmi_cmd_history.index: %d", atomic_read(&ar->wmi_cmd_history.index));
+	for (i = 0; i < ar->wmi_cmd_history.max_entries; i++) {
+		struct ath10k_wmi_event_entry *record = &(ar->wmi_cmd_history.record[i]);
+		pr_info("%#018llx: %#010x (%u): %*ph\n", record->timestamp, record->id, (unsigned int)record->type, ATH10K_WMI_DATA_LEN, record->data);
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block ath10k_panic_notifier = {
+	.notifier_call  = ath10k_panic_handler,
+	.next           = NULL,
+	.priority       = 0   /* priority: INT_MAX >= x >= 0 */
+};
+
+
 static int ath10k_snoc_probe(struct platform_device *pdev)
 {
 	const struct ath10k_snoc_drv_priv *drv_data;
@@ -1664,6 +1707,9 @@ static int ath10k_snoc_probe(struct platform_device *pdev)
 	ath10k_core_wmi_event_history_init(ar, ATH10K_WMI_EVENT_HISTORY_MAX);
 	ath10k_core_wmi_cmd_history_init(ar, ATH10K_WMI_CMD_HISTORY_MAX);
 	ath10k_core_ce_event_history_init(ar, ATH10K_CE_EVENT_HISTORY_MAX);
+
+	atomic_notifier_chain_register(&panic_notifier_list,
+				       &ath10k_panic_notifier);
 
 	ath10k_snoc_quirks_init(ar);
 

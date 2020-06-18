@@ -34,6 +34,24 @@
       "revId": "900a14b0691080455d8ffaf2c654e756b30e5cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b9f019_9c732c19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-06-18T04:24:05Z",
+      "side": 1,
+      "message": "You are claiming to be the first person in the Sign-off chain, which is wrong. Your Signed-off-by: tag should be the last Signed-off-by: tag, not the first one.",
+      "parentUuid": "12bacb44_dc726f0a",
+      "revId": "900a14b0691080455d8ffaf2c654e756b30e5cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

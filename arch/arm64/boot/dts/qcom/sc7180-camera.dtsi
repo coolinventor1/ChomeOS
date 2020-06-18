@@ -12,198 +12,21 @@
  * GNU General Public License for more details.
  */
 
+#include "sc7180-camera-cci.dtsi"
+#include "sc7180-camera-sensor.dtsi"
+
 &soc {
-	qcom,cam-req-mgr {
-		status = "disable";
+	sync: qcom,sync {
+		compatible = "qcom,cam-sync";
+	};
+
+	crm: qcom,cam-req-mgr {
 		compatible = "qcom,cam-req-mgr";
+		sync_intf = <&sync>;
+		smmu_intf = <&smmu>;
 	};
 
-	cam_cci0: qcom,cci@ac4a000 {
-		status = "disable";
-		cell-index = <0>;
-		compatible = "qcom,cci";
-		reg = <0 0xac4a000 0 0x1000>;
-		reg-names = "cci";
-		reg-cam-base = <0 0x4a000>;
-		interrupt-names = "cam-cci0";
-		interrupts = <GIC_SPI 468 IRQ_TYPE_LEVEL_HIGH>;
-		power-domains = <&camcc TITAN_TOP_GDSC>;
-		clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-			<&camcc CAM_CC_SOC_AHB_CLK>,
-			<&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
-			<&camcc CAM_CC_CPAS_AHB_CLK>,
-			<&camcc CAM_CC_CCI_0_CLK>,
-			<&camcc CAM_CC_CCI_0_CLK_SRC>;
-		clock-names = "camnoc_axi_clk",
-			"soc_ahb_clk",
-			"slow_ahb_src_clk",
-			"cpas_ahb_clk",
-			"cci_clk",
-			"cci_clk_src";
-		src-clock-name = "cci_clk_src";
-		clock-cntl-level = "lowsvs";
-		clock-rates = <0 0 0 0 0 37500000>;
-		pinctrl-names = "cam_default", "cam_suspend";
-		gpios = <&tlmm 17 0>,
-			<&tlmm 18 0>,
-			<&tlmm 19 0>,
-			<&tlmm 20 0>;
-		gpio-req-tbl-num = <0 1 2 3>;
-		gpio-req-tbl-flags = <1 1 1 1>;
-		gpio-req-tbl-label = "CCI_I2C_DATA0",
-			"CCI_I2C_CLK0",
-			"CCI_I2C_DATA1",
-			"CCI_I2C_CLK1";
-
-		i2c_freq_100Khz: qcom,i2c_standard_mode {
-			hw-thigh = <201>;
-			hw-tlow = <174>;
-			hw-tsu-sto = <204>;
-			hw-tsu-sta = <231>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <162>;
-			hw-tbuf = <227>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_400Khz: qcom,i2c_fast_mode {
-			hw-thigh = <38>;
-			hw-tlow = <56>;
-			hw-tsu-sto = <40>;
-			hw-tsu-sta = <40>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <35>;
-			hw-tbuf = <62>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_custom: qcom,i2c_custom_mode {
-			hw-thigh = <38>;
-			hw-tlow = <56>;
-			hw-tsu-sto = <40>;
-			hw-tsu-sta = <40>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <35>;
-			hw-tbuf = <62>;
-			hw-scl-stretch-en = <1>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_1Mhz: qcom,i2c_fast_plus_mode {
-			hw-thigh = <16>;
-			hw-tlow = <22>;
-			hw-tsu-sto = <17>;
-			hw-tsu-sta = <18>;
-			hw-thd-dat = <16>;
-			hw-thd-sta = <15>;
-			hw-tbuf = <24>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <3>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-	};
-
-	cam_cci1: qcom,cci@ac4b000 {
-		status = "disable";
-		cell-index = <1>;
-		compatible = "qcom,cci";
-		reg = <0 0xac4b000 0 0x1000>;
-		reg-names = "cci";
-		reg-cam-base = <0 0x4b000>;
-		interrupt-names = "cam-cci1";
-		interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH>;
-		power-domains = <&camcc TITAN_TOP_GDSC>;
-		clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-			<&camcc CAM_CC_SOC_AHB_CLK>,
-			<&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
-			<&camcc CAM_CC_CPAS_AHB_CLK>,
-			<&camcc CAM_CC_CCI_1_CLK>,
-			<&camcc CAM_CC_CCI_1_CLK_SRC>;
-		clock-names = "camnoc_axi_clk",
-			"soc_ahb_clk",
-			"slow_ahb_src_clk",
-			"cpas_ahb_clk",
-			"cci_clk",
-			"cci_clk_src";
-		src-clock-name = "cci_clk_src";
-		clock-cntl-level = "lowsvs";
-		clock-rates = <0 0 0 0 0 37500000>;
-		pinctrl-names = "cam_default", "cam_suspend";
-		gpios = <&tlmm 27 0>,
-			<&tlmm 28 0>;
-		gpio-req-tbl-num = <0 1>;
-		gpio-req-tbl-flags = <1 1>;
-		gpio-req-tbl-label = "CCI_I2C_DATA2",
-					"CCI_I2C_CLK2";
-
-		i2c_freq_100Khz_cci1: qcom,i2c_standard_mode {
-			hw-thigh = <201>;
-			hw-tlow = <174>;
-			hw-tsu-sto = <204>;
-			hw-tsu-sta = <231>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <162>;
-			hw-tbuf = <227>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_400Khz_cci1: qcom,i2c_fast_mode {
-			hw-thigh = <38>;
-			hw-tlow = <56>;
-			hw-tsu-sto = <40>;
-			hw-tsu-sta = <40>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <35>;
-			hw-tbuf = <62>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_custom_cci1: qcom,i2c_custom_mode {
-			hw-thigh = <38>;
-			hw-tlow = <56>;
-			hw-tsu-sto = <40>;
-			hw-tsu-sta = <40>;
-			hw-thd-dat = <22>;
-			hw-thd-sta = <35>;
-			hw-tbuf = <62>;
-			hw-scl-stretch-en = <1>;
-			hw-trdhld = <6>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-
-		i2c_freq_1Mhz_cci1: qcom,i2c_fast_plus_mode {
-			hw-thigh = <16>;
-			hw-tlow = <22>;
-			hw-tsu-sto = <17>;
-			hw-tsu-sta = <18>;
-			hw-thd-dat = <16>;
-			hw-thd-sta = <15>;
-			hw-tbuf = <24>;
-			hw-scl-stretch-en = <0>;
-			hw-trdhld = <3>;
-			hw-tsp = <3>;
-			cci-clk-src = <37500000>;
-		};
-	};
-
-	qcom,cam_smmu {
-		status = "disable";
+	smmu: cam_smmu {
 		compatible = "qcom,msm-cam-smmu";
 
 		msm_cam_smmu_ife {
@@ -345,10 +168,10 @@
 	};
 
 	qcom,cam-cpas@ac40000 {
-		status = "disable";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		crm_intf = <&crm>;
 		cell-index = <0>;
 		compatible = "qcom,cam-cpas";
 		label = "cpas";
@@ -495,16 +318,17 @@
 	};
 
 	qcom,cam-isp {
-		status = "disable";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-isp";
 		arch-compat = "ife";
 
 		cam_csiphy0: qcom,csiphy@ac65000 {
 			cell-index = <0>;
 			compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+			cpas_intf = <&cpas>;
 			reg = <0 0x0ac65000 0 0x1000>;
 			reg-names = "csiphy";
 			reg-cam-base = <0 0x65000>;
@@ -538,6 +362,7 @@
 		cam_csiphy1: qcom,csiphy@ac66000{
 			cell-index = <1>;
 			compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+			cpas_intf = <&cpas>;
 			reg = <0 0xac66000 0 0x1000>;
 			reg-names = "csiphy";
 			reg-cam-base = <0 0x66000>;
@@ -571,6 +396,7 @@
 		cam_csiphy2: qcom,csiphy@ac67000 {
 			cell-index = <2>;
 			compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
+			cpas_intf = <&cpas>;
 			reg = <0 0xac67000 0 0x1000>;
 			reg-names = "csiphy";
 			reg-cam-base = <0 0x67000>;
@@ -603,6 +429,7 @@
 
 		cam_csiphy3: qcom,csiphy@ac68000 {
 			cell-index = <3>;
+			cpas_intf = <&cpas>;
 			compatible = "qcom,csiphy-v1.2.2", "qcom,csiphy";
 			reg = <0 0xac68000 0 0x1000>;
 			reg-names = "csiphy";
@@ -937,7 +764,7 @@
 	};
 
 	qcom,cam-icp {
-		status = "disable";
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-icp";
 		compat-hw-name = "qcom,a5",
 			"qcom,ipe0",
@@ -949,8 +776,8 @@
 	};
 
 	cam_a5: qcom,a5@ac00000 {
-		status = "disable";
 		cell-index = <0>;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-a5";
 		reg = <0 0xac00000 0 0x6000>,
 			<0 0xac10000 0 0x8000>,
@@ -985,8 +812,8 @@
 	};
 
 	cam_bps: qcom,bps {
-		status = "disable";
 		cell-index = <0>;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-bps";
 		reg = <0 0xac6f000 0 0x3000>;
 		reg-names = "bps_top";
@@ -1014,8 +841,8 @@
 	};
 
 	cam_ipe0: qcom,ipe0 {
-		status = "disable";
 		cell-index = <0>;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-ipe";
 		reg = <0 0xac87000 0 0x3000>;
 		reg-names = "ipe0_top";
@@ -1043,10 +870,10 @@
 	};
 
 	cam_jpeg_mgr: qcom,cam-jpeg {
-		status = "disable";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-jpeg";
 		compat-hw-name = "qcom,jpegenc",
 			"qcom,jpegdma";
@@ -1113,10 +940,10 @@
 	};
 
 	cam_lrme_mgr: qcom,cam-lrme {
-		status = "disable";
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		cpas_intf = <&cpas>;
 		compatible = "qcom,cam-lrme";
 		arch-compat = "lrme";
 

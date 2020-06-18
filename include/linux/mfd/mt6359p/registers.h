@@ -6,7 +6,10 @@
 #ifndef __MFD_MT6359P_REGISTERS_H__
 #define __MFD_MT6359P_REGISTERS_H__
 
+#define MT6359P_CHIP_VER 0x5930
+
 /* PMIC Registers */
+#define MT6359P_HWCID                         0x8
 #define MT6359P_SWCID                         0xa
 #define MT6359P_TOP_TRAP                      0x50
 #define MT6359P_MISC_TOP_INT_CON0             0x188

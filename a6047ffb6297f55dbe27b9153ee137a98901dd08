@@ -16,6 +16,24 @@
       "revId": "a6047ffb6297f55dbe27b9153ee137a98901dd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2358eb6c_e9766380",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-06-19T05:58:52Z",
+      "side": 1,
+      "message": "Hehe yeah, that was the intent - I have not sent the matching version yet, that\u0027s why it\u0027s missing. Thanks for reviewing nonetheless.",
+      "parentUuid": "f3eae058_239c3734",
+      "revId": "a6047ffb6297f55dbe27b9153ee137a98901dd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

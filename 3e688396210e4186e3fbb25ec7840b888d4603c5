@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03f599a_ee63cb46",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-19T23:59:13Z",
+      "side": 1,
+      "message": "I\u0027m not a reviewer on the original patches, so I will ask you to comment there -\n\nThis is just wrong. if you already have ret - goto a label (e.g. done:) and return ret.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "3e688396210e4186e3fbb25ec7840b888d4603c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e09136_624af78b",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-19T23:59:13Z",
+      "side": 1,
+      "message": "I\u0027m not a reviewer on the original patches, so I will ask you to comment there -\n\nsame here - ret \u003d pmc_usb_...; goto done:;",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 41
+      },
+      "revId": "3e688396210e4186e3fbb25ec7840b888d4603c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a2fc85_4cf565d8",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-19T23:59:13Z",
+      "side": 1,
+      "message": "I\u0027m not a reviewer on the original patches, so I will ask you to comment there -\n\nplease return ret.",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "3e688396210e4186e3fbb25ec7840b888d4603c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

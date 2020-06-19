@@ -16,6 +16,24 @@
       "revId": "4af292c1f953f1ed7a17964bdf7b848f700e9880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cefb3f2_4ec13957",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-06-19T04:05:25Z",
+      "side": 1,
+      "message": "Yeah, we should do this to avoid unnecessary churn in future changes.  The usual process people follow is:\n\n    $ make arm64_arcvm_defconfig # make edits\n    $ make savedefconfig\n    $ mv defconfig arch/arm64/configs/arm64_arcvm_defconfig\n  \nso if this is in a different place than where the tool would put it we would get some churn the next time someone edits the config.",
+      "parentUuid": "ef7c5411_e765f3f3",
+      "revId": "4af292c1f953f1ed7a17964bdf7b848f700e9880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

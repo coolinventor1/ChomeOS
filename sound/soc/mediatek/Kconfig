@@ -170,7 +170,7 @@ config SND_SOC_MT8192_MT6359_TS3A227E_RT1015
         select SND_SOC_MT6359
         select SND_SOC_RT1015
         select SND_SOC_BT_SCO
-        select SND_SOC_TS3A227E
+        select SND_SOC_RT5682
         help
           This adds ASoC driver for Mediatek MT8192 boards
           with the MT6359 TS3A227E RT1015 audio codec.

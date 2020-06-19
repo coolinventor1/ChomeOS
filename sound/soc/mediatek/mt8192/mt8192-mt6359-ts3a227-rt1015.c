@@ -17,8 +17,10 @@
 #include "../../codecs/mt6359.h"
 #include "../common/mtk-sp-spk-amp.h"
 #include "../common/mtk-afe-platform-driver.h"
-
+#include <sound/jack.h>
+#include <sound/rt5682.h>
 #include "../../codecs/rt1015.h"
+#include "../../codecs/rt5682.h"
 
 /*
  * if need additional control for the ext spk amp that is connected
@@ -146,12 +148,18 @@ static const struct snd_soc_dapm_widget mt6873_mt6359_widgets[] = {
 	SND_SOC_DAPM_SPK(EXT_SPK_AMP_W_NAME, mt6873_mt6359_spk_amp_event),
 	SND_SOC_DAPM_SPK("Left Spk", NULL),
 	SND_SOC_DAPM_SPK("Right Spk", NULL),
+	SND_SOC_DAPM_HP("Headphone Jack", NULL),
+	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 };
 
 static const struct snd_soc_dapm_route mt6873_mt6359_routes[] = {
 		/* speaker */
 	{ "Left Spk", NULL, "Left SPO" },
 	{ "Right Spk", NULL, "Right SPO" },
+		/* Headset */
+	{ "Headphone Jack", NULL, "HPOL" },
+	{ "Headphone Jack", NULL, "HPOR" },
+	{ "IN1P", NULL, "Headset Mic" },
 #if 0
 	{EXT_SPK_AMP_W_NAME, NULL, "LINEOUT L"},
 	{EXT_SPK_AMP_W_NAME, NULL, "Headphone L Ext Spk Amp"},
@@ -171,6 +179,8 @@ static const struct snd_kcontrol_new mt6873_mt6359_controls[] = {
 		     ext_spk_mode_get, ext_spk_mode_set),
 	SOC_DAPM_PIN_SWITCH("Left Spk"),
 	SOC_DAPM_PIN_SWITCH("Right Spk"),
+	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
+	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 };
 
 /*
@@ -189,20 +199,49 @@ static int mt6873_mt6359_i2s_hw_params(struct snd_pcm_substream *substream,
 	int ret, i;
 
 	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-		ret = snd_soc_dai_set_pll(codec_dai, 0, RT1015_PLL_S_BCLK,
-				params_rate(params) * 50,
-				params_rate(params) * 256);
-		if (ret < 0) {
-			dev_err(card->dev, "failed to set pll\n");
-			return ret;
+		if((!strcmp(codec_dai->component->name, "rt1015.1-0028"))
+			|| (!strcmp(codec_dai->component->name, "rt1015.1-0029")))
+		{
+			ret = snd_soc_dai_set_bclk_ratio(codec_dai, 32);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set bclk ratio\n");
+				return ret;
+			}
+
+			ret = snd_soc_dai_set_pll(codec_dai, 0, RT1015_PLL_S_BCLK,
+					params_rate(params) * 32,
+					params_rate(params) * 256);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set pll\n");
+				return ret;
+			}
+			/* Configure sysclk for codec */
+			ret = snd_soc_dai_set_sysclk(codec_dai, RT1015_SCLK_S_PLL,
+					params_rate(params) * 256,
+					SND_SOC_CLOCK_IN);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set sysclk\n");
+				return ret;
+			}
 		}
-		/* Configure sysclk for codec */
-		ret = snd_soc_dai_set_sysclk(codec_dai, RT1015_SCLK_S_PLL,
-				params_rate(params) * 256,
-				SND_SOC_CLOCK_IN);
-		if (ret < 0) {
-			dev_err(card->dev, "failed to set sysclk\n");
-			return ret;
+
+		if(!strcmp(codec_dai->component->name, "rt5682.1-001a"))
+		{
+			ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL1, RT5682_PLL1_S_BCLK1,
+					params_rate(params) * 50,
+					params_rate(params) * 512);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set pll\n");
+				return ret;
+			}
+			/* Configure sysclk for codec */
+			ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL1,
+					params_rate(params) * 512,
+					SND_SOC_CLOCK_IN);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set sysclk\n");
+				return ret;
+			}
 		}
 	}
 
@@ -379,6 +418,43 @@ static int mt6873_mt6359_init(struct snd_soc_pcm_runtime *rtd)
 	snd_soc_dapm_disable_pin(dapm, EXT_SPK_AMP_W_NAME);
 	return 0;
 }
+
+static int mt6873_rt5682_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_component *component =
+		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+	struct mt6873_afe_private *afe_priv = afe->platform_priv;
+	struct snd_soc_jack *jack;
+	int ret;
+
+	ret = snd_soc_card_jack_new(rtd->card, "Headset Jack",
+				    SND_JACK_HEADSET | SND_JACK_BTN_0 |
+				    SND_JACK_BTN_1 | SND_JACK_BTN_2 |
+				    SND_JACK_BTN_3,
+				    &afe_priv->headset_jack, NULL, 0);
+	if (ret) {
+		dev_err(rtd->dev, "Headset Jack creation failed: %d\n", ret);
+		return ret;
+	}
+
+	jack = &afe_priv->headset_jack;
+
+	for_each_card_components(rtd->card, component) {
+		if (!strcmp(component->name, "rt5682.1-001a")) {
+			ret = snd_soc_component_set_jack(component, jack, NULL);
+			break;
+		}
+	}
+
+	if (ret) {
+		dev_err(rtd->dev, "Headset Jack call-back failed: %d\n", ret);
+		return ret;
+	}
+
+	return ret;
+};
+
 static int mt6873_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 				      struct snd_pcm_hw_params *params)
 {
@@ -570,12 +646,13 @@ SND_SOC_DAILINK_DEFS(i2s3,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2S3")),
 	DAILINK_COMP_ARRAY(
 	/* Left */	COMP_CODEC("rt1015.1-0028", "rt1015-aif"),
-	/* For Right */	COMP_CODEC("rt1015.1-0029", "rt1015-aif")),
+	/* For Right */	COMP_CODEC("rt1015.1-0029", "rt1015-aif"),
+	COMP_CODEC("rt5682.1-001a", "rt5682-aif1")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(i2s0,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2S0")),
-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+	DAILINK_COMP_ARRAY(COMP_CODEC("rt5682.1-001a", "rt5682-aif1")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(i2s1,
@@ -1090,8 +1167,10 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
+		.init = mt6873_rt5682_init,
 		.be_hw_params_fixup = mt6873_i2s_hw_params_fixup,
 		SND_SOC_DAILINK_REG(i2s0),
+		.ops = &mt6873_mt6359_i2s_ops,
 	},
 	{
 		.name = "I2S1",

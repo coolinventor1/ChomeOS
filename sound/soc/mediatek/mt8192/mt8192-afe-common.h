@@ -237,6 +237,8 @@ struct mt6873_afe_private {
 	int speech_md_headversion;
 	int speech_md_version;
 	int speech_cust_param_init;
+
+	struct snd_soc_jack headset_jack;
 };
 
 int mt6873_dai_adda_register(struct mtk_base_afe *afe);

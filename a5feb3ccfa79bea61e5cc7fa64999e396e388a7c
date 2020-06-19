@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c0f9dea_5d61e601",
+        "filename": "drivers/soundwire/intel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-06-19T23:22:11Z",
+      "side": 1,
+      "message": "this should be set runtime PM ops as this doesn\u0027t use CONFIG_PM it uses CONFIG_PM_SLEEP",
+      "range": {
+        "startLine": 1459,
+        "startChar": 1,
+        "endLine": 1459,
+        "endChar": 24
+      },
+      "revId": "a5feb3ccfa79bea61e5cc7fa64999e396e388a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

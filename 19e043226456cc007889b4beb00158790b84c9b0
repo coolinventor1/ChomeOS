@@ -22,6 +22,29 @@
       "revId": "19e043226456cc007889b4beb00158790b84c9b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2499b8ab_746d10de",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-06-19T17:08:08Z",
+      "side": 1,
+      "message": "Lets add some delay here (1ms or so) as from my i2c sniff sessions it seems that 5 retry were needed if done consecutively one after another. This is dangerously close to limit and giving more time between retries should give Touchpad FW enough time to wakeup (in the scenario we suspecting).",
+      "range": {
+        "startLine": 1094,
+        "startChar": 29,
+        "endLine": 1094,
+        "endChar": 37
+      },
+      "revId": "19e043226456cc007889b4beb00158790b84c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

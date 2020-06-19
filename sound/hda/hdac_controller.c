@@ -235,10 +235,29 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
 {
 	unsigned long timeout;
 	unsigned long loopcounter;
+	u32 status;
 
 	timeout = jiffies + msecs_to_jiffies(1000);
 
 	for (loopcounter = 0;; loopcounter++) {
+		if (time_after(jiffies, timeout)) {
+			/* workaround for missing RIRB interrupt */
+			spin_lock_irq(&bus->reg_lock);
+			status = snd_hdac_chip_readb(bus, RIRBSTS);
+			if (status & RIRB_INT_RESPONSE) {
+				snd_hdac_chip_writeb(bus, RIRBSTS,
+						     RIRB_INT_RESPONSE);
+
+				dev_dbg(bus->dev, "%s: workaround for missing RIRB interrupt",
+					__func__);
+				snd_hdac_bus_update_rirb(bus);
+			} else {
+				/* timeout */
+				spin_unlock_irq(&bus->reg_lock);
+				break;
+			}
+			spin_unlock_irq(&bus->reg_lock);
+		}
 		spin_lock_irq(&bus->reg_lock);
 		if (!bus->rirb.cmds[addr]) {
 			if (res)
@@ -247,8 +266,6 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
 			return 0;
 		}
 		spin_unlock_irq(&bus->reg_lock);
-		if (time_after(jiffies, timeout))
-			break;
 		if (loopcounter > 3000)
 			msleep(2); /* temporary workaround */
 		else {

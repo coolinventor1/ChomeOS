@@ -6293,6 +6293,7 @@ static void rtl_task(struct work_struct *work)
 	struct rtl8169_private *tp =
 		container_of(work, struct rtl8169_private, wk.work);
 
+	rtnl_lock();
 	rtl_lock_work(tp);
 
 	if (!netif_running(tp->dev) ||
@@ -6305,6 +6306,7 @@ static void rtl_task(struct work_struct *work)
 	}
 out_unlock:
 	rtl_unlock_work(tp);
+	rtnl_unlock();
 }
 
 static int rtl8169_poll(struct napi_struct *napi, int budget)
@@ -6588,9 +6590,11 @@ static int __maybe_unused rtl8169_suspend(struct device *device)
 	struct net_device *dev = dev_get_drvdata(device);
 	struct rtl8169_private *tp = netdev_priv(dev);
 
+	rtnl_lock();
 	rtl8169_net_suspend(dev);
 	if (!device_may_wakeup(tp_to_dev(tp)))
 		clk_disable_unprepare(tp->clk);
+	rtnl_unlock();
 
 	return 0;
 }
@@ -6616,11 +6620,13 @@ static int rtl8169_runtime_suspend(struct device *device)
 		return 0;
 	}
 
+	rtnl_lock();
 	rtl_lock_work(tp);
 	__rtl8169_set_wol(tp, WAKE_ANY);
 	rtl_unlock_work(tp);
 
 	rtl8169_net_suspend(dev);
+	rtnl_unlock();
 
 	/* Update counters before going runtime suspend */
 	rtl8169_update_counters(tp);
@@ -6680,7 +6686,9 @@ static void rtl_shutdown(struct pci_dev *pdev)
 	struct net_device *dev = pci_get_drvdata(pdev);
 	struct rtl8169_private *tp = netdev_priv(dev);
 
+	rtnl_lock();
 	rtl8169_net_suspend(dev);
+	rtnl_unlock();
 
 	/* Restore original MAC address */
 	rtl_rar_set(tp, dev->perm_addr);

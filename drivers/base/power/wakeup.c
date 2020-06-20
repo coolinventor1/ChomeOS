@@ -11,6 +11,7 @@
 #include <linux/sched/signal.h>
 #include <linux/capability.h>
 #include <linux/export.h>
+#include <linux/kobject.h>
 #include <linux/suspend.h>
 #include <linux/seq_file.h>
 #include <linux/debugfs.h>
@@ -426,18 +427,26 @@ EXPORT_SYMBOL_GPL(device_wakeup_disable);
  */
 void device_set_wakeup_capable(struct device *dev, bool capable)
 {
+	int ret = 0;
+
 	if (!!dev->power.can_wakeup == !!capable)
 		return;
 
 	dev->power.can_wakeup = capable;
 	if (device_is_registered(dev) && !list_empty(&dev->power.entry)) {
 		if (capable) {
-			int ret = wakeup_sysfs_add(dev);
+			ret = wakeup_sysfs_add(dev);
 
 			if (ret)
 				dev_info(dev, "Wakeup sysfs attributes not added\n");
 		} else {
 			wakeup_sysfs_remove(dev);
+		}
+
+		if (!ret) {
+			ret = kobject_uevent(&dev->kobj, KOBJ_CHANGE);
+			if (ret)
+				dev_err(dev, "No uevent emitted, err %d", ret);
 		}
 	}
 }

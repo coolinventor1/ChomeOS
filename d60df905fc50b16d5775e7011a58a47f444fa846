@@ -22,6 +22,30 @@
       "revId": "d60df905fc50b16d5775e7011a58a47f444fa846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983ca334_c3c1cfd8",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-22T23:17:07Z",
+      "side": 1,
+      "message": "Just wakeup_sysfs_add or also wakeup_sysfs_remove?\n\nIf someone is using the attribute to keep track of whether something is wake capable, you might want to trigger a change uevent on both.",
+      "parentUuid": "46dd4574_64f7cf6b",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 3
+      },
+      "revId": "d60df905fc50b16d5775e7011a58a47f444fa846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

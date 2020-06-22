@@ -7042,6 +7042,8 @@ static int remove_advertising(struct sock *sk, struct hci_dev *hdev,
 
 	if (list_empty(&hdev->adv_instances))
 		__hci_req_disable_advertising(&req);
+	else if (ext_adv_capable(hdev))
+		__hci_req_disable_ext_advertising(&req, cp->instance);
 
 	/* If no HCI commands have been collected so far or the HCI_ADVERTISING
 	 * flag is set or the device isn't powered then we have no HCI

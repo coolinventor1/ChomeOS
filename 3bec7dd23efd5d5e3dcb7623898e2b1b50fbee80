@@ -22,6 +22,30 @@
       "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2746897_45b51780",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-06-22T21:54:19Z",
+      "side": 1,
+      "message": "Well, the HCI_OP_LE_SET_EXT_ADV_ENABLE hci call allows more than one instance to be enabled or disabled at a time, but all of our current usages of both enable and disable do so one instance at a time. In other words, all calls to HCI_OP_LE_SET_EXT_ADV_ENABLE correspond 1:1 with an add_advertising or remove_advertising.",
+      "parentUuid": "db18289f_e9da9695",
+      "range": {
+        "startLine": 1941,
+        "startChar": 19,
+        "endLine": 1941,
+        "endChar": 29
+      },
+      "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

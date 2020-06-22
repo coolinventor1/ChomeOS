@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6ccffff_7454faef",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-22T00:24:20Z",
+      "side": 1,
+      "message": "trace_printk should not be used in production code.\n\n(I\u0027ll prepare a patch)",
+      "revId": "1727d28632e4f124f314bc19ad4f40ec183fe60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

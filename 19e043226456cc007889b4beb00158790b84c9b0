@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "102683eb_1b31aa39",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1391663
+      },
+      "writtenOn": "2020-06-22T09:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ee21ca_b69b2e7a",
+      "range": {
+        "startLine": 1091,
+        "startChar": 1,
+        "endLine": 1091,
+        "endChar": 35
+      },
+      "revId": "19e043226456cc007889b4beb00158790b84c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2499b8ab_746d10de",
         "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "19e043226456cc007889b4beb00158790b84c9b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85579951_d8526196",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1391663
+      },
+      "writtenOn": "2020-06-22T09:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2499b8ab_746d10de",
+      "range": {
+        "startLine": 1094,
+        "startChar": 29,
+        "endLine": 1094,
+        "endChar": 37
+      },
+      "revId": "19e043226456cc007889b4beb00158790b84c9b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

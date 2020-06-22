@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46dd4574_64f7cf6b",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-06-22T22:59:22Z",
+      "side": 1,
+      "message": "Can this go into wakeup_sysfs_add() instead?",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 3
+      },
+      "revId": "d60df905fc50b16d5775e7011a58a47f444fa846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

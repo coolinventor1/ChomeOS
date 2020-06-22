@@ -16,6 +16,24 @@
       "revId": "1727d28632e4f124f314bc19ad4f40ec183fe60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2e8b18_dcd935c5",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-22T19:39:27Z",
+      "side": 1,
+      "message": "oops,  good catch",
+      "parentUuid": "d6ccffff_7454faef",
+      "revId": "1727d28632e4f124f314bc19ad4f40ec183fe60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

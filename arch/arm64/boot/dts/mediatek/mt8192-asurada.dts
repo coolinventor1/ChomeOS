@@ -839,3 +839,7 @@
 		enable-gpios = <&pio 131 GPIO_ACTIVE_HIGH>;
 	};
 };
+
+&afe {
+	i2s0-share = "I2S3";
+};

@@ -202,11 +202,13 @@ static int mt6873_mt6359_i2s_hw_params(struct snd_pcm_substream *substream,
 		if((!strcmp(codec_dai->component->name, "rt1015.1-0028"))
 			|| (!strcmp(codec_dai->component->name, "rt1015.1-0029")))
 		{
+#if 0
 			ret = snd_soc_dai_set_bclk_ratio(codec_dai, 32);
 			if (ret < 0) {
 				dev_err(card->dev, "failed to set bclk ratio\n");
 				return ret;
 			}
+#endif
 
 			ret = snd_soc_dai_set_pll(codec_dai, 0, RT1015_PLL_S_BCLK,
 					params_rate(params) * 32,
@@ -228,7 +230,7 @@ static int mt6873_mt6359_i2s_hw_params(struct snd_pcm_substream *substream,
 		if(!strcmp(codec_dai->component->name, "rt5682.1-001a"))
 		{
 			ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL1, RT5682_PLL1_S_BCLK1,
-					params_rate(params) * 50,
+					params_rate(params) * 32,
 					params_rate(params) * 512);
 			if (ret < 0) {
 				dev_err(card->dev, "failed to set pll\n");

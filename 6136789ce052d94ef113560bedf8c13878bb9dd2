@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d95f97d5_91747e62",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2020-06-22T18:44:31Z",
+      "side": 1,
+      "message": "missing a new line above from the upstream patch",
+      "revId": "6136789ce052d94ef113560bedf8c13878bb9dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

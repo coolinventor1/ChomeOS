@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33c7fbf4_70847a10",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-06-22T14:13:15Z",
+      "side": 1,
+      "message": "This will be executed even there was no error. This is unnecessary delay in this case.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 0,
+        "endLine": 1099,
+        "endChar": 26
+      },
+      "revId": "1a9cd6c9a2878b61b2b2c105fac39a9691b673d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

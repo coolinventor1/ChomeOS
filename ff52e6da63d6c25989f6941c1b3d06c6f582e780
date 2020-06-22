@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bf7d756_f3f7607b",
+        "filename": "include/linux/mfd/mt6359p/registers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-22T13:19:07Z",
+      "side": 1,
+      "message": "I think it makes more sense to add this file here (and decouple from CL:2158222).",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

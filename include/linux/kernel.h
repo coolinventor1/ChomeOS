@@ -713,13 +713,23 @@ do {									\
  * let gcc optimize the rest.
  */
 
+#ifdef CONFIG_TRACING_ALLOW_PRINTK
+#define trace_printk_allowed()
+#else
+#define trace_printk_allowed() \
+	"trace_printk called, please enable CONFIG_TRACING_ALLOW_PRINTK." / 0
+#endif
+
 #define trace_printk(fmt, ...)				\
 do {							\
 	char _______STR[] = __stringify((__VA_ARGS__));	\
+							\
+	trace_printk_allowed();				\
+							\
 	if (sizeof(_______STR) > 3)			\
 		do_trace_printk(fmt, ##__VA_ARGS__);	\
 	else						\
-		trace_puts(fmt);			\
+		do_trace_puts(fmt);			\
 } while (0)
 
 #define do_trace_printk(fmt, args...)					\
@@ -768,6 +778,11 @@ int __trace_printk(unsigned long ip, const char *fmt, ...);
  */
 
 #define trace_puts(str) ({						\
+	trace_printk_allowed();						\
+	do_trace_puts(str);						\
+})
+
+#define do_trace_puts(str) ({						\
 	static const char *trace_printk_fmt __used			\
 		__attribute__((section("__trace_printk_fmt"))) =	\
 		__builtin_constant_p(str) ? str : NULL;			\
@@ -789,6 +804,7 @@ extern void trace_dump_stack(int skip);
  */
 #define ftrace_vprintk(fmt, vargs)					\
 do {									\
+	trace_printk_allowed();						\
 	if (__builtin_constant_p(fmt)) {				\
 		static const char *trace_printk_fmt __used		\
 		  __attribute__((section("__trace_printk_fmt"))) =	\
@@ -817,14 +833,19 @@ static inline int tracing_is_on(void) { return 0; }
 static inline void tracing_snapshot(void) { }
 static inline void tracing_snapshot_alloc(void) { }
 
+#define trace_printk_allowed() \
+	"trace_printk called, please enable CONFIG_TRACING." / 0
+
 static inline __printf(1, 2)
 int trace_printk(const char *fmt, ...)
 {
+	trace_printk_allowed();
 	return 0;
 }
 static __printf(1, 0) inline int
 ftrace_vprintk(const char *fmt, va_list ap)
 {
+	trace_printk_allowed();
 	return 0;
 }
 static inline void ftrace_dump(enum ftrace_dump_mode oops_dump_mode) { }

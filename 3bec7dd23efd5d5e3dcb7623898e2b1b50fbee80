@@ -46,6 +46,29 @@
       "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fa69ed_3e5b9d3d",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-06-23T02:47:48Z",
+      "side": 1,
+      "message": "Do we need to check if the instance number has a corresponding adv?",
+      "range": {
+        "startLine": 1944,
+        "startChar": 19,
+        "endLine": 1944,
+        "endChar": 27
+      },
+      "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

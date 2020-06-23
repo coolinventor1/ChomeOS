@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a257cc3_86f947cf",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "u32 idx[2];",
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8205576e_d6d9585b",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "Need validation that size \u003c ARRAY_SIZE(idx)? (or length \u003c sizeof(idx))\n\nCan size \u003d\u003d 0?\n\nAnd maybe you can do size \u003d length / sizeof(idx[0]);",
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba87ce75_3543f69d",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "I\u0027d write `failed with %d`",
+      "range": {
+        "startLine": 1020,
+        "startChar": 53,
+        "endLine": 1020,
+        "endChar": 59
+      },
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276fda5e_51ecdfb3",
+        "filename": "drivers/of/address.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "Would a for loop be better here?\n\nfor (i \u003d 0; i \u003c size; i++) {\n    ret \u003d of_reserved_mem_device_init_by_idx(dev, dev-\u003eof_node, idx[i]);\n    if (ret) {\n\tdev_err(dev, \"of_reserved_mem_device_init_by_idx(%d) failed with %d\\n\", i, ret);\n        return ret;\n    }\n}\n\nreturn 0;\n\nWDYT?",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1021,
+        "endChar": 8
+      },
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39e9662_4ece863c",
+        "filename": "drivers/of/device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "you don\u0027t need to print a second error here, as long as of_dma_set_bounce_buffer always does.\n\nTo fix the issue below in one go, you can just:\n\nif (!iommu)\n    return of_dma_set_bounce_buffer(dev);\n\nreturn 0;",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 58
+      },
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7803fb_99f4aa10",
+        "filename": "drivers/of/device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "this looks wrong, like a non-zero ret above may not actually be a fatal error.",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 11
+      },
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe5c5d0_105bc23b",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "Err includes should be at the top of the file right?",
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc567149_39d510eb",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T13:56:20Z",
+      "side": 1,
+      "message": "nit: blank line before return.",
+      "revId": "de4f739d0eea9f576533c391c5aa4fe9c7f32fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

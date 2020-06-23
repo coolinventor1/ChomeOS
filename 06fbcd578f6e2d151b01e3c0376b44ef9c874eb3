@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "776e109a_c6ee32b1",
+        "filename": "kernel/dma/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "I\u0027ll put the help text in a doc for review.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "06fbcd578f6e2d151b01e3c0376b44ef9c874eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

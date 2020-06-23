@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e88c4e7f_b96e0122",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f616d38_14fc1067",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5343b51_8f2fe635",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7342680_e0dfea78",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5343b51_8f2fe635",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "37e9100d_4683638a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ea1a79_79616373",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bb3af86_a74937c0",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-05-25T15:11:25Z",
       "side": 1,
       "message": "nit: Does this simple operation deserve its own function?",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ecfede6_1215284c",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "I put it as a function because I\u0027d like to avoid the direct modification to the struct dma_bounced_mem from functions in dma_map_ops. WDYT?",
+      "parentUuid": "0bb3af86_a74937c0",
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "0b3302c8_f43b0680",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef95ded3_b0b073d2",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e20ae4f6_47eb61da",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -136,6 +226,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8a83cd_c4739b62",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20ae4f6_47eb61da",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "06ea1e8f_6826b656",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210839be_c84caed4",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb3f322_90484461",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -170,6 +296,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b79db94_fc7852c1",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb3f322_90484461",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "3c63a25b_f36d5e95",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11180b7c_ba656155",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46076c52_2bf2fcb8",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -213,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "3f656388_14964e61",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46076c52_2bf2fcb8",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd181491_54ed9da2",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -227,6 +413,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1032c906_5481df1a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd181491_54ed9da2",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -294,6 +498,24 @@
     },
     {
       "key": {
+        "uuid": "d1b44e1b_3f77919f",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a69fcb3_581db8cd",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d67fb827_654e7d47",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -308,6 +530,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40aa1d8f_e59a8f9c",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67fb827_654e7d47",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -328,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "56ef515a_dd68a86f",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b2a95e_6ce3f1ab",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e054d21_37dc7622",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2
@@ -342,6 +600,24 @@
       "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7307ae2_3f904268",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e054d21_37dc7622",
+      "revId": "1ada4ff96eb5b30b911fc44fcf533e7c08c50650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

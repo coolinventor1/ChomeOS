@@ -22,6 +22,23 @@
       "revId": "06fbcd578f6e2d151b01e3c0376b44ef9c874eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbc26a0_b5b0ded8",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:45:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I put the right license here.\nAlso, I saw some files have the \"Copyright (C)\". Do we need it?",
+      "revId": "06fbcd578f6e2d151b01e3c0376b44ef9c874eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

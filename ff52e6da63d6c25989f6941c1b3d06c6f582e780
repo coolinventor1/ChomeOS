@@ -2,6 +2,161 @@
   "comments": [
     {
       "key": {
+        "uuid": "08d6f904_acf8a3a5",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "Align all \"\\\" as what MT6359_*() do.",
+      "range": {
+        "startLine": 157,
+        "startChar": 60,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2838d9a_b706495b",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "The only difference between MT6359P_ID_##_name is the macro name, did you mean to say \"MT6359P_ID_##_name\" below? And the code can be reused like below if that\u0027s the case:\n\n  Redefine MT6359_BUCK(args...) as ADD_BUCK(_id, args...) [_id] \u003d {...}\n\n  #define MT6369_BUCK(args...) ADD_BUCK(MT6359_ID_##_name, args...)\n  #define MT6369P_BUCK(args...) ADD_BUCK(MT6359P_ID_##_name, args...)",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 20
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b751600_1b42d8a2",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 530,
+        "startChar": 5,
+        "endLine": 530,
+        "endChar": 18
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af464051_e7156762",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 533,
+        "startChar": 17,
+        "endLine": 533,
+        "endChar": 21
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e4b7f0_279f47e7",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 533,
+        "endChar": 13
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5cadac_60adced6",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "struct mt6359_regulator_info *info \u003d rdev_get_drvdata(rdev); \nand replace rdev-\u003edesc with info?\n(not sure if needed, but this keeps the style consistent across the file)",
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7d5215_70f88eb5",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-06-23T08:14:50Z",
+      "side": 1,
+      "message": "return -EINVAL;",
+      "range": {
+        "startLine": 558,
+        "startChar": 2,
+        "endLine": 558,
+        "endChar": 8
+      },
+      "revId": "ff52e6da63d6c25989f6941c1b3d06c6f582e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bf7d756_f3f7607b",
         "filename": "include/linux/mfd/mt6359p/registers.h",
         "patchSetId": 2

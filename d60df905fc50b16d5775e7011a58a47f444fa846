@@ -46,6 +46,30 @@
       "revId": "d60df905fc50b16d5775e7011a58a47f444fa846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed220d3_dc582a45",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-06-23T01:19:11Z",
+      "side": 1,
+      "message": "Sure into both then.",
+      "parentUuid": "983ca334_c3c1cfd8",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 3
+      },
+      "revId": "d60df905fc50b16d5775e7011a58a47f444fa846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

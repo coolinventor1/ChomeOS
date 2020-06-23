@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "e24c10ee_6183dae5",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-23T12:49:57Z",
+      "side": 1,
+      "message": "Let\u0027s leave it for upstream discussions, but then, if the DT has both a bounced pool and an IOMMU, it could be a firmware bug and we might want to at least print a warning.",
+      "parentUuid": "735ee6cc_dc18606a",
+      "revId": "872ce31612e81c3f542fdbffbaa4cde2a8b2f774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46d9ea6f_76b2f1cd",
         "filename": "kernel/dma/bounced.c",
         "patchSetId": 2

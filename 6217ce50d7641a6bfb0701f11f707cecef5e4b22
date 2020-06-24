@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1638625e_d4f2a48c",
+        "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-06-24T21:28:24Z",
+      "side": 1,
+      "message": "I would be tempted to use true/false as newer drivers do, but that\u0027s not universal:\n\u0027grep -r \"device_init_wakeup(\" drivers/ | sed \u0027s/.*, //\u0027 | grep \u0027;\u0027 | sort | uniq -c | sort -n\u0027\n...\n     30 0);\n     51 false);\n     71 true);\n    105 1);",
+      "revId": "6217ce50d7641a6bfb0701f11f707cecef5e4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583ef478_97421ae9",
+        "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-06-24T21:28:24Z",
+      "side": 1,
+      "message": "you can fix the wakeup error after reload by adding\ndevice_init_wakeup(\u0026pdev-\u003edev, 0); in the remove entry point.",
+      "revId": "6217ce50d7641a6bfb0701f11f707cecef5e4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

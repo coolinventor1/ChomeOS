@@ -36,6 +36,14 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	sound: sound {
+		compatible = "mediatek,mt6873-mt6359-sound";
+		/* mediatek,audio-codec = <&mt6359codec>; */
+		mediatek,platform = <&afe>;
+		mtk_spk_i2s_out = <3>;
+		mtk_spk_i2s_in = <0>;
+		/* mtk_spk_i2s_mck = <3>; */
+	};
 	mmc_fixed_3v3: regulator@0 {
 	        compatible = "regulator-fixed";
 	        regulator-name = "mmc_power";
@@ -682,7 +690,44 @@
 	status = "okay";
 	clock-frequency = <100000>;
 
-	/* TODO: Add audio components */
+	rt5682@1a {
+		compatible = "realtek,rt5682i";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+/*
+		realtek,ldo1-en-gpios =
+			<&gpio TEGRA_GPIO(R, 2) GPIO_ACTIVE_HIGH>;
+		realtek,dmic1-data-pin = <1>;
+		realtek,dmic1-clk-pin = <1>;
+		realtek,jd-src = <1>;
+		realtek,btndet-delay = <16>;
+
+		#clock-cells = <1>;
+		clock-output-names = "rt5682-dai-wclk", "rt5682-dai-bclk";
+
+		clocks = <&osc>;
+		clock-names = "mclk";
+*/
+	};
+
+	rt1015@28 {
+		compatible = "realtek,rt1015";
+		reg = <0x28>;
+	};
+
+	rt1015@29 {
+		compatible = "realtek,rt1015";
+		reg = <0x29>;
+	};
+
+	ts3a227e@3b {
+		compatible = "ti,ts3a227e";
+		reg = <0x3b>;
+		interrupt-parent = <&pio>;
+		interrupts = <20 IRQ_TYPE_LEVEL_LOW>;
+		status = "disabled";
+	};
 };
 
 &i2c2 {
@@ -948,4 +993,8 @@
 
 		enable-gpios = <&pio 131 GPIO_ACTIVE_HIGH>;
 	};
+};
+
+&afe {
+	i2s0-share = "I2S3";
 };

@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b876c5e_bace3a37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be platform/chrome?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d9719f_9f65b2cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "This looks incomplete?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1913b6d7_81c48149",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Is this required?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d46263_5dd5b557",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "This is already defined in cros_ec_proto.h. Why is this required here again?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e653f785_80014a10",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Just curious - how was this calculated? Does this change based on baudrate? or any other factors?",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee580274_5dc14561",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Both these functions do not exist.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e04cff46_44f68739",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "nit: This probably fits on the previous line?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23352109_3445d7eb",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Does not exist.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667916e4_01cb856a",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "nit: attached",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1ed3c0_d45d981f",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "and ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 57,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6eef350_605a9521",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Should there be a check:\nif (ec_uart-\u003eresponse.exp_len \u003e ec_uart-\u003eresponse.max_size) {\n    // indicate rx done since the response buffer cannot hold all data?\n}",
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2d60c1_71918891",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be done only if ec_uart-\u003eresponse.exp_len is zero?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c79807a_6c0056bb",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "\u003e\u003d?",
+      "range": {
+        "startLine": 110,
+        "startChar": 29,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a781d15a_eb53284a",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Just checking `ret \u003c len` should cover both cases, right?",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 25
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e10d049_4be85d39",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Why is flush required in failed write case?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d4239c_d5a80221",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Is the hope that next time there won\u0027t be a problem with serdev_device_write_buf?",
+      "range": {
+        "startLine": 157,
+        "startChar": 9,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8dbcaa7_f5f24ddc",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Are there specific conditions under which cros_ec should retry? My understanding is that this is useful when the EC is busy and indicates as such to the host(i.e. cros_ec_check_result below says to retry). Do we typically retry for all errors?",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba30dd1_292d3d88",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "In case of failures, I believe you will have to call devm_kfree() for above allocated objects?",
+      "range": {
+        "startLine": 307,
+        "startChar": 9,
+        "endLine": 307,
+        "endChar": 12
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f1207f0_c6d95393",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "This definition is provided under #if CONFIG_ACPI. You will need a guard around this or add an empty function in !CONFIG_ACPI case.\n\nI think for upstream you might need to also provide bindings for non-ACPI i.e. device-tree case as well. I see most serdev drivers using \"current-speed\" to determine baud rate. Similar bindings might be required for flowcontrol and irq.",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 30
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

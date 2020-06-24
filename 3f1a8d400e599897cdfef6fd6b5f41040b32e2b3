@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d42e380c_a7a77355",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "What does that mean?",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b96885b_0aa79e84",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "This is a coreboot specific implementation. Looking at the examples above, you are going to need a kernel devicetree specific binding example.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f2dcf8_aaf695cb",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Is this really required? Basically the xfer thread needs to just wait until either:\na) Timeout occurs or\nb) It is signalled by cros_ec_uart_rx_bytes()\n\nThe `received` condition is set always along with the signalling. So, it seems redundant. Probably better to use:\nprepare_to_wait()\nschedule_timeout()\nfinish_wait()",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50dd316_0943fbbe",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Probably add a helper function for this:\ncros_ec_uart_mark_rx_done(int error)\n{\n}",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6388558_8ad86f2a",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "Check for return value 0 indicating timeout?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22c9052_6c87dd77",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-24T06:24:39Z",
+      "side": 1,
+      "message": "r?",
+      "range": {
+        "startLine": 189,
+        "startChar": 30,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

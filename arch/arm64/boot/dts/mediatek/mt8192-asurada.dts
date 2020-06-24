@@ -480,53 +480,86 @@
 	};
 
 	i2c0_pins: i2c0 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO204__FUNC_SCL0>,
 				 <PINMUX_GPIO205__FUNC_SDA0>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
 	i2c1_pins: i2c1 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO118__FUNC_SCL1>,
 				 <PINMUX_GPIO119__FUNC_SDA1>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
 	i2c2_pins: i2c2 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO141__FUNC_SCL2>,
 				 <PINMUX_GPIO142__FUNC_SDA2>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
 	i2c3_pins: i2c3 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO160__FUNC_SCL3>,
 				 <PINMUX_GPIO161__FUNC_SDA3>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
+		};
+	};
+
+	i2c4_pins: i2c4 {
+		pins_i2c{
+			pinmux = <PINMUX_GPIO139__FUNC_SCL4>,
+				 <PINMUX_GPIO140__FUNC_SDA4>;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
+		};
+	};
+
+	i2c5_pins: i2c5 {
+		pins_i2c{
+			pinmux = <PINMUX_GPIO202__FUNC_SCL5>,
+				 <PINMUX_GPIO203__FUNC_SDA5>;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
 	i2c6_pins: i2c6 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO200__FUNC_SCL6>,
 				 <PINMUX_GPIO201__FUNC_SDA6>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
 	i2c7_pins: i2c7 {
-		pins_bus {
+		pins_i2c {
 			pinmux = <PINMUX_GPIO124__FUNC_SCL7>,
 				 <PINMUX_GPIO125__FUNC_SDA7>;
-			bias-pull-up;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
 		};
 	};
 
+	i2c8_pins: i2c8{
+		pins_i2c{
+			pinmux = <PINMUX_GPIO122__FUNC_SCL8>,
+				 <PINMUX_GPIO123__FUNC_SDA8>;
+			mediatek,pull-up-adv = <3>;
+			mediatek,drive-strength-adv = <11>;
+		};
+	};
+	
 	pp1000_mipibrdg_en: pp1000-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO129__FUNC_GPIO129>;
@@ -760,6 +793,13 @@
 	clock-frequency = <100000>;
 
 	/* TODO: Add ANX7625 external DP bridge. */
+};
+
+&i2c8 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c8_pins>;
+	status = "okay";
+	clock-frequency = <100000>;
 };
 
 &nor_flash {

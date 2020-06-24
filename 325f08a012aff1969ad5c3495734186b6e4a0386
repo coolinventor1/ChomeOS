@@ -142,6 +142,30 @@
       "revId": "325f08a012aff1969ad5c3495734186b6e4a0386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ffe94b_c4c02632",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-24T22:30:09Z",
+      "side": 1,
+      "message": "If it makes you happy, we can land https://crrev.com/c/2265314 after this.  I think checkpatch may not yell about \"//\" anymore these days...",
+      "parentUuid": "a11cb3fa_cccb4784",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "325f08a012aff1969ad5c3495734186b6e4a0386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

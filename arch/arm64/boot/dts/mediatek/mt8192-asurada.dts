@@ -461,6 +461,29 @@
 		};
 	};
 
+	nor_gpio1_pins: nor {
+		pins1 {
+			pinmux = <PINMUX_GPIO24__FUNC_SPINOR_CS>,
+				 <PINMUX_GPIO28__FUNC_SPINOR_IO1>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_4mA>;
+			bias-pull-up;
+		};
+
+		pins2 {
+			pinmux = <PINMUX_GPIO27__FUNC_SPINOR_IO0>;
+			drive-strength = <MTK_DRIVE_4mA>;
+			bias-pull-up;
+		};
+
+		pins_clk {
+			pinmux = <PINMUX_GPIO25__FUNC_SPINOR_CK>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_4mA>;
+			bias-pull-up;
+		};
+	};
+
 	pcie_pinmux: pcie_pinmux {
 		pcie_wake {
 			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
@@ -736,6 +759,19 @@
 	clock-frequency = <100000>;
 
 	/* TODO: Add SAR sensor. */
+};
+
+&nor_flash {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&nor_gpio1_pins>;
+	bus-width = <8>;
+	max-frequency = <50000000>;
+	non-removable;
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+	};
 };
 
 &pcie {

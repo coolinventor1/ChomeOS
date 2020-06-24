@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b53d259_733b89e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-06-24T06:58:06Z",
+      "side": 1,
+      "message": "Signed-off",
+      "revId": "c68b6bd9bf85552588ab60c03e7aa39258eeb69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -569,9 +569,13 @@ static void mtk_dpi_encoder_disable(struct drm_encoder *encoder)
 static void mtk_dpi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
+	u32 i;
 
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+
+	for (i = 0; i < 0x100; i = i + 4)
+		dev_info(dpi->dev, "dpi-reg[0x%x] = 0x%x", i, readl(dpi->regs + i));
 }
 
 static int mtk_dpi_atomic_check(struct drm_encoder *encoder,
@@ -737,7 +741,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_dbg(&pdev->dev, "Cannot find pinctrl!\n");
 	}
 	if (dpi->pinctrl) {
-		dpi->pins_gpio = pinctrl_lookup_state(dpi->pinctrl, "sleep");
+		dpi->pins_gpio = pinctrl_lookup_state(dpi->pinctrl, "default");
 		if (IS_ERR(dpi->pins_gpio)) {
 			dpi->pins_gpio = NULL;
 			dev_dbg(&pdev->dev, "Cannot find pinctrl idle!\n");
@@ -745,7 +749,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		if (dpi->pins_gpio)
 			pinctrl_select_state(dpi->pinctrl, dpi->pins_gpio);
 
-		dpi->pins_dpi = pinctrl_lookup_state(dpi->pinctrl, "default");
+		dpi->pins_dpi = pinctrl_lookup_state(dpi->pinctrl, "dpimode");
 		if (IS_ERR(dpi->pins_dpi)) {
 			dpi->pins_dpi = NULL;
 			dev_dbg(&pdev->dev, "Cannot find pinctrl active!\n");

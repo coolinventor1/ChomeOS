@@ -562,6 +562,24 @@
     },
     {
       "key": {
+        "uuid": "6b3a0f14_b9259e1d",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T09:47:40Z",
+      "side": 1,
+      "message": "Oh, ok. I should have assumed that. Sorry. Then my comments on depending on ACPI only are wrong. Sorry about that.\n\nIn such case, we should to define clearly the binding, otherwise the patch will not be accepted upstream. I\u0027ll leave some comments there.",
+      "parentUuid": "f78af0c7_731257e0",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbc80d10_fb8e0059",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 6

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c1301e0_55c36cbc",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "I am removing this file as we dont have a DT based device to validate this.",
+      "parentUuid": "d42e380c_a7a77355",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b96885b_0aa79e84",
         "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2862ef05_f42c6dd7",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "I am removing this file as we dont have a DT based device to validate this. \nWill ask duncan\u0027s help.",
+      "parentUuid": "2b96885b_0aa79e84",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "985841eb_394ca533",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "wait_event_interruptible_timeout sleeps until a condition gets true or a timeout elapses. So we need this bool for waiting process to continue and evaluate the value of this bool.\n\nSo received is set to true if we get all expected bytes or overrun detected. The process can look at error to see what happened. In case we timeout, this bool remains false which tells process that there was a underrun.   \n\n\nFrom the books:\nsleep until a condition gets true or a timeout elapses\n\nwait_event_interruptible_timeout(wq, condition, timeout);\n\nwq –  the waitqueue to wait on\ncondtion – a C expression for the event to wait for\ntimeout –  timeout, in jiffies\n\nThe process is put to sleep (TASK_INTERRUPTIBLE) until the condition evaluates to true or a signal is received or timeout elapes. The condition is checked each time the waitqueue wq is woken up.\n\nIt returns, 0 if the condition evaluated to false after the timeout elapsed, 1 if the condition evaluated to true after the timeout elapsed, the remaining jiffies (at least 1) if the condition evaluated to true before the timeout elapsed, or -ERESTARTSYS if it was interrupted by a signal.",
+      "parentUuid": "a5f2dcf8_aaf695cb",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b50dd316_0943fbbe",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57977103_306aa2c2",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "We might not need this, as now i corrected the \"received\" usage",
+      "parentUuid": "b50dd316_0943fbbe",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6980283d_c98690b6",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Replied in previous comment.",
+      "parentUuid": "d6388558_8ad86f2a",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f22c9052_6c87dd77",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81ac9f3_dc3f72dd",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "I think this line is redundant. Removing it.",
+      "parentUuid": "f22c9052_6c87dd77",
+      "range": {
+        "startLine": 189,
+        "startChar": 30,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "3f1a8d400e599897cdfef6fd6b5f41040b32e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

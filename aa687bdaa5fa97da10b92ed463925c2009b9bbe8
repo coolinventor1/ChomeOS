@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fd605ef_c0a5f8f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b876c5e_bace3a37",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d9719f_9f65b2cb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c9ccba_a69066c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37d9719f_9f65b2cb",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2a6ea59f_ecccad61",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1913b6d7_81c48149",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6d46263_5dd5b557",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60091ed8_15d1bf25",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6d46263_5dd5b557",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "404a6eea_8dd5ce4f",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromeos_public/src/platform/release-firmware/fpmcu-bloonchipper/chip/stm32/usart_host_command.c;rcl\u003d86aacabcd3c2e496a43d291d9dee61e29edcc2d0;l\u003d26\n\nEC waits for around 150 ms to check underrun overrun and there the idea is AP waiting that time for response. \nCurrently these values are bloated because we are testing this. I will optimize the value which should crunch some power numbers too. \n\nI have added a diagram in EC code to help explain this scenario\nhttps://source.corp.google.com/chromeos_public/src/platform/release-firmware/fpmcu-bloonchipper/chip/stm32/usart_host_command.c;rcl\u003d86aacabcd3c2e496a43d291d9dee61e29edcc2d0;l\u003d176",
+      "parentUuid": "e653f785_80014a10",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee580274_5dc14561",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44761d87_ea934ea1",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee580274_5dc14561",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e22b91f1_6a79492b",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e04cff46_44f68739",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23352109_3445d7eb",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026379bc_cb8c96a0",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "23352109_3445d7eb",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6b54dcd7_3bf0705f",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "667916e4_01cb856a",
+      "range": {
+        "startLine": 63,
+        "startChar": 31,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba1ed3c0_d45d981f",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "c886219d_5a462b75",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba1ed3c0_d45d981f",
+      "range": {
+        "startLine": 66,
+        "startChar": 57,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6eef350_605a9521",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -246,6 +486,24 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04266697_3f0fe026",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "This case is already covered by if (ec_uart-\u003eresponse.size + count \u003c\u003d ec_uart-\u003eresponse.max_size) where it is checking is previous bytes + incoming bytes are not crossing max buffer.",
+      "parentUuid": "d6eef350_605a9521",
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "094d1546_bca7e5fa",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a2d60c1_71918891",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c79807a_6c0056bb",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -292,6 +574,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bf9bb1_9c4f29e2",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c79807a_6c0056bb",
+      "range": {
+        "startLine": 110,
+        "startChar": 29,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "eb4b6365_f46332c8",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Agree!",
+      "parentUuid": "a781d15a_eb53284a",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 25
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e10d049_4be85d39",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -338,6 +668,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a065ab9f_76e9ed56",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Idea was to flush buffer in case controller ran into some issue and for next buffer we start fresh.. But looks like its more applicable in case of a device reset.",
+      "parentUuid": "3e10d049_4be85d39",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "6811ae68_a2715e5a",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "99d4239c_d5a80221",
+      "range": {
+        "startLine": 157,
+        "startChar": 9,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8dbcaa7_f5f24ddc",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -384,6 +762,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19045c8c_b5ca3d97",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Fixed with correct return val.",
+      "parentUuid": "b8dbcaa7_f5f24ddc",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -410,6 +812,30 @@
     },
     {
       "key": {
+        "uuid": "05d6b0b6_66e039db",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ba30dd1_292d3d88",
+      "range": {
+        "startLine": 307,
+        "startChar": 9,
+        "endLine": 307,
+        "endChar": 12
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f1207f0_c6d95393",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 3
@@ -430,6 +856,30 @@
       "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777d3dfa_85518274",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T06:58:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f1207f0_c6d95393",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 30
+      },
+      "revId": "aa687bdaa5fa97da10b92ed463925c2009b9bbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

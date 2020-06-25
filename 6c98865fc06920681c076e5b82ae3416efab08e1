@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cbaf145_0d49219d",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-06-25T21:48:21Z",
+      "side": 1,
+      "message": "Please add \\n",
+      "range": {
+        "startLine": 701,
+        "startChar": 57,
+        "endLine": 701,
+        "endChar": 58
+      },
+      "revId": "6c98865fc06920681c076e5b82ae3416efab08e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ae4440_12f843f2",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-06-25T21:48:21Z",
+      "side": 1,
+      "message": "Please add \\n",
+      "range": {
+        "startLine": 716,
+        "startChar": 59,
+        "endLine": 716,
+        "endChar": 60
+      },
+      "revId": "6c98865fc06920681c076e5b82ae3416efab08e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -850,7 +850,7 @@ a6xx_create_address_space(struct msm_gpu *gpu, struct platform_device *pdev)
 
 	aspace = msm_gem_address_space_create(mmu, "gpu", SZ_16M, 0xffffffff);
 	if (IS_ERR(aspace))
-		iommu_domain_free(iommu);
+		mmu->funcs->destroy(mmu);
 
 	return aspace;
 }

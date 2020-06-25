@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5168dc5_747f83cb",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "GPL-2.0 is ambiguous, use an explicit GPL-2.0-only tag.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0efa66_3a61fcce",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "Use the strict option for chrome-platform devices, please.\n\n  scripts/checkpatch.pl -f --strict drivers/platform/chrome/cros_ec_uart.c",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54e9884_810d49a9",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "Please, no extra lines",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "079c64e5_bae0f779",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "Make the driver `depends on ACPI` and you can remove the ifdefy.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cc52ca_abe1335c",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "Assigning these two variables to NULL is not needed. See below.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0a4e9c_da561ac7",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "You can just return -ENOMEM. devm ensures the core will free the resource.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ce115f_71cf00b6",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efae6408_2596cbd9",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "I think that you could use devm_serdev_device_open() here.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b81c75f_73fba8b3",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "return ret;",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad23d0a1_1217828d",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "cros_ec_register will already print and error if fails or notice that is registered if succeed. You can just do\n  return cros_ec_register(ec_dev);",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c9c973_3fa080b3",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "This is not needed, for devm_ functions the core will do it for you.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c0aeb3_adf5f02e",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63b1f56_99239531",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "Any reason?\n\nMaybe you can simply use SIMPLE_DEV_PM_OPS and remove the CONFG_PM_SLEEP ifdefy by using `static int __maybe_unused` see cros_ec_ishtp.c as example.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa1056a_d7f5b25d",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "The sentinel indicates the last item on structure/arrays so no need to add a comma at the end.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb294c8e_d9f813d6",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "If this driver can only be tested on a ACPI device, just don\u0027t add OF support and make ACPI-only device for now. We can always add OF support later.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ef076f_d7522371",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "If is ACPI-only, remove this.",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc80d10_fb8e0059",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T07:42:39Z",
+      "side": 1,
+      "message": "MODULE_AUTHOR?",
+      "revId": "2e6c8e5aca57a284fc2de352e01d6dc77f192134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

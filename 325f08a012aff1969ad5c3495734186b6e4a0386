@@ -166,6 +166,30 @@
       "revId": "325f08a012aff1969ad5c3495734186b6e4a0386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b07575d_4d0e2fb2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-06-25T21:44:33Z",
+      "side": 1,
+      "message": "Yes I\u0027d like to follow kernel style.",
+      "parentUuid": "b8ffe94b_c4c02632",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "325f08a012aff1969ad5c3495734186b6e4a0386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

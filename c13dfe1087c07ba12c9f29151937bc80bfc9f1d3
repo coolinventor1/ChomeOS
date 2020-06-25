@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea49d5d3_76dd29fd",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-06-25T21:26:11Z",
+      "side": 1,
+      "message": "It would be better to add a check for \"Delbin\" and \"tglrvp\", besides \"Volteer\" for now (and change the commit message accordingly). Probably there\u0027s a good reason why this check was added in the first place (I don\u0027t have access to https://partnerissuetracker.corp.google.com/u/1/issues/157252781).\nWhen the move to Type-C connector occurs, this code can be removed, as originally intended.",
+      "range": {
+        "startLine": 431,
+        "startChar": 1,
+        "endLine": 433,
+        "endChar": 13
+      },
+      "revId": "c13dfe1087c07ba12c9f29151937bc80bfc9f1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

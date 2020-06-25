@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "38d7179b_2bde298e",
+        "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1246256
+      },
+      "writtenOn": "2020-06-25T09:40:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1638625e_d4f2a48c",
+      "revId": "6217ce50d7641a6bfb0701f11f707cecef5e4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "583ef478_97421ae9",
         "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "6217ce50d7641a6bfb0701f11f707cecef5e4b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05f2286_9a7a4bf5",
+        "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1246256
+      },
+      "writtenOn": "2020-06-25T09:40:45Z",
+      "side": 1,
+      "message": "Yes. That would only solve one issue, though, the other would still remain.",
+      "parentUuid": "583ef478_97421ae9",
+      "revId": "6217ce50d7641a6bfb0701f11f707cecef5e4b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

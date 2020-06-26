@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0991b1f_00cf1ca8",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-06-26T19:38:49Z",
+      "side": 1,
+      "message": "Do we need a mutex around this?",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "ae6da44b422713efec1cdadbdadf30bde5ff267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526790f9_93f17859",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-06-26T19:38:49Z",
+      "side": 1,
+      "message": "Don\u0027t do arithmetic on void * pointers. You can make response_info an unsigned char if you wanted, or you can cast the pointer to uintptr_t.",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "ae6da44b422713efec1cdadbdadf30bde5ff267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f91da78_8920fa0c",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-06-26T19:38:49Z",
+      "side": 1,
+      "message": "+ than",
+      "range": {
+        "startLine": 122,
+        "startChar": 28,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "ae6da44b422713efec1cdadbdadf30bde5ff267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9538dd_63c2f8f0",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-06-26T19:38:49Z",
+      "side": 1,
+      "message": "Same as above, make sure you don\u0027t do arithmetic on void *",
+      "range": {
+        "startLine": 202,
+        "startChar": 19,
+        "endLine": 202,
+        "endChar": 22
+      },
+      "revId": "ae6da44b422713efec1cdadbdadf30bde5ff267b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

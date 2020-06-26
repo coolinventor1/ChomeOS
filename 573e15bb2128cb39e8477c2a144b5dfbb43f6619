@@ -22,6 +22,30 @@
       "revId": "573e15bb2128cb39e8477c2a144b5dfbb43f6619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28fc33da_302c3f20",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-26T20:13:16Z",
+      "side": 1,
+      "message": "second tab does not put them at the first character of the first argument.",
+      "parentUuid": "8bf3490f_be02fc4a",
+      "range": {
+        "startLine": 432,
+        "startChar": 1,
+        "endLine": 433,
+        "endChar": 4
+      },
+      "revId": "573e15bb2128cb39e8477c2a144b5dfbb43f6619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

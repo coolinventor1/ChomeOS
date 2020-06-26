@@ -46,6 +46,30 @@
       "revId": "c13dfe1087c07ba12c9f29151937bc80bfc9f1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc649ad5_15c886a7",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-26T07:16:37Z",
+      "side": 1,
+      "message": "Hi Utkarsh,\n\nJSL based boards use the same configs as Volteer/TGL, and extcon was not required there (actually, it was throwing errors which confuse the factory engineers and dev folks). So the original change was introduced.\n\nAs Raj mentioned, the right fix here is to add checks for the Product names of the boards in question (just ensure that they match the casing and format reported in dmidecode).",
+      "parentUuid": "a006771b_dbd94add",
+      "range": {
+        "startLine": 431,
+        "startChar": 1,
+        "endLine": 433,
+        "endChar": 13
+      },
+      "revId": "c13dfe1087c07ba12c9f29151937bc80bfc9f1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

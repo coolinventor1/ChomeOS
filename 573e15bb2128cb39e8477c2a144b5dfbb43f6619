@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bf3490f_be02fc4a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-26T19:19:48Z",
+      "side": 1,
+      "message": "sorry, extra nit: can\u0027t L432 and L433 have 2 tabs?",
+      "range": {
+        "startLine": 432,
+        "startChar": 1,
+        "endLine": 433,
+        "endChar": 4
+      },
+      "revId": "573e15bb2128cb39e8477c2a144b5dfbb43f6619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

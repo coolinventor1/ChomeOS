@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe3693c6_f144789a",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-06-29T19:34:42Z",
+      "side": 1,
+      "message": "This is just  comment. Where is the option to disable SLAB merge ?",
+      "revId": "3f400005cb9b55c1631c425f99aa59372668efc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

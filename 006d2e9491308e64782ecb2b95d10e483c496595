@@ -22,6 +22,30 @@
       "revId": "006d2e9491308e64782ecb2b95d10e483c496595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f1ee85d_07e8c8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-06-29T21:03:01Z",
+      "side": 1,
+      "message": "HI Alex, the FROMLIST patches are not ready to submit yet. I\u0027m still waiting to hear more comments on them. Just wanted to upload a patchset that I could keep current as the situation upstream evolves and patches get approved / changed etc.",
+      "parentUuid": "7a3de554_bc9294ac",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "006d2e9491308e64782ecb2b95d10e483c496595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

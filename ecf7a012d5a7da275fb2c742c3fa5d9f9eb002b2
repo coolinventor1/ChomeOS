@@ -38,6 +38,29 @@
     },
     {
       "key": {
+        "uuid": "966261f8_f82b2088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-29T21:02:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "ecf7a012d5a7da275fb2c742c3fa5d9f9eb002b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f15d6be5_83f0fcbd",
         "filename": "drivers/pci/bus.c",
         "patchSetId": 1

@@ -73,7 +73,8 @@
 #define MT8192_DITHER0_MOUT_DSI0			BIT(0)
 #define MT8192_DISP_DSI0_SEL_IN			0xf40
 #define MT8192_DSI0_SEL_IN_DITHER0			0x1
-
+#define MT8192_DISP_OVL2_2L_MOUT_EN		0xf4c
+#define MT8192_OVL2_2L_MOUT_RDMA4			BIT(0)
 
 #define OVL0_MOUT_EN_COLOR0		0x1
 #define OD_MOUT_EN_RDMA0		0x1
@@ -125,6 +126,8 @@ struct mtk_mmsys_reg_data {
 	u32 ovl0_mout_en_ovl0_2l;
 	u32 ovl0_2l_mout_en;
 	u32 ovl0_2l_mout_en_rdma0;
+	u32 ovl2_2l_mout_en;
+	u32 ovl2_2l_mout_en_rdma4;
 	u32 rdma0_sel_in;
 	u32 rdma0_sel_in_ovl0_2l;
 	u32 rdma0_sout_sel_in;
@@ -191,6 +194,8 @@ const struct mtk_mmsys_reg_data mt8192_mmsys_reg_data = {
 	.ovl0_mout_en = MT8192_DISP_OVL0_MOUT_EN,
 	.ovl0_2l_mout_en = MT8192_DISP_OVL0_2L_MOUT_EN,
 	.ovl0_2l_mout_en_rdma0 = OVL0_MOUT_EN_DISP_RDMA0,
+	.ovl2_2l_mout_en = MT8192_DISP_OVL2_2L_MOUT_EN,
+	.ovl2_2l_mout_en_rdma4 = MT8192_OVL2_2L_MOUT_RDMA4,
 	.rdma0_sel_in = MT8192_DISP_RDMA0_SEL_IN,
 	.rdma0_sel_in_ovl0_2l = MT8192_RDMA0_SEL_IN_OVL0_2L,
 	.rdma0_sout_sel_in = MT8192_DISP_RDMA0_SOUT_SEL,
@@ -267,6 +272,10 @@ static unsigned int mtk_mmsys_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
 	} else if (cur == DDP_COMPONENT_DITHER && next == DDP_COMPONENT_DSI0) {
 		*addr = data->dither0_mout_en;
 		value = data->dither0_mout_dsi0;
+	} else if (cur == DDP_COMPONENT_OVL_2L2 &&
+		   next == DDP_COMPONENT_RDMA4) {
+		*addr = data->ovl2_2l_mout_en;
+		value = data->ovl2_2l_mout_en_rdma4;
 	} else {
 		value = 0;
 	}

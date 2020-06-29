@@ -649,25 +649,22 @@
 		};
 	};
 
-	spi_pins_1: spi1@0 {
-		pins_spi{
-			pinmux = <PINMUX_GPIO157__FUNC_SPI1_A_CSB>,
-				 <PINMUX_GPIO159__FUNC_SPI1_A_MO>,
-				 <PINMUX_GPIO156__FUNC_SPI1_A_CLK>;
+	spi1_pins: spi1@0 {
+		pins_spi {
+			pinmux = <PINMUX_GPIO156__FUNC_SPI1_A_CLK>,
+				 <PINMUX_GPIO157__FUNC_SPI1_A_CSB>,
+				 <PINMUX_GPIO158__FUNC_SPI1_A_MI>,
+				 <PINMUX_GPIO159__FUNC_SPI1_A_MO>;
 			bias-disable;
-		};
-		pins_spi_mi {
-			pinmux = <PINMUX_GPIO158__FUNC_SPI1_A_MI>;
-			bias-pull-down;
 		};
 	};
 
-	spi_pins_5: spi5@0 {
-		pins_spi{
-			pinmux = <PINMUX_GPIO38__FUNC_SPI5_A_MI>,
-				 <PINMUX_GPIO37__FUNC_GPIO37>,
-				 <PINMUX_GPIO39__FUNC_SPI5_A_MO>,
-				 <PINMUX_GPIO36__FUNC_SPI5_A_CLK>;
+	spi5_pins: spi5@0 {
+		pins_spi {
+			pinmux = <PINMUX_GPIO36__FUNC_SPI5_A_CLK>,
+				 <PINMUX_GPIO37__FUNC_SPI5_A_CSB>,
+				 <PINMUX_GPIO38__FUNC_SPI5_A_MI>,
+				 <PINMUX_GPIO39__FUNC_SPI5_A_MO>;
 			bias-disable;
 		};
 	};
@@ -828,7 +825,7 @@
 
 &spi1 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_1>;
+	pinctrl-0 = <&spi1_pins>;
 	mediatek,pad-select = <0>;
 	status = "okay";
 
@@ -858,6 +855,25 @@
 			#extcon-cells = <0>;
 		};
 	};
+};
+
+&spi5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi5_pins>;
+	mediatek,pad-select = <0>;
+	status = "okay";
+	cs-gpios = <&pio 37 GPIO_ACTIVE_LOW>;
+
+	cr50@0 {
+		compatible = "google,cr50";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&h1_int_od_l>;
+		interrupt-parent = <&pio>;
+		interrupts = <171 IRQ_TYPE_EDGE_RISING>;
+	};
+
 };
 
 &spmi_bus {
@@ -936,25 +952,6 @@
 
 #include <arm/cros-ec-keyboard.dtsi>
 #include <arm/cros-ec-sbs.dtsi>
-
-&spi5 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_5>;
-	mediatek,pad-select = <0>;
-	status = "okay";
-	cs-gpios = <&pio 37 GPIO_ACTIVE_LOW>;
-
-	cr50@0 {
-		compatible = "google,cr50";
-		reg = <0>;
-		spi-max-frequency = <1000000>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&h1_int_od_l>;
-		interrupt-parent = <&pio>;
-		interrupts = <171 IRQ_TYPE_EDGE_RISING>;
-	};
-
-};
 
 &ssusb {
 	vusb33-supply = <&usb_vbus_3v3>;

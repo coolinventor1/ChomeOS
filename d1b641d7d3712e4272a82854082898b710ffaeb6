@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faf0fefa_9b033e75",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-06-30T17:05:15Z",
+      "side": 1,
+      "message": "is it also possible to capture rate stats for these failed packets ?",
+      "revId": "d1b641d7d3712e4272a82854082898b710ffaeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3595d7d5_af931280",
+        "filename": "net/mac80211/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-06-30T17:05:15Z",
+      "side": 1,
+      "message": "This will flood the logs. Can we have a control to enable/disable this log message (in a separate CL) ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 4,
+        "endLine": 536,
+        "endChar": 37
+      },
+      "revId": "d1b641d7d3712e4272a82854082898b710ffaeb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

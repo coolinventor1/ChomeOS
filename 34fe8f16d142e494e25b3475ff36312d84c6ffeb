@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68baca8f_29f9b4ca",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-06-30T08:16:06Z",
+      "side": 1,
+      "message": "This code only works in ACPI environment. It should use the common device tree functions.",
+      "revId": "34fe8f16d142e494e25b3475ff36312d84c6ffeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

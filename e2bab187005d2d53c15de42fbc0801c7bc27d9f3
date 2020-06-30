@@ -22,6 +22,30 @@
       "revId": "e2bab187005d2d53c15de42fbc0801c7bc27d9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8645bf7d_6ea5940d",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-06-30T19:39:14Z",
+      "side": 1,
+      "message": "Srini, \n\nthe macro, MESH_RESET_TX_FAIL_COUNT would be checked with user input when we wanted to reset the array. \nThe macro, MESH_ENABLE_TX_FAIL_COUNT_LOG would be used with user input for enabling the printing of tx_fail array when we hit the metric change of +/- 30%. This addresses your previous comment for the patchset 1.\n\nso here in the if check, if user provides a value other than MESH_RESET_TX_FAIL_COUNT we would return early by not memset the array to 0. \n\nwhereas if the user provides the value MESH_ENABLE_TX_FAIL_COUNT_LOG, we save this in mesh structure and later get checked in mesh_continuous_tx_fail_cnt\n\nTo enable tx fail count log :\necho 2 \u003e /sys/kernel/debug/ieee80211/phyX/netdev\\:wlanX/statio\nns/xx\\:xx\\:xx\\:xx\\:xx\\:xx/tx_fail_cnt",
+      "parentUuid": "5f7fd983_baa589fe",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 0
+      },
+      "revId": "e2bab187005d2d53c15de42fbc0801c7bc27d9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

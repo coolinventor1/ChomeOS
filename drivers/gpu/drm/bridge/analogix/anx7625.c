@@ -1527,6 +1527,9 @@ anx7625_connector_mode_valid(struct drm_connector *connector,
 	if (mode->clock > SUPPORT_PIXEL_CLOCK)
 		return MODE_CLOCK_HIGH;
 
+	if (!ctx->pdata.dsi_supported && mode->clock > 77000)
+		return MODE_CLOCK_HIGH;
+
 	return MODE_OK;
 }
 

@@ -1030,6 +1030,8 @@ int lapic_can_unplug_cpu(void)
 	unsigned int rsvd, avl, tomove, cpu = smp_processor_id();
 	int ret = 0;
 
+	//pr_debug("%s(%u)\n", __func__, cpu);
+
 	raw_spin_lock(&vector_lock);
 	tomove = irq_matrix_allocated(vector_matrix);
 	avl = irq_matrix_available(vector_matrix, true);

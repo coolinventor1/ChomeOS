@@ -36,7 +36,7 @@
  *	Ashok Raj		: 	CPU hotplug support
  *	Glauber Costa		:	i386 and x86_64 integration
  */
-
+#define DEBUG
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include <linux/init.h>
@@ -1594,6 +1594,8 @@ void cpu_disable_common(void)
 int native_cpu_disable(void)
 {
 	int ret;
+
+	//pr_debug("%s()\n", __func__);
 
 	ret = lapic_can_unplug_cpu();
 	if (ret)

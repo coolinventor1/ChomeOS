@@ -378,6 +378,8 @@ static int iommu_init_device(struct device *dev)
 	if (devid < 0)
 		return devid;
 
+	dev_info(dev, "%s(): devid: %d device=%02x:%02x.%x\n", __func__, devid, PCI_BUS_NUM(devid), PCI_SLOT(devid), PCI_FUNC(devid));
+
 	dev_data = find_dev_data(devid);
 	if (!dev_data)
 		return -ENOMEM;

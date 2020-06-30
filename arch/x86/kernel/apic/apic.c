@@ -183,7 +183,7 @@ EXPORT_SYMBOL_GPL(local_apic_timer_c2_ok);
 /*
  * Debug level, exported for io_apic.c
  */
-int apic_verbosity __ro_after_init;
+int apic_verbosity __ro_after_init = APIC_DEBUG;
 
 int pic_mode __ro_after_init;
 
@@ -1186,6 +1186,8 @@ void clear_local_APIC(void)
 	int maxlvt;
 	u32 v;
 
+	pr_debug("%s()\n", __func__);
+
 	/* APIC hasn't been mapped yet */
 	if (!x2apic_mode && !apic_phys)
 		return;
@@ -1264,6 +1266,7 @@ void apic_soft_disable(void)
 {
 	u32 value;
 
+	pr_debug("%s()\n", __func__);
 	clear_local_APIC();
 
 	/* Soft disable APIC (implies clearing of registers for 82489DX!). */
@@ -2673,6 +2676,8 @@ static void lapic_resume(void)
 	unsigned int l, h;
 	unsigned long flags;
 	int maxlvt;
+
+	pr_debug("%s()\n", __func__);
 
 	if (!apic_pm_state.active)
 		return;

@@ -96,6 +96,8 @@ void syscore_resume(void)
 {
 	struct syscore_ops *ops;
 
+	pr_debug("%s()\n", __func__);
+
 	trace_suspend_resume(TPS("syscore_resume"), 0, true);
 	WARN_ONCE(!irqs_disabled(),
 		"Interrupts enabled before system core resume.\n");

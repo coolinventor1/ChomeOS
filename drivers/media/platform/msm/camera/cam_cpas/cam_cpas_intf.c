@@ -593,7 +593,7 @@ static int cam_cpas_dev_probe(struct platform_device *pdev)
 		goto error_hw_remove;
 
 	g_cpas_intf->probe_done = true;
-	CAM_DBG(CAM_CPAS,
+	CAM_INFO(CAM_CPAS,
 		"CPAS INTF Probe success %d, %d.%d.%d, %d.%d.%d, 0x%x",
 		hw_caps->camera_family, hw_caps->camera_version.major,
 		hw_caps->camera_version.minor, hw_caps->camera_version.incr,
@@ -608,7 +608,6 @@ error_destroy_mem:
 	mutex_destroy(&g_cpas_intf->intf_lock);
 	kfree(g_cpas_intf);
 	g_cpas_intf = NULL;
-	CAM_ERR(CAM_CPAS, "CPAS probe failed");
 	return rc;
 }
 

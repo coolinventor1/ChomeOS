@@ -884,6 +884,7 @@ static int ath10k_debug_htt_stats_req(struct ath10k *ar)
 		return 0;
 
 	cookie = get_jiffies_64();
+	ar->debug.htt_req_cookie = cookie;
 
 	ret = ath10k_htt_h2t_stats_req(&ar->htt, ar->debug.htt_stats_mask,
 				       ar->debug.reset_htt_stats, cookie);

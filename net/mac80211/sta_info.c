@@ -349,6 +349,8 @@ struct sta_info *sta_info_alloc(struct ieee80211_sub_if_data *sdata,
 		if (ieee80211_vif_is_mesh(&sdata->vif) &&
 		    !sdata->u.mesh.user_mpm)
 			init_timer(&sta->mesh->plink_timer);
+
+		timer_setup(&sta->mesh->bmiss_timer, mesh_bmiss_event, 0);
 		sta->mesh->nonpeer_pm = NL80211_MESH_POWER_ACTIVE;
 	}
 #endif

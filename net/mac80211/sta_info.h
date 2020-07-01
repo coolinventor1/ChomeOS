@@ -408,6 +408,10 @@ struct mesh_sta {
 	u32 tx_fail_cnt[MAX_TX_FAIL_CNT];
 	u8 tx_fail_log;
 
+	struct timer_list bmiss_timer;
+	u32 bmiss_count;
+	u32 beacon_int;
+
 	/* moving percentage of failed MSDUs */
 	struct ewma_mesh_fail_avg fail_avg;
 	/* moving average of tx bitrate */

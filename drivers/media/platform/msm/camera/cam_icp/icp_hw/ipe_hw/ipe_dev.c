@@ -79,6 +79,18 @@ int cam_ipe_probe(struct platform_device *pdev)
 	uint32_t cam_caps;
 	uint32_t hw_idx;
 
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_pdev;
+
+	/* Check, that the CPAS interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_pdev = of_find_device_by_node(cdm_intf);
+	if (!cdm_pdev || !cdm_pdev->dev.driver) {
+		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_pdev->dev);
+
 	of_property_read_u32(pdev->dev.of_node,
 		"cell-index", &hw_idx);
 

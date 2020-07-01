@@ -524,6 +524,12 @@ acpi_parse_int_src_ovr(union acpi_subtable_headers * header,
 		}
 	}
 
+	if (intsrc->source_irq == 1 || intsrc->source_irq == 12) {
+		printk(PREFIX "BIOS IRQ%d override: forcing trigger to edge.\n", intsrc->source_irq);
+		intsrc->inti_flags &= ~(ACPI_MADT_POLARITY_MASK | ACPI_MADT_TRIGGER_MASK);
+		intsrc->inti_flags |= ACPI_MADT_TRIGGER_EDGE;
+	}
+
 	mp_override_legacy_irq(intsrc->source_irq,
 				intsrc->inti_flags & ACPI_MADT_POLARITY_MASK,
 				(intsrc->inti_flags & ACPI_MADT_TRIGGER_MASK) >> 2,

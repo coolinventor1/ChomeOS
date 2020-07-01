@@ -1325,15 +1325,16 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 
 	anx7625_low_power_mode_check(ctx, 1);
 	p_edid->edid_block_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
+
+	if (p_edid->edid_block_num < 1) {
+		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", p_edid->edid_block_num);
+		return NULL;
+        }
+
 	anx7625_low_power_mode_check(ctx, 0);
 
 	if (ctx->pdata.panel && turn_off_flag == 1)
 		anx7625_post_disable(&ctx->bridge);
-
-	if (p_edid->edid_block_num < 1) {
-		DRM_DEV_ERROR(dev, "Fail to read EDID.\n");
-		return NULL;
-	}
 
 	return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
 }

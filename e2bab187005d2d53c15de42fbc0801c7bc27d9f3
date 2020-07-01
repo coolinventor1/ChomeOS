@@ -46,6 +46,30 @@
       "revId": "e2bab187005d2d53c15de42fbc0801c7bc27d9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced04a0b_86c4059a",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-01T02:15:50Z",
+      "side": 1,
+      "message": "Hmm. the above logic would take care of it . right  ?\n\nif (val !\u003d MESH_RESET_TX_FAIL_COUNT) {\n   sta-\u003emesh-\u003etx_fail_log \u003d val;\n   return count;\n}\n\n1) if the user passes MESH_RESET_TX_FAIL_COUNT then this if condition will fail and the tx_fail_cnt will be reset to 0.\n2) if user passes value other than MESH_RESET_TX_FAIL_COUNT then the value is stored and returns inside the above if.\n\nbasically user passes value MESH_RESET_TX_FAIL_COUNT it will reset the count without updating the value sta-\u003emesh-\u003etx_fail_log . \n\nFor example if user sets the sta-\u003emesh-\u003etx_fail_log to MESH_ENABLE_TX_FAIL_COUNT_LOG to enable logging and later he resets the counter by setting the value to MESH_REST_TX_FAIL_COUNT it will not update the sta-\u003emesh-\u003etx_fail_log . Basically we do not need to store the MESH_REST_TX_FAIL_COUNT.",
+      "parentUuid": "8645bf7d_6ea5940d",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 0
+      },
+      "revId": "e2bab187005d2d53c15de42fbc0801c7bc27d9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1550,6 +1550,8 @@ struct ieee80211_vif {
 	u32 rate_code[IEEE80211_TID_MAX];
 	u8 rtscts[IEEE80211_TID_MAX];
 
+	u8 bmiss_threshold;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };

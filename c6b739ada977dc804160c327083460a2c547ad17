@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f427d67c_19679050",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-01T19:57:02Z",
+      "side": 1,
+      "message": "If I understand, all Patman tags should go after BUG and TEST? If so, done.",
+      "parentUuid": "57028a51_8b4521d5",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55ec4c1_01efdedc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c6b739ada977dc804160c327083460a2c547ad17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d54dfe_2e36c45c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-01T19:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55ec4c1_01efdedc",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "69c55f22_b8daf158",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-01T19:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4be364c_c9b5a474",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d8025e1_8bb46f68",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "c6b739ada977dc804160c327083460a2c547ad17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79983715_f46d5f00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-01T19:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8025e1_8bb46f68",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

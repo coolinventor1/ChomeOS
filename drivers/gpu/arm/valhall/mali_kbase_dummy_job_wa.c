@@ -295,7 +295,6 @@ static int check_wa_validity(struct kbase_device *kbdev,
 				ret = SKIP_WA;
 		} else if ((major_revision > 0) && !wa_blob_present)
 			ret = SKIP_WA;
-		ret = SKIP_WA;
 		break;
 	case GPU_ID2_PRODUCT_TBEX:
 		/* WA needed for r0p0 only */

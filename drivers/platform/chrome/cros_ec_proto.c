@@ -564,7 +564,7 @@ int cros_ec_cmd_xfer_status(struct cros_ec_device *ec_dev,
 	if (ret < 0) {
 		dev_err(ec_dev->dev, "Command xfer error (err:%d)\n", ret);
 	} else if (msg->result != EC_RES_SUCCESS) {
-		dev_dbg(ec_dev->dev, "Command result (err: %d)\n", msg->result);
+		dev_err(ec_dev->dev, "Command result (err: %d)\n", msg->result);
 		return -EPROTO;
 	}
 

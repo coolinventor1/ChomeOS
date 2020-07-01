@@ -485,6 +485,36 @@
 			#clock-cells = <1>;
 		};
 
+		lvts: lvts@1100b000 {
+			#thermal-sensor-cells = <1>;
+			compatible = "mediatek,mt6873-lvts";
+			reg = <0 0x1100b000 0 0x1000>;
+			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_LOW>;
+			clocks = <&infracfg CLK_INFRA_THERM>;
+			clock-names = "therm";
+
+			/* Thermal_calibration */
+			nvmem = <&efuse>;
+			nvmem-names = "mtk_efuse";
+			lvts_efuse_offset =
+				<0x01C0 0x01C4 0x01C8 0x01CC
+				 0x01D0 0x01D4 0x01D8 0x01DC
+				 0x01D0 0x01D4 0x01D8 0x01DC
+				 0x01E0 0x01E4 0x01E8 0x01EC
+				 0x01F0 0x01F4 0x01F8 0x01FC
+				 0x0200 0x0204 0x0208 0x020C
+				 0x0210 0x0214>;
+		};
+
+		thermal-zones {
+			soc: soc {
+				polling-delay = <1000>; /* milliseconds */
+				polling-delay-passive = <1000>; /* milliseconds */
+				thermal-sensors = <&lvts 0>;
+				sustainable-power = <5000>;
+			};
+		};
+
 		audsys: audsys@11210000 {
 			compatible = "mediatek,mt8192-audsys", "syscon";
 			reg = <0 0x11210000 0 0x1000>;

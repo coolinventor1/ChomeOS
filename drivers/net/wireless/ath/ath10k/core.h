@@ -97,6 +97,9 @@
 #define ATH10K_AIRTIME_WEIGHT_MULTIPLIER  4
 
 struct ath10k;
+extern unsigned int ath10k_swba_miss_interval;
+
+#define ATH10K_SWBA_MISS_THOLD	7
 
 enum ath10k_bus {
 	ATH10K_BUS_PCI,
@@ -548,6 +551,9 @@ struct ath10k_vif {
 	struct ieee80211_tid_config *tid_config;
 	struct rate_info fixed_txrate;
 	u32 pkt_status[HTT_TX_COMPL_STATE_DISCARD + 1];
+
+	struct timer_list swba_event_check_timer;
+	u32 swba_evnt_miss_cnt;
 };
 
 struct ath10k_vif_iter {

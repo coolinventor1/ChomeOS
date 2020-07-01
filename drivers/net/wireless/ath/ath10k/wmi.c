@@ -1855,10 +1855,15 @@ static void ath10k_wmi_tx_beacon_nowait(struct ath10k_vif *arvif)
 
 		spin_lock_bh(&ar->data_lock);
 
-		if (ret == 0)
+		if (ret == 0) {
 			arvif->beacon_state = ATH10K_BEACON_SENT;
-		else
+			arvif->swba_evnt_miss_cnt = 0;
+			mod_timer(&arvif->swba_event_check_timer,
+				  (jiffies +
+				  msecs_to_jiffies(ath10k_swba_miss_interval)));
+		} else {
 			arvif->beacon_state = ATH10K_BEACON_SCHEDULED;
+		}
 	}
 
 unlock:

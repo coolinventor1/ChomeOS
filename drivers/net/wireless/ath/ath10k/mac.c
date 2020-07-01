@@ -1002,6 +1002,7 @@ static void ath10k_mac_vif_beacon_cleanup(struct ath10k_vif *arvif)
 
 	lockdep_assert_held(&ar->data_lock);
 
+	del_timer_sync(&arvif->swba_event_check_timer);
 	ath10k_mac_vif_beacon_free(arvif);
 
 	if (arvif->beacon_buf) {
@@ -5137,6 +5138,21 @@ static int ath10k_mac_set_txbf_conf(struct ath10k_vif *arvif)
 					 ar->wmi.vdev_param->txbf, value);
 }
 
+static void ath10k_swba_event_miss_notify(struct timer_list *t)
+{
+	struct ath10k_vif *arvif = from_timer(arvif, t, swba_event_check_timer);
+
+	arvif->swba_evnt_miss_cnt++;
+
+	if (arvif->swba_evnt_miss_cnt > ATH10K_SWBA_MISS_THOLD)
+		ath10k_warn(arvif->ar,
+			    "Failed to receive SWBA event %u for %pM\n",
+			    arvif->swba_evnt_miss_cnt, arvif->vif->addr);
+
+	mod_timer(&arvif->swba_event_check_timer,
+		  jiffies + msecs_to_jiffies(ath10k_swba_miss_interval));
+}
+
 /*
  * TODO:
  * Figure out how to handle WMI_VDEV_SUBTYPE_P2P_DEVICE,
@@ -5241,6 +5257,11 @@ static int ath10k_add_interface(struct ieee80211_hw *hw,
 		WARN_ON(1);
 		break;
 	}
+
+	if (vif->type == NL80211_IFTYPE_MESH_POINT ||
+	    vif->type == NL80211_IFTYPE_AP)
+		timer_setup(&arvif->swba_event_check_timer,
+			    ath10k_swba_event_miss_notify, 0);
 
 	/* Using vdev_id as queue number will make it very easy to do per-vif
 	 * tx queue locking. This shouldn't wrap due to interface combinations
@@ -5489,6 +5510,8 @@ err_vdev_delete:
 	spin_unlock_bh(&ar->data_lock);
 
 err:
+	del_timer_sync(&arvif->swba_event_check_timer);
+
 	if (arvif->beacon_buf) {
 		dma_free_coherent(ar->dev, IEEE80211_MAX_FRAME_LEN,
 				  arvif->beacon_buf, arvif->beacon_paddr);

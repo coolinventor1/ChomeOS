@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57028a51_8b4521d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-01T18:39:21Z",
+      "side": 1,
+      "message": "nit: All tags should go AFTER the body of the commit. I noticed the \"This reverts commit ...\" below which is part of the body.\n\nI usually place it below the BUG\u003d and TEST\u003d tags on my commits.",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55ec4c1_01efdedc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-01T18:39:21Z",
+      "side": 1,
+      "message": "Also mention the driver is available in drivers/bluetooth/hci_qca.c and it uses the serdev interface. Specifically, this is the QCA_ROME chipset.",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4be364c_c9b5a474",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-01T18:39:21Z",
+      "side": 1,
+      "message": "I think the fixes syntax also includes the title of the reverted patch like so: https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#using-reported-by-tested-by-reviewed-by-suggested-by-and-fixes\n\nExample:\n  Fixes: e21d2170f366 (\"video: remove unnecessary platform_set_drvdata()\")\n\n\n\nAlso, both Fixes: and Cc: should go with the sign-off block.",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8025e1_8bb46f68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-01T18:39:21Z",
+      "side": 1,
+      "message": "Could you also cc me directly? I\u0027m still losing this series to my filter :(",
+      "revId": "c6b739ada977dc804160c327083460a2c547ad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

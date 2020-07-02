@@ -672,4 +672,12 @@
 			#clock-cells = <1>;
 		};
 	};
+
+	bring-up {
+		compatible = "mediatek,clk-bring-up";
+		clocks = <&infracfg CLK_INFRA_SSPM>,
+			 <&infracfg CLK_INFRA_MCUPM>,
+			 <&infracfg CLK_INFRA_SCPSYS>,
+			 <&topckgen CLK_TOP_I2C_SEL>; /* make clkdbg dump_clks work by default*/
+	};
 };

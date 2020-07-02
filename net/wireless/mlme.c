@@ -302,7 +302,7 @@ int cfg80211_mlme_assoc(struct cfg80211_registered_device *rdev,
 {
 	struct wireless_dev *wdev = dev->ieee80211_ptr;
 	int err;
-
+	int i;
 	ASSERT_WDEV_LOCK(wdev);
 
 	if (wdev->current_bss &&
@@ -314,12 +314,20 @@ int cfg80211_mlme_assoc(struct cfg80211_registered_device *rdev,
 				  rdev->wiphy.ht_capa_mod_mask);
 	cfg80211_oper_and_vht_capa(&req->vht_capa_mask,
 				   rdev->wiphy.vht_capa_mod_mask);
+	WARN_ON(1);
+	printk(KERN_ERR "%s band %d freq %d bssid %pM ssid_len %d\n", __func__, chan->band, chan->center_freq, bssid, ssid_len);
+	for(i =0;i<ssid_len;i++) {
+		printk(KERN_ERR "%s ssid[%d]:%c\n", __func__, i, *(ssid+i));
+	}
+	print_hex_dump_bytes("cfg80211_mlme_assoc ssid ", DUMP_PREFIX_OFFSET, ssid, ssid_len);
 
 	req->bss = cfg80211_get_bss(&rdev->wiphy, chan, bssid, ssid, ssid_len,
 				    IEEE80211_BSS_TYPE_ESS,
 				    IEEE80211_PRIVACY_ANY);
+
 	if (!req->bss)
 		return -ENOENT;
+	printk(KERN_ERR "%s req->bss NULL %d\n", __func__,req->bss==NULL);
 
 	err = rdev_assoc(rdev, dev, req);
 	if (!err)

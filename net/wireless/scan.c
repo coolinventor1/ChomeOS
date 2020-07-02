@@ -528,21 +528,31 @@ static bool is_bss(struct cfg80211_bss *a, const u8 *bssid,
 {
 	const struct cfg80211_bss_ies *ies;
 	const u8 *ssidie;
+	printk(KERN_ERR "%s 1\n", __func__);
 
 	if (bssid && !ether_addr_equal(a->bssid, bssid))
 		return false;
+	printk(KERN_ERR "%s 2\n", __func__);
 
 	if (!ssid)
 		return true;
+	printk(KERN_ERR "%s 3\n", __func__);
 
 	ies = rcu_access_pointer(a->ies);
+
 	if (!ies)
 		return false;
+	printk(KERN_ERR "%s 4\n", __func__);
+
 	ssidie = cfg80211_find_ie(WLAN_EID_SSID, ies->data, ies->len);
 	if (!ssidie)
 		return false;
+	printk(KERN_ERR "%s 5\n", __func__);
+
 	if (ssidie[1] != ssid_len)
 		return false;
+	printk(KERN_ERR "%s 6\n", __func__);
+
 	return memcmp(ssidie + 2, ssid, ssid_len) == 0;
 }
 
@@ -716,6 +726,9 @@ struct cfg80211_bss *cfg80211_get_bss(struct wiphy *wiphy,
 	struct cfg80211_internal_bss *bss, *res = NULL;
 	unsigned long now = jiffies;
 	int bss_privacy;
+	const u8 *ssidie;
+	const struct cfg80211_bss_ies *ies;
+	u8 ielen;
 
 	trace_cfg80211_get_bss(wiphy, channel, bssid, ssid, ssid_len, bss_type,
 			       privacy);
@@ -723,22 +736,38 @@ struct cfg80211_bss *cfg80211_get_bss(struct wiphy *wiphy,
 	spin_lock_bh(&rdev->bss_lock);
 
 	list_for_each_entry(bss, &rdev->bss_list, list) {
+		printk(KERN_ERR "%s bssid %pM cap 0x%x band %d\n", __func__,
+			bss->pub.bssid, bss->pub.capability,bss->pub.channel->band);
+		ies = rcu_access_pointer(bss->pub.ies);
+		if(ies) {
+			ssidie = cfg80211_find_ie(WLAN_EID_SSID, ies->data, ies->len);
+			if (ssidie) {
+				ielen = *(ssidie + 1);
+				print_hex_dump_bytes("cfg80211_get_bss ssid ", DUMP_PREFIX_OFFSET, ssidie, ielen+2);
+			}
+		}
 		if (!cfg80211_bss_type_match(bss->pub.capability,
 					     bss->pub.channel->band, bss_type))
 			continue;
+		printk(KERN_ERR "%s 1\n", __func__);
 
 		bss_privacy = (bss->pub.capability & WLAN_CAPABILITY_PRIVACY);
 		if ((privacy == IEEE80211_PRIVACY_ON && !bss_privacy) ||
 		    (privacy == IEEE80211_PRIVACY_OFF && bss_privacy))
 			continue;
+		printk(KERN_ERR "%s 2\n", __func__);
 		if (channel && bss->pub.channel != channel)
 			continue;
+		printk(KERN_ERR "%s 3\n", __func__);
 		if (!is_valid_ether_addr(bss->pub.bssid))
 			continue;
 		/* Don't get expired BSS structs */
+		printk(KERN_ERR "%s bssid %pM ts %lu hold %d now %lu\n", __func__,
+			bss->pub.bssid, bss->ts, bss->hold, now);
 		if (time_after(now, bss->ts + IEEE80211_SCAN_RESULT_EXPIRE) &&
 		    !atomic_read(&bss->hold))
 			continue;
+		printk(KERN_ERR "%s 4\n", __func__);
 		if (is_bss(&bss->pub, bssid, ssid, ssid_len)) {
 			res = bss;
 			bss_ref_get(rdev, res);
@@ -749,6 +778,8 @@ struct cfg80211_bss *cfg80211_get_bss(struct wiphy *wiphy,
 	spin_unlock_bh(&rdev->bss_lock);
 	if (!res)
 		return NULL;
+	printk(KERN_ERR "%s  res NULL %d\n", __func__, res==NULL);
+
 	trace_cfg80211_return_bss(&res->pub);
 	return &res->pub;
 }

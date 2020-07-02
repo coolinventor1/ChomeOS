@@ -104,9 +104,9 @@ void ipu_psys_subdomains_power(struct ipu_psys *psys, bool on)
 		val = readl(psys->adev->isp->base +
 			    IPU_PSYS_SUBDOMAINS_POWER_STATUS);
 		if (!(val & BIT(31))) {
-			dev_info(&psys->adev->dev,
-				 "PS sub-domains req done with status 0x%x",
-				 val);
+			dev_dbg(&psys->adev->dev,
+				"PS sub-domains req done with status 0x%x",
+				val);
 			break;
 		}
 		i++;
@@ -461,7 +461,6 @@ int ipu_psys_kcmd_start(struct ipu_psys *psys, struct ipu_psys_kcmd *kcmd)
 	}
 
 	ipu_fw_psys_pg_dump(psys, kcmd, "run");
-
 	/*
 	 * Starting from scci_master_20151228_1800, pg start api is split into
 	 * two different calls, making driver responsible to flush pg between
@@ -727,7 +726,7 @@ void ipu_psys_handle_events(struct ipu_psys *psys)
 	bool error;
 	u32 hdl;
 	u16 cmd, status;
-	int res;
+	int res, state;
 
 	do {
 		memset(&event, 0, sizeof(event));
@@ -775,12 +774,17 @@ void ipu_psys_handle_events(struct ipu_psys *psys)
 			 * to notify user to dequeue.
 			 */
 			kppg = ipu_psys_lookup_ppg(psys, hdl);
-			if (!kppg) {
+			if (kppg) {
+				mutex_lock(&kppg->mutex);
+				state = kppg->state;
+				mutex_unlock(&kppg->mutex);
+				if (state == PPG_STATE_STOPPING) {
+					kcmd = ipu_psys_ppg_get_stop_kcmd(kppg);
+					if (!kcmd)
+						error = true;
+				}
+			} else {
 				error = true;
-			} else if (kppg->state == PPG_STATE_STOPPING) {
-				kcmd = ipu_psys_ppg_get_stop_kcmd(kppg);
-				if (!kcmd)
-					error = true;
 			}
 		} else {
 			dev_err(&psys->adev->dev, "invalid event\n");

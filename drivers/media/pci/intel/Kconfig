@@ -14,12 +14,16 @@ config VIDEO_INTEL_IPU
 	  This is the Intel imaging processing unit, found in Intel SoCs and
 	  used for capturing images and video from a camera sensor.
 
-	  To compile this driver, say Y here!
+	  To compile this driver, say Y here! It contains 3 modules -
+	  intel_ipu6, intel_ipu6_isys and intel_ipu6_psys.
 
 choice
 	prompt "intel ipu generation type"
 	depends on VIDEO_INTEL_IPU
 	default VIDEO_INTEL_IPU6
+	help
+	  This option selects the generation of Intel imaging processing unit
+	  to be supported. If in doubt, select default.
 
 config VIDEO_INTEL_IPU6
 	bool "Compile for IPU6 driver"
@@ -27,7 +31,8 @@ config VIDEO_INTEL_IPU6
 	  Sixth generation Intel imaging processing unit found in Intel
 	  SoCs.
 
-	  To compile this driver, say Y here!
+	  To compile this driver, say Y here! Please select the proper option,
+	  it conflicts with other choice.
 
 config VIDEO_INTEL_IPU6SE
         bool "Compile for IPU6SE driver"
@@ -35,7 +40,8 @@ config VIDEO_INTEL_IPU6SE
 	  Slim enhanced sixth generation Intel imaging processing unit found
 	  in Intel SoC.
 
-	  To compile this driver, say Y here!
+	  To compile this driver, say Y here! Please select the proper option,
+	  it conflicts with other choice.
 
 endchoice
 

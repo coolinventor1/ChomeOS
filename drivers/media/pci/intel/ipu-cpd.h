@@ -37,20 +37,17 @@ struct __packed ipu_cpd_module_data_hdr {
 	u8 rsvd[2];
 };
 
+/* ipu_cpd_hdr structure updated as the chksum and
+ * sub_partition_name is unused on host side
+ * CSE layout version 1.6 for ipu6se (hdr_len = 0x10)
+ * CSE layout version 1.7 for ipu6 (hdr_len = 0x14)
+ */
 struct __packed ipu_cpd_hdr {
 	u32 hdr_mark;
 	u32 ent_cnt;
 	u8 hdr_ver;
 	u8 ent_ver;
 	u8 hdr_len;
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-	u8 chksm;
-	u32 name;
-#else
-	u8 rsvd;
-	u32 sub_partition_name;
-	u32 chksm;
-#endif
 };
 
 struct __packed ipu_cpd_ent {

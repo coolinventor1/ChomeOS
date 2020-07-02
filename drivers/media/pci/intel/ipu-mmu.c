@@ -364,8 +364,8 @@ static int allocate_trash_buffer(struct ipu_mmu *mmu)
 
 	/* save the address for the ZLW invalidation */
 	mmu->iova_addr_trash = iova->pfn_lo << PAGE_SHIFT;
-	dev_info(mmu->dev, "iova trash buffer for MMUID: %d is %u\n",
-		 mmu->mmid, (unsigned int)mmu->iova_addr_trash);
+	dev_dbg(mmu->dev, "iova trash buffer for MMUID: %d is %u\n",
+		mmu->mmid, (unsigned int)mmu->iova_addr_trash);
 	return 0;
 
 out_unmap:

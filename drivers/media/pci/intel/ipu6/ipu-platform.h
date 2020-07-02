@@ -6,11 +6,8 @@
 
 #define IPU_NAME			"intel-ipu6"
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-#define IPU_CPD_FIRMWARE_NAME		"intel/ipu6se_fw.bin"
-#else
-#define IPU_CPD_FIRMWARE_NAME		"intel/ipu6_fw.bin"
-#endif
+#define IPU6SE_FIRMWARE_NAME		"intel/ipu6se_fw.bin"
+#define IPU6_FIRMWARE_NAME		"intel/ipu6_fw.bin"
 
 /*
  * The following definitions are encoded to the media_device's model field so
@@ -26,7 +23,7 @@
 #endif
 
 /* declearations, definitions in ipu6.c */
-extern const struct ipu_isys_internal_pdata isys_ipdata;
+extern struct ipu_isys_internal_pdata isys_ipdata;
 extern const struct ipu_psys_internal_pdata psys_ipdata;
 extern const struct ipu_buttress_ctrl isys_buttress_ctrl;
 extern const struct ipu_buttress_ctrl psys_buttress_ctrl;

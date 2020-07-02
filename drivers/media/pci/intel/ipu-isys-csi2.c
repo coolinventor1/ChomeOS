@@ -491,16 +491,14 @@ int ipu_isys_csi2_init(struct ipu_isys_csi2 *csi2,
 		 IPU_ISYS_ENTITY_PREFIX " CSI-2 %u", index);
 	v4l2_set_subdevdata(&csi2->asd.sd, &csi2->asd);
 
-	mutex_lock(&csi2->asd.mutex);
 	rval = v4l2_device_register_subdev(&isys->v4l2_dev, &csi2->asd.sd);
 	if (rval) {
-		mutex_unlock(&csi2->asd.mutex);
 		dev_info(&isys->adev->dev, "can't register v4l2 subdev\n");
 		goto fail;
 	}
 
+	mutex_lock(&csi2->asd.mutex);
 	__ipu_isys_subdev_set_ffmt(&csi2->asd.sd, NULL, &fmt);
-
 	mutex_unlock(&csi2->asd.mutex);
 
 	snprintf(csi2->av.vdev.name, sizeof(csi2->av.vdev.name),

@@ -1438,7 +1438,7 @@ int ipu_isys_video_set_streaming(struct ipu_isys_video *av,
 		stop_streaming_firmware(av);
 
 		/* stop external sub-device now. */
-		dev_err(dev, "s_stream %s (ext)\n", ip->external->entity->name);
+		dev_info(dev, "stream off %s\n", ip->external->entity->name);
 
 		v4l2_subdev_call(esd, video, s_stream, state);
 	}
@@ -1451,8 +1451,6 @@ int ipu_isys_video_set_streaming(struct ipu_isys_video *av,
 	while ((entity = media_graph_walk_next(&ip->graph))) {
 		sd = media_entity_to_v4l2_subdev(entity);
 
-		dev_dbg(dev, "set stream: entity %s\n", entity->name);
-
 		/* Non-subdev nodes can be safely ignored here. */
 		if (!is_media_entity_v4l2_subdev(entity))
 			continue;
@@ -1463,7 +1461,8 @@ int ipu_isys_video_set_streaming(struct ipu_isys_video *av,
 		    ip->external->entity == entity)
 			continue;
 
-		dev_dbg(dev, "s_stream %s\n", entity->name);
+		dev_dbg(dev, "s_stream %s entity %s\n", state ? "on" : "off",
+			entity->name);
 		rval = v4l2_subdev_call(sd, video, s_stream, state);
 		if (!state)
 			continue;
@@ -1491,8 +1490,7 @@ int ipu_isys_video_set_streaming(struct ipu_isys_video *av,
 			ip->source, ip->stream_handle);
 
 		/* Start external sub-device now. */
-		dev_dbg(dev, "set stream: s_stream %s (ext)\n",
-			ip->external->entity->name);
+		dev_info(dev, "stream on %s\n", ip->external->entity->name);
 
 		rval = v4l2_subdev_call(esd, video, s_stream, state);
 		if (rval)

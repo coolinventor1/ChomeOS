@@ -140,13 +140,6 @@ static struct bus_type ipu_bus = {
 
 static struct mutex ipu_bus_mutex;
 
-static void ipu_bus_release(struct device *dev)
-{
-	struct ipu_bus_device *adev = to_ipu_bus_device(dev);
-
-	kfree(adev);
-}
-
 struct ipu_bus_device *ipu_bus_add_device(struct pci_dev *pdev,
 					  struct device *parent, void *pdata,
 					  struct ipu_buttress_ctrl *ctrl,
@@ -156,13 +149,12 @@ struct ipu_bus_device *ipu_bus_add_device(struct pci_dev *pdev,
 	struct ipu_device *isp = pci_get_drvdata(pdev);
 	int rval;
 
-	adev = kzalloc(sizeof(*adev), GFP_KERNEL);
+	adev = devm_kzalloc(&pdev->dev, sizeof(*adev), GFP_KERNEL);
 	if (!adev)
 		return ERR_PTR(-ENOMEM);
 
 	adev->dev.parent = parent;
 	adev->dev.bus = &ipu_bus;
-	adev->dev.release = ipu_bus_release;
 	adev->dev.dma_ops = &ipu_dma_ops;
 	adev->dma_mask = DMA_BIT_MASK(isp->secure_mode ?
 				      IPU_MMU_ADDRESS_BITS :
@@ -178,7 +170,6 @@ struct ipu_bus_device *ipu_bus_add_device(struct pci_dev *pdev,
 	rval = device_register(&adev->dev);
 	if (rval) {
 		put_device(&adev->dev);
-		kfree(adev);
 		return ERR_PTR(rval);
 	}
 

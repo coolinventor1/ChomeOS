@@ -992,7 +992,7 @@ static int cpd_fw_reload(struct ipu_device *isp)
 			      &isp->pdev->dev);
 	if (rval) {
 		dev_err(&isp->pdev->dev, "Requesting firmware(%s) failed\n",
-			IPU_CPD_FIRMWARE_NAME);
+			isp->cpd_fw_name);
 		return rval;
 	}
 
@@ -1179,6 +1179,11 @@ static int query_sp(struct ipu_bus_device *adev)
 	return val == IPU_PSYS_SPC_STATUS_READY;
 }
 
+#ifdef CONFIG_VIDEO_INTEL_IPU6SE
+#define IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID IPU6SE_FW_PSYS_N_PSYS_CMD_QUEUE_ID
+#else
+#define IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID IPU6_FW_PSYS_N_PSYS_CMD_QUEUE_ID
+#endif
 static int ipu_psys_fw_init(struct ipu_psys *psys)
 {
 	struct ipu_fw_syscom_queue_config
@@ -1583,7 +1588,8 @@ static void __exit ipu_psys_exit(void)
 }
 
 static const struct pci_device_id ipu_pci_tbl[] = {
-	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6SE_PCI_ID)},
 	{0,}
 };
 MODULE_DEVICE_TABLE(pci, ipu_pci_tbl);

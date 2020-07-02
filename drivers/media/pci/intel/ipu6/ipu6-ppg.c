@@ -365,7 +365,7 @@ int ipu_psys_ppg_stop(struct ipu_psys_ppg *kppg)
 		kcmd_temp.fh = kppg->fh;
 		kcmd = &kcmd_temp;
 		/* delete kppg in stop list to avoid this ppg resuming */
-		ipu_psys_scheduler_update_list(kppg, false, false);
+		ipu_psys_scheduler_remove_kppg(kppg, SCHED_STOP_LIST);
 	}
 
 	ppg_id = ipu_fw_psys_pg_get_id(kcmd);

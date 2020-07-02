@@ -484,8 +484,8 @@ int ipu6_isys_phy_ready(struct ipu_isys *isys, unsigned int phy_id)
 
 	for (i = 0; i < LOOP; i++) {
 		val = readl(isys_base + CSI_REG_HUB_GPREG_PHY_STATUS(phy_id));
-		dev_info(&isys->adev->dev, "PHY%d ready status 0x%x\n",
-			 phy_id, val);
+		dev_dbg(&isys->adev->dev, "PHY%d ready status 0x%x\n",
+			phy_id, val);
 		if (val & CSI_REG_HUB_GPREG_PHY_STATUS_PHY_READY)
 			return 0;
 		usleep_range(10, 20);
@@ -493,7 +493,6 @@ int ipu6_isys_phy_ready(struct ipu_isys *isys, unsigned int phy_id)
 
 	dev_warn(&isys->adev->dev, "PHY%d ready timeout\n", phy_id);
 
-	return 0;
 	return -ETIMEDOUT;
 }
 
@@ -525,9 +524,9 @@ int ipu6_isys_phy_ppi_tinit_done(struct ipu_isys *isys,
 			usleep_range(10, 20);
 		}
 		if (j == LOOP)
-			dev_warn(&isys->adev->dev,
-				 "phy %d ppi %d tinit NOT done!",
-				 phy_id, i);
+			dev_dbg(&isys->adev->dev,
+				"phy %d ppi %d tinit NOT done!",
+				phy_id, i);
 	}
 
 	return -ETIMEDOUT;
@@ -630,7 +629,7 @@ int ipu6_isys_phy_config(struct ipu_isys *isys)
 }
 
 void __maybe_unused ipu6_isys_phy_dump_status(struct ipu_isys *isys,
-					     struct ipu_isys_csi2_config *cfg)
+					      struct ipu_isys_csi2_config *cfg)
 {
 	unsigned int port, phy_id, nlanes;
 	struct ipu_bus_device *adev = to_ipu_bus_device(&isys->adev->dev);

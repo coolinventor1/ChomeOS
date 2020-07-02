@@ -141,6 +141,37 @@ void bt_err_ratelimited(const char *fmt, ...);
 
 void bt_set_debug(bool enabled);
 
+#if IS_ENABLED(CONFIG_BT_DEBUG_FUNC_NAMES)
+#define BT_INFO(fmt, ...)	\
+	bt_info("%s():" fmt "\n", __func__, ##__VA_ARGS__)
+#define BT_WARN(fmt, ...)	\
+	bt_warn("%s():" fmt "\n", __func__, ##__VA_ARGS__)
+#define BT_ERR(fmt, ...)	\
+	bt_err("%s():" fmt "\n", __func__, ##__VA_ARGS__)
+#define BT_DBG(fmt, ...)	\
+	pr_debug("%s():" fmt "\n", __func__, ##__VA_ARGS__)
+
+#define BT_ERR_RATELIMITED(fmt, ...) \
+	bt_err_ratelimited("%s(): " fmt "\n", __func__, ##__VA_ARGS__)
+
+#define bt_dev_info(hdev, fmt, ...)				\
+	bt_info("%s:%s(): " fmt "\n", (hdev)->name, __func__, ##__VA_ARGS__)
+#define bt_dev_warn(hdev, fmt, ...)				\
+	bt_warn("%s:%s(): " fmt "\n", (hdev)->name, __func__, ##__VA_ARGS__)
+#define bt_dev_err(hdev, fmt, ...)				\
+	bt_err("%s:%s(): " fmt "\n", (hdev)->name, __func__, ##__VA_ARGS__)
+#define bt_dev_dbg(hdev, fmt, ...)				\
+	bt_dbg("%s:%s(): " fmt "\n", (hdev)->name, __func__, ##__VA_ARGS__)
+
+#define bt_dev_warn_ratelimited(hdev, fmt, ...)			\
+	bt_warn_ratelimited("%s:%s(): " fmt, (hdev)->name,	\
+			    __func__, ##__VA_ARGS__)
+#define bt_dev_err_ratelimited(hdev, fmt, ...)			\
+	bt_err_ratelimited("%s:%s(): " fmt "\n", (hdev)->name,	\
+			   __func__, ##__VA_ARGS__)
+
+#else
+
 #define BT_INFO(fmt, ...)	bt_info(fmt "\n", ##__VA_ARGS__)
 #define BT_WARN(fmt, ...)	bt_warn(fmt "\n", ##__VA_ARGS__)
 #define BT_ERR(fmt, ...)	bt_err(fmt "\n", ##__VA_ARGS__)
@@ -161,6 +192,7 @@ void bt_set_debug(bool enabled);
 	bt_warn_ratelimited("%s: " fmt, (hdev)->name, ##__VA_ARGS__)
 #define bt_dev_err_ratelimited(hdev, fmt, ...)			\
 	BT_ERR_RATELIMITED("%s: " fmt, (hdev)->name, ##__VA_ARGS__)
+#endif
 
 /* Connection and socket states */
 enum {

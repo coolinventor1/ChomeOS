@@ -133,4 +133,15 @@ config BT_DEBUGFS
 	  Provide extensive information about internal Bluetooth states
 	  in debugfs.
 
+config BT_DEBUG_FUNC_NAMES
+	bool "Include function names in debugging statements"
+	depends on BT
+	default n
+	help
+	  Provides an option to include function names in debugging
+	  statements.
+
+	  When enabled, trace statements will include the function name as a
+	  prefix which may help developer identify the source code references.
+
 source "drivers/bluetooth/Kconfig"

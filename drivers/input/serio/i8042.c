@@ -528,7 +528,7 @@ static irqreturn_t i8042_interrupt(int irq, void *dev_id)
 	if (unlikely(~str & I8042_STR_OBF)) {
 		spin_unlock_irqrestore(&i8042_lock, flags);
 		if (irq)
-			dbg("Interrupt %d, without any data\n", irq);
+			dbg("Interrupt %d, without any data STR=%#x\n", irq, str);
 		ret = 0;
 		goto out;
 	}
@@ -585,8 +585,8 @@ static irqreturn_t i8042_interrupt(int irq, void *dev_id)
 	port = &i8042_ports[port_no];
 	serio = port->exists ? port->serio : NULL;
 
-	filter_dbg(port->driver_bound, data, "<- i8042 (interrupt, %d, %d%s%s)\n",
-		   port_no, irq,
+	filter_dbg(port->driver_bound, data, "<- i8042 (interrupt, %d, %d, %#x%s%s)\n",
+		   port_no, irq, str,
 		   dfl & SERIO_PARITY ? ", bad parity" : "",
 		   dfl & SERIO_TIMEOUT ? ", timeout" : "");
 

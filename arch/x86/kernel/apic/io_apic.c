@@ -657,12 +657,23 @@ int save_ioapic_entries(void)
 	return err;
 }
 
+void mask_espi(void)
+{
+	static void * __iomem espi_base;
+	if (!espi_base)
+		espi_base = ioremap(0xfec20000, 0x100);
+
+	writel(0x00100200, espi_base + 0xa8);
+}
+
 /*
  * Mask all IO APIC entries.
  */
 void mask_ioapic_entries(void)
 {
 	int apic, pin;
+
+	mask_espi();
 
 	for_each_ioapic(apic) {
 		if (!ioapics[apic].saved_registers)

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "111579a1_aaa45b24",
+        "filename": "arch/x86/kernel/acpi/boot.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-07-02T04:08:40Z",
+      "side": 1,
+      "message": "You can change these here: https://source.corp.google.com/chromeos_public/src/third_party/coreboot/src/mainboard/google/zork/variants/baseboard/devicetree.cb;l\u003d101?q\u003df:devicetree\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fthird_party%2Fcoreboot%2Fsrc%2Fmainboard%2Fgoogle%2Fzork%2F",
+      "range": {
+        "startLine": 527,
+        "startChar": 5,
+        "endLine": 527,
+        "endChar": 11
+      },
+      "revId": "6104b3170e2435c1648877c74efefd679ed7e93b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

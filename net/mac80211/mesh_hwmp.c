@@ -382,9 +382,13 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 	return (u32)result;
 }
 
-void mesh_continuous_tx_fail_cnt(struct sta_info *sta)
+void mesh_continuous_tx_fail_cnt(struct sta_info *sta,
+				 enum nl80211_mpath_change_notify event)
 {
 	int i;
+
+	cfg80211_cqm_mpath_change_notify(sta->sdata->dev, sta->sta.addr,
+					 event, GFP_KERNEL);
 
 	if (sta->mesh->tx_fail_log != MESH_ENABLE_TX_FAIL_COUNT_LOG)
 		return;
@@ -536,7 +540,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 					  new_metric, action,
 					  sta->rx_stats.last_signal,
 					  sta->rx_stats_avg.signal);
-				mesh_continuous_tx_fail_cnt(sta);
+				mesh_continuous_tx_fail_cnt(sta,
+							    NL80211_MPATH_METRIC_CHANGE);
 			}
 			mesh_path_assign_nexthop(mpath, sta);
 			mpath->flags |= MESH_PATH_SN_VALID;
@@ -597,7 +602,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 					  last_hop_metric, action,
 					  sta->rx_stats.last_signal,
 					  sta->rx_stats_avg.signal);
-				mesh_continuous_tx_fail_cnt(sta);
+				mesh_continuous_tx_fail_cnt(sta,
+							    NL80211_MPATH_METRIC_CHANGE);
 			}
 
 			mesh_path_assign_nexthop(mpath, sta);

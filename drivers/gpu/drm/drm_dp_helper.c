@@ -243,6 +243,10 @@ static int drm_dp_dpcd_access(struct drm_dp_aux *aux, u8 request,
 					goto unlock;
 
 				ret = -EPROTO;
+			} else if (native_reply == DP_AUX_NATIVE_REPLY_DEFER) {
+				DRM_ERROR("I915-DEBUG: %s %d AUX_DEFER\n", __FUNCTION__, __LINE__);
+			} else if (native_reply == DP_AUX_NATIVE_REPLY_NACK) {
+				DRM_ERROR("I915-DEBUG: %s %d AUX_NAK\n", __FUNCTION__, __LINE__);
 			} else
 				ret = -EIO;
 		}

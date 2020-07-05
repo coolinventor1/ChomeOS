@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "752fa527_5fe0286c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-05T13:46:45Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e \u003e Patch Set 1: Code-Review+2\n\u003e \u003e \n\u003e \u003e Be sure to also include this CL as the Cq-Depend of the revert CL\n\u003e \n\u003e Since it\u0027s part of the same series, it is not necessary as these will be committed together.\n\u003e \n\u003e Please review the rest of the patches in the series, I typically only add reviewers on the top commit to save you some mailbox space :)\n\nIn my understanding, even though you commit this together with the revert, in some rare case CQ might pick the revert first, then only on a later batch pick this CL. If that happens, we potentially have a build version which is broken.\n\nHowever, CQ has change since I learn this quirk, so perhaps this is no longer a problem. Still, I always wire the Cq-depends just in case.\n\n+2\u0027ed the rest of patches in the series.",
+      "revId": "97285399e682dc1fb18f0b7cd5e16f23261f28de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

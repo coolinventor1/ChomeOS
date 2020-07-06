@@ -3483,6 +3483,10 @@ int kbase_device_pm_init(struct kbase_device *kbdev)
 #else
 	err = power_control_init(kbdev);
 #endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT && CONFIG_OF */
+	if (err == -EPROBE_DEFER) {
+		/* EPROBE_DEFER should be ignored */
+		return 0;
+	}
 	return err;
 }
 

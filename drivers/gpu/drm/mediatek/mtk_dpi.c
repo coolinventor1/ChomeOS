@@ -557,6 +557,8 @@ static void mtk_dpi_encoder_mode_set(struct drm_encoder *encoder,
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
+
+	dev_info(dpi->dev, "drm mode_set\n");
 }
 
 static void mtk_dpi_encoder_disable(struct drm_encoder *encoder)
@@ -576,6 +578,8 @@ static void mtk_dpi_encoder_enable(struct drm_encoder *encoder)
 
 	for (i = 0; i < 0x100; i = i + 4)
 		dev_info(dpi->dev, "dpi-reg[0x%x] = 0x%x", i, readl(dpi->regs + i));
+
+	dev_info(dpi->dev, "drm encoder enable\n");
 }
 
 static int mtk_dpi_atomic_check(struct drm_encoder *encoder,

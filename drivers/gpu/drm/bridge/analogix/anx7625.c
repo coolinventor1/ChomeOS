@@ -1549,8 +1549,8 @@ static enum drm_connector_status anx7625_detect(struct drm_connector *connector,
 	if (ctx->pdata.internal_panel)
 		return connector_status_connected;
 
-	//if (!ctx->hpd_status)
-	//	return connector_status_disconnected;
+	if (!ctx->hpd_status)
+		return connector_status_disconnected;
 
 	return connector_status_connected;
 }

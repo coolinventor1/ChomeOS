@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1c6cb6_87a14785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-06T08:07:47Z",
+      "side": 1,
+      "message": "Hi CK,\n\nCould you also merge the following tree into this branch?\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2282451\n\nThis brings mtk-vcodec support to the same level as 4.19 was for Kukui and can be used as a base for further codec development.",
+      "revId": "531742586a334de948434dc69d604d3bc2c904af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

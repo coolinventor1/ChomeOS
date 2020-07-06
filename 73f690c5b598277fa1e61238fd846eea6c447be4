@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8b5aace_90b2b9fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2020-07-06T17:01:34Z",
+      "side": 1,
+      "message": "M84 merge approved in http://b/158099874#comment18",
+      "revId": "73f690c5b598277fa1e61238fd846eea6c447be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

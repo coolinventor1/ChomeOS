@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea28fb62_d84b4984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-06T17:28:38Z",
+      "side": 1,
+      "message": "Let\u0027s see if Disallow-Recycled-Builds helps.",
+      "revId": "7f10ad27baf1dfcc6d4e95c5e8133741b91388fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

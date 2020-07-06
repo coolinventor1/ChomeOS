@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "897e8fec_6bf82df1",
+        "filename": "drivers/gpu/arm/valhall/ipa/mali_kbase_ipa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-06T09:02:40Z",
+      "side": 1,
+      "message": "I think you can just remove that line.",
+      "revId": "bea399a4e028b15696b8184b96556da0a189ab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d2adfd_41507d62",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-06T09:02:40Z",
+      "side": 1,
+      "message": "Really? Shouldn\u0027t we wait for the appropriate driver to be available?",
+      "revId": "bea399a4e028b15696b8184b96556da0a189ab54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

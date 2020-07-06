@@ -1,0 +1,11 @@
+[    5.226025]  ddp_cmdq_cb+0x2c/0x58
+[    5.229421]  cmdq_pkt_flush_async_cb+0xcc/0xe0
+[    5.233859]  cmdq_task_exec_done+0x40/0x84
+[    5.237947]  cmdq_irq_handler+0x228/0x300
+[    5.241953]  __handle_irq_event_percpu+0xd8/0x294
+[    5.246650]  handle_irq_event+0x60/0xd4
+[    5.250479]  handle_fasteoi_irq+0xa4/0x1d4
+[    5.254568]  __handle_domain_irq+0xac/0xc8
+[    5.258659]  gic_handle_irq+0x124/0x1a4
+[    5.262488]  el1_irq+0xb0/0x128
+[    5.265626]  cpuidle_enter_state+0x3a8

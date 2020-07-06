@@ -250,7 +250,31 @@ struct mtk_ddp_comp *mtk_drm_ddp_comp_for_plane(struct drm_crtc *crtc,
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 static void ddp_cmdq_cb(struct cmdq_cb_data data)
 {
-	cmdq_pkt_destroy(data.data);
+	struct crtc_cmdq_cb_param *cb_param;
+	struct mtk_drm_crtc *mtk_crtc;
+	struct mtk_crtc_state *state;
+
+	if (!data.data) {
+		WARN(1, "%s: no callback data\n", __func__);
+		return;
+	}
+
+	cb_param = (struct crtc_cmdq_cb_param *) data.data;
+	mtk_crtc = cb_param->mtk_crtc;
+
+	if(!mtk_crtc) {
+		WARN(1, "%s: crtc is null\n", __func__);
+		return;
+	}
+
+	state = to_mtk_crtc_state(mtk_crtc->base.state);
+
+	if (data.sta == CMDQ_CB_NORMAL) {
+		state->pending_config = false;
+		mtk_crtc->pending_planes = false;
+		mtk_crtc->pending_async_planes = false;
+	}
+	cmdq_pkt_destroy(cb_param->cmdq_handle);
 }
 #endif
 
@@ -419,7 +443,8 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 				    state->pending_vrefresh, 0,
 				    cmdq_handle);
 
-		state->pending_config = false;
+		if (!cmdq_handle)
+			state->pending_config = false;
 	}
 
 	if (mtk_crtc->pending_planes) {
@@ -441,7 +466,8 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			plane_state->pending.config = false;
 		}
-		mtk_crtc->pending_planes = false;
+		if (!cmdq_handle)
+			mtk_crtc->pending_planes = false;
 	}
 
 	if (mtk_crtc->pending_async_planes) {
@@ -463,7 +489,8 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			plane_state->pending.async_config = false;
 		}
-		mtk_crtc->pending_async_planes = false;
+		if (!cmdq_handle)
+			mtk_crtc->pending_async_planes = false;
 	}
 
 	if (crtc->state->color_mgmt_changed) {
@@ -481,6 +508,7 @@ static void mtk_drm_crtc_hw_config(struct mtk_drm_crtc *mtk_crtc)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_pkt *cmdq_handle;
+	struct crtc_cmdq_cb_param *cb_param;
 #endif
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
@@ -520,7 +548,14 @@ static void mtk_drm_crtc_hw_config(struct mtk_drm_crtc *mtk_crtc)
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
-		cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb, cmdq_handle);
+		cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
+		if (!cb_param) {
+			WARN(1, "cb_param alloc fail\n");
+			return;
+		}
+		cb_param->mtk_crtc = mtk_crtc;
+		cb_param->cmdq_handle = cmdq_handle;
+		cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb, cb_param);
 	}
 #endif
 	mutex_unlock(&mtk_crtc->hw_lock);

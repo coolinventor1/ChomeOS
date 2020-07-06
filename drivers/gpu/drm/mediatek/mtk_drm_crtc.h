@@ -22,6 +22,11 @@
 #define MTK_MAX_BPC	10
 #define MTK_MIN_BPC	3
 
+struct crtc_cmdq_cb_param {
+	struct mtk_drm_crtc *mtk_crtc;
+	struct cmdq_pkt *cmdq_handle;
+};
+
 void mtk_drm_crtc_commit(struct drm_crtc *crtc);
 void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *comp);
 int mtk_drm_crtc_create(struct drm_device *drm_dev,

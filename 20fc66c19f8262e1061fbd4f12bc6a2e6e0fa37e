@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bfe5fd2_6c1c0296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-06T23:41:35Z",
+      "side": 1,
+      "message": "Entire series is present: https://www.spinics.net/lists/netdev/msg664824.html",
+      "revId": "20fc66c19f8262e1061fbd4f12bc6a2e6e0fa37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "531742586a334de948434dc69d604d3bc2c904af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccf11f95_322f594f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-07T07:15:10Z",
+      "side": 1,
+      "message": "Hi, Alexandre:\n\nWhen I rebase Asurada codec ToT onto this ToT, I get some conflict. Maybe I need to rebase this ToT onto latest master first, but display does not work [1]. So let\u0027s fix the display problem first.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2275677",
+      "parentUuid": "bb1c6cb6_87a14785",
+      "revId": "531742586a334de948434dc69d604d3bc2c904af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

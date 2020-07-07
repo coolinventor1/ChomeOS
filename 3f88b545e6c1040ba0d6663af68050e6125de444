@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7123d509_551adf59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-07T00:29:01Z",
+      "side": 1,
+      "message": "nit: Bluetooth: Use whitelist for scan policy when suspending",
+      "revId": "3f88b545e6c1040ba0d6663af68050e6125de444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ec1a97_d6617309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-07T00:29:01Z",
+      "side": 1,
+      "message": "nit: should use the whitelist",
+      "revId": "3f88b545e6c1040ba0d6663af68050e6125de444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28fc0e1c_ffb1e1b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -13,6 +47,23 @@
       "writtenOn": "2020-07-07T00:03:50Z",
       "side": 1,
       "message": "Thanks to Abhishek\u0027s review, this bug was catched.",
+      "revId": "3f88b545e6c1040ba0d6663af68050e6125de444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da628b22_6feee893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-07T00:29:01Z",
+      "side": 1,
+      "message": "LGTM with some nits in commit message",
       "revId": "3f88b545e6c1040ba0d6663af68050e6125de444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

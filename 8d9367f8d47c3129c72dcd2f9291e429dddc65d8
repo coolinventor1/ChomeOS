@@ -16,6 +16,29 @@
       "revId": "8d9367f8d47c3129c72dcd2f9291e429dddc65d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43a87152_a70697aa",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:55:35Z",
+      "side": 1,
+      "message": "kmalloc is enough since you\u0027re override all the data anyway.",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 9
+      },
+      "revId": "8d9367f8d47c3129c72dcd2f9291e429dddc65d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

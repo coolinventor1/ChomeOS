@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce169f3d_68a2a385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:50:26Z",
+      "side": 1,
+      "message": "I find this patch quite hard to read without the previous one (especially now that bounced_buf is fairly tricky to understand), can we merge them?",
+      "revId": "8d9367f8d47c3129c72dcd2f9291e429dddc65d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

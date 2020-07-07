@@ -16,6 +16,24 @@
       "revId": "98e78430b86783142342ea7f0a177721e505af5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31088cce_f23e7ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-07T06:22:00Z",
+      "side": 1,
+      "message": "One debug method is to dump cmdq packet in ddp_cmdq_cb() when status is normal. We may find out which register setting is abnormal.",
+      "parentUuid": "1c109074_0a7569b9",
+      "revId": "98e78430b86783142342ea7f0a177721e505af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

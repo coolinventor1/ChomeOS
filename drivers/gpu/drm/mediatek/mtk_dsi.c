@@ -150,6 +150,9 @@
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
 	(type == MIPI_DSI_DCS_READ))
 
+#define MIN_HFP_BYTE		0x02
+#define MIN_HBP_BYTE		0x02
+
 struct mtk_phy_timing {
 	u32 lpx;
 	u32 da_hs_prepare;
@@ -447,6 +450,7 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	u32 horizontal_sync_active_byte;
 	u32 horizontal_backporch_byte;
 	u32 horizontal_frontporch_byte;
+	s32 signed_hfp_byte, signed_hbp_byte;
 	u32 dsi_tmp_buf_bpp, data_phy_cycles;
 	struct mtk_phy_timing *timing = &dsi->phy_timing;
 
@@ -465,6 +469,12 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	if (dsi->driver_data->has_size_ctl)
 		writel(vm->vactive << 16 | vm->hactive,
 		       dsi->regs + DSI_SIZE_CON);
+
+	pr_err("%s 0x%px %dx%d 0x%X\n",
+		__func__,
+		dsi->regs,
+		vm->hactive, vm->vactive,
+		readl(dsi->regs + DSI_SIZE_CON));
 
 	horizontal_sync_active_byte = (vm->hsync_len * dsi_tmp_buf_bpp - 10);
 
@@ -514,6 +524,20 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 			horizontal_frontporch_byte = vm->hfront_porch *
 						     dsi_tmp_buf_bpp;
 		}
+	}
+
+	signed_hfp_byte = (s32)horizontal_frontporch_byte;
+	signed_hbp_byte = (s32)horizontal_backporch_byte;
+
+	if (signed_hfp_byte + signed_hbp_byte < MIN_HFP_BYTE + MIN_HBP_BYTE) {
+		DRM_WARN("Calculated hfp_byte and hbp_byte are too small, "
+			 "panel may not work properly.\n");
+	} else if (signed_hfp_byte < MIN_HFP_BYTE) {
+		horizontal_frontporch_byte = MIN_HFP_BYTE;
+		horizontal_backporch_byte -= MIN_HFP_BYTE - signed_hfp_byte;
+	} else if (signed_hbp_byte < MIN_HBP_BYTE) {
+		horizontal_frontporch_byte -= MIN_HBP_BYTE - signed_hbp_byte;
+		horizontal_backporch_byte = MIN_HBP_BYTE;
 	}
 
 	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
@@ -616,8 +640,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
-	if (++dsi->refcount != 1)
+	if (++dsi->refcount != 1) {
+		pr_warn("%s aready power on %d\n", __func__, dsi->refcount);
 		return 0;
+	}
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	switch (dsi->format) {
 	case MIPI_DSI_FMT_RGB565:
@@ -642,7 +670,9 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_refcount;
 	}
 
-	phy_power_on(dsi->phy);
+	ret = phy_power_on(dsi->phy);
+
+	dev_err(dev, "phy_power_on %d\n", ret);
 
 	ret = clk_prepare_enable(dsi->engine_clk);
 	if (ret < 0) {
@@ -661,6 +691,11 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	if (dsi->driver_data->has_shadow_ctl)
 		writel(FORCE_COMMIT | BYPASS_SHADOW,
 		       dsi->regs + DSI_SHADOW_DEBUG);
+
+	pr_err("%s 0x%px shadow 0x%X\n",
+			__func__,
+			dsi->regs,
+			readl(dsi->regs + DSI_SHADOW_DEBUG));
 
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_phy_timconfig(dsi);
@@ -721,8 +756,12 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
 
-	if (dsi->enabled)
+	if (dsi->enabled) {
+		pr_warn("%s aready enable %d\n", __func__, dsi->enabled);
 		return;
+	}
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0) {
@@ -778,6 +817,8 @@ static void mtk_dsi_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+
 	mtk_output_dsi_enable(dsi);
 }
 
@@ -791,6 +832,8 @@ static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
 static void mtk_dsi_ddp_start(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	mtk_dsi_poweron(dsi);
 }
@@ -1108,6 +1151,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		goto err_unregister_host;
 	}
 
+	pr_err("%s regs 0x%px 0x%X\n", __func__, dsi->regs, regs->start);
+
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy)) {
 		ret = PTR_ERR(dsi->phy);
@@ -1136,11 +1181,11 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		goto err_unregister_host;
 	}
 
-	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_LOW);
+	//irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_LOW);
 	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dsi_irq,
-			       IRQF_TRIGGER_LOW, dev_name(&pdev->dev), dsi);
+			       IRQF_TRIGGER_NONE, dev_name(&pdev->dev), dsi);
 	if (ret) {
-		dev_err(&pdev->dev, "failed to request mediatek dsi irq\n");
+		dev_err(&pdev->dev, "failed to request mediatek dsi irqxxxxxxxxxxxxx\n");
 		goto err_unregister_host;
 	}
 

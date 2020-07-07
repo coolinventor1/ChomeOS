@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed89a8ca_e4c14e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "Makes sure to add below the --- a short explanation about the issue you had with bitmaps.",
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9a99ae_e31ee6c6",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "Can you please describe what value you are storing in that array?",
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88344661_d54e601e",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "This isn\u0027t super easy to read. And some maintainers shout at ?: .-/\n\nI\u0027d do:\n\nif (pageno + length \u003d\u003d mem-\u003epages)\n  count \u003d 0;\nelse\n   count \u003d mem-\u003ebounce_buf[pageno + length];",
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b72c487d_74f59d8f",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "nit: single space",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 140,
+        "endChar": 11
+      },
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9684bb91_4663b9e6",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "nit: no space?",
+      "range": {
+        "startLine": 142,
+        "startChar": 50,
+        "endLine": 142,
+        "endChar": 51
+      },
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c784e31d_a675ee44",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "why do you increment by length? In theory +1 should be enough right?",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 55
+      },
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd21316_cd3d359a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-07T02:54:53Z",
+      "side": 1,
+      "message": "Add braces {} please",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 162,
+        "endChar": 56
+      },
+      "revId": "9c01a0956b87f1b567917959fa89e05b9ea83450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

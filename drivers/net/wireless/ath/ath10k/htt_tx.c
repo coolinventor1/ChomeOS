@@ -167,6 +167,7 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 				   bool is_presp)
 {
 	struct ath10k *ar = htt->ar;
+	ath10k_info(ar, "%s 1 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 
 	lockdep_assert_held(&htt->tx_lock);
 
@@ -178,6 +179,7 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 		return -EBUSY;
 
 	htt->num_pending_mgmt_tx++;
+	ath10k_info(ar, "%s 2 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 
 	return 0;
 }
@@ -185,11 +187,13 @@ int ath10k_htt_tx_mgmt_inc_pending(struct ath10k_htt *htt, bool is_mgmt,
 void ath10k_htt_tx_mgmt_dec_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
+	ath10k_info(htt->ar, "%s 1 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 
 	if (!htt->ar->hw_params.max_probe_resp_desc_thres)
 		return;
 
 	htt->num_pending_mgmt_tx--;
+	ath10k_info(htt->ar, "%s 2 htt->num_pending_mgmt_tx:%d\n", __func__, htt->num_pending_mgmt_tx);
 }
 
 int ath10k_htt_tx_alloc_msdu_id(struct ath10k_htt *htt, struct sk_buff *skb)
@@ -1296,6 +1300,10 @@ static int ath10k_htt_tx_hl(struct ath10k_htt *htt, enum ath10k_hw_txrx_mode txm
 	     ieee80211_is_disassoc(hdr->frame_control)) &&
 	     ieee80211_has_protected(hdr->frame_control)) {
 		skb_put(msdu, IEEE80211_CCMP_MIC_LEN);
+	}
+
+	if (ieee80211_is_mgmt(hdr->frame_control)) {
+		ath10k_info(ar, "%s mgmt fc 0x%x\n", __func__, hdr->frame_control);
 	}
 
 	data_len = msdu->len;

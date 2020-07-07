@@ -391,6 +391,8 @@ static irqreturn_t gpio_keys_gpio_isr(int irq, void *dev_id)
 {
 	struct gpio_button_data *bdata = dev_id;
 
+	pr_info("DOUG: %s\n", __func__);
+
 	BUG_ON(irq != bdata->irq);
 
 	if (bdata->button->wakeup) {
@@ -435,6 +437,8 @@ static irqreturn_t gpio_keys_irq_isr(int irq, void *dev_id)
 	struct gpio_button_data *bdata = dev_id;
 	struct input_dev *input = bdata->input;
 	unsigned long flags;
+
+	pr_info("DOUG: %s\n", __func__);
 
 	BUG_ON(irq != bdata->irq);
 

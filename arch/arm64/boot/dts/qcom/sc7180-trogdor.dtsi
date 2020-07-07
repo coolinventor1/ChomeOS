@@ -230,6 +230,7 @@
 	};
 
 	gpio_keys: gpio-keys {
+#if 0
 		compatible = "gpio-keys";
 		status = "disabled";
 		pinctrl-names = "default";
@@ -240,6 +241,20 @@
 
 			/* Insert = low, eject = high */
 			gpios = <&tlmm 52 GPIO_ACTIVE_LOW>;
+			linux,code = <SW_PEN_INSERTED>;
+			linux,input-type = <EV_SW>;
+			wakeup-event-action = <EV_ACT_DEASSERTED>;
+			wakeup-source;
+		};
+#endif
+
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&bios_flash_wp_l>;
+
+		testing {
+			label = "Testing";
+			gpios = <&tlmm 66 GPIO_ACTIVE_LOW>;
 			linux,code = <SW_PEN_INSERTED>;
 			linux,input-type = <EV_SW>;
 			wakeup-event-action = <EV_ACT_DEASSERTED>;
@@ -1222,7 +1237,7 @@ ap_spi_fp: &spi10 {
 	 * pinctrl settings for pins that have no real owners.
 	 */
 	pinctrl-names = "default";
-	pinctrl-0 = <&bios_flash_wp_l>, <&ap_suspend_l_neuter>;
+	pinctrl-0 = <&ap_suspend_l_neuter>;
 
 	amp_en: amp-en {
 		pinmux {

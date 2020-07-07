@@ -851,6 +851,7 @@ static void msm_gpio_update_dual_edge_parent(struct irq_data *d)
 	type = val ? IRQ_TYPE_EDGE_FALLING : IRQ_TYPE_EDGE_RISING;
 
 	do {
+		pr_info("DOUG: in dual edge parent: hwirq=%d, type=%d\n", d->hwirq, type);
 		/* Set the parent to catch the next edge */
 		irq_chip_set_type_parent(d, type);
 
@@ -923,6 +924,8 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 	const struct msm_pingroup *g;
 	unsigned long flags;
 	u32 val;
+
+	pr_info("DOUG: hwirq=%d, type=%d\n", d->hwirq, type);
 
 	if (msm_gpio_needs_dual_edge_parent_workaround(d, type)) {
 		set_bit(d->hwirq, pctrl->dual_edge_irqs);

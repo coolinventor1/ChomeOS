@@ -4895,6 +4895,8 @@ int ieee80211_mgd_auth(struct ieee80211_sub_if_data *sdata,
 	u16 auth_alg;
 	int err;
 
+	sdata_info(sdata, "%s\n", __func__);
+
 	/* prepare auth data structure */
 
 	switch (req->auth_type) {
@@ -5030,6 +5032,8 @@ int ieee80211_mgd_assoc(struct ieee80211_sub_if_data *sdata,
 	const u8 *ssidie, *ht_ie, *vht_ie;
 	int i, err;
 	bool override = false;
+
+	sdata_info(sdata, "%s\n", __func__);
 
 	assoc_data = kzalloc(sizeof(*assoc_data) + req->ie_len, GFP_KERNEL);
 	if (!assoc_data)

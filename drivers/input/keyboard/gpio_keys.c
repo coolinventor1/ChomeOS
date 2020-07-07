@@ -391,6 +391,8 @@ static irqreturn_t gpio_keys_gpio_isr(int irq, void *dev_id)
 {
 	struct gpio_button_data *bdata = dev_id;
 
+	pr_info("DOUG: %s\n", __func__);
+
 	BUG_ON(irq != bdata->irq);
 
 	if (bdata->button->wakeup) {
@@ -435,6 +437,8 @@ static irqreturn_t gpio_keys_irq_isr(int irq, void *dev_id)
 	struct gpio_button_data *bdata = dev_id;
 	struct input_dev *input = bdata->input;
 	unsigned long flags;
+
+	pr_info("DOUG: %s\n", __func__);
 
 	BUG_ON(irq != bdata->irq);
 
@@ -761,6 +765,8 @@ static const struct of_device_id gpio_keys_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, gpio_keys_of_match);
 
+struct device *doug_dev;
+
 static int gpio_keys_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -856,6 +862,8 @@ static int gpio_keys_probe(struct platform_device *pdev)
 	}
 
 	device_init_wakeup(dev, wakeup);
+
+	doug_dev = dev;
 
 	return 0;
 }
@@ -1032,6 +1040,36 @@ static void __exit gpio_keys_exit(void)
 
 late_initcall(gpio_keys_init);
 module_exit(gpio_keys_exit);
+
+static int run_doug_test(const char *buffer, const struct kernel_param *kp)
+{
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *state;
+	char *buf;
+	int ret;
+
+	if (!doug_dev)
+		return 0;
+
+	buf = kstrdup(buffer, GFP_KERNEL);
+	if (buf[strlen(buf) - 1] == '\n')
+		buf[strlen(buf) - 1] = '\0';
+
+	pr_info("DOUG: selecting state %s\n", buf);
+
+	pinctrl = pinctrl_get(doug_dev);
+	state = pinctrl_lookup_state(pinctrl, buf);
+	ret = pinctrl_select_state(pinctrl, state);
+	pinctrl_put(pinctrl);
+
+	kfree(buf);
+
+	pr_info("DOUG: ret %d\n", ret);
+
+	return 0;
+}
+
+module_param_call(doug_test, run_doug_test, NULL, NULL, 0200);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Phil Blundell <pb@handhelds.org>");

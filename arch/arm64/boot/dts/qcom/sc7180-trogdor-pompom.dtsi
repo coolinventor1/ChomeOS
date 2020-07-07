@@ -53,10 +53,12 @@ ap_ts_pen_1v8: &i2c4 {
 	status = "okay";
 };
 
+#if 0
 &pen_insert {
 	/* Insert = high, eject = low */
 	gpios = <&tlmm 52 GPIO_ACTIVE_HIGH>;
 };
+#endif
 
 &panel {
 	compatible = "kingdisplay,kd116n21-30nv-a010";

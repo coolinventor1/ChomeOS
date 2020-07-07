@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "492f9d18_52c10fd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-07-07T05:38:01Z",
+      "side": 1,
+      "message": "Please link to a BUG here to supply more context.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "93ed04718a46e04c577d58928e7295b3c592abb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8de904e_8635be96",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

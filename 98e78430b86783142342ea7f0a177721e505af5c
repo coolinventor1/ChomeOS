@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c109074_0a7569b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-07T05:39:05Z",
+      "side": 1,
+      "message": "Hi CK, this patch still doesn\u0027t fix flickering issue",
+      "revId": "98e78430b86783142342ea7f0a177721e505af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

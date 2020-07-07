@@ -34,6 +34,24 @@
       "revId": "98e78430b86783142342ea7f0a177721e505af5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3a1c4e9_afd33a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-07T06:42:17Z",
+      "side": 1,
+      "message": "The dump sample code is in [1], it may need some modification.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1365102/57/drivers/mailbox/mtk-cmdq-debug.c#115",
+      "parentUuid": "31088cce_f23e7ed9",
+      "revId": "98e78430b86783142342ea7f0a177721e505af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

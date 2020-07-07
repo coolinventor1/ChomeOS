@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f374d3ba_c123e11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-07T22:50:00Z",
+      "side": 1,
+      "message": "Rebased, will execute dry-run again and then mark CR+2 if it passes.\n",
+      "revId": "7a3aeeb2189577eafdcc6be4685588248a4ef47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

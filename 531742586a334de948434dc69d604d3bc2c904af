@@ -88,6 +88,24 @@
       "revId": "531742586a334de948434dc69d604d3bc2c904af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2df1cd8_9e0ab9b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T04:26:02Z",
+      "side": 1,
+      "message": "Now the snapshot is ToT patch set 2. I would not update snapshot for every patch set because the ToT may be in a unstable stage. I would update snapshot by your request.",
+      "parentUuid": "e86c7e27_046378ff",
+      "revId": "531742586a334de948434dc69d604d3bc2c904af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

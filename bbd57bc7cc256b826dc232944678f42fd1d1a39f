@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "723b1e00_10813b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-08T04:17:30Z",
+      "side": 1,
+      "message": "Hey! Sorry for the delay. This mistake also exists upstream (only the file has moved to Documentation/userspace-api/media/v4l/vidioc-querycap.rst), so if we fix this in our tree it will appear in the next kernel revision. Could you send the fix upstream and then backport it to our 5.4 and 4.19 trees afterward? I can provide guidance if you are not familiar with the upstream process, please reach out on the chat in that case.",
+      "revId": "bbd57bc7cc256b826dc232944678f42fd1d1a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

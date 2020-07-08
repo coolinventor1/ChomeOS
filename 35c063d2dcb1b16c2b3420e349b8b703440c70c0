@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "491e517d_3265f6fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-08T01:52:34Z",
+      "side": 1,
+      "message": "Not sure if we still care about this one in 4.4. Doug ?",
+      "revId": "35c063d2dcb1b16c2b3420e349b8b703440c70c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

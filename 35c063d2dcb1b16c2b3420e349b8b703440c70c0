@@ -33,6 +33,23 @@
       "revId": "35c063d2dcb1b16c2b3420e349b8b703440c70c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7db3b1c6_99b61118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-08T17:42:03Z",
+      "side": 1,
+      "message": "Only relevant for drivers implementing device_synchronize(), and there are none of those in chromeos-4.4. This means that this patch is both irrelevant (right now) and does not have any impact. So let\u0027s apply it, just in case someone backports a driver supporting and depending on device_synchronize().",
+      "revId": "35c063d2dcb1b16c2b3420e349b8b703440c70c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -70,6 +70,24 @@
       "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f607c8d0_2270d550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T09:06:59Z",
+      "side": 1,
+      "message": "Oh, yes, you are right, it seems a bug, I\u0027ll change it in the next serial v14.",
+      "parentUuid": "563644a1_86944bd3",
+      "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

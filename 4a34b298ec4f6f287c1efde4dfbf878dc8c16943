@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b58942b_f6acf281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T08:13:49Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e Hi Xin, \n\u003e \n\u003e we found that the fromlist driver needs this fix, otherwise would fail to read edid. Can you take a look?\n\nIf first time read EDID failed, then function just return and without power off anx7625 chip, it may cause the chip cannot into low power mode.\n\nThe best way is to add some delay after power on anx7625 chip, also please confirm when panel power on, it will affect EDID reading.",
+      "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

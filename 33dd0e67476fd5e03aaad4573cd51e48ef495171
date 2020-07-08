@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b2ad6d7_64fb17a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T03:12:17Z",
+      "side": 1,
+      "message": "As recommended by Huijuan.\n\nCK: Can you help pull this and the patch below in ToT? They are FIXUPs, so you can just squash them back. Thanks!",
+      "revId": "33dd0e67476fd5e03aaad4573cd51e48ef495171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

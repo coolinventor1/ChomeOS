@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8923a7e3_e3729c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T07:43:16Z",
+      "side": 1,
+      "message": "Update CL:2131650 (WIP: arm64: dts: mt8192: add disp_pwm \u0026 dpi \u0026 dsi \u0026 mipi_tx \u0026 panel) and CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes)",
+      "revId": "501371f89d8b2e7c0d53d3d842cde0a7ea9b2516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

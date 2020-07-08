@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b46469_df937514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T03:26:38Z",
+      "side": 1,
+      "message": "Sorry missed that one on first pass.",
+      "revId": "961837e4c4c562a615af27754ee34c5e749ef443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d323045_b8c6aaf4",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T03:26:38Z",
+      "side": 1,
+      "message": "that\u0027s a strange return type, I don\u0027t think you should assume that it\u0027s \u003e32-bit. I mean, you could force a int64_t but that\u0027s a bit dirty.\n\nSo I think you need to pass time as a parameter: uint32_t *uptime\n\nAnd just return an error code.",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 259,
+        "endChar": 14
+      },
+      "revId": "961837e4c4c562a615af27754ee34c5e749ef443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

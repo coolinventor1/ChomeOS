@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "515e6f24_abf82c9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-07-08T17:37:53Z",
+      "side": 1,
+      "message": "Good catch.",
+      "revId": "9d64ca5e32aedf95805bc4a4d789c738f6b2d4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

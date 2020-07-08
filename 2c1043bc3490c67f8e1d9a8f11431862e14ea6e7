@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fe05121_ff034ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-08T00:22:23Z",
+      "side": 1,
+      "message": "We\u0027ve really come a long way between SeanBot and the Link field in the commit text. Series is complete and looks good.",
+      "revId": "2c1043bc3490c67f8e1d9a8f11431862e14ea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

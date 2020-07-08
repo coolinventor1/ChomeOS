@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a76efbad_560e42e0",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-07-08T03:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989fc29f_a1edee1e",
+      "revId": "0c0425ee496a083f4b48f8036cc40338285d7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f9d504a_6fa8cb5f",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 2
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "1c9fe8a4_b220caca",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-07-08T03:43:06Z",
+      "side": 1,
+      "message": "Done. I presume you meant \u0027uptime_read\u0027 rather than \u0027update_read\u0027.",
+      "parentUuid": "7f9d504a_6fa8cb5f",
+      "range": {
+        "startLine": 280,
+        "startChar": 15,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "0c0425ee496a083f4b48f8036cc40338285d7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18100b8f_fbbd90bd",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 2
@@ -79,6 +121,30 @@
       "revId": "0c0425ee496a083f4b48f8036cc40338285d7c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dcfef4_98e8c03f",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-07-08T03:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18100b8f_fbbd90bd",
+      "range": {
+        "startLine": 476,
+        "startChar": 2,
+        "endLine": 476,
+        "endChar": 10
+      },
+      "revId": "0c0425ee496a083f4b48f8036cc40338285d7c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

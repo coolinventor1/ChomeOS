@@ -39,6 +39,30 @@
       "revId": "961837e4c4c562a615af27754ee34c5e749ef443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8ad2fc_9a31dc26",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-07-08T03:43:06Z",
+      "side": 1,
+      "message": "Done. Very good point.",
+      "parentUuid": "6d323045_b8c6aaf4",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 259,
+        "endChar": 14
+      },
+      "revId": "961837e4c4c562a615af27754ee34c5e749ef443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

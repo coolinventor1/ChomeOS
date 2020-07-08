@@ -386,6 +386,16 @@ static void task_cpus_allowed(struct seq_file *m, struct task_struct *task)
 		   cpumask_pr_args(&task->cpus_allowed));
 }
 
+static void task_core_sched(struct seq_file *m, struct task_struct *task)
+{
+	seq_puts(m, "Core_Scheduling:\t");
+	if (task->core_cookie && ((unsigned long)task == task->core_cookie))
+		seq_puts(m, "enabled");
+	else
+		seq_puts(m, "disabled");
+	seq_putc(m, '\n');
+}
+
 static inline void task_core_dumping(struct seq_file *m, struct mm_struct *mm)
 {
 	seq_put_decimal_ull(m, "CoreDumping:\t", !!mm->core_state);
@@ -413,6 +423,7 @@ int proc_pid_status(struct seq_file *m, struct pid_namespace *ns,
 	task_seccomp(m, task);
 	task_cpus_allowed(m, task);
 	cpuset_task_status_allowed(m, task);
+	task_core_sched(m, task);
 	task_context_switch_counts(m, task);
 	return 0;
 }

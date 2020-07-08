@@ -7,14 +7,19 @@
 // Author: Shunli Wang <shunli.wang@mediatek.com>
 
 #include <linux/module.h>
+#include <linux/pinctrl/consumer.h>
+#include <sound/jack.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+<<<<<<< HEAD   (dfb12a CHROMIUM: arm64: dts: mt8183: add dts for makomo)
 #include <sound/jack.h>
 #include <linux/pinctrl/consumer.h>
 #include <sound/hdmi-codec.h>
+=======
+>>>>>>> CHANGE (510455 FROMGIT: ASoC: mediatek: mt8183: sort header inclusions in a)
 
-#include "mt8183-afe-common.h"
 #include "../../codecs/ts3a227e.h"
+#include "mt8183-afe-common.h"
 
 enum PINCTRL_PIN_STATE {
 	PIN_STATE_DEFAULT = 0,

@@ -69,6 +69,30 @@
       "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e044e36_35d70b86",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-08T17:07:06Z",
+      "side": 1,
+      "message": "I\u0027ve added this check in both remove and disable of advertising instance.",
+      "parentUuid": "c8fa69ed_3e5b9d3d",
+      "range": {
+        "startLine": 1944,
+        "startChar": 19,
+        "endLine": 1944,
+        "endChar": 27
+      },
+      "revId": "3bec7dd23efd5d5e3dcb7623898e2b1b50fbee80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

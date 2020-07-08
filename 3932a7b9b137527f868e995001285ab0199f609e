@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708e40d4_6dafcfc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-08T17:07:06Z",
+      "side": 1,
+      "message": "Hi all, I realized in the scheme of extended advertising, we also needed capability to remove advertising instances, not just disable them. I\u0027ve added this capability as well, and responded to the comments. PTAL, thanks!",
+      "revId": "3932a7b9b137527f868e995001285ab0199f609e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

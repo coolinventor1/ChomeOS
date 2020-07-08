@@ -34,6 +34,24 @@
       "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db9647fc_efa9dadb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T08:48:12Z",
+      "side": 1,
+      "message": "Actually, it is the same, just adjust the coding format, reduce unnecessary \"goto\" label (according from reviewer\u0027s comment). Both of them make sure \"anx7625_low_power_mode_check(ctx, 0)\" has been called.",
+      "parentUuid": "98ac2efc_cb1e39ce",
+      "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

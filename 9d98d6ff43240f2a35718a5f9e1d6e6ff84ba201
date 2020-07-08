@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82c593a7_4368030a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T07:43:53Z",
+      "side": 1,
+      "message": "Squashed into CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes)",
+      "revId": "9d98d6ff43240f2a35718a5f9e1d6e6ff84ba201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

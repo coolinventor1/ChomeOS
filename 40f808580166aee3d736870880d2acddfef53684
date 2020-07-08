@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f0f956_9686ff22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T06:34:27Z",
+      "side": 1,
+      "message": "Pick CL:2280817 (FROMLIST: rtw88: 8822c: add new RFE type 6)",
+      "revId": "40f808580166aee3d736870880d2acddfef53684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

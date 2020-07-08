@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d88f269e_8a9cb7ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-08T23:17:42Z",
+      "side": 1,
+      "message": "As I mentioned here, we need debugfs and different thresholds for AP vs Mesh . also the beacon miss. timer needs be based on the beacon internal. it needs to be different between AP and Mesh interfaces.",
+      "revId": "b3765dad3b34ff116e196325284cefa619cc4fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

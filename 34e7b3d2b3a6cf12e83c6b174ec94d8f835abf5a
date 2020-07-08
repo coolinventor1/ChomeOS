@@ -70,6 +70,29 @@
       "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b74fea0_361e658c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T10:52:10Z",
+      "side": 1,
+      "message": "If the \"ctx-\u003epdata.panel_bridge\" is NULL(panel node not exist), then drm_bridge_attach(...) will return -EINVAL. so, do we need create bridge interface if ctx-\u003epdata.panel_bridge is NULL?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 1,
+        "endLine": 1488,
+        "endChar": 89
+      },
+      "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -190,6 +190,30 @@
       "revId": "a94d77baeb85b2856ad87bcfc5642bcfd2c898b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7004aea1_d274d5df",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-08T08:03:34Z",
+      "side": 0,
+      "message": "BTW, there\u0027s also another fix: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2276361, please help to check if it makes sense. Thanks!",
+      "parentUuid": "561fa5b9_d262d153",
+      "range": {
+        "startLine": 1336,
+        "startChar": 1,
+        "endLine": 1337,
+        "endChar": 37
+      },
+      "revId": "a94d77baeb85b2856ad87bcfc5642bcfd2c898b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

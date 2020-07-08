@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "348ca447_fd13add0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T03:12:52Z",
+      "side": 1,
+      "message": "Update CL:2206577 (DO-NOT-SUBMIT: Snapshot of CCF ToT)",
+      "revId": "106f7fad826d6019d6575948a1fbb48ed32c4f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

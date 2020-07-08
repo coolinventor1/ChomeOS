@@ -16,6 +16,23 @@
       "revId": "35c063d2dcb1b16c2b3420e349b8b703440c70c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd31e353_6b2144ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-08T15:10:19Z",
+      "side": 1,
+      "message": "I think we don\u0027t care, but I\u0027m guessing that without this the \"HSU\" (high speed uart) DMA bits are broken.  This seems to be only on if \u0027CONFIG_SERIAL_8250_MID\u0027 is on and it\u0027s not on for any of our configs.\n\n...seems unlikely that picking this patch would hurt, but there\u0027s no reason we actually need it for any of our boards.",
+      "revId": "35c063d2dcb1b16c2b3420e349b8b703440c70c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

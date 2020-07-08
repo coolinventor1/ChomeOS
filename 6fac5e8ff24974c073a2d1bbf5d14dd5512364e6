@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d6df6fa_74cbf3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-07-08T05:11:41Z",
+      "side": 1,
+      "message": "\u003e Patch Set 15:\n\u003e \n\u003e Hi Nick, could you further separate this patch into 2 by the files under drivers/gpu/arm/valhall/ and drivers/gpu/arm/valhall/platform/ ?\n\u003e \n\u003e By doing so we can directly backport your core changes to Mali private repo without touching the platform ones.\n\nHi Fei,\nI divided this patch to CL:2286173 and CL:2286174.\nThanks",
+      "revId": "6fac5e8ff24974c073a2d1bbf5d14dd5512364e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

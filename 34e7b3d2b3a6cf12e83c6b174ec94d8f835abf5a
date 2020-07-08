@@ -22,6 +22,30 @@
       "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4b76e5_46816b7e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-08T10:04:05Z",
+      "side": 1,
+      "message": "Since we are using new model, we have to make sure DRM_BRIDGE_ATTACH_NO_CONNECTOR is set.",
+      "parentUuid": "5dd0f6da_3adc3a4b",
+      "range": {
+        "startLine": 1445,
+        "startChar": 1,
+        "endLine": 1446,
+        "endChar": 17
+      },
+      "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

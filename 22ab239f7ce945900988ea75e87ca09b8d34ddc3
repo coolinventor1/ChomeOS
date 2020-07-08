@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27871cec_41efc23d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 76
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T06:50:33Z",
+      "side": 1,
+      "message": "Drop CL:2242706 (CHROMIUM: MALI: Add platform depenedent files) and pick CL:2286173 (CHROMIUM: MALI: Add platform depenedent files) CL:2286174 (CHROMIUM: MALI: Mali core changes for platform)",
+      "revId": "22ab239f7ce945900988ea75e87ca09b8d34ddc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

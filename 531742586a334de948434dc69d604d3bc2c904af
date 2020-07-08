@@ -70,6 +70,24 @@
       "revId": "531742586a334de948434dc69d604d3bc2c904af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e86c7e27_046378ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-08T04:22:41Z",
+      "side": 1,
+      "message": "Ok, I guess that works. Beware that the codec ToT will probably be updated regularly.",
+      "parentUuid": "cce5c099_91cf1fe0",
+      "revId": "531742586a334de948434dc69d604d3bc2c904af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

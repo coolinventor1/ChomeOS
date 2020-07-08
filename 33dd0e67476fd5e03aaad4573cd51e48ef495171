@@ -16,6 +16,23 @@
       "revId": "33dd0e67476fd5e03aaad4573cd51e48ef495171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21fd3f26_431c1e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T07:44:52Z",
+      "side": 1,
+      "message": "Squashed into CL:2131650 (WIP: arm64: dts: mt8192: add disp_pwm \u0026 dpi \u0026 dsi \u0026 mipi_tx \u0026 panel).",
+      "revId": "33dd0e67476fd5e03aaad4573cd51e48ef495171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

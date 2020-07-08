@@ -16,6 +16,24 @@
       "revId": "bbd57bc7cc256b826dc232944678f42fd1d1a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e93c6b03_c1ae1427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-08T04:18:03Z",
+      "side": 1,
+      "message": "Forgot to put the link to the backporting process: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#How-do-I-backport-an-upstream-patch",
+      "parentUuid": "723b1e00_10813b9b",
+      "revId": "bbd57bc7cc256b826dc232944678f42fd1d1a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

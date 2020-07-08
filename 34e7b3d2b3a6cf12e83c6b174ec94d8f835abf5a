@@ -46,6 +46,30 @@
       "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7322ae8e_4e5e8d64",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-08T10:08:06Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.4/drivers/gpu/drm/mediatek/mtk_dsi.c#982",
+      "parentUuid": "4d4b76e5_46816b7e",
+      "range": {
+        "startLine": 1445,
+        "startChar": 1,
+        "endLine": 1446,
+        "endChar": 17
+      },
+      "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

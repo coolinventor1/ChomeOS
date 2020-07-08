@@ -355,7 +355,7 @@ struct anx7625_device_node {
 struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
-	struct drm_panel *panel;
+	struct drm_bridge *panel_bridge;
 	int intp_irq;
 	u32 low_power_mode;
 	struct anx7625_device_node node;
@@ -374,7 +374,6 @@ struct anx7625_i2c_client {
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	atomic_t power_status;
-	atomic_t panel_power;
 	int hpd_status;
 	int hpd_high_cnt;
 	/* Lock for work queue */

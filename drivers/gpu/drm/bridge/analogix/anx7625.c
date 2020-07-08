@@ -25,6 +25,7 @@
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_edid.h>
 #include <drm/drm_mipi_dsi.h>
+#include <drm/drm_of.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
@@ -1223,7 +1224,8 @@ static int anx7625_parse_dt(struct device *dev,
 			    struct anx7625_platform_data *pdata)
 {
 	struct device_node *np = dev->of_node;
-	struct device_node *panel_node, *out_ep;
+	struct drm_panel *panel;
+	int ret;
 
 	pdata->node.mipi_dsi_host_node = of_graph_get_remote_node(np, 0, 0);
 	if (!pdata->node.mipi_dsi_host_node) {
@@ -1241,21 +1243,20 @@ static int anx7625_parse_dt(struct device *dev,
 	}
 
 	of_node_put(pdata->node.panel_node);
-	out_ep = of_get_child_by_name(pdata->node.panel_node,
-				      "endpoint");
-	if (!out_ep) {
-		DRM_DEV_DEBUG_DRIVER(dev, "cannot get endpoint.\n");
-		return -EPROBE_DEFER;
+
+	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
+	if (ret < 0) {
+		if (ret == -ENODEV)
+			return 0;
+		return ret;
 	}
+	if (!panel)
+		return -ENODEV;
 
-	panel_node = of_graph_get_remote_port_parent(out_ep);
-	of_node_put(out_ep);
-	pdata->panel = of_drm_find_panel(panel_node);
+	pdata->panel_bridge = devm_drm_panel_bridge_add(dev, panel);
+	if (IS_ERR(pdata->panel_bridge))
+		return PTR_ERR(pdata->panel_bridge);
 	DRM_DEV_DEBUG_DRIVER(dev, "get panel node.\n");
-
-	of_node_put(panel_node);
-	if (IS_ERR_OR_NULL(pdata->panel))
-		return -EPROBE_DEFER;
 
 	return 0;
 }
@@ -1270,58 +1271,13 @@ static inline struct anx7625_data *bridge_to_anx7625(struct drm_bridge *bridge)
 	return container_of(bridge, struct anx7625_data, bridge);
 }
 
-static void anx7625_post_disable(struct drm_bridge *bridge)
-{
-	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
-	struct device *dev = &ctx->client->dev;
-	int ret;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "post disable\n");
-
-	if (!ctx->pdata.panel)
-		return;
-
-	ret = drm_panel_unprepare(ctx->pdata.panel);
-	if (ret)
-		DRM_DEV_ERROR(dev, "fail to unprepare panel: %d\n", ret);
-	else
-		DRM_DEV_DEBUG_DRIVER(dev, "backlight unprepared.\n");
-
-	atomic_set(&ctx->panel_power, 0);
-}
-
-static void anx7625_pre_enable(struct drm_bridge *bridge)
-{
-	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
-	struct device *dev = &ctx->client->dev;
-	int ret;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "pre enable\n");
-
-	if (!ctx->pdata.panel)
-		return;
-
-	ret = drm_panel_prepare(ctx->pdata.panel);
-	if (ret < 0)
-		DRM_DEV_ERROR(dev, "fail to prepare panel: %d\n", ret);
-	else
-		DRM_DEV_DEBUG_DRIVER(dev, "backlight prepared.\n");
-	atomic_set(&ctx->panel_power, 1);
-}
-
 static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 {
-	int turn_off_flag = 0;
 	struct device *dev = &ctx->client->dev;
 	struct s_edid_data *p_edid = &ctx->slimport_edid_p;
 
 	if (ctx->slimport_edid_p.edid_block_num > 0)
 		return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
-
-	if (ctx->pdata.panel && atomic_read(&ctx->panel_power) == 0) {
-		turn_off_flag = 1;
-		anx7625_pre_enable(&ctx->bridge);
-	}
 
 	anx7625_low_power_mode_check(ctx, 1);
 	p_edid->edid_block_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
@@ -1332,9 +1288,6 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
         }
 
 	anx7625_low_power_mode_check(ctx, 0);
-
-	if (ctx->pdata.panel && turn_off_flag == 1)
-		anx7625_post_disable(&ctx->bridge);
 
 	return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
 }
@@ -1532,7 +1485,7 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 
 	ctx->bridge_attached = 1;
 
-	return 0;
+	return drm_bridge_attach(bridge->encoder, ctx->pdata.panel_bridge, &ctx->bridge, flags);
 }
 
 static enum drm_mode_status
@@ -1719,7 +1672,6 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
-	int ret;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm enable\n");
 
@@ -1728,14 +1680,6 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;
 
-	if (ctx->pdata.panel) {
-		ret = drm_panel_enable(ctx->pdata.panel);
-		if (ret < 0) {
-			DRM_DEV_ERROR(dev, "fail to enable panel: %d.\n", ret);
-			return;
-		}
-	}
-
 	anx7625_dp_start(ctx);
 }
 
@@ -1743,18 +1687,9 @@ static void anx7625_bridge_disable(struct drm_bridge *bridge)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
-	int ret;
 
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "drm disable\n");
-
-	if (ctx->pdata.panel) {
-		ret = drm_panel_disable(ctx->pdata.panel);
-		if (ret < 0)
-			DRM_DEV_ERROR(dev, "fail to disable panel: %d.\n", ret);
-	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm disable\n");
 
@@ -1789,8 +1724,6 @@ static const struct drm_bridge_funcs anx7625_bridge_funcs = {
 	.attach = anx7625_bridge_attach,
 	.detach = anx7625_bridge_detach,
 	.disable = anx7625_bridge_disable,
-	.post_disable = anx7625_post_disable,
-	.pre_enable = anx7625_pre_enable,
 	.mode_valid = anx7625_bridge_mode_valid,
 	.mode_set = anx7625_bridge_mode_set,
 	.mode_fixup = anx7625_bridge_mode_fixup,
@@ -1890,7 +1823,8 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	ret = anx7625_parse_dt(dev, pdata);
 	if (ret) {
-		DRM_DEV_ERROR(dev, "fail to parse devicetree.\n");
+		if (ret != -EPROBE_DEFER)
+			DRM_DEV_ERROR(dev, "fail to parse devicetree: %d\n", ret);
 		goto free_platform;
 	}
 

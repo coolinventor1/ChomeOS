@@ -34,6 +34,24 @@
       "revId": "531742586a334de948434dc69d604d3bc2c904af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b2bf15_fd4a3dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-08T04:00:21Z",
+      "side": 1,
+      "message": "Hi CK,\n\nWhere is the conflict? I don\u0027t know how you create this tree but the simplest way is probably to use git merge to include the video ToT into your tree (it will be based on a recent master).",
+      "parentUuid": "ccf11f95_322f594f",
+      "revId": "531742586a334de948434dc69d604d3bc2c904af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

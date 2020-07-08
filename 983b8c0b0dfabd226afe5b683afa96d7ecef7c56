@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492de003_dc175172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "Mainly nits at this point",
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9413a50c_9e8b1c3a",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "nit: Do you want to use devm_memremap to avoid the unmap calls below?",
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbb8a8e_6e983387",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "looking at function doc, I think NUMA_NO_NODE is better here.",
+      "range": {
+        "startLine": 247,
+        "startChar": 51,
+        "endLine": 247,
+        "endChar": 53
+      },
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1643b19d_440080a1",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 254,
+        "startChar": 28,
+        "endLine": 254,
+        "endChar": 30
+      },
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f410962_cc007aa7",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "you can reuse the same goto label",
+      "range": {
+        "startLine": 256,
+        "startChar": 7,
+        "endLine": 256,
+        "endChar": 21
+      },
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574fb034_27cd7cc4",
+        "filename": "kernel/dma/bounced.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-08T10:26:48Z",
+      "side": 1,
+      "message": "I had a small doubt if it\u0027s ok to unmap that memory before gen_pool_destroy is called (automatically as you used devm_gen_pool_create), but I think you\u0027re ok.",
+      "revId": "983b8c0b0dfabd226afe5b683afa96d7ecef7c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

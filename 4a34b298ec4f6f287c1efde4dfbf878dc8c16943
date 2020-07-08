@@ -16,6 +16,24 @@
       "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98ac2efc_cb1e39ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-08T08:25:34Z",
+      "side": 1,
+      "message": "edid reading is correct from sp_tx_edid_read().\nIf low_power_mode \u003d\u003d true (our case), anx7625_low_power_mode_check(ctx, 0) will call anx7625_disconnect_check(state\u003d0), and eventually called anx7625_stop_dp_work() and set  edid_block_num to -1.\n\nIn previous version (v7) of driver[1], the check of edid_block_num is before anx7625_low_power_mode_check(ctx, 0) though. Is there any reason to move the check after anx7625_low_power_mode_check(ctx, 0)?  Thanks!\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2164144/4/drivers/gpu/drm/bridge/analogix/anx7625.c#1481",
+      "parentUuid": "8b58942b_f6acf281",
+      "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

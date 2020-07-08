@@ -16,6 +16,23 @@
       "revId": "9d64ca5e32aedf95805bc4a4d789c738f6b2d4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47d55d0f_8d8f1cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-07-08T17:39:14Z",
+      "side": 1,
+      "message": "A general suggestion: please file bugs for specific issues rather than always linking to the original kstaled bug.",
+      "revId": "9d64ca5e32aedf95805bc4a4d789c738f6b2d4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

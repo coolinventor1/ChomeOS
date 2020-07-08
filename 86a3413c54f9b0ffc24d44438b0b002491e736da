@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab15f682_d58005b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-07-08T08:30:42Z",
+      "side": 1,
+      "message": "Please correct me if I am wrong but the bug should get \"Merge-apporoved\" from TPMs before we raise the CP CL?",
+      "revId": "86a3413c54f9b0ffc24d44438b0b002491e736da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

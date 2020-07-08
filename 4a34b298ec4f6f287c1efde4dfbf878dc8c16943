@@ -52,6 +52,24 @@
       "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "563644a1_86944bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-08T09:03:15Z",
+      "side": 1,
+      "message": "Yes, but the order makes the difference. If anx7625_low_power_mode_check(ctx, 0) called before if (p_edid-\u003eedid_block_num \u003c 1)  checks, anx7625_low_power_mode_check(ctx, 0) would set edid_block_num to -1. So if we check edid_block_num after anx7625_low_power_mode_check(), we would fail the if block checking.",
+      "parentUuid": "db9647fc_efa9dadb",
+      "revId": "4a34b298ec4f6f287c1efde4dfbf878dc8c16943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,23 @@
       "revId": "65baffadb779f56fd16ce0f86c7684aeca327cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dc7b312_8f758ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-07-08T23:04:06Z",
+      "side": 1,
+      "message": "2 comments upstream. 1 of them cosmetic, and 1 maybe not so much (although I might be wrong)",
+      "revId": "65baffadb779f56fd16ce0f86c7684aeca327cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

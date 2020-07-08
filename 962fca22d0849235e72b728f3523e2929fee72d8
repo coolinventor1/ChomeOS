@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec9fbe9d_d379784d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-08T04:02:00Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master and pick CL:2286180 (FIXUP: FROMLIST: drm/bridge: anx7625: Add anx7625 MIPI DSI/DPI to DP (2))",
+      "revId": "962fca22d0849235e72b728f3523e2929fee72d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

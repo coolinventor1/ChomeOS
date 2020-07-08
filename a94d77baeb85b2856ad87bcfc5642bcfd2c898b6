@@ -46,6 +46,30 @@
       "revId": "a94d77baeb85b2856ad87bcfc5642bcfd2c898b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c818ee_96c2565d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T06:52:02Z",
+      "side": 0,
+      "message": "I didn\u0027t have platform to test, so I\u0027m not sure the bridge flow on the v5.4 or later. If it is the same as v4.19, the driver cannot get EDID before calling bridge .enable() interface, because panel not power on.",
+      "parentUuid": "d9c6d656_20a18a59",
+      "range": {
+        "startLine": 1336,
+        "startChar": 1,
+        "endLine": 1337,
+        "endChar": 37
+      },
+      "revId": "a94d77baeb85b2856ad87bcfc5642bcfd2c898b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

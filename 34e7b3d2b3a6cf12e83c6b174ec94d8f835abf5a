@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dd0f6da_3adc3a4b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-08T09:23:08Z",
+      "side": 1,
+      "message": "Is it right here? I checked other driver, should like:\n        if (flags \u0026 DRM_BRIDGE_ATTACH_NO_CONNECTOR) {\n                DRM_ERROR(\"Fix bridge driver to make connector optional!\");\n                return -EINVAL;\n        }",
+      "range": {
+        "startLine": 1445,
+        "startChar": 1,
+        "endLine": 1446,
+        "endChar": 17
+      },
+      "revId": "34e7b3d2b3a6cf12e83c6b174ec94d8f835abf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

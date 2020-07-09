@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5fee9b_b6839984",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1377465
+      },
+      "writtenOn": "2020-07-09T03:30:58Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "d04275919a541923e6eb094e24a252916b270719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

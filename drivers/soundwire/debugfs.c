@@ -130,7 +130,7 @@ void sdw_slave_debugfs_init(struct sdw_slave *slave)
 	snprintf(name, sizeof(name), "%s", dev_name(&slave->dev));
 	d = debugfs_create_dir(name, master);
 
-	debugfs_create_file("registers", 0400, d, slave, &sdw_slave_reg_fops);
+	debugfs_create_file("registers", 0600, d, slave, &sdw_slave_reg_fops);
 
 	slave->debugfs = d;
 }

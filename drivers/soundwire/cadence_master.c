@@ -375,7 +375,7 @@ DEFINE_DEBUGFS_ATTRIBUTE(cdns_hw_reset_fops, NULL, cdns_hw_reset, "%llu\n");
  */
 void sdw_cdns_debugfs_init(struct sdw_cdns *cdns, struct dentry *root)
 {
-	debugfs_create_file("cdns-registers", 0400, root, cdns, &cdns_reg_fops);
+	debugfs_create_file("cdns-registers", 0600, root, cdns, &cdns_reg_fops);
 
 	debugfs_create_file("cdns-hw-reset", 0200, root, cdns,
 			    &cdns_hw_reset_fops);

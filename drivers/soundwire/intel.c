@@ -307,7 +307,7 @@ static void intel_debugfs_init(struct sdw_intel *sdw)
 
 	sdw->debugfs = debugfs_create_dir("intel-sdw", root);
 
-	debugfs_create_file("intel-registers", 0400, sdw->debugfs, sdw,
+	debugfs_create_file("intel-registers", 0600, sdw->debugfs, sdw,
 			    &intel_reg_fops);
 
 	debugfs_create_file("intel-m-datamode", 0200, sdw->debugfs, sdw,

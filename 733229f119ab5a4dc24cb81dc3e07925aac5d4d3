@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "409fc678_03ae18ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-09T02:46:50Z",
+      "side": 1,
+      "message": "Update USB patches and drop CL:2184670 (WIP: arm64: dts: mt8192: wakeup source change to V3 version), CL:2228089 (WIP: arm64: dts: mt8192: add mt8192 xHCI runtime support), CL:2206582 (HACK: arm64: dts: mt8192: Setup USB clocks)",
+      "revId": "733229f119ab5a4dc24cb81dc3e07925aac5d4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

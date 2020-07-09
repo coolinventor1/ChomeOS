@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c387937c_a3d002d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 81
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-09T07:41:28Z",
+      "side": 1,
+      "message": "Pick CL:2242708 (HACK: config: MALI: Temp disable devfreq thermal config)",
+      "revId": "615b8e18171a8012eb85ad886eb38a8a3af9b6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

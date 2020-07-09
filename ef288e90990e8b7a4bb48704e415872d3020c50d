@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9827ce3_ca3b29dd",
+        "filename": "drivers/gpu/arm/valhall/ipa/mali_kbase_ipa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-09T09:06:02Z",
+      "side": 1,
+      "message": "merge?\n\nif err \u0026\u0026 err !\u003d -EPROBE_DEFER",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "ef288e90990e8b7a4bb48704e415872d3020c50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

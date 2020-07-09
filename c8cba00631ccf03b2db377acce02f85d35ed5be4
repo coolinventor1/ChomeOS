@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da1f2bf_2dce05de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-07-09T16:52:37Z",
+      "side": 1,
+      "message": "I hope the lack of Qualcomm response to my notes is agreement (or at least, lack of disagreement)",
+      "revId": "c8cba00631ccf03b2db377acce02f85d35ed5be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28882f04_f611fa67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-09T07:32:13Z",
+      "side": 1,
+      "message": "CK: Can we pull this in asurada ToT?\n\nMaybe a HACK label is more appropriate as we don\u0027t want to land this in the longer run.",
+      "revId": "b0e187674d0e62e4e0a29edf89349e3e7e438bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

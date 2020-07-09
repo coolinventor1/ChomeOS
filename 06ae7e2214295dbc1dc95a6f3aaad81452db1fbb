@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ab1a21a_37a771dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-09T01:47:05Z",
+      "side": 1,
+      "message": "Drop CL:2228090 (DO-NOT-SUBMIT: Snapshot of USB patches) and pick CL:2184669 (WIP: xhci: mediatek: add mt8192 wakeup solution as V3), CL:2184671 (WIP: xhci: mediatek: add mt8192 xHCI runtime support)",
+      "revId": "06ae7e2214295dbc1dc95a6f3aaad81452db1fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

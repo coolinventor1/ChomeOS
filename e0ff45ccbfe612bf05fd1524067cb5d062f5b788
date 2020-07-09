@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1cbd38_61377e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-09T06:59:49Z",
+      "side": 1,
+      "message": "Update CL:2230079 (DO-NOT-SUBMIT: Snapshot of PMIC MT6359 patches), CL:2230082 (DO-NOT-SUBMIT: Snapshot of PMIC MT6315 patches), and pick CL:2275834 (WIP: arm64: dts: mt6359: add audio node)",
+      "revId": "e0ff45ccbfe612bf05fd1524067cb5d062f5b788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

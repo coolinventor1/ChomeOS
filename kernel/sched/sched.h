@@ -974,6 +974,7 @@ struct rq {
 	unsigned int		core_sched_seq;
 	struct rb_root		core_tree;
 	bool			core_forceidle;
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	unsigned char		core_pause_pending;
 	unsigned int		core_this_irq_nest;
 
@@ -982,6 +983,13 @@ struct rq {
 	unsigned int		core_pick_seq;
 	unsigned long		core_cookie;
 	unsigned int		core_irq_nest;
+=======
+
+	/* shared state */
+	unsigned int		core_task_seq;
+	unsigned int		core_pick_seq;
+	unsigned long		core_cookie;
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #endif
 };
 
@@ -1026,6 +1034,7 @@ static inline raw_spinlock_t *rq_lockp(struct rq *rq)
 	return &rq->__lock;
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 /*
  * Helper to check if the CPU's core cookie matches with the task's cookie
  * when core scheduling is enabled.
@@ -1055,6 +1064,8 @@ static inline bool sched_core_cookie_match(struct rq *rq, struct task_struct *p)
 	return idle_core || rq->core->core_cookie == p->core_cookie;
 }
 
+=======
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 extern void queue_core_balance(struct rq *rq);
 
 void sched_core_add(struct rq *rq, struct task_struct *p);
@@ -1824,7 +1835,11 @@ struct sched_class {
 					       struct task_struct *prev,
 					       struct rq_flags *rf);
 	void (*put_prev_task)(struct rq *rq, struct task_struct *p);
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	void (*set_next_task)(struct rq *rq, struct task_struct *p, bool first);
+=======
+	void (*set_next_task)(struct rq *rq, struct task_struct *p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 #ifdef CONFIG_SMP
 	int (*balance)(struct rq *rq, struct task_struct *prev, struct rq_flags *rf);
@@ -1882,7 +1897,11 @@ static inline void put_prev_task(struct rq *rq, struct task_struct *prev)
 
 static inline void set_next_task(struct rq *rq, struct task_struct *next)
 {
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	next->sched_class->set_next_task(rq, next, false);
+=======
+	next->sched_class->set_next_task(rq, next);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 }
 
 #ifdef CONFIG_SMP

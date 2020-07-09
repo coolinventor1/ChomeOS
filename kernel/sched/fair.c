@@ -470,6 +470,7 @@ static inline bool is_root_cfs_rq(struct cfs_rq *cfs_rq)
 	return cfs_rq == root_cfs_rq(cfs_rq);
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifdef CONFIG_SCHED_CORE
 static inline struct cfs_rq *core_cfs_rq(struct cfs_rq *cfs_rq)
 {
@@ -561,6 +562,98 @@ out:
 	return delta > 0;
 }
 #endif /* CONFIG_FAIR_GROUP_SCHED */
+=======
+static inline struct cfs_rq *core_cfs_rq(struct cfs_rq *cfs_rq)
+{
+	return &rq_of(cfs_rq)->core->cfs;
+}
+
+static inline u64 cfs_rq_min_vruntime(struct cfs_rq *cfs_rq)
+{
+	if (!sched_core_enabled(rq_of(cfs_rq)))
+		return cfs_rq->min_vruntime;
+
+	if (is_root_cfs_rq(cfs_rq))
+		return core_cfs_rq(cfs_rq)->min_vruntime;
+	else
+		return cfs_rq->min_vruntime;
+}
+
+static void coresched_adjust_vruntime(struct cfs_rq *cfs_rq, u64 delta)
+{
+	struct sched_entity *se, *next;
+
+	if (!cfs_rq)
+		return;
+
+	cfs_rq->min_vruntime -= delta;
+	rbtree_postorder_for_each_entry_safe(se, next,
+			&cfs_rq->tasks_timeline.rb_root, run_node) {
+		if (se->vruntime > delta)
+			se->vruntime -= delta;
+		if (se->my_q)
+			coresched_adjust_vruntime(se->my_q, delta);
+	}
+}
+
+static void update_core_cfs_rq_min_vruntime(struct cfs_rq *cfs_rq)
+{
+	struct cfs_rq *cfs_rq_core;
+
+	if (!sched_core_enabled(rq_of(cfs_rq)))
+		return;
+
+	if (!is_root_cfs_rq(cfs_rq))
+		return;
+
+	cfs_rq_core = core_cfs_rq(cfs_rq);
+	if (cfs_rq_core != cfs_rq &&
+	    cfs_rq->min_vruntime < cfs_rq_core->min_vruntime) {
+		u64 delta = cfs_rq_core->min_vruntime - cfs_rq->min_vruntime;
+		coresched_adjust_vruntime(cfs_rq_core, delta);
+	}
+}
+
+bool cfs_prio_less(struct task_struct *a, struct task_struct *b)
+{
+	struct sched_entity *sea = &a->se;
+	struct sched_entity *seb = &b->se;
+	bool samecpu = task_cpu(a) == task_cpu(b);
+	struct task_struct *p;
+	s64 delta;
+
+	if (samecpu) {
+		/* vruntime is per cfs_rq */
+		while (!is_same_group(sea, seb)) {
+			int sea_depth = sea->depth;
+			int seb_depth = seb->depth;
+
+			if (sea_depth >= seb_depth)
+				sea = parent_entity(sea);
+			if (sea_depth <= seb_depth)
+				seb = parent_entity(seb);
+		}
+
+		delta = (s64)(sea->vruntime - seb->vruntime);
+		goto out;
+	}
+
+	/* crosscpu: compare root level se's vruntime to decide priority */
+	while (sea->parent)
+		sea = sea->parent;
+	while (seb->parent)
+		seb = seb->parent;
+	delta = (s64)(sea->vruntime - seb->vruntime);
+
+out:
+	p = delta > 0 ? b : a;
+	trace_printk("picked %s/%d %s: %Ld %Ld %Ld\n", p->comm, p->pid,
+			samecpu ? "samecpu" : "crosscpu",
+			sea->vruntime, seb->vruntime, delta);
+
+	return delta > 0;
+}
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 static __always_inline
 void account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec);
@@ -619,11 +712,15 @@ static void update_min_vruntime(struct cfs_rq *cfs_rq)
 
 	/* ensure we never gain time by being placed backwards. */
 	cfs_rq->min_vruntime = max_vruntime(cfs_rq_min_vruntime(cfs_rq), vruntime);
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 #ifdef CONFIG_SCHED_CORE
 	update_core_cfs_rq_min_vruntime(cfs_rq);
 #endif
 
+=======
+	update_core_cfs_rq_min_vruntime(cfs_rq);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifndef CONFIG_64BIT
 	smp_wmb();
 	cfs_rq->min_vruntime_copy = cfs_rq->min_vruntime;
@@ -1874,8 +1971,14 @@ static void task_numa_find_cpu(struct task_numa_env *env,
 		 * Skip this cpu if source task's cookie does not match
 		 * with CPU's core cookie.
 		 */
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 		if (!sched_core_cookie_match(cpu_rq(cpu), env->p))
 			continue;
+=======
+		if (sched_core_enabled(cpu_rq(cpu)) && (env->p->core_cookie !=
+		    cpu_rq(cpu)->core->core_cookie))
+				continue;
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #endif
 
 		env->dst_cpu = cpu;
@@ -6103,6 +6206,7 @@ find_idlest_group(struct sched_domain *sd, struct task_struct *p,
 
 #ifdef CONFIG_SCHED_CORE
 		if (sched_core_enabled(cpu_rq(this_cpu))) {
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 			int i = 0;
 			bool cookie_match = false;
 
@@ -6110,6 +6214,15 @@ find_idlest_group(struct sched_domain *sd, struct task_struct *p,
 				struct rq *rq = cpu_rq(i);
 
 				if (sched_core_cookie_match(rq, p)) {
+=======
+			bool cookie_match = false;
+
+			for_each_cpu(i, sched_group_span(group)) {
+				struct rq *rq = cpu_rq(i);
+
+				if (!sched_core_enabled(rq) ||
+				    p->core_cookie == rq->core->core_cookie) {
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 					cookie_match = true;
 					break;
 				}
@@ -6251,8 +6364,15 @@ find_idlest_group_cpu(struct sched_group *group, struct task_struct *p, int this
 	/* Traverse only the allowed CPUs */
 	for_each_cpu_and(i, sched_group_span(group), &p->cpus_allowed) {
 		struct rq *rq = cpu_rq(i);
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifdef CONFIG_SCHED_CORE
 		if (!sched_core_cookie_match(rq, p))
+=======
+
+#ifdef CONFIG_SCHED_CORE
+		if (sched_core_enabled(rq) && (p->core_cookie !=
+			rq->core->core_cookie))
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 			continue;
 #endif
 		if (available_idle_cpu(i)) {
@@ -7476,6 +7596,7 @@ balance_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 
 	return newidle_balance(rq, rf) != 0;
 }
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 static struct task_struct *
 pick_task_fair(struct rq *rq)
@@ -7505,6 +7626,8 @@ pick_task_fair(struct rq *rq)
 	return task_of(se);
 }
 
+=======
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #endif /* CONFIG_SMP */
 
 static unsigned long wakeup_gran(struct sched_entity *se)
@@ -7670,6 +7793,41 @@ preempt:
 
 	if (sched_feat(LAST_BUDDY) && scale && entity_is_task(se))
 		set_last_buddy(se);
+}
+
+static struct task_struct *
+pick_task_fair(struct rq *rq)
+{
+	struct cfs_rq *cfs_rq = &rq->cfs;
+	struct sched_entity *se;
+
+	if (!cfs_rq->nr_running)
+		return NULL;
+
+	do {
+		struct sched_entity *curr = cfs_rq->curr;
+
+		se = pick_next_entity(cfs_rq, NULL);
+
+		if (curr) {
+			if (se && curr->on_rq)
+				update_curr(cfs_rq);
+
+			if (!se || entity_before(curr, se))
+				se = curr;
+		}
+
+		if (!se) {
+			pr_warn("pick_next_entity returned NULL but, nr_running = %d, force_idle=%d\n",
+					cfs_rq->nr_running, rq->core->core_forceidle);
+			WARN_ON_ONCE(1);
+			return NULL;
+		}
+
+		cfs_rq = group_cfs_rq(se);
+	} while (cfs_rq);
+
+	return task_of(se);
 }
 
 static struct task_struct *
@@ -8153,7 +8311,11 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
 	/*
 	 * We do not migrate tasks that are:
 	 * 1) throttled_lb_pair, or
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	 * 2) cannot be migrated to this CPU due to cpus_allowed, or
+=======
+	 * 2) cannot be migrated to this CPU due to cpus_ptr, or
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	 * 3) task's cookie does not match with this CPU's core cookie
 	 * 4) running (obviously), or
 	 * 5) are cache-hot on their current CPU.
@@ -8192,12 +8354,31 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
 	}
 
 #ifdef CONFIG_SCHED_CORE
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	/*
 	 * Don't migrate task if the task's cookie does not match
 	 * with the destination CPU's core cookie.
 	 */
 	if (!sched_core_cookie_match(cpu_rq(env->dst_cpu), p))
 		return 0;
+=======
+	if (sched_core_enabled(cpu_rq(env->dst_cpu))) {
+		bool idle_core = true;
+		int cpu;
+
+		for_each_cpu(cpu, cpu_smt_mask(env->dst_cpu)) {
+			if (!available_idle_cpu(cpu))
+				idle_core = false;
+		}
+		/*
+		 * Don't migrate task if task's cookie does not match
+		 * with core cookie, unless the entire core is idle.
+		 */
+		if (!idle_core &&
+		     p->core_cookie != cpu_rq(env->dst_cpu)->core->core_cookie)
+			return 0;
+	}
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #endif
 
 	/* Record that we found atleast one task that could run on dst_cpu */
@@ -10911,6 +11092,7 @@ static void rq_offline_fair(struct rq *rq)
 	unthrottle_offline_cfs_rqs(rq);
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifdef CONFIG_SCHED_CORE
 static void for_each_fair_task(struct rq *rq,
 			       void (*fn)(struct rq *rq, struct task_struct *p))
@@ -10932,6 +11114,32 @@ static void for_each_fair_task(struct rq *rq,
 		}
 	}
 }
+=======
+static void for_each_fair_task(struct rq *rq,
+			       void (*fn)(struct rq *rq, struct task_struct *p))
+{
+	struct cfs_rq *cfs_rq;
+	struct sched_entity *se;
+	struct task_struct *task;
+
+	rcu_read_lock();
+	for_each_leaf_cfs_rq(rq, cfs_rq) {
+		for (se = __pick_first_entity(cfs_rq);
+		     se != NULL;
+		     se = __pick_next_entity(se)) {
+
+			if (!entity_is_task(se))
+				continue;
+
+			task = task_of(se);
+			fn(rq, task);
+		}
+	}
+	rcu_read_unlock();
+}
+
+#ifdef CONFIG_SCHED_CORE
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 static void core_sched_activate_fair(struct rq *rq)
 {
@@ -11200,7 +11408,11 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
  * This routine is mostly called to set cfs_rq->curr field when a task
  * migrates between groups/classes.
  */
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 static void set_next_task_fair(struct rq *rq, struct task_struct *p, bool first)
+=======
+static void set_next_task_fair(struct rq *rq, struct task_struct *p)
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 {
 	struct sched_entity *se = &p->se;
 

@@ -1519,6 +1519,7 @@ static void check_preempt_curr_rt(struct rq *rq, struct task_struct *p, int flag
 #endif
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 static inline void set_next_task_rt(struct rq *rq, struct task_struct *p, bool first)
 {
 	p->se.exec_start = rq_clock_task(rq);
@@ -1528,6 +1529,14 @@ static inline void set_next_task_rt(struct rq *rq, struct task_struct *p, bool f
 
 	if (!first)
 		return;
+=======
+static inline void set_next_task_rt(struct rq *rq, struct task_struct *p)
+{
+	p->se.exec_start = rq_clock_task(rq);
+
+	/* The running task is never eligible for pushing */
+	dequeue_pushable_task(rq, p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	/*
 	 * If prev task was rt, put_prev_task() has already updated the
@@ -1571,6 +1580,7 @@ static struct task_struct *_pick_next_task_rt(struct rq *rq)
 	return rt_task_of(rt_se);
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifdef CONFIG_SCHED_CORE
 
 static void for_each_rt_task(struct rq *rq,
@@ -1597,6 +1607,34 @@ static void for_each_rt_task(struct rq *rq,
 		}
 	}
 }
+=======
+static void for_each_rt_task(struct rq *rq,
+			     void (*fn)(struct rq *rq, struct task_struct *p))
+{
+	rt_rq_iter_t iter;
+	struct rt_prio_array *array;
+	struct list_head *queue;
+	int i;
+	struct rt_rq *rt_rq = &rq->rt;
+	struct sched_rt_entity *rt_se = NULL;
+	struct task_struct *task;
+
+	for_each_rt_rq(rt_rq, iter, rq) {
+		array = &rt_rq->active;
+		for (i = 0; i < MAX_RT_PRIO; i++) {
+			queue = array->queue + i;
+			list_for_each_entry(rt_se, queue, run_list) {
+				if (rt_entity_is_task(rt_se)) {
+					task = rt_task_of(rt_se);
+					fn(rq, task);
+				}
+			}
+		}
+	}
+}
+
+#ifdef CONFIG_SCHED_CORE
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 static void core_sched_activate_rt(struct rq *rq)
 {
@@ -1631,7 +1669,11 @@ pick_next_task_rt(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 
 	p = pick_task_rt(rq);
 	if (p)
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 		set_next_task_rt(rq, p, true);
+=======
+		set_next_task_rt(rq, p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	return p;
 }

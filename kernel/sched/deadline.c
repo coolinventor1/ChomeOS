@@ -1744,6 +1744,7 @@ static void start_hrtick_dl(struct rq *rq, struct task_struct *p)
 }
 #endif
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 static void set_next_task_dl(struct rq *rq, struct task_struct *p, bool first)
 {
 	p->se.exec_start = rq_clock_task(rq);
@@ -1753,6 +1754,14 @@ static void set_next_task_dl(struct rq *rq, struct task_struct *p, bool first)
 
 	if (!first)
 		return;
+=======
+static void set_next_task_dl(struct rq *rq, struct task_struct *p)
+{
+	p->se.exec_start = rq_clock_task(rq);
+
+	/* You can't push away the running task */
+	dequeue_pushable_dl_task(rq, p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	if (hrtick_enabled(rq))
 		start_hrtick_dl(rq, p);
@@ -1774,6 +1783,7 @@ static struct sched_dl_entity *pick_next_dl_entity(struct rq *rq,
 	return rb_entry(left, struct sched_dl_entity, rb_node);
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 #ifdef CONFIG_SCHED_CORE
 
 static void for_each_dl_task(struct rq *rq,
@@ -1792,6 +1802,26 @@ static void for_each_dl_task(struct rq *rq,
 		rb_node = rb_next(rb_node);
 	}
 }
+=======
+static void for_each_dl_task(struct rq *rq,
+                             void (*fn)(struct rq *rq, struct task_struct *p))
+{
+	struct dl_rq *dl_rq = &rq->dl;
+	struct sched_dl_entity *dl_ent;
+	struct task_struct *task;
+	struct rb_node *rb_node;
+
+	rb_node = rb_first_cached(&dl_rq->root);
+	while (rb_node) {
+		dl_ent = rb_entry(rb_node, struct sched_dl_entity, rb_node);
+		task = dl_task_of(dl_ent);
+		fn(rq, task);
+		rb_node = rb_next(rb_node);
+	}
+}
+
+#ifdef CONFIG_SCHED_CORE
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 static void core_sched_activate_dl(struct rq *rq)
 {
@@ -1831,7 +1861,11 @@ pick_next_task_dl(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 
 	p = pick_task_dl(rq);
 	if (p)
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 		set_next_task_dl(rq, p, true);
+=======
+		set_next_task_dl(rq, p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	return p;
 }

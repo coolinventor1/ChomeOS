@@ -401,7 +401,11 @@ static void put_prev_task_idle(struct rq *rq, struct task_struct *prev)
 {
 }
 
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 static void set_next_task_idle(struct rq *rq, struct task_struct *next, bool first)
+=======
+static void set_next_task_idle(struct rq *rq, struct task_struct *next)
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 {
 	update_idle_core(rq);
 	schedstat_inc(rq->sched_goidle);
@@ -422,7 +426,11 @@ pick_next_task_idle(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
 		put_prev_task(rq, prev);
 
 	next = pick_task_idle(rq);
+<<<<<<< HEAD   (21c3b5 CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 	set_next_task_idle(rq, next, true);
+=======
+	set_next_task_idle(rq, next);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	return next;
 }

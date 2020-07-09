@@ -2646,7 +2646,13 @@ int ksys_prctl(int option, unsigned long arg2, unsigned long arg3,
 		error = prctl_set_vma(arg2, arg3, arg4, arg5);
 		break;
 	case PR_SET_CORE_SCHED:
+<<<<<<< HEAD   (8031da Merge "CHROMIUM: Merge 'v4.19.131' into chromeos-4.19" into )
 		error = task_set_core_sched(arg2, NULL);
+=======
+		trace_printk("Setting prctl for core sched\n");
+		error = task_set_core_sched(arg2);
+		trace_printk("prctl set, return %d\n", (int)error);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 		break;
 	default:
 		error = -EINVAL;

@@ -62,4 +62,8 @@ config PREEMPT_COUNT
 config SCHED_CORE
 	bool
 	default y
+<<<<<<< HEAD   (8031da Merge "CHROMIUM: Merge 'v4.19.131' into chromeos-4.19" into )
 	depends on SCHED_SMT && FAIR_GROUP_SCHED && CGROUP_SCHED
+=======
+	depends on SCHED_SMT
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)

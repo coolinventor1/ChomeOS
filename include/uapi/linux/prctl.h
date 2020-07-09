@@ -223,11 +223,16 @@ struct prctl_mm_map {
 # define PR_SPEC_DISABLE		(1UL << 2)
 # define PR_SPEC_FORCE_DISABLE		(1UL << 3)
 
+<<<<<<< HEAD   (8031da Merge "CHROMIUM: Merge 'v4.19.131' into chromeos-4.19" into )
 /*
  * Setup core-scheduling for the task. This value is a temporary
  * place holder till the upstream value is known.
  */
 #define PR_SET_CORE_SCHED		0x200
+=======
+/* Setup scheduling for the task */
+#define PR_SET_CORE_SCHED		57
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 #define PR_SET_VMA		0x53564d41
 # define PR_SET_VMA_ANON_NAME		0

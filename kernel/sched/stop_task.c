@@ -30,7 +30,11 @@ check_preempt_curr_stop(struct rq *rq, struct task_struct *p, int flags)
 	/* we're never preempted */
 }
 
+<<<<<<< HEAD   (8031da Merge "CHROMIUM: Merge 'v4.19.131' into chromeos-4.19" into )
 static void set_next_task_stop(struct rq *rq, struct task_struct *stop, bool first)
+=======
+static void set_next_task_stop(struct rq *rq, struct task_struct *stop)
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 {
 	stop->se.exec_start = rq_clock_task(rq);
 }
@@ -53,7 +57,11 @@ pick_next_task_stop(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
 
 	p = pick_task_stop(rq);
 	if (p)
+<<<<<<< HEAD   (8031da Merge "CHROMIUM: Merge 'v4.19.131' into chromeos-4.19" into )
 		set_next_task_stop(rq, p, true);
+=======
+		set_next_task_stop(rq, p);
+>>>>>>> BRANCH (b8dffb CHROMIUM: virtio/wl: Change CONFIG_VIRTIO_WL to tristate)
 
 	return p;
 }

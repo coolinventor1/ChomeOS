@@ -33,6 +33,23 @@
       "revId": "6ba366abc926b2a1567317e7a673a4e81d86e188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "408519e1_72327b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-07-09T07:27:11Z",
+      "side": 1,
+      "message": "Please check if the following patch works for you. Gwendal found the same problem and sent a patch some time ago. The patch is already in linux-next\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git/commit/?h\u003dfor-next\u0026id\u003dd378cdd0113878e3860f954d16dd3e91defb1492\n\n",
+      "revId": "6ba366abc926b2a1567317e7a673a4e81d86e188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

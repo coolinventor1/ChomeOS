@@ -3353,10 +3353,16 @@ static const u8 simult_central_periph_uuid[16] = {
 	0x96, 0x46, 0xc0, 0x42, 0xb5, 0x10, 0x1b, 0x67,
 };
 
+/* 1af4819c-995a-4c7b-b918-2ef87bd2821c */
+static const u8 queue_ooo_packet_uuid[16] = {
+	0x1c, 0x82, 0xd2, 0x7b, 0xf8, 0x2e, 0x18, 0xb9,
+	0x7b, 0x4c, 0x5a, 0x99, 0x9c, 0x81, 0xf4, 0x1a,
+};
+
 static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
 				  void *data, u16 data_len)
 {
-	char buf[44];
+	char buf[64];
 	struct mgmt_rp_read_exp_features_info *rp = (void *)buf;
 	u16 idx = 0;
 	u32 flags;
@@ -3385,6 +3391,14 @@ static int read_exp_features_info(struct sock *sk, struct hci_dev *hdev,
 			flags = 0;
 
 		memcpy(rp->features[idx].uuid, simult_central_periph_uuid, 16);
+		rp->features[idx].flags = cpu_to_le32(flags);
+		idx++;
+
+		flags = 0;
+		if (test_bit(HCI_QUIRK_OUT_OF_ORDER_ACL, &hdev->quirks))
+			flags = 1;
+
+		memcpy(rp->features[idx].uuid, queue_ooo_packet_uuid, 16);
 		rp->features[idx].flags = cpu_to_le32(flags);
 		idx++;
 	}
@@ -3439,6 +3453,9 @@ static int set_exp_feature(struct sock *sk, struct hci_dev *hdev,
 		}
 #endif
 
+		if (hdev)
+			hci_dev_clear_flag(hdev, HCI_QUEUE_OOO_PACKET);
+
 		hci_sock_set_flag(sk, HCI_MGMT_EXP_FEATURE_EVENTS);
 
 		return mgmt_cmd_complete(sk, hdev ? hdev->id : MGMT_INDEX_NONE,
@@ -3488,6 +3505,43 @@ static int set_exp_feature(struct sock *sk, struct hci_dev *hdev,
 		return err;
 	}
 #endif
+
+	if (!memcmp(cp->uuid, queue_ooo_packet_uuid, 16)) {
+		bool val;
+
+		if (!hdev)
+			return mgmt_cmd_status(sk, MGMT_INDEX_NONE,
+					       MGMT_OP_SET_EXP_FEATURE,
+					       MGMT_STATUS_INVALID_INDEX);
+
+		if (!test_bit(HCI_QUIRK_OUT_OF_ORDER_ACL, &hdev->quirks))
+			return mgmt_cmd_status(sk, hdev->id,
+					       MGMT_OP_SET_EXP_FEATURE,
+					       MGMT_STATUS_INVALID_INDEX);
+
+		/* Parameters are limited to a single octet */
+		if (data_len != MGMT_SET_EXP_FEATURE_SIZE + 1 ||
+		    /* Only boolean on/off is supported */
+		    (cp->param[0] != 0x00 && cp->param[0] != 0x01))
+			return mgmt_cmd_status(sk, hdev->id,
+					       MGMT_OP_SET_EXP_FEATURE,
+					       MGMT_STATUS_INVALID_PARAMS);
+
+		val = !!cp->param[0];
+		if (val)
+			hci_dev_set_flag(hdev, HCI_QUEUE_OOO_PACKET);
+		else
+			hci_dev_clear_flag(hdev, HCI_QUEUE_OOO_PACKET);
+
+		memcpy(rp.uuid, queue_ooo_packet_uuid, 16);
+		rp.flags = cpu_to_le32(val ? BIT(0) : 0);
+
+		hci_sock_set_flag(sk, HCI_MGMT_EXP_FEATURE_EVENTS);
+
+		return mgmt_cmd_complete(sk, hdev->id,
+					 MGMT_OP_SET_EXP_FEATURE, 0,
+					 &rp, sizeof(rp));
+	}
 
 	return mgmt_cmd_status(sk, hdev ? hdev->id : MGMT_INDEX_NONE,
 			       MGMT_OP_SET_EXP_FEATURE,

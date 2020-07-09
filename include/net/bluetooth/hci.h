@@ -213,6 +213,13 @@ enum {
 	 * supported.
 	 */
 	HCI_QUIRK_VALID_LE_STATES,
+
+	/* When this quirk is set, an ACL packet with unknown handle shall
+	 * be put into a queue instead of being ignored. The queue shall be
+	 * processed when a HCI connect event with the corresponding handle
+	 * is received. This race might happen only in USB transport.
+	 */
+	HCI_QUIRK_OUT_OF_ORDER_ACL,
 };
 
 /* HCI device flags */
@@ -289,6 +296,7 @@ enum {
 	HCI_BREDR_ENABLED,
 	HCI_LE_SCAN_INTERRUPTED,
 	HCI_WIDEBAND_SPEECH_ENABLED,
+	HCI_QUEUE_OOO_PACKET,
 
 	HCI_DUT_MODE,
 	HCI_VENDOR_DIAG,

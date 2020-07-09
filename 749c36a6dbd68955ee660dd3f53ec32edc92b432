@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b5c8599_f7043ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-07-09T00:12:08Z",
+      "side": 1,
+      "message": "What\u0027s the purpose for this? Now this cause issue: we can\u0027t really use current minigbm to map\na gpu buffer imported to vgem node which was allocated from another gpu node. When vgem is there,\nsometimes chrome will open vgem as render node and then it can\u0027t handle buffer allocate from real\ngpu node",
+      "revId": "749c36a6dbd68955ee660dd3f53ec32edc92b432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

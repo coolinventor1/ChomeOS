@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e1fce6_b40a7be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-07-09T15:52:37Z",
+      "side": 1,
+      "message": "Regarding Sean\u0027s comments: The differences are slight changes from upstream and not worth reconciling as this patch was cherry-picked from the v4.19 version. Let us keep it in sync with that.",
+      "revId": "4fa4f472490b3ab1ddb0419ace5e043854c0fe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

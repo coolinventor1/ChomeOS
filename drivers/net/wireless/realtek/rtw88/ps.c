@@ -98,6 +98,8 @@ void rtw_power_mode_change(struct rtw_dev *rtwdev, bool enter)
 			udelay(100);
 		}
 
+		rtw_dump_chip_status(rtwdev);
+
 		if (!(rtw_read8(rtwdev, REG_SYS_CFG5) & BIT_LPS_STATUS)) {
 			rtw_warn(rtwdev, "check chip leave deep PS by hw status\n");
 			return;

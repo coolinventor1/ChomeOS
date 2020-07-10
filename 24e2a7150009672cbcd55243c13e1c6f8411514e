@@ -16,6 +16,23 @@
       "revId": "24e2a7150009672cbcd55243c13e1c6f8411514e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6284dba_bcf41b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 83
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-10T05:47:51Z",
+      "side": 1,
+      "message": "Hi CK, please pull CL:2291770, thanks",
+      "revId": "24e2a7150009672cbcd55243c13e1c6f8411514e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

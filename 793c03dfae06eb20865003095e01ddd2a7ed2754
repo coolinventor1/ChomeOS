@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0df3d5aa_e65820d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-10T12:57:30Z",
+      "side": 1,
+      "message": "One quick upstream backport, PTAL! We don\u0027t have any particular issue but I want to keep testing MT8183 on 4.19 while staying as close to upstream as possible.",
+      "revId": "793c03dfae06eb20865003095e01ddd2a7ed2754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -5143,13 +5143,15 @@ static int ath10k_mac_set_txbf_conf(struct ath10k_vif *arvif)
 static void ath10k_swba_event_miss_notify(struct timer_list *t)
 {
 	struct ath10k_vif *arvif = from_timer(arvif, t, swba_event_check_timer);
+	struct ath10k *ar = arvif->ar;
 	u32 timeout;
 
 	mutex_lock(&ar->conf_mutex);
 
 	arvif->swba_evnt_miss_cnt++;
 
-	if (arvif->swba_evnt_miss_cnt > arvif->vif->bmiss_threshold)
+	if ((ar->hw->dbg_mask & IEEE80211_HW_DBG_DRIVER_LOG) &&
+	    arvif->swba_evnt_miss_cnt > arvif->vif->bmiss_threshold)
 		ath10k_warn(arvif->ar,
 			    "Failed to receive SWBA event %u for %pM\n",
 			    arvif->swba_evnt_miss_cnt, arvif->vif->addr);

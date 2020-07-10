@@ -394,9 +394,12 @@ void mesh_continuous_tx_fail_cnt(struct sta_info *sta,
 		return;
 
 	sdata_info(sta->sdata, "MESH MPL continuous fail cnt :\n");
-	for (i = 0; i < MAX_TX_FAIL_CNT; i++)
+	for (i = 0; i < MAX_TX_FAIL_CNT; i++) {
+		if (!sta->mesh->tx_fail_cnt[i])
+			continue;
 		sdata_info(sta->sdata, "%d : %u", i,
 			   sta->mesh->tx_fail_cnt[i]);
+	}
 
 	sdata_info(sta->sdata, "Current continuos tx fail count %u\n",
 		   sta->mesh->fail_cnt);

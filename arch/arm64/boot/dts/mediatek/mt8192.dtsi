@@ -58,6 +58,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
+			capacity-dmips-mhz = <500>;
 			l2_0: l2-cache {
 				compatible = "cache";
 				next-level-cache = <&l3_0>;
@@ -75,6 +76,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
+			capacity-dmips-mhz = <500>;
 		};
 
 		cpu2: cpu@002 {
@@ -85,6 +87,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
+			capacity-dmips-mhz = <500>;
 		};
 
 		cpu3: cpu@003 {
@@ -95,6 +98,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
+			capacity-dmips-mhz = <500>;
 		};
 
 		cpu4: cpu@100 {
@@ -105,6 +109,7 @@
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
+			capacity-dmips-mhz = <1024>;
 			l2_1: l2-cache {
 				compatible = "cache";
 				next-level-cache = <&l3_0>;
@@ -119,6 +124,7 @@
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
+			capacity-dmips-mhz = <1024>;
 		};
 
 		cpu6: cpu@102 {
@@ -129,6 +135,7 @@
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
+			capacity-dmips-mhz = <1024>;
 		};
 
 		cpu7: cpu@103 {
@@ -139,6 +146,7 @@
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
+			capacity-dmips-mhz = <1024>;
 		};
 
 		cpu-map {

@@ -1150,10 +1150,12 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		goto err_pipe_clk;
 	}
 
-	err = reset_control_reset(port->reset);
-	if (err) {
-		dev_info(dev, "failed to enable phy software reset\n");
-		goto err_phy_rst;
+	if (port->reset) {
+		err = reset_control_reset(port->reset);
+		if (err) {
+			dev_err(dev, "Failed to apply reset\n", port->slot);
+			goto err_phy_rst;
+		}
 	}
 
 	err = phy_init(port->phy);
@@ -1359,6 +1361,36 @@ err_free_ck:
 	return err;
 }
 
+static int mtk_pcie_device_link_add(struct device *dev)
+{
+	struct device_node *supplier_node;
+	struct platform_device *supplier_pdev;
+	struct device_link *link;
+	unsigned int dl_flags = 0;
+
+	supplier_node = of_find_compatible_node(NULL, NULL, "ti,syscon-reset");
+	if (!supplier_node) {
+		pr_err("find node failed!\n");
+	}
+
+	supplier_pdev = of_find_device_by_node(supplier_node);
+	if (!supplier_pdev) {
+		pr_err("find parent node failed!\n");
+	}
+
+	dl_flags = DL_FLAG_AUTOPROBE_CONSUMER;
+	link = device_link_add(dev, &supplier_pdev->dev, dl_flags);
+	if (!link) {
+		pr_err("device link add fail.probe fail\n");
+		return -1;
+	}
+	if (link->status == DL_STATE_DORMANT) {
+		return -EPROBE_DEFER;
+	}
+
+	return 0;
+}
+
 static int mtk_pcie_setup(struct mtk_pcie *pcie)
 {
 	struct device *dev = pcie->dev;
@@ -1497,6 +1529,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
 	struct mtk_pcie *pcie;
 	struct pci_host_bridge *host;
 	int err;
+
+	err = mtk_pcie_device_link_add(dev);
+	if (err)
+		return err;
 
 	host = devm_pci_alloc_host_bridge(dev, sizeof(*pcie));
 	if (!host)

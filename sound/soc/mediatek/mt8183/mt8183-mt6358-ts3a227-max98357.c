@@ -7,6 +7,13 @@
 // Author: Shunli Wang <shunli.wang@mediatek.com>
 
 #include <linux/module.h>
+<<<<<<< HEAD   (dfb12a CHROMIUM: arm64: dts: mt8183: add dts for makomo)
+=======
+#include <linux/of_device.h>
+#include <linux/pinctrl/consumer.h>
+#include <sound/hdmi-codec.h>
+#include <sound/jack.h>
+>>>>>>> CHANGE (d94473 BACKPORT: FROMGIT: ASoC: mediatek: mt8183: support HDMI jack)
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 #include <sound/jack.h>
@@ -246,8 +253,33 @@ mt8183_mt6358_ts3a227_max98357_hdmi_init(struct snd_soc_pcm_runtime *rtd)
 					  &priv->hdmi_jack);
 }
 
+<<<<<<< HEAD   (dfb12a CHROMIUM: arm64: dts: mt8183: add dts for makomo)
 static struct snd_soc_dai_link
 mt8183_mt6358_ts3a227_max98357_dai_links[] = {
+=======
+static const struct snd_soc_ops mt8183_mt6358_ts3a227_max98357_wov_ops = {
+	.startup = mt8183_mt6358_ts3a227_max98357_wov_startup,
+	.shutdown = mt8183_mt6358_ts3a227_max98357_wov_shutdown,
+};
+
+static int
+mt8183_mt6358_ts3a227_max98357_hdmi_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct mt8183_mt6358_ts3a227_max98357_priv *priv =
+		snd_soc_card_get_drvdata(rtd->card);
+	int ret;
+
+	ret = snd_soc_card_jack_new(rtd->card, "HDMI Jack", SND_JACK_LINEOUT,
+				    &priv->hdmi_jack, NULL, 0);
+	if (ret)
+		return ret;
+
+	return hdmi_codec_set_jack_detect(rtd->codec_dai->component,
+					  &priv->hdmi_jack);
+}
+
+static struct snd_soc_dai_link mt8183_mt6358_ts3a227_dai_links[] = {
+>>>>>>> CHANGE (d94473 BACKPORT: FROMGIT: ASoC: mediatek: mt8183: support HDMI jack)
 	/* FE */
 	{
 		.name = "Playback_1",

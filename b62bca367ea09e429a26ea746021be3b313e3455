@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d974ba3_35691882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-10T18:39:26Z",
+      "side": 1,
+      "message": "Marcel has some feedback here:\nhttps://www.spinics.net/lists/netdev/msg664345.html\n\nPlease review, thanks!",
+      "revId": "b62bca367ea09e429a26ea746021be3b313e3455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

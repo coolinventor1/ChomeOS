@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cf0e15d_f50470df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247406
+      },
+      "writtenOn": "2020-07-10T02:39:32Z",
+      "side": 1,
+      "message": "Hi Jitao, this CL is needed for branch chromso-4.19. can you re open it?",
+      "revId": "2b9090ffbb67c2a664315e49796c46ce9f389d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

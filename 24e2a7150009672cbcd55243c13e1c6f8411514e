@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3410eaf9_824401fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 83
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-10T03:27:11Z",
+      "side": 1,
+      "message": "Drop CL:2286180 (FIXUP: FROMLIST: drm/bridge: anx7625: Add anx7625 MIPI DSI/DPI to DP (2)), CL:2276361 (FIXUP: FROMLIST: drm/bridge: anx7625: Add anx7625 MIPI DSI/DPI to DP), CL:2276360 (FROMLIST: drm/bridge: anx7625: Add anx7625 MIPI DSI/DPI to DP), and pick CL:2289303 (FROMLIST: drm/bridge: anx7625: Add anx7625 MIPI DSI/DPI to DP), CL:2286851 (WIP: drm: panel: set connector type for auo_b116xw03)",
+      "revId": "24e2a7150009672cbcd55243c13e1c6f8411514e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

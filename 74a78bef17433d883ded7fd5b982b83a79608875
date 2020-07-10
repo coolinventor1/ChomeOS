@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4594a099_5dda1612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-10T21:11:27Z",
+      "side": 1,
+      "message": "PTAL,\n\nJust picking some fixes from the mainline which were relevant to the USB4 driver.",
+      "revId": "74a78bef17433d883ded7fd5b982b83a79608875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

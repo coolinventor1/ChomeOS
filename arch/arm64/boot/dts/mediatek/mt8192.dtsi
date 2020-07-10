@@ -56,6 +56,14 @@
 			reg = <0x0000>;
 			enable-method = "psci";
 			clock-frequency = <1701000000>;
+			next-level-cache = <&l2_0>;
+			l2_0: l2-cache {
+				compatible = "cache";
+				next-level-cache = <&l3_0>;
+				l3_0: l3-cache {
+					compatible = "cache";
+				};
+			};
 		};
 
 		cpu1: cpu@001 {
@@ -64,6 +72,7 @@
 			reg = <0x0100>;
 			enable-method = "psci";
 			clock-frequency = <1701000000>;
+			next-level-cache = <&l2_0>;
 		};
 
 		cpu2: cpu@002 {
@@ -72,6 +81,7 @@
 			reg = <0x0200>;
 			enable-method = "psci";
 			clock-frequency = <1701000000>;
+			next-level-cache = <&l2_0>;
 		};
 
 		cpu3: cpu@003 {
@@ -80,6 +90,7 @@
 			reg = <0x0300>;
 			enable-method = "psci";
 			clock-frequency = <1701000000>;
+			next-level-cache = <&l2_0>;
 		};
 
 		cpu4: cpu@100 {
@@ -88,6 +99,11 @@
 			reg = <0x0400>;
 			enable-method = "psci";
 			clock-frequency = <2171000000>;
+			next-level-cache = <&l2_1>;
+			l2_1: l2-cache {
+				compatible = "cache";
+				next-level-cache = <&l3_0>;
+			};
 		};
 
 		cpu5: cpu@101 {
@@ -96,6 +112,7 @@
 			reg = <0x0500>;
 			enable-method = "psci";
 			clock-frequency = <2171000000>;
+			next-level-cache = <&l2_1>;
 		};
 
 		cpu6: cpu@102 {
@@ -104,6 +121,7 @@
 			reg = <0x0600>;
 			enable-method = "psci";
 			clock-frequency = <2171000000>;
+			next-level-cache = <&l2_1>;
 		};
 
 		cpu7: cpu@103 {
@@ -112,6 +130,7 @@
 			reg = <0x0700>;
 			enable-method = "psci";
 			clock-frequency = <2171000000>;
+			next-level-cache = <&l2_1>;
 		};
 
 		cpu-map {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "215b156f_bebe4abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-10T03:18:22Z",
+      "side": 1,
+      "message": "Pick CL:2289305 (WIP: usb: xhci: fix xhci-mtk: Not enough bandwidth!)",
+      "revId": "3396aec063468cb459d8dd01e6faf213947b1098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

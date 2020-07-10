@@ -324,11 +324,6 @@ static inline bool drm_debug_enabled(enum drm_debug_category category)
  * Prefer drm_device based logging over device or prink based logging.
  */
 
-static inline bool drm_debug_enabled(unsigned int category)
-{
-	return unlikely(drm_debug & category);
-}
-
 __printf(3, 4)
 void drm_dev_printk(const struct device *dev, const char *level,
 		    const char *format, ...);

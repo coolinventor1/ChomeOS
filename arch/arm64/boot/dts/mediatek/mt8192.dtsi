@@ -1420,8 +1420,7 @@
 				<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
 			clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
 				 "sys_ck3", "axi_ck0", "pipe_ck0";
-			resets = <&infracfg
-				 MT8192_INFRACFG_AO_PEXTP_PHY_SW_RST>;
+			resets = <&infracfg_rst 0>;
 			reset-names = "phy_rst";
 			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
 			bus-range = <0x00 0xff>;

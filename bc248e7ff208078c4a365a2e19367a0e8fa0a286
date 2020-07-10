@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6f30085_22259019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-10T06:50:52Z",
+      "side": 1,
+      "message": "Pick CL:2291770 (WIP: arm64: dts: mt8192: Add cpu cache info)",
+      "revId": "bc248e7ff208078c4a365a2e19367a0e8fa0a286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

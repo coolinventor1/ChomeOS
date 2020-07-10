@@ -243,6 +243,10 @@ static void rtw_fw_send_h2c_command(struct rtw_dev *rtwdev,
 
 	if (ret) {
 		rtw_err(rtwdev, "failed to send h2c command\n");
+		rtw_err(rtwdev, "h2c content %02x%02x%02x%02x %02x%02x%02x%02x\n",
+			h2c[3], h2c[2], h2c[1], h2c[0],
+			h2c[7], h2c[6], h2c[5], h2c[4]);
+		rtw_dump_chip_status(rtwdev);
 		goto out;
 	}
 
@@ -500,6 +504,8 @@ void rtw_fw_set_pwr_mode(struct rtw_dev *rtwdev)
 	SET_PWR_MODE_SET_AWAKE_INTERVAL(h2c_pkt, conf->awake_interval);
 	SET_PWR_MODE_SET_PORT_ID(h2c_pkt, conf->port_id);
 	SET_PWR_MODE_SET_PWR_STATE(h2c_pkt, conf->state);
+
+	rtw_write16(rtwdev, 0xec, 0xffff);
 
 	rtw_fw_send_h2c_command(rtwdev, h2c_pkt);
 }

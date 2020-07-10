@@ -102,6 +102,7 @@ void rtw_power_mode_change(struct rtw_dev *rtwdev, bool enter)
 	 * get the request. It should be treated as fatal error and
 	 * requires an entire analysis about the firmware/hardware.
 	 */
+	rtw_dump_chip_status(rtwdev);
 	WARN(1, "Firmware failed to ack driver for entering %s mode\n",
 	     enter ? "Deep Power" : "active");
 }

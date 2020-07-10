@@ -37,6 +37,8 @@
 #define REG_LDO_EFUSE_CTRL	0x0034
 #define BIT_MASK_EFUSE_BANK_SEL	(BIT(8) | BIT(9))
 
+#define REG_PWR_OPTION_CTRL	0x0038
+#define BIT_DBG_SEL_V1		GENMASK(23, 16)
 #define REG_GPIO_MUXCFG		0x0040
 #define BIT_FSPI_EN		BIT(19)
 #define BIT_BT_AOD_GPIO3	BIT(9)
@@ -82,6 +84,8 @@
 				 BIT_CHECK_SUM_OK)
 #define FW_READY_MASK		0xffff
 
+#define REG_DBG_PORT_SEL	0x00C0
+
 #define REG_WLRF1		0x00EC
 #define REG_WIFI_BT_INFO	0x00AA
 #define BIT_BT_INT_EN		BIT(15)
@@ -101,6 +105,7 @@
 #define BIT_CLEAR_CHIP_VER(x)	((x) & (~BITS_CHIP_VER))
 #define BIT_GET_CHIP_VER(x) (((x) >> BIT_SHIFT_CHIP_VER) & BIT_MASK_CHIP_VER)
 #define REG_SYS_STATUS1		0x00F4
+#define BIT_SEL_C0		(BIT(16) | BIT(17))
 #define REG_SYS_STATUS2		0x00F8
 #define REG_SYS_CFG2		0x00FC
 #define REG_WLRF1		0x00EC

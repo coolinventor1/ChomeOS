@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24bc93e8_be234544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2020-07-12T12:25:02Z",
+      "side": 1,
+      "message": "Merge the upstream ASAP because it fixes the regression.",
+      "revId": "bb5e7252b9ff055a20122821d2fd9112972feb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

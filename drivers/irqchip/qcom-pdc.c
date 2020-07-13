@@ -3,6 +3,7 @@
  * Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
  */
 
+#include <linux/bitops.h>
 #include <linux/err.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
@@ -17,6 +18,7 @@
 #include <linux/soc/qcom/irq.h>
 #include <linux/spinlock.h>
 #include <linux/slab.h>
+#include <linux/syscore_ops.h>
 #include <linux/types.h>
 
 #define PDC_MAX_IRQS_PER_REG	32
@@ -37,19 +39,15 @@ struct pdc_pin_region {
 	u32 cnt;
 };
 
-static DEFINE_RAW_SPINLOCK(pdc_lock);
+static DECLARE_BITMAP(pdc_wake_irqs, PDC_MAX_IRQS);
 static void __iomem *pdc_base;
 static struct pdc_pin_region *pdc_region;
 static int pdc_region_cnt;
+static unsigned int pdc_max_reg;
 
 static void pdc_reg_write(int reg, u32 i, u32 val)
 {
 	writel_relaxed(val, pdc_base + reg + i * sizeof(u32));
-}
-
-static u32 pdc_reg_read(int reg, u32 i)
-{
-	return readl_relaxed(pdc_base + reg + i * sizeof(u32));
 }
 
 static int qcom_pdc_gic_get_irqchip_state(struct irq_data *d,
@@ -72,38 +70,64 @@ static int qcom_pdc_gic_set_irqchip_state(struct irq_data *d,
 	return irq_chip_set_parent_state(d, which, value);
 }
 
-static void pdc_enable_intr(struct irq_data *d, bool on)
+static int qcom_pdc_irq_suspend(void)
 {
-	int pin_out = d->hwirq;
-	u32 index, mask;
-	u32 enable;
+	unsigned int reg;
 
-	index = pin_out / 32;
-	mask = pin_out % 32;
+	/*
+	 * Normally we keep PDC on for everything because we only ever mask
+	 * interrupts and we never disable them.  When a Linux driver calls
+	 * disable_irq() it's expecting that if an interrupt fires while
+	 * disabled it will show up as soon as the driver calls enable_irq() so
+	 * masking is almost always the right thing to do.  Masking is handled
+	 * by our parent so that's why we're always enabled.
+	 *
+	 * The exception is suspend/resume.  If a pin toggles in suspend/
+	 * resume and an interrupt is not configured for wakeup then that
+	 * transition is lost and also it shouldn't wake us up.  This is the
+	 * time to hit our IRQ_ENABLE_BANK.
+	 */
 
-	raw_spin_lock(&pdc_lock);
-	enable = pdc_reg_read(IRQ_ENABLE_BANK, index);
-	enable = on ? ENABLE_INTR(enable, mask) : CLEAR_INTR(enable, mask);
-	pdc_reg_write(IRQ_ENABLE_BANK, index, enable);
-	raw_spin_unlock(&pdc_lock);
+	for (reg = 0; reg < pdc_max_reg; reg++) {
+		u32 enable = 0;
+		unsigned int bit;
+
+		for (bit = 0; bit < 32; bit++)
+			if (test_bit(reg * 32 + bit, pdc_wake_irqs))
+				enable |= BIT(bit);
+
+		pdc_reg_write(IRQ_ENABLE_BANK, reg, enable);
+	}
+
+	return 0;
 }
 
-static void qcom_pdc_gic_disable(struct irq_data *d)
+static void qcom_pdc_irq_resume(void)
 {
-	if (d->hwirq == GPIO_NO_WAKE_IRQ)
-		return;
+	unsigned int reg;
 
-	pdc_enable_intr(d, false);
-	irq_chip_disable_parent(d);
+	/* Everything is on again; masking happens at parent */
+	for (reg = 0; reg < pdc_max_reg; reg++)
+		pdc_reg_write(IRQ_ENABLE_BANK, reg, 0xffffffff);
 }
 
-static void qcom_pdc_gic_enable(struct irq_data *d)
-{
-	if (d->hwirq == GPIO_NO_WAKE_IRQ)
-		return;
+/*
+ * Follow the lead of irq/generic-chip.c and use syscore ops for suspending
+ * our IRQs.
+ */
+static struct syscore_ops qcom_pdc_syscore_ops = {
+	.suspend = qcom_pdc_irq_suspend,
+	.resume = qcom_pdc_irq_resume,
+};
 
-	pdc_enable_intr(d, true);
-	irq_chip_enable_parent(d);
+static int qcom_pdc_gic_set_wake(struct irq_data *d, unsigned int on)
+{
+	if (on)
+		set_bit(d->hwirq, pdc_wake_irqs);
+	else
+		clear_bit(d->hwirq, pdc_wake_irqs);
+
+	return irq_chip_set_wake_parent(d, on);
 }
 
 static void qcom_pdc_gic_mask(struct irq_data *d)
@@ -198,15 +222,13 @@ static struct irq_chip qcom_pdc_gic_chip = {
 	.irq_eoi		= irq_chip_eoi_parent,
 	.irq_mask		= qcom_pdc_gic_mask,
 	.irq_unmask		= qcom_pdc_gic_unmask,
-	.irq_disable		= qcom_pdc_gic_disable,
-	.irq_enable		= qcom_pdc_gic_enable,
+	.irq_set_wake		= qcom_pdc_gic_set_wake,
 	.irq_get_irqchip_state	= qcom_pdc_gic_get_irqchip_state,
 	.irq_set_irqchip_state	= qcom_pdc_gic_set_irqchip_state,
 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
 	.irq_set_type		= qcom_pdc_gic_set_type,
 	.flags			= IRQCHIP_MASK_ON_SUSPEND |
-				  IRQCHIP_SET_TYPE_MASKED |
-				  IRQCHIP_SKIP_SET_WAKE,
+				  IRQCHIP_SET_TYPE_MASKED,
 	.irq_set_vcpu_affinity	= irq_chip_set_vcpu_affinity_parent,
 	.irq_set_affinity	= irq_chip_set_affinity_parent,
 };
@@ -342,7 +364,7 @@ static const struct irq_domain_ops qcom_pdc_gpio_ops = {
 static int pdc_setup_pin_mapping(struct device_node *np)
 {
 	int ret, n;
-	u32 reg, max_regs, max_pins = 0;
+	u32 reg, pin_cnt = 0;
 
 	n = of_property_count_elems_of_size(np, "qcom,pdc-ranges", sizeof(u32));
 	if (n <= 0 || n % 3)
@@ -371,18 +393,17 @@ static int pdc_setup_pin_mapping(struct device_node *np)
 						 &pdc_region[n].cnt);
 		if (ret)
 			return ret;
-		max_pins += pdc_region[n].cnt;
+		pin_cnt = max(pin_cnt,
+			      pdc_region[n].pin_base + pdc_region[n].cnt);
 	}
 
-	if (max_pins > PDC_MAX_IRQS)
+	if (pin_cnt > PDC_MAX_IRQS)
 		return -EINVAL;
 
-	max_regs = max_pins / PDC_MAX_IRQS_PER_REG;
-	if (max_pins % PDC_MAX_IRQS_PER_REG)
-		max_regs++;
+	pdc_max_reg = DIV_ROUND_UP(pin_cnt, PDC_MAX_IRQS_PER_REG);
 
-	for (reg = 0; reg < max_regs; reg++)
-		pdc_reg_write(IRQ_ENABLE_BANK, reg, 0);
+	for (reg = 0; reg < pdc_max_reg; reg++)
+		pdc_reg_write(IRQ_ENABLE_BANK, reg, 0xffffffff);
 
 	return 0;
 }
@@ -430,6 +451,8 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
 		ret = -ENOMEM;
 		goto remove;
 	}
+
+	register_syscore_ops(&qcom_pdc_syscore_ops);
 
 	irq_domain_update_bus_token(pdc_gpio_domain, DOMAIN_BUS_WAKEUP);
 

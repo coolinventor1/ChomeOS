@@ -826,11 +826,11 @@ get_sof_sequence_by_timestamp(struct ipu_isys_pipeline *ip,
 	u64 time = (u64)info->timestamp[1] << 32 | info->timestamp[0];
 	unsigned int i;
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6) || defined(CONFIG_VIDEO_INTEL_IPU6SE)
 	/*
 	 * The timestamp is invalid as no TSC in some FPGA platform,
 	 * so get the sequence from pipeline directly in this case.
 	 */
+#ifdef CONFIG_VIDEO_INTEL_IPU6
 	if (time == 0)
 		return atomic_read(&ip->sequence) - 1;
 #endif

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d71aefa0_42ff3fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-13T18:59:22Z",
+      "side": 1,
+      "message": "I spent a bit of time trying to decipher the git history for all of this and quickly got lost :/ That said, I managed to get enough context to agree that this looks like the right thing to do. Thanks for addressing this!",
+      "revId": "613e359e0e7a406ac7a38c982306bb8ba17b88d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

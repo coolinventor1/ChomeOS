@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7319e911_fc9fadbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-13T05:28:34Z",
+      "side": 1,
+      "message": "Drop CL:2157431 (HACK: soc: mediatek: Changes necessary for asurada)",
+      "revId": "cd72783ae12e5e9e26e43afe809a33a0b88b6a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

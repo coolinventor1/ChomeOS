@@ -3,6 +3,7 @@
  * Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
  */
 
+#include <linux/bitops.h>
 #include <linux/err.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
@@ -36,6 +37,10 @@ struct pdc_pin_region {
 	u32 parent_base;
 	u32 cnt;
 };
+
+static DECLARE_BITMAP(pdc_wake_irqs, PDC_MAX_IRQS);
+static DECLARE_BITMAP(pdc_masked_irqs, PDC_MAX_IRQS);
+static DECLARE_BITMAP(pdc_edge_type_irqs, PDC_MAX_IRQS);
 
 static DEFINE_RAW_SPINLOCK(pdc_lock);
 static void __iomem *pdc_base;
@@ -89,28 +94,67 @@ static void pdc_enable_intr(struct irq_data *d, bool on)
 	raw_spin_unlock(&pdc_lock);
 }
 
-static void qcom_pdc_gic_disable(struct irq_data *d)
+static void qcom_pdc_irq_suspend_one(struct irq_data *d)
 {
-	if (d->hwirq == GPIO_NO_WAKE_IRQ)
-		return;
-
-	pdc_enable_intr(d, false);
-	irq_chip_disable_parent(d);
+	if (test_bit(d->hwirq, pdc_wake_irqs)) {
+		/*
+		 * Masked interrupts that have wake enabled need to be able
+		 * to wake us up from suspend.  Unmask them now to enable
+		 * this.
+		 */
+		if (test_bit(d->hwirq, pdc_masked_irqs)) {
+			if (!test_bit(d->hwirq, pdc_edge_type_irqs))
+				pdc_enable_intr(d, true);
+			irq_chip_unmask_parent(d);
+		}
+	} else {
+		/*
+		 * All interrupts that aren't wakeup need to be fully disabled
+		 * at the PDC level.  The PDC makes decisions on its own
+		 * whether to wake from suspend.  Luckily it's OK to drop
+		 * non-wakeup edges from masked interrupts at this point in
+		 * time.
+		 */
+		pdc_enable_intr(d, false);
+	}
 }
 
-static void qcom_pdc_gic_enable(struct irq_data *d)
+static void qcom_pdc_irq_resume_one(struct irq_data *d)
 {
-	if (d->hwirq == GPIO_NO_WAKE_IRQ)
-		return;
+	if (test_bit(d->hwirq, pdc_wake_irqs)) {
+		if (test_bit(d->hwirq, pdc_masked_irqs)) {
+			irq_chip_mask_parent(d);
+			if (!test_bit(d->hwirq, pdc_edge_type_irqs))
+				pdc_enable_intr(d, false);
+		}
+	} else {
+		pdc_enable_intr(d, true);
+	}
+}
 
-	pdc_enable_intr(d, true);
-	irq_chip_enable_parent(d);
+static int qcom_pdc_gic_set_wake(struct irq_data *d, unsigned int on)
+{
+	if (on)
+		set_bit(d->hwirq, pdc_wake_irqs);
+	else
+		clear_bit(d->hwirq, pdc_wake_irqs);
+
+	return irq_chip_set_wake_parent(d, on);
 }
 
 static void qcom_pdc_gic_mask(struct irq_data *d)
 {
 	if (d->hwirq == GPIO_NO_WAKE_IRQ)
 		return;
+
+	set_bit(d->hwirq, pdc_masked_irqs);
+
+	/*
+	 * Level-type can safely be disabled while masked.  See comments
+	 * in qcom_pdc_gic_set_type()
+	 */
+	if (!test_bit(d->hwirq, pdc_edge_type_irqs))
+		pdc_enable_intr(d, false);
 
 	irq_chip_mask_parent(d);
 }
@@ -119,6 +163,11 @@ static void qcom_pdc_gic_unmask(struct irq_data *d)
 {
 	if (d->hwirq == GPIO_NO_WAKE_IRQ)
 		return;
+
+	clear_bit(d->hwirq, pdc_masked_irqs);
+
+	if (!test_bit(d->hwirq, pdc_edge_type_irqs))
+		pdc_enable_intr(d, true);
 
 	irq_chip_unmask_parent(d);
 }
@@ -184,12 +233,37 @@ static int qcom_pdc_gic_set_type(struct irq_data *d, unsigned int type)
 		pdc_type = PDC_LEVEL_LOW;
 		type = IRQ_TYPE_LEVEL_HIGH;
 		break;
+	case IRQ_TYPE_NONE:
+		break;
 	default:
 		WARN_ON(1);
 		return -EINVAL;
 	}
 
-	pdc_reg_write(IRQ_i_CFG, pin_out, pdc_type);
+	if (type == IRQ_TYPE_LEVEL_HIGH || type == IRQ_TYPE_NONE) {
+		/*
+		 * For level interrupts we'll enable once unmasked.  This is
+		 * because we don't need to latch level-triggered interrupts
+		 * that might have happened while masked.  The driver specifies
+		 * SET_TYPE_MASKEDIRQCHIP_SET_TYPE_MASKED so we know we are
+		 * masked at the time of this call.
+		 *
+		 * We can treat IRQ_TYPE_NONE the same, we'll just never get
+		 * unmasked.
+		 */
+		clear_bit(d->hwirq, pdc_edge_type_irqs);
+		pdc_enable_intr(d, false);
+	} else {
+		/*
+		 * We always keep edge types enabled at the PDC level because
+		 * otherwise edges while we are masked are dropped.
+		 */
+		set_bit(d->hwirq, pdc_edge_type_irqs);
+		pdc_enable_intr(d, true);
+	}
+
+	if (type != IRQ_TYPE_NONE)
+		pdc_reg_write(IRQ_i_CFG, pin_out, pdc_type);
 
 	return irq_chip_set_type_parent(d, type);
 }
@@ -199,15 +273,15 @@ static struct irq_chip qcom_pdc_gic_chip = {
 	.irq_eoi		= irq_chip_eoi_parent,
 	.irq_mask		= qcom_pdc_gic_mask,
 	.irq_unmask		= qcom_pdc_gic_unmask,
-	.irq_disable		= qcom_pdc_gic_disable,
-	.irq_enable		= qcom_pdc_gic_enable,
+	.irq_set_wake		= qcom_pdc_gic_set_wake,
+	.irq_suspend_one	= qcom_pdc_irq_suspend_one,
+	.irq_resume_one		= qcom_pdc_irq_resume_one,
 	.irq_get_irqchip_state	= qcom_pdc_gic_get_irqchip_state,
 	.irq_set_irqchip_state	= qcom_pdc_gic_set_irqchip_state,
 	.irq_retrigger		= irq_chip_retrigger_hierarchy,
 	.irq_set_type		= qcom_pdc_gic_set_type,
 	.flags			= IRQCHIP_MASK_ON_SUSPEND |
-				  IRQCHIP_SET_TYPE_MASKED |
-				  IRQCHIP_SKIP_SET_WAKE,
+				  IRQCHIP_SET_TYPE_MASKED,
 	.irq_set_vcpu_affinity	= irq_chip_set_vcpu_affinity_parent,
 	.irq_set_affinity	= irq_chip_set_affinity_parent,
 };

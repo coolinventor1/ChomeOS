@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f997d024_339b9395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 87
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-13T05:41:49Z",
+      "side": 1,
+      "message": "Drop CL:2241432 (HACK: arm64: dts: mt8192: Changes necessary for asurada) and squash partial of it into CL:2113599 (WIP: arm64: dts: mt8192: Add Mediatek SoC MT8192 dts).",
+      "revId": "e48822026ba4a9803c89f7a2d43ecd27cfa0bd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

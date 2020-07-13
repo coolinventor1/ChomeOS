@@ -34,6 +34,24 @@
       "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f994e1f_f928bfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-13T18:42:25Z",
+      "side": 1,
+      "message": "Please follow the lead of all the commits to the config repo (look at the commit message - you need to normalize the config).\n\nalso, is this sensor should be compiled by all arch (AMD, ARM, X86)?",
+      "parentUuid": "01a79b57_0ebd4975",
+      "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

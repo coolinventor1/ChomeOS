@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "421faabd_ec6a0a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2020-07-13T17:31:38Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e \u003e Patch Set 1:\n\u003e \u003e \n\u003e \u003e Did we ever reach closure on the heap spray concern?\n\u003e \n\u003e I believe we concluded that there weren\u0027t any feasible attacks that we could come up with. I\u0027ll let Matt and Robert say more if necessary.\n\nAre we talking about the heap spray concern in the Chrome renderer process or in the kernel? If the renderer process, we concluded there were no feasible attacks. If the kernel, that particular issue is inherent to userfaultfd and can\u0027t be avoided except by seccomp filters, but is useful only as an exploitation technique to keep \"transient\" heap sprays pinned in the kernel memory to make exploits more reliable. I wouldn\u0027t want that to block legitimate usages of userfaultfd.",
+      "revId": "f047efaa5f2d733f41d3dbe79cff1d9635739cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

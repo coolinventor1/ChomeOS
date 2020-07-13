@@ -590,11 +590,20 @@ static int ttm_bo_kmap_ttm(struct ttm_buffer_object *bo,
 
 	BUG_ON(!ttm);
 
+        if (!map) {
+                WARN_ON(!map);
+                return -ENOMEM;
+        }
+
 	ret = ttm_tt_populate(ttm, &ctx);
 	if (ret)
 		return ret;
 
 	if (num_pages == 1 && (mem->placement & TTM_PL_FLAG_CACHED)) {
+                if (!ttm->pages) {
+                        WARN_ON(!ttm->pages);
+                        return -ENOMEM;
+                }
 		/*
 		 * We're mapping a single page, and the desired
 		 * page protection is consistent with the bo.

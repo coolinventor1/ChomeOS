@@ -22,6 +22,30 @@
       "revId": "5c1c14af41f9ed28857830a8ec0550b4e943254d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3bcec5_256b78b2",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-13T06:27:25Z",
+      "side": 1,
+      "message": "4M",
+      "parentUuid": "2c370a92_aee630e7",
+      "range": {
+        "startLine": 416,
+        "startChar": 27,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "5c1c14af41f9ed28857830a8ec0550b4e943254d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

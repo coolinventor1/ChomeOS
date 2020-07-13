@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a53aa8eb_b3d9b2d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-07-13T03:38:18Z",
+      "side": 1,
+      "message": "This patchset has already been applied.\n\nBut after I pull joerg\u0027s branch, I can not find which branch it is in. I don\u0027t know its commit id here.",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "89c454f3bdf4e04a5ed610fd506bfcf81f11631d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fc08c9_175c8478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-07-13T03:38:18Z",
+      "side": 1,
+      "message": "Hi Nicolas,",
+      "revId": "89c454f3bdf4e04a5ed610fd506bfcf81f11631d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

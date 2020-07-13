@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9f67900_dc2ddde9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-07-13T10:06:10Z",
+      "side": 1,
+      "message": "Looks like fromupstream.py put the wrong link here.  This is the previous patch.",
+      "revId": "d36698d20f1ee6fcf16f6a9341b3cc82da509688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

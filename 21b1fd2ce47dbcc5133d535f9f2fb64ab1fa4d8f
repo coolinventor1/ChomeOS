@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4fd8577_bfc0729e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-13T02:16:51Z",
+      "side": 1,
+      "message": "Pick CL:2291483 (WIP: arm64: dts: mt8192: Add fake cpu capacities for big/little)",
+      "revId": "21b1fd2ce47dbcc5133d535f9f2fb64ab1fa4d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2708,8 +2708,14 @@ static int nvme_suspend(struct device *dev)
 	 * The platform does not remove power for a kernel managed suspend so
 	 * use host managed nvme power settings for lowest idle power. This
 	 * should have quicker resume latency than a full device shutdown.
+	 *
+	 * If a host memory buffer is enabled, shut down the device as the NVMe
+	 * specification allows the device to access the host memory buffer in
+	 * host DRAM from all power states, but hosts will fail access to DRAM
+	 * during S3
 	 */
 	return pm_suspend_via_firmware() || !ndev->ctrl.npss ||
+	       ndev->nr_host_mem_descs ||
 	       (ndev->ctrl.quirks & NVME_QUIRK_SIMPLE_SUSPEND) ?
 		nvme_simple_suspend(dev) : nvme_deep_state(ndev);
 }

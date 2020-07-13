@@ -46,6 +46,30 @@
       "revId": "5c1c14af41f9ed28857830a8ec0550b4e943254d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82fcfd0_60b03a92",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1205824
+      },
+      "writtenOn": "2020-07-13T08:10:00Z",
+      "side": 1,
+      "message": "Thanks for the fix.\n\nThis is actually fixed in later versions of the DDK in pvr_drm.c (so it\u0027s common to all devices). It\u0027s probably best for us to back port the existing fix to the 1.10 DDK in order to avoid any potential issues when moving forward to a newer DDK. Luigi will prepare the back port and send it out for review.",
+      "parentUuid": "ef3bcec5_256b78b2",
+      "range": {
+        "startLine": 416,
+        "startChar": 27,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "5c1c14af41f9ed28857830a8ec0550b4e943254d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

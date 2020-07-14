@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "40853d2a_7deadde8",
+        "filename": "drivers/usb/host/mausb/hpal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T21:46:56Z",
+      "side": 1,
+      "message": "This will create a lot of noise. Looks like a debug message to me.",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "517350b9_b6005cf5",
+        "filename": "drivers/usb/host/mausb/hpal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T21:46:56Z",
+      "side": 1,
+      "message": "I find the lack of locking in this driver quite concerning. There should be a lengthy comment explaining why locking is not needed.",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "723f52ab_562c87b8",
+        "filename": "drivers/usb/host/mausb/hpal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T21:46:56Z",
+      "side": 1,
+      "message": "looks like debug messages to me.",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6cfe9c9_1ca86b6b",
+        "filename": "drivers/usb/host/mausb/hpal.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T21:46:56Z",
+      "side": 1,
+      "message": "And this can just be ignored ?",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4213703_46107c0a",
         "filename": "drivers/usb/host/mausb/utils.c",
         "patchSetId": 9

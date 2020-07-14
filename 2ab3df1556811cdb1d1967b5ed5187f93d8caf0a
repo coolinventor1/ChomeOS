@@ -16,6 +16,23 @@
       "revId": "2ab3df1556811cdb1d1967b5ed5187f93d8caf0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61fdf00a_4096ef83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-07-14T16:49:29Z",
+      "side": 1,
+      "message": "Might have been nice to use the Change-Id from this CL:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/333560\n\nBut otherwise, looks fine. Maybe not worth changing now.\n\n+ Srinivasa FYI -- not sure if anyone cares for doing any review/test for Whirlwind stuff any more",
+      "revId": "2ab3df1556811cdb1d1967b5ed5187f93d8caf0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

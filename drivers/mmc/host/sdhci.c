@@ -1050,6 +1050,9 @@ static void sdhci_prepare_data(struct sdhci_host *host, struct mmc_command *cmd)
 
 		host->flags |= SDHCI_REQ_USE_DMA;
 
+		if (cmd->opcode == MMC_SEND_TUNING_BLOCK)
+			host->flags &= ~SDHCI_REQ_USE_DMA;
+
 		/*
 		 * FIXME: This doesn't account for merging when mapping the
 		 * scatterlist.
@@ -2910,9 +2913,10 @@ static void sdhci_adma_show_error(struct sdhci_host *host)
 static void sdhci_data_irq(struct sdhci_host *host, u32 intmask)
 {
 	u32 command;
+	u8 non_stand_tuning = 1;
 
 	/* CMD19 generates _only_ Buffer Read Ready interrupt */
-	if (intmask & SDHCI_INT_DATA_AVAIL) {
+	if ((intmask & SDHCI_INT_DATA_AVAIL) && !non_stand_tuning) {
 		command = SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND));
 		if (command == MMC_SEND_TUNING_BLOCK ||
 		    command == MMC_SEND_TUNING_BLOCK_HS200) {

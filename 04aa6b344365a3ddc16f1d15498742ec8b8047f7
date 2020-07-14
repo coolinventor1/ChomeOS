@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f93bd8b_db7b2dca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359845
+      },
+      "writtenOn": "2020-07-14T18:14:50Z",
+      "side": 1,
+      "message": "This fix has been verified by Compal, please help completing this review. so that it can be merged to R85.",
+      "revId": "04aa6b344365a3ddc16f1d15498742ec8b8047f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "606ba036_3a4e3ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T18:14:45Z",
+      "side": 1,
+      "message": "Actually, the code is right:\nsensor_num is the number of sensors allocated by the cros_ec_sensorhub, but there won\u0027t be any event from the ring coming from the EC. The last sensor slot is for the \"virtual sensor\" cros-ec-ring. ",
+      "revId": "b7e0ff9233f8c069d606a263453ea6b658cfe725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

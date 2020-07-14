@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b55fa4a9_15d6e261",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "return !strncmp(...);",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a8e23b_11264f31",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "noise.",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509efb66_4e90991b",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "pointless return statements here and below. Are those dummy functions really necessary ? If yes, their mere presence suggests that something is wrong conceptually.",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924d5a76_e81b9296",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "I don\u0027t see how status can be \u003c 0 here",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ded0fe4_bcb3b181",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "status is 0 here. Given that EUCLEAN is 117, this will presumably always be true. I still don\u0027t understand the point of this check, though.",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87e3f4b_55846304",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "else what ?",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0ff34a_cdfb228d",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "dev_handle is assigned. Then the function returns. Maybe something is added in a later patch. Or maybe not. Actually, the code above doesn\u0027t do anything useful either. As written, this code is unreviewable.",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8698480_50944086",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:57:40Z",
+      "side": 1,
+      "message": "If the code is halfway consistent, this check should not be necessary.",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1871,6 +1871,8 @@ void amdgpu_ttm_set_buffer_funcs_status(struct amdgpu_device *adev, bool enable)
 	adev->mman.buffer_funcs_enabled = enable;
 }
 
+int amdgpu_try_dma_buf_mmap(struct file *filp, struct vm_area_struct *vma);
+
 int amdgpu_mmap(struct file *filp, struct vm_area_struct *vma)
 {
 	struct drm_file *file_priv;
@@ -1878,6 +1880,9 @@ int amdgpu_mmap(struct file *filp, struct vm_area_struct *vma)
 
 	if (unlikely(vma->vm_pgoff < DRM_FILE_PAGE_OFFSET))
 		return -EINVAL;
+
+	if (0 == amdgpu_try_dma_buf_mmap(filp, vma))
+		return 0;
 
 	file_priv = filp->private_data;
 	adev = file_priv->minor->dev->dev_private;

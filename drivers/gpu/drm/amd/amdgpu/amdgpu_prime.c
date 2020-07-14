@@ -94,6 +94,57 @@ void amdgpu_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr)
 	ttm_bo_kunmap(&bo->dma_buf_vmap);
 }
 
+int amdgpu_try_dma_buf_mmap(struct file *filp, struct vm_area_struct *vma)
+{
+	struct drm_file *priv = filp->private_data;
+	struct drm_device *dev = priv->minor->dev;
+	struct amdgpu_device *adev = dev->dev_private;
+	struct ttm_bo_device *bdev = &adev->mman.bdev;
+	struct ttm_buffer_object *ttm_bo = NULL;
+	struct amdgpu_bo *bo = NULL;
+	struct drm_gem_object *obj = NULL;
+	struct drm_vma_offset_node *node;
+	struct dma_buf_attachment *attach;
+	int ret;
+
+	if (drm_dev_is_unplugged(dev))
+		return -ENODEV;
+
+	drm_vma_offset_lock_lookup(&bdev->vma_manager);
+	node = drm_vma_offset_exact_lookup_locked(&bdev->vma_manager,
+						  vma->vm_pgoff,
+						  vma_pages(vma));
+
+	if (likely(node)) {
+		ttm_bo = container_of(node, struct ttm_buffer_object, vma_node);
+		ttm_bo = ttm_bo_get_unless_zero(ttm_bo);
+	}
+	drm_vma_offset_unlock_lookup(&bdev->vma_manager);
+
+	if (!ttm_bo)
+		return -EINVAL;
+
+	bo = ttm_to_amdgpu_bo(ttm_bo);
+	obj = &bo->gem_base;
+
+	attach = obj->import_attach;
+	if (!attach) {
+		ret = -EINVAL;
+		goto done;
+	}
+
+	if (attach->dmabuf->ops == &amdgpu_dmabuf_ops) {
+		ret = -EINVAL;
+		goto done;
+	}
+
+	ret = dma_buf_mmap(attach->dmabuf, vma, 0);
+
+done:
+	ttm_bo_put(ttm_bo);
+	return ret;
+}
+
 /**
  * amdgpu_gem_prime_mmap - &drm_driver.gem_prime_mmap implementation
  * @obj: GEM BO

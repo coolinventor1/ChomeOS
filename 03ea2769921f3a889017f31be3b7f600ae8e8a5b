@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9510fcf0_8cc6fbdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-14T02:44:13Z",
+      "side": 1,
+      "message": "Drop CL:2172357 (WIP: arm64: dts: mt8192: Add reset-cells in infracfg), CL:2219612 (DO-NOT-SUBMIT: Snapshot of reset controller driver), pick CL:2262777 (WIP: arm64: dts: mt8192: Add infracfg_rst node), CL:2262775 (WIP: reset-controller: Introduce TI reset controller), CL:2262776 (CHROMIUM: config: Enable TI reset controller), squash CL:2291488 (WIP: PCI: mediatek: Use TI flow on PCIe host driver) into CL:2172921 (WIP: PCI: mediatek: Add PCIe host driver), squash CL:2291489 (WIP: arm64: dts: mt8192: fixup PCIe device tree) into CL:2172923 (WIP: PCI: mediatek: Use TI flow on PCIe host driver)",
+      "revId": "03ea2769921f3a889017f31be3b7f600ae8e8a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

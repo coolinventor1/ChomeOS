@@ -70,6 +70,24 @@
       "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77af3d7f_1c5acca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-14T00:36:20Z",
+      "side": 1,
+      "message": "another small one - please add the to chromiumos-x86_64.flavour.config as well (and rerun kernelconfig olddefconfig)",
+      "parentUuid": "7f553601_0eaaccca",
+      "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "a79c688f_8b176b88",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "What is this include used for ?",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d062c4_1b09d071",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "What exactly is the point of adding this ?",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fb98ce_b4eafbad",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "Given the number of retries, the sleep seems unnecessarily restrictive.",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22584e2_4fa24a43",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "noise",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3b2970_ef6231b4",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "Not entirely sure I understand what the spinlock above is supposed to accomplish. hub-\u003ema_devs[port_number].ma_dev may have been released here, right after spin_unlock_irqrestore().",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85859fb8_6bb38a04",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-14T22:37:34Z",
+      "side": 1,
+      "message": "why dev_warn ?",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40853d2a_7deadde8",
         "filename": "drivers/usb/host/mausb/hpal.c",
         "patchSetId": 9

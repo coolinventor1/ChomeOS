@@ -52,6 +52,24 @@
       "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f553601_0eaaccca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-07-14T00:25:49Z",
+      "side": 1,
+      "message": "Just realized that I did not worked on this CL before and the config was not alphabetically. Fixed now and moved to intel-pineview since I believe is what is needed for b/157206958",
+      "parentUuid": "0f994e1f_f928bfeb",
+      "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

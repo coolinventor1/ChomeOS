@@ -20,6 +20,10 @@
 	mediatek,dmic-mode = <1>; /* one-wire */
 };
 
+&qca_wifi {
+	qcom,ath10k-calibration-variant = "GO_DAMU";
+};
+
 &touchscreen {
 	status = "okay";
 

@@ -106,6 +106,24 @@
       "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0520aecf_370ea0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:58:23Z",
+      "side": 1,
+      "message": "Why have we moved away from base.config? Will we move back once the driver support device tree instead of just ACPI?",
+      "parentUuid": "9b9ff681_f340f322",
+      "revId": "9ef7fa8f8452e0bd6a93f6d15c13c077349c1c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

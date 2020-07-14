@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c41624b_bbad9894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 89
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-14T04:52:15Z",
+      "side": 1,
+      "message": "Pick CL:2287090 (WIP: watchdog: mtk_wdt: mt8192: add reset controller) and squash CL:2287089 (WIP: arm64: dts: mt8192: add reset-cells in watchdog node) into CL:2131598 (WIP: arm64: dts: mt8192: add watchdog node)",
+      "revId": "ed9871fff6344beb815b9f0dacd67a264892a97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

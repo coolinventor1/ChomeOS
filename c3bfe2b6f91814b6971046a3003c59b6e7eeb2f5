@@ -16,6 +16,23 @@
       "revId": "c3bfe2b6f91814b6971046a3003c59b6e7eeb2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ad21168_92a04e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359845
+      },
+      "writtenOn": "2020-07-14T18:14:36Z",
+      "side": 1,
+      "message": "This fix has been verified by Compal, please help completing this review. so that it can be merged to R85.",
+      "revId": "c3bfe2b6f91814b6971046a3003c59b6e7eeb2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

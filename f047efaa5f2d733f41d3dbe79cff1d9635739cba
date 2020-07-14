@@ -34,6 +34,24 @@
       "revId": "f047efaa5f2d733f41d3dbe79cff1d9635739cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62fc48f0_194424e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-07-14T14:24:58Z",
+      "side": 1,
+      "message": "Thanks Mattias and Matt.",
+      "parentUuid": "dcbfdb76_3d28b292",
+      "revId": "f047efaa5f2d733f41d3dbe79cff1d9635739cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

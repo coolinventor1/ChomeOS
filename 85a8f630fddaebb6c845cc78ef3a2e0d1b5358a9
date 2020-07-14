@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "124d3c82_041f9de3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "where is it set?",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e46479_f3c1d2e3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed68682_8978c400",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "ideally, event should be generated for other events, like double tap.",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8206bfdd_d8a48c9c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "part of the cleaning (for upstreaming), we need to get rid of double tap:\nhttps://lkml.org/lkml/2016/12/19/494",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e3f3b4_76f6ab86",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "Instead, use a proximity channel. Values would be 0 or 1, units do not matter.",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ce2bad_f297c7da",
+        "filename": "drivers/iio/industrialio-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "remove. Changing API is hard when not necessary.",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30439b3c_cb87be96",
+        "filename": "include/uapi/linux/iio/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T06:18:18Z",
+      "side": 1,
+      "message": "Change kernel iio API only if necessary. \nLook at sx9210.c:\n\nstatic const struct iio_event_spec sx9310_events[] \u003d {\n  {\n    .type \u003d IIO_EV_TYPE_THRESH,\n    .dir \u003d IIO_EV_DIR_EITHER,\n    .mask_separate \u003d BIT(IIO_EV_INFO_ENABLE),\n  },\n};\n\nDefine a proximity channel with only 2 values: 0 or 1. When the value change, issue a event.\nContrary to the semtech driver, the type will be IIO_EV_TYPE_CHANGE.",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

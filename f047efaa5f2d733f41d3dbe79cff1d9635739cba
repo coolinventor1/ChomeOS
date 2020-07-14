@@ -16,6 +16,24 @@
       "revId": "f047efaa5f2d733f41d3dbe79cff1d9635739cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcbfdb76_3d28b292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2020-07-14T13:15:26Z",
+      "side": 1,
+      "message": "It was wondering about the latter. As you say, there doesn\u0027t appear a good way to mitigate that (at least none that I can think of), so we\u0027ll have to accept the risk.",
+      "parentUuid": "421faabd_ec6a0a16",
+      "revId": "f047efaa5f2d733f41d3dbe79cff1d9635739cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

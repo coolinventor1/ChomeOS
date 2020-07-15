@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b9b83d_4950dfb3",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-15T00:54:16Z",
+      "side": 1,
+      "message": "Unnecessary initialization (afaics everywhere).",
+      "revId": "4cd2a794ba0045597575dbcfc8ee095bdc070bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "867dbc6a_ec041c1e",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-15T00:54:16Z",
+      "side": 1,
+      "message": "pointless return statement",
+      "revId": "4cd2a794ba0045597575dbcfc8ee095bdc070bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

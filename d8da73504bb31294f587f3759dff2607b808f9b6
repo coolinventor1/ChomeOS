@@ -383,6 +383,30 @@
     },
     {
       "key": {
+        "uuid": "035f7739_dda8edbd",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-07-15T10:42:00Z",
+      "side": 1,
+      "message": "if remove extra(), will compile fail.\nthe compiler will recognize as three parameters.",
+      "parentUuid": "c76e4a84_b511aa8f",
+      "range": {
+        "startLine": 1429,
+        "startChar": 38,
+        "endLine": 1429,
+        "endChar": 39
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84545f70_00de55ec",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 10
@@ -442,6 +466,30 @@
       "side": 1,
       "message": "Also here",
       "parentUuid": "f4afdef9_7eca6ae2",
+      "range": {
+        "startLine": 1435,
+        "startChar": 31,
+        "endLine": 1435,
+        "endChar": 32
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59820da_7df4f9b8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-07-15T10:42:00Z",
+      "side": 1,
+      "message": "if remove extra(), will compile fail.\nthe compiler will recognize as three parameters.",
+      "parentUuid": "f87d40a4_e2e4d363",
       "range": {
         "startLine": 1435,
         "startChar": 31,

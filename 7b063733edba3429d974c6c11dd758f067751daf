@@ -53,6 +53,23 @@
       "revId": "7b063733edba3429d974c6c11dd758f067751daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e214d733_c244eab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003276
+      },
+      "writtenOn": "2020-07-15T19:27:16Z",
+      "side": 1,
+      "message": "jfyi, I was going to pull this in to msm-next if you want to pick it up FROMGIT.. but will wait a day to see if we get a v2 with re-worded commit msg",
+      "revId": "7b063733edba3429d974c6c11dd758f067751daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

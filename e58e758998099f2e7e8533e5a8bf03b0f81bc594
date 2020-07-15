@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b43c27c5_e82c2c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374603
+      },
+      "writtenOn": "2020-07-15T07:54:14Z",
+      "side": 1,
+      "message": "Applied the CLs provided in the comment #15 on the M84 build and verified the image on Gale (version: 13099.66.2020_07_13_1207 (Test Build - google) developer-build gale) and did not notice any firmware crashes. For more details, please refer b/145974801.",
+      "revId": "e58e758998099f2e7e8533e5a8bf03b0f81bc594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "revId": "8491d3e2fb7991912682162aff598e3a712242ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31f80fe3_d6c2bdda",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-rev3-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-15T11:41:10Z",
+      "side": 1,
+      "message": "Why do we need to increase the value? (I think default is 4600) Why was this not a problem in the past?\n\n(if anything confidential, please reply on the bug)",
+      "revId": "8491d3e2fb7991912682162aff598e3a712242ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

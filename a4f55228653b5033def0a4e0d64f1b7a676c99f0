@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe3b0824_3f0a38f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 92
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-15T07:33:04Z",
+      "side": 1,
+      "message": "Squash CL:2299419 (CHROMIUM: MALI: Fixup patch for mali core changes) into CL:2286174 (CHROMIUM: MALI: Mali core changes for platform)",
+      "revId": "a4f55228653b5033def0a4e0d64f1b7a676c99f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

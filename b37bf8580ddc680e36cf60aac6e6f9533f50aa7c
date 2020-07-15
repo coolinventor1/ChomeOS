@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5bae44a_65df6bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-15T18:06:25Z",
+      "side": 1,
+      "message": "LGTM. Let me just boot test this and I\u0027ll mark it V+1 and send it in.",
+      "revId": "b37bf8580ddc680e36cf60aac6e6f9533f50aa7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

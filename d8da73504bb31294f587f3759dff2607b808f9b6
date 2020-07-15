@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "febcd525_268e9e7e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-07-15T12:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6de35f_1a700179",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 56
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8a86b1b_f3c49dae",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 10
@@ -775,6 +799,24 @@
       "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1493946d_75d08ea9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2020-07-15T12:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498322c0_fcbdb0de",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

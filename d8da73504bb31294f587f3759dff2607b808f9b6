@@ -1,0 +1,549 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f4741ef_38994e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Quickly goes through the code for mostly coding style issues. Would review deeper to the code later.",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28e6534c_f2cb56de",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "const u8",
+      "range": {
+        "startLine": 473,
+        "startChar": 7,
+        "endLine": 473,
+        "endChar": 9
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6de35f_1a700179",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Please run clang-format on these long lines to have a consistent line breaking / indent style",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 56
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8a86b1b_f3c49dae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Unnecessary ()",
+      "range": {
+        "startLine": 1201,
+        "startChar": 20,
+        "endLine": 1201,
+        "endChar": 21
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d6fb0f_f0dd8bbe",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "initialize?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 12,
+        "endLine": 1222,
+        "endChar": 26
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f81abb_f985ad9c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: This and the next line can fit in one line.",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38da9b61_062fb500",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: space inside {}",
+      "range": {
+        "startLine": 1346,
+        "startChar": 22,
+        "endLine": 1346,
+        "endChar": 23
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f454340d_8ef6fa24",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: extra ()",
+      "range": {
+        "startLine": 1429,
+        "startChar": 38,
+        "endLine": 1429,
+        "endChar": 39
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84545f70_00de55ec",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: extra ()",
+      "range": {
+        "startLine": 1435,
+        "startChar": 31,
+        "endLine": 1435,
+        "endChar": 32
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ad6fc6_7851c1a3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "This is a no-op for boolean.",
+      "range": {
+        "startLine": 1462,
+        "startChar": 2,
+        "endLine": 1463,
+        "endChar": 18
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3bde03_4bb0fddd",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "false",
+      "range": {
+        "startLine": 1466,
+        "startChar": 25,
+        "endLine": 1467,
+        "endChar": 19
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a309aee_fa2c385c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Should this be a int? u8 is unsigned so shouldn\u0027t have value -1",
+      "range": {
+        "startLine": 1643,
+        "startChar": 30,
+        "endLine": 1643,
+        "endChar": 55
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1acc12_833155b5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 1644,
+        "startChar": 46,
+        "endLine": 1644,
+        "endChar": 65
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571dc8fe_03bbd7ca",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Just 0",
+      "range": {
+        "startLine": 1648,
+        "startChar": 46,
+        "endLine": 1648,
+        "endChar": 52
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498322c0_fcbdb0de",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Same here, please run clang-format on long lines. If the result doesn\u0027t look good please try to move inner blocks into separate functions to reduce indent.",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189613d4_8249833a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: space before *",
+      "range": {
+        "startLine": 1841,
+        "startChar": 22,
+        "endLine": 1841,
+        "endChar": 23
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855ec557_32b01168",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "I\u0027d prefer put a \"return\" at the end of the if block, and put the \"else\" block outside. So the \"goto timeout\" doesn\u0027t jump into a \"else\" branch.",
+      "range": {
+        "startLine": 2031,
+        "startChar": 0,
+        "endLine": 2031,
+        "endChar": 9
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a4a333_64740bd8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this \"ret\" instead of \"err\", since it\u0027s used as value in the following line.",
+      "range": {
+        "startLine": 2051,
+        "startChar": 1,
+        "endLine": 2051,
+        "endChar": 4
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2638ecbf_795f2d2d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Consider putting all these goto labels into separate function?",
+      "range": {
+        "startLine": 2129,
+        "startChar": 0,
+        "endLine": 2129,
+        "endChar": 18
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2495c5_c2eda2c7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Same here, I\u0027d prefer \"ret\" instead of \"err\"",
+      "range": {
+        "startLine": 2217,
+        "startChar": 1,
+        "endLine": 2217,
+        "endChar": 4
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e46d5d4_68cbc50c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: extra blank line",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d680e868_8d5a6fce",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: extra blank line",
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6f5b18_ea276178",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2708,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: space instead of tab",
+      "range": {
+        "startLine": 2708,
+        "startChar": 21,
+        "endLine": 2708,
+        "endChar": 22
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829d3d60_b4fc7ce5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 3073,
+        "startChar": 22,
+        "endLine": 3073,
+        "endChar": 23
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc765b74_6375f794",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T05:21:10Z",
+      "side": 1,
+      "message": "Also add Signed-off-by to the commit message?",
+      "range": {
+        "startLine": 3329,
+        "startChar": 0,
+        "endLine": 3329,
+        "endChar": 50
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

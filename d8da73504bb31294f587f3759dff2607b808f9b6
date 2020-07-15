@@ -407,6 +407,30 @@
     },
     {
       "key": {
+        "uuid": "e21aff7c_82356a03",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-15T11:16:56Z",
+      "side": 1,
+      "message": "I just tried and there\u0027s no compile error when I removed the () around it6505-\u003elink_rate_bw_code.",
+      "parentUuid": "035f7739_dda8edbd",
+      "range": {
+        "startLine": 1429,
+        "startChar": 38,
+        "endLine": 1429,
+        "endChar": 39
+      },
+      "revId": "d8da73504bb31294f587f3759dff2607b808f9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84545f70_00de55ec",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 10

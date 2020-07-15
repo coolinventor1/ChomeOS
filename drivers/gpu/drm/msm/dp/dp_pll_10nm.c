@@ -188,12 +188,14 @@ static unsigned long dp_pll_mux_recalc_rate(struct clk_hw *hw,
 	if (!vco)
 		return 0;
 
-	if (vco->rate == DP_VCO_HSCLK_RATE_8100MHZDIV1000)
-		return (vco->rate / 6);
-	else if (vco->rate == DP_VCO_HSCLK_RATE_5400MHZDIV1000)
-		return (vco->rate / 4);
-	else
-		return (vco->rate / 2);
+	if (vco->rate == DP_VCO_HSCLK_RATE_8100MHZDIV1000) {
+		return 8100000UL / 6;
+	} else if (vco->rate == DP_VCO_HSCLK_RATE_5400MHZDIV1000 ||
+		   vco->rate == DP_VCO_HSCLK_RATE_2700MHZDIV1000) {
+		return 5400000UL / 4;
+	}
+
+	return 1620000UL / 2;
 }
 
 static int dp_pll_10nm_get_provider(struct msm_dp_pll *pll,

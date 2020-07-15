@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e698ade8_48b8e358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 91
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-15T06:56:05Z",
+      "side": 1,
+      "message": "Drop CL:2157431 (HACK: soc: mediatek: Changes necessary for asurada) after audsys add power-domain property.",
+      "revId": "5b6a34359deb519e4b8259acd329b8880897e50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

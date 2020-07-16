@@ -17,6 +17,23 @@
       "revId": "b9bf7dc3175a2d035e5ff6f6ea65542ae5d87d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f691f70_01f24506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-16T18:18:17Z",
+      "side": 1,
+      "message": "This landed in Linus W\u0027s tree:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h\u003dfixes\n\n...though he said:\n\n\u003e Tentatively applied this to the fixes branch in the pinctrl tree\n\u003e so we get some linux-next coverage.\n\u003e \n\u003e Would be nice to get Bjorn\u0027s ACK on it as well!\n\n...so I guess maybe it\u0027s not \"for sure\" yet?  In any case, we could pick it FROMGIT there since it has a Link tag.",
+      "revId": "b9bf7dc3175a2d035e5ff6f6ea65542ae5d87d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

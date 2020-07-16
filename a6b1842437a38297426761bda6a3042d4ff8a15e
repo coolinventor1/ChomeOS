@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6b3ec4b_80a5d4bd",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-07-16T17:48:27Z",
+      "side": 1,
+      "message": "I that case, we already have .txt changes in prev FROMLIST.\nI will abandon this CL.",
+      "parentUuid": "40cf9128_99bb2273",
+      "revId": "a6b1842437a38297426761bda6a3042d4ff8a15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f040458_105926ac",
         "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-16T15:26:14Z",
       "side": 1,
       "message": "no value/type here? not a blocker - just asking.",
+      "revId": "a6b1842437a38297426761bda6a3042d4ff8a15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96bafad6_575244f9",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-07-16T17:48:27Z",
+      "side": 1,
+      "message": "This file is from upstream but i will check.",
+      "parentUuid": "7f040458_105926ac",
       "revId": "a6b1842437a38297426761bda6a3042d4ff8a15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3326318_51eb9595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-07-16T11:26:45Z",
+      "side": 1,
+      "message": "And file mode 644 instead of 755.",
+      "revId": "c60351f6895760f88723d24d6ed555673339817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b62caa5_d74250e8",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 3545,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-07-16T11:26:45Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 3545,
+        "startChar": 0,
+        "endLine": 3545,
+        "endChar": 4
+      },
+      "revId": "c60351f6895760f88723d24d6ed555673339817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

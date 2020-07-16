@@ -401,7 +401,7 @@
 				 <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
 			input-enable;
 			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-up-adv = <2>;
+			mediatek,pull-up-adv = <1>;
 		};
 
 		pins_clk {
@@ -412,8 +412,8 @@
 
 		pins_rst {
 			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
-			drive-strength = <MTK_DRIVE_14mA>;
-			mediatek,pull-down-adv = <01>;
+			drive-strength = <MTK_DRIVE_4mA>;
+			mediatek,pull-down-adv = <1>;
 		};
 	};
 
@@ -429,26 +429,26 @@
 				 <PINMUX_GPIO190__FUNC_MSDC0_DAT7>,
 				 <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-up-adv = <2>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			mediatek,pull-up-adv = <1>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO192__FUNC_MSDC0_CLK>;
-			drive-strength = <MTK_DRIVE_4mA>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			mediatek,pull-down-adv = <2>;
+		};
+
+		pins_ds {
+			pinmux = <PINMUX_GPIO191__FUNC_MSDC0_DSL>;
+			drive-strength = <MTK_DRIVE_10mA>;
 			mediatek,pull-down-adv = <2>;
 		};
 
 		pins_rst {
 			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
-			drive-strength = <MTK_DRIVE_14mA>;
-			mediatek,pull-down-adv = <01>;
-		};
-
-		pins_ds {
-			pinmux = <PINMUX_GPIO191__FUNC_MSDC0_DSL>;
-			drive-strength = <MTK_DRIVE_14mA>;
-			mediatek,pull-down-adv = <2>;
+			drive-strength = <MTK_DRIVE_8mA>;
+			mediatek,pull-down-adv = <1>;
 		};
 	};
 
@@ -461,7 +461,7 @@
 				 <PINMUX_GPIO52__FUNC_MSDC1_CMD>;
 			input-enable;
 			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-up-adv = <2>;
+			mediatek,pull-up-adv = <1>;
 		};
 
 		pins_clk {
@@ -485,14 +485,14 @@
 				 <PINMUX_GPIO53__FUNC_MSDC1_DAT3>,
 				 <PINMUX_GPIO52__FUNC_MSDC1_CMD>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_8mA>;
-			mediatek,pull-up-adv = <10>;
+			drive-strength = <MTK_DRIVE_14mA>;
+			mediatek,pull-up-adv = <1>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO51__FUNC_MSDC1_CLK>;
-			drive-strength = <MTK_DRIVE_8mA>;
-			mediatek,pull-down-adv = <10>;
+			drive-strength = <MTK_DRIVE_14mA>;
+			mediatek,pull-down-adv = <2>;
 			input-enable;
 		};
 	};

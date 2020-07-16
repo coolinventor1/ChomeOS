@@ -3201,11 +3201,11 @@ enum {
 
 #define CODEC_MT6359_NAME "mtk-codec-mt6359"
 
-int mt6359_set_mtkaif_protocol(struct snd_soc_pcm_runtime *rtd,
-			       int mtkaif_protocol);
+int mt6359_set_mtkaif_protocol(struct snd_soc_pcm_runtime *rtd, int mtkaif_protocol);
+
 int mt6359_mtkaif_calibration_enable(struct snd_soc_pcm_runtime *rtd);
 int mt6359_mtkaif_calibration_disable(struct snd_soc_pcm_runtime *rtd);
 int mt6359_set_mtkaif_calibration_phase(struct snd_soc_pcm_runtime *rtd,
-					int phase_1, int phase_2, int phase_3);
+							int phase_1, int phase_2, int phase_3);
 
 #endif/* end _MT6359_H_ */

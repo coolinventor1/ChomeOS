@@ -127,6 +127,9 @@ struct clk;
 
 struct mt8192_afe_private {
 	struct clk **clk;
+	struct regmap *topckgen;
+	struct regmap *apmixedsys;
+	struct regmap *infracfg;
 	int stf_positive_gain_db;
 	int pm_runtime_bypass_reg_ctl;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf622b6_ee3fb321",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-16T03:24:50Z",
+      "side": 1,
+      "message": "what is this hard coded value of 3. why cant the timeout\u003d arvif-\u003ebeacon_interval *arvif-\u003evif-\u003ebmiss_threshold.\nwhen the timer fires just print. \nalso how do we disable this logic ? no control to disable the entire logic.",
+      "range": {
+        "startLine": 1862,
+        "startChar": 0,
+        "endLine": 1864,
+        "endChar": 45
+      },
+      "revId": "c7f591cc9ae22216b33a2188f2327a7196f1d813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1684,13 +1684,17 @@ static void btusb_work(struct work_struct *work)
 			}
 		} else if (data->air_mode == HCI_NOTIFY_ENABLE_SCO_TRANSP) {
 			/* Check if Alt 6 is supported for Transparent audio */
+			bt_dev_info(hdev, "## work: air mode HCI_NOTIFY_ENABLE_SCO_TRANSP");
 			if (btusb_find_altsetting(data, 6)) {
 				data->usb_alt6_packet_flow = true;
 				new_alts = 6;
+				bt_dev_info(hdev, "## work: 6 new_alts %u", new_alts);
 			} else if (test_bit(BTUSB_USE_ALT1_FOR_WBS, &data->flags)) {
 				new_alts = 1;
+				bt_dev_info(hdev, "## work: 1 new_alts %u", new_alts);
 			} else {
 				bt_dev_err(hdev, "Device does not support ALT setting 6");
+				bt_dev_info(hdev, "## work: no 1 no 6");
 			}
 		}
 
@@ -3507,9 +3511,11 @@ static int btusb_probe(struct usb_interface *intf,
 	if (id->driver_info & BTUSB_AMP) {
 		/* AMP controllers do not support SCO packets */
 		data->isoc = NULL;
+		bt_dev_info(hdev, "## probe: BTUSB_AMP: true");
 	} else {
 		/* Interface orders are hardcoded in the specification */
 		data->isoc = usb_ifnum_to_if(data->udev, ifnum_base + 1);
+		bt_dev_info(hdev, "## probe: BTUSB_AMP: false");
 	}
 
 	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_RTL) &&
@@ -3523,8 +3529,11 @@ static int btusb_probe(struct usb_interface *intf,
 		 * (DEVICE_REMOTE_WAKEUP)
 		 */
 		set_bit(BTUSB_WAKEUP_DISABLE, &data->flags);
-		if (btusb_find_altsetting(data, 1))
+		bt_dev_info(hdev, "## probe: BTUSB_REALTEK");
+		if (btusb_find_altsetting(data, 1)) {
 			set_bit(BTUSB_USE_ALT1_FOR_WBS, &data->flags);
+			bt_dev_info(hdev, "## probe: BTUSB_USE_ALT1_FOR_WBS");
+                }
 		else
 			bt_dev_err(hdev, "Device does not support ALT setting 1");
 	}

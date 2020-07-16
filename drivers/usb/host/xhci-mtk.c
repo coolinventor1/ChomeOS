@@ -18,6 +18,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/of_irq.h>
 
 #include "xhci.h"
 #include "xhci-mtk.h"
@@ -279,10 +280,14 @@ static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
 
 static void xhci_mtk_seal_wakeup_enable(struct xhci_hcd_mtk *mtk, bool enable)
 {
+	struct irq_desc *desc;
+
 	if (mtk && mtk->seal_irq) {
-		if (enable)
+		desc = irq_to_desc(mtk->seal_irq);
+		if (enable) {
+			desc->irq_data.chip->irq_ack(&desc->irq_data);
 			enable_irq(mtk->seal_irq);
-		else
+		} else
 			disable_irq(mtk->seal_irq);
 	}
 }

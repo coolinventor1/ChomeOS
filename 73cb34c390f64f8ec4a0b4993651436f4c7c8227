@@ -34,6 +34,24 @@
       "revId": "73cb34c390f64f8ec4a0b4993651436f4c7c8227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ca9f8da_893fdaf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-16T00:45:03Z",
+      "side": 1,
+      "message": "Yes. Best to have a cq-depends for that and undo the hack. Of course the PLL code should all go away but that\u0027s another problem.",
+      "parentUuid": "b376f20b_4a7efa78",
+      "revId": "73cb34c390f64f8ec4a0b4993651436f4c7c8227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

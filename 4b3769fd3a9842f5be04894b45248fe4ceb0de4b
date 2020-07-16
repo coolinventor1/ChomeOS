@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d15bff46_e60d72d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-07-16T11:55:52Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/p/chromeos/builders/general/Try/b8874619834209250672\n\nTryjob running.",
+      "revId": "4b3769fd3a9842f5be04894b45248fe4ceb0de4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

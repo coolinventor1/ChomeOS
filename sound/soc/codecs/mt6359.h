@@ -2622,6 +2622,10 @@ struct mt6359_priv {
 	int hp_gain_ctl;
 	int hp_hifi_mode;
 	int mtkaif_protocol;
+
+	/* debugfs */
+	struct dentry *debugfs;
+	unsigned int debug_flag;
 };
 
 #define CODEC_MT6359_NAME "mtk-codec-mt6359"

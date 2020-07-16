@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "396f18d0_ac11540c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-16T19:04:58Z",
+      "side": 1,
+      "message": "sounds like this should also have the cherry-pick details and the FROMGIT tag?",
+      "revId": "9e12c0e88025145653ad249d9a2fe1c68c8675bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

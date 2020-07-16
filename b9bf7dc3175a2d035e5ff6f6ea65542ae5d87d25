@@ -34,6 +34,23 @@
       "revId": "b9bf7dc3175a2d035e5ff6f6ea65542ae5d87d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d2280b9_49f61a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-16T18:24:02Z",
+      "side": 1,
+      "message": "If you want to land it FROMLIST, that\u0027s OK too.  I\u0027ll file a bug to track just so we don\u0027t lose it.",
+      "revId": "b9bf7dc3175a2d035e5ff6f6ea65542ae5d87d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

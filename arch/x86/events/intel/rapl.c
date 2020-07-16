@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (75fb72 Revert "FROMLIST: drm/print: Add tracefs support to the drm )
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Support Intel RAPL energy consumption counters
@@ -796,3 +797,5 @@ static void __exit intel_rapl_exit(void)
 	cleanup_rapl_pmus();
 }
 module_exit(intel_rapl_exit);
+=======
+>>>>>>> BRANCH (c57b11 Linux 5.4.52)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f040458_105926ac",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-07-16T15:26:14Z",
+      "side": 1,
+      "message": "no value/type here? not a blocker - just asking.",
+      "revId": "a6b1842437a38297426761bda6a3042d4ff8a15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

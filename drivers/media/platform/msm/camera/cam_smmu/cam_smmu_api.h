@@ -68,6 +68,17 @@ struct cam_smmu_region_info {
 	size_t iova_len;
 };
 
+struct cam_cbank_sheap_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	bool is_allocated;
+	struct {
+		struct dma_buf *dma_buf;
+		struct dma_buf_attachment *attach;
+		struct sg_table *table;
+	} buf;
+};
+
 /**
  * @brief	: Performs IOMMU operations
  *

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa038df2_dd1f9b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-16T17:39:38Z",
+      "side": 1,
+      "message": "Matches the bindings from v4 and Rob didn\u0027t seem to have any major feedback on v3 \u003chttps://patchwork.kernel.org/patch/11598401/\u003e, so presumably they\u0027re fine.\n\nI responded upstream with some minor issues about this patch, but we can land and then take a FIXUP when things actually land upstream.",
+      "revId": "60c9e375429e15ef634fb410bc8f03975d4c3693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

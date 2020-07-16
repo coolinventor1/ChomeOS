@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f11b2ec0_c4a54e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-16T06:30:41Z",
+      "side": 1,
+      "message": "Technically, since LiteON uses HMB, and crrev.com/c/2301425 fixes all HMB NVMe SSDs, this patch can be removed altogether. But it is in the linux tree, I leave it for ease of back-porting.",
+      "revId": "e1d5eacf577c5355d928204d7591803a43561bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

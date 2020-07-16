@@ -542,6 +542,19 @@ static void hsw_activate_psr2(struct intel_dp *intel_dp)
 	I915_WRITE(EDP_PSR2_CTL, val);
 }
 
+static bool check_jinlon_lg_edp_panel(struct intel_dp *intel_dp)
+{
+	struct intel_connector *intel_connector = intel_dp->attached_connector;
+
+	if (intel_connector->edid->mfg_id[0] == 0x30 &&
+	    intel_connector->edid->mfg_id[1] == 0xe4 &&
+	    intel_connector->edid->prod_code[0] == 0x63 &&
+	    intel_connector->edid->prod_code[1] == 0x06)
+		return true;
+
+	return false;
+}
+
 static bool intel_psr2_config_valid(struct intel_dp *intel_dp,
 				    struct intel_crtc_state *crtc_state)
 {
@@ -551,6 +564,9 @@ static bool intel_psr2_config_valid(struct intel_dp *intel_dp,
 	int psr_max_h = 0, psr_max_v = 0;
 
 	if (!dev_priv->psr.sink_psr2_support)
+		return false;
+
+	if (check_jinlon_lg_edp_panel(intel_dp))
 		return false;
 
 	if (INTEL_GEN(dev_priv) >= 10 || IS_GEMINILAKE(dev_priv)) {

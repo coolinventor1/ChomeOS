@@ -46,6 +46,30 @@
       "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4d07d7_7b2c9438",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-16T07:07:45Z",
+      "side": 1,
+      "message": "From the data sheet I\u0027ve seen it seems that registers in bank 1 are in separate address space? (That is there\u0027s also register 0x7E, 0x7F, ..., 0x8A in bank 0).\n\nIf that\u0027s the case I feel it\u0027s not necessary to sort all bank0 and bank1 registers together, and I feel it would be clearer to just put them at the end (That is, sort by bank first then by address)",
+      "parentUuid": "85444643_8f8c9fae",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

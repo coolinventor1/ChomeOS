@@ -17,6 +17,23 @@
       "revId": "c9998168a7dfdc9a26531aedff4bcb089e462235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6efcb1b1_f0ea7783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-16T16:03:39Z",
+      "side": 1,
+      "message": "Add +2 to current v3 patch series. I will revert these patches and pick the new patchset from upstream when they are accepted.",
+      "revId": "c9998168a7dfdc9a26531aedff4bcb089e462235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

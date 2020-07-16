@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5dcb82d3_55868725",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-07-16T16:18:19Z",
+      "side": 1,
+      "message": "Oh, this is not needed. Just forgot to remove it. I will remove it in next patch.",
+      "parentUuid": "c4e46479_f3c1d2e3",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fed68682_8978c400",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2020-07-14T06:18:18Z",
       "side": 1,
       "message": "ideally, event should be generated for other events, like double tap.",
+      "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b1d138_465d8dcb",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-07-16T16:18:19Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "parentUuid": "fed68682_8978c400",
       "revId": "85a8f630fddaebb6c845cc78ef3a2e0d1b5358a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

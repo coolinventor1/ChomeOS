@@ -15,6 +15,7 @@
 #include <drm/drm_flip_work.h>
 #include <drm/drm_mode.h>
 #include <drm/drm_probe_helper.h>
+#include <drm/drm_self_refresh_helper.h>
 #include <drm/drm_rect.h>
 #include <drm/drm_vblank.h>
 
@@ -61,6 +62,7 @@ static void dpu_crtc_destroy(struct drm_crtc *crtc)
 	if (!crtc)
 		return;
 
+	drm_self_refresh_helper_cleanup(crtc);
 	drm_crtc_cleanup(crtc);
 	kfree(dpu_crtc);
 }
@@ -764,6 +766,7 @@ static void dpu_crtc_disable(struct drm_crtc *crtc,
 		DPU_ERROR("invalid crtc\n");
 		return;
 	}
+
 	dpu_crtc = to_dpu_crtc(crtc);
 	cstate = to_dpu_crtc_state(crtc->state);
 
@@ -1375,6 +1378,8 @@ struct drm_crtc *dpu_crtc_init(struct drm_device *dev, struct drm_plane *plane,
 	drm_crtc_helper_add(crtc, &dpu_crtc_helper_funcs);
 
 	drm_crtc_enable_color_mgmt(crtc, 0, true, 0);
+
+	drm_self_refresh_helper_init(crtc);
 
 	/* save user friendly CRTC name for later */
 	snprintf(dpu_crtc->name, DPU_CRTC_NAME_SIZE, "crtc%u", crtc->base.id);

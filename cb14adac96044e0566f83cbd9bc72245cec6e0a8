@@ -16,6 +16,24 @@
       "revId": "cb14adac96044e0566f83cbd9bc72245cec6e0a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ca72801_f9cd7401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-07-17T01:54:17Z",
+      "side": 1,
+      "message": "Set i915.disable_psr\u003d0 will turn off PSR support for display driver and more power impact. According to ODM test result, the display related issues did not happen after enable PSR1 only. So we did this CL just enable PSR1 instead of PSR2 specific for this LG panel.",
+      "parentUuid": "0d7d44b0_8625d667",
+      "revId": "cb14adac96044e0566f83cbd9bc72245cec6e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

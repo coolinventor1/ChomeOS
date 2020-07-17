@@ -52,6 +52,24 @@
       "revId": "151126859e0deeca74f7a50330b81263a7fec1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bad5ee02_6240ac5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-17T16:07:43Z",
+      "side": 1,
+      "message": "I see what you mean. Ok, thanks very much for the clarification. I\u0027ll update this series later today with the UPSTREAM tags then.",
+      "parentUuid": "c46ef067_6e00c48e",
+      "revId": "151126859e0deeca74f7a50330b81263a7fec1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

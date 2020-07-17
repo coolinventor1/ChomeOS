@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82878023_7a2051cd",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55fa4a9_15d6e261",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8e23b_11264f31",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40190d8_4ae29884",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8e23b_11264f31",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0d4eb079_af651158",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509efb66_4e90991b",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "924d5a76_e81b9296",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78bd7e67_79332802",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924d5a76_e81b9296",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bcbccc0d_322f317d",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ded0fe4_bcb3b181",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a87e3f4b_55846304",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c188f174_1947ede7",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87e3f4b_55846304",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "b4a1f577_b60e4569",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Correct, additional logic is added in later patch.\nWill reorg patchset to have clear logic.",
+      "parentUuid": "2f0ff34a_cdfb228d",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8698480_50944086",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -135,6 +261,24 @@
       "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62309aa6_78016735",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8698480_50944086",
+      "revId": "4776ebb4b5296293002a38e4f772b166ebc6a55e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

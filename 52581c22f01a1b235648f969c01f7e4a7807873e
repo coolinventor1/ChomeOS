@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0f7d6ff_0d66c852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 94
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-17T05:14:03Z",
+      "side": 1,
+      "message": "Pick CL:2282487 (WIP: arm64: dts: mt8192: Add cpu-idle-states)",
+      "revId": "52581c22f01a1b235648f969c01f7e4a7807873e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2217c0f_290b98de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-07-17T19:11:09Z",
+      "side": 1,
+      "message": "Let\u0027s see if the CQ is happy with taking the earlier dry run ...",
+      "revId": "721c19301430dccb4e0272c38f54ccee71479243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

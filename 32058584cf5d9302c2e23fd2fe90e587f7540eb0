@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "764161e6_36711bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-17T15:06:41Z",
+      "side": 1,
+      "message": "I had some nits on the list, but presumably others will have more comments and we\u0027ll have to do more than one spin anyway.  Since we really want basic audio functionality and I don\u0027t think there\u0027s anything actively harmful here, I\u0027ll +2 this but please continue to work to finish landing upstream with priority.\n\nFiled b:161530390 to track finishing.",
+      "revId": "32058584cf5d9302c2e23fd2fe90e587f7540eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

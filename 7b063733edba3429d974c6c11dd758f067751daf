@@ -123,6 +123,24 @@
       "revId": "7b063733edba3429d974c6c11dd758f067751daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c4ab86c_39783fe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2020-07-17T19:08:40Z",
+      "side": 1,
+      "message": "(no objection from me if it is easier for you to land FROMGIT, ofc)",
+      "parentUuid": "6d9861cd_a002885c",
+      "revId": "7b063733edba3429d974c6c11dd758f067751daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

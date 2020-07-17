@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e100d3d_5677fd7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2020-07-17T11:46:25Z",
+      "side": 1,
+      "message": "Fixed DMIC Regression and verified",
+      "revId": "6e609ea53177b0567da3371d28acb1c8ebe9085e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

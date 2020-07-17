@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5de68745_399be07b",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "A leftover. Will be removed.",
+      "parentUuid": "a79c688f_8b176b88",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9d062c4_1b09d071",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ff3844_fc741828",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "It only comes into play once the kernel module is released explicitly via rmmod - if not defined, usb_remove_hcd call will fail, resulting in NULL ptr dereference callstack.",
+      "parentUuid": "d9d062c4_1b09d071",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "90500142_bda32c14",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3fb98ce_b4eafbad",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a22584e2_4fa24a43",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9650cab_7671b191",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22584e2_4fa24a43",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8bca0215_a5241e2d",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3b2970_ef6231b4",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85859fb8_6bb38a04",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c043141_0b16354a",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-07-17T15:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85859fb8_6bb38a04",
+      "revId": "e963863557e346ab97eba0e104fd2fe26939aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

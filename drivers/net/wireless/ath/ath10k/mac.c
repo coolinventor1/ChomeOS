@@ -8103,6 +8103,8 @@ static void ath10k_mac_get_rate_flags_ht(struct ath10k *ar, u32 rate, u8 nss, u8
 		   ((nss == 1) ? &supported_ht_mcs_rate_nss1 :
 		   &supported_ht_mcs_rate_nss2);
 
+	mcs = mcs % 8;
+
 	if (rate == mcs_rate[mcs].supported_rate[0]) {
 		*bw = RATE_INFO_BW_20;
 	} else if (rate == mcs_rate[mcs].supported_rate[1]) {
@@ -8170,6 +8172,9 @@ static void ath10k_mac_parse_bitrate(struct ath10k *ar, u32 rate_code,
 	u8 nss = WMI_TLV_GET_HW_RC_NSS_V1(rate_code) + 1;
 	u8 mcs = WMI_TLV_GET_HW_RC_RATE_V1(rate_code);
 	u8 flags = 0, bw = 0;
+
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "mac parse rate code 0x%x bitrate %d kbps\n",
+		   rate_code, bitrate_kbps);
 
 	if (preamble == WMI_RATE_PREAMBLE_HT)
 		mode = ATH10K_PHY_MODE_HT;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d7d44b0_8625d667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2020-07-17T00:12:02Z",
+      "side": 1,
+      "message": "Could we instead pass i915.disable_psr\u003d0 for this family of boards? It might be cleaner since this is a temporary solution anyway..",
+      "revId": "cb14adac96044e0566f83cbd9bc72245cec6e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "revId": "721c19301430dccb4e0272c38f54ccee71479243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af4b2f38_7894b188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-17T20:47:48Z",
+      "side": 1,
+      "message": "Patch set #2 and #3 are the same and patch set #2 passed.  Possibly the fact that this got rebased confused the CQ\u0027s ability to detect that there\u0027s no need to re-test.  Submitting to save the CQ time and get this in the next build.",
+      "revId": "721c19301430dccb4e0272c38f54ccee71479243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

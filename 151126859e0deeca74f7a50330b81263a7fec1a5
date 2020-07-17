@@ -34,6 +34,24 @@
       "revId": "151126859e0deeca74f7a50330b81263a7fec1a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c46ef067_6e00c48e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-17T12:54:07Z",
+      "side": 1,
+      "message": "I suspect they just came with upstream 5.4, so they weren\u0027t actually merged into the chromium project.  If that is the case, as far as 4.19 and below are concerned, these are UPSTREAM: cherry-picks and we likely need to treat them as such to avoid them showing up differently in the backlog stats.",
+      "parentUuid": "6961f8e3_94a580ff",
+      "revId": "151126859e0deeca74f7a50330b81263a7fec1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

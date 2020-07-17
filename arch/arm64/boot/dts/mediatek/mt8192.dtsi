@@ -500,6 +500,9 @@
 				<&msdc_top CLK_MSDC_TOP_H_MST_0P>,
 				<&msdc_top CLK_MSDC_TOP_SRC_0P>;
 			clock-names = "source", "hclk", "source_cg";
+			assigned-clocks = <&msdc_top CLK_MSDC_TOP_P_MSDC0>,
+					  <&msdc_top CLK_MSDC_TOP_AXI>,
+					  <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 			status = "disabled";
 		};

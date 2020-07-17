@@ -484,7 +484,7 @@ static const struct mtk_mmc_compatible mt8192_compat = {
 	.data_tune = true,
 	.busy_check = true,
 	.stop_clk_fix = true,
-	.enhance_rx = false,
+	.enhance_rx = true,
 	.support_64g = true,
 };
 static const struct mtk_mmc_compatible mt2701_compat = {
@@ -610,6 +610,24 @@ static void msdc_reset_hw(struct msdc_host *host)
 
 	val = readl(host->base + MSDC_INT);
 	writel(val, host->base + MSDC_INT);
+}
+
+static void msdc_dump_register(struct mmc_host *mmc)
+{
+        struct msdc_host *host = mmc_priv(mmc);
+        int i = 0;
+
+        while(i <= 0x100) {
+                dev_err(host->dev, "reg[ %x]: %08x\n", i, readl(host->base + i));
+                i += 0x4;
+        }
+
+        for(i = 0; i < 0x27; i++) {
+                writel(i, host->base + 0xa0);
+                dev_err(host->dev, "SEL[ %x] = 0x%x \tOUT[ %x] = 0x%x\n",
+                        0xa0, i, 0xa4, readl(host->base + 0xa4));
+        }
+        writel(0, host->base + 0xa0);
 }
 
 static void msdc_cmd_next(struct msdc_host *host,
@@ -1016,6 +1034,7 @@ static int msdc_auto_cmd_done(struct msdc_host *host, int events,
 	if (events & MSDC_INT_ACMDRDY) {
 		cmd->error = 0;
 	} else {
+		msdc_dump_register(host->mmc);
 		msdc_reset_hw(host);
 		if (events & MSDC_INT_ACMDCRCERR) {
 			cmd->error = -EILSEQ;
@@ -1134,13 +1153,15 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 	if (!sbc_error && !(events & MSDC_INT_CMDRDY)) {
 		if (events & MSDC_INT_CMDTMO ||
 		    (cmd->opcode != MMC_SEND_TUNING_BLOCK &&
-		     cmd->opcode != MMC_SEND_TUNING_BLOCK_HS200))
+		     cmd->opcode != MMC_SEND_TUNING_BLOCK_HS200)) {
 			/*
 			 * should not clear fifo/interrupt as the tune data
 			 * may have alreay come when cmd19/cmd21 gets response
 			 * CRC error.
 			 */
+			msdc_dump_register(host->mmc);
 			msdc_reset_hw(host);
+		}
 		if (events & MSDC_INT_RSPCRCERR) {
 			cmd->error = -EILSEQ;
 			host->error |= REQ_CMD_EIO;
@@ -1150,7 +1171,7 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 		}
 	}
 	if (cmd->error)
-		dev_dbg(host->dev,
+		dev_err(host->dev,
 				"%s: cmd=%d arg=%08X; rsp %08X; cmd_error=%d\n",
 				__func__, cmd->opcode, cmd->arg, rsp[0],
 				cmd->error);
@@ -1223,6 +1244,7 @@ static void msdc_start_command(struct msdc_host *host,
 
 	writel(cmd->arg, host->base + SDC_ARG);
 	writel(rawcmd, host->base + SDC_CMD);
+	dev_err(host->dev, "opcode = %d, arg = 0x%x, rawcmd = 0x%x\n", cmd->opcode, cmd->arg, rawcmd);
 }
 
 static void msdc_cmd_next(struct msdc_host *host,
@@ -1335,6 +1357,7 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 			data->bytes_xfered = data->blocks * data->blksz;
 		} else {
 			dev_dbg(host->dev, "interrupt events: %x\n", events);
+			msdc_dump_register(host->mmc);
 			msdc_reset_hw(host);
 			host->error |= REQ_DAT_ERR;
 			data->bytes_xfered = 0;
@@ -1344,9 +1367,9 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 			else if (events & MSDC_INT_DATCRCERR)
 				data->error = -EILSEQ;
 
-			dev_dbg(host->dev, "%s: cmd=%d; blocks=%d",
+			dev_err(host->dev, "%s: cmd=%d; blocks=%d",
 				__func__, mrq->cmd->opcode, data->blocks);
-			dev_dbg(host->dev, "data_error=%d xfer_size=%d\n",
+			dev_err(host->dev, "data_error=%d xfer_size=%d\n",
 				(int)data->error, data->bytes_xfered);
 		}
 

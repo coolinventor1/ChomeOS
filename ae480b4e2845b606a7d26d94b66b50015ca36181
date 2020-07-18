@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff70c986_a82f74f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-18T06:07:07Z",
+      "side": 1,
+      "message": "Gwendal, do we want this for all architectures? i.e. arm and amd too?",
+      "revId": "ae480b4e2845b606a7d26d94b66b50015ca36181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

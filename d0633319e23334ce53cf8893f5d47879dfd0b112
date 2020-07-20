@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ace912f_30a2a998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 95
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-20T06:30:46Z",
+      "side": 1,
+      "message": "Squash CL:2305531 (CHROMIUM: MALI: Fixup for regulator control) into CL:2246204 (CHROMIUM: MALI: Add multiple regulator control)",
+      "revId": "d0633319e23334ce53cf8893f5d47879dfd0b112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

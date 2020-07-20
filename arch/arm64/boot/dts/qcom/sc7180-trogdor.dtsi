@@ -998,6 +998,12 @@ ap_spi_fp: &spi10 {
 			pins = "gpio12";
 			drive-strength = <2>;
 			bias-disable;
+
+			/*
+			 * This sets the initial state of the backlight
+			 * when the driver probes.
+			 */
+			output-low;
 		};
 	};
 

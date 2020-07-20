@@ -16,6 +16,24 @@
       "revId": "92060e595c12f18fc8d0ebaa130bfafda343ca5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a855df10_5ae60588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-07-20T05:56:20Z",
+      "side": 1,
+      "message": "Hi, Do you means rebase the UPSTREAM and FROMGIT ones on cros/chromeos-5.4 and push again? since they can be merged firstly and still keep the mt8192 ones on the Asurada TOT.",
+      "parentUuid": "6a3d0e42_6e00e7c6",
+      "revId": "92060e595c12f18fc8d0ebaa130bfafda343ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

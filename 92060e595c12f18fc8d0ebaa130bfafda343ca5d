@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3d0e42_6e00e7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-20T04:29:37Z",
+      "side": 1,
+      "message": "Yong: Take a look at Sean Paul output, then you can rebase on cros/chromeos-5.4 and push these patches already.",
+      "revId": "92060e595c12f18fc8d0ebaa130bfafda343ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

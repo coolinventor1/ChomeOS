@@ -34,6 +34,24 @@
       "revId": "92060e595c12f18fc8d0ebaa130bfafda343ca5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcec4fc1_629a74b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-20T05:59:19Z",
+      "side": 1,
+      "message": "Yep, please rebase UPSTREAM and FROMGIT on cros/chromeos-5.4, then I can help you review and push. After that, CK can help rebase the Asurada ToT stack.\n\nSeems like Sean-bot is unhappy with your FROMGIT patches, so you should fix that, too.",
+      "parentUuid": "a855df10_5ae60588",
+      "revId": "92060e595c12f18fc8d0ebaa130bfafda343ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

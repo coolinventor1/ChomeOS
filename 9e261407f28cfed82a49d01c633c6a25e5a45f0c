@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c4f78e9_3bc5cb67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2020-07-20T22:37:54Z",
+      "side": 1,
+      "message": "Hardware-wrapped key support isn\u0027t needed for Chrome OS.",
+      "revId": "9e261407f28cfed82a49d01c633c6a25e5a45f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

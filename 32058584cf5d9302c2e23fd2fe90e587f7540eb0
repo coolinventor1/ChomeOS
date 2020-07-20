@@ -16,6 +16,24 @@
       "revId": "32058584cf5d9302c2e23fd2fe90e587f7540eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad06d5c_95c3656f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-20T05:08:03Z",
+      "side": 1,
+      "message": "Hi Doug, I agree with you. Thanks for the review.\nI can spin another patchset when there are more review comments.\n\nAbout the unidirectional usage, I think we can use two flags for playback and capture. Then we don\u0027t need to worry about how to handle the case where playback_only and capture_only both present.\nUser can specify either playback or capture or playback + capture.\nI\u0027ll wait for comments from upstream before making the change. Thanks!",
+      "parentUuid": "764161e6_36711bac",
+      "revId": "32058584cf5d9302c2e23fd2fe90e587f7540eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

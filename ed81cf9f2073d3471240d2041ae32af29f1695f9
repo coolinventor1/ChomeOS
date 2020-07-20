@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e43cf8b8_35776c4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-20T04:37:35Z",
+      "side": 1,
+      "message": "Missing TAG (FROMLIST, CHROMIUM, etc.)",
+      "revId": "ed81cf9f2073d3471240d2041ae32af29f1695f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "bb7f3aeb0a9f2ffa14d2280d4693685baea7417c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a3ce92_288b85f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-20T05:49:32Z",
+      "side": 1,
+      "message": "Yes I should make it more clear. Thanks!",
+      "parentUuid": "741cb954_c3753181",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "bb7f3aeb0a9f2ffa14d2280d4693685baea7417c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "cb14adac96044e0566f83cbd9bc72245cec6e0a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642bff43_8633ab78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2020-07-20T18:41:25Z",
+      "side": 1,
+      "message": "From what I heard, this CL is temporary anyway until a real fix is found. So it shouldn\u0027t matter?\n\nIf this CL is permanent, then it should probably be upstreamed.",
+      "parentUuid": "2ca72801_f9cd7401",
+      "revId": "cb14adac96044e0566f83cbd9bc72245cec6e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

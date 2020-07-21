@@ -16,6 +16,24 @@
       "revId": "41a22f6d4d43629cf125e25777d1dbe04ea8640f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e4a93d_2c85639e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291706
+      },
+      "writtenOn": "2020-07-21T00:05:29Z",
+      "side": 1,
+      "message": "Yes. This is temporary change until we address upstream comments on this change: FROMLIST: drm/msm/dp: Add DP compliance tests on Snapdragon Chipsets\n eventually this change will be squashed in DP compliance change.",
+      "parentUuid": "ab695d7a_6ba71d3c",
+      "revId": "41a22f6d4d43629cf125e25777d1dbe04ea8640f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

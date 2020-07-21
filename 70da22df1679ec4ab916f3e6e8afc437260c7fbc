@@ -16,6 +16,23 @@
       "revId": "70da22df1679ec4ab916f3e6e8afc437260c7fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce5adda2_76aa52be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-21T22:29:23Z",
+      "side": 1,
+      "message": "Thanks for the heads up.  I don\u0027t do much x86 debugging with gdb, though, so it probably won\u0027t affect me.",
+      "revId": "70da22df1679ec4ab916f3e6e8afc437260c7fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

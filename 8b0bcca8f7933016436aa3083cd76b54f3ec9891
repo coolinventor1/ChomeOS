@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f569449a_cfde8465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-21T21:26:39Z",
+      "side": 1,
+      "message": "Not a real review. Rubber-stamping.",
+      "revId": "8b0bcca8f7933016436aa3083cd76b54f3ec9891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

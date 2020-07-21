@@ -16,6 +16,23 @@
       "revId": "ae480b4e2845b606a7d26d94b66b50015ca36181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d45b562a_b68b0d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-07-21T15:03:36Z",
+      "side": 1,
+      "message": "Ping, do we have any update? The factory needs this patch for the Sar sensor test.",
+      "revId": "ae480b4e2845b606a7d26d94b66b50015ca36181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

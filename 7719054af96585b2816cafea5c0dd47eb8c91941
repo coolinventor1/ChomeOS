@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7b6e39b_19b2316c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-21T02:01:33Z",
+      "side": 1,
+      "message": "Not to be merged, intended for sharing early. Waiting for UPSTREAM, FROMGIT, or FROMLIST patch to eventually replace this patch.",
+      "revId": "7719054af96585b2816cafea5c0dd47eb8c91941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

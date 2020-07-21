@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f6e649_7011cc78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-21T09:14:14Z",
+      "side": 1,
+      "message": "Update CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes)",
+      "revId": "e44d82a3b3f11fd3d87fae6201a8b5eddb9f8d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

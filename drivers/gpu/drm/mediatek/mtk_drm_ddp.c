@@ -10,7 +10,6 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 
-#include "mtk_drm_ddp.h"
 #include "mtk_drm_ddp_comp.h"
 
 #define DISP_REG_CONFIG_DISP_OVL0_MOUT_EN	0x040

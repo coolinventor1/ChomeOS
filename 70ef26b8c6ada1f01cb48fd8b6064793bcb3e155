@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27ea2bb_0ee15e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 96
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-21T09:05:11Z",
+      "side": 1,
+      "message": "Squash CL:2309310 (arm64: dts: mt8192: remove power domain of mmc devices) into CL:2131603 (WIP: arm64: dts: mt8192: add mmc device nodes of MT8192) and CL:2173847 (WIP: arm64: dts: mt8192: Add SD card/msdc1), pick CL:2309312 (dt-bindings: soc: remove MSDC power domain from MT8192) and CL:2309311 (soc: mediatek: remove MSDC power domain from MT8192 scpsys)",
+      "revId": "70ef26b8c6ada1f01cb48fd8b6064793bcb3e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

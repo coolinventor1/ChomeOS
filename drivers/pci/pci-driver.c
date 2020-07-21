@@ -18,6 +18,7 @@
 #include <linux/kexec.h>
 #include <linux/of_device.h>
 #include <linux/acpi.h>
+#include <linux/delay.h>
 #include "pci.h"
 #include "pcie/portdrv.h"
 
@@ -789,22 +790,35 @@ static int pci_pm_suspend_noirq(struct device *dev)
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 
+	pr_info("one");
+
 	if (dev_pm_smart_suspend_and_suspended(dev)) {
 		dev->power.may_skip_resume = true;
 		return 0;
 	}
 
-	if (pci_has_legacy_pm_support(pci_dev))
+	pr_info("two");
+
+	if (pci_has_legacy_pm_support(pci_dev)) {
+		pr_info("two.1");
 		return pci_legacy_suspend_late(dev, PMSG_SUSPEND);
+	}
 
 	if (!pm) {
 		pci_save_state(pci_dev);
 		goto Fixup;
 	}
 
+	pr_info("three %px, %px", pm->suspend_noirq, pci_dev);
+	pr_info("three state %08x", pci_dev->current_state);
+
 	if (pm->suspend_noirq) {
-		pci_power_t prev = pci_dev->current_state;
+		pci_power_t prev;
 		int error;
+
+		prev = pci_dev->current_state;
+
+		pr_info("three.1");
 
 		error = pm->suspend_noirq(dev);
 		suspend_report_result(pm->suspend_noirq, error);
@@ -820,6 +834,16 @@ static int pci_pm_suspend_noirq(struct device *dev)
 		}
 	}
 
+	pr_info("four %d %d x", pci_dev->skip_bus_pm, pci_dev->state_saved);
+	{
+		int i;
+
+		for (i = 0; i < 10; i++) {
+			pr_info("loop %d", i);
+			udelay(10000);
+		}
+	}
+
 	if (pci_dev->skip_bus_pm) {
 		/*
 		 * Either the device is a bridge with a child in D0 below it, or
@@ -832,10 +856,21 @@ static int pci_pm_suspend_noirq(struct device *dev)
 		if (!pci_dev->state_saved)
 			pci_save_state(pci_dev);
 	} else if (!pci_dev->state_saved) {
+		pr_info("saving state");
+			{
+			int i;
+
+			for (i = 0; i < 10; i++) {
+				pr_info("loop %d", i);
+				udelay(10000);
+			}
+		}
 		pci_save_state(pci_dev);
 		if (pci_power_manageable(pci_dev))
 			pci_prepare_to_sleep(pci_dev);
 	}
+
+	pr_info("five");
 
 	pci_dbg(pci_dev, "PCI PM: Suspend power state: %s\n",
 		pci_power_name(pci_dev->current_state));
@@ -856,6 +891,8 @@ static int pci_pm_suspend_noirq(struct device *dev)
 		goto Fixup;
 	}
 
+	pr_info("six");
+
 	pci_pm_set_unknown_state(pci_dev);
 
 	/*
@@ -870,6 +907,8 @@ static int pci_pm_suspend_noirq(struct device *dev)
 	if (pci_dev->class == PCI_CLASS_SERIAL_USB_EHCI)
 		pci_write_config_word(pci_dev, PCI_COMMAND, 0);
 
+	pr_info("seven");
+
 Fixup:
 	pci_fixup_device(pci_fixup_suspend_late, pci_dev);
 
@@ -882,6 +921,8 @@ Fixup:
 	 */
 	dev->power.may_skip_resume = device_may_wakeup(dev) ||
 					!device_can_wakeup(dev);
+
+	pr_info("done!");
 
 	return 0;
 }

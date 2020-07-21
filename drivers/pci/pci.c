@@ -1472,10 +1472,31 @@ static void pci_restore_ltr_state(struct pci_dev *dev)
 int pci_save_state(struct pci_dev *dev)
 {
 	int i;
+
+	pr_info("saving state func");
+	{
+		int i;
+
+		for (i = 0; i < 10; i++) {
+			pr_info("loop %d", i);
+			udelay(10000);
+		}
+	}
+
 	/* XXX: 100% dword access ok here? */
 	for (i = 0; i < 16; i++)
 		pci_read_config_dword(dev, i * 4, &dev->saved_config_space[i]);
 	dev->state_saved = true;
+
+	pr_info("pci-e state");
+	{
+		int i;
+
+		for (i = 0; i < 10; i++) {
+			pr_info("loop %d", i);
+			udelay(10000);
+		}
+	}
 
 	i = pci_save_pcie_state(dev);
 	if (i != 0)

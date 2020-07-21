@@ -6,6 +6,7 @@
  *  Author: Shane Chien <shane.chien@mediatek.com>
  */
 
+#include <linux/input.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <sound/pcm_params.h>
@@ -334,6 +335,10 @@ static int mt8192_rt5682_init(struct snd_soc_pcm_runtime *rtd)
 	}
 
 	jack = &afe_priv->headset_jack;
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
 
 	for_each_card_components(rtd->card, component) {
 		if (!strcmp(component->name, "rt5682.1-001a")) {

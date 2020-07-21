@@ -35,6 +35,10 @@
 #include <linux/scatterlist.h>
 #include <linux/mem_encrypt.h>
 #include <linux/set_memory.h>
+#include <linux/io.h>
+#include <linux/of.h>
+#include <linux/of_fdt.h>
+#include <linux/of_reserved_mem.h>
 #ifdef CONFIG_DEBUG_FS
 #include <linux/debugfs.h>
 #endif
@@ -709,3 +713,104 @@ static int __init swiotlb_create_debugfs(void)
 late_initcall(swiotlb_create_debugfs);
 
 #endif
+
+static int private_swiotlb_device_init(struct reserved_mem *rmem,
+				       struct device *dev)
+{
+	struct io_tlb_mem *mem;
+	unsigned long i;
+	int ret;
+
+	mem = kzalloc(sizeof(*mem), GFP_KERNEL);
+	if (!mem)
+		return -ENOMEM;
+
+	if (!devm_memremap(dev, rmem->base, rmem->size, MEMREMAP_WB)) {
+		ret = -EINVAL;
+		goto cleanup1;
+	}
+
+	mem->start = rmem->base;
+	mem->end = rmem->base + rmem->size;
+	mem->nslabs = (rmem->size >> IO_TLB_SHIFT);
+	mem->used = 0;
+
+	mem->list = (unsigned int *)__get_free_pages(
+		GFP_KERNEL, get_order(mem->nslabs * sizeof(*mem->list)));
+	if (!mem->list) {
+		ret = -ENOMEM;
+		goto cleanup1;
+	}
+
+	mem->orig_addr = (phys_addr_t *)__get_free_pages(
+		GFP_KERNEL, get_order(mem->nslabs * sizeof(*mem->orig_addr)));
+	if (!mem->orig_addr) {
+		ret = -ENOMEM;
+		goto cleanup2;
+	}
+
+	for (i = 0; i < mem->nslabs; i++) {
+		mem->list[i] = IO_TLB_SEGSIZE - OFFSET(i, IO_TLB_SEGSIZE);
+		mem->orig_addr[i] = INVALID_PHYS_ADDR;
+	}
+	mem->index = 0;
+
+	spin_lock_init(&mem->lock);
+
+	if (!io_tlb_mem.debugfs)
+		io_tlb_mem.debugfs = debugfs_create_dir("swiotlb", NULL);
+	mem->debugfs = debugfs_create_dir(dev_name(dev), io_tlb_mem.debugfs);
+	debugfs_create_ulong("io_tlb_nslabs", 0400, mem->debugfs, &mem->nslabs);
+	debugfs_create_ulong("io_tlb_used", 0400, mem->debugfs, &mem->used);
+
+	dev->dma_io_tlb_mem = mem;
+
+	return 0;
+
+cleanup2:
+	free_pages((unsigned long)mem->list,
+		   get_order(mem->nslabs * sizeof(*mem->list)));
+cleanup1:
+	kfree(mem);
+
+	return ret;
+}
+
+static void private_swiotlb_device_release(struct reserved_mem *rmem,
+					   struct device *dev)
+{
+	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+
+	dev->dma_io_tlb_mem = NULL;
+
+	debugfs_remove_recursive(mem->debugfs);
+
+	free_pages((unsigned long)mem->orig_addr,
+		   get_order(mem->nslabs * sizeof(*mem->orig_addr)));
+	free_pages((unsigned long)mem->list,
+		   get_order(mem->nslabs * sizeof(*mem->list)));
+	kfree(mem);
+}
+
+static const struct reserved_mem_ops rmem_private_swiotlb_ops = {
+	.device_init	= private_swiotlb_device_init,
+	.device_release	= private_swiotlb_device_release,
+};
+
+static int __init private_swiotlb_pool_setup(struct reserved_mem *rmem)
+{
+	unsigned long node = rmem->fdt_node;
+
+	if (of_get_flat_dt_prop(node, "reusable", NULL) ||
+	    of_get_flat_dt_prop(node, "linux,cma-default", NULL) ||
+	    of_get_flat_dt_prop(node, "linux,dma-default", NULL) ||
+	    of_get_flat_dt_prop(node, "no-map", NULL))
+		return -EINVAL;
+
+	rmem->ops = &rmem_private_swiotlb_ops;
+	pr_info("Reserved memory: created private swiotlb memory pool at %pa, size %ld MiB\n",
+		&rmem->base, (unsigned long)rmem->size / SZ_1M);
+	return 0;
+}
+
+RESERVEDMEM_OF_DECLARE(dma, "private-swiotlb-pool", private_swiotlb_pool_setup);

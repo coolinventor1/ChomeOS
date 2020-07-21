@@ -94,6 +94,815 @@
       "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68cb629f_eb357a00",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "#define for the register?",
+      "range": {
+        "startLine": 785,
+        "startChar": 25,
+        "endLine": 785,
+        "endChar": 29
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e990fff5_c44551b0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Is it intended to do the read twice?",
+      "range": {
+        "startLine": 785,
+        "startChar": 5,
+        "endLine": 785,
+        "endChar": 30
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12f2584_f9370332",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "This can be more clearly expressed as:\n\n  it6505-\u003elaneswap ? GENMASK(7, 8 - it6505-\u003elane_count) : GENMASK(3 + it6505-\u003elane_count, 4)",
+      "range": {
+        "startLine": 830,
+        "startChar": 2,
+        "endLine": 831,
+        "endChar": 58
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b64618_009ecb00",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "The return value is never used, skip this step?\n(Or should we print some warning if this fail?)",
+      "range": {
+        "startLine": 876,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 13
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9007c6dd_8f3e3938",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Probably rename this to ret, since most of the place it\u0027s not used at status.",
+      "range": {
+        "startLine": 925,
+        "startChar": 8,
+        "endLine": 925,
+        "endChar": 14
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4dc8b5_bec199d4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "AUX_FIFO_MAX_SIZE",
+      "range": {
+        "startLine": 937,
+        "startChar": 44,
+        "endLine": 937,
+        "endChar": 45
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c580c2c0_bffa99b1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "If write check failed, should we set an error code and goto aux_op_err?",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 10
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45631258_58c36457",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: space after *",
+      "range": {
+        "startLine": 1026,
+        "startChar": 4,
+        "endLine": 1026,
+        "endChar": 5
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f42b3a3_8233c429",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: I\u0027d swap the name of ret and ret_size",
+      "range": {
+        "startLine": 1045,
+        "startChar": 13,
+        "endLine": 1045,
+        "endChar": 21
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23387cc7_1de4b46d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 1057,
+        "startChar": 14,
+        "endLine": 1057,
+        "endChar": 15
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ccb968_d1412b7e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "parameter",
+      "range": {
+        "startLine": 1276,
+        "startChar": 32,
+        "endLine": 1276,
+        "endChar": 41
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb1ff0d_1a3a1c48",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: space after { \u0026 before }",
+      "range": {
+        "startLine": 1299,
+        "startChar": 31,
+        "endLine": 1299,
+        "endChar": 32
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a2c139_5b0c7acc",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "The enable_audio variable is assigned but never used, remove it?",
+      "range": {
+        "startLine": 1371,
+        "startChar": 9,
+        "endLine": 1371,
+        "endChar": 21
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2a0e5a_49a18ec9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "The (675000 % regbe) part doesn\u0027t sounds correct to me, should it be something like (67500 / regbe) % 10?",
+      "range": {
+        "startLine": 1397,
+        "startChar": 29,
+        "endLine": 1397,
+        "endChar": 42
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fdfca8_691e8e8c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "%02d?",
+      "range": {
+        "startLine": 1424,
+        "startChar": 51,
+        "endLine": 1424,
+        "endChar": 53
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a8dfa2_99dd17d0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Looks like the is_repeater variable only affects debug outputs, should some other setup also depends on this value?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 10,
+        "endLine": 1459,
+        "endChar": 21
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019ee12e_ae1fb8ed",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Since this function is only used once, and the \"type\" argument is always a constant, can we get rid of the max_value_check type and seperate this into two functions?",
+      "range": {
+        "startLine": 1579,
+        "startChar": 12,
+        "endLine": 1579,
+        "endChar": 34
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed88831f_3f564394",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "MAX_EQ_LEVEL?",
+      "range": {
+        "startLine": 1697,
+        "startChar": 52,
+        "endLine": 1697,
+        "endChar": 56
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f6d953_28352bda",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Move this to separate function (similar to it6505_step_train_lane_voltage_pre_emphasis_set) to make the indent looks better?\n\n(This is also similar to thhe second part of it6505_step_eq_train, try to reuse the extracted function there too?)",
+      "range": {
+        "startLine": 1674,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 3
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b631a4_33e70eda",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: err \u003c 0\n\nOr just return bool for it6505_drm_dp_link_configure since it\u0027s not used elsewhere?",
+      "range": {
+        "startLine": 1781,
+        "startChar": 5,
+        "endLine": 1781,
+        "endChar": 13
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "249f5186_4fbbedc0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: !\u003d 0",
+      "range": {
+        "startLine": 1799,
+        "startChar": 29,
+        "endLine": 1799,
+        "endChar": 43
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e37d48f_5a5972b1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: extra empty line.",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4df4c7_03f772ec",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "This check is not necessary.",
+      "range": {
+        "startLine": 2022,
+        "startChar": 17,
+        "endLine": 2022,
+        "endChar": 50
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c031ad0_eeef1a92",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "This is not used after set.",
+      "range": {
+        "startLine": 2024,
+        "startChar": 0,
+        "endLine": 2024,
+        "endChar": 25
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c788dae3_2381bb88",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "!it6505_hdcp_is_ksv_valid(it6505-\u003ebksvs)",
+      "range": {
+        "startLine": 2073,
+        "startChar": 5,
+        "endLine": 2073,
+        "endChar": 54
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292bd733_97a7cadc",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: extra blank line.",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd60f646_b1f2d52d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2136,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Since this return true on success, should call it success or ret, not err.",
+      "range": {
+        "startLine": 2136,
+        "startChar": 1,
+        "endLine": 2136,
+        "endChar": 4
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e346fe_cdd55ce3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Put this part into separate function.",
+      "range": {
+        "startLine": 2148,
+        "startChar": 1,
+        "endLine": 2172,
+        "endChar": 2
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e9c873_b1f289bb",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: extra blank line.",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b254da_e540f61b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: count",
+      "range": {
+        "startLine": 2298,
+        "startChar": 16,
+        "endLine": 2298,
+        "endChar": 22
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fdd118_bacbc690",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "reinit_completion",
+      "range": {
+        "startLine": 2535,
+        "startChar": 1,
+        "endLine": 2535,
+        "endChar": 16
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16917b2_7e34fcb8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: One more line of indent (Or use clang-format)",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bcd925_4208dea6",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2549,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Set the return value to some error code here",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a8b349_65387d53",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Have `num_modes \u003d err` here so the error would be returned",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4962fe42_66621c92",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3037,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "nit: two extra blank lines",
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28399788_5e0af343",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "Don\u0027t need to set up it here since it\u0027s override immediately below",
+      "range": {
+        "startLine": 3071,
+        "startChar": 0,
+        "endLine": 3071,
+        "endChar": 35
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3b6bdf_8865d89b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-21T07:11:13Z",
+      "side": 1,
+      "message": "PTR_ERR(extcon)",
+      "range": {
+        "startLine": 3218,
+        "startChar": 9,
+        "endLine": 3218,
+        "endChar": 16
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

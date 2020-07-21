@@ -20,6 +20,23 @@
     },
     {
       "key": {
+        "uuid": "540ee1cc_65a2ba5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2020-07-21T22:57:01Z",
+      "side": 1,
+      "message": "Cherry-picking into our M84 minibranch for testing/dogfood purposes",
+      "revId": "1d70dd6fff0a28faba9914609922eaf86c43fa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75c4503a_1299fd9a",
         "filename": "drivers/usb/host/mausb/hcd.c",
         "patchSetId": 2

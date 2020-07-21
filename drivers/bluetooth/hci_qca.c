@@ -1595,6 +1595,22 @@ static int qca_setup(struct hci_uart *hu)
 		qca_is_wcn399x(soc_type) ? "wcn399x" : "ROME");
 
 retry:
+	if (retries) {
+		if (retries > MAX_INIT_RETRIES) {
+			bt_dev_err(hdev, "exceeded max retries");
+			return ret;
+		}
+		qca_power_shutdown(hu);
+		if (hu->serdev) {
+			serdev_device_close(hu->serdev);
+			ret = serdev_device_open(hu->serdev);
+			if (ret) {
+				bt_dev_err(hdev, "failed to open port");
+				return ret;
+			}
+		}
+	}
+
 	ret = qca_power_on(hdev);
 	if (ret)
 		return ret;
@@ -1603,8 +1619,10 @@ retry:
 		set_bit(HCI_QUIRK_USE_BDADDR_PROPERTY, &hdev->quirks);
 
 		ret = qca_read_soc_version(hdev, &soc_ver);
-		if (ret)
+		if (ret) {
+			retries++;
 			return ret;
+		}
 	} else {
 		qca_set_speed(hu, QCA_INIT_SPEED);
 	}
@@ -1613,8 +1631,10 @@ retry:
 	speed = qca_get_speed(hu, QCA_OPER_SPEED);
 	if (speed) {
 		ret = qca_set_speed(hu, QCA_OPER_SPEED);
-		if (ret)
+		if (ret) {
+			retries++;
 			return ret;
+		}
 
 		qca_baudrate = qca_get_baudrate_value(speed);
 	}
@@ -1622,8 +1642,10 @@ retry:
 	if (!qca_is_wcn399x(soc_type)) {
 		/* Get QCA version information */
 		ret = qca_read_soc_version(hdev, &soc_ver);
-		if (ret)
+		if (ret) {
+			retries++;
 			return ret;
+		}
 	}
 
 	bt_dev_info(hdev, "QCA controller version 0x%08x", soc_ver);
@@ -1645,19 +1667,8 @@ retry:
 		 */
 		ret = 0;
 	} else {
-		if (retries < MAX_INIT_RETRIES) {
-			qca_power_shutdown(hu);
-			if (hu->serdev) {
-				serdev_device_close(hu->serdev);
-				ret = serdev_device_open(hu->serdev);
-				if (ret) {
-					bt_dev_err(hdev, "failed to open port");
-					return ret;
-				}
-			}
-			retries++;
-			goto retry;
-		}
+		retries++;
+		goto retry;
 	}
 
 	/* Setup bdaddr */

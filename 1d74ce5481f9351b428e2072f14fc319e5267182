@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac26b07a_30bbb304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-22T18:11:37Z",
+      "side": 1,
+      "message": "It should probably be routed to the stable trees so that everyone benefits. But if it\u0027s causing problems for tests makes sense to land earlier.",
+      "revId": "1d74ce5481f9351b428e2072f14fc319e5267182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

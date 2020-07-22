@@ -16,6 +16,23 @@
       "revId": "d095f34dbd453d9b4dccfcd22945f25f5945b79c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99d5ca4f_7d2dfe8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-22T19:24:03Z",
+      "side": 1,
+      "message": "Seems to only affect x86 and it would only prevent something from registering improperly which it isn\u0027t. Seems safe.",
+      "revId": "d095f34dbd453d9b4dccfcd22945f25f5945b79c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

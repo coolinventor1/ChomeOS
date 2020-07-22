@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4b93f4_7e17375d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-22T16:36:20Z",
+      "side": 1,
+      "message": "Change landed in the linux-next branch upstream. Since our tests continue to fail, I\u0027m going to try to merge this as FROMGIT.\n\nTested on a Blooglet and Veyron Mighty.",
+      "revId": "0462bd6f10ab4da223529ad8f1a89fb6b4cca74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

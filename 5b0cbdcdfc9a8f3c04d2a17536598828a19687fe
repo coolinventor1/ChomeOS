@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760022df_b08e0e15",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-22T18:08:56Z",
+      "side": 1,
+      "message": "Just a cent. \n\nIt would be better to do a spin_unlock after modifying the beacon_state. Otherwise we may hit a sleep in spin_unlock bug. \n\n@Srini, we would re-spin this patch with the improvisation made",
+      "revId": "5b0cbdcdfc9a8f3c04d2a17536598828a19687fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

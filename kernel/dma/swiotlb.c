@@ -432,7 +432,8 @@ phys_addr_t swiotlb_tbl_map_single(struct device *hwdev,
 				   enum dma_data_direction dir,
 				   unsigned long attrs)
 {
-	struct io_tlb_mem *mem = &io_tlb_mem;
+	struct io_tlb_mem *mem =
+		hwdev->dma_io_tlb_mem ? hwdev->dma_io_tlb_mem : &io_tlb_mem;
 	unsigned long flags;
 	phys_addr_t tlb_addr;
 	unsigned int nslots, stride, index, wrap;
@@ -442,7 +443,7 @@ phys_addr_t swiotlb_tbl_map_single(struct device *hwdev,
 	unsigned long max_slots;
 	unsigned long tmp_io_tlb_used;
 
-	if (no_iotlb_memory)
+	if (hwdev->dma_io_tlb_mem && no_iotlb_memory)
 		panic("Can not allocate SWIOTLB buffer earlier and can't now provide you with the DMA bounce buffer");
 
 	if (mem_encrypt_active())
@@ -570,7 +571,8 @@ void swiotlb_tbl_unmap_single(struct device *hwdev, phys_addr_t tlb_addr,
 			      size_t mapping_size, size_t alloc_size,
 			      enum dma_data_direction dir, unsigned long attrs)
 {
-	struct io_tlb_mem *mem = &io_tlb_mem;
+	struct io_tlb_mem *mem =
+		hwdev->dma_io_tlb_mem ? hwdev->dma_io_tlb_mem : &io_tlb_mem;
 	unsigned long flags;
 	int i, count, nslots = ALIGN(alloc_size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
 	int index = (tlb_addr - mem->start) >> IO_TLB_SHIFT;
@@ -622,7 +624,8 @@ void swiotlb_tbl_sync_single(struct device *hwdev, phys_addr_t tlb_addr,
 			     size_t size, enum dma_data_direction dir,
 			     enum dma_sync_target target)
 {
-	struct io_tlb_mem *mem = &io_tlb_mem;
+	struct io_tlb_mem *mem =
+		hwdev->dma_io_tlb_mem ? hwdev->dma_io_tlb_mem : &io_tlb_mem;
 	int index = (tlb_addr - mem->start) >> IO_TLB_SHIFT;
 	phys_addr_t orig_addr = mem->orig_addr[index];
 
@@ -657,11 +660,13 @@ void swiotlb_tbl_sync_single(struct device *hwdev, phys_addr_t tlb_addr,
 bool swiotlb_map(struct device *dev, phys_addr_t *phys, dma_addr_t *dma_addr,
 		size_t size, enum dma_data_direction dir, unsigned long attrs)
 {
-	struct io_tlb_mem *mem = &io_tlb_mem;
+	struct io_tlb_mem *mem =
+		dev->dma_io_tlb_mem ? dev->dma_io_tlb_mem : &io_tlb_mem;
 
 	trace_swiotlb_bounced(dev, *dma_addr, size, swiotlb_force);
 
-	if (unlikely(swiotlb_force == SWIOTLB_NO_FORCE)) {
+	if (unlikely(swiotlb_force == SWIOTLB_NO_FORCE &&
+		     !dev->dma_io_tlb_mem)) {
 		dev_warn_ratelimited(dev,
 			"Cannot do DMA to address %pa\n", phys);
 		return false;
@@ -689,13 +694,13 @@ size_t swiotlb_max_mapping_size(struct device *dev)
 	return ((size_t)1 << IO_TLB_SHIFT) * IO_TLB_SEGSIZE;
 }
 
-bool is_swiotlb_active(void)
+bool is_swiotlb_active(struct device *dev)
 {
 	/*
 	 * When SWIOTLB is initialized, even if io_tlb_mem.start points to
-	 *physical address zero, io_tlb_mem.end surely doesn't.
+	 * physical address zero, io_tlb_mem.end surely doesn't.
 	 */
-	return io_tlb_mem.end != 0;
+	return dev->dma_io_tlb_mem || io_tlb_mem.end != 0;
 }
 
 #ifdef CONFIG_DEBUG_FS

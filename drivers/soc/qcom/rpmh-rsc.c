@@ -283,13 +283,23 @@ static struct tcs_group *get_tcs_for_msg(struct rsc_drv *drv,
 	/*
 	 * If we are making an active request on a RSC that does not have a
 	 * dedicated TCS for active state use, then re-purpose a wake TCS to
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	 * send active votes. This is safe because we ensure any active-only
 	 * transfers have finished before we use it (maybe by running from
 	 * the last CPU in PM code).
+=======
+	 * send active votes.
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 	 */
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	tcs = &drv->tcs[type];
 	if (msg->state == RPMH_ACTIVE_ONLY_STATE && !tcs->num_tcs)
 		tcs = &drv->tcs[WAKE_TCS];
+=======
+	tcs = get_tcs_of_type(drv, type);
+	if (msg->state == RPMH_ACTIVE_ONLY_STATE && !tcs->num_tcs)
+		tcs = get_tcs_of_type(drv, WAKE_TCS);
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 
 	return tcs;
 }
@@ -323,6 +333,42 @@ static const struct tcs_request *get_req_from_tcs(struct rsc_drv *drv,
 	}
 
 	return NULL;
+}
+
+static void __tcs_set_trigger(struct rsc_drv *drv, int tcs_id, bool trigger)
+{
+	u32 enable;
+
+	/*
+	 * HW req: Clear the DRV_CONTROL and enable TCS again
+	 * While clearing ensure that the AMC mode trigger is cleared
+	 * and then the mode enable is cleared.
+	 */
+	enable = read_tcs_reg(drv, RSC_DRV_CONTROL, tcs_id, 0);
+	enable &= ~TCS_AMC_MODE_TRIGGER;
+	write_tcs_reg_sync(drv, RSC_DRV_CONTROL, tcs_id, enable);
+	enable &= ~TCS_AMC_MODE_ENABLE;
+	write_tcs_reg_sync(drv, RSC_DRV_CONTROL, tcs_id, enable);
+
+	if (trigger) {
+		/* Enable the AMC mode on the TCS and then trigger the TCS */
+		enable = TCS_AMC_MODE_ENABLE;
+		write_tcs_reg_sync(drv, RSC_DRV_CONTROL, tcs_id, enable);
+		enable |= TCS_AMC_MODE_TRIGGER;
+		write_tcs_reg_sync(drv, RSC_DRV_CONTROL, tcs_id, enable);
+	}
+}
+
+static void enable_tcs_irq(struct rsc_drv *drv, int tcs_id, bool enable)
+{
+	u32 data;
+
+	data = read_tcs_reg(drv, RSC_DRV_IRQ_ENABLE, 0, 0);
+	if (enable)
+		data |= BIT(tcs_id);
+	else
+		data &= ~BIT(tcs_id);
+	write_tcs_reg(drv, RSC_DRV_IRQ_ENABLE, 0, data);
 }
 
 /**
@@ -503,6 +549,7 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
 	write_tcs_reg(drv, RSC_DRV_CMD_ENABLE, tcs_id, cmd_enable);
 }
 
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 /**
  * check_for_req_inflight() - Look to see if conflicting cmds are in flight.
  * @drv: The controller.
@@ -523,6 +570,8 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
  *         the only way tcs_is_free() will ever return true and the only way
  *         RSC_DRV_CMD_ENABLE will ever be cleared.
  */
+=======
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 static int check_for_req_inflight(struct rsc_drv *drv, struct tcs_group *tcs,
 				  const struct tcs_request *msg)
 {
@@ -621,7 +670,11 @@ static int tcs_write(struct rsc_drv *drv, const struct tcs_request *msg)
 		write_tcs_reg_sync(drv, RSC_DRV_CMD_WAIT_FOR_CMPL, tcs_id, 0);
 		enable_tcs_irq(drv, tcs_id, true);
 	}
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	spin_unlock_irqrestore(&drv->lock, flags);
+=======
+	spin_unlock(&drv->lock);
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 
 	/*
 	 * These two can be done after the lock is released because:

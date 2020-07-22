@@ -151,10 +151,17 @@ existing:
 		break;
 	}
 
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	ctrlr->dirty |= (req->sleep_val != old_sleep_val ||
 			 req->wake_val != old_wake_val) &&
 			 req->sleep_val != UINT_MAX &&
 			 req->wake_val != UINT_MAX;
+=======
+	ctrlr->dirty = (req->sleep_val != old_sleep_val ||
+			req->wake_val != old_wake_val) &&
+			req->sleep_val != UINT_MAX &&
+			req->wake_val != UINT_MAX;
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 
 unlock:
 	spin_unlock_irqrestore(&ctrlr->cache_lock, flags);
@@ -460,7 +467,15 @@ int rpmh_flush(struct rpmh_ctrlr *ctrlr)
 	}
 
 	/* Invalidate the TCSes first to avoid stale data */
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	rpmh_rsc_invalidate(ctrlr_to_drv(ctrlr));
+=======
+	do {
+		ret = rpmh_rsc_invalidate(ctrlr_to_drv(ctrlr));
+	} while (ret == -EAGAIN);
+	if (ret)
+		return ret;
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 
 	/* First flush the cached batch requests */
 	ret = flush_batch(ctrlr);

@@ -130,7 +130,12 @@ static const char * const iio_modifier_names[] = {
 	[IIO_MOD_PM2P5] = "pm2p5",
 	[IIO_MOD_PM4] = "pm4",
 	[IIO_MOD_PM10] = "pm10",
+<<<<<<< HEAD   (0b0ece FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	[IIO_MOD_DOUBLE_TAP] = "double_tap",
+=======
+	[IIO_MOD_ETHANOL] = "ethanol",
+	[IIO_MOD_H2] = "h2",
+>>>>>>> BRANCH (75de66 Revert "arm64: Introduce a way to disable the 32bit vdso")
 };
 
 /* relies on pairs of these shared then separate */

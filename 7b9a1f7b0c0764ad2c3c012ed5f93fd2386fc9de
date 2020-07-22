@@ -17,6 +17,23 @@
       "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "392d7cae_a3fd5fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-22T09:14:58Z",
+      "side": 1,
+      "message": "Hi, this is Luiz\u0027s patch to handle the race in USB platforms.\nI ran 2x QuickSanityTest.AVL for each of these tests and got the following results:\n\nWithout patch:\n10:23:08 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 148, total fail 2, Warn 0, NA 25\n15:14:55 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 129, total fail 6, Warn 0, NA 40\n\nWith patch:\n04:56:16 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 140, total fail 5, Warn 0, NA 30\n13:04:38 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 134, total fail 2, Warn 0, NA 39\n\nSince the quicksanity test doesn\u0027t seem to be very stable we cannot say that this CL will not introduce any regression, but also based on the result of the test I think this will not cause significant problem either.\n\nHoward suggested that the NAs might be because the raspi and the DUT were located too far away, therefore they might have problem on discovery stage. Therefore he moved them to be closer. I will re-run the test again to see if we will have a clearer result by then. ",
+      "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

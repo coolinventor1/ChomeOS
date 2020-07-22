@@ -52,6 +52,24 @@
       "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11d31989_59a2055b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-22T18:25:24Z",
+      "side": 1,
+      "message": "Thanks for the update.  No objection but let\u0027s monitor results over the next week or so.",
+      "parentUuid": "7050f892_548dec2e",
+      "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

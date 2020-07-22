@@ -75,6 +75,30 @@ static bool suspend_device_irq(struct irq_desc *desc)
 
 	if (irqd_is_wakeup_set(&desc->irq_data)) {
 		irqd_set(&desc->irq_data, IRQD_WAKEUP_ARMED);
+
+		/*
+		 * Some IRQs are marked for wakeup but are also disabled/masked
+		 * by respective driver.
+		 *
+		 * If the IRQ got generated after driver's call of disable_irq(),
+		 * IRQs that are lazy disabled may be pending in SW and
+		 * IRQs that are unlazy disabled may be pending in HW.
+		 *
+		 * When entering to suspend, such IRQs need to be unmasked in HW
+		 * to be able to wake device from suspend.
+		 *
+		 * Clear pending state of wake irq in both HW and SW and then unmask
+		 * such IRQs.
+		 */
+
+		irqd_clear(&desc->irq_data, IRQS_PENDING);
+		if (desc->irq_data.chip->irq_set_irqchip_state)
+			desc->irq_data.chip->irq_set_irqchip_state(
+				&desc->irq_data, IRQCHIP_STATE_PENDING, 0);
+
+		if (irqd_irq_masked(&desc->irq_data) &&
+		    desc->irq_data.chip->irq_unmask)
+			desc->irq_data.chip->irq_unmask(&desc->irq_data);
 		/*
 		 * We return true here to force the caller to issue
 		 * synchronize_irq(). We need to make sure that the

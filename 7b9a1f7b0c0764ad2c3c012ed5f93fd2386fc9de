@@ -34,6 +34,24 @@
       "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7050f892_548dec2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-22T18:22:43Z",
+      "side": 1,
+      "message": "After positioning the device next to each other, here is the result:\n\nWithout patch:\n02:04:36 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 149, total fail 6, Warn 0, NA 20\n\nWith patch:\n23:27:33 INFO | autoserv| BT Quick Sanity Test Package Summary: total pass 155, total fail 4, Warn 0, NA 16\n\nIf no objection, I will merge this into M86.",
+      "parentUuid": "392d7cae_a3fd5fce",
+      "revId": "7b9a1f7b0c0764ad2c3c012ed5f93fd2386fc9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabbeedb_9df6d06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-22T20:02:27Z",
+      "side": 1,
+      "message": "* Single 17-patch series upstream.  We have all 17 patches except 3 which are just cleanups and don\u0027t affect functionality.\n* No other patches landed in mainline at near the same time that look related.\n* Patch series seems sane to pick.",
+      "revId": "c32b488b1a9931d2a354fc19e893a8005b54b713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

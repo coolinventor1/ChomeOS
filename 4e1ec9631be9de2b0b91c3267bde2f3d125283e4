@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01351a6b_31a15345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2020-07-22T23:18:40Z",
+      "side": 1,
+      "message": "Guenter, this is the final piece of the MA-USB kernel patch. We\u0027re only enabling as a module for our Intel flavor. Moreover, the module is only enabled by a service that only runs on our endeavour board here:\n\nhttps://chrome-internal-review.git.corp.google.com/c/chromeos/cfm/+/2855956/7/ip-peripheral/ip-peripheral.conf\n\nMind taking a look and owning the +2 bit?",
+      "revId": "4e1ec9631be9de2b0b91c3267bde2f3d125283e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

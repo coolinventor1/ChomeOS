@@ -200,12 +200,21 @@ static u32 cpu_power_to_freq(struct cpufreq_cooling_device *cpufreq_cdev,
 {
 	int i;
 
+<<<<<<< HEAD   (c0dc3c FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	for (i = cpufreq_cdev->max_level - 1; i >= 0; i--) {
 		if (power > cpufreq_cdev->em->table[i].power)
+=======
+	for (i = 0; i < cpufreq_cdev->max_level; i++)
+		if (power >= freq_table[i].power)
+>>>>>>> BRANCH (20b3a3 Linux 4.19.134)
 			break;
 	}
 
+<<<<<<< HEAD   (c0dc3c FROMGIT: serial: 8250_mtk: Fix high-speed baud rates clampin)
 	return cpufreq_cdev->em->table[i + 1].frequency;
+=======
+	return freq_table[i].frequency;
+>>>>>>> BRANCH (20b3a3 Linux 4.19.134)
 }
 
 /**

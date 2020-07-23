@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e7444d9_56ec0c8b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-23T08:58:23Z",
+      "side": 1,
+      "message": "Oops this is wrong.",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "654bcf90b331eb510bd70536c050a4e93960cbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

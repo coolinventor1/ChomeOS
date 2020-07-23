@@ -29,6 +29,16 @@ ap_h1_spi: &spi0 {};
 	};
 };
 
+&ap_sar_sensor_i2c {
+	proximity@28 {
+		compatible = "semtech,sx9310";
+		reg = <0x28>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+		power-supply = <&pp1800_prox>;
+	};
+};
+
 ap_ts_pen_1v8: &i2c4 {
 	status = "okay";
 	clock-frequency = <400000>;

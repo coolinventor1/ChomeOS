@@ -3248,6 +3248,7 @@ static int drm_dp_mst_handle_down_rep(struct drm_dp_mst_topology_mgr *mgr)
 static int drm_dp_mst_handle_up_req(struct drm_dp_mst_topology_mgr *mgr)
 {
 	int ret = 0;
+	struct drm_dp_mst_port *port;
 
 	if (!drm_dp_get_one_sb_msg(mgr, true)) {
 		memset(&mgr->up_req_recv, 0,
@@ -3314,6 +3315,14 @@ static int drm_dp_mst_handle_up_req(struct drm_dp_mst_topology_mgr *mgr)
 			}
 
 			DRM_DEBUG_KMS("Got SEN: pn: %d event_id %d\n", msg.u.sink_event.port_number, msg.u.sink_event.event_id);
+			if (msg.u.sink_event.event_id & 0x20) {
+				port = drm_dp_get_port(
+					mstb, msg.u.sink_event.port_number);
+				if (port) {
+					drm_dp_cec_irq(&port->aux);
+					drm_dp_mst_topology_put_port(port);
+				}
+			}
 		}
 
 		if (mstb)

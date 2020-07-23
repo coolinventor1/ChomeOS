@@ -245,6 +245,10 @@ void drm_dp_cec_irq(struct drm_dp_aux *aux)
 	if (!aux->transfer)
 		return;
 
+	if (aux->cec.is_mst) {
+		schedule_work(&aux->cec.mst_irq_work);
+		return;
+	}
 	mutex_lock(&aux->cec.lock);
 	if (!aux->cec.adap)
 		goto unlock;
@@ -273,22 +277,22 @@ static bool drm_dp_cec_cap(struct drm_dp_aux *aux, u8 *cec_cap)
 	return true;
 }
 
-static void drm_dp_cec_mst_poll_work(struct work_struct *work)
+static void drm_dp_cec_mst_irq_work(struct work_struct *work)
 {
 	struct drm_dp_aux *aux = container_of(work, struct drm_dp_aux,
-					      cec.mst_poll_work.work);
+					      cec.mst_irq_work);
 	struct drm_dp_mst_port *port =
 		container_of(aux, struct drm_dp_mst_port, aux);
 
+	port = drm_dp_mst_topology_get_port_validated(port->mgr, port);
+	if (!port)
+		return;
+	mutex_lock(&aux->cec.lock);
 	if (aux->cec.adap) {
-		port = drm_dp_mst_topology_get_port_validated(port->mgr, port);
-		if (!port)
-			return;
-
-		drm_dp_cec_irq(aux);
-		drm_dp_mst_topology_put_port(port);
-		schedule_delayed_work(&aux->cec.mst_poll_work, HZ / 50);
+		drm_dp_cec_handle_irq(aux);
 	}
+	mutex_unlock(&aux->cec.lock);
+	drm_dp_mst_topology_put_port(port);
 }
 
 /*
@@ -312,15 +316,12 @@ static void drm_dp_cec_unregister_work(struct work_struct *work)
  * were unchanged and just update the CEC physical address. Otherwise
  * unregister the old CEC adapter and create a new one.
  */
-void drm_dp_cec_set_edid(struct drm_dp_aux *aux, const struct edid *edid)
+static void __drm_dp_cec_set_edid(struct drm_dp_aux *aux,
+				  const struct edid *edid)
 {
 	u32 cec_caps = CEC_CAP_DEFAULTS | CEC_CAP_NEEDS_HPD;
 	unsigned int num_las = 1;
 	u8 cap;
-
-	/* No transfer function was set, so not a DP connector */
-	if (!aux->transfer)
-		return;
 
 #ifndef CONFIG_MEDIA_CEC_RC
 	/*
@@ -332,7 +333,7 @@ void drm_dp_cec_set_edid(struct drm_dp_aux *aux, const struct edid *edid)
 	 */
 	cec_caps &= ~CEC_CAP_RC;
 #endif
-	cancel_delayed_work_sync(&aux->cec.mst_poll_work);
+	cancel_work_sync(&aux->cec.mst_irq_work);
 	cancel_delayed_work_sync(&aux->cec.unregister_work);
 
 	mutex_lock(&aux->cec.lock);
@@ -379,11 +380,21 @@ unlock:
 	 * that case the phys addr is just invalidated.
 	 */
 	if (aux->cec.adap && edid) {
-		if (aux->cec.is_mst)
-			schedule_delayed_work(&aux->cec.mst_poll_work, 0);
 		cec_s_phys_addr_from_edid(aux->cec.adap, edid);
 	}
 	mutex_unlock(&aux->cec.lock);
+}
+
+void drm_dp_cec_set_edid(struct drm_dp_aux *aux, const struct edid *edid)
+{
+	/* No transfer function was set, so not a DP connector */
+	if (!aux->transfer)
+		return;
+
+	if (aux->cec.is_mst)
+		schedule_work(&aux->cec.mst_set_edid_work);
+	else
+		__drm_dp_cec_set_edid(aux, edid);
 }
 EXPORT_SYMBOL(drm_dp_cec_set_edid);
 
@@ -403,7 +414,7 @@ void drm_dp_cec_unset_edid(struct drm_dp_aux *aux)
 		goto unlock;
 
 	cec_phys_addr_invalidate(aux->cec.adap);
-	cancel_delayed_work_sync(&aux->cec.mst_poll_work);
+	cancel_work_sync(&aux->cec.mst_irq_work);
 
 	/*
 	 * We're done if we want to keep the CEC device
@@ -425,6 +436,25 @@ unlock:
 	mutex_unlock(&aux->cec.lock);
 }
 EXPORT_SYMBOL(drm_dp_cec_unset_edid);
+
+static void drm_dp_cec_mst_set_edid_work(struct work_struct *work)
+{
+	struct drm_dp_aux *aux =
+		container_of(work, struct drm_dp_aux, cec.mst_set_edid_work);
+	struct drm_dp_mst_port *port =
+		container_of(aux, struct drm_dp_mst_port, aux);
+	struct edid *edid = NULL;
+
+	port = drm_dp_mst_topology_get_port_validated(port->mgr, port);
+	if (!port)
+		return;
+
+	edid = drm_get_edid(port->connector, &port->aux.ddc);
+
+	__drm_dp_cec_set_edid(aux, edid);
+
+	drm_dp_mst_topology_put_port(port);
+}
 
 /**
  * drm_dp_cec_register_connector() - register a new connector
@@ -449,7 +479,8 @@ void drm_dp_cec_register_connector(struct drm_dp_aux *aux, const char *name,
 	aux->cec.is_mst = is_mst;
 	INIT_DELAYED_WORK(&aux->cec.unregister_work,
 			  drm_dp_cec_unregister_work);
-	INIT_DELAYED_WORK(&aux->cec.mst_poll_work, drm_dp_cec_mst_poll_work);
+	INIT_WORK(&aux->cec.mst_irq_work, drm_dp_cec_mst_irq_work);
+	INIT_WORK(&aux->cec.mst_set_edid_work, drm_dp_cec_mst_set_edid_work);
 }
 EXPORT_SYMBOL(drm_dp_cec_register_connector);
 
@@ -461,7 +492,8 @@ void drm_dp_cec_unregister_connector(struct drm_dp_aux *aux)
 {
 	if (!aux->cec.adap)
 		return;
-	cancel_delayed_work_sync(&aux->cec.mst_poll_work);
+	cancel_work_sync(&aux->cec.mst_irq_work);
+	cancel_work_sync(&aux->cec.mst_set_edid_work);
 	cancel_delayed_work_sync(&aux->cec.unregister_work);
 	cec_unregister_adapter(aux->cec.adap);
 	aux->cec.adap = NULL;

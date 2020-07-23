@@ -1099,7 +1099,8 @@ struct edid;
  * @parent: parent device of the CEC adapter
  * @is_mst: this is an MST branch
  * @unregister_work: unregister the CEC adapter
- * @mst_poll_work: polling for CEC events on an MST branch
+ * @mst_irq_work: IRQ for CEC events on an MST branch
+ * @mst_set_edid_work: set the EDID for an MST branch
  */
 struct drm_dp_aux_cec {
 	struct mutex lock;
@@ -1108,7 +1109,8 @@ struct drm_dp_aux_cec {
 	struct device *parent;
 	bool is_mst;
 	struct delayed_work unregister_work;
-	struct delayed_work mst_poll_work;
+	struct work_struct mst_irq_work;
+	struct work_struct mst_set_edid_work;
 };
 
 /**

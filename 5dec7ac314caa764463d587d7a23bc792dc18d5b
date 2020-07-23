@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7724433b_14ad480d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2020-07-23T16:26:02Z",
+      "side": 1,
+      "message": "This string generated a presubmit error, but I see several patches in the history that change this file and reference it in the subject, which seems appropriate. Is there a trick for avoiding the warning, or do we just ignore it when that makes sense?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "5dec7ac314caa764463d587d7a23bc792dc18d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ec1c53e_37b3920e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

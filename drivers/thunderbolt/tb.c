@@ -535,13 +535,16 @@ static void tb_scan_switch(struct tb_switch *sw)
 {
 	struct tb_port *port;
 
-	pm_runtime_get_sync(&sw->dev);
+	if (sw->rpm)
+		pm_runtime_get_sync(&sw->dev);
 
 	tb_switch_for_each_port(sw, port)
 		tb_scan_port(port);
 
-	pm_runtime_mark_last_busy(&sw->dev);
-	pm_runtime_put_autosuspend(&sw->dev);
+	if (sw->rpm) {
+		pm_runtime_mark_last_busy(&sw->dev);
+		pm_runtime_put_autosuspend(&sw->dev);
+	}
 }
 
 /**
@@ -622,6 +625,9 @@ static void tb_scan_port(struct tb_port *port)
 	 */
 	sw->rpm = sw->generation > 1;
 
+	/* Disable runtime PM support for ES */
+	sw->rpm = !tb_switch_is_tgl_es(sw);
+
 	if (tb_switch_add(sw)) {
 		tb_switch_put(sw);
 		return;
@@ -683,10 +689,14 @@ static void tb_deactivate_and_free_tunnel(struct tb_tunnel *tunnel)
 		 */
 		tb_switch_dealloc_dp_resource(src_port->sw, src_port);
 		/* Now we can allow the domain to runtime suspend again */
-		pm_runtime_mark_last_busy(&dst_port->sw->dev);
-		pm_runtime_put_autosuspend(&dst_port->sw->dev);
-		pm_runtime_mark_last_busy(&src_port->sw->dev);
-		pm_runtime_put_autosuspend(&src_port->sw->dev);
+		if (dst_port->sw->rpm) {
+			pm_runtime_mark_last_busy(&dst_port->sw->dev);
+			pm_runtime_put_autosuspend(&dst_port->sw->dev);
+		}
+		if (src_port->sw->rpm) {
+			pm_runtime_mark_last_busy(&src_port->sw->dev);
+			pm_runtime_put_autosuspend(&src_port->sw->dev);
+		}
 		fallthrough;
 
 	case TB_TUNNEL_USB3:
@@ -881,8 +891,10 @@ static void tb_tunnel_dp(struct tb *tb)
 	 * and keeps the domain from runtime suspending while the DP
 	 * tunnel is active.
 	 */
-	pm_runtime_get_sync(&in->sw->dev);
-	pm_runtime_get_sync(&out->sw->dev);
+	if (in->sw->rpm)
+		pm_runtime_get_sync(&in->sw->dev);
+	if (out->sw->rpm)
+		pm_runtime_get_sync(&out->sw->dev);
 
 	if (tb_switch_alloc_dp_resource(in->sw, in)) {
 		tb_port_dbg(in, "no resource available for DP IN, not tunneling\n");
@@ -926,10 +938,14 @@ err_reclaim:
 err_dealloc_dp:
 	tb_switch_dealloc_dp_resource(in->sw, in);
 err_rpm_put:
-	pm_runtime_mark_last_busy(&out->sw->dev);
-	pm_runtime_put_autosuspend(&out->sw->dev);
-	pm_runtime_mark_last_busy(&in->sw->dev);
-	pm_runtime_put_autosuspend(&in->sw->dev);
+	if (out->sw->rpm) {
+		pm_runtime_mark_last_busy(&out->sw->dev);
+		pm_runtime_put_autosuspend(&out->sw->dev);
+	}
+	if (in->sw->rpm) {
+		pm_runtime_mark_last_busy(&in->sw->dev);
+		pm_runtime_put_autosuspend(&in->sw->dev);
+	}
 }
 
 static void tb_dp_resource_unavailable(struct tb *tb, struct tb_port *port)
@@ -1115,7 +1131,8 @@ static void tb_handle_hotplug(struct work_struct *work)
 	struct tb_port *port;
 
 	/* Bring the domain back from sleep if it was suspended */
-	pm_runtime_get_sync(&tb->dev);
+	if (tb->root_switch->rpm)
+		pm_runtime_get_sync(&tb->dev);
 
 	mutex_lock(&tb->lock);
 	if (!tcm->hotplug_active)
@@ -1141,7 +1158,8 @@ static void tb_handle_hotplug(struct work_struct *work)
 		goto put_sw;
 	}
 
-	pm_runtime_get_sync(&sw->dev);
+	if (sw->rpm)
+		pm_runtime_get_sync(&sw->dev);
 
 	if (ev->unplug) {
 		tb_retimer_remove_all(port);
@@ -1196,16 +1214,20 @@ static void tb_handle_hotplug(struct work_struct *work)
 		}
 	}
 
-	pm_runtime_mark_last_busy(&sw->dev);
-	pm_runtime_put_autosuspend(&sw->dev);
+	if (sw->rpm) {
+		pm_runtime_mark_last_busy(&sw->dev);
+		pm_runtime_put_autosuspend(&sw->dev);
+	}
 
 put_sw:
 	tb_switch_put(sw);
 out:
 	mutex_unlock(&tb->lock);
 
-	pm_runtime_mark_last_busy(&tb->dev);
-	pm_runtime_put_autosuspend(&tb->dev);
+	if (tb->root_switch->rpm) {
+		pm_runtime_mark_last_busy(&tb->dev);
+		pm_runtime_put_autosuspend(&tb->dev);
+	}
 
 	kfree(ev);
 }
@@ -1296,6 +1318,9 @@ static int tb_start(struct tb *tb)
 	tb->root_switch->no_nvm_upgrade = true;
 	/* All USB4 routers support runtime PM */
 	tb->root_switch->rpm = tb_switch_is_usb4(tb->root_switch);
+
+	/* Disable runtime PM support for ES */
+	tb->root_switch->rpm = !tb_switch_is_tgl_es(tb->root_switch);
 
 	ret = tb_switch_configure(tb->root_switch);
 	if (ret) {
@@ -1441,6 +1466,9 @@ static int tb_runtime_suspend(struct tb *tb)
 {
 	struct tb_cm *tcm = tb_priv(tb);
 
+	if (!tb->root_switch->rpm)
+		return 0;
+
 	mutex_lock(&tb->lock);
 	tb_switch_suspend(tb->root_switch, true);
 	tcm->hotplug_active = false;
@@ -1454,6 +1482,9 @@ static void tb_remove_work(struct work_struct *work)
 	struct tb_cm *tcm = container_of(work, struct tb_cm, remove_work.work);
 	struct tb *tb = tcm_to_tb(tcm);
 
+	if (!tb->root_switch->rpm)
+		return;
+
 	mutex_lock(&tb->lock);
 	if (tb->root_switch) {
 		tb_free_unplugged_children(tb->root_switch);
@@ -1466,6 +1497,9 @@ static int tb_runtime_resume(struct tb *tb)
 {
 	struct tb_cm *tcm = tb_priv(tb);
 	struct tb_tunnel *tunnel, *n;
+
+	if (!tb->root_switch->rpm)
+		return 0;
 
 	mutex_lock(&tb->lock);
 	tb_switch_resume(tb->root_switch);

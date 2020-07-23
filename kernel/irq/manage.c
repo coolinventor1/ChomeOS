@@ -19,6 +19,7 @@
 #include <linux/sched/rt.h>
 #include <linux/sched/task.h>
 #include <uapi/linux/sched/types.h>
+#include <linux/suspend.h>
 #include <linux/task_work.h>
 
 #include "internals.h"
@@ -709,8 +710,16 @@ int irq_set_irq_wake(unsigned int irq, unsigned int on)
 			ret = set_irq_wake_real(irq, on);
 			if (ret)
 				desc->wake_depth = 0;
-			else
+			else {
 				irqd_set(&desc->irq_data, IRQD_WAKEUP_STATE);
+
+				/*
+				 * If there's a pending interrupt we should act on
+				 * it right away now that we know it should wake us.
+				 */
+				if (desc->istate & IRQS_PENDING)
+					pm_system_irq_wakeup(irq_desc_get_irq(desc));
+			}
 		}
 	} else {
 		if (desc->wake_depth == 0) {

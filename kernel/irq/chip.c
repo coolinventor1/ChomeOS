@@ -14,6 +14,7 @@
 #include <linux/interrupt.h>
 #include <linux/kernel_stat.h>
 #include <linux/irqdomain.h>
+#include <linux/suspend.h>
 
 #include <trace/events/irq.h>
 
@@ -502,6 +503,13 @@ static bool irq_check_poll(struct irq_desc *desc)
 static bool irq_may_run(struct irq_desc *desc)
 {
 	unsigned int mask = IRQD_IRQ_INPROGRESS | IRQD_WAKEUP_ARMED;
+
+	/*
+	 * Any time we see an interrupt (even if it's masked) that's
+	 * a wakeup interrupt then the system should wake.
+	 */
+	if (irqd_has_set(&desc->irq_data, IRQD_WAKEUP_STATE))
+		pm_system_irq_wakeup(irq_desc_get_irq(desc));
 
 	/*
 	 * If the interrupt is not in progress and is not an armed

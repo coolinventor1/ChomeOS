@@ -1987,10 +1987,20 @@ int gsi_init(struct gsi *gsi, struct platform_device *pdev, bool prefetch,
 	}
 	gsi->irq = irq;
 
+/* With fixes for waking properly I find that GSI is constantly trying to
+ * wake the device up.  Hack this out.
+ *
+ * NOTE also that this should probably have been device_init_wakeup().
+ * That would have created a sysfs file that could have been used to
+ * (from userspace) choose whether or not to honor wakeups from this
+ * device.
+ */
+#if 0
 	ret = enable_irq_wake(gsi->irq);
 	if (ret)
 		dev_warn(dev, "error %d enabling gsi wake irq\n", ret);
 	gsi->irq_wake_enabled = !ret;
+#endif
 
 	/* Get GSI memory range and map it */
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "gsi");

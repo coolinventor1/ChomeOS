@@ -16,6 +16,41 @@
       "revId": "72389599615261d11964ec9ab21175f116f1932d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94cb2646_64fda569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000821
+      },
+      "writtenOn": "2020-07-23T15:07:49Z",
+      "side": 1,
+      "message": "The original order is:\n1. board-2-[country].bin\n2. board-2.bin\n3. board.bin\n\nWe want to load board data file according to board_data so I suggest we add 2 in front of the original order.\n\nThe new order would be:\n\n1. [board_data]-board-2-[country].bin\n2. [board_data]-board-2.bin\n3. board-2-[country].bin\n4. board-2.bin\n5. board.bin",
+      "parentUuid": "19d62129_1327dbac",
+      "revId": "72389599615261d11964ec9ab21175f116f1932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad608c9e_86c28d32",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1000821
+      },
+      "writtenOn": "2020-07-23T15:07:49Z",
+      "side": 1,
+      "message": "A case is missed:\nret \u003d ath10k_try_load_board(ar, boardname, NULL, country_str);",
+      "revId": "72389599615261d11964ec9ab21175f116f1932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

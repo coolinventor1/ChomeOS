@@ -18,6 +18,7 @@
 #include <linux/module.h>
 #include <linux/pm.h>
 #include <linux/regmap.h>
+#include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 
 #include <linux/iio/buffer.h>
@@ -118,6 +119,7 @@ struct sx9310_data {
 	struct i2c_client *client;
 	struct iio_trigger *trig;
 	struct regmap *regmap;
+	struct regulator *supply;
 	/*
 	 * Last reading of the proximity status for each channel.
 	 * We only send an event to user space when this changes.
@@ -888,19 +890,27 @@ static int sx9310_probe(struct i2c_client *client)
 	mutex_init(&data->mutex);
 	init_completion(&data->completion);
 
+	data->supply = devm_regulator_get(dev, "power");
+	if (IS_ERR(data->supply))
+		return PTR_ERR(data->supply);
+
 	data->regmap = devm_regmap_init_i2c(client, &sx9310_regmap_config);
 	if (IS_ERR(data->regmap))
 		return PTR_ERR(data->regmap);
 
+	ret = regulator_enable(data->supply);
+	if (ret)
+		return ret;
+
 	ret = regmap_read(data->regmap, SX9310_REG_WHOAMI, &data->whoami);
 	if (ret) {
 		dev_err(dev, "error in reading WHOAMI register: %d", ret);
-		return ret;
+		goto err;
 	}
 
 	ret = sx9310_set_indio_dev_name(dev, indio_dev, data->whoami);
 	if (ret)
-		return ret;
+		goto err;
 
 	ACPI_COMPANION_SET(&indio_dev->dev, ACPI_COMPANION(dev));
 	indio_dev->dev.parent = dev;
@@ -912,7 +922,7 @@ static int sx9310_probe(struct i2c_client *client)
 
 	ret = sx9310_init_device(indio_dev);
 	if (ret)
-		return ret;
+		goto err;
 
 	if (client->irq) {
 		ret = devm_request_threaded_irq(dev, client->irq,
@@ -921,13 +931,15 @@ static int sx9310_probe(struct i2c_client *client)
 						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
 						"sx9310_event", indio_dev);
 		if (ret)
-			return ret;
+			goto err;
 
 		data->trig = devm_iio_trigger_alloc(dev, "%s-dev%d",
 						    indio_dev->name,
 						    indio_dev->id);
-		if (!data->trig)
-			return -ENOMEM;
+		if (!data->trig) {
+			ret = -ENOMEM;
+			goto err;
+		}
 
 		data->trig->dev.parent = dev;
 		data->trig->ops = &sx9310_trigger_ops;
@@ -935,7 +947,7 @@ static int sx9310_probe(struct i2c_client *client)
 
 		ret = devm_iio_trigger_register(dev, data->trig);
 		if (ret)
-			return ret;
+			goto err;
 	}
 
 	ret = devm_iio_triggered_buffer_setup(dev, indio_dev,
@@ -943,9 +955,12 @@ static int sx9310_probe(struct i2c_client *client)
 					      sx9310_trigger_handler,
 					      &sx9310_buffer_setup_ops);
 	if (ret)
-		return ret;
+		goto err;
 
 	return devm_iio_device_register(dev, indio_dev);
+err:
+	regulator_disable(data->supply);
+	return ret;
 }
 
 static int __maybe_unused sx9310_suspend(struct device *dev)
@@ -972,6 +987,9 @@ static int __maybe_unused sx9310_suspend(struct device *dev)
 
 out:
 	mutex_unlock(&data->mutex);
+
+	regulator_disable(data->supply);
+
 	return ret;
 }
 
@@ -980,6 +998,10 @@ static int __maybe_unused sx9310_resume(struct device *dev)
 	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
 	struct sx9310_data *data = iio_priv(indio_dev);
 	int ret;
+
+	ret = regulator_enable(data->supply);
+	if (ret)
+		return ret;
 
 	mutex_lock(&data->mutex);
 	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 1);

@@ -792,7 +792,7 @@ static void msm_gpio_irq_clear_unmask(struct irq_data *d, bool status_clear)
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 }
 
-static void msm_gpio_irq_enable(struct irq_data *d)
+static unsigned int msm_gpio_irq_startup(struct irq_data *d)
 {
 	/*
 	 * Clear the interrupt that may be pending before we enable
@@ -809,6 +809,8 @@ static void msm_gpio_irq_enable(struct irq_data *d)
 	}
 
 	msm_gpio_irq_clear_unmask(d, true);
+
+	return 0;
 }
 
 static void msm_gpio_irq_unmask(struct irq_data *d)
@@ -1178,7 +1180,7 @@ static int msm_gpio_init(struct msm_pinctrl *pctrl)
 		chip->init_valid_mask = msm_gpio_init_valid_mask;
 
 	pctrl->irq_chip.name = "msmgpio";
-	pctrl->irq_chip.irq_enable = msm_gpio_irq_enable;
+	pctrl->irq_chip.irq_startup = msm_gpio_irq_startup;
 	pctrl->irq_chip.irq_mask = msm_gpio_irq_mask;
 	pctrl->irq_chip.irq_unmask = msm_gpio_irq_unmask;
 	pctrl->irq_chip.irq_ack = msm_gpio_irq_ack;

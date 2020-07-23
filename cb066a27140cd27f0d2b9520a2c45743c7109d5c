@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9cdb62b_8250fbbd",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3271,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-23T17:56:38Z",
+      "side": 1,
+      "message": "Just do the warn, not the continue, or fix this so it does mutex_unlock and list_del in the affirmative case",
+      "range": {
+        "startLine": 3271,
+        "startChar": 0,
+        "endLine": 3271,
+        "endChar": 54
+      },
+      "revId": "cb066a27140cd27f0d2b9520a2c45743c7109d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

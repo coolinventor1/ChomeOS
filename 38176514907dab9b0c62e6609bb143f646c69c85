@@ -52,6 +52,24 @@
       "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ad298a_7349b626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-23T19:57:16Z",
+      "side": 1,
+      "message": "It may actually be marginally better to do a revert / re-pick UPSTREAM.  When we have FROMGIT or UPSTREAM then the linux patches robot is better at finding additional fixes.  ;-)",
+      "parentUuid": "7abe7268_cce084e6",
+      "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

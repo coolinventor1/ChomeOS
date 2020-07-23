@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ec1c53e_37b3920e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2020-07-23T16:23:21Z",
+      "side": 1,
+      "message": "This is my first time writing a kernel patch, so in addition to code review, I seek process guidance.\n\nThis supersedes CL:2313758 and is motivated by CL:2304263.",
+      "revId": "5dec7ac314caa764463d587d7a23bc792dc18d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

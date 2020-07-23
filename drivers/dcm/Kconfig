@@ -1,0 +1,5 @@
+config DCM_MT8192
+	bool " DCM MT8192"
+	default n
+	---help---
+	  This kernel config can be used to enable DCM.

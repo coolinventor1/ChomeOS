@@ -16,6 +16,24 @@
       "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8606662_b25acef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-23T18:57:45Z",
+      "side": 1,
+      "message": "Sure I can do that. It looks like whatever we have FROMLIST is v8 of the patch and there is a v10 that was picked back into chromeos-5.4. I suppose that ship has sailed though and anything can be brought back in fromlist or fromgit upstream. I\u0027ll send out a pile of changes to the list now.\n\nDaniel does that sound alright?",
+      "parentUuid": "4b2982ee_461406f1",
+      "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ccdbec5_cfd12b45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2020-07-23T16:26:24Z",
+      "side": 1,
+      "message": "Dominik, can you please take a look? I don\u0027t feel familiar enough with this to +2",
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

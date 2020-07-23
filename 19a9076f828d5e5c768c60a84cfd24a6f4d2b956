@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c87e480f_bea2e2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-23T17:17:54Z",
+      "side": 1,
+      "message": "Carry over CR+2 from chromeos-5.4.",
+      "revId": "19a9076f828d5e5c768c60a84cfd24a6f4d2b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

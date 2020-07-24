@@ -16,6 +16,24 @@
       "revId": "d031282ff6535e7cd9e5d36c8c65b954be16b9c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77789cab_924838cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-24T14:31:53Z",
+      "side": 1,
+      "message": "There is no hurry since I\u0027m not aware of anyone using this code in 4.19 (all Qualcomm development that I\u0027m aware of moved from here to 5.4 tree).  I\u0027d abandon and just let it come in through stable.",
+      "parentUuid": "ef68102c_69b6255b",
+      "revId": "d031282ff6535e7cd9e5d36c8c65b954be16b9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

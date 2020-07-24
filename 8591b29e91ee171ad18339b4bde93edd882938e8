@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13757d4_8f370dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-24T00:45:16Z",
+      "side": 1,
+      "message": "Hi Daniel, Please feel free to V+1 and CQ+2 these when you are ready.",
+      "revId": "8591b29e91ee171ad18339b4bde93edd882938e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

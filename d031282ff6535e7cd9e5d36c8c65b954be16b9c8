@@ -34,6 +34,24 @@
       "revId": "d031282ff6535e7cd9e5d36c8c65b954be16b9c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f8705c7_a263b4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-24T14:51:53Z",
+      "side": 1,
+      "message": "Thanks for having a look.\nI don\u0027t apply patches like this directly unless it is a critical fix. Usually I wait for a couple of weeks and then request for the patch(es) to be applied to affected stable releases if it wasn\u0027t already applied. I use such CLs only for CQ+1 testing if I think there is an even remote chance that it may affect one of our images. I abandon the CLs once the patches show up in a stable release candidate.",
+      "parentUuid": "77789cab_924838cb",
+      "revId": "d031282ff6535e7cd9e5d36c8c65b954be16b9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ddbc4f06_6b6cfed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-24T22:12:04Z",
+      "side": 1,
+      "message": "Looking at the public overlays, I see two entries for the chromiumos-x86_64 splitconfig:\n- overlay-lakitu\n- overlay-amd64-generic\n\nLakitu is definitely Intel, but amd64-generic can consist of non-Intel devices as well, like AMD, no?\n\nIf amd64-generic is only used for Intel devices, then I think it\u0027d be fine adding it. But is that the case?",
+      "parentUuid": "bd6aac08_52c9d98b",
+      "revId": "2ada5b9f849cbd5299f3c1b3df3ebc3361e1eee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecaa159a_8842259e",
         "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 1

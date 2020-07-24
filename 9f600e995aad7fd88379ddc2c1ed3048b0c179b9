@@ -16,6 +16,24 @@
       "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e74b2a60_e3270308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-24T23:46:19Z",
+      "side": 1,
+      "message": "\u003e before reviewing this - two questions:\n\u003e \n\u003e 1. why not upstream this?\n\nBecause upstream nack\u0027ed this already. There was a lot of bike shedding and disagreements over the end goal. Please go through the links mentioned in the commit log. Upstream is predominantly not in agreement for the need to have an allowlist of drivers for external devices (\"If a driver is good enough to be trusted for internal devices, it should be good enough for external devices. If not, find the problem and fix it\").\n\n\u003e 2. is this planned to go to other kernels as well?\n\nDo you mean before 5.4 kernels? No, this is needed only for platforms that need USB4 security. For future, yes, we may have to carry this, unless we come up with a more agreeable strategy.",
+      "parentUuid": "3feaac41_cd0ce578",
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

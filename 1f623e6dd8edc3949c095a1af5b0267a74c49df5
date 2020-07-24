@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02d81fa5_e1a50dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-24T19:36:25Z",
+      "side": 1,
+      "message": "Something I noticed while porting/testing the patch to 4.14\n",
+      "revId": "1f623e6dd8edc3949c095a1af5b0267a74c49df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

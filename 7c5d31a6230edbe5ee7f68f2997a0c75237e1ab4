@@ -16,6 +16,46 @@
       "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba875b49_af1d04be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2020-07-24T06:47:26Z",
+      "side": 1,
+      "message": "I think it needs one extra reference where I indicated.",
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cd6f278_cf5b4087",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2020-07-24T06:47:26Z",
+      "side": 1,
+      "message": "Don\u0027t we need to increase refcnt on pt here as well? When the fence is created it has refcnt\u003d1 so when we dup it here we need to add a reference?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 15
+      },
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

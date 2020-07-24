@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1a288cc_b1544215",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2020-07-24T21:17:18Z",
+      "side": 1,
+      "message": "Was the warning that you need a CHROMIUM tag?  If so, yea, you do need that.  😊\nIf this is a real issue with upstream checkpatch (which lives with the kernel upstream as well), can you please fix it there instead, and pull this in as UPSTREAM or FROMLIST?",
+      "parentUuid": "7724433b_14ad480d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "5dec7ac314caa764463d587d7a23bc792dc18d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ec1c53e_37b3920e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

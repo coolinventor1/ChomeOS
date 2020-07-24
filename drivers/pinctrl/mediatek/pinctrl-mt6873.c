@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (C) 2019 MediaTek Inc.
- * Author: Andy Teng <andy.teng@mediatek.com>
+ * Author: Zhiyong Tao <zhiyong.tao@mediatek.com>
  *
  */
 
+#include <linux/module.h>
 #include "pinctrl-mtk-mt6873.h"
 #include "pinctrl-paris.h"
 
 /* MT6873 have multiple bases to program pin configuration listed as the below:
- * gpio:0x10005000,     iocfg_rm:0x11C20000, iocfg_bm:0x11D10000,
+ * iocfg0:0x10005000, iocfg_rm:0x11C20000, iocfg_bm:0x11D10000,
  * iocfg_bl:0x11D30000, iocfg_br:0x11D40000, iocfg_lm:0x11E20000,
  * iocfg_lb:0x11E70000, iocfg_rt:0x11EA0000, iocfg_lt:0x11F20000,
  * iocfg_tl:0x11F30000
@@ -1151,10 +1152,24 @@ static const struct mtk_pin_field_calc mt6873_pin_pupd_range[] = {
 	PIN_FIELD_BASE(54, 54, 1, 0x0060, 0x10, 2, 1),
 	PIN_FIELD_BASE(55, 55, 1, 0x0060, 0x10, 4, 1),
 	PIN_FIELD_BASE(56, 56, 1, 0x0060, 0x10, 3, 1),
+	PIN_FIELD_BASE(118, 118, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(119, 119, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(120, 120, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(121, 121, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(122, 122, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(123, 123, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(124, 124, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(125, 125, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(139, 139, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(140, 140, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(141, 141, 4, 0x00e0, 0x10, 31, 1),
+	PIN_FIELD_BASE(142, 142, 4, 0x00e0, 0x10, 31, 1),
 	PIN_FIELD_BASE(152, 152, 7, 0x0090, 0x10, 3, 1),
 	PIN_FIELD_BASE(153, 153, 7, 0x0090, 0x10, 2, 1),
 	PIN_FIELD_BASE(154, 154, 7, 0x0090, 0x10, 0, 1),
 	PIN_FIELD_BASE(155, 155, 7, 0x0090, 0x10, 1, 1),
+	PIN_FIELD_BASE(160, 160, 7, 0x00f0, 0x10, 31, 1),
+	PIN_FIELD_BASE(161, 161, 7, 0x00f0, 0x10, 31, 1),
 	PIN_FIELD_BASE(183, 183, 9, 0x0030, 0x10, 1, 1),
 	PIN_FIELD_BASE(184, 184, 9, 0x0030, 0x10, 2, 1),
 	PIN_FIELD_BASE(185, 185, 9, 0x0030, 0x10, 4, 1),
@@ -1167,6 +1182,12 @@ static const struct mtk_pin_field_calc mt6873_pin_pupd_range[] = {
 	PIN_FIELD_BASE(192, 192, 9, 0x0030, 0x10, 0, 1),
 	PIN_FIELD_BASE(193, 193, 9, 0x0030, 0x10, 5, 1),
 	PIN_FIELD_BASE(194, 194, 9, 0x0030, 0x10, 11, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0070, 0x10, 31, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0070, 0x10, 31, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0070, 0x10, 31, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0070, 0x10, 31, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0070, 0x10, 31, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0070, 0x10, 31, 1),
 };
 
 static const struct mtk_pin_field_calc mt6873_pin_r0_range[] = {
@@ -1218,12 +1239,12 @@ static const struct mtk_pin_field_calc mt6873_pin_r0_range[] = {
 	PIN_FIELD_BASE(192, 192, 9, 0x0040, 0x10, 0, 1),
 	PIN_FIELD_BASE(193, 193, 9, 0x0040, 0x10, 5, 1),
 	PIN_FIELD_BASE(194, 194, 9, 0x0040, 0x10, 11, 1),
-	PIN_FIELD_BASE(200, 200, 8, 0x0030, 0x70, 2, 1),
-	PIN_FIELD_BASE(201, 201, 8, 0x0030, 0x70, 6, 1),
-	PIN_FIELD_BASE(202, 202, 5, 0x0030, 0x70, 0, 1),
-	PIN_FIELD_BASE(203, 203, 5, 0x0030, 0x70, 2, 1),
-	PIN_FIELD_BASE(204, 204, 8, 0x0020, 0x70, 0, 1),
-	PIN_FIELD_BASE(205, 205, 8, 0x0020, 0x70, 4, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0070, 0x10, 2, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0070, 0x10, 6, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0070, 0x10, 0, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0070, 0x10, 2, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0070, 0x10, 0, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0070, 0x10, 4, 1),
 };
 
 static const struct mtk_pin_field_calc mt6873_pin_r1_range[] = {
@@ -1275,63 +1296,81 @@ static const struct mtk_pin_field_calc mt6873_pin_r1_range[] = {
 	PIN_FIELD_BASE(192, 192, 9, 0x0050, 0x10, 0, 1),
 	PIN_FIELD_BASE(193, 193, 9, 0x0050, 0x10, 5, 1),
 	PIN_FIELD_BASE(194, 194, 9, 0x0050, 0x10, 11, 1),
-	PIN_FIELD_BASE(200, 200, 8, 0x0030, 0x70, 3, 1),
-	PIN_FIELD_BASE(201, 201, 8, 0x0030, 0x70, 7, 1),
-	PIN_FIELD_BASE(202, 202, 5, 0x0030, 0x70, 1, 1),
-	PIN_FIELD_BASE(203, 203, 5, 0x0030, 0x70, 3, 1),
-	PIN_FIELD_BASE(204, 204, 8, 0x0020, 0x70, 1, 1),
-	PIN_FIELD_BASE(205, 205, 8, 0x0020, 0x70, 5, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0070, 0x10, 3, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0070, 0x10, 7, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0070, 0x10, 1, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0070, 0x10, 3, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0070, 0x10, 1, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0070, 0x10, 5, 1),
 };
 
-static const struct mtk_pin_field_calc mt6873_pin_eh_range[] = {
-	PIN_FIELD_BASE(89, 89, 2, 0x0040, 0x10, 0, 5),
-	PIN_FIELD_BASE(90, 90, 2, 0x0040, 0x10, 5, 5),
-	PIN_FIELD_BASE(118, 118, 4, 0x0040, 0x10, 0, 3),
-	PIN_FIELD_BASE(119, 119, 4, 0x0040, 0x10, 18, 3),
-	PIN_FIELD_BASE(120, 120, 4, 0x0040, 0x10, 15, 3),
-	PIN_FIELD_BASE(121, 121, 4, 0x0050, 0x10, 3, 3),
-	PIN_FIELD_BASE(122, 122, 4, 0x0040, 0x10, 12, 3),
-	PIN_FIELD_BASE(123, 123, 4, 0x0050, 0x10, 0, 3),
-	PIN_FIELD_BASE(124, 124, 4, 0x0040, 0x10, 9, 3),
-	PIN_FIELD_BASE(125, 125, 4, 0x0040, 0x10, 27, 3),
-	PIN_FIELD_BASE(139, 139, 4, 0x0040, 0x10, 6, 3),
-	PIN_FIELD_BASE(140, 140, 4, 0x0040, 0x10, 24, 3),
-	PIN_FIELD_BASE(141, 141, 4, 0x0040, 0x10, 3, 3),
-	PIN_FIELD_BASE(142, 142, 4, 0x0040, 0x10, 21, 3),
-	PIN_FIELD_BASE(160, 160, 7, 0x0030, 0x10, 0, 3),
-	PIN_FIELD_BASE(161, 161, 7, 0x0030, 0x10, 3, 3),
-	PIN_FIELD_BASE(200, 200, 8, 0x0010, 0x10, 3, 3),
-	PIN_FIELD_BASE(201, 201, 8, 0x0010, 0x10, 9, 3),
-	PIN_FIELD_BASE(202, 202, 5, 0x0020, 0x10, 0, 3),
-	PIN_FIELD_BASE(203, 203, 5, 0x0020, 0x10, 3, 3),
-	PIN_FIELD_BASE(204, 204, 8, 0x0010, 0x10, 0, 3),
-	PIN_FIELD_BASE(205, 205, 8, 0x0010, 0x10, 6, 3),
+static const struct mtk_pin_field_calc mt6873_pin_e1e0en_range[] = {
+	PIN_FIELD_BASE(118, 118, 4, 0x0040, 0x10, 2, 1),
+	PIN_FIELD_BASE(119, 119, 4, 0x0040, 0x10, 20, 1),
+	PIN_FIELD_BASE(120, 120, 4, 0x0040, 0x10, 17, 1),
+	PIN_FIELD_BASE(121, 121, 4, 0x0050, 0x10, 5, 1),
+	PIN_FIELD_BASE(122, 122, 4, 0x0040, 0x10, 14, 1),
+	PIN_FIELD_BASE(123, 123, 4, 0x0050, 0x10, 2, 1),
+	PIN_FIELD_BASE(124, 124, 4, 0x0040, 0x10, 11, 1),
+	PIN_FIELD_BASE(125, 125, 4, 0x0040, 0x10, 29, 1),
+	PIN_FIELD_BASE(139, 139, 4, 0x0040, 0x10, 8, 1),
+	PIN_FIELD_BASE(140, 140, 4, 0x0040, 0x10, 26, 1),
+	PIN_FIELD_BASE(141, 141, 4, 0x0040, 0x10, 5, 1),
+	PIN_FIELD_BASE(142, 142, 4, 0x0040, 0x10, 23, 1),
+	PIN_FIELD_BASE(160, 160, 7, 0x0030, 0x10, 2, 1),
+	PIN_FIELD_BASE(161, 161, 7, 0x0030, 0x10, 5, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0010, 0x10, 5, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0010, 0x10, 11, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0020, 0x10, 2, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0020, 0x10, 5, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0010, 0x10, 2, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0010, 0x10, 8, 1),
 };
 
-static const struct mtk_eh_pin_pinmux mt6873_eh_pin_pinmux_list[] = {
-	/* pin number, pinmux number */
-	{89, 2},
-	{90, 2},
-	{118, 1},
-	{119, 1},
-	{120, 1},
-	{121, 1},
-	{122, 1},
-	{123, 1},
-	{124, 1},
-	{125, 1},
-	{139, 1},
-	{140, 1},
-	{141, 1},
-	{142, 1},
-	{160, 1},
-	{161, 1},
-	{200, 1},
-	{201, 1},
-	{202, 1},
-	{203, 1},
-	{204, 1},
-	{205, 1},
+static const struct mtk_pin_field_calc mt6873_pin_e0_range[] = {
+	PIN_FIELD_BASE(118, 118, 4, 0x0040, 0x10, 0, 1),
+	PIN_FIELD_BASE(119, 119, 4, 0x0040, 0x10, 18, 1),
+	PIN_FIELD_BASE(120, 120, 4, 0x0040, 0x10, 15, 1),
+	PIN_FIELD_BASE(121, 121, 4, 0x0050, 0x10, 3, 1),
+	PIN_FIELD_BASE(122, 122, 4, 0x0040, 0x10, 12, 1),
+	PIN_FIELD_BASE(123, 123, 4, 0x0050, 0x10, 0, 1),
+	PIN_FIELD_BASE(124, 124, 4, 0x0040, 0x10, 9, 1),
+	PIN_FIELD_BASE(125, 125, 4, 0x0040, 0x10, 27, 1),
+	PIN_FIELD_BASE(139, 139, 4, 0x0040, 0x10, 6, 1),
+	PIN_FIELD_BASE(140, 140, 4, 0x0040, 0x10, 24, 1),
+	PIN_FIELD_BASE(141, 141, 4, 0x0040, 0x10, 3, 1),
+	PIN_FIELD_BASE(142, 142, 4, 0x0040, 0x10, 21, 1),
+	PIN_FIELD_BASE(160, 160, 7, 0x0030, 0x10, 0, 1),
+	PIN_FIELD_BASE(161, 161, 7, 0x0030, 0x10, 3, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0010, 0x10, 3, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0010, 0x10, 9, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0020, 0x10, 0, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0020, 0x10, 3, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0010, 0x10, 0, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0010, 0x10, 6, 1),
+};
+
+static const struct mtk_pin_field_calc mt6873_pin_e1_range[] = {
+	PIN_FIELD_BASE(118, 118, 4, 0x0040, 0x10, 1, 1),
+	PIN_FIELD_BASE(119, 119, 4, 0x0040, 0x10, 19, 1),
+	PIN_FIELD_BASE(120, 120, 4, 0x0040, 0x10, 16, 1),
+	PIN_FIELD_BASE(121, 121, 4, 0x0050, 0x10, 4, 1),
+	PIN_FIELD_BASE(122, 122, 4, 0x0040, 0x10, 13, 1),
+	PIN_FIELD_BASE(123, 123, 4, 0x0050, 0x10, 1, 1),
+	PIN_FIELD_BASE(124, 124, 4, 0x0040, 0x10, 10, 1),
+	PIN_FIELD_BASE(125, 125, 4, 0x0040, 0x10, 28, 1),
+	PIN_FIELD_BASE(139, 139, 4, 0x0040, 0x10, 7, 1),
+	PIN_FIELD_BASE(140, 140, 4, 0x0040, 0x10, 25, 1),
+	PIN_FIELD_BASE(141, 141, 4, 0x0040, 0x10, 4, 1),
+	PIN_FIELD_BASE(142, 142, 4, 0x0040, 0x10, 22, 1),
+	PIN_FIELD_BASE(160, 160, 7, 0x0030, 0x10, 1, 1),
+	PIN_FIELD_BASE(161, 161, 7, 0x0030, 0x10, 4, 1),
+	PIN_FIELD_BASE(200, 200, 8, 0x0010, 0x10, 4, 1),
+	PIN_FIELD_BASE(201, 201, 8, 0x0010, 0x10, 10, 1),
+	PIN_FIELD_BASE(202, 202, 5, 0x0020, 0x10, 1, 1),
+	PIN_FIELD_BASE(203, 203, 5, 0x0020, 0x10, 4, 1),
+	PIN_FIELD_BASE(204, 204, 8, 0x0010, 0x10, 1, 1),
+	PIN_FIELD_BASE(205, 205, 8, 0x0010, 0x10, 7, 1),
 };
 
 static const char * const mt6873_pinctrl_register_base_names[] = {
@@ -1345,7 +1384,6 @@ static const struct mtk_eint_hw mt6873_eint_hw = {
 	.ap_num    = 224,
 	.db_cnt    = 32,
 };
-
 
 static const struct mtk_pin_reg_calc mt6873_reg_cals[PINCTRL_PIN_REG_MAX] = {
 	[PINCTRL_PIN_REG_MODE] = MTK_RANGE(mt6873_pin_mode_range),
@@ -1361,7 +1399,9 @@ static const struct mtk_pin_reg_calc mt6873_reg_cals[PINCTRL_PIN_REG_MAX] = {
 	[PINCTRL_PIN_REG_PUPD] = MTK_RANGE(mt6873_pin_pupd_range),
 	[PINCTRL_PIN_REG_R0] = MTK_RANGE(mt6873_pin_r0_range),
 	[PINCTRL_PIN_REG_R1] = MTK_RANGE(mt6873_pin_r1_range),
-	[PINCTRL_PIN_REG_DRV_EH] = MTK_RANGE(mt6873_pin_eh_range),
+	[PINCTRL_PIN_REG_DRV_EN] = MTK_RANGE(mt6873_pin_e1e0en_range),
+	[PINCTRL_PIN_REG_DRV_E0] = MTK_RANGE(mt6873_pin_e0_range),
+	[PINCTRL_PIN_REG_DRV_E1] = MTK_RANGE(mt6873_pin_e1_range),
 };
 
 static const struct mtk_pin_soc mt6873_data = {
@@ -1374,17 +1414,14 @@ static const struct mtk_pin_soc mt6873_data = {
 	.eint_hw = &mt6873_eint_hw,
 	.nfuncs = 8,
 	.gpio_m = 0,
-	.race_free_access = true,
-	.eh_pin_pinmux = mt6873_eh_pin_pinmux_list,
-	.neh_pins = ARRAY_SIZE(mt6873_eh_pin_pinmux_list),
-	.bias_disable_set = mtk_pinconf_bias_disable_set,
-	.bias_disable_get = mtk_pinconf_bias_disable_get,
-	.bias_set = mtk_pinconf_bias_set,
-	.bias_get = mtk_pinconf_bias_get,
-	.drive_set = mtk_pinconf_drive_set_direct_val,
-	.drive_get = mtk_pinconf_drive_get_direct_val,
+	.bias_set_combo = mtk_pinconf_bias_set_combo,
+	.bias_get_combo = mtk_pinconf_bias_get_combo,
+	.drive_set = mtk_pinconf_drive_set_raw,
+	.drive_get = mtk_pinconf_drive_get_raw,
 	.adv_pull_get = mtk_pinconf_adv_pull_get,
 	.adv_pull_set = mtk_pinconf_adv_pull_set,
+	.adv_drive_get = mtk_pinconf_adv_drive_get,
+	.adv_drive_set = mtk_pinconf_adv_drive_set,
 };
 
 static const struct of_device_id mt6873_pinctrl_of_match[] = {
@@ -1411,3 +1448,6 @@ static int __init mt6873_pinctrl_init(void)
 	return platform_driver_register(&mt6873_pinctrl_driver);
 }
 arch_initcall(mt6873_pinctrl_init);
+
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("MediaTek MT6873 Pinctrl Driver");

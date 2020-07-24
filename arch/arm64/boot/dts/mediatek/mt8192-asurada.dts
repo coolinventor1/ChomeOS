@@ -572,6 +572,7 @@
 			pinmux = <PINMUX_GPIO204__FUNC_SCL0>,
 				 <PINMUX_GPIO205__FUNC_SDA0>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <0>;
 		};
 	};
 
@@ -580,6 +581,7 @@
 			pinmux = <PINMUX_GPIO118__FUNC_SCL1>,
 				 <PINMUX_GPIO119__FUNC_SDA1>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <1>;
 		};
 	};
 
@@ -588,6 +590,7 @@
 			pinmux = <PINMUX_GPIO141__FUNC_SCL2>,
 				 <PINMUX_GPIO142__FUNC_SDA2>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <2>;
 		};
 	};
 
@@ -596,6 +599,7 @@
 			pinmux = <PINMUX_GPIO160__FUNC_SCL3>,
 				 <PINMUX_GPIO161__FUNC_SDA3>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <3>;
 		};
 	};
 
@@ -604,6 +608,7 @@
 			pinmux = <PINMUX_GPIO200__FUNC_SCL6>,
 				 <PINMUX_GPIO201__FUNC_SDA6>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <4>;
 		};
 	};
 
@@ -612,6 +617,7 @@
 			pinmux = <PINMUX_GPIO124__FUNC_SCL7>,
 				 <PINMUX_GPIO125__FUNC_SDA7>;
 			bias-pull-up;
+			mediatek,drive-strength-adv = <5>;
 		};
 	};
 

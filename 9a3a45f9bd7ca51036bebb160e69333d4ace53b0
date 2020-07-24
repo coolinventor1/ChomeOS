@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf8a212_50f7bbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310296
+      },
+      "writtenOn": "2020-07-24T08:05:41Z",
+      "side": 1,
+      "message": "Wow fromupstream.py is really good! Thanks!",
+      "revId": "9a3a45f9bd7ca51036bebb160e69333d4ace53b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

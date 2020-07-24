@@ -51,6 +51,24 @@
       "revId": "2ada5b9f849cbd5299f3c1b3df3ebc3361e1eee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58332ed8_eb82d92d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-24T21:06:15Z",
+      "side": 1,
+      "message": "That\u0027s the thought process I had, where other, non-Intel devices may use another IOMMU config.",
+      "parentUuid": "e68e7cb9_a2bcaf06",
+      "revId": "2ada5b9f849cbd5299f3c1b3df3ebc3361e1eee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

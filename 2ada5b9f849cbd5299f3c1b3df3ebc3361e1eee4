@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f14b137_5af94731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-24T20:49:52Z",
+      "side": 1,
+      "message": "Adding CR-1 until https://review.coreboot.org/c/coreboot/+/43657 is merged in the Chromium gerrit to avoid issues on ES.",
+      "revId": "2ada5b9f849cbd5299f3c1b3df3ebc3361e1eee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

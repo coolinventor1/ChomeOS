@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bd6aac08_52c9d98b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-24T21:49:53Z",
+      "side": 1,
+      "message": "what non-intel? chromiumos-x86_64.flavour.config - this is kind of intel...",
+      "parentUuid": "58332ed8_eb82d92d",
+      "revId": "2ada5b9f849cbd5299f3c1b3df3ebc3361e1eee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecaa159a_8842259e",
         "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 1

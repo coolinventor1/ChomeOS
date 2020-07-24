@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f52e0893_a941df40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-07-24T07:57:02Z",
+      "side": 1,
+      "message": "Can you add a bit more detail here.  In particular. which device suspend order.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "fc63356c1921eb22b2c590a5ca8ff784f159020c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c108b6_61477e8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-07-24T07:57:02Z",
+      "side": 1,
+      "message": "And a bit more detail here why scpsys will fail to suspend (and why it blows up ultimately on resume.",
+      "range": {
+        "startLine": 11,
+        "startChar": 61,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "fc63356c1921eb22b2c590a5ca8ff784f159020c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b487ae3_7bc55879",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

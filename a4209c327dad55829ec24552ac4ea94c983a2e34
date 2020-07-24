@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4637b87_1aff65e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-24T01:20:35Z",
+      "side": 1,
+      "message": "It is a bit weird that this is on master branch.\nWe usually just working on a branch.",
+      "revId": "a4209c327dad55829ec24552ac4ea94c983a2e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

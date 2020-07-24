@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4744bab4_e570a211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2020-07-24T22:14:57Z",
+      "side": 1,
+      "message": "This is the warning: http://cs/chromeos_public/src/repohooks/checkpatch.pl?l\u003d2595\u0026rcl\u003d76942b84a5ded31edbd209c5b4876486c513d559. It seems not to consider the possibility that there could actually be a fix to checkpatch.pl.\n\nI\u0027m assuming that this doesn\u0027t come up in the way checkpatch.pl is used upstream, or somebody else would have fixed it by now. Hopefully they will consider it to be a real issue.",
+      "parentUuid": "f1a288cc_b1544215",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "5dec7ac314caa764463d587d7a23bc792dc18d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec1c53e_37b3920e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

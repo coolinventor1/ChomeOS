@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7234789f_9163a6a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "Voltage",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0e09b0_210626ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "Please also stress-test manual transitions. (run WebGL aquarium, and modify values in devfreq sysfs)\n\n(and/or implement https://b.corp.google.com/issues/156688620 ,-P)",
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc515682_38640448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fd60d18_beeabd7e",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "Head explosion.\n\nThanks for explaining. In a future, happy, world, we\u0027d like to port this code to open-source panfrost. I remember trying to understand this, and getting extremely confused.\n\nCan you file a bug to clean up this code to something easier to understand? (and easier to upstream -- eventually).",
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f05f1f7_c6ec6df8",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "This is making an assumption that voltages[0] is strictly increasing. That\u0027s true on MT8183, with its OPP table, but maybe replace by `\u003e`.",
+      "range": {
+        "startLine": 435,
+        "startChar": 40,
+        "endLine": 435,
+        "endChar": 42
+      },
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c8b6e2_3da42265",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-25T01:26:18Z",
+      "side": 1,
+      "message": "You don\u0027t need the else branch.",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 11
+      },
+      "revId": "baffab3327589e60e89a8bb98c1449e6d9050526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

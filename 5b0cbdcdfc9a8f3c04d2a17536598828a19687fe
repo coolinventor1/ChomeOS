@@ -16,6 +16,24 @@
       "revId": "5b0cbdcdfc9a8f3c04d2a17536598828a19687fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97a6b70_ec8fc37f",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-26T05:48:18Z",
+      "side": 1,
+      "message": "@Srini,\n\nwe are good here. we have resolved about locking at \n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2295381/3/drivers/net/wireless/ath/ath10k/mac.c",
+      "parentUuid": "760022df_b08e0e15",
+      "revId": "5b0cbdcdfc9a8f3c04d2a17536598828a19687fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

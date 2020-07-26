@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d83acc9_056f1150",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5152,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-26T06:58:34Z",
+      "side": 1,
+      "message": "This if check would be removed as well",
+      "range": {
+        "startLine": 5152,
+        "startChar": 45,
+        "endLine": 5152,
+        "endChar": 60
+      },
+      "revId": "5b0cbdcdfc9a8f3c04d2a17536598828a19687fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760022df_b08e0e15",
         "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
         "patchSetId": 3

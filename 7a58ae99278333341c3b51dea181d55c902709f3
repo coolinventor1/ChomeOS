@@ -1317,6 +1317,30 @@
     },
     {
       "key": {
+        "uuid": "f2a05ea9_ec6cc42c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:38:36Z",
+      "side": 1,
+      "message": "Separate functions are much clearer than bunch of gotos that basically act as function calls.",
+      "parentUuid": "688e8cd4_f712cede",
+      "range": {
+        "startLine": 2148,
+        "startChar": 1,
+        "endLine": 2172,
+        "endChar": 2
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24e9c873_b1f289bb",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15

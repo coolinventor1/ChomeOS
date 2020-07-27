@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea330b0_a3e3697b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 101
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-27T06:24:09Z",
+      "side": 1,
+      "message": "Drop CL:2234051 (FROMLIST: arm64: dts: mt6359: add PMIC MT6359 related nodes), CL:2251855 (WIP: arm64: dts: mt6359: add PMIC MT6359P related nodes), pick CL:2317132 (FROMLIST: arm64: dts: mt6359: add PMIC MT6359 related nodes), update CL:2230079 (DO-NOT-SUBMIT: Snapshot of PMIC MT6359 patches), CL:2230082 (DO-NOT-SUBMIT: Snapshot of PMIC MT6315 patches)",
+      "revId": "24dc6bacd32a9f9f84d415e943e7cf1b69a8b023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

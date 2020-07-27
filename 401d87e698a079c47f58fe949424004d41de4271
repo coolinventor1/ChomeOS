@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9dc2c3f_b794fa4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T07:20:39Z",
+      "side": 1,
+      "message": "This will be useful later to allow for per-device swiotlb regions.",
+      "revId": "401d87e698a079c47f58fe949424004d41de4271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b54d79f_e314ef7c",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T07:20:39Z",
+      "side": 1,
+      "message": "You don\u0027t technically need to do that, as io_tlb_mem is in bss, and already zero-ed.",
+      "revId": "401d87e698a079c47f58fe949424004d41de4271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412d1201_8b213b83",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T07:20:39Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 11
+      },
+      "revId": "401d87e698a079c47f58fe949424004d41de4271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d015be_0bbca852",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T07:20:39Z",
+      "side": 1,
+      "message": "Why are you reflowing the line?\n\n(BTW 100-char line length is ok in the kernel, nowadays)",
+      "revId": "401d87e698a079c47f58fe949424004d41de4271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

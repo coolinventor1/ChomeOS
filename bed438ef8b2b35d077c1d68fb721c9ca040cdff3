@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddb91fd0_14311b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 100
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-27T03:04:10Z",
+      "side": 1,
+      "message": "Squash CL:2317139 (FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes) into CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes)",
+      "revId": "bed438ef8b2b35d077c1d68fb721c9ca040cdff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f70e5a5b_679707c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-07-27T05:29:22Z",
+      "side": 1,
+      "message": "This patch has been verified on kernel 4.14 ToT. The A2DP and HFP WBS and NBS tests all passed.",
+      "revId": "b3c1c21d92da84877b94b7ca29600ea33c93cde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

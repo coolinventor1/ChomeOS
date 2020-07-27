@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ffbab16_3020683a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2020-07-27T15:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94cb2646_64fda569",
+      "revId": "72389599615261d11964ec9ab21175f116f1932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad608c9e_86c28d32",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "72389599615261d11964ec9ab21175f116f1932d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2004ec46_ad9d78c3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1000160
+      },
+      "writtenOn": "2020-07-27T15:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad608c9e_86c28d32",
+      "revId": "72389599615261d11964ec9ab21175f116f1932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f85197_aaa90f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-27T14:50:22Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother with this one, but up to you.",
+      "revId": "2d545f1fce4151d51dce5dc7f547dbc36bc947cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

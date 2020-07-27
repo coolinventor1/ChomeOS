@@ -426,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "192213d5_192a7b5a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:50:53Z",
+      "side": 1,
+      "message": "I mean, should we return an error in this case? This currently return the number of bytes that check passed.",
+      "parentUuid": "611ea4f0_4d57bb10",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 10
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45631258_58c36457",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
@@ -517,6 +541,30 @@
       "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83219aea_af1e645b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:50:53Z",
+      "side": 1,
+      "message": "I mean, I\u0027d write this as:\n\n  ret_size \u003d it6505_aux_operation(...)\n\n  if (ret_size \u003c 0) {\n     ret \u003d ret_size;\n     ....\n  }\n  ...",
+      "parentUuid": "a0ecb502_21c2bebb",
+      "range": {
+        "startLine": 1045,
+        "startChar": 13,
+        "endLine": 1045,
+        "endChar": 21
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -799,6 +847,30 @@
       "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23daa01a_1f19f507",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:50:53Z",
+      "side": 1,
+      "message": "%02d so the number is padded with leading zero?\n\n(For example, 1 is printed as \"01\" and not \" 1\")",
+      "parentUuid": "60058a17_950e2ccf",
+      "range": {
+        "startLine": 1424,
+        "startChar": 51,
+        "endLine": 1424,
+        "endChar": 53
+      },
+      "revId": "7a58ae99278333341c3b51dea181d55c902709f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

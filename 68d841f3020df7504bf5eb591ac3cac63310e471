@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66a65ab3_064da729",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:50:53Z",
+      "side": 1,
+      "message": "clang-format on this please. At least line 852/853 should be indented farther to the right.",
+      "range": {
+        "startLine": 851,
+        "startChar": 2,
+        "endLine": 853,
+        "endChar": 8
+      },
+      "revId": "68d841f3020df7504bf5eb591ac3cac63310e471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf327f8_8cf75f18",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-27T06:50:53Z",
+      "side": 1,
+      "message": "Put this in an else branch, so the `DRM_DEV_DEBUG_DRIVER(dev, \"using afe_setting:%d\", ...)` can be written only once",
+      "range": {
+        "startLine": 3087,
+        "startChar": 0,
+        "endLine": 3087,
+        "endChar": 18
+      },
+      "revId": "68d841f3020df7504bf5eb591ac3cac63310e471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

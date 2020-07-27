@@ -378,9 +378,9 @@ struct kbase_pm_backend_data {
 
 	bool cg1_disabled;
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	bool driver_ready_for_irqs;
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 
 	struct kbasep_pm_metrics_state metrics;
 

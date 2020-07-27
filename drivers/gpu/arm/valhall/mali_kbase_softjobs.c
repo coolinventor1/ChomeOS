@@ -254,7 +254,7 @@ void kbasep_complete_triggered_soft_events(struct kbase_context *kctx, u64 evt)
 				cancel_timer = 0;
 			}
 			break;
-#ifdef CONFIG_MALI_VALHALL_FENCE_DEBUG
+#ifdef CONFIG_MALI_FENCE_DEBUG
 		case BASE_JD_REQ_SOFT_FENCE_WAIT:
 			/* Keep the timer running if fence debug is enabled and
 			 * there are waiting fence jobs.
@@ -270,7 +270,7 @@ void kbasep_complete_triggered_soft_events(struct kbase_context *kctx, u64 evt)
 	spin_unlock_irqrestore(&kctx->waiting_soft_jobs_lock, lflags);
 }
 
-#ifdef CONFIG_MALI_VALHALL_FENCE_DEBUG
+#ifdef CONFIG_MALI_FENCE_DEBUG
 static void kbase_fence_debug_check_atom(struct kbase_jd_atom *katom)
 {
 	struct kbase_context *kctx = katom->kctx;
@@ -372,7 +372,7 @@ static void kbase_fence_debug_timeout(struct kbase_jd_atom *katom)
 		queue_work(kctx->jctx.job_done_wq, &work->work);
 	}
 }
-#endif /* CONFIG_MALI_VALHALL_FENCE_DEBUG */
+#endif /* CONFIG_MALI_FENCE_DEBUG */
 
 void kbasep_soft_job_timeout_worker(struct timer_list *timer)
 {
@@ -408,7 +408,7 @@ void kbasep_soft_job_timeout_worker(struct timer_list *timer)
 			INIT_WORK(&katom->work, kbasep_soft_event_complete_job);
 			queue_work(kctx->jctx.job_done_wq, &katom->work);
 			break;
-#ifdef CONFIG_MALI_VALHALL_FENCE_DEBUG
+#ifdef CONFIG_MALI_FENCE_DEBUG
 		case BASE_JD_REQ_SOFT_FENCE_WAIT:
 			kbase_fence_debug_timeout(katom);
 			break;
@@ -1205,7 +1205,7 @@ static int kbase_jit_allocate_process(struct kbase_jd_atom *katom)
 		new_addr = reg->start_pfn << PAGE_SHIFT;
 		*ptr = new_addr;
 
-#if defined(CONFIG_MALI_VALHALL_VECTOR_DUMP)
+#if defined(CONFIG_MALI_VECTOR_DUMP)
 		/*
 		 * Retrieve the mmu flags for JIT allocation
 		 * only if dumping is enabled
@@ -1558,7 +1558,7 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 		ret = kbase_sync_fence_in_wait(katom);
 
 		if (ret == 1) {
-#ifdef CONFIG_MALI_VALHALL_FENCE_DEBUG
+#ifdef CONFIG_MALI_FENCE_DEBUG
 			kbasep_add_waiting_with_timeout(katom);
 #else
 			kbasep_add_waiting_soft_job(katom);
@@ -1666,7 +1666,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 			if (ret < 0)
 				return ret;
 
-#ifdef CONFIG_MALI_VALHALL_DMA_FENCE
+#ifdef CONFIG_MALI_DMA_FENCE
 			/*
 			 * Set KCTX_NO_IMPLICIT_FENCE in the context the first
 			 * time a soft fence wait job is observed. This will
@@ -1675,7 +1675,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 			 */
 			if (!kbase_ctx_flag(katom->kctx, KCTX_NO_IMPLICIT_SYNC))
 				kbase_ctx_flag_set(katom->kctx, KCTX_NO_IMPLICIT_SYNC);
-#endif /* CONFIG_MALI_VALHALL_DMA_FENCE */
+#endif /* CONFIG_MALI_DMA_FENCE */
 		}
 		break;
 #endif /* CONFIG_SYNC || CONFIG_SYNC_FILE */

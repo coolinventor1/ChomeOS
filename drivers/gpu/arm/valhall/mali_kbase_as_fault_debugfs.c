@@ -27,7 +27,7 @@
 #include <device/mali_kbase_device.h>
 
 #ifdef CONFIG_DEBUG_FS
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 
 static int kbase_as_fault_read(struct seq_file *sfile, void *data)
 {
@@ -72,7 +72,7 @@ static const struct file_operations as_fault_fops = {
 	.release = single_release,
 };
 
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 #endif /* CONFIG_DEBUG_FS */
 
 /*
@@ -81,7 +81,7 @@ static const struct file_operations as_fault_fops = {
 void kbase_as_fault_debugfs_init(struct kbase_device *kbdev)
 {
 #ifdef CONFIG_DEBUG_FS
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	uint i;
 	char as_name[64];
 	struct dentry *debugfs_directory;
@@ -107,7 +107,7 @@ void kbase_as_fault_debugfs_init(struct kbase_device *kbdev)
 			 "unable to create address_spaces debugfs directory");
 	}
 
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 #endif /* CONFIG_DEBUG_FS */
 	return;
 }

@@ -810,7 +810,7 @@ void kbase_backend_slot_update(struct kbase_device *kbdev)
 
 	lockdep_assert_held(&kbdev->hwaccess_lock);
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	if (kbase_reset_gpu_is_active(kbdev) || kbase_is_gpu_lost(kbdev))
 #else
 	if (kbase_reset_gpu_is_active(kbdev))
@@ -965,7 +965,7 @@ void kbase_backend_slot_update(struct kbase_device *kbdev)
 						other_slots_busy(kbdev, js))
 					break;
 
-#ifdef CONFIG_MALI_VALHALL_GEM5_BUILD
+#ifdef CONFIG_MALI_GEM5_BUILD
 				if (!kbasep_jm_is_js_free(kbdev, js,
 						katom[idx]->kctx))
 					break;

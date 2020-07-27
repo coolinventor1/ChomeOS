@@ -201,7 +201,7 @@ void registers_unmap(struct kbase_device *kbdev);
 
 int kbase_device_coherency_init(struct kbase_device *kbdev);
 
-#ifdef CONFIG_MALI_VALHALL_BUSLOG
+#ifdef CONFIG_MALI_BUSLOG
 int buslog_init(struct kbase_device *kbdev);
 void buslog_term(struct kbase_device *kbdev);
 #endif
@@ -405,7 +405,7 @@ static inline bool kbase_pm_is_suspending(struct kbase_device *kbdev)
 	return kbdev->pm.suspending;
 }
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 /*
  * Check whether a gpu lost is in progress
  *
@@ -572,7 +572,7 @@ void kbase_disjoint_state_down(struct kbase_device *kbdev);
 	#define UINT64_MAX ((uint64_t)0xFFFFFFFFFFFFFFFFULL)
 #endif
 
-#if defined(CONFIG_DEBUG_FS) && !defined(CONFIG_MALI_VALHALL_NO_MALI)
+#if defined(CONFIG_DEBUG_FS) && !defined(CONFIG_MALI_NO_MALI)
 
 /* kbase_io_history_init - initialize data struct for register access history
  *

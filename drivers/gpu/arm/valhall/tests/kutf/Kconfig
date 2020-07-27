@@ -20,7 +20,7 @@
 #
 
 
-config MALI_VALHALL_KUTF
+config MALI_KUTF
  tristate "Mali Kernel Unit Test Framework"
  default m
  help

@@ -503,11 +503,11 @@ void kbase_pm_do_poweron(struct kbase_device *kbdev, bool is_resume);
  */
 void kbase_pm_do_poweroff(struct kbase_device *kbdev);
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ) || defined(CONFIG_MALI_VALHALL_DVFS)
+#if defined(CONFIG_MALI_DEVFREQ) || defined(CONFIG_MALI_VALHALL_DVFS)
 void kbase_pm_get_dvfs_metrics(struct kbase_device *kbdev,
 			       struct kbasep_pm_metrics *last,
 			       struct kbasep_pm_metrics *diff);
-#endif /* defined(CONFIG_MALI_VALHALL_DEVFREQ) || defined(CONFIG_MALI_VALHALL_DVFS) */
+#endif /* defined(CONFIG_MALI_DEVFREQ) || defined(CONFIG_MALI_VALHALL_DVFS) */
 
 #ifdef CONFIG_MALI_VALHALL_DVFS
 
@@ -562,7 +562,7 @@ void kbase_pm_cache_snoop_enable(struct kbase_device *kbdev);
  */
 void kbase_pm_cache_snoop_disable(struct kbase_device *kbdev);
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 /**
  * kbase_devfreq_set_core_mask - Set devfreq core mask
  * @kbdev:     Device pointer

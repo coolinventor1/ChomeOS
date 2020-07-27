@@ -189,7 +189,7 @@ static size_t reg_grow_calc_extra_pages(struct kbase_device *kbdev,
 	return minimum_extra + multiple - remainder;
 }
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 static void kbase_gpu_mmu_handle_write_faulting_as(
 				struct kbase_device *kbdev,
 				struct kbase_as *faulting_as,
@@ -362,7 +362,7 @@ static bool page_fault_try_alloc(struct kbase_context *kctx,
 		return false;
 	}
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	if (new_pages >= (SZ_2M / SZ_4K)) {
 		root_pool = &kctx->mem_pools.large[region->gpu_alloc->group_id];
 		*grow_2mb_pool = true;
@@ -370,7 +370,7 @@ static bool page_fault_try_alloc(struct kbase_context *kctx,
 #endif
 		root_pool = &kctx->mem_pools.small[region->gpu_alloc->group_id];
 		*grow_2mb_pool = false;
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	}
 #endif
 
@@ -585,7 +585,7 @@ void page_fault_worker(struct work_struct *data)
 		break;
 
 	case AS_FAULTSTATUS_EXCEPTION_CODE_PERMISSION_FAULT:
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 		/* If GWT was ever enabled then we need to handle
 		 * write fault pages even if the feature was disabled later.
 		 */
@@ -634,7 +634,7 @@ void page_fault_worker(struct work_struct *data)
 		goto fault_done;
 	}
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	/* Preallocate memory for the sub-allocation structs if necessary */
 	for (i = 0; i != ARRAY_SIZE(prealloc_sas); ++i) {
 		prealloc_sas[i] = kmalloc(sizeof(*prealloc_sas[i]), GFP_KERNEL);
@@ -645,7 +645,7 @@ void page_fault_worker(struct work_struct *data)
 			goto fault_done;
 		}
 	}
-#endif /* CONFIG_MALI_VALHALL_2MB_ALLOC */
+#endif /* CONFIG_MALI_2MB_ALLOC */
 
 page_fault_retry:
 	/* so we have a translation fault,
@@ -853,7 +853,7 @@ page_fault_retry:
 		kbase_mmu_hw_enable_fault(kbdev, faulting_as,
 					 KBASE_MMU_FAULT_TYPE_PAGE);
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 		if (kctx->gwt_enabled) {
 			/* GWT also tracks growable regions. */
 			struct kbasep_gwt_list_element *pos;
@@ -882,7 +882,7 @@ page_fault_retry:
 		 * Otherwise fail the allocation.
 		 */
 		if (pages_to_grow > 0) {
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 			if (grow_2mb_pool) {
 				/* Round page requirement up to nearest 2 MB */
 				struct kbase_mem_pool *const lp_mem_pool =
@@ -903,7 +903,7 @@ page_fault_retry:
 
 				ret = kbase_mem_pool_grow(mem_pool,
 					pages_to_grow);
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 			}
 #endif
 		}

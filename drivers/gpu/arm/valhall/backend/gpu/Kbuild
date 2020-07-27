@@ -51,12 +51,12 @@ BACKEND += \
 	backend/gpu/mali_kbase_pm_always_on_demand.c
 endif
 
-ifeq ($(CONFIG_MALI_VALHALL_DEVFREQ),y)
+ifeq ($(CONFIG_MALI_DEVFREQ),y)
 BACKEND += \
 	backend/gpu/mali_kbase_devfreq.c
 endif
 
-ifeq ($(CONFIG_MALI_VALHALL_NO_MALI),y)
+ifeq ($(CONFIG_MALI_NO_MALI),y)
 	# Dummy model
 	BACKEND += backend/gpu/mali_kbase_model_dummy.c
 	BACKEND += backend/gpu/mali_kbase_model_linux.c

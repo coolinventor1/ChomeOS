@@ -32,7 +32,7 @@
 #include <mali_kbase_reset_gpu.h>
 #include <mmu/mali_kbase_mmu.h>
 
-#if !defined(CONFIG_MALI_VALHALL_NO_MALI)
+#if !defined(CONFIG_MALI_NO_MALI)
 
 #ifdef CONFIG_DEBUG_FS
 
@@ -199,7 +199,7 @@ bool kbase_is_gpu_lost(struct kbase_device *kbdev)
 
 	return val == 0;
 }
-#endif /* !defined(CONFIG_MALI_VALHALL_NO_MALI) */
+#endif /* !defined(CONFIG_MALI_NO_MALI) */
 
 /**
  * kbase_report_gpu_fault - Report a GPU fault.

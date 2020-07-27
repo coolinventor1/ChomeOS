@@ -49,7 +49,7 @@
 #include <linux/file.h>
 #include <linux/sizes.h>
 
-#ifdef CONFIG_MALI_VALHALL_BUSLOG
+#ifdef CONFIG_MALI_BUSLOG
 #include <linux/bus_logger.h>
 #endif
 
@@ -63,13 +63,13 @@
 #include <linux/debugfs.h>
 #endif /* CONFIG_DEBUG_FS */
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 #include <linux/devfreq.h>
-#endif /* CONFIG_MALI_VALHALL_DEVFREQ */
+#endif /* CONFIG_MALI_DEVFREQ */
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include <arbiter/mali_kbase_arbiter_defs.h>
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 
 #include <linux/clk.h>
 #include <linux/regulator/consumer.h>
@@ -344,10 +344,10 @@ struct kbase_pm_device_data {
 	int active_count;
 	/** Flag indicating suspending/suspended */
 	bool suspending;
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	/* Flag indicating gpu lost */
 	bool gpu_lost;
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 	/* Wait queue set when active_count == 0 */
 	wait_queue_head_t zero_active_count_wait;
 
@@ -379,12 +379,12 @@ struct kbase_pm_device_data {
 
 	struct kbase_pm_backend_data backend;
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	/**
 	 * The state of the arbiter VM machine
 	 */
 	struct kbase_arbiter_vm_state *arb_vm_state;
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 };
 
 /**
@@ -837,7 +837,7 @@ struct kbase_device {
 	char devname[DEVNAME_SIZE];
 	u32  id;
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 	void *model;
 	struct kmem_cache *irq_slab;
 	struct workqueue_struct *irq_workq;
@@ -845,7 +845,7 @@ struct kbase_device {
 	atomic_t serving_gpu_irq;
 	atomic_t serving_mmu_irq;
 	spinlock_t reg_op_lock;
-#endif	/* CONFIG_MALI_VALHALL_NO_MALI */
+#endif	/* CONFIG_MALI_NO_MALI */
 
 	struct kbase_pm_device_data pm;
 
@@ -907,7 +907,7 @@ struct kbase_device {
 	struct list_head        kctx_list;
 	struct mutex            kctx_list_lock;
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	struct devfreq_dev_profile devfreq_profile;
 	struct devfreq *devfreq;
 	unsigned long current_freqs[BASE_MAX_NR_CLOCKS_REGULATORS];
@@ -947,7 +947,7 @@ struct kbase_device {
 		bool force_fallback_model;
 	} ipa;
 #endif /* CONFIG_DEVFREQ_THERMAL */
-#endif /* CONFIG_MALI_VALHALL_DEVFREQ */
+#endif /* CONFIG_MALI_DEVFREQ */
 	unsigned long previous_frequency;
 
 	atomic_t job_fault_debug;
@@ -956,9 +956,9 @@ struct kbase_device {
 	struct dentry *mali_debugfs_directory;
 	struct dentry *debugfs_ctx_directory;
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	u64 debugfs_as_read_bitmap;
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 
 	wait_queue_head_t job_fault_wq;
 	wait_queue_head_t job_fault_resume_wq;
@@ -1015,7 +1015,7 @@ struct kbase_device {
 
 	struct work_struct protected_mode_hwcnt_disable_work;
 
-#ifdef CONFIG_MALI_VALHALL_BUSLOG
+#ifdef CONFIG_MALI_BUSLOG
 	struct bus_logger_client *buslogger;
 #endif
 
@@ -1038,9 +1038,9 @@ struct kbase_device {
 	/* See KBASE_SERIALIZE_* for details */
 	u8 serialize_jobs;
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 	u8 backup_serialize_jobs;
-#endif /* CONFIG_MALI_VALHALL_CINSTR_GWT */
+#endif /* CONFIG_MALI_CINSTR_GWT */
 
 
 	struct {
@@ -1050,7 +1050,7 @@ struct kbase_device {
 		u64 flags;
 	} dummy_job_wa;
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 		/* Pointer to the arbiter device */
 		struct kbase_arbiter_device arb;
 #endif
@@ -1506,12 +1506,12 @@ struct kbase_context {
 
 	struct list_head waiting_soft_jobs;
 	spinlock_t waiting_soft_jobs_lock;
-#ifdef CONFIG_MALI_VALHALL_DMA_FENCE
+#ifdef CONFIG_MALI_DMA_FENCE
 	struct {
 		struct list_head waiting_resource;
 		struct workqueue_struct *wq;
 	} dma_fence;
-#endif /* CONFIG_MALI_VALHALL_DMA_FENCE */
+#endif /* CONFIG_MALI_DMA_FENCE */
 
 	int as_nr;
 
@@ -1559,7 +1559,7 @@ struct kbase_context {
 
 	u8 trim_level;
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 	bool gwt_enabled;
 	bool gwt_was_enabled;
 	struct list_head gwt_current_list;
@@ -1569,7 +1569,7 @@ struct kbase_context {
 	base_context_create_flags create_flags;
 };
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 /**
  * struct kbasep_gwt_list_element - Structure used to collect GPU
  *                                  write faults.

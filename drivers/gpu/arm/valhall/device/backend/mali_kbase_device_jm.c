@@ -29,11 +29,11 @@
 #include <mali_kbase_ctx_sched.h>
 #include <mali_kbase_reset_gpu.h>
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 #include <mali_kbase_model_linux.h>
 #endif
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include <arbiter/mali_kbase_arbiter_pm.h>
 #endif
 
@@ -70,15 +70,15 @@ static int kbase_backend_late_init(struct kbase_device *kbdev)
 	if (err)
 		goto fail_timer;
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
-#ifndef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_DEBUG
+#ifndef CONFIG_MALI_NO_MALI
 	if (kbasep_common_test_interrupt_handlers(kbdev) != 0) {
 		dev_err(kbdev->dev, "Interrupt assignment check failed.\n");
 		err = -EINVAL;
 		goto fail_interrupt_test;
 	}
-#endif /* !CONFIG_MALI_VALHALL_NO_MALI */
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* !CONFIG_MALI_NO_MALI */
+#endif /* CONFIG_MALI_DEBUG */
 
 	err = kbase_job_slot_init(kbdev);
 	if (err)
@@ -112,11 +112,11 @@ fail_devfreq_init:
 	kbase_job_slot_term(kbdev);
 fail_job_slot:
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
-#ifndef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_DEBUG
+#ifndef CONFIG_MALI_NO_MALI
 fail_interrupt_test:
-#endif /* !CONFIG_MALI_VALHALL_NO_MALI */
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* !CONFIG_MALI_NO_MALI */
+#endif /* CONFIG_MALI_DEBUG */
 
 	kbase_backend_timer_term(kbdev);
 fail_timer:
@@ -145,7 +145,7 @@ static void kbase_backend_late_term(struct kbase_device *kbdev)
 }
 
 static const struct kbase_device_init dev_init[] = {
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 	{kbase_gpu_device_create, kbase_gpu_device_destroy,
 			"Dummy model initialization failed"},
 #else
@@ -210,7 +210,7 @@ static const struct kbase_device_init dev_init[] = {
 	{kbase_sysfs_init, kbase_sysfs_term, "SysFS group creation failed"},
 	{kbase_device_misc_register, kbase_device_misc_deregister,
 			"Misc device registration failed"},
-#ifdef CONFIG_MALI_VALHALL_BUSLOG
+#ifdef CONFIG_MALI_BUSLOG
 	{buslog_init, buslog_term, "Bus log client registration failed"},
 #endif
 	{kbase_gpuprops_populate_user_buffer, kbase_gpuprops_free_user_buffer,

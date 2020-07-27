@@ -27,14 +27,14 @@
 #include <mali_kbase.h>
 #include <mali_kbase_pm.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 #include <backend/gpu/mali_kbase_model_dummy.h>
 #endif
 #include <mali_kbase_dummy_job_wa.h>
 
 int kbase_pm_ca_init(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	struct kbase_pm_backend_data *pm_backend = &kbdev->pm.backend;
 
 	if (kbdev->current_core_mask)
@@ -51,7 +51,7 @@ void kbase_pm_ca_term(struct kbase_device *kbdev)
 {
 }
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask)
 {
 	struct kbase_pm_backend_data *pm_backend = &kbdev->pm.backend;
@@ -84,13 +84,13 @@ unlock:
 
 u64 kbase_pm_ca_get_core_mask(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	struct kbase_pm_backend_data *pm_backend = &kbdev->pm.backend;
 #endif
 
 	lockdep_assert_held(&kbdev->hwaccess_lock);
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	return pm_backend->ca_cores_enabled & kbdev->pm.debug_core_mask_all;
 #else
 	return kbdev->gpu_props.props.raw_props.shader_present &
@@ -104,7 +104,7 @@ u64 kbase_pm_ca_get_instr_core_mask(struct kbase_device *kbdev)
 {
 	lockdep_assert_held(&kbdev->hwaccess_lock);
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 	return (((1ull) << KBASE_DUMMY_MODEL_MAX_SHADER_CORES) - 1);
 #else
 	return kbdev->pm.backend.pm_shaders_core_mask;

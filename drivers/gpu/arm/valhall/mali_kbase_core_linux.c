@@ -25,17 +25,17 @@
 #include <gpu/mali_kbase_gpu_regmap.h>
 #include <mali_kbase_gator.h>
 #include <mali_kbase_mem_linux.h>
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 #include <linux/devfreq.h>
 #include <backend/gpu/mali_kbase_devfreq.h>
 #ifdef CONFIG_DEVFREQ_THERMAL
 #include <ipa/mali_kbase_ipa_debugfs.h>
 #endif /* CONFIG_DEVFREQ_THERMAL */
-#endif /* CONFIG_MALI_VALHALL_DEVFREQ */
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#endif /* CONFIG_MALI_DEVFREQ */
+#ifdef CONFIG_MALI_NO_MALI
 #include "mali_kbase_model_linux.h"
 #include <backend/gpu/mali_kbase_model_dummy.h>
-#endif /* CONFIG_MALI_VALHALL_NO_MALI */
+#endif /* CONFIG_MALI_NO_MALI */
 #include "mali_kbase_mem_profile_debugfs_buf_size.h"
 #include "mali_kbase_debug_mem_view.h"
 #include "mali_kbase_mem.h"
@@ -48,7 +48,7 @@
 #include <mali_kbase_hwaccess_backend.h>
 #include <mali_kbase_hwaccess_time.h>
 #include <mali_kbase_hwaccess_jm.h>
-#ifdef CONFIG_MALI_VALHALL_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
+#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
 #include <mali_kbase_hwaccess_instr.h>
 #endif
 #include <mali_kbase_ctx_sched.h>
@@ -59,13 +59,13 @@
 #include "mali_kbase_hwcnt_virtualizer.h"
 #include "mali_kbase_hwcnt_legacy.h"
 #include "mali_kbase_vinstr.h"
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include "arbiter/mali_kbase_arbiter_pm.h"
 #endif
 
 #include "mali_kbase_cs_experimental.h"
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 #include "mali_kbase_gwt.h"
 #endif
 #include "mali_kbase_pm_internal.h"
@@ -883,7 +883,7 @@ static int kbase_api_get_cpu_gpu_timeinfo(struct kbase_context *kctx,
 	return 0;
 }
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 static int kbase_api_hwcnt_set(struct kbase_context *kctx,
 		struct kbase_ioctl_hwcnt_values *values)
 {
@@ -1564,7 +1564,7 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 				union kbase_ioctl_get_cpu_gpu_timeinfo,
 				kctx);
 		break;
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 	case KBASE_IOCTL_HWCNT_SET:
 		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_HWCNT_SET,
 				kbase_api_hwcnt_set,
@@ -1572,7 +1572,7 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 				kctx);
 		break;
 #endif
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 	case KBASE_IOCTL_CINSTR_GWT_START:
 		KBASE_HANDLE_IOCTL(KBASE_IOCTL_CINSTR_GWT_START,
 				kbase_gpu_gwt_start,
@@ -2365,7 +2365,7 @@ static DEVICE_ATTR(js_scheduling_period, S_IRUGO | S_IWUSR,
 		show_js_scheduling_period, set_js_scheduling_period);
 
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 static ssize_t set_js_softstop_always(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
@@ -2419,9 +2419,9 @@ static ssize_t show_js_softstop_always(struct device *dev,
  * (see CL t6xx_stress_1 unit-test as an example whereby this feature is used.)
  */
 static DEVICE_ATTR(js_softstop_always, S_IRUGO | S_IWUSR, show_js_softstop_always, set_js_softstop_always);
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 typedef void (kbasep_debug_command_func) (struct kbase_device *);
 
 enum kbasep_debug_command_code {
@@ -2528,7 +2528,7 @@ static ssize_t issue_debug(struct device *dev, struct device_attribute *attr, co
  * Writing to it with one of those commands will issue said command.
  */
 static DEVICE_ATTR(debug_command, S_IRUGO | S_IWUSR, show_debug, issue_debug);
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 
 /**
  * kbase_show_gpuinfo - Show callback for the gpuinfo sysfs entry.
@@ -3303,7 +3303,7 @@ void kbase_protected_mode_term(struct kbase_device *kbdev)
 	kfree(kbdev->protected_dev);
 }
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 static int kbase_common_reg_map(struct kbase_device *kbdev)
 {
 	return 0;
@@ -3311,7 +3311,7 @@ static int kbase_common_reg_map(struct kbase_device *kbdev)
 static void kbase_common_reg_unmap(struct kbase_device * const kbdev)
 {
 }
-#else /* CONFIG_MALI_VALHALL_NO_MALI */
+#else /* CONFIG_MALI_NO_MALI */
 static int kbase_common_reg_map(struct kbase_device *kbdev)
 {
 	int err = 0;
@@ -3347,7 +3347,7 @@ static void kbase_common_reg_unmap(struct kbase_device * const kbdev)
 		kbdev->reg_size = 0;
 	}
 }
-#endif /* CONFIG_MALI_VALHALL_NO_MALI */
+#endif /* CONFIG_MALI_NO_MALI */
 
 int registers_map(struct kbase_device * const kbdev)
 {
@@ -3382,7 +3382,7 @@ void registers_unmap(struct kbase_device *kbdev)
 	kbase_common_reg_unmap(kbdev);
 }
 
-#if defined(CONFIG_MALI_VALHALL_ARBITER_SUPPORT) && defined(CONFIG_OF)
+#if defined(CONFIG_MALI_ARBITER_SUPPORT) && defined(CONFIG_OF)
 
 static bool kbase_is_pm_enabled(const struct device_node *gpu_node)
 {
@@ -3435,13 +3435,13 @@ static bool kbase_is_full_coherency_enabled(const struct device_node *gpu_node)
 	return false;
 }
 
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT && CONFIG_OF */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT && CONFIG_OF */
 
 int kbase_device_pm_init(struct kbase_device *kbdev)
 {
 	int err = 0;
 
-#if defined(CONFIG_MALI_VALHALL_ARBITER_SUPPORT) && defined(CONFIG_OF)
+#if defined(CONFIG_MALI_ARBITER_SUPPORT) && defined(CONFIG_OF)
 
 	u32 gpu_id;
 	u32 product_id;
@@ -3482,13 +3482,13 @@ int kbase_device_pm_init(struct kbase_device *kbdev)
 	}
 #else
 	err = power_control_init(kbdev);
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT && CONFIG_OF */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT && CONFIG_OF */
 	return err;
 }
 
 void kbase_device_pm_term(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #ifdef CONFIG_OF
 	if (kbase_is_pv_enabled(kbdev->dev->of_node))
 		kbase_arbiter_pm_early_term(kbdev);
@@ -3855,7 +3855,7 @@ int kbase_device_debugfs_init(struct kbase_device *kbdev)
 
 	kbasep_gpu_memory_debugfs_init(kbdev);
 	kbase_as_fault_debugfs_init(kbdev);
-#ifdef CONFIG_MALI_VALHALL_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
+#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
 	kbase_instr_backend_debugfs_init(kbdev);
 #endif
 	/* fops_* variables created by invocations of macro
@@ -3899,12 +3899,12 @@ int kbase_device_debugfs_init(struct kbase_device *kbdev)
 
 	kbase_ktrace_debugfs_init(kbdev);
 
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 #ifdef CONFIG_DEVFREQ_THERMAL
 	if (kbdev->devfreq)
 		kbase_ipa_debugfs_init(kbdev);
 #endif /* CONFIG_DEVFREQ_THERMAL */
-#endif /* CONFIG_MALI_VALHALL_DEVFREQ */
+#endif /* CONFIG_MALI_DEVFREQ */
 
 	debugfs_create_file("serialize_jobs", S_IRUGO | S_IWUSR,
 			kbdev->mali_debugfs_directory, kbdev,
@@ -3984,7 +3984,7 @@ int kbase_device_coherency_init(struct kbase_device *kbdev)
 	return 0;
 }
 
-#ifdef CONFIG_MALI_VALHALL_BUSLOG
+#ifdef CONFIG_MALI_BUSLOG
 
 /* Callback used by the kbase bus logger client, to initiate a GPU reset
  * when the bus log is restarted.  GPU reset is used as reference point
@@ -4020,7 +4020,7 @@ void buslog_term(struct kbase_device *kbdev)
 #endif
 
 static struct attribute *kbase_attrs[] = {
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	&dev_attr_debug_command.attr,
 	&dev_attr_js_softstop_always.attr,
 #endif
@@ -4081,7 +4081,7 @@ static int kbase_platform_device_remove(struct platform_device *pdev)
 
 void kbase_backend_devfreq_term(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	if (kbdev->devfreq)
 		kbase_devfreq_term(kbdev);
 #endif
@@ -4089,13 +4089,13 @@ void kbase_backend_devfreq_term(struct kbase_device *kbdev)
 
 int kbase_backend_devfreq_init(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_VALHALL_DEVFREQ
+#ifdef CONFIG_MALI_DEVFREQ
 	/* Devfreq uses hardware counters, so must be initialized after it. */
 	int err = kbase_devfreq_init(kbdev);
 
 	if (err)
 		dev_err(kbdev->dev, "Continuing without devfreq\n");
-#endif /* CONFIG_MALI_VALHALL_DEVFREQ */
+#endif /* CONFIG_MALI_DEVFREQ */
 	return 0;
 }
 
@@ -4131,7 +4131,7 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 			"Probed as %s\n", dev_name(kbdev->mdev.this_device));
 #endif /* MALI_KBASE_BUILD */
 		kbase_increment_device_id();
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 		mutex_lock(&kbdev->pm.lock);
 		kbase_arbiter_pm_vm_event(kbdev, KBASE_VM_GPU_INITIALIZED_EVT);
 		mutex_unlock(&kbdev->pm.lock);
@@ -4161,7 +4161,7 @@ static int kbase_device_suspend(struct device *dev)
 
 	kbase_pm_suspend(kbdev);
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ) && \
+#if defined(CONFIG_MALI_DEVFREQ) && \
 		(LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	dev_dbg(dev, "Callback %s\n", __func__);
 	if (kbdev->devfreq) {
@@ -4190,7 +4190,7 @@ static int kbase_device_resume(struct device *dev)
 
 	kbase_pm_resume(kbdev);
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ) && \
+#if defined(CONFIG_MALI_DEVFREQ) && \
 		(LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	dev_dbg(dev, "Callback %s\n", __func__);
 	if (kbdev->devfreq) {
@@ -4224,7 +4224,7 @@ static int kbase_device_runtime_suspend(struct device *dev)
 		return -ENODEV;
 
 	dev_dbg(dev, "Callback %s\n", __func__);
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ) && \
+#if defined(CONFIG_MALI_DEVFREQ) && \
 		(LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	if (kbdev->devfreq)
 		kbase_devfreq_enqueue_work(kbdev, DEVFREQ_WORK_SUSPEND);
@@ -4263,7 +4263,7 @@ static int kbase_device_runtime_resume(struct device *dev)
 		dev_dbg(dev, "runtime resume\n");
 	}
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ) && \
+#if defined(CONFIG_MALI_DEVFREQ) && \
 		(LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	if (kbdev->devfreq)
 		kbase_devfreq_enqueue_work(kbdev, DEVFREQ_WORK_RESUME);
@@ -4382,7 +4382,7 @@ MODULE_VERSION(MALI_RELEASE_NAME " (UK version " \
 /* Create the trace points (otherwise we just get code to call a tracepoint) */
 #include "mali_linux_trace.h"
 
-#ifdef CONFIG_MALI_VALHALL_GATOR_SUPPORT
+#ifdef CONFIG_MALI_GATOR_SUPPORT
 EXPORT_TRACEPOINT_SYMBOL_GPL(mali_job_slots_event);
 EXPORT_TRACEPOINT_SYMBOL_GPL(mali_pm_status);
 EXPORT_TRACEPOINT_SYMBOL_GPL(mali_page_fault_insert_pages);
@@ -4410,4 +4410,4 @@ void kbase_trace_mali_total_alloc_pages_change(u32 dev_id, long long int event)
 {
 	trace_mali_total_alloc_pages_change(dev_id, event);
 }
-#endif /* CONFIG_MALI_VALHALL_GATOR_SUPPORT */
+#endif /* CONFIG_MALI_GATOR_SUPPORT */

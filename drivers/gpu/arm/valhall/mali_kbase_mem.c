@@ -1222,7 +1222,7 @@ int kbase_gpu_mmap(struct kbase_context *kctx, struct kbase_va_region *reg, u64 
 	int group_id;
 	struct kbase_mem_phy_alloc *alloc;
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 	if (kctx->gwt_enabled)
 		gwt_mask = ~KBASE_REG_GPU_WR;
 #endif
@@ -1910,7 +1910,7 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
 
 	tp = alloc->pages + alloc->nents;
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	/* Check if we have enough pages requested so we can allocate a large
 	 * page (512 * 4KB = 2MB )
 	 */
@@ -2078,7 +2078,7 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(
 
 	lockdep_assert_held(&pool->pool_lock);
 
-#if !defined(CONFIG_MALI_VALHALL_2MB_ALLOC)
+#if !defined(CONFIG_MALI_2MB_ALLOC)
 	WARN_ON(pool->order);
 #endif
 
@@ -2108,7 +2108,7 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(
 	tp = alloc->pages + alloc->nents;
 	new_pages = tp;
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	if (pool->order) {
 		int nr_lp = nr_left / (SZ_2M / SZ_4K);
 
@@ -2199,7 +2199,7 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(
 						 tp);
 		if (res <= 0)
 			goto alloc_failed;
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	}
 #endif
 
@@ -2219,7 +2219,7 @@ alloc_failed:
 
 		struct tagged_addr *start_free = alloc->pages + alloc->nents;
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 		if (pool->order) {
 			while (nr_pages_to_free) {
 				if (is_huge_head(*start_free)) {
@@ -2244,7 +2244,7 @@ alloc_failed:
 					start_free,
 					false, /* not dirty */
 					true); /* return to pool */
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 		}
 #endif
 	}
@@ -2550,7 +2550,7 @@ void kbase_mem_kref_free(struct kref *kref)
 		/* raw pages, external cleanup */
 		break;
 	case KBASE_MEM_TYPE_IMPORTED_UMM:
-		if (!IS_ENABLED(CONFIG_MALI_VALHALL_DMA_BUF_MAP_ON_DEMAND)) {
+		if (!IS_ENABLED(CONFIG_MALI_DMA_BUF_MAP_ON_DEMAND)) {
 			WARN_ONCE(alloc->imported.umm.current_mapping_usage_count != 1,
 					"WARNING: expected excatly 1 mapping, got %d",
 					alloc->imported.umm.current_mapping_usage_count);
@@ -3371,7 +3371,7 @@ static int kbase_jit_grow(struct kbase_context *kctx,
 	delta = info->commit_pages - reg->gpu_alloc->nents;
 	pages_required = delta;
 
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	/* Preallocate memory for the sub-allocation structs */
 	for (i = 0; i != ARRAY_SIZE(prealloc_sas); ++i) {
 		prealloc_sas[i] = kmalloc(sizeof(*prealloc_sas[i]),
@@ -3388,7 +3388,7 @@ static int kbase_jit_grow(struct kbase_context *kctx,
 	} else {
 #endif
 		pool = &kctx->mem_pools.small[kctx->jit_group_id];
-#ifdef CONFIG_MALI_VALHALL_2MB_ALLOC
+#ifdef CONFIG_MALI_2MB_ALLOC
 	}
 #endif
 
@@ -4181,7 +4181,7 @@ static int kbase_jd_user_buf_map(struct kbase_context *kctx,
 		offset = 0;
 	}
 
-#ifdef CONFIG_MALI_VALHALL_CINSTR_GWT
+#ifdef CONFIG_MALI_CINSTR_GWT
 	if (kctx->gwt_enabled)
 		gwt_mask = ~KBASE_REG_GPU_WR;
 #endif

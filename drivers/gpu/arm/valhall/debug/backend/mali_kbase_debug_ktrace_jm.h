@@ -235,7 +235,7 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev,
  * @jobslot:  jobslot information to add to the trace
  *
  * Note: Any functions called through this macro will still be evaluated in
- * Release builds (CONFIG_MALI_VALHALL_DEBUG not defined). Therefore, when
+ * Release builds (CONFIG_MALI_DEBUG not defined). Therefore, when
  * KBASE_KTRACE_ENABLE == 0 any functions called to get the parameters supplied
  * to this macro must:
  * a) be static or static inline, and
@@ -262,7 +262,7 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev,
  * @info_val: generic information about @code to add to the trace
  *
  * Note: Any functions called through this macro will still be evaluated in
- * Release builds (CONFIG_MALI_VALHALL_DEBUG not defined). Therefore, when
+ * Release builds (CONFIG_MALI_DEBUG not defined). Therefore, when
  * KBASE_KTRACE_ENABLE == 0 any functions called to get the parameters supplied
  * to this macro must:
  * a) be static or static inline, and
@@ -289,7 +289,7 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev,
  * @refcount: reference count information to add to the trace
  *
  * Note: Any functions called through this macro will still be evaluated in
- * Release builds (CONFIG_MALI_VALHALL_DEBUG not defined). Therefore, when
+ * Release builds (CONFIG_MALI_DEBUG not defined). Therefore, when
  * KBASE_KTRACE_ENABLE == 0 any functions called to get the parameters supplied
  * to this macro must:
  * a) be static or static inline, and
@@ -317,7 +317,7 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev,
  * @info_val: generic information about @code to add to the trace
  *
  * Note: Any functions called through this macro will still be evaluated in
- * Release builds (CONFIG_MALI_VALHALL_DEBUG not defined). Therefore, when
+ * Release builds (CONFIG_MALI_DEBUG not defined). Therefore, when
  * KBASE_KTRACE_ENABLE == 0 any functions called to get the parameters supplied
  * to this macro must:
  * a) be static or static inline, and
@@ -344,7 +344,7 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev,
  * @info_val: generic information about @code to add to the trace
  *
  * Note: Any functions called through this macro will still be evaluated in
- * Release builds (CONFIG_MALI_VALHALL_DEBUG not defined). Therefore, when
+ * Release builds (CONFIG_MALI_DEBUG not defined). Therefore, when
  * KBASE_KTRACE_ENABLE == 0 any functions called to get the parameters supplied
  * to this macro must:
  * a) be static or static inline, and

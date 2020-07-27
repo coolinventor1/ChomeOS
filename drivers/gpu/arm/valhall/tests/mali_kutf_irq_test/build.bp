@@ -30,6 +30,6 @@ bob_kernel_module {
     enabled: false,
     base_build_kutf: {
         enabled: true,
-        kbuild_options: ["CONFIG_MALI_VALHALL_IRQ_LATENCY=m"],
+        kbuild_options: ["CONFIG_MALI_IRQ_LATENCY=m"],
     },
 }

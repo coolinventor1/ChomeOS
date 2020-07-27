@@ -140,12 +140,12 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 	kbdev->pm.backend.ca_cores_enabled = ~0ull;
 	kbdev->pm.backend.gpu_powered = false;
 	kbdev->pm.suspending = false;
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	kbdev->pm.gpu_lost = false;
 #endif
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	kbdev->pm.backend.driver_ready_for_irqs = false;
-#endif /* CONFIG_MALI_VALHALL_DEBUG */
+#endif /* CONFIG_MALI_DEBUG */
 	init_waitqueue_head(&kbdev->pm.backend.gpu_in_desired_state_wait);
 
 	/* Initialise the metrics subsystem */
@@ -177,7 +177,7 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 		kbase_pm_hwcnt_disable_worker);
 	kbase_hwcnt_context_disable(kbdev->hwcnt_gpu_ctx);
 
-	if (IS_ENABLED(CONFIG_MALI_VALHALL_HW_ERRATA_1485982_NOT_AFFECTED)) {
+	if (IS_ENABLED(CONFIG_MALI_HW_ERRATA_1485982_NOT_AFFECTED)) {
 		kbdev->pm.backend.l2_always_on = false;
 		kbdev->pm.backend.gpu_clock_slow_down_wa = false;
 
@@ -185,7 +185,7 @@ int kbase_hwaccess_pm_init(struct kbase_device *kbdev)
 	}
 
 	/* WA1: L2 always_on for GPUs being affected by GPU2017-1336 */
-	if (!IS_ENABLED(CONFIG_MALI_VALHALL_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE)) {
+	if (!IS_ENABLED(CONFIG_MALI_HW_ERRATA_1485982_USE_CLOCK_ALTERNATIVE)) {
 		kbdev->pm.backend.gpu_clock_slow_down_wa = false;
 		if (kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_GPU2017_1336))
 			kbdev->pm.backend.l2_always_on = true;
@@ -320,7 +320,7 @@ static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 	if (WARN_ON_ONCE(!kbdev->pm.backend.gpu_clock_suspend_freq))
 		return;
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ)
+#if defined(CONFIG_MALI_DEVFREQ)
 
 	/* Suspend devfreq */
 	devfreq_suspend_device(kbdev->devfreq);
@@ -332,7 +332,7 @@ static void kbase_pm_l2_clock_slow(struct kbase_device *kbdev)
 	kbase_devfreq_force_freq(kbdev,
 			kbdev->pm.backend.gpu_clock_suspend_freq);
 
-#elif defined(CONFIG_MALI_VALHALL_DVFS) /* CONFIG_MALI_VALHALL_DEVFREQ */
+#elif defined(CONFIG_MALI_VALHALL_DVFS) /* CONFIG_MALI_DEVFREQ */
 
 	if (WARN_ON_ONCE(!clk))
 		return;
@@ -361,7 +361,7 @@ static void kbase_pm_l2_clock_normalize(struct kbase_device *kbdev)
 	if (!kbdev->pm.backend.gpu_clock_slow_down_wa)
 		return;
 
-#if defined(CONFIG_MALI_VALHALL_DEVFREQ)
+#if defined(CONFIG_MALI_DEVFREQ)
 
 	/* Restore GPU clock to the previous one */
 	kbase_devfreq_force_freq(kbdev, kbdev->previous_frequency);
@@ -369,7 +369,7 @@ static void kbase_pm_l2_clock_normalize(struct kbase_device *kbdev)
 	/* Resume devfreq */
 	devfreq_resume_device(kbdev->devfreq);
 
-#elif defined(CONFIG_MALI_VALHALL_DVFS) /* CONFIG_MALI_VALHALL_DEVFREQ */
+#elif defined(CONFIG_MALI_VALHALL_DVFS) /* CONFIG_MALI_DEVFREQ */
 
 	if (WARN_ON_ONCE(!clk))
 		return;
@@ -554,7 +554,7 @@ int kbase_hwaccess_pm_powerup(struct kbase_device *kbdev,
 
 	/* We are ready to receive IRQ's now as power policy is set up, so
 	 * enable them now. */
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	kbdev->pm.backend.driver_ready_for_irqs = true;
 #endif
 	kbase_pm_enable_interrupts(kbdev);
@@ -671,7 +671,7 @@ void kbase_hwaccess_pm_resume(struct kbase_device *kbdev)
 	kbase_pm_lock(kbdev);
 
 	kbdev->pm.suspending = false;
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	kbdev->pm.gpu_lost = false;
 #endif
 	kbase_pm_do_poweron(kbdev, true);
@@ -681,7 +681,7 @@ void kbase_hwaccess_pm_resume(struct kbase_device *kbdev)
 	kbase_pm_unlock(kbdev);
 }
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 void kbase_pm_handle_gpu_lost(struct kbase_device *kbdev)
 {
 	unsigned long flags;
@@ -744,4 +744,4 @@ void kbase_pm_handle_gpu_lost(struct kbase_device *kbdev)
 	wake_up(&kbdev->pm.backend.poweroff_wait);
 	mutex_unlock(&kbdev->pm.lock);
 }
-#endif /* CONFIG_MALI_VALHALL_ARBITER_SUPPORT */
+#endif /* CONFIG_MALI_ARBITER_SUPPORT */

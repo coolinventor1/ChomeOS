@@ -446,11 +446,11 @@ int kbasep_js_devdata_init(struct kbase_device * const kbdev)
 
 	jsdd = &kbdev->js_data;
 
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 	/* Soft-stop will be disabled on a single context by default unless
 	 * softstop_always is set */
 	jsdd->softstop_always = false;
-#endif				/* CONFIG_MALI_VALHALL_DEBUG */
+#endif				/* CONFIG_MALI_DEBUG */
 	jsdd->nr_all_contexts_running = 0;
 	jsdd->nr_user_contexts_running = 0;
 	jsdd->nr_contexts_pullable = 0;
@@ -1607,7 +1607,7 @@ static kbasep_js_release_result kbasep_js_runpool_release_ctx_internal(
 				kbdev, kctx, katom_retained_state);
 
 	if (new_ref_count == 2 && kbase_ctx_flag(kctx, KCTX_PRIVILEGED) &&
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 			!kbase_pm_is_gpu_lost(kbdev) &&
 #endif
 			!kbase_pm_is_suspending(kbdev)) {
@@ -1627,7 +1627,7 @@ static kbasep_js_release_result kbasep_js_runpool_release_ctx_internal(
 	 * which was previously acquired by kbasep_js_schedule_ctx(). */
 	if (new_ref_count == 1 &&
 		(!kbasep_js_is_submit_allowed(js_devdata, kctx) ||
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 			kbase_pm_is_gpu_lost(kbdev) ||
 #endif
 			kbase_pm_is_suspending(kbdev))) {
@@ -1940,7 +1940,7 @@ static bool kbasep_js_schedule_ctx(struct kbase_device *kbdev,
 	 * kbasep_js_suspend() code will cleanup this context instead (by virtue
 	 * of it being called strictly after the suspend flag is set, and will
 	 * wait for this lock to drop) */
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	if (kbase_pm_is_suspending(kbdev) || kbase_pm_is_gpu_lost(kbdev)) {
 #else
 	if (kbase_pm_is_suspending(kbdev)) {
@@ -2021,7 +2021,7 @@ void kbasep_js_schedule_privileged_ctx(struct kbase_device *kbdev,
 	js_devdata = &kbdev->js_data;
 	js_kctx_info = &kctx->jctx.sched_info;
 
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	/* This should only happen in response to a system call
 	 * from a user-space thread.
 	 * In a non-arbitrated environment this can never happen
@@ -2167,7 +2167,7 @@ void kbasep_js_resume(struct kbase_device *kbdev)
 			struct kbase_context *kctx, *n;
 			unsigned long flags;
 
-#ifndef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifndef CONFIG_MALI_ARBITER_SUPPORT
 			spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 
 			list_for_each_entry_safe(kctx, n,
@@ -2445,7 +2445,7 @@ struct kbase_jd_atom *kbase_js_pull(struct kbase_context *kctx, int js)
 			(void *)kctx);
 		return NULL;
 	}
-#ifdef CONFIG_MALI_VALHALL_ARBITER_SUPPORT
+#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	if (kbase_pm_is_suspending(kbdev) || kbase_pm_is_gpu_lost(kbdev))
 #else
 	if (kbase_pm_is_suspending(kbdev))

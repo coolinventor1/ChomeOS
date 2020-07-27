@@ -28,7 +28,7 @@ bob_kernel_module {
         "kutf_suite.c",
         "kutf_utils.c",
     ],
-    kbuild_options: ["CONFIG_MALI_VALHALL_KUTF=m"],
+    kbuild_options: ["CONFIG_MALI_KUTF=m"],
     enabled: false,
     base_build_kutf: {
         enabled: true,

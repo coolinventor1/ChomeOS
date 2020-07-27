@@ -23,7 +23,7 @@
 #include "mali_kbase_hwcnt_gpu.h"
 #include "mali_kbase_hwcnt_types.h"
 #include "mali_kbase.h"
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 #include "backend/gpu/mali_kbase_model_dummy.h"
 #endif
 
@@ -290,7 +290,7 @@ int kbase_hwcnt_gpu_info_init(
 	if (!kbdev || !info)
 		return -EINVAL;
 
-#ifdef CONFIG_MALI_VALHALL_NO_MALI
+#ifdef CONFIG_MALI_NO_MALI
 	/* NO_MALI uses V5 layout, regardless of the underlying platform. */
 	info->type = KBASE_HWCNT_GPU_GROUP_TYPE_V5;
 	info->v5.l2_count = KBASE_DUMMY_MODEL_MAX_MEMSYS_BLOCKS;

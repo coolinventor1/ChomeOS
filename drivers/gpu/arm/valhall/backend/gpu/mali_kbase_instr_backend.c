@@ -71,7 +71,7 @@ int kbase_instr_hwcnt_enable_internal(struct kbase_device *kbdev,
 
 	/* Configure */
 	prfcnt_config = kctx->as_nr << PRFCNT_CONFIG_AS_SHIFT;
-#ifdef CONFIG_MALI_VALHALL_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
+#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
 	if (kbdev->hwcnt.backend.use_secondary_override)
 #else
 	if (enable->use_secondary)
@@ -384,7 +384,7 @@ int kbase_instr_backend_init(struct kbase_device *kbdev)
 
 	kbdev->hwcnt.backend.triggered = 0;
 
-#ifdef CONFIG_MALI_VALHALL_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
+#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
 	kbdev->hwcnt.backend.use_secondary_override = false;
 #endif
 
@@ -401,7 +401,7 @@ void kbase_instr_backend_term(struct kbase_device *kbdev)
 	destroy_workqueue(kbdev->hwcnt.backend.cache_clean_wq);
 }
 
-#ifdef CONFIG_MALI_VALHALL_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
+#ifdef CONFIG_MALI_PRFCNT_SET_SECONDARY_VIA_DEBUG_FS
 void kbase_instr_backend_debugfs_init(struct kbase_device *kbdev)
 {
 	debugfs_create_bool("hwcnt_use_secondary", S_IRUGO | S_IWUSR,

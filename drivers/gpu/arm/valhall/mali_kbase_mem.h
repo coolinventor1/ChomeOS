@@ -1287,7 +1287,7 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
  * @prealloc_sa:        Information about the partial allocation if the amount
  *                      of memory requested is not a multiple of 2MB. One
  *                      instance of struct kbase_sub_alloc must be allocated by
- *                      the caller iff CONFIG_MALI_VALHALL_2MB_ALLOC is enabled.
+ *                      the caller iff CONFIG_MALI_2MB_ALLOC is enabled.
  *
  * Allocates \a nr_pages_requested and updates the alloc object. This function
  * does not allocate new pages from the kernel, and therefore will never trigger
@@ -1313,7 +1313,7 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
  * This ensures that the pool can be grown to the required size and that the
  * allocation can complete without another thread using the newly grown pages.
  *
- * If CONFIG_MALI_VALHALL_2MB_ALLOC is defined and the allocation is >= 2MB, then
+ * If CONFIG_MALI_2MB_ALLOC is defined and the allocation is >= 2MB, then
  * @pool must be alloc->imported.native.kctx->lp_mem_pool. Otherwise it must be
  * alloc->imported.native.kctx->mem_pool.
  * @prealloc_sa is used to manage the non-2MB sub-allocation. It has to be

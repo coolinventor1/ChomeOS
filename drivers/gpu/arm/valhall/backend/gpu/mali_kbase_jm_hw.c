@@ -80,7 +80,7 @@ static u64 kbase_job_write_affinity(struct kbase_device *kbdev,
 	}
 
 	if (unlikely(!affinity)) {
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 		u64 shaders_ready =
 			kbase_pm_get_ready_cores(kbdev, KBASE_PM_CORE_SHADER);
 
@@ -573,11 +573,11 @@ void kbasep_job_slot_soft_or_hard_stop_do_action(struct kbase_device *kbdev,
 
 	if (action == JS_COMMAND_SOFT_STOP) {
 		if (kbase_jd_katom_is_protected(target_katom)) {
-#ifdef CONFIG_MALI_VALHALL_DEBUG
+#ifdef CONFIG_MALI_DEBUG
 			dev_dbg(kbdev->dev,
 					"Attempt made to soft-stop a job that cannot be soft-stopped. core_reqs = 0x%x",
 					(unsigned int)core_reqs);
-#endif			/* CONFIG_MALI_VALHALL_DEBUG */
+#endif			/* CONFIG_MALI_DEBUG */
 			return;
 		}
 

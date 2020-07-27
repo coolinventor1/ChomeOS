@@ -34,6 +34,24 @@
       "revId": "aa320ee37e86f984b79cc4045b9966703202f3ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc8601d_89f6032a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-27T20:15:26Z",
+      "side": 1,
+      "message": "I have already reverted and applied what was upstreamed in another series. Can you upload your changes on top of that? We shouldn\u0027t need to have two copies of that in gerrit.",
+      "parentUuid": "cca10dbf_670f7506",
+      "revId": "aa320ee37e86f984b79cc4045b9966703202f3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6409f4_b8703f69",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-27T20:15:26Z",
+      "side": 1,
+      "message": "This breaks DT platforms. I don\u0027t quite understand why ACPI is special here. Shouldn\u0027t it be getting parsed and seeing the i2c device id like how DT platforms work? Basically id should never be NULL.",
+      "range": {
+        "startLine": 854,
+        "startChar": 1,
+        "endLine": 854,
+        "endChar": 47
+      },
+      "revId": "0f7acb3811998ad8504e0a99eef5d59360d74ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

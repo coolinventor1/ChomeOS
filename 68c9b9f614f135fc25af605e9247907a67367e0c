@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71746f6_99fdb9ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-07-27T17:29:05Z",
+      "side": 1,
+      "message": "Pre-requisite for applying an upstream series leading to patch that was reviewed in 4.19. Self +2\u0027ing.",
+      "revId": "68c9b9f614f135fc25af605e9247907a67367e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

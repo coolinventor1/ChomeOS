@@ -34,6 +34,24 @@
       "revId": "53e056a5d5db833bfea708350cfdaf5ad4b033f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39017ef7_1fd4d061",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-07-27T17:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb45696_e494284f",
+      "revId": "53e056a5d5db833bfea708350cfdaf5ad4b033f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

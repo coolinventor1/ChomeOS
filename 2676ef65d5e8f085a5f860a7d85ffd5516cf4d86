@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7794968_1ff0ac2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 102
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-27T09:18:04Z",
+      "side": 1,
+      "message": "Squash CL:2310095 (FIXUP: xhci: mediatek: add mt8192 xHCI runtime support) into CL:2186611 (CHROMIUM: arm64: dts: mt8192: asurada: Add ssusb node) and CL:2184671 (WIP: xhci: mediatek: add mt8192 xHCI runtime support)",
+      "revId": "2676ef65d5e8f085a5f860a7d85ffd5516cf4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

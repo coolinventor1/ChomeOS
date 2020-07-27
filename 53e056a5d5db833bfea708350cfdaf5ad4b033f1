@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b74c44cf_543d52af",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T07:40:37Z",
+      "side": 1,
+      "message": "Ha, this one is potentially a bit tricky. I wonder what happens if you have swiotlb\u003dforce, maybe you don\u0027t care about the memory being bounce again. Probably not, I guess...",
+      "revId": "53e056a5d5db833bfea708350cfdaf5ad4b033f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

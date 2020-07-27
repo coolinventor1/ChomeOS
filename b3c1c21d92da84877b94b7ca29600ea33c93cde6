@@ -16,6 +16,23 @@
       "revId": "b3c1c21d92da84877b94b7ca29600ea33c93cde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1311fec6_fd4cab68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-27T16:46:47Z",
+      "side": 1,
+      "message": "LGTM. Please also prepare this series for 5.4. Ezkinil (Zork) uses RTL8822CE and requires these changes.",
+      "revId": "b3c1c21d92da84877b94b7ca29600ea33c93cde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

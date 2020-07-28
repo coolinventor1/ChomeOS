@@ -16,6 +16,23 @@
       "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53238dc5_82598134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T17:00:43Z",
+      "side": 1,
+      "message": "Hey all,\n\nCould you also please take a look at this kernel series and comment? I am getting ready to send it up to Marcel.\n\nThanks\nAbhishek",
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -971,3 +971,12 @@
 		enable-gpios = <&pio 131 GPIO_ACTIVE_HIGH>;
 	};
 };
+
+&scp {
+	status = "okay";
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mtk,rpmsg-name = "cros-ec-rpmsg";
+	};
+};

@@ -52,6 +52,24 @@
       "revId": "aa320ee37e86f984b79cc4045b9966703202f3ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356af541_cc47d0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T01:40:20Z",
+      "side": 1,
+      "message": "Ah I see that was done already. Wow this thread is working well.",
+      "parentUuid": "cdc8601d_89f6032a",
+      "revId": "aa320ee37e86f984b79cc4045b9966703202f3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

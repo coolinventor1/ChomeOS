@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f56189b9_adee36f8",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-07-28T08:58:24Z",
+      "side": 1,
+      "message": "Should I add the `#ifdef CONFIG_SWIOTLB` around this? Or remove the `#ifdef CONFIG_SWIOTLB` in https://crrev.com/c/2318498/3/include/linux/device.h#1286",
+      "range": {
+        "startLine": 329,
+        "startChar": 48,
+        "endLine": 329,
+        "endChar": 62
+      },
+      "revId": "6b26e83055d9ae45228aee5c58c3aab71c1cc68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c234655c_8bda04f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:13:48Z",
+      "side": 1,
+      "message": "nit:  should be two words -- Chrome OS",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae0e3f6_36b85d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:13:48Z",
+      "side": 1,
+      "message": "did you want review on this?  I think it is already in the 4.19 branch?",
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc1798e_d04f2e97",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:13:48Z",
+      "side": 1,
+      "message": "seems  different from the posted patch?\n+int task_set_core_sched(int set, struct task_struct *tsk) { return -ENOTSUPP; }",
+      "range": {
+        "startLine": 2018,
+        "startChar": 0,
+        "endLine": 2018,
+        "endChar": 47
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

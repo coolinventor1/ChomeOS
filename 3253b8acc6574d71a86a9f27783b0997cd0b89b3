@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "4ad9ba08_29570a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:25:59Z",
+      "side": 1,
+      "message": "seems fine but slightly different from 4.19 and what was linked in the commit message -- maybe update the link?",
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfc1798e_d04f2e97",
         "filename": "include/linux/sched.h",
         "patchSetId": 8
@@ -58,6 +75,53 @@
         "startChar": 0,
         "endLine": 2018,
         "endChar": 47
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a06a2e56_8e5ffa05",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:25:59Z",
+      "side": 1,
+      "message": "also seems different from what landed in 4.19",
+      "parentUuid": "bfc1798e_d04f2e97",
+      "range": {
+        "startLine": 2018,
+        "startChar": 0,
+        "endLine": 2018,
+        "endChar": 47
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc76c5d_1170f477",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7673,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T04:25:59Z",
+      "side": 1,
+      "message": "seems different from 4.19 and what is linked in the commit message",
+      "range": {
+        "startLine": 7663,
+        "startChar": 0,
+        "endLine": 7673,
+        "endChar": 36
       },
       "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

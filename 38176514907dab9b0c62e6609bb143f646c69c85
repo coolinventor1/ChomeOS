@@ -106,6 +106,24 @@
       "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2347625c_a854edaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:05:47Z",
+      "side": 1,
+      "message": "Wow, what a mess.  So they landed v8 plus some other small changes and skipped landing the bindings?  Really weird.",
+      "parentUuid": "671613cb_e2f620e6",
+      "revId": "38176514907dab9b0c62e6609bb143f646c69c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

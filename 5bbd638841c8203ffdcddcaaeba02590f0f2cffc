@@ -22,6 +22,30 @@
       "revId": "5bbd638841c8203ffdcddcaaeba02590f0f2cffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c507dd1_b171c521",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-07-28T14:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79730879_f7eb81ad",
+      "range": {
+        "startLine": 907,
+        "startChar": 31,
+        "endLine": 907,
+        "endChar": 40
+      },
+      "revId": "5bbd638841c8203ffdcddcaaeba02590f0f2cffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

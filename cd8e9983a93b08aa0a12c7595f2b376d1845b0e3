@@ -85,6 +85,30 @@
     },
     {
       "key": {
+        "uuid": "3dbf52a9_a60a6295",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T18:46:17Z",
+      "side": 1,
+      "message": "Ok - If we\u0027re trying to keep 5.4 similar to 4.19. probably would have been simpler to keep the fix-up as a separate patch, but I see you noted that it\u0027s got the fixup as well in the next patchset",
+      "parentUuid": "d30b9311_5dfd798a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "cd8e9983a93b08aa0a12c7595f2b376d1845b0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8dab8d8_a4aa81a0",
         "filename": "arch/x86/entry/common.c",
         "patchSetId": 8

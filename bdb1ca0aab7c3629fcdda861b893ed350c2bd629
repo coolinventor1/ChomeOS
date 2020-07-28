@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db2ccf9d_1b077db0",
+        "filename": "drivers/thunderbolt/ctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-28T02:22:31Z",
+      "side": 1,
+      "message": "Should we maintain the same format as the other errors (CFG_ERROR(...)) even though this is not  a warning stacktrace?",
+      "range": {
+        "startLine": 287,
+        "startChar": 19,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "bdb1ca0aab7c3629fcdda861b893ed350c2bd629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820c3261_baaa45f8",
+        "filename": "drivers/thunderbolt/tb_msgs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-28T02:22:31Z",
+      "side": 1,
+      "message": "Why 15? Is this documented in the USB4 spec somewhere?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "bdb1ca0aab7c3629fcdda861b893ed350c2bd629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

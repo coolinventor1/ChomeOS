@@ -739,9 +739,9 @@ static int gmc_v10_0_sw_init(void *handle)
 	 * TODO: will check if it's really needed on asic.
 	 */
 	if (amdgpu_emu_mode == 1)
-		adev->gmc.stolen_size = 0;
+		adev->gmc.stolen_vga_size = 0;
 	else
-		adev->gmc.stolen_size = 9 * 1024 *1024;
+		adev->gmc.stolen_vga_size = 9 * 1024 *1024;
 
 	r = dma_set_mask_and_coherent(adev->dev, DMA_BIT_MASK(44));
 	if (r) {
@@ -753,7 +753,7 @@ static int gmc_v10_0_sw_init(void *handle)
 	if (r)
 		return r;
 
-	adev->gmc.stolen_size = gmc_v10_0_get_vbios_fb_size(adev);
+	adev->gmc.stolen_vga_size = gmc_v10_0_get_vbios_fb_size(adev);
 
 	/* Memory manager */
 	r = amdgpu_bo_init(adev);

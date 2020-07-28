@@ -61,6 +61,30 @@
     },
     {
       "key": {
+        "uuid": "d30b9311_5dfd798a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-07-28T15:01:45Z",
+      "side": 1,
+      "message": "You\u0027re right - the patchwork link is the latest patch upstream (which does not apply to 5.4). This version I applied to 5.4 is based on the 4.19 but with some bug fixes. So there\u0027s really no good patchwork link I can use.\n\nI suggest let us leave the patchwork link as it is in this patch. Or, I could just change the patch to CHROMIUM and keep the patchwork link as an advisory since really the patch is a modified-upstream version for downstream.\n\n(So if I don\u0027t hear objections, I will just change this to CHROMIUM).",
+      "parentUuid": "e98d8a8f_12e8a96a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "cd8e9983a93b08aa0a12c7595f2b376d1845b0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8dab8d8_a4aa81a0",
         "filename": "arch/x86/entry/common.c",
         "patchSetId": 8

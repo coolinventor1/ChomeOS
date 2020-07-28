@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d3b4c86_20d6f542",
+        "filename": "drivers/thunderbolt/usb4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-28T02:00:55Z",
+      "side": 1,
+      "message": "Why not just export the usb4_port_set_configured(struct tb_port *, bool) function directly?\n\nAdding two separate functions just for the boolean argument seems superfluous.",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 45
+      },
+      "revId": "a2f03400fd835b8d22aafd7634cf50df73c093be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

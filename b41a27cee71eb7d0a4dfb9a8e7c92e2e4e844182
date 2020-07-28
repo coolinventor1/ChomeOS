@@ -51,6 +51,24 @@
       "revId": "b41a27cee71eb7d0a4dfb9a8e7c92e2e4e844182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0adff312_8f5af66f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 103
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-07-28T09:35:20Z",
+      "side": 1,
+      "message": "Hi CK,\nI\u0027ve added CL:2320220 which should fix the issue, please help give it a try.\n\nAlso please help to also try with EC firmware built from newest EC ToT (CL:2152025) that should include the two corresponding EC CL (CL:2247432 and CL:2100327), thanks.",
+      "parentUuid": "b7ce3ada_7c2c4730",
+      "revId": "b41a27cee71eb7d0a4dfb9a8e7c92e2e4e844182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

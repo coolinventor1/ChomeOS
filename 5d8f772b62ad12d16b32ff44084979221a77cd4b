@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e7d97c6_2fbc37dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T00:28:17Z",
+      "side": 1,
+      "message": "This actually seems to still abort suspend a little earlier, but things work without it.  I still might try to submit it w/ an updated description...",
+      "revId": "5d8f772b62ad12d16b32ff44084979221a77cd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

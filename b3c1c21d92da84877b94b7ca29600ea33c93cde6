@@ -33,6 +33,24 @@
       "revId": "b3c1c21d92da84877b94b7ca29600ea33c93cde6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6227eca_d932a013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-07-28T02:49:29Z",
+      "side": 1,
+      "message": "Yes, I am checking out a Ezkinil to verify the patches. Thanks for remidning!",
+      "parentUuid": "1311fec6_fd4cab68",
+      "revId": "b3c1c21d92da84877b94b7ca29600ea33c93cde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

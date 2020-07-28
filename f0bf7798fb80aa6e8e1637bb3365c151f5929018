@@ -22,6 +22,30 @@
       "revId": "f0bf7798fb80aa6e8e1637bb3365c151f5929018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445fc2c8_01074ecf",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T07:58:46Z",
+      "side": 1,
+      "message": "Yes I\u0027ve already addressed the comments but I haven\u0027t uploaded here because I was going to upload FROMLIST. I can upload it here and you can send the pile along. One sec...",
+      "parentUuid": "460d27de_f97fa724",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 0
+      },
+      "revId": "f0bf7798fb80aa6e8e1637bb3365c151f5929018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

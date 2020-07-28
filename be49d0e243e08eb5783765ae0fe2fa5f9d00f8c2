@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8020ebd3_2a961c09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "nit: s/hci/HCI",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb179ca7_f4ea7efa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "Can we make these into commit message as the test section?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b78f066e_e89aa985",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -33,6 +79,190 @@
       "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ea31f8f_19e55d04",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "Instead of putting a raw number with a comment, can this be replaced by a macro?",
+      "range": {
+        "startLine": 3388,
+        "startChar": 21,
+        "endLine": 3388,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741939eb_885b341a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 3390,
+        "startChar": 24,
+        "endLine": 3390,
+        "endChar": 25
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854a0f24_7251a06b",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "nit: a comment would be helpful here.",
+      "range": {
+        "startLine": 3435,
+        "startChar": 2,
+        "endLine": 3436,
+        "endChar": 31
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46109cf8_68681f16",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5986,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "We probably want to lock hdev before checking these fields.",
+      "range": {
+        "startLine": 5986,
+        "startChar": 1,
+        "endLine": 5986,
+        "endChar": 43
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0f2f12_947e6f87",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "Is there a macro that we can refer to?",
+      "range": {
+        "startLine": 5994,
+        "startChar": 21,
+        "endLine": 5994,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb8a81d_69f36056",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6003,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "A naive question: Is this handling the case where the local controller issued the reconnection given that the local host is suspended?",
+      "range": {
+        "startLine": 6003,
+        "startChar": 12,
+        "endLine": 6003,
+        "endChar": 41
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c7ca2d_104ba165",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6035,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "It looks to me that no matter what the subevent is, the action is always copying the address and assign the type. Can this be condensed into the following?\n\nswitch (subevent) {\n\tcase HCI_EV_LE_ADVERTISING_REPORT:\n\tcase HCI_EV_LE_DIRECT_ADV_REPORT:\n\tcase HCI_EV_LE_EXT_ADV_REPORT:\n\t\tif (!num_reports)\n\t\t\tbreak;\n\t\tadv \u003d (void *)(ptr + 1);\n\t\tbacpy(\u0026hdev-\u003ewake_addr, \u0026adv-\u003ebdaddr);\n\t\thdev-\u003ewake_addr_type \u003d adv-\u003ebdaddr_type;\n\t\tbreak;\n}",
+      "range": {
+        "startLine": 6012,
+        "startChar": 2,
+        "endLine": 6035,
+        "endChar": 3
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d46d89_96f5c5b8",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6038,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-28T17:56:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 6038,
+        "startChar": 22,
+        "endLine": 6038,
+        "endChar": 25
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

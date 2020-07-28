@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f33e866a_30acde91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T00:35:51Z",
+      "side": 1,
+      "message": "device?",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "a99c673872fb53c079701bf3c6cc523c1e6292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f15790_44e4d8a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T00:35:51Z",
+      "side": 1,
+      "message": "device swiotlb",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "a99c673872fb53c079701bf3c6cc523c1e6292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c705697a_6a9f9ed9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T00:35:51Z",
+      "side": 1,
+      "message": "Blank line to separate paragraphs, then device.",
+      "revId": "a99c673872fb53c079701bf3c6cc523c1e6292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38a6d9e_50f5aa56",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T00:35:51Z",
+      "side": 1,
+      "message": "Huh this looks wrong.\n\nShould it be\n\nif (!hwdev-\u003edma_io_tlb_mem \u0026\u0026 no_iotlb_memory) ?\n\nThat is, if we have hwdev-\u003edma_io_tlb_mem, we should not need to care about whatever no_iotlb_memory is set to.",
+      "revId": "a99c673872fb53c079701bf3c6cc523c1e6292b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

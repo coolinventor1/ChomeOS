@@ -34,6 +34,24 @@
       "revId": "d8ae71ba2f79db5b2b7d9a7a3ddabd41b758cb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089f13de_225457cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-28T18:09:30Z",
+      "side": 1,
+      "message": "You\u0027re correct, this one is Apple-specific. Shouldn\u0027t be needed in the series.",
+      "parentUuid": "f5772c2b_c9bea724",
+      "revId": "d8ae71ba2f79db5b2b7d9a7a3ddabd41b758cb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

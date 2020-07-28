@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8248f05c_c88d66bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T19:54:16Z",
+      "side": 1,
+      "message": "I would note it\u0027s also got a fix-up relative to the version in 4.19",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 80
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bae0e3f6_36b85d6a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -94,6 +117,30 @@
       "side": 1,
       "message": "also seems different from what landed in 4.19",
       "parentUuid": "bfc1798e_d04f2e97",
+      "range": {
+        "startLine": 2018,
+        "startChar": 0,
+        "endLine": 2018,
+        "endChar": 47
+      },
+      "revId": "3253b8acc6574d71a86a9f27783b0997cd0b89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65403227_93e96c7e",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-07-28T19:54:16Z",
+      "side": 1,
+      "message": "NVM this is a squash of the 4.19 patch and a fixup",
+      "parentUuid": "a06a2e56_8e5ffa05",
       "range": {
         "startLine": 2018,
         "startChar": 0,

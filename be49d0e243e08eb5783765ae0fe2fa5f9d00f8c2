@@ -105,6 +105,30 @@
     },
     {
       "key": {
+        "uuid": "85cd8ed1_6219c789",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Will just remove the comment. This function is just zeroing these out.",
+      "parentUuid": "0ea31f8f_19e55d04",
+      "range": {
+        "startLine": 3388,
+        "startChar": 21,
+        "endLine": 3388,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "741939eb_885b341a",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -116,6 +140,30 @@
       "writtenOn": "2020-07-28T17:56:55Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 3390,
+        "startChar": 24,
+        "endLine": 3390,
+        "endChar": 25
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a607cf0d_25b38feb",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "I\u0027m just zeroing these out.",
+      "parentUuid": "741939eb_885b341a",
       "range": {
         "startLine": 3390,
         "startChar": 24,
@@ -151,6 +199,30 @@
     },
     {
       "key": {
+        "uuid": "0df2ab1f_e32af3d1",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Disagree. I think the function names are clear enough to indicate what\u0027s going on. \n\nAlso, the more comprehensive comment on how the wake reason is stored is already being provided in hci_event.c and it doesn\u0027t make sense to duplicate it here.",
+      "parentUuid": "854a0f24_7251a06b",
+      "range": {
+        "startLine": 3435,
+        "startChar": 2,
+        "endLine": 3436,
+        "endChar": 31
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46109cf8_68681f16",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -174,6 +246,30 @@
     },
     {
       "key": {
+        "uuid": "f2bd0a3a_b3ef1393",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5986,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46109cf8_68681f16",
+      "range": {
+        "startLine": 5986,
+        "startChar": 1,
+        "endLine": 5986,
+        "endChar": 43
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d0f2f12_947e6f87",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -185,6 +281,30 @@
       "writtenOn": "2020-07-28T17:56:55Z",
       "side": 1,
       "message": "Is there a macro that we can refer to?",
+      "range": {
+        "startLine": 5994,
+        "startChar": 21,
+        "endLine": 5994,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3776f88d_e0444dbc",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Will add it to mgmt.h",
+      "parentUuid": "5d0f2f12_947e6f87",
       "range": {
         "startLine": 5994,
         "startChar": 21,
@@ -220,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "0f67ec89_1df7d8df",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6003,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "When we set up the event filter, we handle automatic connection complete. This is capturing that scenario.",
+      "parentUuid": "deb8a81d_69f36056",
+      "range": {
+        "startLine": 6003,
+        "startChar": 12,
+        "endLine": 6003,
+        "endChar": 41
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c7ca2d_104ba165",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -231,6 +375,30 @@
       "writtenOn": "2020-07-28T17:56:55Z",
       "side": 1,
       "message": "It looks to me that no matter what the subevent is, the action is always copying the address and assign the type. Can this be condensed into the following?\n\nswitch (subevent) {\n\tcase HCI_EV_LE_ADVERTISING_REPORT:\n\tcase HCI_EV_LE_DIRECT_ADV_REPORT:\n\tcase HCI_EV_LE_EXT_ADV_REPORT:\n\t\tif (!num_reports)\n\t\t\tbreak;\n\t\tadv \u003d (void *)(ptr + 1);\n\t\tbacpy(\u0026hdev-\u003ewake_addr, \u0026adv-\u003ebdaddr);\n\t\thdev-\u003ewake_addr_type \u003d adv-\u003ebdaddr_type;\n\t\tbreak;\n}",
+      "range": {
+        "startLine": 6012,
+        "startChar": 2,
+        "endLine": 6035,
+        "endChar": 3
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf2853f_60f56c82",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6035,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Unfortunately no because the structures are different.\n\nWhile LE_ADV_REPORT and LE_DIRECT_ADV_REPORT share the same-ish structure, LE_EXT_ADV_REPORT does not. Hence the switch statement on the subevent.",
+      "parentUuid": "c7c7ca2d_104ba165",
       "range": {
         "startLine": 6012,
         "startChar": 2,
@@ -263,6 +431,30 @@
       "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78015447_59b60a85",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6038,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d46d89_96f5c5b8",
+      "range": {
+        "startLine": 6038,
+        "startChar": 22,
+        "endLine": 6038,
+        "endChar": 25
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

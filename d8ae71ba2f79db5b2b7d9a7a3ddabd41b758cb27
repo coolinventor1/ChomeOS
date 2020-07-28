@@ -16,6 +16,24 @@
       "revId": "d8ae71ba2f79db5b2b7d9a7a3ddabd41b758cb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5772c2b_c9bea724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-28T02:31:51Z",
+      "side": 1,
+      "message": "Actually, on closer inspection, the next two CLs seem platform-agnostic. But this comment still holds for this specific CL.",
+      "parentUuid": "1af3726b_aeadc4ac",
+      "revId": "d8ae71ba2f79db5b2b7d9a7a3ddabd41b758cb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

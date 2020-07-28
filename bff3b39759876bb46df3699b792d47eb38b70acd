@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "396e46fd_232108fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-28T20:58:09Z",
+      "side": 1,
+      "message": "Updated per review comments from Miao. PTAL.\n\n(Also, please check rest of series. There\u0027s two other patches that need +1s)\n\nI\u0027ve tested this on 5.4 kernel suspend/resume w/ timer wake, reconnection and random BT event.",
+      "revId": "bff3b39759876bb46df3699b792d47eb38b70acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

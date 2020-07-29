@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb9180ea_27a9f48e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:35:39Z",
+      "side": 1,
+      "message": "LGTM, but I think you\u0027ll run into one more conflict when you remove seqno from the ancestor patch. Shouldn\u0027t be too hard to resolve.",
+      "revId": "a4537e3403a1046fcf90d31d0fed9a98ae4db996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

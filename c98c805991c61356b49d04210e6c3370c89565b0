@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "781fdc9b_65190dc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-07-29T11:36:53Z",
+      "side": 1,
+      "message": "A note to this CL:\n\nI\u0027m fixing some Mali config naming issues, and soon a new name \"CONFIG_MALI_PLATFORM_NAME\" should be used after the change landed. (I\u0027ll let you know when)",
+      "revId": "c98c805991c61356b49d04210e6c3370c89565b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

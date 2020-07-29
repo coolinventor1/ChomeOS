@@ -196,6 +196,29 @@
     },
     {
       "key": {
+        "uuid": "2a618598_de1f8674",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T20:40:49Z",
+      "side": 1,
+      "message": "Is this necessary? If it\u0027s an invalid name with special characters, the string compare in driver_is_allowed() will return a false. Besides, this doesn\u0027t prevent anyone from adding multiple fake names (which are \"valid\" but don\u0027t refer to any driver, e.g +foo, +bar, +alice, + bob).\n\nThis check can be done in the userspace tool writing the sysfs node.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a98602cf_3f5eac78",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3

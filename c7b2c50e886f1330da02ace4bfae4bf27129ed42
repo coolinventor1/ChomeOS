@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d024fa69_f50109cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:51:39Z",
+      "side": 1,
+      "message": "Could you please evaluate the fixes listed by the review bot to ensure we either have all of them or explain why they are not applicable?",
+      "revId": "c7b2c50e886f1330da02ace4bfae4bf27129ed42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

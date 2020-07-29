@@ -34,6 +34,29 @@
       "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11785d90_3a44e601",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T19:49:59Z",
+      "side": 1,
+      "message": "Please use the list API [1], which will avoid the need for this limit, as well repeating the iteration logic in other places.\n\n[1]: https://elixir.bootlin.com/linux/latest/source/include/linux/list.h",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

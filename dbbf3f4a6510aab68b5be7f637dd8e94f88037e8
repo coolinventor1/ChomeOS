@@ -16,6 +16,23 @@
       "revId": "dbbf3f4a6510aab68b5be7f637dd8e94f88037e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e445c5f7_417eb432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-29T21:19:18Z",
+      "side": 1,
+      "message": "and I should have read Sean\u0027s message more carefully, it warned me about the fix.",
+      "revId": "dbbf3f4a6510aab68b5be7f637dd8e94f88037e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

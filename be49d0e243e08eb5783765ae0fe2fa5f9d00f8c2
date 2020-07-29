@@ -129,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "b68443d3_f7f45047",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85cd8ed1_6219c789",
+      "range": {
+        "startLine": 3388,
+        "startChar": 21,
+        "endLine": 3388,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "741939eb_885b341a",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -176,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "26aa8309_0c669dd3",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a607cf0d_25b38feb",
+      "range": {
+        "startLine": 3390,
+        "startChar": 24,
+        "endLine": 3390,
+        "endChar": 25
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "854a0f24_7251a06b",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -220,6 +268,30 @@
       "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6ac83b_298f0c64",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0df2ab1f_e32af3d1",
+      "range": {
+        "startLine": 3435,
+        "startChar": 2,
+        "endLine": 3436,
+        "endChar": 31
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -317,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "e72630dd_ea98bf1a",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5994,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3776f88d_e0444dbc",
+      "range": {
+        "startLine": 5994,
+        "startChar": 21,
+        "endLine": 5994,
+        "endChar": 24
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deb8a81d_69f36056",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -364,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "162f7558_4da240c5",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6003,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f67ec89_1df7d8df",
+      "range": {
+        "startLine": 6003,
+        "startChar": 12,
+        "endLine": 6003,
+        "endChar": 41
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7c7ca2d_104ba165",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -408,6 +528,30 @@
       "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31fff91c_c1ec0e49",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6035,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:14:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bf2853f_60f56c82",
+      "range": {
+        "startLine": 6012,
+        "startChar": 2,
+        "endLine": 6035,
+        "endChar": 3
+      },
+      "revId": "be49d0e243e08eb5783765ae0fe2fa5f9d00f8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

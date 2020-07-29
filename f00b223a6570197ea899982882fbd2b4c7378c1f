@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4ccbf7a_20bb6e5d",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T23:41:18Z",
+      "side": 1,
+      "message": "nit: Can we please use the prefix \"pci_\" with functions here? Other files in this directory use that naming scheme.",
+      "revId": "f00b223a6570197ea899982882fbd2b4c7378c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

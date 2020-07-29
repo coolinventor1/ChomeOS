@@ -103,4 +103,12 @@ config VIRTIO_WL
 
 	 If unsure, say 'N'.
 
+config VIRTIO_HOST_CLOCK
+	bool "Virtio host clock driver"
+	depends on VIRTIO
+	---help---
+	 This driver supports getting host clock values from guest.
+
+	 If unsure, say 'N'.
+
 endif # VIRTIO_MENU

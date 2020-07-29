@@ -52,5 +52,6 @@
 /* Chrome OS-specific devices */
 #define VIRTIO_ID_WL           63 /* virtio wayland */
 #define VIRTIO_ID_TPM          62 /* virtio tpm */
+#define VIRTIO_ID_HOST_CLOCK   61 /* virtio host clock */
 
 #endif /* _LINUX_VIRTIO_IDS_H */

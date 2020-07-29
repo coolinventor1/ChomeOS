@@ -19,6 +19,7 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
+#define PDC_MAX_IRQS_PER_REG	32
 #define PDC_MAX_IRQS		168
 #define PDC_MAX_GPIO_IRQS	256
 
@@ -40,6 +41,7 @@ static DEFINE_RAW_SPINLOCK(pdc_lock);
 static void __iomem *pdc_base;
 static struct pdc_pin_region *pdc_region;
 static int pdc_region_cnt;
+static unsigned int pdc_max_reg;
 
 static void pdc_reg_write(int reg, u32 i, u32 val)
 {
@@ -341,6 +343,7 @@ static const struct irq_domain_ops qcom_pdc_gpio_ops = {
 static int pdc_setup_pin_mapping(struct device_node *np)
 {
 	int ret, n;
+	u32 reg, pin_cnt = 0;
 
 	n = of_property_count_elems_of_size(np, "qcom,pdc-ranges", sizeof(u32));
 	if (n <= 0 || n % 3)
@@ -369,7 +372,17 @@ static int pdc_setup_pin_mapping(struct device_node *np)
 						 &pdc_region[n].cnt);
 		if (ret)
 			return ret;
+		pin_cnt = max(pin_cnt,
+			      pdc_region[n].pin_base + pdc_region[n].cnt);
 	}
+
+	if (pin_cnt > PDC_MAX_IRQS)
+		return -EINVAL;
+
+	pdc_max_reg = DIV_ROUND_UP(pin_cnt, PDC_MAX_IRQS_PER_REG);
+
+	for (reg = 0; reg < pdc_max_reg; reg++)
+		pdc_reg_write(IRQ_ENABLE_BANK, reg, 0);
 
 	return 0;
 }

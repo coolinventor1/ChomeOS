@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2599db2c_56a9fa39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-07-29T18:27:57Z",
+      "side": 1,
+      "message": "Hmm, i did remove the extra space, it still came back?!",
+      "revId": "72e7a56a2c7a14d9a8da94320b16fb6f07a1b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

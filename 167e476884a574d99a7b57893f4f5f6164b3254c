@@ -34,6 +34,24 @@
       "revId": "167e476884a574d99a7b57893f4f5f6164b3254c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f4f9683_54e205b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T18:16:48Z",
+      "side": 1,
+      "message": "Up to you. I think it\u0027s fine to keep them as is. If they end up getting into the maintainer branches in the next day or two, then re-uploading (and re-arranging) them as FROMGIT shouldn\u0027t take too long.",
+      "parentUuid": "a3b2a2ec_25f855df",
+      "revId": "167e476884a574d99a7b57893f4f5f6164b3254c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

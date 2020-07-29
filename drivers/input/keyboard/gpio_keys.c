@@ -391,6 +391,8 @@ static irqreturn_t gpio_keys_gpio_isr(int irq, void *dev_id)
 {
 	struct gpio_button_data *bdata = dev_id;
 
+	pr_info("DOUG: %s\n", __func__);
+
 	BUG_ON(irq != bdata->irq);
 
 	if (bdata->button->wakeup) {
@@ -435,6 +437,8 @@ static irqreturn_t gpio_keys_irq_isr(int irq, void *dev_id)
 	struct gpio_button_data *bdata = dev_id;
 	struct input_dev *input = bdata->input;
 	unsigned long flags;
+
+	pr_info("DOUG: %s\n", __func__);
 
 	BUG_ON(irq != bdata->irq);
 
@@ -686,6 +690,8 @@ static void gpio_keys_close(struct input_dev *input)
  * Handlers for alternative sources of platform_data
  */
 
+static unsigned int doug_testing_irq;
+
 /*
  * Translate properties into platform_data
  */
@@ -729,6 +735,11 @@ gpio_keys_get_devtree_pdata(struct device *dev)
 		}
 
 		fwnode_property_read_string(child, "label", &button->desc);
+
+		if (strcmp(button->desc, "Testing") == 0) {
+			pr_info("DOUG: Found testing button, irq=%d!\n", button->irq);
+			doug_testing_irq = button->irq;
+		}
 
 		if (fwnode_property_read_u32(child, "linux,input-type",
 					     &button->type))
@@ -1032,6 +1043,29 @@ static void __exit gpio_keys_exit(void)
 
 late_initcall(gpio_keys_init);
 module_exit(gpio_keys_exit);
+
+static int run_doug_test(const char *buffer, const struct kernel_param *kp)
+{
+	int i;
+
+	pr_info("DOUG: About to disable irq %d\n", doug_testing_irq);
+	disable_irq(doug_testing_irq);
+
+	pr_info("DOUG: delaying for 5 seconds\n");
+	for (i = 0; i < 5; i++) {
+		pr_info("DOUG: %d...\n", i);
+		msleep(1000);
+	}
+	pr_info("DOUG: %d\n", i);
+
+	pr_info("DOUG: Enabling again %d\n", doug_testing_irq);
+	enable_irq(doug_testing_irq);
+
+	return 0;
+}
+
+
+module_param_call(doug_test, run_doug_test, NULL, NULL, 0200);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Phil Blundell <pb@handhelds.org>");

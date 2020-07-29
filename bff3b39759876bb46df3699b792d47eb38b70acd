@@ -16,6 +16,24 @@
       "revId": "bff3b39759876bb46df3699b792d47eb38b70acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddd0ff91_2b4de03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-29T00:16:59Z",
+      "side": 1,
+      "message": "The other two CLs were +1\u0027ed. This one is also good to go.",
+      "parentUuid": "396e46fd_232108fa",
+      "revId": "bff3b39759876bb46df3699b792d47eb38b70acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

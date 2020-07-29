@@ -291,6 +291,30 @@
     },
     {
       "key": {
+        "uuid": "68c270ed_7ff0eb38",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T22:39:50Z",
+      "side": 1,
+      "message": "\u003e \u003e I see. Do we have a mechanism to:\n\u003e \u003e - Update the allowlist and re-run the allowlist tool without rebooting the device / applying an update.\n\u003e \u003e \u003cor\u003e\n\u003e \u003e - Trigger some other binary to remove entries from the allowlist without rebooting the device / applying an update.\n\u003e \n\u003e No. Currently we do not. So per the current plan, the allowlist shall be initialized once at boot, *before* any of the external PCI devices are brought up. If the allowlist is changed at runtime after boot, the onus is on userspace to unbind or bind any of the *existing* devices that have already been detected, to the driver in question (whose allowlist status is being changed). The runtime changing of allowlist is more of a provision that we never hope to use, but can be used if we want it for some reason later.\n\nBTW, if the driver in question (whose allowlist status is being changed) is built as a module, then the simplest way would be to rmmod the driver before updating the allowlist, and then inserting it again after the allowlist has been updated.",
+      "parentUuid": "d2e45e88_2957c5b1",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a618598_de1f8674",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3

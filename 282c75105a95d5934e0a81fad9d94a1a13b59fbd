@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1888fa7a_63f9e809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:48:47Z",
+      "side": 1,
+      "message": "This patch looks fine, but needs to be re-ordered with the destroy mutex patch",
+      "revId": "282c75105a95d5934e0a81fad9d94a1a13b59fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

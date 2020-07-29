@@ -125,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "13967856_2877a97f",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T20:18:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2cf035ef_36ad575c",
+      "range": {
+        "startLine": 28,
+        "startChar": 49,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2af794d_e9d19f77",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -148,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "2906fcea_6cde2936",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T20:18:22Z",
+      "side": 1,
+      "message": "Actually I had put \u003c\u003e in comments just to illustrate that drivername can be anything :-). Valid input will be +xhci_hcd and not +\u003cxhci_hcd\u003e. I will fix the comments.",
+      "parentUuid": "e2af794d_e9d19f77",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a98602cf_3f5eac78",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -168,6 +216,30 @@
       "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd511b8_594d6aab",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T20:18:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a98602cf_3f5eac78",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

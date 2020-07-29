@@ -219,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "26233e95_20a37852",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T21:00:35Z",
+      "side": 1,
+      "message": "\u003e More of a query: What\u0027s the use case to remove a driver from the allowlist, once it\u0027s already been added?\n\nThis is left more as an escape hatch, should some (new) vulnerability is discovered in a driver that has been already been allowed, and the vulnerability is so severe that it cannot wait for the allowlist to be updated (i.e. needs to be done in a running system).",
+      "parentUuid": "42e0776c_7bd61232",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a618598_de1f8674",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -230,6 +254,30 @@
       "writtenOn": "2020-07-29T20:40:49Z",
       "side": 1,
       "message": "Is this necessary? If it\u0027s an invalid name with special characters, the string compare in driver_is_allowed() will return a false. Besides, this doesn\u0027t prevent anyone from adding multiple fake names (which are \"valid\" but don\u0027t refer to any driver, e.g +foo, +bar, +alice, + bob).\n\nThis check can be done in the userspace tool writing the sysfs node.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f5cd85_2460fe38",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T21:00:35Z",
+      "side": 1,
+      "message": "This check serves 2 fold purpose: It rejects spaces before a driver name (E.g. + bob) and also any alphanumeric characters throughout. (Side note: \"+ bob\" shall be rejected by current  code but I think you really meant \"+bob\" in your comment).\n\nI see value in this check because I always believe that kernel should not rely on userspace for verifying any input, and should do its own due diligence in validating the user input. \n\nIf the allowlist userspace code has a typo in a driver name, it is better for the kernel to be strict and return a failure immediately so that the userspace can take a note and log the failure. If we depend on the driver_is_allowed() failing later, the userspace tool (that populated the allowlist) is no more around to know what really happened.",
+      "parentUuid": "2a618598_de1f8674",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -300,6 +348,24 @@
       "writtenOn": "2020-07-29T20:50:32Z",
       "side": 1,
       "message": "nit: Add __init token",
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9383a4aa_cc21329b",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-29T21:00:35Z",
+      "side": 1,
+      "message": "\u003e nit: Add __init token\n\nAck.",
+      "parentUuid": "a94f20db_a763e7ec",
       "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

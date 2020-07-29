@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6004ba4_5dd68318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-29T01:41:40Z",
+      "side": 1,
+      "message": "Thanks for the review notes everyone. Sending out a v1 series upstream.",
+      "revId": "d50f1fc2f74cbd629d4a106c8e349c27e0103b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

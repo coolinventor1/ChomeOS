@@ -34,6 +34,24 @@
       "revId": "e78f43cebb530648a9d3a9b34a9f780f332bf66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "146489d4_f074ec46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-29T20:03:43Z",
+      "side": 1,
+      "message": "Uuhh ... scrap that. Looking into the commit history for that driver since v4.14, and into the changes we already made, this would require serious work. Overall pretty pointless since we\u0027ll never use it. I\u0027ll abandon this patch as well as the conflicting one and hopefully remember if/when the robot picks up more.",
+      "parentUuid": "4de8f1a7_5ec0ba7b",
+      "revId": "e78f43cebb530648a9d3a9b34a9f780f332bf66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b915eb6_5f4c27ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T14:24:32Z",
+      "side": 1,
+      "message": "I don\u0027t think anyone is using this code in 4.14, but seems OK to take.  This seems to have been part of a larger series but the larger series was just a bunch of misc bugfixes.  I guess the patches robot will eventually find the rest of the series?\n\n  ad3cc31b599e net: rmnet: fix packet forwarding in rmnet bridge mode\n  d939b6d30bea net: rmnet: fix bridge mode bugs\n  037f9cdf72fb net: rmnet: use upper/lower device infrastructure\n  1dc49e9d164c net: rmnet: do not allow to change mux id if mux id is duplicated\n  c026d970102e net: rmnet: remove rcu_read_lock in rmnet_force_unassociate_device()\n  102210f76644 net: rmnet: fix suspicious RCU usage\n  1eb1f43a6e37 net: rmnet: fix NULL pointer dereference in rmnet_changelink()\n  93b5cbfa9636 net: rmnet: fix NULL pointer dereference in rmnet_newlink()\n",
+      "revId": "e78f43cebb530648a9d3a9b34a9f780f332bf66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

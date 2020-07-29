@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f24853bc_13975689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363636
+      },
+      "writtenOn": "2020-07-29T22:12:20Z",
+      "side": 1,
+      "message": "Sukumar, the patch has already been merged to NVMe maintainer\u0027s tree in nvme-5.9 branch already. You might as well cherry-pick it from there and use FROMGIT label",
+      "revId": "8646b9f0e8965b93e47722d70bf553096d104238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "528d1053_e61108f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T17:43:05Z",
+      "side": 1,
+      "message": "This should be deleted. It might be confusing Sean Paul\u0027s upstream parsing scripts.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "58ac3d9c91eda4da4e64b8eea494a5ebb8f9d09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

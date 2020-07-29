@@ -16,6 +16,24 @@
       "revId": "e78f43cebb530648a9d3a9b34a9f780f332bf66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4de8f1a7_5ec0ba7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-29T19:49:47Z",
+      "side": 1,
+      "message": "Looks like it got some already. Here is the complete status:\n\nTable   Branch  SHA             Fixed by SHA    Status\nchrome  4.14    0a2fa14a5696    037f9cdf72fb    MERGED\nchrome  4.14    49a94dab0eb5    1dc49e9d164c    MERGED\nchrome  4.14    49a94dab0eb5    1eb1f43a6e37    MERGED\nchrome  4.14    e6b7ef0fa0ae    ad3cc31b599e    OPEN\nchrome  4.14    e6b7ef0fa0ae    d939b6d30bea    CONFLICT\n\nI\u0027ll see if I can pick up the rest.",
+      "parentUuid": "4b915eb6_5f4c27ec",
+      "revId": "e78f43cebb530648a9d3a9b34a9f780f332bf66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

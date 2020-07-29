@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b709d091_9727d499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-29T19:59:59Z",
+      "side": 1,
+      "message": "ignore (1) 😊",
+      "parentUuid": "3feaac41_cd0ce578",
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11785d90_3a44e601",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -77,6 +95,75 @@
         "startChar": 0,
         "endLine": 11,
         "endChar": 27
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf035ef_36ad575c",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-29T19:59:59Z",
+      "side": 1,
+      "message": "magic number",
+      "range": {
+        "startLine": 28,
+        "startChar": 49,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2af794d_e9d19f77",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-29T19:59:59Z",
+      "side": 1,
+      "message": "1.magic number.\n2. why 2, \"-\u003c\u003e\" is 3 and they must be there and at least a single char for driver name - so 5?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98602cf_3f5eac78",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-29T19:59:59Z",
+      "side": 1,
+      "message": "this is particularly wasteful in a worst case - please move to a real list",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 4
       },
       "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

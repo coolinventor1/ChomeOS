@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a08a30_92513932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T17:59:51Z",
+      "side": 1,
+      "message": "Ah, sorry, I think Gerrit needs every preceding patch in the stack to be approved. Can you re-order these such that the UPSTREAM patches are at the bottom?\n",
+      "revId": "167e476884a574d99a7b57893f4f5f6164b3254c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

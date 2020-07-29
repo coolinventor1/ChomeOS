@@ -16,6 +16,23 @@
       "revId": "a4537e3403a1046fcf90d31d0fed9a98ae4db996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4988e9a7_b6a16581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:35:59Z",
+      "side": 1,
+      "message": "Whoops, hit the wrong +2 button on the last review :-)",
+      "revId": "a4537e3403a1046fcf90d31d0fed9a98ae4db996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

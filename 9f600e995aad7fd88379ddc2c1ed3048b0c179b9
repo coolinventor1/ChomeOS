@@ -315,6 +315,30 @@
     },
     {
       "key": {
+        "uuid": "c5e9e683_cd54d997",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T23:32:48Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.\n\nContext: I\u0027m trying to understand the use-cases other than developer testing where the\"-\" could be used with our current user-driven paths (I assume xHCI is built-in and not a module, so it won\u0027t be able to use this), and if not, is it better to avoid it altogether.\n\n\u003e If the allowlist is changed at runtime after boot, the onus is on userspace to unbind or bind any of the *existing* devices that have already been detected, to the driver in question (whose allowlist status is being changed). \n\nInteresting, is there currently a way for userspace to know which devices were \"untrusted\", so that only those are unbound? Or do we have to unbind everything?",
+      "parentUuid": "68c270ed_7ff0eb38",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a618598_de1f8674",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -398,6 +422,30 @@
       "side": 1,
       "message": "\u003e \u003e This check serves 2 fold purpose: It rejects spaces before a driver name (E.g. + bob) and also any alphanumeric characters throughout. (Side note: \"+ bob\" shall be rejected by current  code but I think you really meant \"+bob\" in your comment).\n\u003e \n\u003e Yes, I meant \"+bob\",but FTR even \"+ bob\" would already be dealt with by the strim() on L61, and so would be accepted.\n\nNo, \"+ bob\" is not dealt with by strim() because note that we are deliberately not collecting its return value.\n\n\u003e \n\u003e \u003e If the allowlist userspace code has a typo in a driver name, it is better for the kernel to be strict and return a failure immediately so that the userspace can take a note and log the failure. If we depend on the driver_is_allowed() failing later, the userspace tool (that populated the allowlist) is no more around to know what really happened.\n\u003e \n\u003e Umm, OK, but you\u0027re really protecting against a few specific types of errors (use of special characters, or spaces in between driver name). \"+xhci_hdc\" will be accepted for example.\n\nRight, and this is the desired behavior.\n\n\u003e \n\u003e My larger point is, if we can\u0027t be sure that the entered name is an actual driver name, perform this non-critical checking in the userspace tool, instead of in kernelspace (which should be as thin as possible without compromising security/functionality)\n\nThis check isn\u0027t to say that we shouldn\u0027t be doing error checking in the userspace, we should definitely do whatever checks we think are required there as well. My point is that kernel can\u0027t be depending on userspace to do any sanity checks, because it does not know which application would it be, and whether it will do the right thing. Kernel should validate user input as much as it can. OTOH, the user application can choose to depend on kernel checks if it knows certain inputs are rejected by the kernel (part of the ABI). \n\n\u003e \n\u003e The userspace tool can throw the same error after doing the same check, and make a log entry.",
       "parentUuid": "d407f626_d5aad731",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15aba00_ea025d3a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T23:32:48Z",
+      "side": 1,
+      "message": "\u003e No, \"+ bob\" is not dealt with by strim() because note that we are deliberately not collecting its return value.\n\nOh, my bad. Thanks for pointing that out. This is indeed an interesting use of strim()\n\n\u003eThis check isn\u0027t to say that we shouldn\u0027t be doing error checking in the userspace, we should definitely do whatever checks we think are required there as well. My point is that kernel can\u0027t be depending on userspace to do any sanity checks, because it does not know which application would it be, and whether it will do the right thing. Kernel should validate user input as much as it can. OTOH, the user application can choose to depend on kernel checks if it knows certain inputs are rejected by the kernel (part of the ABI). \n\nIf this was being submitted to the upstream kernel, I would agree with that reasoning and with these checks. But this is clearly a CHROMIUM-only patch, which is only ever going to be used on Chromium OS and written by a known user-space entity (or a Chrome OS dev).\n\nI won\u0027t comment on this more since I don\u0027t feel that strongly enough about it to bike-shed further, but my original comment still stands:\n\nIf one can\u0027t protect against non-existent driver names (and this code doesn\u0027t protect against that), why bother at all with doing this in the kernel? It\u0027s totally fine for the supplied name to be gibberish, as long as it\u0027s a valid string (within kernel string limits), it\u0027ll just not match any device driver. Let Chrome OS user-space handle your advanced sanity checking, and keep the kernel driver lean.",
+      "parentUuid": "7fd26d2a_663ba0fb",
       "range": {
         "startLine": 67,
         "startChar": 0,

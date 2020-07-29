@@ -243,6 +243,30 @@
     },
     {
       "key": {
+        "uuid": "a3cc80e1_0dc31cb9",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T21:24:12Z",
+      "side": 1,
+      "message": "I see. Do we have a mechanism to:\n- Update the allowlist and re-run the allowlist tool without rebooting the device / applying an update.\n\u003cor\u003e\n- Trigger some other binary to remove entries from the allowlist without rebooting the device / applying an update.",
+      "parentUuid": "26233e95_20a37852",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a618598_de1f8674",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "This check serves 2 fold purpose: It rejects spaces before a driver name (E.g. + bob) and also any alphanumeric characters throughout. (Side note: \"+ bob\" shall be rejected by current  code but I think you really meant \"+bob\" in your comment).\n\nI see value in this check because I always believe that kernel should not rely on userspace for verifying any input, and should do its own due diligence in validating the user input. \n\nIf the allowlist userspace code has a typo in a driver name, it is better for the kernel to be strict and return a failure immediately so that the userspace can take a note and log the failure. If we depend on the driver_is_allowed() failing later, the userspace tool (that populated the allowlist) is no more around to know what really happened.",
       "parentUuid": "2a618598_de1f8674",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d407f626_d5aad731",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-29T21:24:12Z",
+      "side": 1,
+      "message": "\u003e This check serves 2 fold purpose: It rejects spaces before a driver name (E.g. + bob) and also any alphanumeric characters throughout. (Side note: \"+ bob\" shall be rejected by current  code but I think you really meant \"+bob\" in your comment).\n\nYes, I meant \"+bob\",but FTR even \"+ bob\" would already be dealt with by the strim() on L61, and so would be accepted.\n\n\u003e If the allowlist userspace code has a typo in a driver name, it is better for the kernel to be strict and return a failure immediately so that the userspace can take a note and log the failure. If we depend on the driver_is_allowed() failing later, the userspace tool (that populated the allowlist) is no more around to know what really happened.\n\nUmm, OK, but you\u0027re really protecting against a few specific types of errors (use of special characters, or spaces in between driver name). \"+xhci_hdc\" will be accepted for example.\n\nMy larger point is, if we can\u0027t be sure that the entered name is an actual driver name, perform this non-critical checking in the userspace tool, instead of in kernelspace (which should be as thin as possible without compromising security/functionality)\n\nThe userspace tool can throw the same error after doing the same check, and make a log entry.",
+      "parentUuid": "61f5cd85_2460fe38",
       "range": {
         "startLine": 67,
         "startChar": 0,

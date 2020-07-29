@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4e3efa1_09230b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-29T23:51:09Z",
+      "side": 1,
+      "message": "Hey Manish,\n\nI took another look at the l2cap locking issue and found another potential race based on the report in the bug.\n\nThe original oops seems to have occurred because the socket was free-ed before the socket was unlocked. The only way I see that happening is if l2cap_sock_teardown_cb was racing with l2cap_sock_release.\n\nSince l2cap_sock_teardown_cb acquires the socket lock but NOT the channel lock (as we required for l2cap_sock_release), it is possible that l2cap_sock_release runs immediately after SOCK_ZAPPED is set. Thus, move this down to the end of this function.\n\nI checked who else uses the SOCK_ZAPPED setting in the kernel and it looks like its only used in l2cap to decide when it\u0027s safe to clean up the socket.\n\nPTAL and let me know if you want to have a f2f meeting to review this.\n\nThanks\nAbhishek",
+      "revId": "ca63de6b8b5c03844cc675c69a25dd55dd154198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

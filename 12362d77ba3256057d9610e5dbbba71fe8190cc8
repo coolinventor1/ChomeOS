@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6b96d8c_bf6f93d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T14:15:13Z",
+      "side": 1,
+      "message": "There is a new version of this set and I think it\u0027s landed. Could we please re-upload as UPSTREAM/FROMGIT?",
+      "revId": "12362d77ba3256057d9610e5dbbba71fe8190cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

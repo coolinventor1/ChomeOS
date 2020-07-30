@@ -16,6 +16,23 @@
       "revId": "d60d980c991b87ad691c5c69c8542c7924550aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc15420_38c11378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-07-30T17:46:38Z",
+      "side": 1,
+      "message": "FYI to Paul and Fletcher in case this has any implications for ARC* on 5.4",
+      "revId": "d60d980c991b87ad691c5c69c8542c7924550aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

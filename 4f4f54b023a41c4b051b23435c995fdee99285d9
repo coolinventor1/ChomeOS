@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32636c61_44c3f728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-30T22:47:54Z",
+      "side": 1,
+      "message": "I\u0027m +2ing with the understanding that these will be reverted and the \"real\" patches land on the maintainers git repository.",
+      "revId": "4f4f54b023a41c4b051b23435c995fdee99285d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

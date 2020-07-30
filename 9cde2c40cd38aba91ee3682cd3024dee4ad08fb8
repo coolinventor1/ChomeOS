@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c1347f2_580023bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-30T19:35:35Z",
+      "side": 1,
+      "message": "Generally - I\u0027m fine with this. adding -1 to make sure it doesn\u0027t land until the Coreboot CL lands and added as a cq-depend to this CL.",
+      "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8c9467_712dea3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-30T20:45:39Z",
+      "side": 1,
+      "message": "Please use: (am from https://lore.kernel.org/patchwork/patch/1271073/)\n\nThe kernel scripts don\u0027t accept LKML links.",
+      "revId": "8c8581bbae1396fe0c68815b8e7823ce76052f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

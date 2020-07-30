@@ -322,6 +322,8 @@ static void power_on_sram(void *addr)
 		writel(mask, addr);
 		mask >>= 1;
 	} while (mask);
+
+	writel(0, addr);
 }
 
 static int mt8192_scp_load_reset(struct mtk_scp *scp)

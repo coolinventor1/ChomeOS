@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e772d9c_f9e37cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-30T01:36:52Z",
+      "side": 1,
+      "message": "Curtis, any thoughts on this ?\n",
+      "revId": "e38c3ff0a232c6b1f40efa8da9104b96eeaf790e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

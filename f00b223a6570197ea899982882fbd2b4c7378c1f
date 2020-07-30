@@ -16,6 +16,24 @@
       "revId": "f00b223a6570197ea899982882fbd2b4c7378c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc86d72_27f2de7c",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-30T00:13:51Z",
+      "side": 1,
+      "message": "\u003e nit: Can we please use the prefix \"pci_\" with functions here? Other files in this directory use that naming scheme.\n\nSure, I can use it with the functions other than _show() and _store() because these need to match user visible attribute name.",
+      "parentUuid": "d4ccbf7a_20bb6e5d",
+      "revId": "f00b223a6570197ea899982882fbd2b4c7378c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

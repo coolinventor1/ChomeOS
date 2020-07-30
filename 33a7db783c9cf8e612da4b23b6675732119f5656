@@ -16,6 +16,23 @@
       "revId": "33a7db783c9cf8e612da4b23b6675732119f5656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13acfa1e_e625440e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-30T00:50:01Z",
+      "side": 1,
+      "message": "As far as I understood from Rajat - enabling IOMMU will cause TBT not to work, isn\u0027t it?\n\nPS - please add a cq-depent to the coreboot CL",
+      "revId": "33a7db783c9cf8e612da4b23b6675732119f5656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

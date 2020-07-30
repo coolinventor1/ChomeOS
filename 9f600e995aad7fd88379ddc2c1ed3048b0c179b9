@@ -363,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "eb52c97a_a3bf7b2a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-30T00:40:45Z",
+      "side": 1,
+      "message": "\u003e I faintly recall that in some of the earlier discussions, the ability to potentially remove drivers from allowlist came up, and was recommended as an important safety hatch that should be there. Do you know if that has changed?\n\nI can\u0027t recall the discussion TBH, but I don\u0027t know if what was being referred to was the ability to remove a driver from the allowlist via an update to the binary/config file + reboot. I think doing it *within* a boot-lifetime will involve implementing too many additional mechanisms in user space, for questionable usefulness. Perhaps this should be clarified with the security team, since they are more familiar with patching in such mitigations.",
+      "parentUuid": "ef3e0792_67dd4377",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 48
+      },
+      "revId": "9f600e995aad7fd88379ddc2c1ed3048b0c179b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a618598_de1f8674",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 3

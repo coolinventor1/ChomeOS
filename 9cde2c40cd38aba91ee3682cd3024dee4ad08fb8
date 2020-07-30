@@ -16,6 +16,24 @@
       "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5f917d_047d84c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2020-07-30T21:04:19Z",
+      "side": 1,
+      "message": "This patch does not have any side effect, as D3Cold get enabled runtime only if corresponding DST entry exposed by coreboot.\n\nThe corresponding device UUID used as follows and used in kernel \u0026 coreboot:\nToUUID(\"5025030F-842F-4AB4-A561-99A5189762D0\"), //Enable D3 Support for NVMe Storage\nThis allow flexibility to enable/disable the feature. Also kernel patch already in maintainer\u0027s kernel 5.9.\n\nhence both coreboot and kernel changes can go independently.",
+      "parentUuid": "5c1347f2_580023bd",
+      "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

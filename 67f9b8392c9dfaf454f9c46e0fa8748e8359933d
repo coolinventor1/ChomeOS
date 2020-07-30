@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c8760d3_3588b1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-30T13:39:01Z",
+      "side": 1,
+      "message": "Your URL isn\u0027t from patchwork so the script can\u0027t review it.",
+      "revId": "67f9b8392c9dfaf454f9c46e0fa8748e8359933d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

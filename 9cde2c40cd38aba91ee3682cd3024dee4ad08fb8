@@ -34,6 +34,24 @@
       "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc3f62a5_3a3e5b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-30T22:23:49Z",
+      "side": 1,
+      "message": "\u003eThis patch does not have any side effect, as D3Cold get enabled runtime only if corresponding DST entry exposed by coreboot.\n\nI understand. This is a practice that \"binds\" kernel and respective BIOS changes together.\n\n\u003eAlso kernel patch already in maintainer\u0027s kernel 5.9\nRight. That by itself is not a reason to land it into ChromeOS 5.4\n\n\nSukumar, how long will it take to land the CB CL?",
+      "parentUuid": "7a5f917d_047d84c0",
+      "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

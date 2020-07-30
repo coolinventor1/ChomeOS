@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ed1b20_efd9cb2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-07-30T21:17:57Z",
+      "side": 1,
+      "message": "Landing this as FROMLIST as it\u0027s a simple patch, likely to go upstream as is, fixes a highly visible dogfood isse and Rob won\u0027t be pulling msm-drm patch until later.",
+      "revId": "5f572496803dfa4dda5a3b7da1cfdb18f2864c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

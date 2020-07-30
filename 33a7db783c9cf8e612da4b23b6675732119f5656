@@ -69,6 +69,24 @@
       "revId": "33a7db783c9cf8e612da4b23b6675732119f5656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1ec9317_78fe1c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-07-30T01:32:52Z",
+      "side": 1,
+      "message": "\u003eSo, the latest is that \"Enabling IOMMU will cause TBT not to work, *only if* the coreboot firmware is not updated to the latest on the system\"\n\nThis statement is vague to me... (sorry - can\u0027t understand what you mean by that as always, all the time, update to latest - what is the root-cause?). \n\n\n\u003eIt will not work on ES, but should work on QS, and the CB patch should disable VT-d from Coreboot when ES is being used.\n\nCasey, CB patch disables in what way? is there a different devicetree setting for volteer and volteer2?",
+      "parentUuid": "11aa35be_ae264253",
+      "revId": "33a7db783c9cf8e612da4b23b6675732119f5656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

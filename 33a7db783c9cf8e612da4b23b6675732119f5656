@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83d52f31_85ce7c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-07-30T00:43:40Z",
+      "side": 1,
+      "message": "Now that the corresponding patch for disabling VT-d is merged in the Coreboot repo, I can remove the CR-1:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/2322892",
+      "revId": "33a7db783c9cf8e612da4b23b6675732119f5656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

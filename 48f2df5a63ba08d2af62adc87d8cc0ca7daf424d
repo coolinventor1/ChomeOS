@@ -16,6 +16,24 @@
       "revId": "48f2df5a63ba08d2af62adc87d8cc0ca7daf424d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24f3eda1_c7ca9e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-31T23:56:19Z",
+      "side": 1,
+      "message": "Oh yeah. It\u0027s a Friday.",
+      "parentUuid": "90b7cc47_8e1baad5",
+      "revId": "48f2df5a63ba08d2af62adc87d8cc0ca7daf424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

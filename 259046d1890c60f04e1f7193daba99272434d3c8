@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdcd0ae7_7797b538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-07-31T05:41:27Z",
+      "side": 1,
+      "message": "Still waiting for a device with kernel 5.4 and the Realtek chip to verify.",
+      "revId": "259046d1890c60f04e1f7193daba99272434d3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

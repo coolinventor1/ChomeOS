@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08ef2925_b7950f5b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-31T23:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6447843b_6e61beb0",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "4de9e5407d47f99e84f86a25f92b38eef7da7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03e5ca0f_02e2c236",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4de9e5407d47f99e84f86a25f92b38eef7da7eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cf079f_6c0ae818",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-31T23:36:48Z",
+      "side": 1,
+      "message": "I guess it just use a few more bytes of memory but otherwise doesn\u0027t hurt. I can do it.",
+      "parentUuid": "03e5ca0f_02e2c236",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "4de9e5407d47f99e84f86a25f92b38eef7da7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

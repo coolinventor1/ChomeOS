@@ -217,21 +217,38 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 	return ret;
 }
 
+static int mtk_cpufreq_set_frequency(struct mtk_cpu_dvfs_info *info,
+				     unsigned long rate)
+{
+	struct clk *armpll = clk_get_parent(info->cpu_clk);
+	int ret;
+
+	/* Reparent the CPU clock to intermediate clock. */
+	ret = clk_set_parent(info->cpu_clk, info->inter_clk);
+	if (ret < 0)
+		return ret;
+
+	/* Set the original PLL to target rate. */
+	ret = clk_set_rate(armpll, rate);
+
+	/* Set parent of CPU clock back to the original PLL. */
+	clk_set_parent(info->cpu_clk, armpll);
+
+	return ret;
+}
+
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 				  unsigned int index)
 {
 	struct cpufreq_frequency_table *freq_table = policy->freq_table;
-	struct clk *cpu_clk = policy->clk;
-	struct clk *armpll = clk_get_parent(cpu_clk);
 	struct mtk_cpu_dvfs_info *info = policy->driver_data;
 	struct device *cpu_dev = info->cpu_dev;
 	struct dev_pm_opp *opp;
 	long freq_hz, old_freq_hz;
-	int vproc, old_vproc, inter_vproc, target_vproc, ret;
+	int vproc, old_vproc, inter_vproc, target_vproc, ret = 0;
 
 	inter_vproc = info->intermediate_voltage;
 
-	old_freq_hz = clk_get_rate(cpu_clk);
 	old_vproc = info->old_vproc;
 	if (old_vproc == 0)
 		old_vproc = regulator_get_voltage(info->proc_reg);
@@ -240,6 +257,7 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 		return old_vproc;
 	}
 
+	old_freq_hz = clk_get_rate(info->cpu_clk);
 	freq_hz = freq_table[index].frequency * 1000;
 
 	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &freq_hz);
@@ -263,42 +281,15 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 			pr_err("cpu%d: failed to scale up voltage!\n",
 			       policy->cpu);
 			mtk_cpufreq_set_voltage(info, old_vproc);
-			mutex_unlock(&info->lock);
-			return ret;
+			goto err_set_target;
 		}
 	}
 
-	/* Reparent the CPU clock to intermediate clock. */
-	ret = clk_set_parent(cpu_clk, info->inter_clk);
-	if (ret) {
-		pr_err("cpu%d: failed to re-parent cpu clock!\n",
-		       policy->cpu);
-		mtk_cpufreq_set_voltage(info, old_vproc);
+	ret = mtk_cpufreq_set_frequency(info, freq_hz);
+	if (ret < 0) {
 		WARN_ON(1);
-		mutex_unlock(&info->lock);
-		return ret;
-	}
-
-	/* Set the original PLL to target rate. */
-	ret = clk_set_rate(armpll, freq_hz);
-	if (ret) {
-		pr_err("cpu%d: failed to scale cpu clock rate!\n",
-		       policy->cpu);
-		clk_set_parent(cpu_clk, armpll);
 		mtk_cpufreq_set_voltage(info, old_vproc);
-		mutex_unlock(&info->lock);
-		return ret;
-	}
-
-	/* Set parent of CPU clock back to the original PLL. */
-	ret = clk_set_parent(cpu_clk, armpll);
-	if (ret) {
-		pr_err("cpu%d: failed to re-parent cpu clock!\n",
-		       policy->cpu);
-		mtk_cpufreq_set_voltage(info, inter_vproc);
-		WARN_ON(1);
-		mutex_unlock(&info->lock);
-		return ret;
+		goto err_set_target;
 	}
 
 	/*
@@ -310,18 +301,17 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 		if (ret) {
 			pr_err("cpu%d: failed to scale down voltage!\n",
 			       policy->cpu);
-			clk_set_parent(cpu_clk, info->inter_clk);
-			clk_set_rate(armpll, old_freq_hz);
-			clk_set_parent(cpu_clk, armpll);
-			mutex_unlock(&info->lock);
-			return ret;
+			mtk_cpufreq_set_frequency(info, old_freq_hz);
+			goto err_set_target;
 		}
 	}
 
 	info->opp_freq = freq_hz;
+
+err_set_target:
 	mutex_unlock(&info->lock);
 
-	return 0;
+	return ret;
 }
 
 #define DYNAMIC_POWER "dynamic-power-coefficient"

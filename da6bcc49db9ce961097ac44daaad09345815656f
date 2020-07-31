@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72af06c5_dea11df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T05:50:25Z",
+      "side": 1,
+      "message": "+2 with the understanding that this will be reverted and the upstream fix applied, when it is merged.",
+      "revId": "da6bcc49db9ce961097ac44daaad09345815656f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

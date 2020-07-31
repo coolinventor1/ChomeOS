@@ -396,6 +396,7 @@ static int scp_start(struct rproc *rproc)
 
 	scp_reset_deassert(scp);
 
+#if 0
 	ret = wait_event_interruptible_timeout(
 					run->wq,
 					run->signaled,
@@ -410,16 +411,19 @@ static int scp_start(struct rproc *rproc)
 		dev_err(dev, "wait SCP interrupted by a signal!\n");
 		goto stop;
 	}
+#endif
 
 	clk_disable_unprepare(scp->clk);
 	dev_info(dev, "SCP is ready. FW version %s\n", run->fw_ver);
 
 	return 0;
 
+#if 0
 stop:
 	scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
 	return ret;
+#endif
 }
 
 static void *scp_da_to_va(struct rproc *rproc, u64 da, size_t len)

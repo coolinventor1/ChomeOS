@@ -514,6 +514,11 @@
 			mediatek,refclk_ctrl = <1>;
 		};
 
+        efuse: efuse@11c10000 {
+            compatible = "mediatek,efuse";
+            reg = <0 0x11c10000 0 0x1000>;
+        };
+
 		imp_iic_wrap_e: imp_iic_wrap_e@11cb1000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_e", "syscon";
 			reg = <0 0x11cb1000 0 0x1000>;

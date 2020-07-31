@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b7cc47_8e1baad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-31T23:54:44Z",
+      "side": 1,
+      "message": "Can you just default to the wifi setting and and the lte override to \u0027sc7180-trogdor-lte-sku.dtsi\u0027 ?",
+      "revId": "48f2df5a63ba08d2af62adc87d8cc0ca7daf424d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

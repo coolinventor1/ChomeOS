@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "e8108006_eb75f9ec",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:35:14Z",
+      "side": 1,
+      "message": "I see. Thanks for the clarification.\n\nCan we please add this to the comment for the param (L10) ? I read \"disable allowlist\" to mean don\u0027t allow *any* external device ever and don\u0027t expose this sysfs file (i.e some sort of higher level switch), so it might be good to document the expected semantics clearly.",
+      "parentUuid": "e140ced2_a71d89ab",
+      "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df1170d5_73c47c14",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 6
@@ -145,6 +163,30 @@
       "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ad0d06_86079f6a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:35:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83d2422e_20336cc0",
+      "range": {
+        "startLine": 130,
+        "startChar": 32,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

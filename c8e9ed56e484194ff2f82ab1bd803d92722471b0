@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb8b68db_2af757a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-07-31T04:47:30Z",
+      "side": 1,
+      "message": "Hi tzungbi, please help to review this change.\nIf no problem, I will merge it into audio pathes.",
+      "revId": "c8e9ed56e484194ff2f82ab1bd803d92722471b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "revId": "1b3b7fb6bba7d6555c10b26a0b06fab095fee1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcd76769_4007d3c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:40:48Z",
+      "side": 1,
+      "message": "(Comment changes doesn\u0027t need re-LGTMing, and acknowledging Alex\u0027s +1 from the previous patchset)",
+      "revId": "1b3b7fb6bba7d6555c10b26a0b06fab095fee1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

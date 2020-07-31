@@ -16,6 +16,23 @@
       "revId": "3863b65e20eb59e27b7080d1dffeeac9c53e022c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfcef9b_ef43e71b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-31T08:41:12Z",
+      "side": 1,
+      "message": "(BTW, I think we can just merge to the internal branch, and then only apply a single, simple, squashed apply r25p0 comment)",
+      "revId": "3863b65e20eb59e27b7080d1dffeeac9c53e022c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

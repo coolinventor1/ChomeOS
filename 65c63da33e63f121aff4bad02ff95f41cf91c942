@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f9327c_95a651f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-31T08:20:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this matches the CL content anymore?",
+      "revId": "65c63da33e63f121aff4bad02ff95f41cf91c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cca928c_53c91318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-31T08:20:37Z",
+      "side": 1,
+      "message": "Content ok.",
+      "revId": "65c63da33e63f121aff4bad02ff95f41cf91c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

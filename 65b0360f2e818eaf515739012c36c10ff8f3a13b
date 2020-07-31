@@ -16,6 +16,23 @@
       "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b654d9ee_a8d3d4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 104
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-31T07:18:12Z",
+      "side": 1,
+      "message": "Update CL:2139551 (asurada: Add board asurada support) to enable cr50_irq_status()",
+      "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

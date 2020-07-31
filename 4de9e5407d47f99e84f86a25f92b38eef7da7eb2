@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6447843b_6e61beb0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-31T22:16:15Z",
+      "side": 1,
+      "message": "As you mentioned elsehwere, do we need to override this for lte?",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "4de9e5407d47f99e84f86a25f92b38eef7da7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e5ca0f_02e2c236",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-31T22:16:15Z",
+      "side": 1,
+      "message": "Should we add both supplies?  I think the other one is always on but doesn\u0027t hurt to model it, right?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "4de9e5407d47f99e84f86a25f92b38eef7da7eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

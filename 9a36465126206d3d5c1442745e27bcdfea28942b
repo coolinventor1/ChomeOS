@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4d3a6856_338d1788",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-31T23:25:26Z",
+      "side": 1,
+      "message": "\u003e nit: braces not required since the code block is a single if statement.\n\nAck",
+      "parentUuid": "e3d0dc88_5101d0ab",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e65b7c90_f773827a",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 6
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "e140ced2_a71d89ab",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-31T23:25:26Z",
+      "side": 1,
+      "message": "\u003e query: should this be the other way around? i.e \n\u003e  if (!trust_external_pci_devices)\n\u003e      return 0;\n\nNo, the semantics of this parameter are that if trust_external_pci_devices is set, that indicates that all external PCI devices are to be trusted and thus no need to maintain an allowlist. IN other words, the allowlist code should be short circuited. So in this function, we do not want to create the allowlist attribute at all since there shall be no allowlist to impose.",
+      "parentUuid": "e65b7c90_f773827a",
+      "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df1170d5_73c47c14",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 6
@@ -70,6 +112,30 @@
       "writtenOn": "2020-07-31T22:01:49Z",
       "side": 1,
       "message": "should this be \"\u0026\u0026\" ?\n\nmaybe I\u0027m confusing how this param is meant to be used... (please ignore if so).",
+      "range": {
+        "startLine": 130,
+        "startChar": 32,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "9a36465126206d3d5c1442745e27bcdfea28942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d2422e_20336cc0",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-07-31T23:25:26Z",
+      "side": 1,
+      "message": "\u003e should this be \"\u0026\u0026\" ?\n\u003e \n\u003e maybe I\u0027m confusing how this param is meant to be used... (please ignore if so).\n\nThe || is correct here. See above for the parameter semantics.",
+      "parentUuid": "df1170d5_73c47c14",
       "range": {
         "startLine": 130,
         "startChar": 32,

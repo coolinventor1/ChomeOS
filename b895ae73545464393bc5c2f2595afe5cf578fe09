@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "940d7277_100c6e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-31T22:19:30Z",
+      "side": 1,
+      "message": "Can you pick the binding that went with it?\n  dc7fe512d966 (\"dt-binding: iio: Add optional label property\")\n",
+      "revId": "b895ae73545464393bc5c2f2595afe5cf578fe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

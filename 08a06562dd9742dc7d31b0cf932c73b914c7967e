@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9912507e_627d2f54",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438432
+      },
+      "writtenOn": "2020-07-31T07:09:34Z",
+      "side": 1,
+      "message": "I have updated it",
+      "parentUuid": "0d28d6a8_96d1c047",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "08a06562dd9742dc7d31b0cf932c73b914c7967e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c12ae9a_6d833697",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-cerise.dts",
         "patchSetId": 4

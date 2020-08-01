@@ -33,6 +33,24 @@
       "revId": "b76de9233d7df4c08e8190863cf72c19d7d89028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e19288f0_65dda4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-08-01T14:54:15Z",
+      "side": 1,
+      "message": "\u003e Actually, can we give people involved (Intel USB4/TB developers, Wistron folks or others doing functional/factory testing) a heads up before submitting this? If this is submitted alone, it will make thunderbolt docks stop working. Alex, what\u0027s the best way to communicate this?\n\nI can send out a PSA to volteer4-usb4-soc-external@google.com, chromeos-volteer@google.com, volteer-odm-external@google.com, volteer-soc-external@google.com. Who else?",
+      "parentUuid": "392c11fc_0e08147b",
+      "revId": "b76de9233d7df4c08e8190863cf72c19d7d89028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

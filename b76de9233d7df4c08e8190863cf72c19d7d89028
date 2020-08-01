@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "392c11fc_0e08147b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-01T07:14:19Z",
+      "side": 1,
+      "message": "Actually, can we give people involved (Intel USB4/TB developers, Wistron folks or others doing functional/factory testing) a heads up before submitting this? If this is submitted alone, it will make thunderbolt docks stop working. Alex, what\u0027s the best way to communicate this?",
+      "revId": "b76de9233d7df4c08e8190863cf72c19d7d89028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

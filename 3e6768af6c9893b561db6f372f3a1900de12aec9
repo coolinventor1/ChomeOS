@@ -22,6 +22,30 @@
       "revId": "3e6768af6c9893b561db6f372f3a1900de12aec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d63fe8_b28e8911",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-lte.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-01T00:28:33Z",
+      "side": 1,
+      "message": "Ah I missed that this is an \"lte-ish\" overlay for all trogdor boards. I was still in lazor only mode.",
+      "parentUuid": "0e6a1642_430cd062",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "3e6768af6c9893b561db6f372f3a1900de12aec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

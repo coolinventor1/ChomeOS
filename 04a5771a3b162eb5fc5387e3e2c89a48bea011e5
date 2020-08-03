@@ -16,6 +16,23 @@
       "revId": "04a5771a3b162eb5fc5387e3e2c89a48bea011e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f07fc33_336a6dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-08-03T21:21:58Z",
+      "side": 1,
+      "message": "Oh wow, Marcel merged a fix for a regression quickly? Nice!\n\nI\u0027m also confused by this:\n\nhttps://lore.kernel.org/linux-bluetooth/8FE329BB-706A-4D16-950C-A7571FE0B40A@canonical.com/\n\nSo...the original \"issue\" just vanished, with no explanation?",
+      "revId": "04a5771a3b162eb5fc5387e3e2c89a48bea011e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

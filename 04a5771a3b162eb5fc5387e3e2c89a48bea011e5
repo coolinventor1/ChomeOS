@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20e0d496_4bbbb553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-03T20:32:05Z",
+      "side": 1,
+      "message": "Reverting the autosuspend bug in upstream",
+      "revId": "04a5771a3b162eb5fc5387e3e2c89a48bea011e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

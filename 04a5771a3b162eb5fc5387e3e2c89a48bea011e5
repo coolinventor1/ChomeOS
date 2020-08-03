@@ -33,6 +33,24 @@
       "revId": "04a5771a3b162eb5fc5387e3e2c89a48bea011e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fae6c38e_b58b3bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-03T21:40:07Z",
+      "side": 1,
+      "message": "Yup 😐\n\nThe original issue didn\u0027t make sense either (since they suggested that rebooting didn\u0027t fix it; makes me think they had a power sequencing bug on their platform itself).",
+      "parentUuid": "1f07fc33_336a6dd0",
+      "revId": "04a5771a3b162eb5fc5387e3e2c89a48bea011e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

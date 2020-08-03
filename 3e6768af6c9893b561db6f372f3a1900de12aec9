@@ -118,6 +118,30 @@
       "revId": "3e6768af6c9893b561db6f372f3a1900de12aec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89547e08_8f15da3a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-lte.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-03T20:28:12Z",
+      "side": 1,
+      "message": "I\u0027m thinking of moving the node to sc7180-trogdor.dtsi and then disabling it on trogdor explicitly. The compatible will need to be changed for sx9311 on pompom depending on what sensor is used but I can\u0027t figure out what the model is there so maybe we can just wait until then?",
+      "parentUuid": "ed133994_ed142516",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "3e6768af6c9893b561db6f372f3a1900de12aec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

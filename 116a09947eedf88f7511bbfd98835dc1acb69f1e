@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00bdf31c_510a92e1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-03T22:21:33Z",
+      "side": 1,
+      "message": "Close enough.  Technically it\u0027s pp3300 but I guess it doesn\u0027t matter much.",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "116a09947eedf88f7511bbfd98835dc1acb69f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

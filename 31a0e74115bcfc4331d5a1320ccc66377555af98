@@ -34,6 +34,24 @@
       "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6161a4f5_a0bc6dcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-08-03T06:10:32Z",
+      "side": 1,
+      "message": "The backport diff is effectively dropping https://crrev.com/c/2331174 - it\u0027d be nicer history-wise to include the revert instead of just including it as part of a backport.\n\nIf we do remove clearing port-\u003econnector, I suspect we will need\nhttps://cgit.freedesktop.org/drm-misc/commit/?id\u003d7d11507605a75fcb2159b93d1fe8213b363a2c20 since https://crrev.com/c/2331173 relies on drm_dp_port_teardown_pdt() not being called with a non-null but destroyed port-\u003econnector. Commit 7d11507605a7 didn\u0027t work out when I tried it, hence https://crrev.com/c/2331173 instead, but with this series, it may work when applied.",
+      "parentUuid": "55ca99c1_cedaf845",
+      "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

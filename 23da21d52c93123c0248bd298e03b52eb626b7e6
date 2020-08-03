@@ -35,6 +35,23 @@
       "revId": "23da21d52c93123c0248bd298e03b52eb626b7e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc92768_d1044c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-03T19:01:21Z",
+      "side": 1,
+      "message": "Please pick Patchset v2, it will include the fix to the nit in the Commit Message.",
+      "revId": "23da21d52c93123c0248bd298e03b52eb626b7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

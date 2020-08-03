@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dab4b63_4434a26f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-08-03T05:46:26Z",
+      "side": 1,
+      "message": "We probably want to revert https://crrev.com/c/2331174 and pull in https://cgit.freedesktop.org/drm-misc/commit/?id\u003d7d11507605a75fcb2159b93d1fe8213b363a2c20 instead.",
+      "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

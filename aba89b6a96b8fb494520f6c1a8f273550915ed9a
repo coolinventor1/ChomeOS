@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bdd3be3_dd28f489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-08-03T18:15:58Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL was missing causing CQ issues on some boards. Fixed it.",
+      "revId": "aba89b6a96b8fb494520f6c1a8f273550915ed9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

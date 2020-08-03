@@ -10,6 +10,10 @@ config SND_SOC_LPASS_CPU
 	tristate
 	select REGMAP_MMIO
 
+config SND_SOC_LPASS_HDMI
+	tristate
+	select REGMAP_MMIO
+
 config SND_SOC_LPASS_PLATFORM
 	tristate
 	select REGMAP_MMIO
@@ -28,6 +32,7 @@ config SND_SOC_LPASS_SC7180
 	tristate
 	select SND_SOC_LPASS_CPU
 	select SND_SOC_LPASS_PLATFORM
+	select SND_SOC_LPASS_HDMI
 
 config SND_SOC_STORM
 	tristate "ASoC I2S support for Storm boards"
@@ -121,6 +126,7 @@ config SND_SOC_SC7180
 	select SND_SOC_LPASS_SC7180
         select SND_SOC_MAX98357A
         select SND_SOC_RT5682
+	select SND_SOC_HDMI_CODEC
 	help
 	 To add support for audio on Qualcomm Technologies Inc.
 	 SC7180 SoC-based systems.

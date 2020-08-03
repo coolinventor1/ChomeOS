@@ -12,6 +12,7 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/jack.h>
+#include <sound/hdmi-codec.h>
 #include <sound/soc.h>
 #include <uapi/linux/input-event-codes.h>
 #include <dt-bindings/sound/sc7180-lpass.h>
@@ -148,8 +149,8 @@ err:
 }
 
 struct sc7180_snd_data {
-	struct snd_soc_jack jack;
-	bool jack_setup;
+	struct snd_soc_jack jack[2];
+	bool jack_setup[2];
 	struct snd_soc_card *card;
 	u32 pri_mi2s_clk_count;
 };
@@ -165,6 +166,8 @@ static int sc7180_snd_hw_params(struct snd_pcm_substream *substream,
 	case MI2S_PRIMARY:
 		break;
 	case MI2S_SECONDARY:
+		break;
+	case HDMI:
 		break;
 	default:
 		pr_err("%s: invalid dai id 0x%x\n", __func__, cpu_dai->id);
@@ -188,46 +191,62 @@ static int sc7180_dai_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
 	struct sc7180_snd_data *pdata = snd_soc_card_get_drvdata(card);
 	struct snd_jack *jack;
-	int rval;
+	int rval = 0;
 
-	if (!pdata->jack_setup) {
-		rval = snd_soc_card_jack_new(
-				card, "Headset Jack",
+	component = codec_dai->component;
+
+	switch (cpu_dai->id) {
+	case MI2S_PRIMARY:
+			if (!pdata->jack_setup[0]) {
+		rval = snd_soc_card_jack_new(card, "Headset Jack",
 				SND_JACK_HEADSET |
 				SND_JACK_HEADPHONE |
 				SND_JACK_BTN_0 | SND_JACK_BTN_1 |
 				SND_JACK_BTN_2 | SND_JACK_BTN_3,
-				&pdata->jack, NULL, 0);
+				&pdata->jack[0], NULL, 0);
 
 		if (rval < 0) {
 			dev_err(card->dev, "Unable to add Headphone Jack\n");
 			return rval;
 		}
-
-		jack = pdata->jack.jack;
+		jack = pdata->jack[0].jack;
 
 		snd_jack_set_key(jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
 		snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
 		snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
 		snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
-		pdata->jack_setup = true;
+		pdata->jack_setup[0] = true;
 	}
-
-	switch (cpu_dai->id) {
-	case MI2S_PRIMARY:
-		jack  = pdata->jack.jack;
-		component = codec_dai->component;
+		jack  = pdata->jack[0].jack;
 
 		jack->private_data = component;
 		jack->private_free = sc7180_jack_free;
 		rval = snd_soc_component_set_jack(component,
-						  &pdata->jack, NULL);
-		if (rval != 0 && rval != -EOPNOTSUPP) {
+						  &pdata->jack[0], NULL);
+		if (rval != 0 && rval != -ENOTSUPP) {
 			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
 			return rval;
 		}
 		break;
 	case MI2S_SECONDARY:
+		break;
+	case HDMI:
+
+		if (!pdata->jack_setup[1]) {
+			rval = snd_soc_card_jack_new(card, "HDMI Jack",
+					SND_JACK_LINEOUT,
+					&pdata->jack[1], NULL, 0);
+
+			if (rval < 0) {
+				dev_err(card->dev, "Unable to add HDMI Jack\n");
+				return rval;
+			}
+
+			jack = pdata->jack[1].jack;
+			pdata->jack_setup[1] = true;
+		}
+		jack  = pdata->jack[1].jack;
+		return hdmi_codec_set_jack_detect(component, &pdata->jack[1]);
 		break;
 	default:
 		pr_err("%s: invalid dai id 0x%x\n", __func__, cpu_dai->id);
@@ -277,6 +296,8 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 		break;
 	case MI2S_SECONDARY:
 		break;
+	case HDMI:
+		break;
 	default:
 		pr_err("%s: invalid dai id 0x%x\n", __func__, cpu_dai->id);
 		break;
@@ -301,6 +322,8 @@ static void  sc7180_snd_shutdown(struct snd_pcm_substream *substream)
 		}
 		break;
 	case MI2S_SECONDARY:
+		break;
+	case HDMI:
 		break;
 	default:
 		pr_err("%s: invalid dai id 0x%x\n", __func__, cpu_dai->id);

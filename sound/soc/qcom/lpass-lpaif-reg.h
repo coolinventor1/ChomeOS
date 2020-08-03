@@ -70,15 +70,51 @@
 #define LPAIF_IRQSTAT_REG(v, port)	LPAIF_IRQ_REG_ADDR(v, 0x4, (port))
 #define LPAIF_IRQCLEAR_REG(v, port)	LPAIF_IRQ_REG_ADDR(v, 0xC, (port))
 
+
+#define LPASS_HDMITX_APP_IRQ_REG_ADDR(v, addr)  \
+	((v->irq_reg_base) + (addr))
+
+#define LPASS_HDMITX_APP_IRQEN_REG(v)			LPASS_HDMITX_APP_IRQ_REG_ADDR(v, 0x4)
+#define LPASS_HDMITX_APP_IRQSTAT_REG(v)			LPASS_HDMITX_APP_IRQ_REG_ADDR(v, 0x8)
+#define LPASS_HDMITX_APP_IRQCLEAR_REG(v)		LPASS_HDMITX_APP_IRQ_REG_ADDR(v, 0xC)
+
+#define IRQ_EN(v,port)\
+		(v->id == HDMI_INTERFACE) ? \
+		LPASS_HDMITX_APP_IRQEN_REG(v): \
+		  LPAIF_IRQEN_REG(v, port)
+
+#define IRQ_STAT(v,port)\
+		(v->id == HDMI_INTERFACE) ? \
+		LPASS_HDMITX_APP_IRQSTAT_REG(v): \
+		  LPAIF_IRQSTAT_REG(v, port)
+
+#define IRQ_CLEAR(v,port)\
+		(v->id == HDMI_INTERFACE) ? \
+		LPASS_HDMITX_APP_IRQCLEAR_REG(v): \
+		  LPAIF_IRQCLEAR_REG(v, port)
 #define LPAIF_IRQ_BITSTRIDE		3
 
 #define LPAIF_IRQ_PER(chan)		(1 << (LPAIF_IRQ_BITSTRIDE * (chan)))
-#define LPAIF_IRQ_XRUN(chan)		(2 << (LPAIF_IRQ_BITSTRIDE * (chan)))
+#define LPAIF_IRQ_XRUN(chan)	(2 << (LPAIF_IRQ_BITSTRIDE * (chan)))
 #define LPAIF_IRQ_ERR(chan)		(4 << (LPAIF_IRQ_BITSTRIDE * (chan)))
 
 #define LPAIF_IRQ_ALL(chan)		(7 << (LPAIF_IRQ_BITSTRIDE * (chan)))
+#define LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) (1 <<(14 + chan))
+#define LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)	(1 << (24 + chan))
+#define LPAIF_IRQ_HDMI_METADONE      (1 << 23)
 
 /* LPAIF DMA */
+#define LPAIF_HDMIRDMA_REG_ADDR(v, addr, chan) \
+	(v->rdma_reg_base + (addr) + v->rdma_reg_stride * (chan))
+
+#define LPAIF_HDMIRDMACTL_AUDINTF(id)	(id << LPAIF_RDMACTL_AUDINTF_SHIFT)
+
+#define LPAIF_HDMIRDMACTL_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x00, (chan))
+#define LPAIF_HDMIRDMABASE_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x04, (chan))
+#define	LPAIF_HDMIRDMABUFF_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x08, (chan))
+#define LPAIF_HDMIRDMACURR_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x0C, (chan))
+#define	LPAIF_HDMIRDMAPER_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x10, (chan))
+#define	LPAIF_HDMIRDMAPERCNT_REG(v, chan)	LPAIF_HDMIRDMA_REG_ADDR(v, 0x14, (chan))
 
 #define LPAIF_RDMA_REG_ADDR(v, addr, chan) \
 	(v->rdma_reg_base + (addr) + v->rdma_reg_stride * (chan))
@@ -100,12 +136,17 @@
 #define LPAIF_WRDMABASE_REG(v, chan)	LPAIF_WRDMA_REG_ADDR(v, 0x04, (chan))
 #define	LPAIF_WRDMABUFF_REG(v, chan)	LPAIF_WRDMA_REG_ADDR(v, 0x08, (chan))
 #define LPAIF_WRDMACURR_REG(v, chan)	LPAIF_WRDMA_REG_ADDR(v, 0x0C, (chan))
-#define	LPAIF_WRDMAPER_REG(v, chan)	LPAIF_WRDMA_REG_ADDR(v, 0x10, (chan))
+#define	LPAIF_WRDMAPER_REG(v, chan)		LPAIF_WRDMA_REG_ADDR(v, 0x10, (chan))
 #define	LPAIF_WRDMAPERCNT_REG(v, chan)	LPAIF_WRDMA_REG_ADDR(v, 0x14, (chan))
+
+#define LPAIF_INTFDMA_REG(v, chan, reg)  \
+		(v->id ==  HDMI_INTERFACE) ? \
+		LPAIF_HDMIRDMA##reg##_REG(v, chan) : \
+		 LPAIF_RDMA##reg##_REG(v, chan)
 
 #define __LPAIF_DMA_REG(v, chan, dir, reg)  \
 	(dir ==  SNDRV_PCM_STREAM_PLAYBACK) ? \
-		LPAIF_RDMA##reg##_REG(v, chan) : \
+		(LPAIF_INTFDMA_REG(v, chan, reg)) : \
 		LPAIF_WRDMA##reg##_REG(v, chan)
 
 #define LPAIF_DMACTL_REG(v, chan, dir) __LPAIF_DMA_REG(v, chan, dir, CTL)

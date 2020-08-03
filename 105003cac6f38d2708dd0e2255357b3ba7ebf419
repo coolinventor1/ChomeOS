@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35e6cc84_8fce2648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-03T01:13:05Z",
+      "side": 1,
+      "message": "7bfc1fec1af3 drm/dp_mst: Zero assigned PBN when releasing VCPI slots\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2333007/\n\n047d4cd2067b drm/dp_mst: Rewrite and fix bandwidth limit checks\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2246343/\n\n87212b51bff0 drm/dp_mst: Reprobe path resources in CSN handler\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2333002/\n\nfcf463807596 drm/dp_mst: Use full_pbn instead of available_pbn for bandwidth checks\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2246342/\n\n7b19914383fc drm/mst: Don\u0027t do atomic checks over disabled managers\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2332999/",
+      "revId": "105003cac6f38d2708dd0e2255357b3ba7ebf419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

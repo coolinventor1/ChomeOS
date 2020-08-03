@@ -102,6 +102,12 @@ static int cpu_psci_cpu_kill(unsigned int cpu)
 		if (err == PSCI_0_2_AFFINITY_LEVEL_OFF) {
 			pr_info("CPU%d killed (polled %d ms)\n", cpu,
 				jiffies_to_msecs(jiffies - start));
+			/* TODO(b/159288905): remove this sleep. It's a hack,
+			 * giving CPUs time to be fully powered off before the
+			 * system suspends. A real fix will be coming in the
+			 * ARM trusted firmware.
+			 */
+			mdelay(1);
 			return 0;
 		}
 

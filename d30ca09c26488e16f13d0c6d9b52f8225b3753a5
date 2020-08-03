@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aab041bf_b990a13b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-03T18:17:43Z",
+      "side": 1,
+      "message": "spelling: calculate",
+      "revId": "d30ca09c26488e16f13d0c6d9b52f8225b3753a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d398902e_257d734d",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-03T18:17:43Z",
+      "side": 1,
+      "message": "I think sco_pkt_len is a better name for this.",
+      "revId": "d30ca09c26488e16f13d0c6d9b52f8225b3753a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

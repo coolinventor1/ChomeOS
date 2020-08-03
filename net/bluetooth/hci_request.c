@@ -1493,13 +1493,6 @@ void __hci_req_update_scan_rsp_data(struct hci_request *req, u8 instance)
 		else
 			len = create_default_scan_rsp_data(hdev, cp.data);
 
-		if (hdev->scan_rsp_data_len == len &&
-		    !memcmp(cp.data, hdev->scan_rsp_data, len))
-			return;
-
-		memcpy(hdev->scan_rsp_data, cp.data, sizeof(cp.data));
-		hdev->scan_rsp_data_len = len;
-
 		cp.handle = instance;
 		cp.length = len;
 		cp.operation = LE_SET_ADV_DATA_OP_COMPLETE;
@@ -1634,14 +1627,6 @@ void __hci_req_update_adv_data(struct hci_request *req, u8 instance)
 		memset(&cp, 0, sizeof(cp));
 
 		len = create_instance_adv_data(hdev, instance, cp.data);
-
-		/* There's nothing to do if the data hasn't changed */
-		if (hdev->adv_data_len == len &&
-		    memcmp(cp.data, hdev->adv_data, len) == 0)
-			return;
-
-		memcpy(hdev->adv_data, cp.data, sizeof(cp.data));
-		hdev->adv_data_len = len;
 
 		cp.length = len;
 		cp.handle = instance;

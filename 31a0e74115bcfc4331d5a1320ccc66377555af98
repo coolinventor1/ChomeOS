@@ -52,6 +52,24 @@
       "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1bd622b_56a1e378",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-03T07:57:00Z",
+      "side": 1,
+      "message": "OK, we will try to revert https://crrev.com/c/2331174 and backport this CL again.\n\nSeems we can cherry pick commit 7d11507605a7 directly with this patch series.\nDo you think we have to revert https://crrev.com/c/2331173 at fist? Then cherry pick commit 7d11507605a7 and backport https://patchwork.kernel.org/patch/11690383/ again?",
+      "parentUuid": "6161a4f5_a0bc6dcd",
+      "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

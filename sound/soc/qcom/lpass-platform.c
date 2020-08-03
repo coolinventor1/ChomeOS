@@ -13,6 +13,7 @@
 #include <sound/pcm_params.h>
 #include <linux/regmap.h>
 #include <sound/soc.h>
+#include <dt-bindings/sound/sc7180-lpass.h>
 #include "lpass-lpaif-reg.h"
 #include "lpass.h"
 
@@ -23,7 +24,7 @@ struct lpass_pcm_data {
 	int i2s_port;
 };
 
-#define LPASS_PLATFORM_BUFFER_SIZE	(16 * 1024)
+#define LPASS_PLATFORM_BUFFER_SIZE	(16 *  2 * 1024)
 #define LPASS_PLATFORM_PERIODS		2
 
 static const struct snd_pcm_hardware lpass_platform_pcm_hardware = {
@@ -62,25 +63,41 @@ static int lpass_platform_alloc_dmactl_fields(struct device *dev,
 	if (drvdata->rd_dmactl == NULL)
 		return -ENOMEM;
 
-	drvdata->wr_dmactl = devm_kzalloc(dev, sizeof(struct lpaif_dmactl),
-					  GFP_KERNEL);
-	if (drvdata->wr_dmactl == NULL)
-		return -ENOMEM;
-
 	rd_dmactl = drvdata->rd_dmactl;
-	wr_dmactl = drvdata->wr_dmactl;
 
 	rd_dmactl->bursten = devm_regmap_field_alloc(dev, map, v->rdma_bursten);
 	rd_dmactl->wpscnt = devm_regmap_field_alloc(dev, map, v->rdma_wpscnt);
-	rd_dmactl->fifowm = devm_regmap_field_alloc(dev, map, v->rdma_fifowm);
-	rd_dmactl->intf = devm_regmap_field_alloc(dev, map, v->rdma_intf);
+	rd_dmactl->fifowm = devm_regmap_field_alloc(dev, map, v->rdma_fifowm);	
 	rd_dmactl->enable = devm_regmap_field_alloc(dev, map, v->rdma_enable);
 	rd_dmactl->dyncclk = devm_regmap_field_alloc(dev, map, v->rdma_dyncclk);
 
 	if (IS_ERR(rd_dmactl->bursten) || IS_ERR(rd_dmactl->wpscnt) ||
-	    IS_ERR(rd_dmactl->fifowm) || IS_ERR(rd_dmactl->intf) ||
-	    IS_ERR(rd_dmactl->enable) || IS_ERR(rd_dmactl->dyncclk))
+	    IS_ERR(rd_dmactl->fifowm) ||  IS_ERR(rd_dmactl->dyncclk) ||
+	    IS_ERR(rd_dmactl->enable))
 		return -EINVAL;
+
+	if(v->id == HDMI_INTERFACE)	{
+		rd_dmactl->burst8 = devm_regmap_field_alloc(dev, map, v->rdma_burst8);
+		rd_dmactl->burst16 = devm_regmap_field_alloc(dev, map, v->rdma_burst16);
+		rd_dmactl->dynburst = devm_regmap_field_alloc(dev, map, v->rdma_dynburst);
+
+		if (IS_ERR(rd_dmactl->burst8) || IS_ERR(rd_dmactl->burst16) ||
+			IS_ERR(rd_dmactl->dynburst))
+		 return -EINVAL;
+
+		return 0;
+	}
+	else {
+		rd_dmactl->intf = devm_regmap_field_alloc(dev, map, v->rdma_intf);
+		if (IS_ERR(rd_dmactl->intf))
+			 return -EINVAL;
+	}
+
+	drvdata->wr_dmactl = devm_kzalloc(dev, sizeof(struct lpaif_dmactl),
+					  GFP_KERNEL);
+	if (drvdata->wr_dmactl == NULL)
+		return -ENOMEM;
+	wr_dmactl = drvdata->wr_dmactl;
 
 	wr_dmactl->bursten = devm_regmap_field_alloc(dev, map, v->wrdma_bursten);
 	wr_dmactl->wpscnt = devm_regmap_field_alloc(dev, map, v->wrdma_wpscnt);
@@ -200,79 +217,159 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
 		return bitwidth;
 	}
 
-	ret = regmap_fields_write(dmactl->bursten, id, LPAIF_DMACTL_BURSTEN_INCR4);
-	ret = regmap_fields_write(dmactl->fifowm, id, LPAIF_DMACTL_FIFOWM_8);
-	ret = regmap_fields_write(dmactl->intf, id, LPAIF_DMACTL_AUDINTF(dma_port));
+	if(v->id != HDMI_INTERFACE)
+	{
+		ret = regmap_fields_write(dmactl->bursten, id, LPAIF_DMACTL_BURSTEN_INCR4);
+		ret = regmap_fields_write(dmactl->fifowm, id, LPAIF_DMACTL_FIFOWM_8);
+		ret = regmap_fields_write(dmactl->intf, id, LPAIF_DMACTL_AUDINTF(dma_port));
 
-	switch (bitwidth) {
-	case 16:
-		switch (channels) {
-		case 1:
-		case 2:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_ONE);
+		switch (bitwidth) {
+		case 16:
+			switch (channels) {
+			case 1:
+			case 2:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_ONE);
+				break;
+			case 4:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_TWO);
+				break;
+			case 6:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_THREE);
+				break;
+			case 8:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_FOUR);
+				break;
+			default:
+				dev_err(soc_runtime->dev,
+					"invalid PCM config given: bw=%d, ch=%u\n",
+					bitwidth, channels);
+				return -EINVAL;
+			}
 			break;
-		case 4:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_TWO);
-			break;
-		case 6:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_THREE);
-			break;
-		case 8:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_FOUR);
+		case 24:
+		case 32:
+			switch (channels) {
+			case 1:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_ONE);
+				break;
+			case 2:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_TWO);
+				break;
+			case 4:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_FOUR);
+				break;
+			case 6:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_SIX);
+				break;
+			case 8:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_EIGHT);
+				break;
+			default:
+				dev_err(soc_runtime->dev,
+					"invalid PCM config given: bw=%d, ch=%u\n",
+					bitwidth, channels);
+				return -EINVAL;
+			}
 			break;
 		default:
-			dev_err(soc_runtime->dev,
-				"invalid PCM config given: bw=%d, ch=%u\n",
+			dev_err(soc_runtime->dev, "invalid PCM config given: bw=%d, ch=%u\n",
 				bitwidth, channels);
 			return -EINVAL;
 		}
-		break;
-	case 24:
-	case 32:
-		switch (channels) {
-		case 1:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_ONE);
+
+			if (ret) {
+				dev_err(soc_runtime->dev, "error writing to dmactl reg: %d\n",
+					ret);
+				return ret;
+			}
+	}
+	else {
+		ret = regmap_fields_write(dmactl->bursten, id,
+							LPAIF_DMACTL_BURSTEN_INCR4);
+		ret = regmap_fields_write(dmactl->burst8, id,
+							LPAIF_DMACTL_BURSTEN_INCR4);
+		ret = regmap_fields_write(dmactl->burst16, id,
+							LPAIF_DMACTL_BURSTEN_INCR4);
+		ret = regmap_fields_write(dmactl->dynburst, id,
+							LPAIF_DMACTL_BURSTEN_INCR4);
+		ret = regmap_fields_write(dmactl->fifowm, id,
+							LPAIF_DMACTL_FIFOWM_8);
+
+		switch (bitwidth) {
+		case 16:
+			switch (channels) {
+			case 1:
+			case 2:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							LPAIF_DMACTL_WPSCNT_ONE);
+				break;
+			case 4:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_TWO);
+				break;
+			case 6:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_THREE);
+				break;
+			case 8:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_FOUR);
+				break;
+			default:
+				dev_err(soc_runtime->dev,
+					"invalid hdmi PCM config given: bw=%d, ch=%u\n",
+					bitwidth, channels);
+				return -EINVAL;
+			}
 			break;
-		case 2:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_TWO);
-			break;
-		case 4:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_FOUR);
-			break;
-		case 6:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_SIX);
-			break;
-		case 8:
-			ret = regmap_fields_write(dmactl->wpscnt, id,
-						 LPAIF_DMACTL_WPSCNT_EIGHT);
+		case 24:
+		case 32:
+			switch (channels) {
+			case 1:
+			case 2:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							  LPAIF_DMACTL_WPSCNT_ONE);
+				break;
+			case 4:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_TWO);
+				break;
+			case 6:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_THREE);
+				break;
+			case 8:
+				ret = regmap_fields_write(dmactl->wpscnt, id,
+							 LPAIF_DMACTL_WPSCNT_FOUR);
+				break;
+			default:
+				dev_err(soc_runtime->dev,
+					"invalid PCM config given: bw=%d, ch=%u\n",
+					bitwidth, channels);
+				return -EINVAL;
+			}
 			break;
 		default:
-			dev_err(soc_runtime->dev,
-				"invalid PCM config given: bw=%d, ch=%u\n",
+			dev_err(soc_runtime->dev, "invalid PCM config given: bw=%d, ch=%u\n",
 				bitwidth, channels);
 			return -EINVAL;
 		}
-		break;
-	default:
-		dev_err(soc_runtime->dev, "invalid PCM config given: bw=%d, ch=%u\n",
-			bitwidth, channels);
-		return -EINVAL;
-	}
 
-	if (ret) {
-		dev_err(soc_runtime->dev, "error writing to dmactl reg: %d\n",
-			ret);
-		return ret;
+		if (ret) {
+			dev_err(soc_runtime->dev, "error writing to hdmi dmactl reg: %d\n",
+				ret);
+			return ret;
+		}
 	}
-
 	return 0;
 }
 
@@ -381,57 +478,121 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 		/* clear status before enabling interrupts */
-		ret = regmap_write(drvdata->lpaif_map,
-				LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_ALL(ch));
-		if (ret) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqclear reg: %d\n", ret);
-			return ret;
-		}
+		if (v->id != HDMI_INTERFACE)
+		{
 
-		ret = regmap_update_bits(drvdata->lpaif_map,
-				LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_ALL(ch),
-				LPAIF_IRQ_ALL(ch));
-		if (ret) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqen reg: %d\n", ret);
-			return ret;
-		}
+				ret = regmap_write(drvdata->lpaif_map,
+						LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
+						LPAIF_IRQ_ALL(ch));
+				if (ret) {
+					dev_err(soc_runtime->dev,
+						"error writing to irqclear reg: %d\n", ret);
+					return ret;
+				}
 
-		ret = regmap_fields_write(dmactl->enable, id,
-					 LPAIF_DMACTL_ENABLE_ON);
-		if (ret) {
-			dev_err(soc_runtime->dev,
-				"error writing to rdmactl reg: %d\n", ret);
-			return ret;
+				ret = regmap_update_bits(drvdata->lpaif_map,
+					LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST),
+					LPAIF_IRQ_ALL(ch),
+					LPAIF_IRQ_ALL(ch));
+				if (ret) {
+						dev_err(soc_runtime->dev,
+						"error writing to irqen reg: %d\n", ret);
+				return ret;
+				}
+
+				ret = regmap_fields_write(dmactl->enable, id,
+						 LPAIF_DMACTL_ENABLE_ON);
+				if (ret) {
+				dev_err(soc_runtime->dev,
+						"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+				}
+		}
+		else
+		{
+			ret = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQCLEAR_REG(v),
+					(LPAIF_IRQ_ALL(ch)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(ch)
+					| LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(ch)));
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to hdmi irqclear reg: %d\n", ret);
+				return ret;
+			}
+			ret = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQEN_REG(v),
+					(LPAIF_IRQ_ALL(ch)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(ch)
+					| LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(ch)));
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to hdmi irqen reg: %d\n", ret);
+				return ret;
+			}
+			ret = regmap_fields_write(dmactl->enable, id,
+						 LPAIF_DMACTL_ENABLE_ON);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+			}
+			ret = regmap_fields_write(dmactl->dyncclk, id,
+						 LPAIF_DMACTL_DYNCLK_ON);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+			}
 		}
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		ret = regmap_fields_write(dmactl->enable, id,
-					 LPAIF_DMACTL_ENABLE_OFF);
-		if (ret) {
-			dev_err(soc_runtime->dev,
-				"error writing to rdmactl reg: %d\n", ret);
-			return ret;
-		}
+	if (v->id != HDMI_INTERFACE)
+	{
+			ret = regmap_fields_write(dmactl->enable, id,
+						 LPAIF_DMACTL_ENABLE_OFF);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+			}
 
-		ret = regmap_update_bits(drvdata->lpaif_map,
-				LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_ALL(ch), 0);
-		if (ret) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqen reg: %d\n", ret);
-			return ret;
-		}
-		break;
+			ret = regmap_update_bits(drvdata->lpaif_map,
+					LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST),
+					LPAIF_IRQ_ALL(ch), 0);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqen reg: %d\n", ret);
+				return ret;
+			}
+	}
+	else
+	{
+		ret = regmap_fields_write(dmactl->dyncclk, id,
+						 LPAIF_DMACTL_DYNCLK_OFF);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+			}
+		ret = regmap_fields_write(dmactl->enable, id,
+						 LPAIF_DMACTL_ENABLE_OFF);
+			if (ret) {
+				dev_err(soc_runtime->dev,
+					"error writing to rdmactl reg: %d\n", ret);
+				return ret;
+			}
+
+			ret = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQEN_REG(v),
+					0);
+	}
+	break;
 	}
 
 	return 0;
 }
+
 
 static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 		struct snd_soc_component *component,
@@ -486,47 +647,108 @@ static irqreturn_t lpass_dma_interrupt_handler(
 	irqreturn_t ret = IRQ_NONE;
 	int rv;
 
-	if (interrupts & LPAIF_IRQ_PER(chan)) {
-		rv = regmap_write(drvdata->lpaif_map,
-				LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_PER(chan));
-		if (rv) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqclear reg: %d\n", rv);
-			return IRQ_NONE;
+	if (v->id != HDMI_INTERFACE)
+	{
+		if (interrupts & LPAIF_IRQ_PER(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
+					LPAIF_IRQ_PER(chan));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			snd_pcm_period_elapsed(substream);
+			ret = IRQ_HANDLED;
 		}
-		snd_pcm_period_elapsed(substream);
-		ret = IRQ_HANDLED;
-	}
 
-	if (interrupts & LPAIF_IRQ_XRUN(chan)) {
-		rv = regmap_write(drvdata->lpaif_map,
-				LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_XRUN(chan));
-		if (rv) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqclear reg: %d\n", rv);
-			return IRQ_NONE;
+		if (interrupts & LPAIF_IRQ_XRUN(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
+					LPAIF_IRQ_XRUN(chan));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			dev_warn(soc_runtime->dev, "xrun warning\n");
+			snd_pcm_stop_xrun(substream);
+			ret = IRQ_HANDLED;
 		}
-		dev_warn(soc_runtime->dev, "xrun warning\n");
-		snd_pcm_stop_xrun(substream);
-		ret = IRQ_HANDLED;
-	}
 
-	if (interrupts & LPAIF_IRQ_ERR(chan)) {
-		rv = regmap_write(drvdata->lpaif_map,
-				LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
-				LPAIF_IRQ_ERR(chan));
-		if (rv) {
-			dev_err(soc_runtime->dev,
-				"error writing to irqclear reg: %d\n", rv);
-			return IRQ_NONE;
+		if (interrupts & LPAIF_IRQ_ERR(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST),
+					LPAIF_IRQ_ERR(chan));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			dev_err(soc_runtime->dev, "bus access error\n");
+			snd_pcm_stop(substream, SNDRV_PCM_STATE_DISCONNECTED);
+			ret = IRQ_HANDLED;
 		}
-		dev_err(soc_runtime->dev, "bus access error\n");
-		snd_pcm_stop(substream, SNDRV_PCM_STATE_DISCONNECTED);
-		ret = IRQ_HANDLED;
 	}
+	else
+	{
+		if (interrupts & LPAIF_IRQ_PER(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQCLEAR_REG(v),
+					(LPAIF_IRQ_PER(chan)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |
+					LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			snd_pcm_period_elapsed(substream);
+			ret = IRQ_HANDLED;
+		}
 
+		if (interrupts & LPAIF_IRQ_XRUN(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQCLEAR_REG(v),
+					(LPAIF_IRQ_XRUN(chan)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |
+					LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			snd_pcm_stop_xrun(substream);
+			ret = IRQ_HANDLED;
+		}
+
+		if (interrupts & LPAIF_IRQ_ERR(chan)) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQCLEAR_REG(v),
+					(LPAIF_IRQ_ERR(chan)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |
+					LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			dev_err(soc_runtime->dev, "bus access error\n");
+			snd_pcm_stop(substream, SNDRV_PCM_STATE_DISCONNECTED);
+			ret = IRQ_HANDLED;
+		}
+
+		if (interrupts & (LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |
+				LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan))) {
+			rv = regmap_write(drvdata->lpaif_map,
+					LPASS_HDMITX_APP_IRQCLEAR_REG(v),
+					(LPAIF_IRQ_ALL(chan)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |
+					LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)));
+			if (rv) {
+				dev_err(soc_runtime->dev,
+					"error writing to irqclear reg: %d\n", rv);
+				return IRQ_NONE;
+			}
+			ret = IRQ_HANDLED;
+		}
+	}
 	return ret;
 }
 
@@ -538,7 +760,7 @@ static irqreturn_t lpass_platform_lpaif_irq(int irq, void *data)
 	int rv, chan;
 
 	rv = regmap_read(drvdata->lpaif_map,
-			LPAIF_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
+			IRQ_STAT(v, LPAIF_IRQ_PORT_HOST), &irqs);
 	if (rv) {
 		pr_err("error reading from irqstat reg: %d\n", rv);
 		return IRQ_NONE;
@@ -546,12 +768,27 @@ static irqreturn_t lpass_platform_lpaif_irq(int irq, void *data)
 
 	/* Handle per channel interrupts */
 	for (chan = 0; chan < LPASS_MAX_DMA_CHANNELS; chan++) {
-		if (irqs & LPAIF_IRQ_ALL(chan) && drvdata->substream[chan]) {
-			rv = lpass_dma_interrupt_handler(
+		if(v->id == HDMI_INTERFACE)
+		{
+			if ((irqs & (LPAIF_IRQ_ALL(chan)| LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan)
+					| LPAIF_IRQ_HDMI_METADONE | LPAIF_IRQ_HDMI_SDEEP_AUD_DIS(chan)))
+								&& drvdata->substream[chan]) {
+				rv = lpass_dma_interrupt_handler(
 						drvdata->substream[chan],
 						drvdata, chan, irqs);
-			if (rv != IRQ_HANDLED)
-				return rv;
+				if (rv != IRQ_HANDLED)
+					return rv;
+			}
+		}
+		else
+		{
+			if ((irqs & LPAIF_IRQ_ALL(chan)) && drvdata->substream[chan]) {
+				rv = lpass_dma_interrupt_handler(
+						drvdata->substream[chan],
+						drvdata, chan, irqs);
+				if (rv != IRQ_HANDLED)
+					return rv;
+			}
 		}
 	}
 
@@ -631,21 +868,21 @@ int asoc_qcom_lpass_platform_register(struct platform_device *pdev)
 	struct lpass_variant *v = drvdata->variant;
 	int ret;
 
-	drvdata->lpaif_irq = platform_get_irq_byname(pdev, "lpass-irq-lpaif");
+	drvdata->lpaif_irq = platform_get_irq(pdev, 0);
 	if (drvdata->lpaif_irq < 0)
 		return -ENODEV;
 
 	/* ensure audio hardware is disabled */
 	ret = regmap_write(drvdata->lpaif_map,
-			LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST), 0);
+			IRQ_EN(v, LPAIF_IRQ_PORT_HOST), 0);
 	if (ret) {
 		dev_err(&pdev->dev, "error writing to irqen reg: %d\n", ret);
 		return ret;
 	}
 
 	ret = devm_request_irq(&pdev->dev, drvdata->lpaif_irq,
-			lpass_platform_lpaif_irq, IRQF_TRIGGER_RISING,
-			"lpass-irq-lpaif", drvdata);
+		lpass_platform_lpaif_irq, IRQF_TRIGGER_RISING,
+		pdev->name, drvdata);
 	if (ret) {
 		dev_err(&pdev->dev, "irq request failed: %d\n", ret);
 		return ret;

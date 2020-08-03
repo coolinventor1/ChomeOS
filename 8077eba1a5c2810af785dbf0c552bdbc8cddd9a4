@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57217f67_bf5d23d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-03T01:16:43Z",
+      "side": 1,
+      "message": "This CL is cherry-pick from here.\nhttps://cgit.freedesktop.org/drm-intel/commit/?h\u003ddrm-intel-next-fixes\u0026id\u003d1c26b8e09004477c070f0dccb2369438ef9e1fc9",
+      "revId": "8077eba1a5c2810af785dbf0c552bdbc8cddd9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "260cc9791cf305b44317e5745252778859e2cea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d2f3f4_f486f736",
+        "filename": "drivers/gpu/drm/drm_dp_aux_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-04T16:05:51Z",
+      "side": 0,
+      "message": "Right, but we shouldn\u0027t sneak unrelated changes into patches.\n\nThe options are to leave HEAD as it is or to backport the patches containing the changes.",
+      "parentUuid": "a6e09889_ac381102",
+      "revId": "260cc9791cf305b44317e5745252778859e2cea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

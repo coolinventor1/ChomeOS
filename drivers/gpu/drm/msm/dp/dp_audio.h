@@ -38,6 +38,7 @@ struct dp_audio *dp_audio_get(struct platform_device *pdev,
 			struct dp_panel *panel,
 			struct dp_catalog *catalog);
 
+int  dp_audio_registration(struct device *dev, struct dp_audio *dpaudio);
 /**
  * dp_audio_put()
  *

@@ -554,7 +554,19 @@ static int dp_register_audio_driver(struct dp_audio_private *dp_audio,
 						sizeof(codec_data));
 	return PTR_ERR_OR_ZERO(dp_audio->audio_pdev);
 }
+int  dp_audio_registration(struct device *dev, struct dp_audio *dpaudio) 
+{
+	int rc =0;
+	struct dp_audio_private *audio_pri;
+	
+	audio_pri=container_of(dpaudio, struct dp_audio_private, dp_audio);
+	rc = dp_register_audio_driver(audio_pri, dev);
 
+	if (rc)
+		pr_err("Audio codec registration failed\n");
+		
+	return rc;	
+}
 struct dp_audio *dp_audio_get(struct platform_device *pdev,
 			struct dp_panel *panel,
 			struct dp_catalog *catalog)
@@ -582,12 +594,12 @@ struct dp_audio *dp_audio_get(struct platform_device *pdev,
 	dp_audio = &audio->dp_audio;
 
 	dp_catalog_audio_init(catalog);
-
+#if 0
 	rc = dp_register_audio_driver(audio, &pdev->dev);
 
 	if (rc)
 		pr_err("Audio codec registration failed\n");
-
+#endif
 	return dp_audio;
 error:
 	return ERR_PTR(rc);

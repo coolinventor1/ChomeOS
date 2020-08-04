@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a249bc_5339c330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-08-04T09:03:52Z",
+      "side": 1,
+      "message": "Hi Alain, please kindly review this CL, thanks!\nAlso, since this is useful only for qualification purposes, should we cherry-pick to all kernel version, or only to those we want to run the qualification on (if any)?",
+      "revId": "e43c56fb202f95ea9fc36eae392404c856fde917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

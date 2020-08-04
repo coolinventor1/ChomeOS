@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a79c86a_50a407d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-04T01:38:36Z",
+      "side": 1,
+      "message": "Also please add this message right after TEST.\n\nTOREVERT: Once the upstream patch lands in maintainer\u0027s branch, this patch should be reverted.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "8a68da21a32bef4c1ad45e9caba97db18ab2332f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -57,6 +57,24 @@
       "revId": "8a68da21a32bef4c1ad45e9caba97db18ab2332f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "790ec8bd_d46ec5e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-08-04T21:24:17Z",
+      "side": 1,
+      "message": "Hi Prashant, with today\u0027s cpfe(13387) i am able to reproduce the issue.\nBut to see the logs you need to enable serial logging. Need to edit kernel commandline to add console\u003dttyS0,115200n8. Then you can see th dumpstack on reboot or shutdown",
+      "parentUuid": "1af17de1_eaaba488",
+      "revId": "8a68da21a32bef4c1ad45e9caba97db18ab2332f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

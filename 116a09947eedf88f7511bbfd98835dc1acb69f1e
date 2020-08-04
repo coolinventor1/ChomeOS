@@ -46,6 +46,30 @@
       "revId": "116a09947eedf88f7511bbfd98835dc1acb69f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea6da05_67e3c7b4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-04T00:18:51Z",
+      "side": 1,
+      "message": "Adding a comment is maybe the right level, then someone who cared could at least know that this isn\u0027t right but we don\u0027t need to fully model it.",
+      "parentUuid": "9d4004ac_e55eae8a",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "116a09947eedf88f7511bbfd98835dc1acb69f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

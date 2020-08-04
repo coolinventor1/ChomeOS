@@ -17,6 +17,23 @@
       "revId": "07a99e3da02682846e8dbbadcda3f2814c062a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e035aa_a6a198d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-04T20:01:52Z",
+      "side": 1,
+      "message": "Upstream tracking bug at b:162845981.  Since the merge window is currently open and patches can\u0027t land, we\u0027ll land without waiting for this to land upstream first and will revert / replace if something different lands upstream.\n\nThis patch looks well enough reviewed so should be good to go.",
+      "revId": "07a99e3da02682846e8dbbadcda3f2814c062a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

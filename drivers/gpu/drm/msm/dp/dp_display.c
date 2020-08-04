@@ -500,6 +500,13 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	return 0;
 };
 
+static void dp_display_handle_plugged_change(struct msm_dp *dp_display,
+		bool plugged)
+{
+	if (dp_display->plugged_cb && dp_display->codec_dev)
+		dp_display->plugged_cb(dp_display->codec_dev, plugged);
+}
+
 static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 {
 	struct dp_usbpd *hpd = dp->usbpd;
@@ -539,7 +546,9 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	 * connect/attention interrupts are disabled
 	 */
 	dp_display_usbpd_disconnect_cb(&dp->pdev->dev);
-
+	
+	/* signal the disconnect event early to ensure proper teardown */
+	dp_display_handle_plugged_change(g_dp_display, false);
 	dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_PLUG_INT_MASK |
 					DP_DP_IRQ_HPD_INT_MASK, true);
 
@@ -567,13 +576,6 @@ static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 	dp_aux_put(dp->aux);
 	dp_pll_put(dp->pll);
 	dp_audio_put(dp->audio);
-}
-
-static void dp_display_handle_plugged_change(struct msm_dp *dp_display,
-		bool plugged)
-{
-	if (dp_display->plugged_cb && dp_display->codec_dev)
-		dp_display->plugged_cb(dp_display->codec_dev, plugged);
 }
 
 static int dp_init_sub_modules(struct dp_display_private *dp)
@@ -764,8 +766,7 @@ static int dp_display_pre_disable(struct msm_dp *dp_display)
 
 	if (dp->usbpd->alt_mode_cfg_done)
 		dp_link_psm_config(dp->link, &dp->panel->link_info, true);
-	/* signal the disconnect event early to ensure proper teardown */
-	dp_display_handle_plugged_change(dp_display, false);
+
 	return 0;
 }
 

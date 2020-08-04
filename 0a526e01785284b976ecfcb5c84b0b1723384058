@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6339e47_3fafc949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-04T20:20:45Z",
+      "side": 1,
+      "message": "Please mark as V+1 and submit to CQ when you\u0027ve verified this and are ready to submit it.",
+      "revId": "0a526e01785284b976ecfcb5c84b0b1723384058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

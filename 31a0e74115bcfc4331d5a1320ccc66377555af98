@@ -70,6 +70,24 @@
       "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570a5495_31d35d78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-04T08:47:37Z",
+      "side": 1,
+      "message": "Commit 7d11507605a7 is available now. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2335997/2\n\nAnd I did the revert for https://crrev.com/c/2331174 and update the comment for this CL.",
+      "parentUuid": "a1bd622b_56a1e378",
+      "revId": "31a0e74115bcfc4331d5a1320ccc66377555af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

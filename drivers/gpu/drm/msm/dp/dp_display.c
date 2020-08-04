@@ -95,6 +95,9 @@ struct dp_display_private {
 	struct dp_display_mode dp_mode;
 	struct msm_dp dp_display;
 	struct dp_audio *audio;
+	/* wait for audio signaling */
+	struct completion audio_comp;
+
 	/* event related only access by event thread */
 	struct mutex event_mutex;
 	wait_queue_head_t event_q;
@@ -163,6 +166,15 @@ static int dp_del_event(struct dp_display_private *dp_priv, u32 event)
 
 	return 0;
 }
+void dp_display_signal_audio_complete(struct msm_dp *dp_display)
+{
+	struct dp_display_private *dp;
+
+	dp = container_of(dp_display, struct dp_display_private, dp_display);
+
+	complete_all(&dp->audio_comp);
+}
+
 
 static int dp_display_bind(struct device *dev, struct device *master,
 			   void *data)
@@ -529,7 +541,7 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
-
+	pr_err("entering %s\n", __func__);
 	atomic_set(&dp->hpd_state, ST_DISCONNECT_PENDING);
 
 	/* stop sending uevent if it is still pending at event q */
@@ -548,9 +560,11 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	dp_display_usbpd_disconnect_cb(&dp->pdev->dev);
 	
 	/* signal the disconnect event early to ensure proper teardown */
+	pr_err("signaling audio %s\n", __func__);
 	dp_display_handle_plugged_change(g_dp_display, false);
 	dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_PLUG_INT_MASK |
 					DP_DP_IRQ_HPD_INT_MASK, true);
+	reinit_completion(&dp->audio_comp);				
 
 	/* uevent will complete disconnection part */
 	mutex_unlock(&dp->event_mutex);
@@ -774,6 +788,10 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 {
 	if (!dp->power_on)
 		return -EINVAL;
+		
+	if (!wait_for_completion_timeout(&dp->audio_comp,
+			HZ * 5))
+		DRM_ERROR("audio comp timeout\n");
 
 	dp_ctrl_off(dp->ctrl);
 
@@ -1067,6 +1085,7 @@ static int dp_display_probe(struct platform_device *pdev)
 	mutex_init(&dp->dp_display.connect_mutex);
 	g_dp_display = &dp->dp_display;
 	
+	init_completion(&dp->audio_comp);
 	platform_set_drvdata(pdev, g_dp_display);
 	/* Store DP audio handle inside DP display */
 	g_dp_display->dp_audio = dp->audio;

@@ -520,8 +520,10 @@ static void dp_audio_shutdown(struct device *dev, void *data)
 {
 	struct dp_audio_private *audio;
 	struct platform_device *pdev;
+	struct msm_dp *dp_display;
 
 	pdev = to_platform_device(dev);
+	dp_display = platform_get_drvdata(pdev);
 	audio = dp_audio_get_data(pdev);
 	if (IS_ERR(audio)) {
 		pr_err("failed to get audio data\n");
@@ -529,6 +531,9 @@ static void dp_audio_shutdown(struct device *dev, void *data)
 	}
 
 	dp_audio_enable(audio, false);
+	pr_err("signaling DP to release clocks\n");
+	/* signal the dp display to safely shutdown clocks */
+	dp_display_signal_audio_complete(dp_display);
 }
 
 static const struct hdmi_codec_ops dp_audio_codec_ops = {

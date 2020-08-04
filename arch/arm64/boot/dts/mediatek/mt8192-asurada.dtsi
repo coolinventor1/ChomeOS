@@ -757,6 +757,10 @@
 			pinmux = <PINMUX_GPIO144__FUNC_GPIO144>; /* BT_KILL_L */
 			output-low;
 		};
+		bt_wake: bt_wake {
+			pinmux = <PINMUX_GPIO22__FUNC_GPIO22>;  /* bt to wake ap */
+			bias-pull-up;
+		};
 		ap_wake_bt: ap_wake_bt {
 			pinmux = <PINMUX_GPIO168__FUNC_GPIO168>; /* AP_WAKE_BT_L */
 			output-low;

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6c1ca66_7ee7dce7",
+        "filename": "drivers/gpu/drm/drm_dp_aux_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-04T15:46:37Z",
+      "side": 1,
+      "message": "\u003cdrm/drm_print.h\u003e is not necessary.\n\u003cdrm/drmP.h\u003e have to exist to avoid build error.",
+      "parentUuid": "df36d2f9_e545fd20",
+      "revId": "ec537de0948996bded0ac2506a80631221d1f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09fc3d63_ff8c892c",
         "filename": "include/drm/drm_dp_mst_helper.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-04T14:23:35Z",
       "side": 1,
       "message": "This change is unrelated to the backport",
+      "revId": "ec537de0948996bded0ac2506a80631221d1f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b594fdf1_9e22e0b9",
+        "filename": "include/drm/drm_dp_mst_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-04T15:46:37Z",
+      "side": 1,
+      "message": "Git found this diff while doing patch merge. We will renew this CL to keep the original function definition.",
+      "parentUuid": "09fc3d63_ff8c892c",
       "revId": "ec537de0948996bded0ac2506a80631221d1f932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

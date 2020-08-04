@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9ed8b98_db360195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-04T20:03:27Z",
+      "side": 1,
+      "message": "Upstream tracking bug at b:162845981.  Since the merge window is currently open and patches can\u0027t land, we\u0027ll land without waiting for this to land upstream first and will revert / replace if something different lands upstream.\n\nThis patch looks file so should be good to go.\n\nNOTE: the conflict was caused by a CHROMIUM patch which was not send upstream.  Filed b:162862679 to address this.",
+      "revId": "fbb9264782cef793a20b0416a7c6c3b03a34addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

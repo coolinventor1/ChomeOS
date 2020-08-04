@@ -523,12 +523,14 @@
 	pcie_pinmux: pcie_pinmux {
 		pcie_wake {
 			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
+			bias-pull-up;
 		};
 		pcie_pereset {
 			pinmux = <PINMUX_GPIO64__FUNC_PCIE_PERESET_N>;
 		};
 		pcie_clkreq {
 			pinmux = <PINMUX_GPIO65__FUNC_PCIE_CLKREQ_N>;
+			bias-pull-up;
 		};
 		pcie_en_pp3300_wlan: pcie_en_pp3300_wlan {
 			/* TODO: Model as a regulator */
@@ -761,6 +763,14 @@
 		bt_kill: bt_kill {
 			pinmux = <PINMUX_GPIO131__FUNC_GPIO131>; /* BT_KILL_L */
 			output-low;
+		};
+		bt_wake {
+			pinmux = <PINMUX_GPIO22__FUNC_GPIO22>;  /* bt to wake ap */
+			bias-pull-up;
+		};
+		ap_wake_bt {
+			pinmux = <PINMUX_GPIO168__FUNC_GPIO168>; /* ap to wake bt */
+			bias-pull-up;
 		};
 	};
 };

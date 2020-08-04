@@ -549,7 +549,15 @@ struct ath10k_vif {
 
 	struct ieee80211_tid_config *tid_config;
 	struct rate_info fixed_txrate;
+<<<<<<< HEAD   (17fa27 CHROMIUM: ath10k: add tx delay into timestamp IE of probe re)
 	u32 pkt_status[HTT_TX_COMPL_STATE_DISCARD + 1];
+=======
+	u32 pkt_status[HTT_TX_COMPL_STATES_MAX];
+
+	struct timer_list swba_event_check_timer;
+	u32 swba_evnt_miss_cnt;
+	u64 tbttoffset_list[WMI_MAX_AP_VDEV];
+>>>>>>> CHANGE (b4a10d CHROMIUM:ath10k: add tx delay into timestamp IE MIME-Version)
 };
 
 struct ath10k_vif_iter {

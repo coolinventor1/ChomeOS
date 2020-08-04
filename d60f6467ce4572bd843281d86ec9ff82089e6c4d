@@ -17,6 +17,23 @@
       "revId": "d60f6467ce4572bd843281d86ec9ff82089e6c4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0844ab74_869599bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-04T19:57:19Z",
+      "side": 1,
+      "message": "Please add the TOREVERT tag to all FROMLIST patches for the cros-ec-typec driver. We want the source for cros-ec-typec to be completely in sync with what is upstream.",
+      "revId": "d60f6467ce4572bd843281d86ec9ff82089e6c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

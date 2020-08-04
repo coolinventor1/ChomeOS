@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1a093f8_2b32d31a",
+        "filename": "drivers/gpu/drm/drm_dp_aux_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-04T14:23:35Z",
+      "side": 0,
+      "message": "This isn\u0027t in the original patch.",
+      "revId": "260cc9791cf305b44317e5745252778859e2cea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

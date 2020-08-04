@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df36d2f9_e545fd20",
+        "filename": "drivers/gpu/drm/drm_dp_aux_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-04T14:23:35Z",
+      "side": 1,
+      "message": "Also not in the original patch.",
+      "revId": "ec537de0948996bded0ac2506a80631221d1f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09fc3d63_ff8c892c",
+        "filename": "include/drm/drm_dp_mst_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-04T14:23:35Z",
+      "side": 1,
+      "message": "This change is unrelated to the backport",
+      "revId": "ec537de0948996bded0ac2506a80631221d1f932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

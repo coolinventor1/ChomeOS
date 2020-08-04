@@ -86,6 +86,23 @@
       "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe2ba86_41103e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 104
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-04T10:02:31Z",
+      "side": 1,
+      "message": "CK, on top of the patches requested by Pi-Hsun, please also consider pulling CL:2335516 to workaround flickering on \u003e\u003d#104.",
+      "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

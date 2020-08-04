@@ -34,6 +34,24 @@
       "revId": "260cc9791cf305b44317e5745252778859e2cea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e09889_ac381102",
+        "filename": "drivers/gpu/drm/drm_dp_aux_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-04T15:53:35Z",
+      "side": 0,
+      "message": "This #include was removed by the other patch that we don\u0027t backport. Try to remove it and build kernel. Seems remove this line did not have any impact.",
+      "parentUuid": "5f0c3093_bb8f301e",
+      "revId": "260cc9791cf305b44317e5745252778859e2cea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

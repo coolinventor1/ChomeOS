@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901d4007_14e78305",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T15:07:10Z",
+      "side": 1,
+      "message": "This appears above drm_dp_send_clear_payload_id_table upstream, let\u0027s preserve that ordering here as well to prevent future conflicts.",
+      "revId": "766e1d4b43c51cb8b4bac066b4564e52fb897865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

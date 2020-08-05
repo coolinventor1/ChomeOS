@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3498c534_3f38ed13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 108
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-05T05:21:02Z",
+      "side": 1,
+      "message": "Squash CL:2331880 (FIXUP: arm64: dts: mt8192: fixup PCIe device tree) into CL:2172923 (WIP: arm64: dts: mt8192: Add PCIe device node), CL:2332197 (FIXUP: PCI: mediatek: Add PCIe host driver) into CL:2172921 (WIP: PCI: mediatek: Add PCIe host driver)",
+      "revId": "85c781719c158d9219c2bdc88f6e8f3222d5cfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

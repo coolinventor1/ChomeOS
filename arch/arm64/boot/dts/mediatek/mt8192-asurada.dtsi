@@ -574,18 +574,8 @@
 		};
 	};
 	aud_gpio_i2s0_off: aud_gpio_i2s0_off {
-		pins_cmd1_dat {
-			pinmux = <PINMUX_GPIO34__FUNC_GPIO34>;
-			input-enable;
-			bias-pull-down;
-		};
 	};
 	aud_gpio_i2s0_on: aud_gpio_i2s0_on {
-		pins_cmd1_dat {
-			pinmux = <PINMUX_GPIO34__FUNC_I2S0_DI>;
-			input-schmitt-enable;
-			bias-disable;
-		};
 	};
 	aud_gpio_i2s1_off: aud_gpio_i2s1_off {
 	};
@@ -642,12 +632,42 @@
 	aud_gpio_i2s7_on: aud_gpio_i2s7_on {
 	};
 	aud_gpio_i2s8_off: aud_gpio_i2s8_off {
+		pins_cmd1_dat {
+			pinmux = <PINMUX_GPIO10__FUNC_GPIO10>;
+		};
+		pins_cmd2_dat {
+			pinmux = <PINMUX_GPIO11__FUNC_GPIO11>;
+		};
+		pins_cmd3_dat {
+			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;
+		};
+		pins_cmd4_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
+		};
 	};
 	aud_gpio_i2s8_on: aud_gpio_i2s8_on {
+		pins_cmd1_dat {
+			pinmux = <PINMUX_GPIO10__FUNC_I2S8_MCK>;
+		};
+		pins_cmd2_dat {
+			pinmux = <PINMUX_GPIO11__FUNC_I2S8_BCK>;
+		};
+		pins_cmd3_dat {
+			pinmux = <PINMUX_GPIO12__FUNC_I2S8_LRCK>;
+		};
+		pins_cmd4_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_I2S8_DI>;
+		};
 	};
 	aud_gpio_i2s9_off: aud_gpio_i2s9_off {
+		pins_cmd1_dat {
+			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
+		};
 	};
 	aud_gpio_i2s9_on: aud_gpio_i2s9_on {
+		pins_cmd1_dat {
+			pinmux = <PINMUX_GPIO29__FUNC_I2S9_DO>;
+		};
 	};
 	dpi_pin_default: dpi_pin_default {
 		pins_cmd_dat {
@@ -1313,5 +1333,5 @@
 };
 
 &afe {
-	i2s0-share = "I2S3";
+	i2s9-share = "I2S8";
 };

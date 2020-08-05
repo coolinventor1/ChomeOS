@@ -1774,8 +1774,7 @@ i915_gem_set_domain_ioctl(struct drm_device *dev, void *data,
 	mutex_unlock(&dev->struct_mutex);
 
 	if (write_domain != 0)
-		intel_fb_obj_invalidate(obj,
-					fb_write_origin(obj, write_domain));
+		intel_fb_obj_flush(obj, ORIGIN_DIRTYFB);
 
 out_unpin:
 	i915_gem_object_unpin_pages(obj);

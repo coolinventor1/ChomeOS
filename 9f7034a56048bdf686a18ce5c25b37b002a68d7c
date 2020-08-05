@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6f24602_6f3b9c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-05T22:33:37Z",
+      "side": 1,
+      "message": "Stephen had comments upstream, but maybe my response made him OK with this patch?  In any case, keep dry-running and crossing fingers since it\u0027d be nice to get this landed.",
+      "revId": "9f7034a56048bdf686a18ce5c25b37b002a68d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

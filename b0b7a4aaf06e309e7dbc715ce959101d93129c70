@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04945c56_c337e0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 106
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-05T04:55:38Z",
+      "side": 1,
+      "message": "Pick CL:2234682 (FROMGIT: dt-bindings: regulator: Add DT binding for cros-ec-regulator), CL:2241416 (BACKPORT: FROMGIT: platform/chrome: cros_ec: Add command for regulator control.), CL:2217571 (FROMGIT: regulator: Add driver for cros-ec-regulator), CL:2317135 (FROMGIT: platform/chrome: cros_ec: Fix host command for regulator control.), CL:2320220 (FROMGIT: regulator: cros-ec-regulator: Fix double free of desc-\u003ename.), CL:2234683 (CHROMIUM: arm64: dts: mt8192: asurada: Change mt6360_ldo{3,5} to use cros-ec-regulator), CL:2283478 (CHROMIUM: arm64: dts: mt8192: asurada: enable SDR104 mode), CL:2234055 (CHROMIUM: configs: Add CONFIG_REGULATOR_CROS_EC).",
+      "revId": "b0b7a4aaf06e309e7dbc715ce959101d93129c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

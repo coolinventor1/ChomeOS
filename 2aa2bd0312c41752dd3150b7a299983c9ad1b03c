@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e9b136_9a126d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T15:44:23Z",
+      "side": 1,
+      "message": "Same comment here as in http://crosreview.com/2333015",
+      "revId": "2aa2bd0312c41752dd3150b7a299983c9ad1b03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

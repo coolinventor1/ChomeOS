@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b18c90e_e7cbb0ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 110
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-05T05:38:15Z",
+      "side": 1,
+      "message": "Pick CL:2336415 (CHROMIUM: arm64: dts: mt8192: Separate asurada rev0 and rev1 dts)",
+      "revId": "3bdfe5b655035524a445fa0cf4d67a0fb21ac227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

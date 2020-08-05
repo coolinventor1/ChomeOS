@@ -121,6 +121,24 @@
       "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb90a0f_b346cc64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 104
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-05T02:20:55Z",
+      "side": 1,
+      "message": "2 more:\n- CL:2317126 to fix BT (for now, a FW fix is pending).\n- CL:2336415 to add support for rev1 boards.",
+      "parentUuid": "8c36eadd_c18798a5",
+      "revId": "65b0360f2e818eaf515739012c36c10ff8f3a13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7044c866_0b4d15ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-05T19:45:04Z",
+      "side": 1,
+      "message": "This patch only affects VER_9 dongles (which I thought were RTL8153B).",
+      "revId": "1970fb9ae08a6dc7da011e3b14db0782b1898bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

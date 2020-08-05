@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20231913_d3d62d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 109
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-05T05:29:54Z",
+      "side": 1,
+      "message": "Pick CL:2317126 (HACK: CHROMIUM: bluetooth: disable 5.x LE BlueZ features)",
+      "revId": "64da9cbe742c3d191d8757c1b9abc6b32f3d7db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

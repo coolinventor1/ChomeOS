@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e56e76e9_da52175b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T15:56:15Z",
+      "side": 1,
+      "message": "You need to specify which branch this came from. Please see the review script output",
+      "revId": "ffde3190ea14af9009cfdabce409600b89b3f297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

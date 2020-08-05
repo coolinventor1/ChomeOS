@@ -22,6 +22,52 @@
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe57a5d_a238b5e6",
+        "filename": "drivers/thunderbolt/tb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-05T23:52:14Z",
+      "side": 1,
+      "message": "Use the guard clause pattern to save a level of indentation (and smaller diff).\n\n if (!sw-\u003erpm)\n    return;\n\n pm_runtime_mark_last_busy(...)\n ....",
+      "range": {
+        "startLine": 544,
+        "startChar": 1,
+        "endLine": 544,
+        "endChar": 15
+      },
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028421ec_417fb457",
+        "filename": "drivers/thunderbolt/tb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-05T23:52:14Z",
+      "side": 1,
+      "message": "I\u0027d rather you just not schedule the work to begin with if rpm isn\u0027t supported on the switch.",
+      "range": {
+        "startLine": 1485,
+        "startChar": 1,
+        "endLine": 1487,
+        "endChar": 0
+      },
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

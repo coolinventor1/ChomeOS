@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c405038_1f9b112a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-05T23:53:22Z",
+      "side": 1,
+      "message": "Reducing the +2 to +1, because of the higher level comment stemming from the follow up CL:\n\nThere are several checks for sw-\u003erpm introduced in the subsequent patch. Why are those not included in this (upstream bound) commit?",
+      "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

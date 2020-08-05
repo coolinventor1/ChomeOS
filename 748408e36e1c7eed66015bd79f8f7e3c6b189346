@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5975d91b_f03fc287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-08-05T16:41:50Z",
+      "side": 1,
+      "message": "I collected the available uncore events before and after applying the patch, but was unable to reproduce this oops.\n\n# perf list | grep uncore\n  uncore_clock/clockticks/                           [Kernel PMU event]\n  uncore_imc_free_running_0/data_read/               [Kernel PMU event]\n  uncore_imc_free_running_0/data_total/              [Kernel PMU event]\n  uncore_imc_free_running_0/data_write/              [Kernel PMU event]\n  uncore_imc_free_running_1/data_read/               [Kernel PMU event]\n  uncore_imc_free_running_1/data_total/              [Kernel PMU event]\n  uncore_imc_free_running_1/data_write/              [Kernel PMU event]\n\n# perf stat -a -e \"uncore_clock/clockticks/,uncore_imc_free_running_0/data_read/,uncore_imc_free_running_0/data_total/,uncore_imc_free_running_0/data_write/,uncore_imc_free_running_1/data_read/,uncore_imc_free_running_1/data_total/,uncore_imc_free_running_1/data_write/\" -- sleep 60",
+      "revId": "748408e36e1c7eed66015bd79f8f7e3c6b189346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

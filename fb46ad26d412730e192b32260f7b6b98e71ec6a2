@@ -52,6 +52,24 @@
       "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebc05b9a_5006429a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-06T00:26:52Z",
+      "side": 1,
+      "message": "Sure. Let me follow up with Mika.\nIt is likely that for all cases other than TGL ES, it is alright for pm_runtime() calls to be made.",
+      "parentUuid": "2e32ee61_a6de5deb",
+      "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

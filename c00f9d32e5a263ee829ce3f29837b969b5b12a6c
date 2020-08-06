@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c075e11_c5ff0344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-08-06T10:35:17Z",
+      "side": 1,
+      "message": "1. Separate hw_param of ALC1015 and ALC5682 in machine driver. \u003d\u003d\u003e I don\u0027t think it needs to be separated.\n2. Merge pinmux into 1 block for I2S in DTS. \u003d\u003d\u003e todo\n3. Add missing DAPM widgets and routes for I2S8 and I2S9. \u003d\u003d\u003e done\n4. Change I2S9 to use other than DL1 (e.g. DL2 or DL3). \u003d\u003d\u003edone\n\nI\u0027ll merge this patch into audio series later after fix the above items.\n",
+      "revId": "c00f9d32e5a263ee829ce3f29837b969b5b12a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

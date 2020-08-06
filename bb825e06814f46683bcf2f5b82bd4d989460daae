@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ad1f005_1be731c7",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-dai-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-08-06T10:35:17Z",
+      "side": 1,
+      "message": "Done. I use host/proxy to replace them.",
+      "parentUuid": "9f221c05_1ee9ea3e",
+      "range": {
+        "startLine": 1546,
+        "startChar": 27,
+        "endLine": 1546,
+        "endChar": 32
+      },
+      "revId": "bb825e06814f46683bcf2f5b82bd4d989460daae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21b32982_069eb146",
         "filename": "sound/soc/mediatek/mt8192/mt8192-dai-i2s.c",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "bb825e06814f46683bcf2f5b82bd4d989460daae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e1c30d_ed60fdc8",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-dai-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-08-06T10:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a310e617_42adada4",
+      "range": {
+        "startLine": 1560,
+        "startChar": 4,
+        "endLine": 1560,
+        "endChar": 14
+      },
+      "revId": "bb825e06814f46683bcf2f5b82bd4d989460daae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

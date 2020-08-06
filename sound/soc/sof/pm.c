@@ -293,11 +293,23 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 	}
 
 	/* boot the firmware */
+	boot:
 	ret = snd_sof_run_firmware(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev,
 			"error: failed to boot DSP firmware after resume %d\n",
 			ret);
+		pr_info("Try to reload firmware to recover\n");
+		for (int i = 0; i < 10; ++i) {
+			sleep(100);
+			ret = snd_sof_load_firmware(sdev);
+			if (ret < 0) {
+				dev_err(sdev->dev,
+					"error: reload DSP firmware failed after resume %d, retry number: [%d]\n",
+					ret, i+1);
+			} else
+				goto boot;
+		}
 		return ret;
 	}
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aebd43ac_13e125f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-08-06T08:19:53Z",
+      "side": 1,
+      "message": "similar with: https://patchwork.kernel.org/patch/11024437/",
+      "revId": "abb2755f301a6a337f7e8bfff6723d782fcf37c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

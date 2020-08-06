@@ -819,6 +819,9 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
+	if (dev->pm_domain)
+		pm_runtime_enable(dev);
+
 	larb_nr = of_count_phandle_with_args(dev->of_node,
 					     "mediatek,larbs", NULL);
 	if (larb_nr < 0)
@@ -883,9 +886,6 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, data);
-
-	if (dev->pm_domain)
-		pm_runtime_enable(dev);
 
 	ret = mtk_iommu_rpm_get(dev);
 	if (ret < 0)

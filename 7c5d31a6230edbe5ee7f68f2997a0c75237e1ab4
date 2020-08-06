@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "501fa7da_b919fc44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2020-08-06T10:41:24Z",
+      "side": 1,
+      "message": "Sorry for the delay!",
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd6f278_cf5b4087",
         "filename": "drivers/dma-buf/sw_sync.c",
         "patchSetId": 2
@@ -56,6 +73,30 @@
       "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49c9dc1_ec47b84e",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2020-08-06T10:41:24Z",
+      "side": 1,
+      "message": "No, the refcnt gets increased on line 270.\n\nAt the end of the function there should be (at least 2 references to the returned fences):\n\n1 in the tree\n1 being returned\n\nFor a new fence we get 1 from creation by default + 1 from line 270. If the we reuse a fence we already have 1 in the tree and get 1 from line 270.",
+      "parentUuid": "3cd6f278_cf5b4087",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 15
+      },
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

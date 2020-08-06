@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b6736c0_db0ddabe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 112
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-06T08:08:19Z",
+      "side": 1,
+      "message": "Update CL:2206579 (DO-NOT-SUBMIT: Snapshot of IOMMU ToT) and drop CL:2335516 (HACK: iommu/mediatek: Disable runtime PM)",
+      "revId": "d8ed3f907ba5f7245a819e54cd735df19b2ede25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

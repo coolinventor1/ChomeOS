@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5297828_3a48952e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-08-06T06:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab041bf_b990a13b",
+      "revId": "d30ca09c26488e16f13d0c6d9b52f8225b3753a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d398902e_257d734d",
         "filename": "include/net/bluetooth/hci_core.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d30ca09c26488e16f13d0c6d9b52f8225b3753a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2300100_5ae0d1a2",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-08-06T06:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d398902e_257d734d",
+      "revId": "d30ca09c26488e16f13d0c6d9b52f8225b3753a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7956835_9646c260",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-cerise.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1434878
+      },
+      "writtenOn": "2020-08-06T03:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62eb188c_4e169aec",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "6985836fd22e2078d2223084ff34827f7a936439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3402ae9_17360d64",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-stern.dts",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "6985836fd22e2078d2223084ff34827f7a936439",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5698ccf_b12fc8c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-stern.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1434878
+      },
+      "writtenOn": "2020-08-06T03:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3402ae9_17360d64",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "6985836fd22e2078d2223084ff34827f7a936439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

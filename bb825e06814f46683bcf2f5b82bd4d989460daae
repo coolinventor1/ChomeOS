@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f221c05_1ee9ea3e",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-dai-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-06T08:15:15Z",
+      "side": 1,
+      "message": "inclusive-less language, can we remove it or change the term to e.g. \"device mode\"\n\nalso found in sound/soc/mediatek/mt8192/mt8192-dai-pcm.c",
+      "range": {
+        "startLine": 1546,
+        "startChar": 27,
+        "endLine": 1546,
+        "endChar": 32
+      },
+      "revId": "bb825e06814f46683bcf2f5b82bd4d989460daae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b32982_069eb146",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-dai-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-06T08:15:15Z",
+      "side": 1,
+      "message": "inclusive-less language, can we remove it or change the term to e.g. \"device mode\"\n\nalso found in sound/soc/mediatek/mt8192/mt8192-dai-pcm.c",
+      "range": {
+        "startLine": 1560,
+        "startChar": 4,
+        "endLine": 1560,
+        "endChar": 14
+      },
+      "revId": "bb825e06814f46683bcf2f5b82bd4d989460daae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

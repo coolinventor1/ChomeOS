@@ -34,6 +34,24 @@
       "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e32ee61_a6de5deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T00:20:00Z",
+      "side": 1,
+      "message": "Yeah, I understood the motivation. I think my concern here is more along the lines of:\n\nThe upstream-bound CL introduces several unconditional pm_runtime() API calls in various parts of the code ([1], [2] among others), but even upstream, this driver can run on devices/host-controllers where sw-\u003erpm \u003d\u003d false [3].\n\nSo why aren\u0027t the checks for sw-\u003erpm being included in the upstream patch? Is it OK for devices/host-controllers where sw-\u003erpm \u003d\u003d false to still call these runtime PM APIs?\n\nI can see two situations here:\n- pm_runtime() calls shouldn\u0027t be invoked when a device doesn\u0027t support runtime PM, i.e sw-\u003erpm \u003d\u003d false, in which case these checks should be made part of the upstream patch.\n- It is alright for pm_runtime() calls to be made even when a device *doesn\u0027t* support runtime PM, in which case the extra checks are unnecessary.\n\nIt would be good to get clarity on the above.\n\n[1]: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2339936/1/drivers/thunderbolt/tb.c#623\n[2]: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2339936/1/drivers/thunderbolt/tb.c#543\n[3]: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2339936/1/drivers/thunderbolt/tb.c#1207",
+      "parentUuid": "c9468658_6075fa77",
+      "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

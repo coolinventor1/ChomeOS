@@ -1004,6 +1004,58 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_ISP2>;
 		};
 
+		vcodec_dec: vcodec@16000000 {
+			compatible = "mediatek,mt8192-vcodec-dec";
+			reg = <0 0x16000000 0 0x1000>,		/* VDEC_SYS */
+				 <0 0x16010000 0 0x800>,		/* VDEC_MISC */
+				 <0 0x16020000 0 0x800>,		/* VDEC_VLD */
+				 <0 0x16020800 0 0x800>,		/* VDEC_TOP */
+				 <0 0x16021000 0 0x1000>,		/* VDEC_MC */
+				 <0 0x16022000 0 0x1000>,		/* VDEC_AVCVLD */
+				 <0 0x16023000 0 0x1000>,		/* VDEC_AVCMV */
+				 <0 0x16024000 0 0x1000>,		/* VDEC_PP */
+				 <0 0x16027800 0 0x800>,		/* VP8_VD */
+				 <0 0x16026000 0 0x800>,		/* VP6_VD */
+				 <0 0x16026800 0 0x800>,		/* VP8_VL */
+				 <0 0x16028400 0 0x400>,		/* VP9_VD */
+				 <0 0x16025000 0 0x1000>;		/* VDEC_LAT_MISC */
+			interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
+			mediatek,larbs = <&larb4 &larb5>;
+			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_UFO_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PP_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_TILE_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_VLD_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_VLD2_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT>;
+			mediatek,scp = <&scp>;
+			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_VDEC>,
+					<&scpsys MT8192_POWER_DOMAIN_VDEC2>;
+			clocks = <&topckgen CLK_TOP_VDEC_SEL>,
+				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
+				 <&vdecsys_soc CLK_VDEC_SOC_LAT>,
+				 <&vdecsys CLK_VDEC_VDEC>,
+				 <&topckgen CLK_TOP_UNIVPLL_D4_D2>;
+			clock-names = "vdec-sel", "vdec-soc-vdec", "vdec-soc-lat", "vdec-vdec", "vdec-top";
+			
+			assign-clock = <&topckgen CLK_TOP_VDEC_SEL>;
+			assign-clock-parent = <&topckgen CLK_TOP_UNIVPLL_D4_D2>;
+		};
+
 		vdecsys_soc: vdecsys_soc@1600f000 {
 			compatible = "mediatek,mt8192-vdecsys_soc", "syscon";
 			reg = <0 0x1600f000 0 0x1000>;

@@ -8,17 +8,19 @@
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
+#include <soc/mediatek/smi.h>
 
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_util.h"
 
 int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 {
-	struct platform_device *pdev;
+	struct platform_device *pdev, *larb_pdev;
 	struct mtk_vcodec_pm *pm;
 	struct mtk_vcodec_clk *dec_clk;
 	struct mtk_vcodec_clk_info *clk_info;
 	int i = 0, ret = 0;
+	struct device_node *node;
 
 	pdev = mtkdev->plat_dev;
 	pm = &mtkdev->pm;
@@ -56,8 +58,29 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 		}
 	}
 
-	pm_runtime_enable(&pdev->dev);
+	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larbs", 0);
+	if (!node) {
+		mtk_v4l2_err("mtk smi larb get 0 fail");
+	}
 
+	larb_pdev = of_find_device_by_node(node);
+	if (!WARN_ON(!larb_pdev))
+		of_node_put(node);
+
+	mtk_smi_larb_get(&larb_pdev->dev);
+
+	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larbs", 1);
+	if (!node) {
+		mtk_v4l2_err("mtk smi larb get 1 fail");
+	}
+
+	larb_pdev = of_find_device_by_node(node);
+	if (!WARN_ON(!larb_pdev))
+		of_node_put(node);
+
+	mtk_smi_larb_get(&larb_pdev->dev);
+
+	pm_runtime_enable(&pdev->dev);
 	return ret;
 }
 

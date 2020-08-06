@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0956d681_722d3c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 111
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-06T07:39:51Z",
+      "side": 1,
+      "message": "Pick CL:2172367 (FROMLIST: drm/mediatek: add mt8183 dpi dual edge support), CL:2172366 (FROMLIST: drm/mediatek: dpi dual edge support)",
+      "revId": "a2602ae76416bba3608c9e3bcdb26df5dfe04b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

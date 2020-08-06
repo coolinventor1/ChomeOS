@@ -38,6 +38,14 @@ static void wake_up_ctx(struct mtk_vcodec_ctx *ctx)
 	wake_up_interruptible(&ctx->queue);
 }
 
+
+/* Wake up context wait_queue */
+static void wake_up_core_ctx(struct mtk_vcodec_ctx *ctx)
+{
+	ctx->int_core_cond = 1;
+	wake_up_interruptible(&ctx->core_queue);
+}
+
 static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 {
 	struct mtk_vcodec_dev *dev = priv;
@@ -78,6 +86,102 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 	return IRQ_HANDLED;
 }
 
+static irqreturn_t mtk_vcodec_dec_core_irq_handler(int irq, void *priv)
+{
+	struct mtk_vcodec_dev *dev = priv;
+	struct mtk_vcodec_ctx *ctx;
+	unsigned int dec_done_status = 0;
+	void __iomem *vdec_misc_addr = dev->reg_base[VDEC_CORE_MISC] +
+					VDEC_IRQ_CFG_REG;
+
+	ctx = mtk_vcodec_get_curr_core_ctx(dev);
+
+	dec_done_status = readl(vdec_misc_addr);
+	ctx->irq_status = dec_done_status;
+	if ((dec_done_status & MTK_VDEC_IRQ_STATUS_DEC_SUCCESS) !=
+		MTK_VDEC_IRQ_STATUS_DEC_SUCCESS)
+		return IRQ_HANDLED;
+
+	/* clear interrupt */
+	writel((readl(vdec_misc_addr) | VDEC_IRQ_CFG),
+		dev->reg_base[VDEC_CORE_MISC] + VDEC_IRQ_CFG_REG);
+	writel((readl(vdec_misc_addr) & ~VDEC_IRQ_CLR),
+		dev->reg_base[VDEC_CORE_MISC] + VDEC_IRQ_CFG_REG);
+
+	wake_up_core_ctx(ctx);
+
+	mtk_v4l2_debug(3,
+			"mtk_vcodec_dec_core_irq_handler :wake up ctx %d, dec_done_status=%x",
+			ctx->id, dec_done_status);
+
+	return IRQ_HANDLED;
+}
+
+
+static int mtk_vcodec_get_reg_base(struct mtk_vcodec_dev *dev)
+{
+	struct platform_device *pdev = dev->plat_dev;
+	struct resource *res;
+	int i, ret = 0;
+	
+	for (i = 0; i < NUM_MAX_VDEC_REG_BASE; i++) {
+		if (!VDEC_IS_LAT(dev->vdec_pdata->hw_arch) &&
+			(i == VDEC_CORE_MISC))
+			break;
+		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
+		if (res == NULL) {
+			dev_err(&pdev->dev, "get memory resource failed.");
+			ret = -ENXIO;
+			break;
+		}
+		dev->reg_base[i] = devm_ioremap_resource(&pdev->dev, res);
+		if (IS_ERR((__force void *)dev->reg_base[i])) {
+			ret = PTR_ERR((__force void *)dev->reg_base[i]);
+			break;
+		}
+		mtk_v4l2_debug(0, "reg[%d] base=0x%lx", i, (unsigned long)dev->reg_base[i]);
+	}
+
+	return 0;
+}
+
+static int mtk_vcodec_irq_handler(struct mtk_vcodec_dev *dev)
+{
+	struct platform_device *pdev = dev->plat_dev;
+	struct resource *res;
+	int ret = 0, i;
+
+	for (i = 0; i < 2; i++) {
+		if (!VDEC_IS_LAT(dev->vdec_pdata->hw_arch) && (i == 1))
+			break;
+		res = platform_get_resource(pdev, IORESOURCE_IRQ, i);
+		if (res == NULL) {
+			dev_err(&pdev->dev, "failed to get irq resource");
+			return -ENOENT;
+		}
+
+		dev->dec_irq[i] = platform_get_irq(pdev, i);
+		if (VDEC_IS_LAT(dev->vdec_pdata->hw_arch) && i == 1)
+			ret = devm_request_irq(&pdev->dev, dev->dec_irq[i],
+					mtk_vcodec_dec_core_irq_handler,
+					0, pdev->name, dev);
+		else
+			ret = devm_request_irq(&pdev->dev, dev->dec_irq[i],
+					mtk_vcodec_dec_irq_handler,
+					0, pdev->name, dev);
+		if (ret) {
+			dev_err(&pdev->dev, "Failed to install dev->dec_irq %d (%d)",
+				dev->dec_irq[i],
+				ret);
+			return -ENOENT;
+		}
+
+		disable_irq(dev->dec_irq[i]);
+	}
+
+	return 0;
+}
+
 static int fops_vcodec_open(struct file *file)
 {
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
@@ -97,6 +201,8 @@ static int fops_vcodec_open(struct file *file)
 	INIT_LIST_HEAD(&ctx->list);
 	ctx->dev = dev;
 	init_waitqueue_head(&ctx->queue);
+	if (VDEC_IS_LAT(ctx->dev->vdec_pdata->hw_arch))
+		init_waitqueue_head(&ctx->core_queue);
 	mutex_init(&ctx->lock);
 
 	ctx->type = MTK_INST_DECODER;
@@ -201,10 +307,9 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 {
 	struct mtk_vcodec_dev *dev;
 	struct video_device *vfd_dec;
-	struct resource *res;
 	phandle rproc_phandle;
 	enum mtk_vcodec_fw_type fw_type;
-	int i, ret;
+	int ret;
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev)
@@ -228,42 +333,32 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	if (IS_ERR(dev->fw_handler))
 		return PTR_ERR(dev->fw_handler);
 
+	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 	ret = mtk_vcodec_init_dec_pm(dev);
 	if (ret < 0) {
 		dev_err(&pdev->dev, "Failed to get mt vcodec clock source");
 		goto err_dec_pm;
 	}
 
-	for (i = 0; i < NUM_MAX_VDEC_REG_BASE; i++) {
-		dev->reg_base[i] = devm_platform_ioremap_resource(pdev, i);
-		if (IS_ERR((__force void *)dev->reg_base[i])) {
-			ret = PTR_ERR((__force void *)dev->reg_base[i]);
-			goto err_res;
-		}
-		mtk_v4l2_debug(2, "reg[%d] base=%p", i, dev->reg_base[i]);
-	}
-
-	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
-	if (res == NULL) {
-		dev_err(&pdev->dev, "failed to get irq resource");
-		ret = -ENOENT;
+	ret = mtk_vcodec_get_reg_base(dev);
+	if (ret)
 		goto err_res;
-	}
-
-	dev->dec_irq = platform_get_irq(pdev, 0);
-	ret = devm_request_irq(&pdev->dev, dev->dec_irq,
-			mtk_vcodec_dec_irq_handler, 0, pdev->name, dev);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to install dev->dec_irq %d (%d)",
-			dev->dec_irq,
-			ret);
+	
+	ret = mtk_vcodec_irq_handler(dev);
+	if (ret)
 		goto err_res;
+
+	if (VDEC_IS_LAT(dev->vdec_pdata->hw_arch)) {
+		init_waitqueue_head(&dev->core_read);
+		INIT_LIST_HEAD(&dev->core_queue);
+		mutex_init(&dev->core_lock);
+		dev->kthread_h264 = kthread_run(mtk_vdec_core, dev, "mtk-%s", "core");
+		dev->num_core = 0;
 	}
 
-	disable_irq(dev->dec_irq);
+	spin_lock_init(&dev->irqlock);
 	mutex_init(&dev->dec_mutex);
 	mutex_init(&dev->dev_mutex);
-	spin_lock_init(&dev->irqlock);
 
 	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
 		"[/MTK_V4L2_VDEC]");
@@ -372,6 +467,7 @@ err_dec_pm:
 
 extern const struct mtk_vcodec_dec_pdata mtk_vdec_8173_pdata;
 extern const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata;
+extern const struct mtk_vcodec_dec_pdata mtk_req_8192_pdata;
 
 static const struct of_device_id mtk_vcodec_match[] = {
 	{
@@ -381,6 +477,10 @@ static const struct of_device_id mtk_vcodec_match[] = {
 	{
 		.compatible = "mediatek,mt8183-vcodec-dec",
 		.data = &mtk_vdec_8183_pdata,
+	},
+	{
+		.compatible = "mediatek,mt8192-vcodec-dec",
+		.data = &mtk_req_8192_pdata,
 	},
 	{},
 };

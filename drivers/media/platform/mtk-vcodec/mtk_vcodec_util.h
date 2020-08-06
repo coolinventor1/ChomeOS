@@ -38,7 +38,7 @@ extern bool mtk_vcodec_dbg;
 	       ((struct mtk_vcodec_ctx *)h->ctx)->id, __func__, ##args)
 
 
-#if defined(DEBUG)
+#if 1//defined(DEBUG)
 
 #define mtk_v4l2_debug(level, fmt, args...)				 \
 	do {								 \
@@ -82,5 +82,8 @@ void mtk_vcodec_mem_free(struct mtk_vcodec_ctx *data,
 void mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *dev,
 	struct mtk_vcodec_ctx *ctx);
 struct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *dev);
+void mtk_vcodec_set_curr_core_ctx(struct mtk_vcodec_dev *dev,
+	struct mtk_vcodec_ctx *ctx);
+struct mtk_vcodec_ctx *mtk_vcodec_get_curr_core_ctx(struct mtk_vcodec_dev *dev);
 
 #endif /* _MTK_VCODEC_UTIL_H_ */

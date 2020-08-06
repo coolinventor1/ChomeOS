@@ -699,19 +699,21 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	uint64_t y_fb_dma;
 	uint64_t c_fb_dma;
 
-	mtk_vcodec_debug(inst, "+ [%d] FB y_dma=%llx c_dma=%llx va=%p",
-			 ++inst->num_nalu, y_fb_dma, c_fb_dma, fb);
-
+	mtk_vcodec_debug(inst, "+ Decode start NALU[%d] ", ++inst->num_nalu);
 	/* bs NULL means flush decoder */
 	if (bs == NULL)
 		return vpu_dec_reset(vpu);
 
 	src_buf_info = container_of(bs, struct mtk_video_dec_buf, bs_buffer);
+
+	fb = inst->ctx->dev->vdec_pdata->get_cap_buffer(inst->ctx);
 	dst_buf_info = container_of(fb, struct mtk_video_dec_buf, frame_buffer);
 
 	y_fb_dma = fb ? (u64)fb->base_y.dma_addr : 0;
 	c_fb_dma = fb ? (u64)fb->base_c.dma_addr : 0;
 
+	mtk_vcodec_debug(inst, "+ FB y_dma=%llx c_dma=%llx va=%p",
+			 y_fb_dma, c_fb_dma, fb);
 	buf = (unsigned char *)bs->va;
 	nal_start_idx = find_start_code(buf, bs->size);
 	if (nal_start_idx < 0)
@@ -760,6 +762,8 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	memcpy(&inst->vsi_ctx, inst->vpu.vsi, sizeof(inst->vsi_ctx));
 	mtk_vcodec_debug(inst, "\n - NALU[%d] type=%d -\n", inst->num_nalu,
 			 nal_type);
+	inst->ctx->dev->vdec_pdata->cap_to_disp(inst->ctx, fb, 0);
+
 	return 0;
 
 err_free_fb_out:

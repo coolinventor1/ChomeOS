@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6700c80_2dd8d1ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-08-06T22:58:26Z",
+      "side": 1,
+      "message": "Ack. Thanks for the fix Doug. I need a bit of time to refresh my memory and carefully look at CL:2192644. CL:2192644 is effectively a squashed cherry pick of an ANDROID patch and a CHROMIUM patch. Do we know if the issue was introduced in CL:2192644 itself, was present in some form in the older patches, or is just because the old patch were not correct anymore in the new kernel code ?",
+      "revId": "26fd7dd090b0377b7d8a833ede1bedcca78a2a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

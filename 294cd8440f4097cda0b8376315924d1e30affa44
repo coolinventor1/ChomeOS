@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f55b342_4eb149f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-08-06T09:05:42Z",
+      "side": 1,
+      "message": "Patch19: rebase on Asurada ToT 2120817/112",
+      "revId": "294cd8440f4097cda0b8376315924d1e30affa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

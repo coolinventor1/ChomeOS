@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c4faefb_42ebaa07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2020-08-06T19:54:58Z",
+      "side": 1,
+      "message": "Refer to https://partnerissuetracker.corp.google.com/issues/140645106#comment33 for validation data.",
+      "revId": "c8fdd14f521859b266e212cbe125c16159642855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

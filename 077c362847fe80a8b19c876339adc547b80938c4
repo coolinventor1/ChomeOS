@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d185f478_299b4998",
+        "filename": "drivers/thunderbolt/tb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T00:22:22Z",
+      "side": 1,
+      "message": "It\u0027s not only ES1/ES2 though, is it? L626 suggests anything \u003c TB2 can also use this driver and won\u0027t support runtime PM.",
+      "parentUuid": "97f2d052_08bec7eb",
+      "range": {
+        "startLine": 538,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 32
+      },
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fe57a5d_a238b5e6",
         "filename": "drivers/thunderbolt/tb.c",
         "patchSetId": 1

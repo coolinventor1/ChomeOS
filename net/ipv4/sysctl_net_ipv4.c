@@ -225,6 +225,7 @@ static int proc_tcp_default_init_rwnd(struct ctl_table *ctl, int write,
 				      void __user *buffer,
 				      size_t *lenp, loff_t *ppos)
 {
+	*lenp = 0;
 	return 0;
 }
 

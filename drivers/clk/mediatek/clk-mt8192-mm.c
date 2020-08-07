@@ -33,9 +33,9 @@ static const struct mtk_gate_regs mm2_cg_regs = {
 	GATE_MTK(_id, _name, _parent, &mm0_cg_regs, _shift,	\
 		&mtk_clk_gate_ops_setclr)
 
-#define GATE_MM1(_id, _name, _parent, _shift)			\
-	GATE_MTK(_id, _name, _parent, &mm1_cg_regs, _shift,	\
-		&mtk_clk_gate_ops_setclr)
+#define GATE_MM1_FLAG(_id, _name, _parent, _shift, flag)	\
+	GATE_MTK_FLAGS(_id, _name, _parent, &mm1_cg_regs, _shift,\
+		&mtk_clk_gate_ops_setclr, flag)
 
 #define GATE_MM2(_id, _name, _parent, _shift)			\
 	GATE_MTK(_id, _name, _parent, &mm2_cg_regs, _shift,	\
@@ -75,7 +75,8 @@ static const struct mtk_gate mt8192_mm_clks[] = {
 	GATE_MM0(CLK_MM_DISP_RDMA4, "mm_disp_rdma4", "disp_sel", 29),
 	GATE_MM0(CLK_MM_DISP_DPI0, "mm_disp_dpi0", "disp_sel", 30),
 	/* MM1 */
-	GATE_MM1(CLK_MM_SMI_IOMMU, "mm_smi_iommu", "disp_sel", 0),
+	GATE_MM1_FLAG(CLK_MM_SMI_IOMMU, "mm_smi_iommu", "disp_sel", 0,
+		      CLK_IGNORE_UNUSED),
 	/* MM2 */
 	GATE_MM2(CLK_MM_DSI_DSI0, "mm_dsi_dsi0", "disp_sel", 0),
 	GATE_MM2(CLK_MM_DPI_DPI0, "mm_dpi_dpi0", "dpi_sel", 8),

@@ -50,6 +50,23 @@
       "revId": "41830ffab6c0805168efe1be2ff5cb85cfb8695b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a72644_b5c833ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-07T13:48:57Z",
+      "side": 1,
+      "message": "Needs to be tagged CHROMIUM. This is not an upstream patch.",
+      "revId": "41830ffab6c0805168efe1be2ff5cb85cfb8695b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

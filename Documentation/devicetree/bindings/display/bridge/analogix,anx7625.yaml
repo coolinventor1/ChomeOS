@@ -34,6 +34,12 @@ properties:
     description: used for reset chip control, RESET_N pin B7.
     maxItems: 1
 
+  anx,mipi-dpi-in:
+    description: MIPI rx signal type, 0:DSI, others:DPI
+    allOf:
+      - $ref: /schemas/types.yaml#/definitions/uint32
+      - enum: [0, 1]
+
   ports:
     type: object
 

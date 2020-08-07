@@ -16,6 +16,23 @@
       "revId": "06282dda10ad0a31b587a66d3073b76ca5a5658d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f33eba46_ae67000c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268068
+      },
+      "writtenOn": "2020-08-07T15:52:33Z",
+      "side": 1,
+      "message": "Can we abandon this CL(probably the rest of the un-merged CL chain), as a another chain of CL having the same changes is merged: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2327097",
+      "revId": "06282dda10ad0a31b587a66d3073b76ca5a5658d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

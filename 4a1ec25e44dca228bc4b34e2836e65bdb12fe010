@@ -16,6 +16,23 @@
       "revId": "4a1ec25e44dca228bc4b34e2836e65bdb12fe010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bf4a133_52283273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-07T04:45:14Z",
+      "side": 1,
+      "message": "Infra failed on hatch:\n  DevServerFailToLocateException: Fail to locate a devserver for dut 100.115.160.118 in unrestricted only devservers\n",
+      "revId": "4a1ec25e44dca228bc4b34e2836e65bdb12fe010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

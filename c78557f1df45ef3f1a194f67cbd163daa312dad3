@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53954bfd_c5c2e4e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-07T14:09:32Z",
+      "side": 1,
+      "message": "\nGuess since this was assigned to me I can as well make the necessary change.",
+      "revId": "c78557f1df45ef3f1a194f67cbd163daa312dad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

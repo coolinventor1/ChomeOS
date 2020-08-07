@@ -1,0 +1,15 @@
+Realtek RT1015p Mono Class D Audio Amplifier
+
+Required properties:
+- compatible   : "realtek,rt1015p"
+
+Optional properties:
+- sdb_mode-gpios : GPIO specifier for the chip's SDB_MODE pin.
+        If this option is not specified then driver does not manage
+        the pin state (e.g. chip is always on).
+Example:
+
+rt1015p {
+	compatible = "realtek,rt1015p";
+	sdb_mode-gpios = <&gpio GPIO_0 GPIO_ACTIVE_HIGH>;
+};

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06c1822b_3e66957f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-08-07T07:33:39Z",
+      "side": 1,
+      "message": "Thanks for the fix.",
+      "revId": "dca0cce18e59ec022b11c543bb3a4b241733ce33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cd41bd6_d54e1197",
+        "filename": "net/ipv4/sysctl_net_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-08-07T07:33:39Z",
+      "side": 1,
+      "message": "Maybe this comment needs to be updated as well.",
+      "range": {
+        "startLine": 223,
+        "startChar": 3,
+        "endLine": 223,
+        "endChar": 70
+      },
+      "revId": "dca0cce18e59ec022b11c543bb3a4b241733ce33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

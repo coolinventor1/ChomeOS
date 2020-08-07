@@ -34,6 +34,23 @@
       "revId": "26fd7dd090b0377b7d8a833ede1bedcca78a2a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df1785bc_2cf787ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-07T00:44:20Z",
+      "side": 1,
+      "message": "As per Jesse, better to fix writes too.",
+      "revId": "26fd7dd090b0377b7d8a833ede1bedcca78a2a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

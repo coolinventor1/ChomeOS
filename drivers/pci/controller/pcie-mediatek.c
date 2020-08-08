@@ -566,7 +566,16 @@ static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
 static int mtk_msi_set_affinity(struct irq_data *irq_data,
 				const struct cpumask *mask, bool force)
 {
-	return -EINVAL;
+	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(irq_data);
+	int ret;
+
+	ret = __irq_set_affinity(port->irq, mask, force);
+	if (ret)
+		return ret;
+
+	irq_data_update_effective_affinity(irq_data, mask);
+
+	return 0;
 }
 
 static void mtk_msi_ack_irq(struct irq_data *data)

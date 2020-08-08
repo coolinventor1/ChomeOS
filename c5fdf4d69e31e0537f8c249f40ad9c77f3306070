@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6954270b_159d1c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-08-08T06:04:38Z",
+      "side": 1,
+      "message": "2. Merge pinmux into 1 block for I2S in DTS. \u003d\u003d\u003e done.\n\nNote: \nBecause P0 is no longer used, this patch has been apply to audio series patches.\nAs a result, the Headset and Headset-MIC of P0 platform cannot be used.\nThe build-in mic  and speaker are not affected.\n\n\n\n\n\n",
+      "revId": "c5fdf4d69e31e0537f8c249f40ad9c77f3306070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

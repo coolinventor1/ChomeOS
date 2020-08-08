@@ -63,6 +63,30 @@
       "revId": "dca0cce18e59ec022b11c543bb3a4b241733ce33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200b070b_a0386847",
+        "filename": "net/ipv4/sysctl_net_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-08-08T04:47:37Z",
+      "side": 1,
+      "message": "ok SGTM. Anyway after ARCVM launches we will be able to remove all these sysctls hacking that are here just to work around namespace issues wrt Android expectations that it is not running in a container.",
+      "parentUuid": "fa38e0c8_eafa9115",
+      "range": {
+        "startLine": 223,
+        "startChar": 3,
+        "endLine": 223,
+        "endChar": 70
+      },
+      "revId": "dca0cce18e59ec022b11c543bb3a4b241733ce33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

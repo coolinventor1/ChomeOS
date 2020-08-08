@@ -16,6 +16,24 @@
       "revId": "b7e7bd56af9e7896feffc75292ca297f31628871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9a33460_c79f66a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-08-08T04:38:13Z",
+      "side": 1,
+      "message": "Hi Srini,\n\nYour understanding for fixed mode is correct.\n\nCAP is used to limit to the ANI level that would be used by the ANI algorithm\n\nSo for example we cap the ANI level to 4, all values from 0 to 4 would be used. 5 \u0026 6 won\u0027t be used here by the ANI algorithm.\n\n\"0 255\" would get back the default mode of ANI, where complete range would be used by the algorithm. \n\nLet me know if this clarifies",
+      "parentUuid": "b328508c_81714c79",
+      "revId": "b7e7bd56af9e7896feffc75292ca297f31628871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

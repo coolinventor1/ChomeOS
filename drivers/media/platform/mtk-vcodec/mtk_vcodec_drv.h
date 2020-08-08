@@ -197,6 +197,7 @@ struct mtk_vcodec_pm {
 	struct mtk_vcodec_clk	venc_clk;
 	struct device	*dev;
 	struct mtk_vcodec_dev	*mtkdev;
+	struct device	*larbvenc;
 };
 
 /**
@@ -390,6 +391,7 @@ struct mtk_vcodec_dec_pdata {
  * @output_formats: array of supported output formats
  * @num_output_formats: number of entries in output_formats
  * @core_id: start offset of the core registers
+ * @support_4K: whether the encoder support 4K
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_chip chip;
@@ -403,6 +405,7 @@ struct mtk_vcodec_enc_pdata {
 	const struct mtk_video_fmt *output_formats;
 	size_t num_output_formats;
 	int core_id;
+	bool support_4K;
 };
 
 /**

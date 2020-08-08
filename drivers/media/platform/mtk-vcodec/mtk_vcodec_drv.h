@@ -390,6 +390,8 @@ struct mtk_vcodec_dec_pdata {
  * @output_formats: array of supported output formats
  * @num_output_formats: number of entries in output_formats
  * @core_id: start offset of the core registers
+ * @support_4k: whether the encoder support 4k
+ * @max_level: maximum supported encoding level
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_chip chip;
@@ -403,6 +405,8 @@ struct mtk_vcodec_enc_pdata {
 	const struct mtk_video_fmt *output_formats;
 	size_t num_output_formats;
 	int core_id;
+	bool support_4k;
+	u8 max_level;
 };
 
 /**

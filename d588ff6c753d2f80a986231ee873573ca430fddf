@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff866685_4c74121f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2020-08-08T06:20:46Z",
+      "side": 1,
+      "message": "Drew,\nI have seen patches in chrome tree having landing from the corresponding git as below.\nLet me know we need to re-spin this patch.\nThanks.\n\ncommit 601049ee152a771bcdac536ed523bef34d364108\nAuthor: Gwendal Grignou \u003cgwendal@chromium.org\u003e\nDate:   Mon Oct 14 16:13:35 2019 -0700\n\n \n\n    FORMGIT: platform: chrome: Put docs with the code\n\n \n\n    To avoid doc rot, put function documentations with code, not header.\n    Use kernel-doc style comments for exported functions.\n\n \n\n    (cherry picked from commit c402f645d36c4a4c8675ea360d92cc71592e9e0a\n     git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master)",
+      "revId": "d588ff6c753d2f80a986231ee873573ca430fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

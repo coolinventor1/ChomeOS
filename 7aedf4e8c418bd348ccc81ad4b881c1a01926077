@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e411ec35_75b9e03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2020-08-08T06:22:27Z",
+      "side": 1,
+      "message": "Drew,\nHave not added my SoB since am only pushing this patch on behalf of Ikshwaku.\nThanks.",
+      "revId": "7aedf4e8c418bd348ccc81ad4b881c1a01926077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

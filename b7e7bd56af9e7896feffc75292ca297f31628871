@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b328508c_81714c79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-08-08T00:30:14Z",
+      "side": 1,
+      "message": "this is bit confusing. Can you confirm the following understanding is correct.\n1) The following command will fix the ANI vale to N it will not change the value.  (fixed mode)\n   echo 0 N \u003e /sys/kernel/debug/ieee80211/phyX/ath10k/ani_level\n\n2) The following will set the cap to N. the ANI adapt and change the values between 1 and N (auto mode)\n\techo 1 N \u003e /sys/kernel/debug/ieee80211/phyX/ath10k/ani_level\n\n3) The following command will remove all settings and caps and rest the ANI to default  auto mode. what is cap used here ?\n      echo 0 255 \u003e /sys/kernel/debug/ieee80211/phyX/ath10k/ani_level",
+      "revId": "b7e7bd56af9e7896feffc75292ca297f31628871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

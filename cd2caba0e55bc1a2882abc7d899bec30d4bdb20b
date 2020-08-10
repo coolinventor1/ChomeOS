@@ -87,6 +87,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17312fba_5435f518",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-10T20:38:59Z",
+      "side": 1,
+      "message": "Let me clarify. It picks cleanly with 0d4b2184cfee8293203fc22029b081dbbec9b879 and 66be392a48f9d5256b4ba582ff06303fe97b5ca2 applied first.",
+      "parentUuid": "32db2a10_d21ed452",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

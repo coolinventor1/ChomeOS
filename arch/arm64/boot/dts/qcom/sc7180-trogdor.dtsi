@@ -652,7 +652,7 @@ edp_brij_i2c: &i2c2 {
 		compatible = "ti,sn65dsi86";
 		reg = <0x2d>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&edp_brij_en>, <&edp_brij_irq>;
+		pinctrl-0 = <&edp_brij_en>, <&edp_brij_irq>, <&edp_brij_suspend>;
 		gpio-controller;
 		#gpio-cells = <2>;
 
@@ -660,6 +660,7 @@ edp_brij_i2c: &i2c2 {
 		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
 
 		enable-gpios = <&tlmm 104 GPIO_ACTIVE_HIGH>;
+		suspend-gpios = <&tlmm 32 GPIO_ACTIVE_HIGH>;
 
 		vpll-supply = <&pp1800_edp_vpll>;
 		vccio-supply = <&pp1800_brij_vccio>;
@@ -1276,6 +1277,19 @@ ap_spi_fp: &spi10 {
 
 		pinconf {
 			pins = "gpio11";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+
+	edp_brij_suspend: edp-brij-suspend {
+		pinmux {
+			pins = "gpio32";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio32";
 			drive-strength = <2>;
 			bias-pull-down;
 		};

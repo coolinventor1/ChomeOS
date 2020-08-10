@@ -63,6 +63,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32db2a10_d21ed452",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-10T19:25:34Z",
+      "side": 1,
+      "message": "Any reason we can\u0027t pick 78289b4a58b5 (\"iio: core: pass parent device as parameter during allocation\") as well? It looks to pick cleanly.",
+      "parentUuid": "227a98d4_ca2ac30c",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

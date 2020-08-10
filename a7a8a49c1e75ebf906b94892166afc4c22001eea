@@ -16,6 +16,24 @@
       "revId": "a7a8a49c1e75ebf906b94892166afc4c22001eea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ae18253_b8bfb442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-08-10T02:14:23Z",
+      "side": 1,
+      "message": "Thanks for the comment.\n\nDoes you or someone have plan to upstream the \"boot resource holder driver\" to trigger a discuss?",
+      "parentUuid": "28418f93_036df729",
+      "revId": "a7a8a49c1e75ebf906b94892166afc4c22001eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

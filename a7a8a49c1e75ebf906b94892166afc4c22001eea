@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28418f93_036df729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304660
+      },
+      "writtenOn": "2020-08-10T02:00:05Z",
+      "side": 1,
+      "message": "This is just a HACK! Please do not put any hack directly in any resource provider driver!\nAll you need is just a boot resource holder, as in your case, you could provide another driver to hold this clock until you power on the mtcmos",
+      "revId": "a7a8a49c1e75ebf906b94892166afc4c22001eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -758,6 +758,7 @@ static int ti_sn_bridge_enter_psr(struct ti_sn_bridge *pdata)
 	regmap_update_bits(pdata->regmap, SN_ENH_FRAME_REG, VSTREAM_ENABLE, 0);
 	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0);
 
+	drm_info(dev, "psr: entered psr %d tries ret=%d\n", i, ret);
 	return 0;
 }
 
@@ -1166,6 +1167,7 @@ static void ti_sn_bridge_exit_psr_work(struct work_struct *work)
 	}
 
 	pdata->psr_active = false;
+	drm_info(dev, "psr: exited psr %d tries\n", i);
 }
 
 static int ti_sn_do_link_training(struct ti_sn_bridge *pdata)

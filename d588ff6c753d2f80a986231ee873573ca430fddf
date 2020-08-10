@@ -16,6 +16,23 @@
       "revId": "d588ff6c753d2f80a986231ee873573ca430fddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f59ce038_66753577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2020-08-10T06:28:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the patch that you referenced, but the documentation that seanbot points towards reads:\n\n\"Although it is a good reference for “what\u0027s going into the next release” never backport a patch straight from linux-next. Always source either a maintainer tree or a mailing list post.\"\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you",
+      "revId": "d588ff6c753d2f80a986231ee873573ca430fddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

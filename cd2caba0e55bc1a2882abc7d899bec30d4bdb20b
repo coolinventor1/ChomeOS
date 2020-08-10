@@ -111,6 +111,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "981752a5_3a9da75a",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-10T20:44:47Z",
+      "side": 1,
+      "message": "And it doesn\u0027t compile! Heh, here\u0027s a patch stack that works.\n\n0d4b2184cfee8293203fc22029b081dbbec9b879\n66be392a48f9d5256b4ba582ff06303fe97b5ca2\n666e4de43d942fbe0d7f1d9dbc993f5b5c81760c\n83af573e980aafa7edf56a449a6e70f6c8ac9792\n78289b4a58b58e9a8a76ef43ffbaf04a097e33c6",
+      "parentUuid": "17312fba_5435f518",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

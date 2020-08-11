@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "815a2908_7f6669bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-11T21:43:16Z",
+      "side": 1,
+      "message": "NOTE: will use b:162941292 to track thsi landing upstream.",
+      "revId": "4940a4abb025c0e86e0fe5febca1ed2a9c72384f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3661d6c_2df56b45",
         "filename": "drivers/soc/qcom/qcom_aoss.c",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66ec5398_c6cdf2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2020-08-11T17:55:17Z",
+      "side": 1,
+      "message": "Hi Dmitry, could you please take a look before I send to the kernel mailing list?\n\nMostly I want to know if you think adding a HID device group for any device containing our vendor defined HID usage is appropriate.",
+      "revId": "538115f6d907dd77ede99fe95595332e13c8b82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

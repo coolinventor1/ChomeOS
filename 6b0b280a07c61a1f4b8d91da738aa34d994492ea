@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b14b13fd_99e6f6fe",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "Add these fields in cros_ec_sensors_state.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78ab361_0ca267da",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "preserve naming convention, add cros_ec_ prefix.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04fe71fa_c372ef81",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "preserve naming convention, add cros_ec_ prefix.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f58318_83102e14",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "Use struct cros_ec_sensors_state *st \u003d iio_priv(indio_dev); and retrieve the body_detection_channel_index from it.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ba8bcf2_dbfd0f66",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "Use the timestamp provided by cros_ec_activity_push_data.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443c0555_cf4db5c3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "You could combine both function is you pass the index and the state to the function.\nBetter, do it in cros_ec_activity_push_data() directly.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0873b190_693ec4c6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:52:04Z",
+      "side": 1,
+      "message": "Given this sensor only works when EC has FIFO and sensor ring is not enabled, cros_ec_sensors_capture will never be invoked.\nReplace with a function that indicates it is not expected.",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

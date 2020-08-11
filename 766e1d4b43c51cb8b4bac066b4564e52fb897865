@@ -16,6 +16,24 @@
       "revId": "766e1d4b43c51cb8b4bac066b4564e52fb897865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4e8e0e_5ee29119",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-11T02:59:59Z",
+      "side": 1,
+      "message": "Fix it in Patchset 5.",
+      "parentUuid": "901d4007_14e78305",
+      "revId": "766e1d4b43c51cb8b4bac066b4564e52fb897865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

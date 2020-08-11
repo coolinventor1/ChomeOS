@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b62ae69_0f3f7206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-11T16:10:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this will help. We would need to know how the affected SKBs were allocated, and how those SKBs were enqueued into the driver\u0027s transmit queue, to get an idea what is happening. Sure, it is remotely possible that the SKBs got corrupted after they were enqueued, but that seems to be quite unlikely. Even if so, it would be important to understand if this is the case, which again means that SKBs need to be checked when enqueued, not (or not only) when dequeued.",
+      "revId": "242b2bcfc5d817e158a64cedbf2a5259bcaf92d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

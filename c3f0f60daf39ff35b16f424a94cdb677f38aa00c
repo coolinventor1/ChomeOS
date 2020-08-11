@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ce977a2_ec74730d",
+        "filename": "drivers/gpu/drm/nouveau/dispnv50/disp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T20:47:16Z",
+      "side": 0,
+      "message": "Are you sure you should be deleting this?",
+      "range": {
+        "startLine": 1113,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 61
+      },
+      "revId": "c3f0f60daf39ff35b16f424a94cdb677f38aa00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

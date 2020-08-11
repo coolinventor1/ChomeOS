@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75008a3_0377898c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2020-08-11T15:01:19Z",
+      "side": 1,
+      "message": "I had verified this CL on Mistral by exercising debugfs(non_aggr_sw_retry_thold) with the provided values while running the bidirectional iperf TCP traffic. There was no kernel_panic seen. CL\u0027s LGTM",
+      "revId": "4a9718bd78436119c2f9a3d8ea9bf5b1730c331f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

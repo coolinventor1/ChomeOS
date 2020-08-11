@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4a5e80_974711d3",
+        "filename": "drivers/gpu/drm/drm_probe_helper.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T21:01:55Z",
+      "side": 0,
+      "message": "Your conflict resolution note says \"Used drm_crtc_mode_valid() instead of drm_bridge_chain_mode_valid().\", but drm_crtc_mode_valid() is in the original patch.\n\nThe conflict stems from us having drm_bridge_mode_valid() and upstream having drm_bridge_chain_mode_valid().\n\nYou could backport the series which changes this [1], or you could change this to:\n\n\n  *status \u003d drm_bridge_mode_valid(encoder-\u003ebridge, mode);\n  if (*status !\u003d MODE_OK)\n  \n\n[1]- https://patchwork.kernel.org/cover/11207085/",
+      "revId": "2f375eb761f8dd019fef68e705594cb240e8d95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

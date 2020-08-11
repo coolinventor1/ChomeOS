@@ -34,6 +34,23 @@
       "revId": "b7e7bd56af9e7896feffc75292ca297f31628871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b526aaa_0958e4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2020-08-11T15:02:17Z",
+      "side": 1,
+      "message": "I had verified this CL on Mistral by exercising debugfs(ani_level) with the provided values while running the bidirectional iperf TCP traffic. There was no kernel_panic seen. CL\u0027s LGTM",
+      "revId": "b7e7bd56af9e7896feffc75292ca297f31628871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

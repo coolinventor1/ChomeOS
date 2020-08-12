@@ -17,6 +17,24 @@
       "revId": "b5b5f024f31b3744520503fefdb6b43825d1dcfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa392c4a_3e793135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-12T18:52:50Z",
+      "side": 1,
+      "message": "Any CL to add wakeup-source in the trogdor.dtsi file?",
+      "parentUuid": "3f1be4f1_4a558272",
+      "revId": "b5b5f024f31b3744520503fefdb6b43825d1dcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

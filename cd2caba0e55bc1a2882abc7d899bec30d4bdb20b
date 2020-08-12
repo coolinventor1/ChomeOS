@@ -159,6 +159,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f837100_6dccbf67",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-12T01:32:21Z",
+      "side": 1,
+      "message": "LOL.  It\u0027s always a tough question and a bit of a judgement call, but if the patches coming in look isolated / simple it\u0027s often better to pick them.  Why?  We generally care most about matching upstream.  If upstream is broken we\u0027d rather find out sooner rather than later.  If we\u0027re missing a dependent patch from upstream and that breaks us then we should just pick that.  If we make changes to a patch when picking like adding an extra line, nobody will realize it and when someone is looking at this subsystem later (or picking other patches from upstream) we\u0027ll have to debug it.",
+      "parentUuid": "de1293c2_40aaf5a5",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

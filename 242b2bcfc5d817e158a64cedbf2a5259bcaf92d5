@@ -16,6 +16,24 @@
       "revId": "242b2bcfc5d817e158a64cedbf2a5259bcaf92d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5ac5ca_9336a8d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1354649
+      },
+      "writtenOn": "2020-08-12T01:41:38Z",
+      "side": 1,
+      "message": "The SKBs are enqueued in the mac80211 stack, I just want to check if the SKBs are corrupted in the driver, or the mac80211 stack. If it was the mac80211 stack that corrupted the SKBs, then we possibly need to track back to the network stack, because I think that the mac80211 stack is unlikely to corrupt the SKBs.\n\nAnd if it\u0027s corrupted in the driver, then it\u0027ll be easy for us to see where could be wrong. Although I\u0027ve checked the driver, and cannot see where could be the problem.",
+      "parentUuid": "5b62ae69_0f3f7206",
+      "revId": "242b2bcfc5d817e158a64cedbf2a5259bcaf92d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

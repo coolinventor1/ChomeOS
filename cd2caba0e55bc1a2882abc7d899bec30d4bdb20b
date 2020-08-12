@@ -231,6 +231,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6e4365_61e4116a",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-12T02:13:19Z",
+      "side": 1,
+      "message": "Ah I see that commit is upstream and came in between when it was upstreamed as an older version of the driver and the new updates in this series. I guess this is as good as it can be.",
+      "parentUuid": "c4e251fc_71c3d013",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

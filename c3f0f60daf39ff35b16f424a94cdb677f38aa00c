@@ -22,6 +22,30 @@
       "revId": "c3f0f60daf39ff35b16f424a94cdb677f38aa00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd01cad_059a66b1",
+        "filename": "drivers/gpu/drm/nouveau/dispnv50/disp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T06:14:40Z",
+      "side": 0,
+      "message": "Hmm... These codes were removed by the other change. As you mentioned, it will be good to follow original. But keep it here we have to preserve line #1107 that was removed by the original change.\n\n--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c\n+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c\n@@ -1260,23 +1260,16 @@  static void\n nv50_mstm_destroy_connector(struct drm_dp_mst_topology_mgr *mgr,\n \t\t\t    struct drm_connector *connector)\n {\n-\tstruct nouveau_drm *drm \u003d nouveau_drm(connector-\u003edev);\n \tstruct nv50_mstc *mstc \u003d nv50_mstc(connector);\n \n \tdrm_connector_unregister(\u0026mstc-\u003econnector);\n \n-\tdrm_fb_helper_remove_one_connector(\u0026drm-\u003efbcon-\u003ehelper, \u0026mstc-\u003econnector);\n-\n \tdrm_connector_put(\u0026mstc-\u003econnector);\n }",
+      "parentUuid": "8ce977a2_ec74730d",
+      "range": {
+        "startLine": 1113,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 61
+      },
+      "revId": "c3f0f60daf39ff35b16f424a94cdb677f38aa00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -33,6 +33,24 @@
       "revId": "cf52964938f4cf248911caa8dedc260b3d819c47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36196f92_a3267c46",
+        "filename": "drivers/gpu/drm/msm/msm_fbdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T06:14:40Z",
+      "side": 1,
+      "message": "It seems git tool add these 2 lines into this CL automatically. I will follow the original patch just remove drm_fb_helper_single_add_all_connectors().\n\n@@ -166,10 +166,6 @@  struct drm_fb_helper *msm_fbdev_init(struct drm_device *dev)\n \t\tgoto fail;\n \t}\n \n-\tret \u003d drm_fb_helper_single_add_all_connectors(helper);\n-\tif (ret)\n-\t\tgoto fini;\n-\n \t/* the fw fb could be anywhere in memory */\n \tdrm_fb_helper_remove_conflicting_framebuffers(NULL, \"msm\", false);",
+      "parentUuid": "045038c3_5ff932c6",
+      "revId": "cf52964938f4cf248911caa8dedc260b3d819c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

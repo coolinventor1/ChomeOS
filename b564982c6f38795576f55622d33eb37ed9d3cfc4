@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096b0b27_288734be",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-12T02:14:47Z",
+      "side": 0,
+      "message": "This is being complained about that it shouldn\u0027t be there, but we can\u0027t do much about it besides remove it here and then match upstream.",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 37
+      },
+      "revId": "b564982c6f38795576f55622d33eb37ed9d3cfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

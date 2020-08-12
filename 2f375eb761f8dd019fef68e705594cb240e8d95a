@@ -16,6 +16,24 @@
       "revId": "2f375eb761f8dd019fef68e705594cb240e8d95a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4408ef3f_9e44b706",
+        "filename": "drivers/gpu/drm/drm_probe_helper.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T08:45:59Z",
+      "side": 0,
+      "message": "It is good to refer the change you did. Backport the patch series would cause more conflict to fix.\n\n  *status \u003d drm_bridge_mode_valid(encoder-\u003ebridge, mode);\n  if (*status !\u003d MODE_OK) {",
+      "parentUuid": "6d4a5e80_974711d3",
+      "revId": "2f375eb761f8dd019fef68e705594cb240e8d95a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

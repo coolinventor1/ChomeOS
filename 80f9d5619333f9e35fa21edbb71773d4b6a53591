@@ -16,6 +16,24 @@
       "revId": "80f9d5619333f9e35fa21edbb71773d4b6a53591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a54145c_025b437a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T21:22:52Z",
+      "side": 1,
+      "message": "I\u0027m trying to avoid to touch the other vendor\u0027s driver due to I\u0027m not familiar with them. I will try to backport the full series. But not sure if there are many conflict and hard to fix.",
+      "parentUuid": "00762777_e2c2ad77",
+      "revId": "80f9d5619333f9e35fa21edbb71773d4b6a53591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

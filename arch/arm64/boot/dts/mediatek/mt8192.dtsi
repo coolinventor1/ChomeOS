@@ -603,8 +603,8 @@
 			resets = <&infracfg_rst 0>,
 				 <&infracfg_rst 1>;
 
-			nvmem-cells = <&lvts_e_data1 &lvts_e_data2>;
-			nvmem-cell-names = "e_data1","e_data2";
+			nvmem-cells = <&lvts_e_data1>;
+			nvmem-cell-names = "e_data1";
 		};
 
 		audsys: audsys@11210000 {
@@ -641,11 +641,7 @@
             reg = <0 0x11c10000 0 0x1000>;
 
 			lvts_e_data1: data1 {
-				reg = <0x1D0 0x10>;
-			};
-
-			lvts_e_data2: data2 {
-				reg = <0x2F8 0x48>;
+				reg = <0x1C0 0x58>;
 			};
         };
 

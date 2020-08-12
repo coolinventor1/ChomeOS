@@ -97,6 +97,30 @@
       "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5864719f_2c0acbef",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2020-08-12T07:40:22Z",
+      "side": 1,
+      "message": "OK, makes sense.",
+      "parentUuid": "b49c9dc1_ec47b84e",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 15
+      },
+      "revId": "7c5d31a6230edbe5ee7f68f2997a0c75237e1ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -73,7 +73,7 @@ static inline u16 u16_field_get(const u8 *preq_elem, int offset, bool ae)
 #define SN_LT(x, y) ((s32)(x - y) < 0)
 #define MAX_SANE_SN_DELTA 32
 #define MP_DIFF(a, b) (((a) > (b)) ? ((a) - (b)) : ((b) - (a)))
-#define LOG_PERCENT_DIFF 30
+#define LOG_PERCENT_DIFF 2
 
 static inline u32 SN_DELTA(u32 x, u32 y)
 {
@@ -549,7 +549,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 				signal_avg =
 				-ewma_signal_read(&sta->rx_stats_avg.signal);
 				sdata_info(sdata,
-					   "MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium_busy %u\n",
+					   "gdebug: MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium_busy %u\n",
 					   mpath->dst, sta->addr, mpath->metric,
 					   new_metric, action,
 					   sta->rx_stats.last_signal,
@@ -613,7 +613,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 				signal_avg =
 				-ewma_signal_read(&sta->rx_stats_avg.signal);
 				sdata_info(sdata,
-					   "MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium busy %u\n",
+					   "gdebug: MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium busy %u\n",
 					   mpath->dst, sta->addr, mpath->metric,
 					   last_hop_metric, action,
 					   sta->rx_stats.last_signal,

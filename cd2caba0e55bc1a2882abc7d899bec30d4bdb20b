@@ -183,6 +183,30 @@
       "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f1c329_e8acd802",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-08-12T01:53:38Z",
+      "side": 1,
+      "message": "I tried applying all of those patches and d3be83244c7dfe686d23f1c0bac75915587fc044 with no success. That one those not apply cleanly. I will have to still leave this one as BACKPORT since the previous diff does not match.",
+      "parentUuid": "4f837100_6dccbf67",
+      "range": {
+        "startLine": 918,
+        "startChar": 1,
+        "endLine": 918,
+        "endChar": 29
+      },
+      "revId": "cd2caba0e55bc1a2882abc7d899bec30d4bdb20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

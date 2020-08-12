@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b9b2eb_6c5a2b07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-12T05:54:28Z",
+      "side": 1,
+      "message": "Grumble. Whoever came up with that strange \":\" in unicode (after CHROMIUM) should be flogged. Really. Now I\u0027ll have to waste my time trying to convince Python to accept this thing into CloudSQL. Was this really necessary ?\n\nPlease, please, please, do not do this again.\n",
+      "revId": "f39e6a72432e8d1a0cdc369b51b2a22f1468e357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "af703215dec0147814e9b44f908814bf9b683442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7986b7_d92a781d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-08-13T08:46:44Z",
+      "side": 1,
+      "message": "About the liscense message? Yes, I copy it from mtk_vcodec_dec_drv.c. I fix it with: // SPDX-License-Identifier: GPL-2.0. This file may be moved to vdec folder, for the functions are be used in vdec_h264_req_lat_if.c",
+      "parentUuid": "2727fad2_9855c3be",
+      "revId": "af703215dec0147814e9b44f908814bf9b683442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

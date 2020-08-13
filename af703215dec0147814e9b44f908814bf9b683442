@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2727fad2_9855c3be",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-08-13T04:17:29Z",
+      "side": 1,
+      "message": "This file seems to be a copy of drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c? (same for .h).",
+      "revId": "af703215dec0147814e9b44f908814bf9b683442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd97b8ab_c1ecf723",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14b13fd_99e6f6fe",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c78ab361_0ca267da",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18732a6b_4acbae6b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78ab361_0ca267da",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d3680c77_82d86dff",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04fe71fa_c372ef81",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05f58318_83102e14",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2bcba0d_d1b78b2f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05f58318_83102e14",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9678ed78_4d346a86",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba8bcf2_dbfd0f66",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443c0555_cf4db5c3",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "4ad1302c_8247182d",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443c0555_cf4db5c3",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0873b190_693ec4c6",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 5
@@ -118,6 +226,24 @@
       "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5299f991_11929f99",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-08-13T16:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0873b190_693ec4c6",
+      "revId": "6b0b280a07c61a1f4b8d91da738aa34d994492ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

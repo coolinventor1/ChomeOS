@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c6a6e544_6efe0e03",
+        "filename": "drivers/thunderbolt/tb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-13T18:25:33Z",
+      "side": 1,
+      "message": "Per Mika, there should not be issues if these runtime PM functions are called for ES1/ES2. We have seen S0ix failures on A step, without this patch.\nCurrently trying to get some logs on A step, to find more about the failures.",
+      "parentUuid": "d185f478_299b4998",
+      "range": {
+        "startLine": 538,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 32
+      },
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fe57a5d_a238b5e6",
         "filename": "drivers/thunderbolt/tb.c",
         "patchSetId": 1

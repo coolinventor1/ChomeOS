@@ -78,6 +78,8 @@
 #define MTK_NOR_REG_DMA_FADR		0x71c
 #define MTK_NOR_REG_DMA_DADR		0x720
 #define MTK_NOR_REG_DMA_END_DADR	0x724
+#define MTK_NOR_REG_DMA_DADR_HB		0x738
+#define MTK_NOR_REG_DMA_END_DADR_HB	0x73c
 
 #define MTK_NOR_PRG_MAX_SIZE		6
 // Reading DMA src/dst addresses have to be 16-byte aligned
@@ -267,7 +269,9 @@ static int mtk_nor_read_dma(struct mtk_nor *sp, u32 from, unsigned int length,
 	}
 
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
+	writel(dma_addr >> 32, sp->base + MTK_NOR_REG_DMA_DADR_HB);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
+	writel((dma_addr + length) >> 32, sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
 
 	if (sp->has_irq) {
@@ -594,6 +598,9 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	ctlr_clk = devm_clk_get(&pdev->dev, "sf");
 	if (IS_ERR(ctlr_clk))
 		return PTR_ERR(ctlr_clk);
+
+	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(36)))
+		dev_warn(&pdev->dev, "failed to set dma mask(36)\n");
 
 	buffer = devm_kmalloc(&pdev->dev,
 			      MTK_NOR_BOUNCE_BUF_SIZE + MTK_NOR_DMA_ALIGN,

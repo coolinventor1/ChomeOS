@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb40439_4b7e59cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-13T19:55:47Z",
+      "side": 1,
+      "message": "CONFIG_USB_DEFAULT_PERSIST is yes by default, but has been set to N in https://gerrit.chromium.org/gerrit/49016 a while back.\n\nJulius, do you remember why it was needed?",
+      "revId": "abf16d704193ed043beb854bc73eaa96d980c8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

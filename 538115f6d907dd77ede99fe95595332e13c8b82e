@@ -16,6 +16,24 @@
       "revId": "538115f6d907dd77ede99fe95595332e13c8b82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51e2439_cc673a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-08-13T21:01:42Z",
+      "side": 1,
+      "message": "I think having a special group is fine. Whether to call it \"google\" or \"vivaldi\" is an open question. I would probably call it vivaldi or google-vivaldi as it is pretty specific.",
+      "parentUuid": "66ec5398_c6cdf2d9",
+      "revId": "538115f6d907dd77ede99fe95595332e13c8b82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

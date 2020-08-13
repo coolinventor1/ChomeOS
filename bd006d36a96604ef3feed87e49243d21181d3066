@@ -16,6 +16,24 @@
       "revId": "bd006d36a96604ef3feed87e49243d21181d3066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98698013_b1bf090e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-08-13T05:46:04Z",
+      "side": 1,
+      "message": "Thanks for letting me now, BTW, is there a place I can check which kernel is still in use?",
+      "parentUuid": "cb08cacd_ef4156b0",
+      "revId": "bd006d36a96604ef3feed87e49243d21181d3066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

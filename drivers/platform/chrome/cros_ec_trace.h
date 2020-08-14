@@ -22,13 +22,21 @@ DECLARE_EVENT_CLASS(cros_ec_cmd_class,
 	TP_STRUCT__entry(
 		__field(uint32_t, version)
 		__field(uint32_t, command)
+		__field(uint32_t, outsize)
+		__field(uint32_t, insize)
+		__field(uint32_t, result)
 	),
 	TP_fast_assign(
 		__entry->version = cmd->version;
 		__entry->command = cmd->command;
+		__entry->outsize = cmd->outsize;
+		__entry->insize = cmd->insize;
+		__entry->result = cmd->result;
 	),
-	TP_printk("version: %u, command: %s", __entry->version,
-		  __print_symbolic(__entry->command, EC_CMDS))
+	TP_printk("version: %u, command: %s, outsize: %u, insize: %u, result: %u",
+		  __entry->version,
+		  __print_symbolic(__entry->command, EC_CMDS),
+		  __entry->outsize, __entry->insize, __entry->result)
 );
 
 

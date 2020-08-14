@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d1a034_9135d712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2020-08-14T19:10:32Z",
+      "side": 1,
+      "message": "Sean, would you have any objections to cherry picking this onto M85? I tried locally, and this patch was sufficient to fix the shaking described in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1054097#c109. There were two other CLs in b/160438670:\n\n- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2279382\n- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2279383\n\nBut even without those CLs, the issue seems resolved.",
+      "revId": "3741480068c8dd137d20fd04d2bdae7f8ef0f6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

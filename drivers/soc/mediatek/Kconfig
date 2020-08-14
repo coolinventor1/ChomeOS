@@ -34,6 +34,14 @@ config MTK_SCPSYS
 	  Say yes here to add support for the MediaTek SCPSYS power domain
 	  driver.
 
+config MTK_SOCINFO
+	tristate "Mediatek socinfo driver"
+	default ARCH_MEDIATEK
+	select SOC_BUS
+	help
+	 Say yes here to support the Mediatek socinfo driver, providing
+	 information about the SoC to user space.
+
 config MTK_MMSYS
 	bool "MediaTek MMSYS Support"
 	default ARCH_MEDIATEK

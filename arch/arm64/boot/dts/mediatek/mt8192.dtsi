@@ -290,7 +290,7 @@
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
-		compatible = "simple-bus";
+		compatible = "mediatek,mt8192-socinfo", "simple-bus";
 		ranges;
 
 		topckgen: topckgen@10000000 {

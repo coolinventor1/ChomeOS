@@ -1764,14 +1764,14 @@ bool drm_handle_vblank(struct drm_device *dev, unsigned int pipe)
 	 */
 	spin_lock(&dev->vblank_time_lock);
 
+	drm_update_vblank_count(dev, pipe, true);
+
 	/* Vblank irq handling disabled. Nothing to do. */
 	if (!vblank->enabled) {
 		spin_unlock(&dev->vblank_time_lock);
 		spin_unlock_irqrestore(&dev->event_lock, irqflags);
 		return false;
 	}
-
-	drm_update_vblank_count(dev, pipe, true);
 
 	spin_unlock(&dev->vblank_time_lock);
 

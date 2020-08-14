@@ -830,7 +830,7 @@ static void send_vblank_event(struct drm_device *dev,
 		struct drm_pending_vblank_event *e,
 		u64 seq, ktime_t now)
 {
-	struct timespec64 tv;
+	struct timespec64 tv = {};
 
 	switch (e->event.base.type) {
 	case DRM_EVENT_VBLANK:
@@ -851,7 +851,7 @@ static void send_vblank_event(struct drm_device *dev,
 		e->event.seq.time_ns = ktime_to_ns(now);
 		break;
 	}
-	trace_drm_vblank_event_delivered(e->base.file_priv, e->pipe, seq);
+	trace_drm_vblank_event_delivered(e->base.file_priv, e->pipe, seq, tv.tv_sec, tv.tv_nsec / 1000);
 	drm_send_event_locked(dev, &e->base);
 }
 

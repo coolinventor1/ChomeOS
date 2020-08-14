@@ -44,20 +44,24 @@ TRACE_EVENT(drm_vblank_event_queued,
 );
 
 TRACE_EVENT(drm_vblank_event_delivered,
-	    TP_PROTO(struct drm_file *file, int crtc, unsigned int seq),
-	    TP_ARGS(file, crtc, seq),
+	    TP_PROTO(struct drm_file *file, int crtc, unsigned int seq, u32 tv_sec, u32 tv_usec),
+	    TP_ARGS(file, crtc, seq, tv_sec, tv_usec),
 	    TP_STRUCT__entry(
 		    __field(struct drm_file *, file)
 		    __field(int, crtc)
 		    __field(unsigned int, seq)
+			__field(u32, tv_sec)
+			__field(u32, tv_usec)
 		    ),
 	    TP_fast_assign(
 		    __entry->file = file;
 		    __entry->crtc = crtc;
 		    __entry->seq = seq;
+			__entry->tv_sec = tv_sec;
+			__entry->tv_usec = tv_usec;
 		    ),
-	    TP_printk("file=%p, crtc=%d, seq=%u", __entry->file, __entry->crtc, \
-		      __entry->seq)
+	    TP_printk("file=%p, crtc=%d, seq=%u, tv_sec=%u, tv_usec=%u", __entry->file, __entry->crtc, \
+		      __entry->seq, __entry->tv_sec, __entry->tv_usec)
 );
 
 #endif /* _DRM_TRACE_H_ */

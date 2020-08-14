@@ -14,6 +14,7 @@
 
 #include <drm/drm_crtc.h>
 #include <drm/drm_file.h>
+#include <drm/drm_vblank.h>
 
 #include "msm_drv.h"
 #include "msm_mmu.h"
@@ -1075,6 +1076,86 @@ error:
 	return rc;
 }
 
+static bool get_pipe_status(struct drm_device *dev, unsigned int pipe,
+				u32 *frame, u32 *line)
+{
+	struct msm_drm_private *priv = dev->dev_private;
+	struct drm_encoder *encoder = NULL;
+	struct drm_crtc *crtc;
+
+	if (pipe >= priv->num_crtcs)
+		return false;
+
+	crtc = priv->crtcs[pipe];
+	if (!crtc)
+		return false;
+
+	drm_for_each_encoder(encoder, dev)
+		if (encoder->crtc == crtc)
+			break;
+	if (!encoder)
+		return false;
+
+	return dpu_encoder_get_status(encoder, frame, line);
+}
+
+static bool dpu_get_scanoutpos(struct drm_device *dev, unsigned int pipe,
+				bool in_vblank_irq, int *vpos, int *hpos,
+				ktime_t *stime, ktime_t *etime,
+				const struct drm_display_mode *mode)
+{
+	int vsw, vbp, vactive_start, vactive_end, vfp_end;
+	u32 line;
+
+	if (!get_pipe_status(dev, pipe, NULL, &line))
+		return false;
+
+	vsw = mode->crtc_vsync_end - mode->crtc_vsync_start;
+	vbp = mode->crtc_vtotal - mode->crtc_vsync_end;
+
+	/*
+	 * the line counter is 1 at the start of the VSYNC pulse and VTOTAL at
+	 * the end of VFP. Translate the porch values relative to the line
+	 * counter positions.
+	 */
+
+	vactive_start = vsw + vbp + 1;
+
+	vactive_end = vactive_start + mode->crtc_vdisplay;
+
+	/* last scan line before VSYNC */
+	vfp_end = mode->crtc_vtotal;
+
+	if (stime)
+		*stime = ktime_get();
+
+	if (line < vactive_start) {
+		line -= vactive_start;
+	} else if (line > vactive_end) {
+		line = line - vfp_end - vactive_start;
+	} else {
+		line -= vactive_start;
+	}
+
+	*vpos = line;
+	*hpos = 0;
+
+	if (etime)
+		*etime = ktime_get();
+
+	return true;
+}
+
+static u32 dpu_get_vblank_counter(struct drm_device *dev, unsigned int pipe)
+{
+	u32 frame;
+
+	if (get_pipe_status(dev, pipe, &frame, NULL))
+		return frame;
+
+	return 0;
+}
+
 struct msm_kms *dpu_kms_init(struct drm_device *dev)
 {
 	struct msm_drm_private *priv;
@@ -1095,6 +1176,15 @@ struct msm_kms *dpu_kms_init(struct drm_device *dev)
 		return ERR_PTR(irq);
 	}
 	dpu_kms->base.irq = irq;
+
+	/*
+	 * vblank timestamp support:
+	 */
+	dev->driver->get_vblank_timestamp = drm_calc_vbltimestamp_from_scanoutpos;
+	dev->driver->get_scanout_position = dpu_get_scanoutpos;
+	dev->driver->get_vblank_counter = dpu_get_vblank_counter;
+	dev->max_vblank_count = 0; /* max_vblank_count is set on each CRTC */
+	dev->vblank_disable_immediate = true;
 
 	return &dpu_kms->base;
 }

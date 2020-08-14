@@ -1900,6 +1900,27 @@ void dpu_encoder_prepare_commit(struct drm_encoder *drm_enc)
 	}
 }
 
+bool dpu_encoder_get_status(struct drm_encoder *enc, u32 *frame, u32 *line)
+{
+	struct dpu_encoder_virt *dpu_enc = to_dpu_encoder_virt(enc);
+	int i;
+
+	for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+		struct dpu_encoder_phys *phys = dpu_enc->phys_encs[i];
+		if (phys->hw_intf && phys->hw_intf->ops.get_status) {
+			struct intf_status status;
+			phys->hw_intf->ops.get_status(phys->hw_intf, &status);
+			if (frame)
+				*frame = status.frame_count;
+			if (line)
+				*line = status.line_count;
+			return status.is_en;
+		}
+	}
+
+	return false;
+}
+
 #ifdef CONFIG_DEBUG_FS
 static int _dpu_encoder_status_show(struct seq_file *s, void *data)
 {

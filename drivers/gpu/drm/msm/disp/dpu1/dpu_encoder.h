@@ -149,12 +149,10 @@ int dpu_encoder_setup(struct drm_device *dev, struct drm_encoder *enc,
 void dpu_encoder_prepare_commit(struct drm_encoder *drm_enc);
 
 /**
- * dpu_encoder_set_idle_timeout - set the idle timeout for video
- *                    and command mode encoders.
- * @drm_enc:    Pointer to previously created drm encoder structure
- * @idle_timeout:    idle timeout duration in milliseconds
+ * dpu_encoder_get_status - get frame and line count
+ *
+ * returns true if timing engine is enabled.
  */
-void dpu_encoder_set_idle_timeout(struct drm_encoder *drm_enc,
-							u32 idle_timeout);
+bool dpu_encoder_get_status(struct drm_encoder *enc, u32 *frame, u32 *line);
 
 #endif /* __DPU_ENCODER_H__ */

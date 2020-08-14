@@ -70,6 +70,23 @@
       "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cb87dd9_9c0df683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-08-14T00:32:12Z",
+      "side": 1,
+      "message": "We may have to wait to merge this CL until we have resolution on this issue, https://partnerissuetracker.corp.google.com/u/0/issues/164153024",
+      "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -447,22 +447,6 @@ void unmask_threaded_irq(struct irq_desc *desc)
 	unmask_irq(desc);
 }
 
-void suspend_one_irq(struct irq_desc *desc)
-{
-	struct irq_chip *chip = desc->irq_data.chip;
-
-	if (chip->irq_suspend_one)
-		chip->irq_suspend_one(&desc->irq_data);
-}
-
-void resume_one_irq(struct irq_desc *desc)
-{
-	struct irq_chip *chip = desc->irq_data.chip;
-
-	if (chip->irq_resume_one)
-		chip->irq_resume_one(&desc->irq_data);
-}
-
 /*
  *	handle_nested_irq - Handle a nested irq from a irq thread
  *	@irq:	the interrupt number
@@ -1529,34 +1513,6 @@ int irq_chip_set_wake_parent(struct irq_data *data, unsigned int on)
 	return -ENOSYS;
 }
 EXPORT_SYMBOL_GPL(irq_chip_set_wake_parent);
-
-/**
- * irq_chip_suspend_one_parent - Call irq_suspend_one() on our parent.
- * @data:	Pointer to interrupt specific data
- *
- * Conditional, as the underlying parent chip might not implement it.
- */
-void irq_chip_suspend_one_parent(struct irq_data *data)
-{
-	data = data->parent_data;
-	if (data->chip->irq_suspend_one)
-		data->chip->irq_suspend_one(data);
-}
-EXPORT_SYMBOL_GPL(irq_chip_suspend_one_parent);
-
-/**
- * irq_chip_resume_one_parent - Call irq_resume_one() on our parent.
- * @data:	Pointer to interrupt specific data
- *
- * Conditional, as the underlying parent chip might not implement it.
- */
-void irq_chip_resume_one_parent(struct irq_data *data)
-{
-	data = data->parent_data;
-	if (data->chip->irq_resume_one)
-		data->chip->irq_resume_one(data);
-}
-EXPORT_SYMBOL_GPL(irq_chip_resume_one_parent);
 
 /**
  * irq_chip_request_resources_parent - Request resources on the parent interrupt

@@ -442,16 +442,10 @@ static inline irq_hw_number_t irqd_to_hwirq(struct irq_data *d)
  * @irq_bus_sync_unlock:function to sync and unlock slow bus (i2c) chips
  * @irq_cpu_online:	configure an interrupt source for a secondary CPU
  * @irq_cpu_offline:	un-configure an interrupt source for a secondary CPU
- * @irq_suspend_one:	called on an every irq to suspend it; called even if
- *			this IRQ is configured for wakeup
- * @irq_resume_one:	called on an every irq to resume it; called even if
- *			this IRQ is configured for wakeup
  * @irq_suspend:	function called from core code on suspend once per
- *			chip, when one or more interrupts are installed;
- *			only works if using irq/generic-chip
+ *			chip, when one or more interrupts are installed
  * @irq_resume:		function called from core code on resume once per chip,
- *			when one ore more interrupts are installed;
- *			only works if using irq/generic-chip
+ *			when one ore more interrupts are installed
  * @irq_pm_shutdown:	function called from core code on shutdown once per chip
  * @irq_calc_mask:	Optional function to set irq_data.mask for special cases
  * @irq_print_chip:	optional to print special chip info in show_interrupts
@@ -494,9 +488,6 @@ struct irq_chip {
 
 	void		(*irq_cpu_online)(struct irq_data *data);
 	void		(*irq_cpu_offline)(struct irq_data *data);
-
-	void		(*irq_suspend_one)(struct irq_data *data);
-	void		(*irq_resume_one)(struct irq_data *data);
 
 	void		(*irq_suspend)(struct irq_data *data);
 	void		(*irq_resume)(struct irq_data *data);
@@ -549,6 +540,7 @@ enum {
 	IRQCHIP_EOI_THREADED		= (1 <<  6),
 	IRQCHIP_SUPPORTS_LEVEL_MSI	= (1 <<  7),
 	IRQCHIP_SUPPORTS_NMI		= (1 <<  8),
+	IRQCHIP_UNMASK_WAKEUP_ON_SUSPEND = (1 <<  9),
 };
 
 #include <linux/irqdesc.h>
@@ -655,8 +647,6 @@ extern int irq_chip_set_affinity_parent(struct irq_data *data,
 					const struct cpumask *dest,
 					bool force);
 extern int irq_chip_set_wake_parent(struct irq_data *data, unsigned int on);
-extern void irq_chip_suspend_one_parent(struct irq_data *data);
-extern void irq_chip_resume_one_parent(struct irq_data *data);
 extern int irq_chip_set_vcpu_affinity_parent(struct irq_data *data,
 					     void *vcpu_info);
 extern int irq_chip_set_type_parent(struct irq_data *data, unsigned int type);

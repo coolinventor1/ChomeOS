@@ -16,6 +16,23 @@
       "revId": "ab31ce5d3d1f263db268b49362747c77313b01c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84e9d44c_c4ac2a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2020-08-14T13:43:21Z",
+      "side": 1,
+      "message": "NVM this is picking it for a branch.",
+      "revId": "ab31ce5d3d1f263db268b49362747c77313b01c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

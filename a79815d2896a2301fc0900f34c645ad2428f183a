@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccd8d7dc_3fd5693d",
+        "filename": "drivers/cpufreq/mcupm-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1397611
+      },
+      "writtenOn": "2020-08-14T02:57:54Z",
+      "side": 1,
+      "message": "Is it okay to set a function pointer variable, to let cpufreq driver send message by it?",
+      "revId": "a79815d2896a2301fc0900f34c645ad2428f183a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1399,6 +1399,9 @@ static int rtw8822c_mac_init(struct rtw_dev *rtwdev)
 	/* Interrupt migration configuration */
 	rtw_write32(rtwdev, REG_INT_MIG, WLAN_MAC_INT_MIG_CFG);
 
+	/* remove GPIO13 internal weakly pull-high */
+	rtw_write32_clr(rtwdev, 0x64, BIT(12));
+
 	return 0;
 }
 

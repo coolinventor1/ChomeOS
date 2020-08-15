@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc0d6e87_801bccbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-15T00:07:34Z",
+      "side": 1,
+      "message": "nit: spaces between",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a873b6_f3b0508b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-15T00:07:34Z",
+      "side": 1,
+      "message": "Do we need to check this in?  I responded in the bug and I think this is trivially easy to reproduce.  If you think this change would be useful long term, we should be posting it upstream, no?",
+      "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "revId": "9ffa5fdada3a4c63b05b161204700832f1188220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0acbbf3a_92530fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T21:53:17Z",
+      "side": 1,
+      "message": "This won\u0027t compile since you didn\u0027t pick the patch adding devm_rproc_add().  As Evan points out, I don\u0027t think we need this driver backported.  I took this patch and the next one (and the pick/revert of pm runtime) out of the series and had no problems.  Drop unless you really have a reason for this.",
+      "revId": "9ffa5fdada3a4c63b05b161204700832f1188220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

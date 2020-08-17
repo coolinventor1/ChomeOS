@@ -16,6 +16,24 @@
       "revId": "1e9d3c9a1fa6a35e3245bd4e23e78aaa5121e1f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35be1df1_b6f4a932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T18:25:39Z",
+      "side": 1,
+      "message": "I think Greg KH will probably land it since it\u0027s serial core.  The merge window just finished so I was gonna give him a little while before poking him.  \n\nI wasn\u0027t sure how urgent this was to land in our tree.  It certainly bit me a few times but I just don\u0027t know how many other kgdb users we have.  What do you think?  We could certainly land the FROMLIST and file a tracking bug...",
+      "parentUuid": "10f95131_8605e1b9",
+      "revId": "1e9d3c9a1fa6a35e3245bd4e23e78aaa5121e1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

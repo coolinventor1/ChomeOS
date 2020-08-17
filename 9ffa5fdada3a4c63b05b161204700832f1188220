@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10f51bf_0861e47b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-08-17T18:47:07Z",
+      "side": 1,
+      "message": "Was this added to resolve a later conflict, or were you just picking the complete series?",
+      "revId": "9ffa5fdada3a4c63b05b161204700832f1188220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

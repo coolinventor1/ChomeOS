@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6721629a_c170fbd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T23:07:31Z",
+      "side": 1,
+      "message": "* Part of a 5 patch series upstream.\n* We have all patches.\n* Nothing else that landed nearby looks related.\n* I don\u0027t see any other dependencies.\n* Seems fine to pick.\n\nShould be moved to UPSTREAM but otherwise fine.\n",
+      "revId": "acde9b66dd41290c1db74da948d8ce170ae5bec2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

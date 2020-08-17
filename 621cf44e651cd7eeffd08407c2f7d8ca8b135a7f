@@ -16,6 +16,47 @@
       "revId": "621cf44e651cd7eeffd08407c2f7d8ca8b135a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "002db980_eb178a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T21:42:20Z",
+      "side": 1,
+      "message": "I usually don\u0027t bother taking the defconfig changes, but up to you.",
+      "parentUuid": "cf2d18a3_7924f885",
+      "revId": "621cf44e651cd7eeffd08407c2f7d8ca8b135a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2d41a64_b6039d71",
+        "filename": "arch/arm64/configs/defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T21:42:20Z",
+      "side": 1,
+      "message": "This is the incorrect merge conflict resolution.  Try:\n\n  git show 9cbcb81dc8d218bd9064505df70a28ee93b54c62 -- arch/arm64/configs/defconfig\n\n...and you\u0027ll see that the CL you\u0027re picking was just supposed to remove \u0027CONFIG_QCOM_GLINK_SSR\u003dm\u0027.  The config you\u0027re adding here actually came from:\n\n  6fc73e3f7f2f arm64: defconfig: Enable Qualcomm remoteproc dependencies\n\n...so if you need it you should pick _that_ patch first.  ...but that patch also has conflicts (because we usually don\u0027t bother picking patches to the defconfig in the chromium tree).  If you want that one you\u0027d probably have to backport because you probably don\u0027t want to backport:\n\n  f693ff65c36e arm64: defconfig: re-run savedefconfig",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 23
+      },
+      "revId": "621cf44e651cd7eeffd08407c2f7d8ca8b135a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

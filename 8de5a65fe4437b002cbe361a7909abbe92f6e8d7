@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fd41e9c_70110500",
+        "filename": "drivers/gpu/drm/i915/intel_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-17T16:39:59Z",
+      "side": 1,
+      "message": "You need to re-introduce the code snippet you deleted from the initial patch here. Otherwise you\u0027re leaking the port.\n\n```\n \tdrm_connector_cleanup(connector);\n+\n+\tif (intel_connector-\u003eport)\n+\t\tdrm_dp_mst_put_port_malloc(intel_connector-\u003eport);\n+\n \tkfree(connector);\n```",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 18
+      },
+      "revId": "8de5a65fe4437b002cbe361a7909abbe92f6e8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

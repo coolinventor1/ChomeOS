@@ -16,6 +16,23 @@
       "revId": "e79514404ab84641a8b7ec145b81aafe549648fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1bfdd84_43e716e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T21:33:25Z",
+      "side": 1,
+      "message": "Avoid backport by first picking:\n\n  8cf9b615653e (tag: rpmsg-v5.5) rpmsg: Fix Kconfig indentation\n",
+      "revId": "e79514404ab84641a8b7ec145b81aafe549648fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

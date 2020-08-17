@@ -22,6 +22,30 @@
       "revId": "975c1c1f7fbd5a4a6b254cdd6777e98e354de63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38fc39d_26d7484c",
+        "filename": "drivers/media/platform/msm/camera/cam_req_mgr/cam_subdev.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-08-17T07:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52d7bfa_e6010826",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "975c1c1f7fbd5a4a6b254cdd6777e98e354de63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

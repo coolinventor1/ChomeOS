@@ -16,6 +16,23 @@
       "revId": "ef5d01390df1adab6b4cd12a4da25c6d1229728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de26d2c3_3a4896ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T22:19:56Z",
+      "side": 1,
+      "message": "Oh, but Sean-bot yelled.  Should probably:\n* Put the Sean-bot IDed fix as close to this patch as possible (even if you have to break up the series).\n* Add a Cq-Depend so that this patch depends on the later patch.  This creates a circular dependency (since this is the parent and adds an implicit dependency) and will make sure the CQ will either land both patches or neither.",
+      "revId": "ef5d01390df1adab6b4cd12a4da25c6d1229728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

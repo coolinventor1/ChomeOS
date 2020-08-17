@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe0630e7_845eacb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-08-17T18:41:24Z",
+      "side": 1,
+      "message": "Can you describe what the conflict was in the commit message? Was it super trivial, or is it something we should try to resolve by pulling more patches in?",
+      "revId": "e79514404ab84641a8b7ec145b81aafe549648fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72dcdf87_8867a43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-08-17T18:37:52Z",
+      "side": 1,
+      "message": "What happened to the other patches in this series? It looks like patch 1 got absorbed into another series, but what about patch 2? I see it upstream as:\n13c060b50a341 remoteproc: qcom_q6v5_mss: fix a bug in q6v5_probe()",
+      "revId": "948154bd674ed0e4882e39f48434d6a66fcda98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

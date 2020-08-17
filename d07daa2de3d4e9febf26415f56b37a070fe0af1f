@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8431ae4_25d2a632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T23:19:06Z",
+      "side": 1,
+      "message": "It\u0027s the middle of a bigger series upstream but shouldn\u0027t hurt to take just this.  \n\nShould be moved to UPSTREAM but otherwise fine.\n",
+      "revId": "d07daa2de3d4e9febf26415f56b37a070fe0af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

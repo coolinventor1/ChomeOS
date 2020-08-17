@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf2d18a3_7924f885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-08-17T18:43:26Z",
+      "side": 1,
+      "message": "I\u0027m imagining the conflict here was trivial, just nearby context differences? The defconfig isn\u0027t super important to us since we have our own config, but it is kind to keep it up to date like this, so thanks.",
+      "revId": "621cf44e651cd7eeffd08407c2f7d8ca8b135a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -47,8 +47,6 @@ static int exynos_drm_alloc_buf(struct exynos_drm_gem *exynos_gem)
 	if (exynos_gem->flags & EXYNOS_BO_WC ||
 			!(exynos_gem->flags & EXYNOS_BO_CACHABLE))
 		attr = DMA_ATTR_WRITE_COMBINE;
-	else
-		attr = DMA_ATTR_NON_CONSISTENT;
 
 	exynos_gem->dma_attrs |= attr;
 	exynos_gem->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;

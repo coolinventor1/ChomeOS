@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dac8e43_9133382a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T22:17:47Z",
+      "side": 1,
+      "message": "* Part of a 5 patch series upstream.\n* We have the first 3.  The last two are .dts (for qcs404 and sdm845).  It wouldn\u0027t hurt to pick those, but I guess it\u0027s fine not to unless someone needs them.\n* Nothing else that landed nearby looks related.\n* I don\u0027t see any other dependencies.\n* Seems fine to pick.\n\nShould be moved to UPSTREAM but otherwise fine.",
+      "revId": "0e4d282f4cff6c02019703d4f44bf4c8cd2da088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

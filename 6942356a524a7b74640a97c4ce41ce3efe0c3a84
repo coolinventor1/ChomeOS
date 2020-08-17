@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5967ef72_d4560182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T23:00:36Z",
+      "side": 1,
+      "message": "* This is in the middle of a big series upstream but this patch is fine to take on its own.\n\nShould be moved to UPSTREAM but otherwise fine.\n",
+      "revId": "6942356a524a7b74640a97c4ce41ce3efe0c3a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

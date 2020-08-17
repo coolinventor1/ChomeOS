@@ -34,6 +34,24 @@
       "revId": "9fa1c7869e8039247cef1357add752f8b438fc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a179b10_2ec782ed",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-08-17T21:47:35Z",
+      "side": 1,
+      "message": "Actually looking back I may have misunderstood. Here is the quoted review: https://lore.kernel.org/patchwork/patch/1221963/",
+      "parentUuid": "2498a702_535a074b",
+      "revId": "9fa1c7869e8039247cef1357add752f8b438fc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

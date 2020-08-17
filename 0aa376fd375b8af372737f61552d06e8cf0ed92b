@@ -16,6 +16,24 @@
       "revId": "0aa376fd375b8af372737f61552d06e8cf0ed92b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a459b077_fde2c352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T21:49:25Z",
+      "side": 1,
+      "message": "We can skip that one.  It\u0027s only \"before\" this one because they are both desired for later patches.  This patches doesn\u0027t add any users of the new calls so we don\u0027t need that patch.\n\n...BUT, a few patches later is a clean revert of the runtime PM.  We should just skip picking the patch and skip picking the revert.",
+      "parentUuid": "4a07495a_dc6fd029",
+      "revId": "0aa376fd375b8af372737f61552d06e8cf0ed92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

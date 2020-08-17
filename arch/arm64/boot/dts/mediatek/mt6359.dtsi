@@ -292,5 +292,9 @@
 				regulator-max-microvolt = <1293750>;
 			};
 		};
+
+		mt6359rtc: mt6359rtc {
+			compatible = "mediatek,mt6358-rtc";
+		};
 	};
 };

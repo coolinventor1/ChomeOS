@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cd8fee66_46c45b56",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-17T06:14:26Z",
+      "side": 1,
+      "message": "after using irq_enable(desc); in pm.c\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2358089/1/kernel/irq/pm.c\n\nthen leave irq_enable, irq_disable callback as is\n\njust adding IRQCHIP_UNMASK_WAKEUP_ON_SUSPEND would do.",
+      "revId": "9490b8ab7064505abf40b435e6d25eef2f76ec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edd57573_597506cf",
         "filename": "include/linux/irq.h",
         "patchSetId": 1
@@ -35,6 +52,29 @@
         "startChar": 0,
         "endLine": 532,
         "endChar": 3
+      },
+      "revId": "9490b8ab7064505abf40b435e6d25eef2f76ec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca020c6_0bdd58ad",
+        "filename": "kernel/irq/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-17T06:14:26Z",
+      "side": 1,
+      "message": "We should use irq_enable(desc); here instead of unmask_irq(desc);\n\nirq_enable() internally calls chip\u0027s irq_enable, in case chip decided to implement .irq_enable or unmask_irq() if no .irq_enable callback found.\n\n                if (desc-\u003eirq_data.chip-\u003eirq_enable) {\n                        desc-\u003eirq_data.chip-\u003eirq_enable(\u0026desc-\u003eirq_data);\n                        irq_state_clr_masked(desc);\n                } else {\n                        unmask_irq(desc);\n                }",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 87,
+        "endChar": 18
       },
       "revId": "9490b8ab7064505abf40b435e6d25eef2f76ec74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

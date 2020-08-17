@@ -16,6 +16,24 @@
       "revId": "9fa1c7869e8039247cef1357add752f8b438fc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2498a702_535a074b",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-08-17T21:43:53Z",
+      "side": 1,
+      "message": "Maintainer upstream asked for 2020 since the file did not existed before upstream...",
+      "parentUuid": "cdf286f2_6a0020c1",
+      "revId": "9fa1c7869e8039247cef1357add752f8b438fc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

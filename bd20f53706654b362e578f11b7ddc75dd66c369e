@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a26a2228_058267ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:04:06Z",
+      "side": 1,
+      "message": "Already reviewed by Tzung-Bi and it doesn\u0027t make sense for me to re-review.  +2 for existing review and the idea of updating to a newer version of the series.",
+      "revId": "bd20f53706654b362e578f11b7ddc75dd66c369e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

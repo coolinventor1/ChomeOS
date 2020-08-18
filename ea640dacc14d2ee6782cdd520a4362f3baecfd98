@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b74cfd7_f8e8796f",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T19:05:08Z",
+      "side": 1,
+      "message": "Seeing as you moved read_addr into the while loop, how about moving this into the while loop as well.\n\n\tsize_t xfer_len \u003d min_t(size_t, len, RM_MAX_READ_SIZE);\n\tstruct i2c_msg xfer[] \u003d {\n\t\t...\n\t\t{\n\t\t\t.addr \u003d client-\u003eaddr,\n\t\t\t.flags \u003d I2C_M_RD,\n\t\t\t.len \u003d xfer_len,\n\t\t\t.buf \u003d data,\n\t\t}\n\t};\n\nThis way you can get rid of the xfer_len \u003d xfer[2].len; line as well.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10c3439_bac08bcd",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T19:05:08Z",
+      "side": 1,
+      "message": "Just noticed the void pointer arithmetic... Not sure if you want to fix this up in this patch.",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "566fb595_a9f38363",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T19:05:08Z",
+      "side": 1,
+      "message": "I guess we can hoist this up and actually define it so we don\u0027t need to duplicate it.",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc683959_77961927",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T19:05:08Z",
+      "side": 1,
+      "message": "Up above we have:\n\t\t\t{\n\t\t\t\t.addr \u003d client-\u003eaddr,\n\t\t\t\t.len \u003d 1,\n\t\t\t\t.buf \u003d \u0026read_addr,\n\t\t\t}\nCan we do the same here and avoid allocating a new buffer and doing a memcpy?",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

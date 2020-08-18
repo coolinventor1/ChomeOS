@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04ae0c18_417cae60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 119
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-18T09:05:34Z",
+      "side": 1,
+      "message": "Drop CL:2206580 (DO-NOT-SUBMIT: Snapshot of DISPLAY ToT) and pick CL:2126549 (WIP: drm/mediatek: sync code from v4.19), CL:2131649 (WIP: drm/mediatek: add mt8192 support), CL:2131651 (WIP: drm/panel: Add truly td4330 panel driver), CL:2135235 (WIP: drm/mediatek: modify dsi)",
+      "revId": "19e51a74d4e0c9353a425cdd23db7ec8ac56c072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

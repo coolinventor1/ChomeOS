@@ -38,7 +38,7 @@ struct drm_device;
 struct seq_file;
 
 /* Do *not* use outside of drm_print.[ch]! */
-extern unsigned long __drm_debug;
+extern unsigned long __drm_debug_syslog;
 
 /**
  * DOC: print
@@ -184,7 +184,7 @@ void __drm_puts_coredump(struct drm_printer *p, const char *str);
 void __drm_printfn_seq_file(struct drm_printer *p, struct va_format *vaf);
 void __drm_puts_seq_file(struct drm_printer *p, const char *str);
 void __drm_printfn_info(struct drm_printer *p, struct va_format *vaf);
-void __drm_printfn_dbg(struct drm_printer *p, struct va_format *vaf);
+void __drm_printfn_debug_syslog(struct drm_printer *p, struct va_format *vaf);
 void __drm_printfn_err(struct drm_printer *p, struct va_format *vaf);
 
 __printf(2, 3)
@@ -330,7 +330,7 @@ static inline struct drm_printer drm_dbg_printer(struct drm_device *drm,
 						 const char *prefix)
 {
 	struct drm_printer p = {
-		.printfn = __drm_printfn_dbg,
+		.printfn = __drm_printfn_debug_syslog,
 		.arg = drm,
 		.prefix = prefix,
 		.category = category,
@@ -355,6 +355,16 @@ static inline struct drm_printer drm_err_printer(struct drm_device *drm,
 		.prefix = prefix
 	};
 	return p;
+}
+
+static inline bool drm_debug_syslog_enabled(enum drm_debug_category category)
+{
+	return unlikely(__drm_debug_syslog & category);
+}
+
+static inline bool drm_debug_enabled_raw(enum drm_debug_category category)
+{
+	return drm_debug_syslog_enabled(category);
 }
 
 /*

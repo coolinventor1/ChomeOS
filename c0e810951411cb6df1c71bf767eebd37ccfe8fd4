@@ -39,6 +39,23 @@
       "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660beef4_8a593d25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-08-18T01:09:48Z",
+      "side": 1,
+      "message": "The intention here was to keep it long term. In this case, it not exactly required, because the issue was 100% reproducible i.e. the firmware does not respond to that command at all .... but long term, where its the case of real thermal sync issue, I think this should be good to have. Since Qualcom is the owner, I will check with them as well, regarding what they think about it.",
+      "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

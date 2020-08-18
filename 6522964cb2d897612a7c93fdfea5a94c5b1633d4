@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1a3c39_6445859f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T20:58:39Z",
+      "side": 1,
+      "message": "* Part of a 7-part series posted upstream.  We have all 7 parts.\n* Nothing else that landed upstream nearby looks related.\n* No obvious dependencies that are missed.\n* Seems sane to pick.\n",
+      "revId": "6522964cb2d897612a7c93fdfea5a94c5b1633d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

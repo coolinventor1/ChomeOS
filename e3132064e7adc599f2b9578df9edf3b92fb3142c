@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd72ba73_dd413195",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:01:08Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2361306\n\nThen either the reverts / re-picks all land or none of them do.",
+      "revId": "e3132064e7adc599f2b9578df9edf3b92fb3142c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

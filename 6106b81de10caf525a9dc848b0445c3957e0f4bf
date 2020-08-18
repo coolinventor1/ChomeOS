@@ -22,6 +22,30 @@
       "revId": "6106b81de10caf525a9dc848b0445c3957e0f4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4753620_58b23e90",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T09:04:01Z",
+      "side": 1,
+      "message": "Yes, still need to get mipi_host_node.\n\nI defined DTS as:\nports {\n    port@0{\n    };\n    port@1{\n    };\n};\nAnd use interface of_graph_get_remote_node(np, 0, 0) to get port 0, I\u0027m not sure it is correct or not. I didn\u0027t have environment to test it.",
+      "parentUuid": "d9bf1869_b9f64f89",
+      "range": {
+        "startLine": 1468,
+        "startChar": 9,
+        "endLine": 1468,
+        "endChar": 15
+      },
+      "revId": "6106b81de10caf525a9dc848b0445c3957e0f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

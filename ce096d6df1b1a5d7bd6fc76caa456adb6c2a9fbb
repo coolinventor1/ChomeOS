@@ -37,6 +37,59 @@
     },
     {
       "key": {
+        "uuid": "bfd3e925_c6e2f5a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:51:06Z",
+      "side": 1,
+      "message": "It seems I2C is not working.",
+      "parentUuid": "b2f11e83_01827ed5",
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0cff6f8_5a59cbd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:51:06Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, I\u0027ll fix it. But I2C seems not working, can you help to check whether the hardware is OK?",
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b590870c_b6d49d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:51:06Z",
+      "side": 1,
+      "message": "I\u0027ll fix DTS typo.",
+      "parentUuid": "b2f11e83_01827ed5",
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009b04fa_c7f7e696",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
         "patchSetId": 1
@@ -60,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "34a39fbe_86e0f355",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:51:06Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "009b04fa_c7f7e696",
+      "range": {
+        "startLine": 865,
+        "startChar": 2,
+        "endLine": 865,
+        "endChar": 3
+      },
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c7a0e36_976d892c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
         "patchSetId": 1
@@ -71,6 +148,30 @@
       "writtenOn": "2020-08-18T03:45:17Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 906,
+        "startChar": 2,
+        "endLine": 906,
+        "endChar": 3
+      },
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05880ad8_f165c16a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:51:06Z",
+      "side": 1,
+      "message": "OK,I\u0027ll fix it.",
+      "parentUuid": "8c7a0e36_976d892c",
       "range": {
         "startLine": 906,
         "startChar": 2,

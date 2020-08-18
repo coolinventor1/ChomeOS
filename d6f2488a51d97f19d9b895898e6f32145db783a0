@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed01bdd_109b3c0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "Somewhere in here make it obvious that this a trogdor change, not a change for all sc7180.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8829af51_e37f145b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "missing:\n\n  reg \u003d \u003c0\u003e;",
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9977f0_a400faa8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "not new for this patch, but why 2 spaces?  Normally there\u0027s just 1.",
+      "range": {
+        "startLine": 252,
+        "startChar": 27,
+        "endLine": 252,
+        "endChar": 29
+      },
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe84b66_1f220bf8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "not new for this patch, but why 2 spaces?  Normally there\u0027s just 1.",
+      "range": {
+        "startLine": 256,
+        "startChar": 25,
+        "endLine": 256,
+        "endChar": 27
+      },
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbabc3f_106b9706",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "missing:\n\n  reg \u003d \u003c1\u003e;",
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14fbfd3f_f96537cc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:08:26Z",
+      "side": 1,
+      "message": "not new for this patch, but why 2 spaces?  Normally there\u0027s just 1.",
+      "range": {
+        "startLine": 263,
+        "startChar": 27,
+        "endLine": 263,
+        "endChar": 29
+      },
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

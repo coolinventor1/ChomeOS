@@ -16,6 +16,23 @@
       "revId": "e3132064e7adc599f2b9578df9edf3b92fb3142c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc39271a_7a45c98b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:01:40Z",
+      "side": 1,
+      "message": "Mark -1 to make feedback obvious, but +2 other than the missing Cq-Depend.",
+      "revId": "e3132064e7adc599f2b9578df9edf3b92fb3142c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

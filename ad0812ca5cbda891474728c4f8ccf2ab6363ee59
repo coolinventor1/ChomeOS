@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a93b1127_5dc0f88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 114
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-18T02:05:38Z",
+      "side": 1,
+      "message": "Pick CL:2359854 (FROMLIST: dt-bindings: pinctrl: mt8192: add pinctrl file), CL:2359855 (FROMLIST: pinctrl: add pinctrl driver on mt8192), CL:2126550 (WIP: FIXUP: pinctrl: add pinctrl driver on mt8192), CL:2126553 (WIP: mt6873: pinctrl: fix pinctrl driver issue), and drop CL:2206576 (DO-NOT-SUBMIT: Snapshot of GPIO ToT)",
+      "revId": "ad0812ca5cbda891474728c4f8ccf2ab6363ee59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

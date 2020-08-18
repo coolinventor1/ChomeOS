@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba24dcd7_91f1d22c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 115
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-18T02:38:44Z",
+      "side": 1,
+      "message": "Drop CL:2126550 (WIP: FIXUP: pinctrl: add pinctrl driver on mt8192), CL:2126553 (WIP: mt6873: pinctrl: fix pinctrl driver issue), CL:2206584 (WIP: pinctrl: mediatek: avoid virtual gpio trying to set reg), update CL:2126552 (WIP: arm64: dts: mt8192: Add pinctrl device node)",
+      "revId": "a433d4767768edf3aab20464c1a2b4d3ce21e570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

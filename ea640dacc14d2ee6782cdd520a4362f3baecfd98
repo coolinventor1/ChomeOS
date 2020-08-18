@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df9872d4_99be6a4e",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T22:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b74cfd7_f8e8796f",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b10c3439_bac08bcd",
         "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-18T19:05:08Z",
       "side": 1,
       "message": "Just noticed the void pointer arithmetic... Not sure if you want to fix this up in this patch.",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 18
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a2f9f4_4c71a7c7",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T22:04:20Z",
+      "side": 1,
+      "message": "Probably better to have a separate patch for it?",
+      "parentUuid": "b10c3439_bac08bcd",
       "range": {
         "startLine": 247,
         "startChar": 2,
@@ -82,6 +130,30 @@
       "writtenOn": "2020-08-18T19:05:08Z",
       "side": 1,
       "message": "Up above we have:\n\t\t\t{\n\t\t\t\t.addr \u003d client-\u003eaddr,\n\t\t\t\t.len \u003d 1,\n\t\t\t\t.buf \u003d \u0026read_addr,\n\t\t\t}\nCan we do the same here and avoid allocating a new buffer and doing a memcpy?",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b71570_3203f58f",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T22:04:20Z",
+      "side": 1,
+      "message": "I thought about that, but I was not sure if the device expected the bytes to all arrive in a single I2C write? Unfortunately, there is no documentation to look up. I can make the change, but there is also no way to test it.",
+      "parentUuid": "fc683959_77961927",
       "range": {
         "startLine": 282,
         "startChar": 4,

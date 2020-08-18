@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9d0a7b0_b54c9ae2",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 0,
+      "message": "Any reason to remove this comment?",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25e82e7_226b6843",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 0,
+      "message": "Same.",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e915707f_ca99aae8",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 0,
+      "message": "Any reason to remove this comment?",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50303482_0c6d2c2a",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 0,
+      "message": "Any reason to remove this comment?",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

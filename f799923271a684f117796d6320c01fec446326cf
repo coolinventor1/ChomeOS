@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30217f6e_457525f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 1,
+      "message": "Not clear to me why the indicated comments are removed.\nAlso, one seemingly unrelated config was added.",
+      "revId": "f799923271a684f117796d6320c01fec446326cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7da88efb_b09c1dd6",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-18T20:14:57Z",
+      "side": 1,
+      "message": "Why add this?",
+      "revId": "f799923271a684f117796d6320c01fec446326cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

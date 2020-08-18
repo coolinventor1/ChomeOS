@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8643def5_45e960f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-18T19:30:22Z",
+      "side": 1,
+      "message": "Why does the branch show as chromeos-5.4? Is that the new thing?",
+      "revId": "ae566641bc6c046cc8332c89247885fc796735c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

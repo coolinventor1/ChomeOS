@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd545123_58d1d0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-08-18T16:37:18Z",
+      "side": 1,
+      "message": "Hey Srini, can you please review this change and help it get merged as well?",
+      "revId": "dbd4fffd24f27eb629eb2b5c224e2210d4a165d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

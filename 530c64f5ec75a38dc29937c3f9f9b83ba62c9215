@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17d7df87_64c2b71f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T16:10:18Z",
+      "side": 1,
+      "message": "Not needed.  That patch is our parent which gives it an implicit dependency.  You don\u0027t need to list it yourself.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "530c64f5ec75a38dc29937c3f9f9b83ba62c9215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f912181_a7dc2165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T16:10:18Z",
+      "side": 1,
+      "message": "The extra Cq-Depend won\u0027t hurt but you can get rid of it.",
+      "revId": "530c64f5ec75a38dc29937c3f9f9b83ba62c9215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

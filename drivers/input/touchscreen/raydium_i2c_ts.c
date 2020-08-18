@@ -200,20 +200,46 @@ static int raydium_i2c_read_message(struct i2c_client *client,
 {
 	__be32 be_addr;
 	size_t xfer_len;
-	int error;
+	int ret;
+	u8 buf[5];
+	u8 read_addr = addr & 0xff;
 
 	while (len) {
-		xfer_len = min_t(size_t, len, RM_MAX_READ_SIZE);
+		/*
+		 * Perform as a single i2c_transfer transaction to ensure that
+		 * no other I2C transactions are initiated on the bus to any
+		 * other device in between. Initiating transacations to other
+		 * devices after RM_CMD_BANK_SWITCH is sent is known to cause
+		 * read issues.
+		 */
+		struct i2c_msg xfer[] = {
+			{
+				.addr = client->addr,
+				.len = sizeof(buf),
+				.buf = buf,
+			},
+			{
+				.addr = client->addr,
+				.len = 1,
+				.buf = &read_addr,
+			},
+			{
+				.addr = client->addr,
+				.flags = I2C_M_RD,
+				.buf = data,
+				.len = min_t(size_t, len, RM_MAX_READ_SIZE),
+			}
+		};
+
+		xfer_len = xfer[2].len;
 
 		be_addr = cpu_to_be32(addr);
+		buf[0] = RM_CMD_BANK_SWITCH;
+		memcpy(&buf[1], &be_addr, sizeof(be_addr));
 
-		error = raydium_i2c_send(client, RM_CMD_BANK_SWITCH,
-					 &be_addr, sizeof(be_addr));
-		if (!error)
-			error = raydium_i2c_read(client, addr & 0xff,
-						 data, xfer_len);
-		if (error)
-			return error;
+		ret = i2c_transfer(client->adapter, xfer, ARRAY_SIZE(xfer));
+		if (ret != ARRAY_SIZE(xfer))
+			return ret < 0 ? ret : -EIO;
 
 		len -= xfer_len;
 		data += xfer_len;

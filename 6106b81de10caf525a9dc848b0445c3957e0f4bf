@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9bf1869_b9f64f89",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-18T08:56:11Z",
+      "side": 1,
+      "message": "If is_dpi is true, do we still want to get mipi_host_node and panel_bridge?\n\n[    0.315248] anx7625 7-0058: [drm:anx7625_i2c_probe] *ERROR* fail to get internal panel.\n[    0.315257] anx7625 7-0058: [drm:anx7625_i2c_probe] *ERROR* fail to parse DT : -19",
+      "range": {
+        "startLine": 1468,
+        "startChar": 9,
+        "endLine": 1468,
+        "endChar": 15
+      },
+      "revId": "6106b81de10caf525a9dc848b0445c3957e0f4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

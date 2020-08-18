@@ -211,6 +211,30 @@
       "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433b13b1_097f1a28",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T22:53:28Z",
+      "side": 1,
+      "message": "I had done something very similar this morning to prove to myself that my changes to send_message are working fine. But based on the trace I realized that there is no real response back from the device to know whether that command was honored i.e. even if it was silently ignored, touchscreen would continue working fine after that. I can still give it a try with the change you suggested to see if it doesn\u0027t fail. But, I feel like it could also silently be ignored by the device.",
+      "parentUuid": "0b8b38c4_c160e9aa",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

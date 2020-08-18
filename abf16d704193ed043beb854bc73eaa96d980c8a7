@@ -16,6 +16,24 @@
       "revId": "abf16d704193ed043beb854bc73eaa96d980c8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2dbe56_6aa2afca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-08-18T08:44:50Z",
+      "side": 1,
+      "message": "According to CL:1482, USB-persist was originally disabled by power_manager to save resume time. I guess it was disabled in the kernel config at some point.\nI updated the description and added performance measurement results.",
+      "parentUuid": "afb40439_4b7e59cd",
+      "revId": "abf16d704193ed043beb854bc73eaa96d980c8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,46 @@
       "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426facb3_5afb14ec",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T15:18:59Z",
+      "side": 1,
+      "message": "Would make it easier to read if we defined a struct for the buffer outside the while loop?:\n\nstruct __attribute__((packed)) {\n    u8 cmd;\n    __be32 addr;\n  } header \u003d {\n    RM_CMD_BANK_SWITCH\n  };\n\nwhile (...) {\n    header.addr \u003d cpu_to_be32(addr)\n}",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 45
+      },
+      "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22ad01f_c6b476b6",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T15:18:59Z",
+      "side": 1,
+      "message": "Should we group these as well?",
+      "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

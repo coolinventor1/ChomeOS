@@ -52,6 +52,24 @@
       "revId": "1e9d3c9a1fa6a35e3245bd4e23e78aaa5121e1f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d64677d_d3d08661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T15:36:59Z",
+      "side": 1,
+      "message": "Actually, he _just_ put it in tty-linus.  I was gonna confirm it actually makes it into tty-next today and then pick it over.",
+      "parentUuid": "ee0ef46d_aedaaa24",
+      "revId": "1e9d3c9a1fa6a35e3245bd4e23e78aaa5121e1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

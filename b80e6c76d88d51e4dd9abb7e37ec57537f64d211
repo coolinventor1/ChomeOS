@@ -34,6 +34,24 @@
       "revId": "b80e6c76d88d51e4dd9abb7e37ec57537f64d211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4d11bf8_7c3a6078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-18T16:07:52Z",
+      "side": 1,
+      "message": "New CL already update. Thanks!",
+      "parentUuid": "bd6dce85_82d3b17e",
+      "revId": "b80e6c76d88d51e4dd9abb7e37ec57537f64d211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

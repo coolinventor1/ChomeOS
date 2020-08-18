@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28a15cb3_5c06985d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 118
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-18T06:35:42Z",
+      "side": 1,
+      "message": "Pick CL:2359811 (FIXUP: drm/mediatek: fix vblank timeout issue when enable more than 1 layer), CL:2358721 (HACK: drm/mediatek: check if fb is null)",
+      "revId": "7d70877931dd6e7fa8b014719cbf622d63421345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

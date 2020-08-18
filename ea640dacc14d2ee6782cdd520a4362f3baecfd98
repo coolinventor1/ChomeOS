@@ -187,6 +187,30 @@
       "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b8b38c4_c160e9aa",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-18T22:14:31Z",
+      "side": 1,
+      "message": "Can you test it by adding a `raydium_i2c_sw_reset` after the `raydium_i2c_initialize` call to `raydium_i2c_resume`? If not, then LGTM.",
+      "parentUuid": "e1b71570_3203f58f",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "ea640dacc14d2ee6782cdd520a4362f3baecfd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

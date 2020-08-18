@@ -34,6 +34,24 @@
       "revId": "af703215dec0147814e9b44f908814bf9b683442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3e74e1_b70a1180",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-08-18T04:02:35Z",
+      "side": 1,
+      "message": "I was referring to the fact that the file seemed to be duplicated, but the latest version removed the duplicate, so not a problem anymore.",
+      "parentUuid": "ee7986b7_d92a781d",
+      "revId": "af703215dec0147814e9b44f908814bf9b683442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -4979,14 +4979,21 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp)
 			&intel_dp->compliance.test_data.phytest;
 	struct intel_crtc *crtc = to_intel_crtc(intel_dig_port->base.base.crtc);
 	enum pipe pipe = crtc->pipe;
+	enum port port = intel_dig_port->base.port;
 	u32 pattern_val;
+	u32 dp_tp_ctl_value, trans_ddi_port_mask;
 	i915_reg_t dp_comp_reg;
+	i915_reg_t dp_tp_reg;
 
-	if (IS_ELKHARTLAKE(dev_priv))
+	if (IS_ELKHARTLAKE(dev_priv)) {
 		dp_comp_reg = EHL_DDI_DP_COMP_CTL(intel_dig_port->base.port);
-	else if (IS_TIGERLAKE(dev_priv))
+		dp_tp_reg = DP_TP_CTL(port);
+		trans_ddi_port_mask = TRANS_DDI_PORT_MASK;
+	} else if (IS_TIGERLAKE(dev_priv)) {
 		dp_comp_reg = DDI_DP_COMP_CTL(pipe);
-
+		dp_tp_reg = TGL_DP_TP_CTL(pipe);
+		trans_ddi_port_mask = TGL_TRANS_DDI_PORT_MASK;
+	}
 
 	switch (data->phy_pattern) {
 	case DP_PHY_TEST_PATTERN_NONE:
@@ -5035,7 +5042,7 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp)
 			       DDI_DP_COMP_CTL_ENABLE |
 			       DDI_DP_COMP_CTL_CUSTOM80);
 		break;
-	case DP_PHY_TEST_PATTERN_CP2520:
+	case DP_PHY_TEST_PATTERN_CP2520_PAT1:
 		/*
 		 * FIXME: Ideally pattern should come from DPCD 0x24A. As
 		 * current firmware of DPR-100 could not set it, so hardcoding
@@ -5046,6 +5053,16 @@ static void intel_dp_phy_pattern_update(struct intel_dp *intel_dp)
 		intel_de_write(dev_priv, dp_comp_reg,
 			       DDI_DP_COMP_CTL_ENABLE | DDI_DP_COMP_CTL_HBR2 |
 			       pattern_val);
+		break;
+	case DP_PHY_TEST_PATTERN_CP2520_PAT3:
+		DRM_DEBUG_KMS("Set TPS4 Phy Test Pattern\n");
+		intel_de_write(dev_priv, dp_comp_reg, 0x0);
+		dp_tp_ctl_value = intel_de_read(dev_priv, dp_tp_reg);
+		dp_tp_ctl_value &= ~DP_TP_CTL_TRAIN_PAT4_SEL_MASK;
+		dp_tp_ctl_value |= DP_TP_CTL_TRAIN_PAT4_SEL_TP4a;
+		dp_tp_ctl_value &= ~DP_TP_CTL_LINK_TRAIN_MASK;
+		dp_tp_ctl_value |= DP_TP_CTL_LINK_TRAIN_PAT4;
+		intel_de_write(dev_priv, dp_tp_reg, dp_tp_ctl_value);
 		break;
 	default:
 		WARN(1, "Invalid Phy Test Pattern\n");

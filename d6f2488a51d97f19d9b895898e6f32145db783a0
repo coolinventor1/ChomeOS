@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ac7fc362_2dcc3f28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:09:45Z",
+      "side": 1,
+      "message": "Add Stephen in case any of this audio stuff is related to DP stuff he\u0027s poking at.",
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8829af51_e37f145b",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 2

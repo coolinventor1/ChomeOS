@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5213c76_6539445e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-18T09:41:58Z",
+      "side": 1,
+      "message": "Should move this to ports. Otherwise would see compile warning:\n\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:834.5-15: Warning (reg_format): /soc/i2c3@11cb0000/anx7625@58/ports/port@0:reg: property has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:841.5-15: Warning (reg_format): /soc/i2c3@11cb0000/anx7625@58/ports/port@1:reg: property has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:882.5-15: Warning (reg_format): /soc/i2c7@11d00000/anx7625@58/ports/port@0:reg: property has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:918.3-13: Warning (reg_format): /soc/spi1@11010000/ec@0:reg: property has invalid length (4 bytes) (#address-cells \u003d\u003d 2, #size-cells \u003d\u003d 1)",
+      "range": {
+        "startLine": 849,
+        "startChar": 2,
+        "endLine": 850,
+        "endChar": 20
+      },
+      "revId": "a9fb0a26704cd335e98bc142c9850b7600565ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd01cc0_ec43afe1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-18T09:41:58Z",
+      "side": 1,
+      "message": "can be removed",
+      "range": {
+        "startLine": 897,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 20
+      },
+      "revId": "a9fb0a26704cd335e98bc142c9850b7600565ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

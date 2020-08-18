@@ -16,6 +16,24 @@
       "revId": "948154bd674ed0e4882e39f48434d6a66fcda98d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91623e2_2f1384e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T16:39:43Z",
+      "side": 1,
+      "message": "Patch 2 in the series came in through stable.  In our tree:\n\n commit a09ba140db2f3b79916719865260183628ef8583\n Author:     Alex Elder \u003celder@linaro.org\u003e\n AuthorDate: Fri Apr 3 12:50:04 2020 -0500\n Commit:     Greg Kroah-Hartman \u003cgregkh@linuxfoundation.org\u003e\n CommitDate: Sun May 10 10:31:25 2020 +0200\n \n     remoteproc: qcom_q6v5_mss: fix a bug in q6v5_probe()\n     \n     [ Upstream commit 13c060b50a341dd60303e5264d12108b5747f200 ]",
+      "parentUuid": "72dcdf87_8867a43a",
+      "revId": "948154bd674ed0e4882e39f48434d6a66fcda98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

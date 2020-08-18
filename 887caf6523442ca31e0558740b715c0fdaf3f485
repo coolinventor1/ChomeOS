@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bd91231_b2b32b68",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:44:21Z",
+      "side": 1,
+      "message": "It should be in if() statement. I\u0027ll fix it",
+      "parentUuid": "12368427_4430f82b",
+      "range": {
+        "startLine": 1220,
+        "startChar": 3,
+        "endLine": 1220,
+        "endChar": 27
+      },
+      "revId": "887caf6523442ca31e0558740b715c0fdaf3f485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "047caa82_050208ef",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-18T04:58:30Z",
       "side": 1,
       "message": "Not sure if we can use pdata-\u003epanel_bridge to tell if it\u0027s dpi or dsi. If so, we don\u0027t need is_dpi in pdata.",
+      "range": {
+        "startLine": 1466,
+        "startChar": 1,
+        "endLine": 1467,
+        "endChar": 43
+      },
+      "revId": "887caf6523442ca31e0558740b715c0fdaf3f485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411e9d96_085197d0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:44:21Z",
+      "side": 1,
+      "message": "It\u0027s better to use a flag to distinguish DPI or DSI.",
+      "parentUuid": "047caa82_050208ef",
       "range": {
         "startLine": 1466,
         "startChar": 1,

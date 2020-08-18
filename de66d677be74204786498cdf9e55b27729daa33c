@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da983db7_866bf905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-18T06:44:21Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, thanks, I\u0027ll fix it in next patchset.",
+      "revId": "de66d677be74204786498cdf9e55b27729daa33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

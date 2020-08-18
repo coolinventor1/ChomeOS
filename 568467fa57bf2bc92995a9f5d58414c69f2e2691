@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdbce2f0_08f8b6b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T16:08:31Z",
+      "side": 1,
+      "message": "Should have been: \n\n Cq-Depend: chromium:2331352\n\n...and ideally that patch would come right after this one in the series.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "568467fa57bf2bc92995a9f5d58414c69f2e2691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

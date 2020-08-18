@@ -56,6 +56,24 @@
       "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50aad913_6b17386f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T04:05:28Z",
+      "side": 1,
+      "message": "\u003e The intention here was to keep it long term. In this case, it not exactly required, because the issue was 100% reproducible i.e. the firmware does not respond to that command at all .... but long term, where its the case of real thermal sync issue, I think this should be good to have. Since Qualcom is the owner, I will check with them as well, regarding what they think about it.\n\nOK, then you should be posting it upstream and working getting it landed there.  We don\u0027t carry private patches for things like this unless they are for something that\u0027s super valuable and we were somehow unable to come to terms with upstream about it or it\u0027s a temporary hack that we\u0027re planning to revert.\n\nIf this is urgent to get in soon we can land it FROMLIST after you\u0027ve posted it upstream as long as we continue to work on landing it upstream.",
+      "parentUuid": "660beef4_8a593d25",
+      "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

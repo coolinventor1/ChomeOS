@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d52b0c77_184d9190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-18T14:51:40Z",
+      "side": 1,
+      "message": "Why destroy here vs. where I left my comment in connector_destroy?",
+      "revId": "b80e6c76d88d51e4dd9abb7e37ec57537f64d211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

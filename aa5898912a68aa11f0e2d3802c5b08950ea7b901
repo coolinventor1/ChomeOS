@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "472bc49a_74c9c1bb",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T18:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426facb3_5afb14ec",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 45
+      },
+      "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e22ad01f_c6b476b6",
         "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
         "patchSetId": 1
@@ -62,6 +86,24 @@
       "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3e8d96_c62e7134",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-18T18:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22ad01f_c6b476b6",
+      "revId": "aa5898912a68aa11f0e2d3802c5b08950ea7b901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

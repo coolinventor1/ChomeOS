@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "bb1f8158_19a397d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-18T10:02:19Z",
+      "side": 1,
+      "message": "I think HW is ok. The same DUT varified the old DP stack (CL:2286170)\n\nI think the error is in the port setting",
+      "parentUuid": "f0cff6f8_5a59cbd0",
+      "revId": "ce096d6df1b1a5d7bd6fc76caa456adb6c2a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009b04fa_c7f7e696",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
         "patchSetId": 1

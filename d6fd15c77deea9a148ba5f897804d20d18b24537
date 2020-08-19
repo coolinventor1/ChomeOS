@@ -16,6 +16,23 @@
       "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "335ddc31_28b305f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002369
+      },
+      "writtenOn": "2020-08-19T00:00:52Z",
+      "side": 1,
+      "message": "Alex, do you have some raydium touchscreen devices to try on volteer\u0027s end? I don\u0027t anticipate an issue, but it\u0027d be a good sanity check. We have a shared i2c bus w/ the trackpad on some of our devices so we tripped over an seemingly oversight in this driver.",
+      "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,29 @@
       "revId": "668887945c357f9525aa7bb3e787be551c289ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fab6180b_ae9c6f84",
+        "filename": "drivers/acpi/acpi_apd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-19T03:00:21Z",
+      "side": 1,
+      "message": "I think this is the problem. We cannot assume that \"is-rv\" is always present. I can push a fix for this later tonight.",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "668887945c357f9525aa7bb3e787be551c289ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

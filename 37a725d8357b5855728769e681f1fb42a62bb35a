@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f330a8a8_2311d383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T15:52:43Z",
+      "side": 1,
+      "message": "This one has a non-auto-mergable difference as well, so please make it BACKPORT: FROMLIST: and mention the difference between the (am from ...) and BUG\u003d lines.",
+      "revId": "37a725d8357b5855728769e681f1fb42a62bb35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

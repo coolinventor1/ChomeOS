@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a12c82ef_12ce2f08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T15:49:05Z",
+      "side": 1,
+      "message": "Since there is a non-auto-mergable difference compared to the original patch, please make it BACKPORT: FROMLIST:.",
+      "revId": "e3065f7816d3c728572e218c57c2af416da13a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e36a79_a20c0957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T15:49:05Z",
+      "side": 1,
+      "message": "And list the difference here (4.19 has VFL_TYPE_GRABBER instead of VFL_TYPE_VIDEO).",
+      "revId": "e3065f7816d3c728572e218c57c2af416da13a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "7e43645038bae35b77c165461c08d06aa92e99b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64c779a2_8c8ac6aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-08-19T21:42:52Z",
+      "side": 1,
+      "message": "Since this isn\u0027t included upstream, I agree with reverting for a clean apply.",
+      "parentUuid": "e66e9b34_316cf0b4",
+      "revId": "7e43645038bae35b77c165461c08d06aa92e99b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

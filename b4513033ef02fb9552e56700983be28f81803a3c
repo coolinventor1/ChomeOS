@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "99b2a4a6_58aee1d3",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92bd2ef_684f0360",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcc72571_f77b7140",
         "filename": "drivers/cpufreq/cpu-boost.c",
         "patchSetId": 2

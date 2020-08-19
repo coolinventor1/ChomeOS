@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01df7ad9_8b43ac19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-19T21:06:17Z",
+      "side": 1,
+      "message": "Confirming that \"is not set\" is the correct way to disable a configuration flag.",
+      "revId": "ababb0f3a8a7aa7384202894a97f3cd155974d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

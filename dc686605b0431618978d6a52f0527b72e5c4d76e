@@ -16,6 +16,24 @@
       "revId": "dc686605b0431618978d6a52f0527b72e5c4d76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0709dbfe_ed901b5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-19T02:05:02Z",
+      "side": 1,
+      "message": "This is typo. This is the snapshot of CL:2251854/7",
+      "parentUuid": "1ecff70a_f9c74078",
+      "revId": "dc686605b0431618978d6a52f0527b72e5c4d76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

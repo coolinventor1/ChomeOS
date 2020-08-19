@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9877400e_8722e20a",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-19T16:53:52Z",
+      "side": 1,
+      "message": "Is this safe/correct? IIUC node will be NULL if the list_for_each_entry() loop is not interrupted by the \u0027break\u0027.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc72571_f77b7140",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-19T16:53:52Z",
+      "side": 1,
+      "message": "This seems ok even when freq_qos_remove_request() fails, since in that case freq_qos doesn\u0027t know about the request and hence won\u0027t use it after being freed.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

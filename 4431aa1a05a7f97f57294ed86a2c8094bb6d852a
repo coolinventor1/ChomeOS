@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e081d4bf_fced55ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-19T20:34:43Z",
+      "side": 1,
+      "message": "Not posted upstream. Is there a plan to upstream this? If not, we\u0027ll have to revert it in order to avoid deltas between the upstream source and what we have.",
+      "revId": "4431aa1a05a7f97f57294ed86a2c8094bb6d852a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

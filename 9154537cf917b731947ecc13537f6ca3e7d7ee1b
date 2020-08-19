@@ -22,6 +22,30 @@
       "revId": "9154537cf917b731947ecc13537f6ca3e7d7ee1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e925234_137ca466",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-19T20:31:39Z",
+      "side": 0,
+      "message": "Because it is not necessary to explicitly set it anymore: \nIn drivers/md/Kconfig, we have:\n\nconfig DM_INTEGRITY\n  tristate \"Integrity target support\"\n  depends on BLK_DEV_DM\n  select BLK_DEV_INTEGRITY\n  select DM_BUFIO\n  select CRYPTO\n\nand in ./block/Kconfig\nconfig BLK_DEV_INTEGRITY\n  bool \"Block layer data integrity support\"\n  select CRC_T10DIF if BLK_DEV_INTEGRITY\n\nSo setting DM_INTEGRITY select BLK_DEV_INTEGRITY, which in turn select BLK_DEV_INTEGRITY.\n\nCleaning up the config files is done with \u0027./chromeos/scripts/kernelconfig olddefconfig\u0027",
+      "parentUuid": "87e4aa60_5860b496",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "9154537cf917b731947ecc13537f6ca3e7d7ee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -68,6 +68,24 @@
       "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e2c477b_0592c199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2020-08-19T22:24:28Z",
+      "side": 1,
+      "message": "hmm, I don\u0027t see any diff if I fetch the merge commit, does that mean the left and right sides ended up identical, but just took different orders of patches to get there?",
+      "parentUuid": "09d0460d_c75f6193",
+      "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

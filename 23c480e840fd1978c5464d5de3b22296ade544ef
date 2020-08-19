@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa3130ce_18d7cbac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-08-19T00:31:08Z",
+      "side": 1,
+      "message": "What about power_VideoCall ? That should show keypress latency (hopefully) improve with this change?",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

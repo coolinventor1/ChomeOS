@@ -45,6 +45,23 @@
       "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "090f5c21_4f17a014",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-08-19T17:29:54Z",
+      "side": 1,
+      "message": "Q: why can\u0027t we model after cpufreq_boost_set_sw (https://elixir.bootlin.com/linux/v5.4.59/source/drivers/cpufreq/cpufreq.c#L2519) where we iterate over the set of active CPU policies and adjust the frequency? Then we do not need to bother with adding notifiers.\n\nNote that in later kernels they added calls to get_online_cpus() around that area...",
+      "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

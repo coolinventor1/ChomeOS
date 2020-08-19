@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b2dcec5f_bea74325",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2020-08-19T17:33:43Z",
+      "side": 0,
+      "message": "This was automatically removed when I generated the config using splitconfig (may be because its not used). The Kconfig that this item is found is in net/mac80211/KConfig. There is no default defined for this option, so omitting this option should default to n. \n\nMoreover, the recommendation in Kconfig for this config is to keep it off for production systems, as this controls \"Verbose mesh path debugging\" and can generate a lot of messages.",
+      "parentUuid": "c9d0a7b0_b54c9ae2",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f25e82e7_226b6843",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-18T20:14:57Z",
       "side": 0,
       "message": "Same.",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741687f3_55887b2f",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2020-08-19T17:33:43Z",
+      "side": 0,
+      "message": "This was automatically removed when I generated the config using splitconfig. This is not removed. Its just moved.",
+      "parentUuid": "f25e82e7_226b6843",
       "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d0464ab0_3ae6be8f",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2020-08-19T17:33:43Z",
+      "side": 0,
+      "message": "This change was automatically done when using splitconfig. The common config (in chromeos/config/x86_64/common.config) has this set to the following;\n\n# CONFIG_RTLWIFI_DEBUG is not set\n\nSince this config is applied on top of that config, effectively there is no change.",
+      "parentUuid": "e915707f_ca99aae8",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50303482_0c6d2c2a",
         "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-08-18T20:14:57Z",
       "side": 0,
       "message": "Any reason to remove this comment?",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65611ce2_dbe7666b",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2020-08-19T17:33:43Z",
+      "side": 0,
+      "message": "This change was automatically done when using splitconfig. The common config (in chromeos/config/x86_64/common.config) has this set to the following;\n\n# CONFIG_RTLWIFI_DEBUG is not set\n\nSince this config is applied on top of that config, effectively there is no change.",
+      "parentUuid": "50303482_0c6d2c2a",
       "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

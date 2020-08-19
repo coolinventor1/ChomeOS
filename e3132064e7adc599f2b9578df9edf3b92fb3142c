@@ -33,6 +33,24 @@
       "revId": "e3132064e7adc599f2b9578df9edf3b92fb3142c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61159358_fae0a3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-08-19T10:10:07Z",
+      "side": 1,
+      "message": "Updated the Cq-Depend to depend on the last CL in this series.\nThanks!",
+      "parentUuid": "bc39271a_7a45c98b",
+      "revId": "e3132064e7adc599f2b9578df9edf3b92fb3142c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45bc4041_5088b88e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-19T20:49:37Z",
+      "side": 1,
+      "message": "ping, needed for gl4.5/minigbm zero copy.  this is just a variant of aosp/1288155, which we\u0027ve been running successfully.  the hypercall interface is just \"Blob resources v5\", which people seem to be happy with.\n",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

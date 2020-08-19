@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2492a776_ec088d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-08-19T06:35:19Z",
+      "side": 1,
+      "message": "PTAL. Still working on a test, but this CL shouldn\u0027t block on that.",
+      "revId": "7630d23a4a078fa6fd1cb76f8deb1ca119715cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

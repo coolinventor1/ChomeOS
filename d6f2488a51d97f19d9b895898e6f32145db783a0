@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e7910878_baf4b149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-08-19T10:09:14Z",
+      "side": 1,
+      "message": "Currently this patch series does not include DP audio stuff.\nThe main purpose of this series is for pompom ODM to work on the required change for DMIC.\nI will pick DP related change after QC post them. Currently we are still waiting for one LPASS-HDMI patch.",
+      "parentUuid": "ac7fc362_2dcc3f28",
+      "revId": "d6f2488a51d97f19d9b895898e6f32145db783a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8829af51_e37f145b",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 2

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d3c259b_e82a2cf1",
+        "filename": "drivers/media/platform/msm/camera/cam_req_mgr/cam_subdev.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1446308
+      },
+      "writtenOn": "2020-08-19T07:02:00Z",
+      "side": 1,
+      "message": "csd",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 7
+      },
+      "revId": "1d15b46cf869c66db2122df001c2ac0484e264d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

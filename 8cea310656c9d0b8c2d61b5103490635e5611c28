@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d029c0b_bd593284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T18:02:38Z",
+      "side": 1,
+      "message": "Thanks!  Filed b/165621854 to track long term upstreaming.",
+      "revId": "8cea310656c9d0b8c2d61b5103490635e5611c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

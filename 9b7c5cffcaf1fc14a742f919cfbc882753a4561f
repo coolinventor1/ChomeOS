@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4d4e77c_c44d6082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-19T03:25:13Z",
+      "side": 1,
+      "message": "Jimmy, there\u0027s a v3 now. Are you going to pick it?",
+      "revId": "9b7c5cffcaf1fc14a742f919cfbc882753a4561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

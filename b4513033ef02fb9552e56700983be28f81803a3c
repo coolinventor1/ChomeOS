@@ -152,6 +152,24 @@
       "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad738d07_35dc9f00",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-08-19T17:52:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1157ea9_8b0c3d40",
+      "revId": "b4513033ef02fb9552e56700983be28f81803a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

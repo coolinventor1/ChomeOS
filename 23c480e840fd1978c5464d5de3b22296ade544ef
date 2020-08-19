@@ -73,6 +73,24 @@
       "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8315e9e9_7173b387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T02:22:04Z",
+      "side": 1,
+      "message": "OK, confirmed that it actually affects things.  Whew!  I went to:\n\n  /sys/module/cpu_boost/parameters\n\n...and then did:\n\n  echo 0 \u003e input_boost_interval_ms\n  echo 5000 \u003e input_boost_ms\n\nThen whenever I pressed a key I could see a definite boost for 5 seconds.",
+      "parentUuid": "a6b563ea_0b4c64f0",
+      "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

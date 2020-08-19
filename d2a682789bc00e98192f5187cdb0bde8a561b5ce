@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2376ed89_0e7a43b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T16:03:57Z",
+      "side": 1,
+      "message": "* This is patch #3 in the 4-part series.\n* Patch #2 came in through stable.\n* You\u0027ve picked patch #1.\n* I don\u0027t know that we care about patch set #4, but there should be no dependency so I think we\u0027re OK?",
+      "revId": "d2a682789bc00e98192f5187cdb0bde8a561b5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

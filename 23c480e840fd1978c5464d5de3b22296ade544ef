@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e0e94f0_e03cc915",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T05:21:12Z",
+      "side": 1,
+      "message": "Ah, I seem to remember someone telling me that nothing tracked it.  Should I remove this line from the commit message?",
+      "parentUuid": "fa3130ce_18d7cbac",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5249e09a_d738b6ef",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -88,6 +112,24 @@
       "side": 1,
       "message": "OK, confirmed that it actually affects things.  Whew!  I went to:\n\n  /sys/module/cpu_boost/parameters\n\n...and then did:\n\n  echo 0 \u003e input_boost_interval_ms\n  echo 5000 \u003e input_boost_ms\n\nThen whenever I pressed a key I could see a definite boost for 5 seconds.",
       "parentUuid": "a6b563ea_0b4c64f0",
+      "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f60f9c3d_ed7cecaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T05:21:12Z",
+      "side": 1,
+      "message": "One other plug I\u0027ll make for this: it\u0027s much lower \"risk\" than I originally thought.  In other words, it really doesn\u0027t boost the CPU frequency much except in very targeted situations.  Specifically when it boosts (by default) it will only boost for 40 ms.  Then, to get another 40 ms boost you need a quiet period of 120 ms with no input.  That means that it\u0027s not like we\u0027re burning power if you hold your finger on the touchscreen or trackpad.",
+      "parentUuid": "8315e9e9_7173b387",
       "revId": "23c480e840fd1978c5464d5de3b22296ade544ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

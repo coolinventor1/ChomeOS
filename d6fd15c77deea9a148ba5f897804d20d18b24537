@@ -33,6 +33,24 @@
       "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "385707dc_c42b58c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-19T00:01:48Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "326e65f7_eb398006",
+      "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

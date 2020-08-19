@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e64a19b5_31fecb43",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T15:46:22Z",
+      "side": 1,
+      "message": "Something bad happened here. :)",
+      "revId": "d30da364ded6cfd1b04287865144e7ed4958d0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

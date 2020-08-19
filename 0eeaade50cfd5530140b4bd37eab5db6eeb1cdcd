@@ -16,6 +16,23 @@
       "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16521a78_8b0d8086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-19T21:18:29Z",
+      "side": 1,
+      "message": "mka@ for conflict resolution in drivers/gpu/drm/msm/adreno/a6xx_gmu.c:\n    Context conflict of \"FROMGIT: drm: msm: a6xx: send opp instead of a frequency\"\n    against \"drm: msm: a6xx: fix gpu failure after system resume\"\nmka@ for conflict resolution in drivers/cpufreq/cpufreq.c\n    due to missing patch \"cpufreq: Avoid creating excessively large stack frames\"\n    which had to be reverted from the v5.4.19 merge due to conflicts\n    [please feel free to suggest a different reviewer]\n",
+      "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

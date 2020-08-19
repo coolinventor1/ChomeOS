@@ -51,6 +51,46 @@
       "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5533669_a9e5bfcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-19T01:24:04Z",
+      "side": 1,
+      "message": "I don\u0027t have a raydium display to test this with.",
+      "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c4d4160_344a0fbe",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-19T01:24:04Z",
+      "side": 1,
+      "message": "optional: I see that this is copy paste from i2c_send, but an opportunity to remove magic numbers.",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 11
+      },
+      "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

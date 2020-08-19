@@ -33,6 +33,41 @@
       "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bb0039f_a6fe1a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T22:09:55Z",
+      "side": 1,
+      "message": "\u003e dianders@ for conflict resolution in kernel/sched/core.c (context conflict against \"BACKPORT: sched/uclamp: Add a new sysctl to control RT default boost value\").\n\nWe already have the patch that\u0027s part of this stable merge, so your resolution (keep what we already have) is correct.\n\nSee the change affecting this file:\n\n  $ git log --oneline v5.4.58..v5.4.59 -- kernel/sched/core.c\n  047187eb0a3f sched/uclamp: Fix initialization of struct uclamp_rq\n\nSee that we have it:\n\n  $ git log --oneline -6 m/master -- kernel/sched/core.c\n  b2865f5cec81 FIXUP: FROMLIST: sched: Add core wide task selection and ...\n  6b9c726323b7 BACKPORT: sched/uclamp: Add a new sysctl to control RT  ...   \n  28b73f3aeb6b Revert \"CHROMIUM: sched: Don\u0027t uclamp auto-boost RT threads to ...\n  dc374835b8b2 UPSTREAM: sched/uclamp: Fix a deadlock when enabling uclamp ...\n  feb7287f4415 BACKPORT: sched/uclamp: Protect uclamp fast path code with ...\n  45f02c250dd8 UPSTREAM: sched/uclamp: Fix initialization of struct uclamp_rq\n\nSee that there is no diff after your merge and m/master:\n\n  $ git diff m/master..0eeaade50cfd -- kernel/sched/core.c\n\nLGTM for this resolution.",
+      "parentUuid": "e2d18efa_56d881df",
+      "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d0460d_c75f6193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T22:09:55Z",
+      "side": 1,
+      "message": "+Rob for the msm conflict.",
+      "revId": "0eeaade50cfd5530140b4bd37eab5db6eeb1cdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

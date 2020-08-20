@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b18247e3_d2e7ade0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-20T12:52:47Z",
+      "side": 1,
+      "message": "Tianshu, there are some changes from last set, please have a check whether it still can work.",
+      "revId": "d6948e7d438f14ac699485770348aff8368d8e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

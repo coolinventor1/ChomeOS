@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b775048_1a3c4265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-20T03:44:55Z",
+      "side": 1,
+      "message": "hsinyi: There is a very similar upstream patch 88d3457ceb82829f, but that also changes some other properties, can you look into if we want to backport all of those changes to 5.4, or if we can just land as BACKPORT?",
+      "revId": "f10efcb16c1be02a4843eecab5dfabbe3c1aab68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

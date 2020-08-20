@@ -52,6 +52,41 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbcc69d0_b956b89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T09:14:01Z",
+      "side": 1,
+      "message": "\u003e Patch Set 7:\n\u003e \n\u003e You can build amd64 and arm64 generic kernels to repro\n\n",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7113c9ea_cfd5c68c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T09:14:01Z",
+      "side": 1,
+      "message": "Build board \"grunt\" (AMD Stoney Ridge CPU) on kernel 4.19 and get following error. It was caused by this CL (http://crosreview.com/2333017). We will update CL#2333017 to remove this mst destroy_connector callback as well.\n\nCC      drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm_mst_types.o\n/mnt/host/source/src/third_party/kernel/v4.19/drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm_mst_types.c:426:3: error: field designator \u0027destroy_connector\u0027 does not refer to any field in type \u0027const struct drm_dp_mst_topology_cbs\u0027\n        .destroy_connector \u003d dm_dp_destroy_mst_connector,\n         ^\n1 error generated.",
+      "parentUuid": "d3797678_0b8c0d64",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

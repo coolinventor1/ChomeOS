@@ -16,6 +16,244 @@
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2507cb1_c6b9f388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Squashing all these changes seems to combine unrelated things into one CL which isn\u0027t ideal.\n\nI\u0027ve got overall concerns about some of the memory management, both in terms of handling failures, and ensuring that memory isn\u0027t leaked.  Also, a bit concerned that some of the constants seem to be reused.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c53aa476_7dc17a4e",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "The memory management with this patch seems suspect.  I stopped reviewing it for now.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a957e2_938c8adf",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "This seems bogus.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92aaeae1_9c9c65b4",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "What\u0027s exactly the expected lifetime of this allocation?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18df8957_c6ed98c0",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "How about if this allocation fails?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106ef6b4_47fad50c",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Is this right?  Won\u0027t ents be leaked?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d57730_fa3e966e",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "This seems bogus.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a90f4c48_daaa4c51",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Chrome OS?\n\nAlso I\u0027m not sure what the plan is with respect to upstreaming this, but this seems problematic in that respect.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342bd0e5_54e69361",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "This has a bunch of dead code.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355871e6_e5f550c7",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "What\u0027s the lifetime of resp_buf and cmd_p?  How about if this second allocation fails?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c806c65b_20d41e63",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "How about if this fails?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d0c182_4223126a",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Handle failure.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974825ba_c439c9c9",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Are these values being reused/changed?  It feels like these should just be moving forward and towards upstream?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ffb56d_c6e5dee2",
+        "filename": "include/uapi/linux/virtio_gpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T01:10:15Z",
+      "side": 1,
+      "message": "Again, will the reuse/change of these values break stuff?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

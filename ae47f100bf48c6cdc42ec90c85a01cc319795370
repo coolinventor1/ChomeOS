@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4f69b1c8_7f89aeed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "True, I understand, but it is a bit difficult to do such things atomically.\n\nI think this change is an improvement from the current state of 5.4, and I think we can get GL4.5 if you\u0027re willing to carry around the guest/host Mesa patches.  At the very least we can get minigbm zero-copy.",
+      "parentUuid": "a2507cb1_c6b9f388",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c53aa476_7dc17a4e",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "The memory management with this patch seems suspect.  I stopped reviewing it for now.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7603d0cc_e6af54ba",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Thanks for the review you\u0027ve done so far!  Hopefully, I\u0027ve addressed your concerns and maybe you can look again.",
+      "parentUuid": "c53aa476_7dc17a4e",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "33dcf926_f6de6fb7",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "c1a957e2_938c8adf",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92aaeae1_9c9c65b4",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 3
@@ -81,6 +135,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "What\u0027s exactly the expected lifetime of this allocation?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f250889a_42154125",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "gets freed when the ring has consumed it.  The size of the cmd buffer is really small (\u003c 64 bytes), so continuous allocations should be fine.  My favorite is \"create_cmd u64[8]\" in the hypercall, but this is interface that was chosen.",
+      "parentUuid": "92aaeae1_9c9c65b4",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "89c8cf6c_ff28b4d7",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Added failure case.  btw, this does continous allocations like virtio_gpu_object_attach.",
+      "parentUuid": "18df8957_c6ed98c0",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "106ef6b4_47fad50c",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 3
@@ -115,6 +205,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "Is this right?  Won\u0027t ents be leaked?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc1d56e_f928cd88",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Fixed error case.",
+      "parentUuid": "106ef6b4_47fad50c",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "dd26750d_55c7d3c9",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "a4d57730_fa3e966e",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a90f4c48_daaa4c51",
         "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
         "patchSetId": 3
@@ -149,6 +275,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "Chrome OS?\n\nAlso I\u0027m not sure what the plan is with respect to upstreaming this, but this seems problematic in that respect.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45057dc0_9113cffc",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "In terms of upstreaming,the kernel will set the right attribute based on the map response.\n\nhttps://gitlab.freedesktop.org/virgl/drm-misc-next/-/blob/virtio-gpu-next/drivers/gpu/drm/virtio/virtgpu_vram.c#L52\n\nHowever, v5.4 doesn\u0027t have the TTM removal, which makes that really simpler.  We *could* look at the map response for v5.4, but I felt it was a bit too much yak-shaving with little tangible benefit for chromes-v5.4",
+      "parentUuid": "a90f4c48_daaa4c51",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "15ba34d4_1f174d88",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "Fixed and simplified.",
+      "parentUuid": "342bd0e5_54e69361",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "355871e6_e5f550c7",
         "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
         "patchSetId": 3
@@ -183,6 +345,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "What\u0027s the lifetime of resp_buf and cmd_p?  How about if this second allocation fails?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168c323a_fe5a074a",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "gets freed when the ring has consumed it.  Added comment.  This mirrors virtio_gpu_cmd_resource_assign_uuid, virtio_gpu_cmd_get_display_info, .. etc.",
+      "parentUuid": "355871e6_e5f550c7",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "1f2d399c_875b5665",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "All calls to virtio_gpu_alloc_cmd (virtio_gpu_cmd_create_resource, virtio_gpu_cmd_unref_resource, virtio_gpu_cmd_resource_inval_backing etc.) don\u0027t check the error code when allocating the cmd_p.  I think if we want to this this should be in another CL.",
+      "parentUuid": "c806c65b_20d41e63",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9d0c182_4223126a",
         "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
         "patchSetId": 3
@@ -217,6 +415,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "Handle failure.",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669e1658_75ccf44c",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "I think this a really good idea, but the current v5.4 and upstream kernel don\u0027t do this yet.  We should though, but I don\u0027t think this the right CL for it.",
+      "parentUuid": "f9d0c182_4223126a",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -240,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "c988e611_aec739c8",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "The DRM uapi/virtgpu uapi match the values in the upstream proposal + Mesa MR exactly: \n\nhttps://lists.freedesktop.org/archives/dri-devel/2020-August/275972.html\nhttps://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/4821",
+      "parentUuid": "974825ba_c439c9c9",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64ffb56d_c6e5dee2",
         "filename": "include/uapi/linux/virtio_gpu.h",
         "patchSetId": 3
@@ -251,6 +485,24 @@
       "writtenOn": "2020-08-20T01:10:15Z",
       "side": 1,
       "message": "Again, will the reuse/change of these values break stuff?",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31763093_910873e3",
+        "filename": "include/uapi/linux/virtio_gpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:10:00Z",
+      "side": 1,
+      "message": "No breakage. I removed a bit a future code (F_VULKAN) for now.",
+      "parentUuid": "64ffb56d_c6e5dee2",
       "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

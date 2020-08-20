@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a8377e4_6afccd3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360086
+      },
+      "writtenOn": "2020-08-20T21:57:10Z",
+      "side": 1,
+      "message": "This commit is a subset of crrev.com/c/2218607 which is in master.\n\nI verified the kernel itself builds but didn\u0027t test since locally building the entire stabilize branch is tricky.",
+      "revId": "03e9f176c38e4e8f0f2e6d8cc67774ee8797e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

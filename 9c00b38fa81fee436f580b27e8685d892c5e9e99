@@ -103,6 +103,23 @@
       "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b126970a_dcbd1aa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-08-20T16:45:37Z",
+      "side": 1,
+      "message": "New review for this fix https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2367001",
+      "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -68,6 +68,23 @@
       "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4cfc7f_4fbbaaef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-08-20T16:32:50Z",
+      "side": 1,
+      "message": "Sorry that I missed this obvious inconsistency with the process 😞\nWe will send another patch.",
+      "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

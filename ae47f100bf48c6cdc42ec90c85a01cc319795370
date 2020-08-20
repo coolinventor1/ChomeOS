@@ -474,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "56c75337_d117ccbc",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T18:16:16Z",
+      "side": 1,
+      "message": "Take that back, not *exactly*, but enough to get zero-copying working and not break anything..  Other smaller changes can be incrementally added.",
+      "parentUuid": "c988e611_aec739c8",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64ffb56d_c6e5dee2",
         "filename": "include/uapi/linux/virtio_gpu.h",
         "patchSetId": 3

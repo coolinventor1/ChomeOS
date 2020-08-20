@@ -74,6 +74,7 @@ struct cros_typec_data {
 	struct notifier_block nb;
 	struct work_struct port_work;
 	bool typec_cmd_supported;
+	bool ec_requires_ap_ack;
 };
 
 static int cros_typec_parse_port_props(struct typec_capability *cap,
@@ -541,6 +542,20 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 			mux_flags);
 	}
 
+	if (typec->ec_requires_ap_ack) {
+		struct ec_params_usb_pd_mux_ack mux_ack;
+
+		/* Sending Acknowledgment to EC */
+		mux_ack.port = port_num;
+
+		if (cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_ACK,
+					  &mux_ack, sizeof(mux_ack),
+					  NULL, 0) < 0)
+			dev_warn(typec->dev,
+				 "Failed to send Mux ACK to EC for port: %d\n",
+				 port_num);
+	}
+
 	return ret;
 }
 
@@ -828,7 +843,7 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 }
 
 /* Check the EC feature flags to see if TYPEC_* commands are supported. */
-static int cros_typec_cmds_supported(struct cros_typec_data *typec)
+static int cros_typec_cmds_supported(struct cros_typec_data *typec, int feature)
 {
 	struct ec_response_get_features resp = {};
 	int ret;
@@ -841,7 +856,7 @@ static int cros_typec_cmds_supported(struct cros_typec_data *typec)
 		return 0;
 	}
 
-	return resp.flags[EC_FEATURE_TYPEC_CMD / 32] & EC_FEATURE_MASK_1(EC_FEATURE_TYPEC_CMD);
+	return resp.flags[feature / 32] & EC_FEATURE_MASK_1(feature);
 }
 
 static void cros_typec_port_work(struct work_struct *work)
@@ -903,7 +918,10 @@ static int cros_typec_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	typec->typec_cmd_supported = !!cros_typec_cmds_supported(typec);
+	typec->typec_cmd_supported = !!cros_typec_cmds_supported(typec,
+					EC_FEATURE_TYPEC_CMD);
+	typec->ec_requires_ap_ack = !!cros_typec_cmds_supported(typec,
+					EC_FEATURE_TYPEC_MUX_REQUIRE_AP_ACK);
 
 	ret = cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
 				    &resp, sizeof(resp));

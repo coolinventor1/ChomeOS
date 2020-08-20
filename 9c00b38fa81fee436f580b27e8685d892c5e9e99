@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ac60c0d_ddcbfac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-08-20T16:43:49Z",
+      "side": 1,
+      "message": "Gwendal If you want to upstream this, can you please add the link to upstream to this bug https://buganizer.corp.google.com/issues/165507895\nSo we will have traceability in one place?",
+      "parentUuid": "32bfab31_9c62fb81",
+      "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48bb4bab_cdad1e1f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

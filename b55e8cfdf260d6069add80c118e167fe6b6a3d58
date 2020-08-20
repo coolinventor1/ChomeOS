@@ -122,6 +122,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af11008_e3452ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-20T13:29:07Z",
+      "side": 1,
+      "message": "oh, and you\u0027ll also have to `cros_workon start` chromeos-kernel-4_19 for each board before emerge.",
+      "parentUuid": "1a984add_26046ad4",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

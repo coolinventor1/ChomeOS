@@ -140,6 +140,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98a51a5d_173c1518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-20T14:24:13Z",
+      "side": 1,
+      "message": "A simple \"git grep\" should show all callers of drm_fb_helper_init(). You should fix all of them, not just the ones needed for builds to pass. Anything else would be bad style (and 0-day would have a field day).",
+      "parentUuid": "7113c9ea_cfd5c68c",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

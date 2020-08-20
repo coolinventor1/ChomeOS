@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6842cc14_dd4d5bd6",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T19:21:43Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that virtio_gpu_cmd_submit and it\u0027s callers will free this in all failure cases, but that can be another CL to fix.",
+      "parentUuid": "f250889a_42154125",
+      "revId": "ae47f100bf48c6cdc42ec90c85a01cc319795370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18df8957_c6ed98c0",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 3

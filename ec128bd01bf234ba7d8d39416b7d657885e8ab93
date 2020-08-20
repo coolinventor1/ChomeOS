@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef1a6f04_fee80ff6",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T19:21:43Z",
+      "side": 1,
+      "message": "Not your CL, but this needs to be unmapped?",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26340a62_85cc83ea",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T19:21:43Z",
+      "side": 1,
+      "message": "This will leak?",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f744e91f_5dfdb993",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-08-20T19:21:43Z",
+      "side": 1,
+      "message": "Does this cover obj, obj-\u003epages, obj-\u003emapped?",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

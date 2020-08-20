@@ -16,6 +16,24 @@
       "revId": "f10efcb16c1be02a4843eecab5dfabbe3c1aab68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "740c222b_f2a824e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-20T04:03:45Z",
+      "side": 1,
+      "message": "Upstream patch looks good. We can backport all of it.",
+      "parentUuid": "2b775048_1a3c4265",
+      "revId": "f10efcb16c1be02a4843eecab5dfabbe3c1aab68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

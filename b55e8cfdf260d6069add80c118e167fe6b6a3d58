@@ -176,6 +176,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d80b54e6_5b1692c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T15:12:15Z",
+      "side": 1,
+      "message": "Agree! We have to make sure all drm_fb_helper_init() caller with proper parameter. No idea why original patch did not modify all of them.",
+      "parentUuid": "98a51a5d_173c1518",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

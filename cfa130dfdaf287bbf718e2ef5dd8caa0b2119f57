@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "558457b9_695d384d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-08-20T16:46:41Z",
+      "side": 1,
+      "message": "Verified on Eve-kernelnext\n---------------------------------------------------------------------------------------------------------------------------\n/tmp/test_that_results_S_6cdF/results-1-cheets_CTS_P.arm.CtsSensorTestCases                                     [  PASSED  ]\n/tmp/test_that_results_S_6cdF/results-1-cheets_CTS_P.arm.CtsSensorTestCases/cheets_CTS_P.arm.CtsSensorTestCases [  PASSED  ]\n---------------------------------------------------------------------------------------------------------------------------\nTotal PASS: 2/2 (100%)",
+      "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

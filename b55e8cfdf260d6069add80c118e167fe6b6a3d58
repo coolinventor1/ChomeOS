@@ -34,6 +34,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3797678_0b8c0d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T07:26:12Z",
+      "side": 1,
+      "message": "I don\u0027t have access to read the build log. So refer to below link to build kernel 4.19 with different board name. Here I try to set board name as \"jacuzzi\" and \"kukui\". But i did not hit build error problem on my local build machine.\nhttps://www.chromium.org/chromium-os/developer-information-for-chrome-os-devices\n\nI can upload CL include fix in drivers/gpu/drm/ast/ast_fb.c:295. But not sure it is the only build error was found by build robot.",
+      "parentUuid": "f62beb61_0f2a11c6",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

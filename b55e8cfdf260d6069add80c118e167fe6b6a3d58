@@ -87,6 +87,23 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61e2c832_99205d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T09:17:10Z",
+      "side": 1,
+      "message": "\u003e Patch Set 7:\n\u003e \n\u003e You can build amd64 and arm64 generic kernels to repro\n\nRefer to below instruction in \"Manual Building\".\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration\n\nDo you mean to set ARCH\u003darm64 or ARCH\u003damd64? How about the board name? Or we don\u0027t have to set it up?\n\nexport B\u003d\"tegra2_seaboard\"\nexport ARCH\u003darm\nexport CROSS_COMPILE\u003darmv7a-cros-linux-gnueabi-\n\n# indicate that you are making kernel changes\ncros_workon --board\u003d$B start sys-kernel/chromeos-kernel-$VER",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

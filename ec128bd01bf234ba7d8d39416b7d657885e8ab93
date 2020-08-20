@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67860cdf_82f7361c",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T20:24:44Z",
+      "side": 1,
+      "message": "Yes, if the iommu quirk is active.",
+      "parentUuid": "ef1a6f04_fee80ff6",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26340a62_85cc83ea",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1dbedc0a_90320852",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T20:24:44Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "26340a62_85cc83ea",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f744e91f_5dfdb993",
         "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-08-20T19:21:43Z",
       "side": 1,
       "message": "Does this cover obj, obj-\u003epages, obj-\u003emapped?",
+      "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30dc03b9_c9a92ced",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-08-20T20:24:44Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "f744e91f_5dfdb993",
       "revId": "ec128bd01bf234ba7d8d39416b7d657885e8ab93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

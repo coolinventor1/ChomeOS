@@ -33,6 +33,24 @@
       "revId": "ca0a439d958f79e71539c05174f97f99f6ce95fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87997669_2691597c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-08-20T16:30:59Z",
+      "side": 1,
+      "message": "Sure, will wait till this patch get submitted to alsa community, and update the commit message accordingly, thanks for the comments.",
+      "parentUuid": "17047c8a_5b8e8e43",
+      "revId": "ca0a439d958f79e71539c05174f97f99f6ce95fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,23 @@
       "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6af0a742_7df4d2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-20T19:45:56Z",
+      "side": 1,
+      "message": "See https://b.corp.google.com/issues/157614965#comment21\nThis change should not be needed once we uprev EC firmware.",
+      "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

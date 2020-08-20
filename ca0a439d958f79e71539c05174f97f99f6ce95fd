@@ -16,6 +16,23 @@
       "revId": "ca0a439d958f79e71539c05174f97f99f6ce95fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17047c8a_5b8e8e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-08-20T16:16:18Z",
+      "side": 1,
+      "message": "Right, can\u0027t we at least post this to the list and pick it as FROMLIST? Are you thinking that upstream won\u0027t like it because the analysis of the dumped bits is not public? I think they might still be ok with it.",
+      "revId": "ca0a439d958f79e71539c05174f97f99f6ce95fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

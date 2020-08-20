@@ -16,6 +16,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f62beb61_0f2a11c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-20T07:18:32Z",
+      "side": 1,
+      "message": "I\u0027m not able to open build log updated by Commit Bot. According to the info you shared, seems this problem comes from this CL http://crosreview.com/2348435.\n\n-  drm_fb_helper_init(E1,E2, E3)\n+  drm_fb_helper_init(E1,E2)\n\nCould you please share how to build amd64-generic, arm-generic and arm64-generic in local build machine? I will build all of them in local machine before commit new CL to fix build error.",
+      "parentUuid": "2400234e_6716785b",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

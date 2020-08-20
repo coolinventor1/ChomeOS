@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "32bfab31_9c62fb81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-20T15:54:11Z",
+      "side": 1,
+      "message": "let me send a patch upstream.",
+      "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48bb4bab_cdad1e1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-20T15:54:11Z",
+      "side": 1,
+      "message": "Use changeid I414d800dd2261ca4e616eb8a046377d7e469ae43 (the 4.4 patch) to track the patch accross branches. 4.14 and 4.19 need it too.",
+      "revId": "9c00b38fa81fee436f580b27e8685d892c5e9e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa79f118_f2e74596",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

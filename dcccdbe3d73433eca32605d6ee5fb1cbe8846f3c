@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992e5aec_858b1fdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 123
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T05:03:23Z",
+      "side": 1,
+      "message": "Update CL:2262777 (BACKPORT: FROMLIST: arm64: dts: mt8192: add infracfg_rst node)",
+      "revId": "dcccdbe3d73433eca32605d6ee5fb1cbe8846f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

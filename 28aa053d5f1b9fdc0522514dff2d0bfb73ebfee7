@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25d9a278_59284331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 126
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T07:19:16Z",
+      "side": 1,
+      "message": "Reorder CL:2126552 (WIP: arm64: dts: mt8192: Add pinctrl device node)",
+      "revId": "28aa053d5f1b9fdc0522514dff2d0bfb73ebfee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

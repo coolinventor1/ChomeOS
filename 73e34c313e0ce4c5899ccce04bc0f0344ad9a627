@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf093a83_9b1a91f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 132
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T10:06:15Z",
+      "side": 1,
+      "message": "Pick CL:2369046 (BACKPORT: FROMLIST: arm64: dts: Add Mediatek SoC MT8192 and evaluation board dts and Makefile), drop CL:2291770 (WIP: arm64: dts: mt8192: Add cpu cache info), CL:2291483 (WIP: arm64: dts: mt8192: Add fake cpu capacities for big/little), CL:2131598 (WIP: arm64: dts: mt8192: add watchdog node), CL:2228104 (WIP: arm64: dts: mt8192: add pwrap device node for mt8192), CL:2247799 (WIP: arm64: dts: mt8192: Add systimer device node), CL:2178634 (WIP: arm64: dts: mt8192: Add BT UART node), CL:2158648 (WIP: arm64: dts: mt8192: Enable spi5), CL:2162225 (WIP: arm64: dts: mt8192: Enable spi1)",
+      "revId": "73e34c313e0ce4c5899ccce04bc0f0344ad9a627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

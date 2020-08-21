@@ -194,6 +194,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fe4eef9_bf14d77f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-21T03:01:26Z",
+      "side": 1,
+      "message": "Here we try to build more boards in below on kernel 4.19. So far, no more build error was found from drm/gfx driver. New CL series will be updated soon.\n\nhatch (intel)\npuff (intel)\ngrunt (amd)\njacuzzi (mtk)\narm64-generic\narm-generic\narm64-generic",
+      "parentUuid": "d80b54e6_5b1692c7",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

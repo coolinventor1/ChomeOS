@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20462de7_f9ba0bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 129
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T07:51:13Z",
+      "side": 1,
+      "message": "Reorder CL:2158648 (WIP: arm64: dts: mt8192: Enable spi5), CL:2162225 (WIP: arm64: dts: mt8192: Enable spi1)",
+      "revId": "124e0bdeb1bc654d140c3d573fcb0ce962d454f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5276004_9126b928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T07:59:38Z",
+      "side": 1,
+      "message": "Reorder CL:2131647 (WIP: arm64: dts: mt8192: Add i2c node)",
+      "revId": "7c39ee0b47921eab6bb4f71869848d09c095679b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

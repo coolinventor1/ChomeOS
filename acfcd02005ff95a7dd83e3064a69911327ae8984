@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e11c680_7299f45c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 122
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T04:51:27Z",
+      "side": 1,
+      "message": "Pick CL:2368654 (FROMLIST: dt-binding: reset-controller: ti: add reset-duration-us property), CL:2368655 (FROMLIST: dt-binding: reset-controller: ti: add \u0027mediatek, infra-reset\u0027 to compatible), update CL:2262775 (FROMLIST: reset-controller: ti: introduce a new reset handler)",
+      "revId": "acfcd02005ff95a7dd83e3064a69911327ae8984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

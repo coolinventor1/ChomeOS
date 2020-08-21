@@ -16,6 +16,24 @@
       "revId": "98200476a8d633ad081c806837bf826c1579da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba707d75_70c1ad4a",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-21T16:15:06Z",
+      "side": 1,
+      "message": "Said another way, do we need to either backport:\n\n  0425662fdf05 drm: Nuke mode-\u003evrefresh\n\n...and manually add in the vrefresh for panel patches that we pick back?",
+      "parentUuid": "a72f42f2_d55c502d",
+      "revId": "98200476a8d633ad081c806837bf826c1579da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

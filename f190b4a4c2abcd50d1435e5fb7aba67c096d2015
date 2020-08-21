@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "82e945cf_cc3e9d45",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-08-21T16:18:24Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "741687f3_55887b2f",
+      "revId": "f190b4a4c2abcd50d1435e5fb7aba67c096d2015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e915707f_ca99aae8",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1

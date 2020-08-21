@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fad04968_e899faf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 128
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T07:35:56Z",
+      "side": 1,
+      "message": "Reorder CL:2178634 (WIP: arm64: dts: mt8192: Add BT UART node)",
+      "revId": "25582fe1448b966db32fd7558864e639649a235b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

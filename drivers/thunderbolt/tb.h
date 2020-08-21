@@ -765,6 +765,18 @@ static bool tb_switch_is_tgl_es(const struct tb_switch *sw)
 		sw->config.device_id == PCI_DEVICE_ID_INTEL_TGL_NHI1);
 }
 
+static inline bool tb_switch_is_ice_lake(const struct tb_switch *sw)
+{
+	if (sw->config.vendor_id == PCI_VENDOR_ID_INTEL) {
+		switch (sw->config.device_id) {
+		case PCI_DEVICE_ID_INTEL_ICL_NHI0:
+		case PCI_DEVICE_ID_INTEL_ICL_NHI1:
+			return true;
+		}
+	}
+	return false;
+}
+
 /**
   * tb_switch_is_usb4() - Is the switch USB4 compliant
   * @sw: Switch to check

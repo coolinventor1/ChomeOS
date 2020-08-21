@@ -154,6 +154,7 @@ struct elants_data {
 	bool wake_irq_enabled;
 	bool keep_power_in_suspend;
 	bool unbinding;
+	bool report_major_resolution;
 
 	/* Must be last to be used for DMA operations */
 	u8 buf[MAX_PACKET_SIZE] ____cacheline_aligned;
@@ -452,6 +453,9 @@ static int elants_i2c_query_ts_info(struct elants_data *ts)
 	rows = resp[2] + resp[6] + resp[10];
 	cols = resp[3] + resp[7] + resp[11];
 
+	/* Decide if report resolution of ABS_MT_TOUCH_MAJOR */
+	ts->report_major_resolution = (resp[16] != 0) ? true : false;
+
 	/* Process mm_to_pixel information */
 	error = elants_i2c_execute_command(client,
 					   get_osr_cmd, sizeof(get_osr_cmd),
@@ -723,7 +727,7 @@ static int elants_i2c_do_update_firmware(struct i2c_client *client,
 	error = elants_i2c_read(client, buf, 4);
 	if (error) {
 		dev_err(&client->dev,
-			"failed to read IAP acknowledgement: %d\n",
+			"failed to read IAP acknowledgment: %d\n",
 			error);
 		return error;
 	}
@@ -1330,6 +1334,8 @@ static int elants_i2c_probe(struct i2c_client *client,
 			     0, MT_TOOL_PALM, 0, 0);
 	input_abs_set_res(ts->input, ABS_MT_POSITION_X, ts->x_res);
 	input_abs_set_res(ts->input, ABS_MT_POSITION_Y, ts->y_res);
+	if (ts->report_major_resolution == true)
+		input_abs_set_res(ts->input, ABS_MT_TOUCH_MAJOR, 1);
 
 	error = input_register_device(ts->input);
 	if (error) {

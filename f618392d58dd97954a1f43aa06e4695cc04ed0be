@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8767e167_f5b37559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 131
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T08:40:51Z",
+      "side": 1,
+      "message": "Reorder CL:2131594 (WIP: arm64: dts: mt8192: Add power controller device node of MT8192)",
+      "revId": "f618392d58dd97954a1f43aa06e4695cc04ed0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

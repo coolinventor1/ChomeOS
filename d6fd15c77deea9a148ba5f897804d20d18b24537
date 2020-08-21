@@ -91,6 +91,30 @@
       "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff134a5a_80f54db3",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-08-21T02:46:40Z",
+      "side": 1,
+      "message": "Done. Addressed in latest patchset.",
+      "parentUuid": "5c4d4160_344a0fbe",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 11
+      },
+      "revId": "d6fd15c77deea9a148ba5f897804d20d18b24537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

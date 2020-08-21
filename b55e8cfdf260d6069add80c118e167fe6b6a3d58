@@ -212,6 +212,24 @@
       "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c1cbd3c_8e91cb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-21T08:33:50Z",
+      "side": 1,
+      "message": "Fix typo in previous comment. One of \"arm64-generic\" is \"amd64-generic\".\n\nCommit 4 new CL in NV driver to fix build amd64-generic error.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2367429\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2367430\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2367431\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2368952",
+      "parentUuid": "8fe4eef9_bf14d77f",
+      "revId": "b55e8cfdf260d6069add80c118e167fe6b6a3d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

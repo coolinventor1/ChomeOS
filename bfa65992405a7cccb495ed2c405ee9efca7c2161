@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df5c3b3e_4620a4f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-21T18:55:34Z",
+      "side": 1,
+      "message": "Would be nice if you could add the following to the BUG\u003d line of this CL as well as 2369475. Thanks.\n\n,b:165030811",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "bfa65992405a7cccb495ed2c405ee9efca7c2161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

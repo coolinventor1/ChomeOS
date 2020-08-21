@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c85dcc5_ddc08704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 127
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T07:25:58Z",
+      "side": 1,
+      "message": "Reorder CL:2228104 (WIP: arm64: dts: mt8192: add pwrap device node for mt8192), CL:2247799 (WIP: arm64: dts: mt8192: Add systimer device node)",
+      "revId": "a519e5fac56ae285f22abc0eb5591afd40446d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

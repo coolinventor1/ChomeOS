@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58cd9ec3_4fd87ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 120
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-21T03:59:37Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master and drop CL:2206578 (DO-NOT-SUBMIT: Snapshot of I2C ToT) and CL:2286851 (WIP: drm: panel: set connector type for auo_b116xw03) which are upstreamed.",
+      "revId": "cac9f56401af24d0cd9465abd4e5bbdd9c4866b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

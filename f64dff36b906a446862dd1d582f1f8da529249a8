@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6f8e61c_d823e24d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-21T05:29:24Z",
+      "side": 1,
+      "message": "The line reported as \"missing\" from the commit does not exist in chromeos-4.4. ",
+      "revId": "f64dff36b906a446862dd1d582f1f8da529249a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

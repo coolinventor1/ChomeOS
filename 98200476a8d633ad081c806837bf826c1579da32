@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72f42f2_d55c502d",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-21T16:11:28Z",
+      "side": 1,
+      "message": "NOTE: \n\n  vrefresh \u003d 60\n\n...is gone now since the element has been removed upstream.  It seems like all our code handles it.  Are you aware of any problems with leaving this out?",
+      "revId": "98200476a8d633ad081c806837bf826c1579da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

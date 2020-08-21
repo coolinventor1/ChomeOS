@@ -16,6 +16,23 @@
       "revId": "259046d1890c60f04e1f7193daba99272434d3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50e65916_b780938c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-08-21T01:36:07Z",
+      "side": 1,
+      "message": "Our hardware for verifying this patch is not ready yet. I will verify it when the hardware is available. Thanks!",
+      "revId": "259046d1890c60f04e1f7193daba99272434d3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

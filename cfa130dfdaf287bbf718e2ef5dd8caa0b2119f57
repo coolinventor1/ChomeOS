@@ -33,6 +33,24 @@
       "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13d0a038_f073f345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2020-08-21T22:58:57Z",
+      "side": 1,
+      "message": "This is true, but the path of least schedule-risk for eve uprev is to land this fix and then back it out in the future, after the firmware uprev is complete. I\u0027m assuming that\u0027s not going to be done for all Eve devices in the field in the next couple of weeks, is it?",
+      "parentUuid": "6af0a742_7df4d2f0",
+      "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

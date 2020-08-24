@@ -34,6 +34,24 @@
       "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a11cb0b9_5d841cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-08-24T17:57:58Z",
+      "side": 1,
+      "message": "That still doesn\u0027t explain why you need 4 modules for 1 chip:\n\n-rw-r--r--. 1 root root 390080 Aug 21 17:00 rtw88_8822c.ko\n-rw-r--r--. 1 root root   5904 Aug 21 17:00 rtw88_8822ce.ko\n-rw-r--r--. 1 root root 263584 Aug 21 17:00 rtw88_core.ko\n-rw-r--r--. 1 root root  37824 Aug 21 17:00 rtw88_pci.ko\n\n\nWhy can\u0027t 8822c and 8822ce be combined, for one?",
+      "parentUuid": "a3a7e81b_6dd0a241",
+      "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -4381,6 +4381,20 @@ int usb_port_disable(struct usb_device *udev)
 	return hub_port_disable(hub, udev->portnum, 0);
 }
 
+int usb_set_port_compliance(struct usb_device *hdev, int port1, bool enable)
+{
+	struct usb_hub *hub = usb_hub_to_struct_hub(hdev);
+	struct usb_port *port_dev = hub->ports[port1 - 1];
+
+	dev_err(&hdev->dev, "%s port compliance mode port %d\n", enable ? "set" : "clear", port1);
+
+	if (!hub_is_superspeed(hdev))
+		return -EINVAL;
+
+	/* TODO: check current port status */
+	return hub_set_port_link_state(hub, port_dev->portnum, USB_SS_PORT_LS_COMP_MOD);
+}
+
 /* USB 2.0 spec, 7.1.7.3 / fig 7-29:
  *
  * Between connect detection and reset signaling there must be a delay

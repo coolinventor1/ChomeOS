@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fdc4306_8b795b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 136
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-24T08:36:39Z",
+      "side": 1,
+      "message": "Drop CL:2131602 (WIP: mmc: mediatek: Add MT8192 emmc support) and update CL:2131603 (WIP: arm64: dts: mt8192: add mmc device nodes of MT8192) because mt8192 mmc is identical to mt8183 mmc.",
+      "revId": "c8f01c04d82fb4a1d3d41ac866d486d36883b0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

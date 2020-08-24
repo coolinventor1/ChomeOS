@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9610bb23_4d83c7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 133
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-24T03:02:23Z",
+      "side": 1,
+      "message": "Pick CL:2342927 (BACKPORT: ASoC: Add MediaTek MT6660 Speaker Amp Driver), CL:2342928 (UPSTREAM: ASoC: Remove unused including \u003clinux/version.h\u003e), CL:2342929 (UPSTREAM: ASoC: MT6660 update to 1.0.8_G), CL:2342930 (UPSTREAM: ASoC: MT6660: make spdxcheck.py happy), CL:2368854 (FROMGIT: ASoC: mediatek: mt6359: add codec driver), CL:2368855 (FROMGIT: dt-bindings: mediatek: mt6359: add codec document)",
+      "revId": "f4c4f09149e3914794dceb4c45de508325033b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

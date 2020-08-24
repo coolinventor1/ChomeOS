@@ -16,6 +16,23 @@
       "revId": "0a9cc0025263357acf8a3f72297f23c514c59d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f83c93f_3dc79a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-24T20:33:51Z",
+      "side": 1,
+      "message": "You can +2 obvious, conflict-free merge CLs yourself.",
+      "revId": "0a9cc0025263357acf8a3f72297f23c514c59d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

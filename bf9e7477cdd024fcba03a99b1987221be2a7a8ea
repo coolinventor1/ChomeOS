@@ -16,6 +16,24 @@
       "revId": "bf9e7477cdd024fcba03a99b1987221be2a7a8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "214f262e_58e662fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T19:12:04Z",
+      "side": 1,
+      "message": "\u003e drivers/net/ethernet/ti/cpsw.c: In function \u0027cpsw_rx_poll\u0027:\n\u003e drivers/net/ethernet/ti/cpsw.c:820:3: error: too many arguments to function \u0027napi_complete\u0027\n\u003e \n\nOh...sorry! I just saw the \"1 HW test failed\" and didn\u0027t realize our generic builds also failed. Will fix those.",
+      "parentUuid": "19c8637c_6c01f9d7",
+      "revId": "bf9e7477cdd024fcba03a99b1987221be2a7a8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

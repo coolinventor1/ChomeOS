@@ -16,6 +16,23 @@
       "revId": "06639657bbdfa723a1ddc1478469532f13f53adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34645588_b5f358d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2020-08-24T14:48:47Z",
+      "side": 1,
+      "message": "I have a fixup that I\u0027ll include when I repost the series.. but I\u0027ll re-position the selects line to match this CL",
+      "revId": "06639657bbdfa723a1ddc1478469532f13f53adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

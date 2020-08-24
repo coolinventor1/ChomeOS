@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "ecc917c6_2e664523",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1447022
+      },
+      "writtenOn": "2020-08-24T11:47:42Z",
+      "side": 1,
+      "message": "I\u0027ve been facing a similar issue, and was trying to determine why the call to \"drm_panel_prepare\" is required. I understand that if this call is not made, the power supply to the eDP panel will not be enabled, and so calls to get EDID fail. However, I don\u0027t understand why power needs to enabled for both eDP panel and ps8640 chip to get the EDID successfully. From what I understand, the EDID information will be provided by the panel and we should be able to obtain this information if the supply to panel is enabled. However, that doesn\u0027t seem to be the case as I2C transfer exits with \"ENXIO\", telling me that ACK for the EDID request was not received (if I only enable power to the panel or only enable power to ps8640). \n\nI want to understand how the hardware is tied up, and why we need to enable both ps8640 chip and eDP panel to get the EDID information. Can you provide any explanation ?",
+      "parentUuid": "a55d38e5_0f38018a",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "0fa76946643accb7dca493d166ceb91e94a63a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d47aeece_4f131c31",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 5

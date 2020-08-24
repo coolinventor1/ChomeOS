@@ -20,6 +20,23 @@
     },
     {
       "key": {
+        "uuid": "d0bad52a_8afc98a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-08-24T18:36:48Z",
+      "side": 1,
+      "message": "Please consider abandoning this change now that the USB polling change appears to have addressed the issue.",
+      "revId": "5b7199cbb4feaf3a49e16b9508c12c54fcc2a459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e330d4f8_32f47ec5",
         "filename": "include/net/bluetooth/hci_core.h",
         "patchSetId": 6

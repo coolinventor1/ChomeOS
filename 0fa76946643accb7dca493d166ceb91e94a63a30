@@ -185,6 +185,30 @@
     },
     {
       "key": {
+        "uuid": "d6b481aa_1146d8c1",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1447022
+      },
+      "writtenOn": "2020-08-24T16:53:33Z",
+      "side": 1,
+      "message": "I don\u0027t see anything in the Device Tree that tells me that, and so I assumed otherwise. If the hardware is configured the way you\u0027ve described it (odd configuration IMO), I would expect the Device Tree to be updated to reflect this accordingly.",
+      "parentUuid": "945f7173_f7d797ab",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "0fa76946643accb7dca493d166ceb91e94a63a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d47aeece_4f131c31",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 5

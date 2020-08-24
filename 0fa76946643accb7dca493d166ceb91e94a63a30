@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "945f7173_f7d797ab",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-08-24T16:37:15Z",
+      "side": 1,
+      "message": "\u003e Thanks. However, I don\u0027t think this is a ps8640 problem because, \n\u003e \n\u003e -\u003e ps8640 is a DSI-\u003eeDP converter, which should come into play once the display controller is properly initialized and starts transmitting data. It should have no effect in getting EDID. \n\u003e -\u003e ps8640 is an I2C slave (reg -\u003e 0x8) on the same I2C bus (i2c0) as the LCD. In order to get EDID, the I2C master sends requests to I2C slaves @ 0x30/0x50. As ps8640 is neither an I2C master nor an I2C slave @ 0x30/0x50, it should have no effect on EDID. \n\u003e -\u003e The EDID information is stored in the monitor, not the ps8640 chip. So it being powered off should be logically OK. \n\u003e \n\nIsn\u0027t the ps8640 in the middle? I mean, are you sure the I2C lines of the display to get the EDID are connected directly to the master? I think they are connected to the ps8640, hence the ps8640 is configured as a passthrough for these lines. (I don\u0027t have the schematic just my wild guess)",
+      "parentUuid": "cc9c26d5_4c1133c3",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "0fa76946643accb7dca493d166ceb91e94a63a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d47aeece_4f131c31",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 5

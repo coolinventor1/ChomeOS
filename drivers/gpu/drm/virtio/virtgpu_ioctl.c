@@ -604,7 +604,7 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
 	params.blob_mem = rc_blob->blob_mem;
 	params.blob = true;
 
-	if (rc_blob->cmd_size && vfpriv) {
+	if (rc_blob->cmd_size) {
 		void *buf;
 	        /* gets freed when the ring has consumed it */
 		buf = memdup_user(u64_to_user_ptr(rc_blob->cmd),

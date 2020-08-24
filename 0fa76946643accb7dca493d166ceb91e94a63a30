@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "cc9c26d5_4c1133c3",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1447022
+      },
+      "writtenOn": "2020-08-24T16:10:17Z",
+      "side": 1,
+      "message": "Thanks. However, I don\u0027t think this is a ps8640 problem because, \n\n-\u003e ps8640 is a DSI-\u003eeDP converter, which should come into play once the display controller is properly initialized and starts transmitting data. It should have no effect in getting EDID. \n-\u003e ps8640 is an I2C slave (reg -\u003e 0x8) on the same I2C bus (i2c0) as the LCD. In order to get EDID, the I2C master sends requests to I2C slaves @ 0x30/0x50. As ps8640 is neither an I2C master nor an I2C slave @ 0x30/0x50, it should have no effect on EDID. \n-\u003e The EDID information is stored in the monitor, not the ps8640 chip. So it being powered off should be logically OK. \n\nThe effect that I see is that the I2C master triggers transactions for slaves @ 0x30/0x50 on the I2C bus, and gets no response meaning that these slaves are essentially powered off. My understanding is that these slaves should be in the LCD monitor, and so the LCD is not powered up correctly, and so EDID fails. Therefore, I feel that\n-\u003e Enabling ps8640 chip will have no direct effect on getting EDID. \n-\u003e The ELM device tree file describes the LCD as \"panel-simple\" and provides a single power-supply for it. I don\u0027t have the docs to backup my argument, but I think that there are multiple power supplies for this LCD and so it is not correctly described in the DT. I\u0027m guessing that one of ps8640_fixed_1v2 / mt6397_vgp2_reg regulators are also used to power up the LCD..",
+      "parentUuid": "0c6b110d_739183d5",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 37
+      },
+      "revId": "0fa76946643accb7dca493d166ceb91e94a63a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d47aeece_4f131c31",
         "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
         "patchSetId": 5

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c084679d_b6c7ac65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 134
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-24T07:32:39Z",
+      "side": 1,
+      "message": "Pick CL:2371782 (FROMLIST: dt-binding: mediatek: mt8192: update mtk-wdt document), CL:2371783 (FROMLIST: watchdog: mt8192: add wdt support), drop CL:2287090 (WIP: watchdog: mtk_wdt: mt8192: add reset controller)",
+      "revId": "c39ebdc30de29655aac2d6aaf7582fc07c0748af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

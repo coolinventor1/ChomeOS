@@ -68,6 +68,24 @@
       "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf332f39_b3b488e8",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1112822
+      },
+      "writtenOn": "2020-08-24T10:49:41Z",
+      "side": 1,
+      "message": "The related firmware is in the following link.\nhttps://partnerissuetracker.corp.google.com/u/0/issues/162544579#comment11",
+      "parentUuid": "0e94a853_c73cd5fa",
+      "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

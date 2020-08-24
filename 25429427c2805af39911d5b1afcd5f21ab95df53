@@ -16,6 +16,24 @@
       "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3a7e81b_6dd0a241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-08-24T06:17:16Z",
+      "side": 1,
+      "message": "It can help to reduce the memory usage of the modules. The parameter tables are so huge.",
+      "parentUuid": "503b0741_c46bbb2e",
+      "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

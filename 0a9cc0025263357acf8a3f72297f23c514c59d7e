@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "258a10b9_a5356cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-08-24T13:10:57Z",
+      "side": 1,
+      "message": "Hi Gwendal, can you review this and other cherry-picked CL?\nThis is a cherry-pick of CL:2325539 which you gave CR+2 before.",
+      "revId": "0a9cc0025263357acf8a3f72297f23c514c59d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

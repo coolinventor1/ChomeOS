@@ -104,6 +104,23 @@
       "revId": "c3171763c9328ccf6480635637f24a68df11d63d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e022b7f6_1ea2043b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-08-24T01:55:40Z",
+      "side": 1,
+      "message": "hi reviewers,\nany concern for this change?\nthanks.",
+      "revId": "c3171763c9328ccf6480635637f24a68df11d63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

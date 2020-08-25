@@ -63,11 +63,21 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	struct mtk_cpu_dvfs_info *info = policy->driver_data;
 	unsigned int cluster_id = policy->cpu / 4;
 
+pr_emerg("%s[%d], ANDREW, CUR L Freq: 0x011E0=%d, V=%d\n", __func__, __LINE__, readl_relaxed(info->csram_base + 0x011E0), readl_relaxed(info->csram_base + 0x032C), readl_relaxed(info->csram_base + 0x0334));
+pr_emerg("%s[%d], ANDREW, CUR B Freq: 0x011E4=%d, V=%d\n", __func__, __LINE__, readl_relaxed(info->csram_base + 0x011E4), readl_relaxed(info->csram_base + 0x0330), readl_relaxed(info->csram_base + 0x0338));
+pr_emerg("%s[%d], ANDREW, CUR CCI F : 0x011E8=%d\n", __func__, __LINE__, readl_relaxed(info->csram_base + 0x011E8));
+
+pr_emerg("%s[%d], ANDREW, [cluster_id, index]=[%d, %d]\n", __func__, __LINE__, cluster_id, index);
+
+
 	writel_relaxed(index, info->csram_base + (target_index_addr + (cluster_id * 4))
 		       );
 	arch_set_freq_scale(policy->related_cpus,
 			    policy->freq_table[index].frequency,
 			    policy->cpuinfo.max_freq);
+
+pr_emerg("%s[%d], ANDREW, Set L freq: 0x037C=0x%x\n", __func__, __LINE__, readl_relaxed(info->csram_base + 0x037C));
+pr_emerg("%s[%d], ANDREW, Set B freq: 0x0380=0x%x\n", __func__, __LINE__, readl_relaxed(info->csram_base + 0x0380));
 
 	return 0;
 }

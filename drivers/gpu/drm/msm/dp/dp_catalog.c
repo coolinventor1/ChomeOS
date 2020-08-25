@@ -564,11 +564,10 @@ void dp_catalog_ctrl_config_misc(struct dp_catalog *dp_catalog,
 					u32 colorimetry_cfg,
 					u32 test_bits_depth)
 {
-	u32 misc_val;
+	u32 misc_val = 0;
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
-	misc_val = dp_read_link(catalog, REG_DP_MISC1_MISC0);
 	misc_val |= colorimetry_cfg << DP_MISC0_COLORIMETRY_CFG_SHIFT;
 	misc_val |= test_bits_depth << DP_MISC0_TEST_BITS_DEPTH_SHIFT;
 	/* Configure clock to synchronous mode */

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abc7d375_9d895aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-08-25T01:52:46Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nI have already rebased the lastest cros/m/master, and it has the conflict since the master branch have this patch which don\u0027t be included while jpeg send upstream.\n FROMLIST: media: mtk-jpeg: Get rid of mtk_smi_larb_get/put\n\nI have already fixed the conflict in this patch. Don\u0027t know why it still show \"Merge conflict\".",
+      "revId": "36a23f2152a1524dc0ff8bd61d060a8194bdcb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

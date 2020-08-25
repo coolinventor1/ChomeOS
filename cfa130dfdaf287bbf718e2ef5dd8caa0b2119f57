@@ -51,6 +51,23 @@
       "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a187a7ad_02479d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-25T06:05:51Z",
+      "side": 1,
+      "message": "Will revert once eve firmware is upgraded to ToT.",
+      "revId": "cfa130dfdaf287bbf718e2ef5dd8caa0b2119f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -86,6 +86,24 @@
       "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb16c232_a2a1f6c6",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-08-25T17:23:02Z",
+      "side": 1,
+      "message": "Right, but instead of having true/false, can we have firmware send real resolution in that byte so that if in the future you decide to produce firmware with reports that have resolution different than 1, we would not need to modify the driver?",
+      "parentUuid": "bf332f39_b3b488e8",
+      "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

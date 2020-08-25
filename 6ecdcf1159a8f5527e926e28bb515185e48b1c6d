@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "948b367e_e5c892f4",
+        "filename": "drivers/net/ethernet/ti/cpsw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T05:23:22Z",
+      "side": 1,
+      "message": "ugh.\n4.4.233/drivers/net/ethernet/ti/cpsw.c:799:31: error: \u0027num_rx\u0027 undeclared (first use in this function)\nchromeos-kernel-4_4-4.4.233-r2414:    napi_complete_done(napi_tx, num_rx);\n\nfixed in next upload.",
+      "range": {
+        "startLine": 799,
+        "startChar": 30,
+        "endLine": 799,
+        "endChar": 36
+      },
+      "revId": "6ecdcf1159a8f5527e926e28bb515185e48b1c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

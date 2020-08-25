@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6879557_aebb3da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-08-25T19:38:14Z",
+      "side": 1,
+      "message": "*shrug* maybe?\n\nThe wificell-cq tests should \"only\" be running on the postsubmit builders, and on select CLs for CQ (shill and wpa_supplicant). So this shouldn\u0027t actually be blocking many people landing changes.\n\nBut I did verify this directly, so I\u0027m happy enough. I\u0027d probably like a sanity-check builder to run for the other kernels though.",
+      "parentUuid": "e2c29a3f_8986530b",
+      "revId": "c20bfb5ba1ed36559864a4d31858b44856b3ec41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81af5a35_9b89914c",
         "filename": "drivers/net/wireless/marvell/mwifiex/sta_cmdresp.c",
         "patchSetId": 1

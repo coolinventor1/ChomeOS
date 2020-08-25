@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e9c753f_5aeb5d26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-25T08:34:15Z",
+      "side": 1,
+      "message": "Pick this up to avoid the conflict?\n\n1a21bdfeac051c667352e8e16ee51b90e9a837c5\nAuthor: Tudor Ambarus \u003ctudor.ambarus@microchip.com\u003e\nDate:   Tue Sep 24 07:45:50 2019 +0000\n\n    mtd: spi-nor: hisi-sfc: Drop nor-\u003eerase NULL assignment",
+      "revId": "9bd2247c0b9d6c3ac484f06aee97fef51512b4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

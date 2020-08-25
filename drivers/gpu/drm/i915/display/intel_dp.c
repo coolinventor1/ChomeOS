@@ -1651,6 +1651,7 @@ intel_dp_drrs_compute_config(struct intel_dp *intel_dp,
 		pipe_config->dp_m2_n2.gmch_m *= pipe_config->splitter.link_count;
 }
 
+
 int
 intel_dp_compute_config(struct intel_encoder *encoder,
 			struct intel_crtc_state *pipe_config,
@@ -2426,6 +2427,7 @@ static void intel_edp_mso_init(struct intel_dp *intel_dp)
 	intel_dp->mso_link_count = mso;
 	intel_dp->mso_pixel_overlap = 0; /* FIXME: read from DisplayID v2.0 */
 }
+
 
 static bool
 intel_edp_init_dpcd(struct intel_dp *intel_dp)

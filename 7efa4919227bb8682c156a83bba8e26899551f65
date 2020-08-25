@@ -34,6 +34,24 @@
       "revId": "7efa4919227bb8682c156a83bba8e26899551f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773cef47_cca57cf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-08-25T21:06:11Z",
+      "side": 1,
+      "message": "I think so, if we don\u0027t need any of the broadwell stuff I would like to drop it until we figure out a solution to this bug",
+      "parentUuid": "c820eea1_737c725e",
+      "revId": "7efa4919227bb8682c156a83bba8e26899551f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "36a23f2152a1524dc0ff8bd61d060a8194bdcb87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52382f2a_2a9e07ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-25T02:14:35Z",
+      "side": 1,
+      "message": "Yeah it\u0027s confusing. Gerrit shows this as Merge conflict because you need previous patches in your stack to make it apply.\n\nThanks for rebasing, that should be enough.",
+      "parentUuid": "abc7d375_9d895aaa",
+      "revId": "36a23f2152a1524dc0ff8bd61d060a8194bdcb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

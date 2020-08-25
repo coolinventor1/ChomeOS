@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e26c40f8_d4fb9c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-25T16:53:38Z",
+      "side": 1,
+      "message": "This is where your patch set is failing. You need to update bochs and hibmc to use this new function so compile succeeds when encoder_ids is removed.\n\nPlease also build test your next patch set with the generic builders (following the instructions I posted last week) once you revise your set. We\u0027re wasting a bunch of time/days on compilation failures.",
+      "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

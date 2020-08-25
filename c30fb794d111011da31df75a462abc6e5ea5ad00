@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f039bb1_ecee911a",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-25T16:22:53Z",
+      "side": 1,
+      "message": "Please file a bug to track removing this and add a TODO comment.\n\n/*\n * TODO(b/BUG_NUMBER): Remove this when ACPI systems can use of_device_id\n * tables without CONFIG_OF.\n */",
+      "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

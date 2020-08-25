@@ -16,6 +16,23 @@
       "revId": "ababb0f3a8a7aa7384202894a97f3cd155974d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a206e63d_86a68ec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-25T17:42:13Z",
+      "side": 1,
+      "message": "The failure may be related/exposed with this change: amd64 is compiling the arm version of the kernel and failed to compile arch/arm/lib/xor-neon: \n\n/*\n * While older versions of GCC do not generate incorrect code, they fail to\n * recognize the parallel nature of these functions, and emit plain ARM code,\n * which is known to be slower than the optimized ARM code in asm-arm/xor.h.\n */\n#warning This code requires at least version 4.6 of GCC",
+      "revId": "ababb0f3a8a7aa7384202894a97f3cd155974d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

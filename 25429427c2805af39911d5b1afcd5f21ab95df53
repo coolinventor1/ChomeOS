@@ -52,6 +52,24 @@
       "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4dfa391_bfd35f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-08-25T02:12:58Z",
+      "side": 1,
+      "message": "We are planning to add support for USB series such as RTL8822CU. Then the 8822ce is an entry point for PCI, and 8822c can be used for both PCIE and USB.",
+      "parentUuid": "a11cb0b9_5d841cc3",
+      "revId": "25429427c2805af39911d5b1afcd5f21ab95df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

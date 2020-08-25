@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7657668e_04a0d1a6",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-25T17:04:03Z",
+      "side": 1,
+      "message": "Where are these functions being called now?",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 0
+      },
+      "revId": "b701d23a4e06f06bd0f607de0b8b075566716d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

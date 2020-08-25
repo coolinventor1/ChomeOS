@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e17c4d5c_07ca39c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-08-25T18:13:01Z",
+      "side": 1,
+      "message": "Sorry Chintan, but I am going to block this patch. It is known to break things upstream and the fix is still a WIP. I don\u0027t want to break any attempts to run bdw on our 5.4 kernel.",
+      "revId": "7efa4919227bb8682c156a83bba8e26899551f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

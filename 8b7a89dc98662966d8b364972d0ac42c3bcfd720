@@ -34,6 +34,24 @@
       "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2a8c283_9c3476d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-26T08:23:50Z",
+      "side": 1,
+      "message": "Fetch kernel 4.19 on top below commit and apply this patch set.\n9d9c724fe226 CHROMIUM: arm64: dts: mt8183: use da7219 headset codec on Willow\n\nBuild the board in following list on local build machine with kernel 4.19. No drm driver related build error was found.\nhatch (intel)\npuff (intel)\ngrunt (amd)\njacuzzi (mtk)\narm64-generic\narm-generic\narm64-generic\n\n@Sean, may I know how to get the build report by build robot that we can know which problem was found by build robot? Thanks!",
+      "parentUuid": "1674c48a_fcb6c2e4",
+      "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

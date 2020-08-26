@@ -70,6 +70,24 @@
       "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66211a16_a6e4e219",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-26T05:46:24Z",
+      "side": 1,
+      "message": "Please give me a day or two and we will sort this out on the i2c side. So then we\u0027ll just patches FROMLIST.",
+      "parentUuid": "f68aa28f_e688f62c",
+      "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -52,6 +52,24 @@
       "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68aa28f_e688f62c",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-26T03:21:49Z",
+      "side": 1,
+      "message": "Would be better to still do the driver-\u003eid_table check. There are drivers that have .id_table only, no acpi/of match tables.\n\n---\n\n +       if (!driver-\u003eid_table \u0026\u0026 !i2c_acpi_match_device(dev, client) \n             !i2c_of_match_device(dev-\u003edriver-\u003eof_match_table, client))",
+      "parentUuid": "41a91087_b42d68b0",
+      "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

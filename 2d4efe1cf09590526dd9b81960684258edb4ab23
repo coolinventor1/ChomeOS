@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea34fefb_8966282f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1303634
+      },
+      "writtenOn": "2020-08-26T07:24:14Z",
+      "side": 1,
+      "message": "It should be somethink like MT8183...\n  clocks \u003d \u003c\u0026infracfg CLK_INFRA_SCPSYS\u003e;",
+      "range": {
+        "startLine": 1479,
+        "startChar": 3,
+        "endLine": 1479,
+        "endChar": 22
+      },
+      "revId": "2d4efe1cf09590526dd9b81960684258edb4ab23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

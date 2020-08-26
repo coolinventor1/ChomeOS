@@ -16,6 +16,24 @@
       "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1674c48a_fcb6c2e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-26T01:16:30Z",
+      "side": 1,
+      "message": "I try to build following board on local build machine with cros kernel 4.19 + this patch set. All of them can build kernel image successful. Not sure we missed which board that we have to check?\n\nhatch (intel)\npuff (intel)\ngrunt (amd)\njacuzzi (mtk)\narm64-generic\narm-generic\narm64-generic",
+      "parentUuid": "e26c40f8_d4fb9c4f",
+      "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

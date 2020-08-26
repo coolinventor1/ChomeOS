@@ -37,3 +37,23 @@
 &panel {
 	compatible = "kingdisplay,kd116n21-30nv-a010";
 };
+&tlmm {
+	dmic_sel: dmic-sel {
+		pinmux {
+			pins = "gpio18";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio18";
+			bias-pull-down;
+		};
+	};
+};
+
+&sound {
+	compatible = "qcom,sc7180-dual-mic-sndcard";
+	pinctrl-names = "default";
+	pinctrl-0 = <&dmic_sel>;
+	dmic-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
+};

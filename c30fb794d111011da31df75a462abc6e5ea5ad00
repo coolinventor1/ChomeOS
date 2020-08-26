@@ -34,6 +34,24 @@
       "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a91087_b42d68b0",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-26T02:25:46Z",
+      "side": 1,
+      "message": "Something like this. Switch from using acpi_match_device() to acpi_driver_match_device() which does OF and ACPI match.\n\n---\n\n diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c\n index 7b491a727418c..577987e401243 100644\n --- a/drivers/i2c/i2c-core-acpi.c\n +++ b/drivers/i2c/i2c-core-acpi.c\n @@ -286,14 +286,12 @@ void i2c_acpi_register_devices(struct i2c_adapter *adap)\n                 dev_warn(\u0026adap-\u003edev, \"failed to enumerate I2C slaves\\n\");\n  }\n  \n -const struct acpi_device_id *\n -i2c_acpi_match_device(const struct acpi_device_id *matches,\n -                     struct i2c_client *client)\n +bool i2c_acpi_match_device(struct device *dev, struct i2c_client *client)\n  {\n -       if (!(client \u0026\u0026 matches))\n -               return NULL;\n +       if (!client)\n +               return false;\n  \n -       return acpi_match_device(matches, \u0026client-\u003edev);\n +       return acpi_driver_match_device(\u0026client-\u003edev, dev-\u003edriver);\n  }\n  \n  static const struct acpi_device_id i2c_acpi_force_400khz_device_ids[] \u003d {\n diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c\n index 3dff7d0efd4d9..fd7a9d56bf64c 100644\n --- a/drivers/i2c/i2c-core-base.c\n +++ b/drivers/i2c/i2c-core-base.c\n @@ -349,12 +349,7 @@ static int i2c_device_probe(struct device *dev)\n                 client-\u003eirq \u003d irq;\n         }\n  \n -       /*\n -        * An I2C ID table is not mandatory, if and only if, a suitable OF\n -        * or ACPI ID table is supplied for the probing device.\n -        */\n -       if (!driver-\u003eid_table \u0026\u0026\n -           !i2c_acpi_match_device(dev-\u003edriver-\u003eacpi_match_table, client) \u0026\u0026\n +       if (!i2c_acpi_match_device(dev, client) \u0026\u0026\n             !i2c_of_match_device(dev-\u003edriver-\u003eof_match_table, client)) {\n                 status \u003d -ENODEV;\n                 goto put_sync_adapter;\n diff --git a/drivers/i2c/i2c-core.h b/drivers/i2c/i2c-core.h\n index 517d98be68d25..61da1d234a39c 100644\n --- a/drivers/i2c/i2c-core.h\n +++ b/drivers/i2c/i2c-core.h\n @@ -59,17 +59,13 @@ static inline int __i2c_check_suspended(struct i2c_adapter \n *adap)\n  }\n  \n  #ifdef CONFIG_ACPI\n -const struct acpi_device_id *\n -i2c_acpi_match_device(const struct acpi_device_id *matches,\n -                     struct i2c_client *client);\n +bool i2c_acpi_match_device(struct device *dev, struct i2c_client *client);\n  void i2c_acpi_register_devices(struct i2c_adapter *adap);\n  \n  int i2c_acpi_get_irq(struct i2c_client *client);\n  #else /* CONFIG_ACPI */\n  static inline void i2c_acpi_register_devices(struct i2c_adapter *adap) { }\n -static inline const struct acpi_device_id *\n -i2c_acpi_match_device(const struct acpi_device_id *matches,\n -                     struct i2c_client *client)\n +bool i2c_acpi_match_device(struct device *dev, struct i2c_client *client)\n  {\n         return NULL;\n  }",
+      "parentUuid": "af9602d0_524bb00d",
+      "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

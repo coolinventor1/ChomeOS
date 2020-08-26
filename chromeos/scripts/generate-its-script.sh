@@ -87,7 +87,7 @@ cat > "${its_out}" <<-EOF || die
 	#address-cells = <1>;
 
 	images {
-		kernel@1 {
+		kernel-1 {
 			data = /incbin/("${image_path}");
 			type = "kernel_noload";
 			arch = "${kernel_arch}";
@@ -100,7 +100,7 @@ EOF
 
 if [ -n "${ramdisk_path}" ]; then
 	cat >> "${its_out}" <<-EOF || die
-		ramdisk@1 {
+		ramdisk-1 {
 			data = /incbin/("${ramdisk_path}");
 			type = "ramdisk";
 			arch = "${kernel_arch}";
@@ -115,13 +115,13 @@ fi
 iter=1
 for dtb in "$@" ; do
 	cat >> "${its_out}" <<-EOF || die
-		fdt@${iter} {
+		fdt-${iter} {
 			description = "$(basename ${dtb})";
 			data = /incbin/("${dtb_dir}/${dtb}");
 			type = "flat_dt";
 			arch = "${kernel_arch}";
 			compression = "none";
-			hash@1 {
+			hash-1 {
 				algo = "sha1";
 			};
 		};
@@ -132,21 +132,21 @@ done
 cat <<-EOF >>"${its_out}"
 	};
 	configurations {
-		default = "conf@1";
+		default = "conf-1";
 EOF
 
 for i in $(seq 1 $((iter-1))) ; do
 	cat >> "${its_out}" <<-EOF || die
-		conf@${i} {
-			kernel = "kernel@1";
+		conf-${i} {
+			kernel = "kernel-1";
 	EOF
 	if [ -n "${ramdisk_path}" ]; then
 		cat >> "${its_out}" <<-EOF || die
-			ramdisk = "ramdisk@1";
+			ramdisk = "ramdisk-1";
 		EOF
 	fi
 	cat >> "${its_out}" <<-EOF || die
-			fdt = "fdt@${i}";
+			fdt = "fdt-${i}";
 		};
 	EOF
 done

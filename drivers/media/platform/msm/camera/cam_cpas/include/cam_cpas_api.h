@@ -428,11 +428,9 @@ int cam_cpas_stop(uint32_t client_handle);
  * @return 0 on success.
  *
  */
-static inline int cam_cpas_update_ahb_vote(uint32_t client_handle,
-					   struct cam_ahb_vote *ahb_vote)
-{
-	return 0;
-}
+int cam_cpas_update_ahb_vote(
+	uint32_t               client_handle,
+	struct cam_ahb_vote   *ahb_vote);
 
 /**
  * cam_cpas_update_axi_vote()
@@ -448,11 +446,9 @@ static inline int cam_cpas_update_ahb_vote(uint32_t client_handle,
  * @return 0 on success.
  *
  */
-static inline int cam_cpas_update_axi_vote(uint32_t client_handle,
-					   struct cam_axi_vote *axi_vote)
-{
-	return 0;
-}
+int cam_cpas_update_axi_vote(
+	uint32_t             client_handle,
+	struct cam_axi_vote *axi_vote);
 
 /**
  * cam_cpas_reg_write()

@@ -535,6 +535,7 @@ static const struct sdhci_acpi_slot sdhci_acpi_slot_qcom_sd = {
 struct amd_sdhci_host {
 	bool	tuned_clock;
 	bool	dll_enabled;
+	int	drv_type;
 };
 
 /* AMD sdhci reset dll register. */
@@ -544,8 +545,13 @@ static int amd_select_drive_strength(struct mmc_card *card,
 				     unsigned int max_dtr, int host_drv,
 				     int card_drv, int *drv_type)
 {
-	*drv_type = MMC_SET_DRIVER_TYPE_A;
-	return MMC_SET_DRIVER_TYPE_A;
+	struct sdhci_host *host = mmc_priv(card->host);
+	struct sdhci_acpi_host *acpi_host = sdhci_priv(host);
+	struct amd_sdhci_host *amd_host = sdhci_acpi_priv(acpi_host);
+
+	/* Use the same drive strength for both card and controller. */
+	*drv_type = amd_host->drv_type;
+	return amd_host->drv_type;
 }
 
 static void sdhci_acpi_amd_hs400_dll(struct sdhci_host *host)
@@ -632,7 +638,9 @@ static int sdhci_acpi_emmc_amd_probe_slot(struct platform_device *pdev,
 					  const char *hid, const char *uid)
 {
 	struct sdhci_acpi_host *c = platform_get_drvdata(pdev);
-	struct sdhci_host *host   = c->host;
+	struct sdhci_host *host = c->host;
+	struct amd_sdhci_host *amd_host = sdhci_acpi_priv(c);
+	u32 drv_type;
 
 	sdhci_read_caps(host);
 	if (host->caps1 & SDHCI_SUPPORT_DDR50)
@@ -641,6 +649,16 @@ static int sdhci_acpi_emmc_amd_probe_slot(struct platform_device *pdev,
 	if ((host->caps1 & SDHCI_SUPPORT_SDR104) &&
 	    (host->mmc->caps & MMC_CAP_1_8V_DDR))
 		host->mmc->caps2 = MMC_CAP2_HS400_1_8V;
+
+	/*
+	 * The mmc subsystem doesn't use SDHCI presets for eMMC HS200/HS400, so
+	 * we pass in the drive strength as an ACPI property.
+	 */
+	if (device_property_read_u32(&pdev->dev, "fixed-emmc-driver-type",
+				     &drv_type) == 0)
+		amd_host->drv_type = drv_type;
+	else
+		amd_host->drv_type = MMC_SET_DRIVER_TYPE_A;
 
 	host->mmc_host_ops.select_drive_strength = amd_select_drive_strength;
 	host->mmc_host_ops.set_ios = amd_set_ios;

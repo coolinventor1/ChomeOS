@@ -24,6 +24,7 @@
 #include <asm/traps.h>
 #include <asm/resctrl.h>
 #include <asm/numa.h>
+#include <asm/mktme.h>
 
 #ifdef CONFIG_X86_64
 #include <linux/topology.h>
@@ -536,10 +537,19 @@ static const struct x86_cpu_id mktme_unsupported_ids[] = {
 static phys_addr_t physical_mask;
 #endif
 
+#ifndef CONFIG_X86_MKTME
+static int __mktme_nr_keyids;
+static int __mktme_keyid_shift;
+static phys_addr_t __mktme_keyid_mask;
+#endif
+
 static void disable_mktme(void)
 {
 	setup_clear_cpu_cap(X86_FEATURE_MKTME);
 	physical_mask = (1ULL << __PHYSICAL_MASK_SHIFT) - 1;
+	__mktme_keyid_mask = 0;
+	__mktme_keyid_shift = 0;
+	__mktme_nr_keyids = 0;
 }
 
 /* Values for mktme_status (SW only construct) */
@@ -619,6 +629,8 @@ detect_keyid_bits:
 	}
 
 	if (cpu_feature_enabled(X86_FEATURE_MKTME)) {
+		__mktme_nr_keyids = nr_keyids;
+		__mktme_keyid_shift = c->x86_phys_bits - keyid_bits;
 		/*
 		 * Mask out bits claimed for KeyID from the physical address
 		 * mask. For instance, if a CPU enumerates 52 physical address
@@ -626,11 +638,10 @@ detect_keyid_bits:
 		 * bits 51:46 of the physical address is unusable and must be
 		 * masked out.
 		 */
-		phys_addr_t keyid_mask;
 
-		keyid_mask = GENMASK_ULL(c->x86_phys_bits - 1,
-					 c->x86_phys_bits - keyid_bits);
-		physical_mask &= ~keyid_mask;
+		__mktme_keyid_mask = GENMASK_ULL(c->x86_phys_bits - 1,
+						 __mktme_keyid_shift);
+		physical_mask &= ~__mktme_keyid_mask;
 	}
 	/*
 	 * Update cpuinfo_x86::x86_phys_bits accordingly.

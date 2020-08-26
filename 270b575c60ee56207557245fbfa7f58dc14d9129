@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9baf3fc9_4c06d4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 138
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-26T07:21:59Z",
+      "side": 1,
+      "message": "Pick CL:2283478 (CHROMIUM: arm64: dts: mt8192: asurada: enable SDR104 mode)",
+      "revId": "270b575c60ee56207557245fbfa7f58dc14d9129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

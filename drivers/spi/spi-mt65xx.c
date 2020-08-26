@@ -96,7 +96,7 @@ struct mtk_spi {
 	u32 state;
 	int pad_num;
 	u32 *pad_sel;
-	struct clk *parent_clk, *sel_clk, *spi_clk;
+	struct clk *parent_clk, *sel_clk, *spi_clk, *spi_clk_66, *spi_clk_133;
 	struct spi_transfer *cur_transfer;
 	u32 xfer_len;
 	u32 num_xfered;
@@ -738,7 +738,33 @@ static int mtk_spi_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to enable spi_clk (%d)\n", ret);
 		goto err_put_master;
 	}
+///////////////////////////////////////////////////////////////////////////////////////	
+	mdata->spi_clk_66 = devm_clk_get(&pdev->dev, "spi-clk-66");
+	if (IS_ERR(mdata->spi_clk_66)) {
+		ret = PTR_ERR(mdata->spi_clk_66);
+		dev_err(&pdev->dev, "failed to get spi_clk_66: %d\n", ret);
+		goto err_put_master;
+	}
 
+	ret = clk_prepare_enable(mdata->spi_clk_66);
+	if (ret < 0) {
+		dev_err(&pdev->dev, "failed to enable spi_clk_66 (%d)\n", ret);
+		goto err_put_master;
+	}
+	
+	mdata->spi_clk_133 = devm_clk_get(&pdev->dev, "spi-clk-133");
+	if (IS_ERR(mdata->spi_clk_133)) {
+		ret = PTR_ERR(mdata->spi_clk_133);
+		dev_err(&pdev->dev, "failed to get spi_clk_133: %d\n", ret);
+		goto err_put_master;
+	}
+
+	ret = clk_prepare_enable(mdata->spi_clk_133);
+	if (ret < 0) {
+		dev_err(&pdev->dev, "failed to enable spi_clk_133 (%d)\n", ret);
+		goto err_put_master;
+	}
+///////////////////////////////////////////////////////////////////////
 	ret = clk_set_parent(mdata->sel_clk, mdata->parent_clk);
 	if (ret < 0) {
 		dev_err(&pdev->dev, "failed to clk_set_parent (%d)\n", ret);

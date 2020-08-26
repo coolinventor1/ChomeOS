@@ -1463,8 +1463,10 @@
 			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5_D4>,
 				 <&topckgen CLK_TOP_SPI_SEL>,
-				 <&infracfg CLK_INFRA_SPI1>;
-			clock-names = "parent-clk", "sel-clk", "spi-clk";
+				 <&infracfg CLK_INFRA_SPI1>,
+				 <&infracfg CLK_INFRA_66M>,
+				 <&infracfg CLK_INFRA_133M>;
+			clock-names = "parent-clk", "sel-clk", "spi-clk", "spi-clk-66", "spi-clk-133";
 			status = "disabled";
 		};
 
@@ -1519,8 +1521,10 @@
 			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5_D4>,
 				 <&topckgen CLK_TOP_SPI_SEL>,
-				 <&infracfg CLK_INFRA_SPI5>;
-			clock-names = "parent-clk", "sel-clk", "spi-clk";
+				 <&infracfg CLK_INFRA_SPI5>,
+				 <&infracfg CLK_INFRA_66M>,
+				 <&infracfg CLK_INFRA_133M>;
+			clock-names = "parent-clk", "sel-clk", "spi-clk", "spi-clk-66", "spi-clk-133";
 			status = "disabled";
 		};
 

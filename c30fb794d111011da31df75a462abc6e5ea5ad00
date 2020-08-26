@@ -16,6 +16,24 @@
       "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9602d0_524bb00d",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-26T01:26:30Z",
+      "side": 1,
+      "message": "I think ACPI can use of_match (without CONFIG_OF). i2c probing doesn\u0027t, because it calls ACPI API which does not do the of_match fallback. So maybe what we want to say in the comment is \"Remove when i2c probing can use of_device_id without CONFIG_OF\"",
+      "parentUuid": "8f039bb1_ecee911a",
+      "revId": "c30fb794d111011da31df75a462abc6e5ea5ad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

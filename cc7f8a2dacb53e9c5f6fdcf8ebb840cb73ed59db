@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2700c49c_9ef67899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-08-27T03:25:47Z",
+      "side": 1,
+      "message": "Going to send upstream once it gets a bit more testing. I also plan on adding a mutex lock around i8042_flush to be thorough, and possibility update serio_raw to lock the mutex.",
+      "revId": "cc7f8a2dacb53e9c5f6fdcf8ebb840cb73ed59db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

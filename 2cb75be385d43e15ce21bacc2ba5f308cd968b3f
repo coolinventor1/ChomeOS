@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "077d2852_f6a436bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 139
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-27T01:51:17Z",
+      "side": 1,
+      "message": "Rebase ToT onto CL:2275284 (FROMGIT: drm/mediatek: dsi: Fix scrolling of panel with small hfp or hbp)",
+      "revId": "2cb75be385d43e15ce21bacc2ba5f308cd968b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

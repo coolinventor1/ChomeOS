@@ -16,6 +16,24 @@
       "revId": "d30da364ded6cfd1b04287865144e7ed4958d0ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208a321b_f7add4d5",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-08-27T03:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64a19b5_31fecb43",
+      "revId": "d30da364ded6cfd1b04287865144e7ed4958d0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

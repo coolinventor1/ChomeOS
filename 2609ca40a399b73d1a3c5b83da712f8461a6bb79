@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b706a22_f1f9acf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-27T18:42:10Z",
+      "side": 1,
+      "message": "add \u0027through the SW_CTRL signal\u0027 or something similar",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "2609ca40a399b73d1a3c5b83da712f8461a6bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21843752_3a1381f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-27T18:42:10Z",
+      "side": 1,
+      "message": "add\n\nBUG\u003d\nTEST\u003d",
+      "revId": "2609ca40a399b73d1a3c5b83da712f8461a6bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

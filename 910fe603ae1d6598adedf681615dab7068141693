@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b74850a_e3efee21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-27T02:02:20Z",
+      "side": 1,
+      "message": "Squash CL:2377532 (FIXUP: xhci: mediatek: INFO: task kworker/0:1:12 blocked for more than 122 seconds) into CL:2184671 (WIP: xhci: mediatek: add mt8192 xHCI runtime support)",
+      "revId": "910fe603ae1d6598adedf681615dab7068141693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

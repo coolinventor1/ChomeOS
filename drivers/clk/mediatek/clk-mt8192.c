@@ -978,10 +978,17 @@ static const struct mtk_gate_regs infra5_cg_regs = {
 	GATE_MTK(_id, _name, _parent, &infra4_cg_regs, _shift,	\
 		&mtk_clk_gate_ops_setclr)
 
-#define GATE_INFRA5(_id, _name, _parent, _shift)			\
-	GATE_MTK(_id, _name, _parent, &infra5_cg_regs, _shift,	\
-		&mtk_clk_gate_ops_setclr)
+#define GATE_INFRA5_FLAGS(_id, _name, _parent, _shift, _flag)		\
+	GATE_MTK_FLAGS(_id, _name, _parent, &infra5_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, _flag)
 
+#define GATE_INFRA5(_id, _name, _parent, _shift)		\
+	GATE_INFRA5_FLAGS(_id, _name, _parent, _shift, 0)
+
+/*
+ * CRITICAL CLOCK:
+ * infra_133m and infra_66m are main peripheral bus clocks of SOC.
+ */
 static const struct mtk_gate infra_clks[] = {
 	/* INFRA0 */
 	GATE_INFRA0(CLK_INFRA_PMIC_TMR, "infra_pmic_tmr", "pwrap_ulposc_sel", 0),
@@ -1106,8 +1113,8 @@ static const struct mtk_gate infra_clks[] = {
 	/* INFRA4 */
 	GATE_INFRA4(CLK_INFRA_AP_DMA, "infra_ap_dma", "infra_ap_dma_pseudo", 31),
 	/* INFRA5 */
-	GATE_INFRA5(CLK_INFRA_133M, "infra_133m", "axi_sel", 0),
-	GATE_INFRA5(CLK_INFRA_66M, "infra_66m", "axi_sel", 1),
+	GATE_INFRA5_FLAGS(CLK_INFRA_133M, "infra_133m", "axi_sel", 0, CLK_IS_CRITICAL),
+	GATE_INFRA5_FLAGS(CLK_INFRA_66M, "infra_66m", "axi_sel", 1, CLK_IS_CRITICAL),
 	GATE_INFRA5(CLK_INFRA_66M_PERI_BUS, "infra_66m_peri_bus", "axi_sel", 2),
 	GATE_INFRA5(CLK_INFRA_FREE_DCM_133M, "infra_free_dcm_133m", "axi_sel", 3),
 	GATE_INFRA5(CLK_INFRA_FREE_DCM_66M, "infra_free_dcm_66m", "axi_sel", 4),

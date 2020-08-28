@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2beaabd_4c5ed50b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-08-28T14:38:16Z",
+      "side": 1,
+      "message": "Sorry for being late on this, LPC and core-scheduling upstream/downstream took over. Thanks for the work.\n\nDo you know if we do anything for gpufreq? We have similar solutions when I was at Android where the lock those for a brief period of time as well.",
+      "revId": "03a8ac96cdd6b600dbd04252b2e89ba36ce27d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

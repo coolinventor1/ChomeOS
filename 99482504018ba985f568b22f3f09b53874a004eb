@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78ad5e6d_1b841e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-28T11:42:33Z",
+      "side": 1,
+      "message": "The change itself looks fine, but I don\u0027t see what it could practically be fixing, especially for our platforms. I suspect it might save a bit of boot time on systems which have a lot non-platform (e.g. I2C, SPI) devices, but we only happen to have a few.",
+      "revId": "99482504018ba985f568b22f3f09b53874a004eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

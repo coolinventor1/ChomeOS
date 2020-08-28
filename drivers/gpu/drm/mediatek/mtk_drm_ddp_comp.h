@@ -104,7 +104,6 @@ struct mtk_ddp_comp_funcs {
 };
 
 struct mtk_ddp_comp {
-	int irq;
 	struct device *dev;
 	enum mtk_ddp_comp_id id;
 	const struct mtk_ddp_comp_funcs *funcs;

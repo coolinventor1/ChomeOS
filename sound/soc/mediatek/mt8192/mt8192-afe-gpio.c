@@ -47,6 +47,8 @@ enum mt8192_afe_gpio {
 	MT8192_AFE_GPIO_VOW_CLK_ON,
 	MT8192_AFE_GPIO_CLK_MOSI_OFF,
 	MT8192_AFE_GPIO_CLK_MOSI_ON,
+	MT8192_AFE_GPIO_TDM_OUT_OFF,
+	MT8192_AFE_GPIO_TDM_OUT_ON,
 	MT8192_AFE_GPIO_GPIO_NUM
 };
 
@@ -94,6 +96,10 @@ static struct audio_gpio_attr aud_gpios[MT8192_AFE_GPIO_GPIO_NUM] = {
 	[MT8192_AFE_GPIO_CLK_MOSI_OFF] = {"aud_clk_mosi_off",
 					       false, NULL},
 	[MT8192_AFE_GPIO_CLK_MOSI_ON] = {"aud_clk_mosi_on",
+					      false, NULL},
+	[MT8192_AFE_GPIO_TDM_OUT_OFF] = {"aud_tdm_out_off",
+					       false, NULL},
+	[MT8192_AFE_GPIO_TDM_OUT_ON] = {"aud_tdm_out_on",
 					      false, NULL},
 };
 
@@ -287,6 +293,12 @@ int mt8192_afe_gpio_request(struct device *dev, bool enable,
 			mt8192_afe_gpio_select(dev,
 					       MT8192_AFE_GPIO_VOW_DAT_OFF);
 		}
+		break;
+	case MT8192_DAI_TDM:
+		if (enable)
+			mt8192_afe_gpio_select(dev, MT8192_AFE_GPIO_TDM_OUT_ON);
+		else
+			mt8192_afe_gpio_select(dev, MT8192_AFE_GPIO_TDM_OUT_OFF);
 		break;
 	default:
 		mutex_unlock(&gpio_request_mutex);

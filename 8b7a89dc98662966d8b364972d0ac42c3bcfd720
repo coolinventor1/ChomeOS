@@ -52,6 +52,24 @@
       "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1e53dde_468f630f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-28T15:51:33Z",
+      "side": 1,
+      "message": "Backport 2 CL to fix bochs and hibmc.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2377536\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2377537",
+      "parentUuid": "b2a8c283_9c3476d7",
+      "revId": "8b7a89dc98662966d8b364972d0ac42c3bcfd720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

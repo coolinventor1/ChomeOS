@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "febe623b_12c74ebf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-08-29T08:07:47Z",
+      "side": 1,
+      "message": "The vdec in mt8192 has two HW unit(vdec and vdec_lt), they have independent hw_register/irq/clock/power-domain/different larb it connect with.\nwe don\u0027t expect merge the two hw_unit into one node.\n\n\nCould you help split this into two node? like this:\n\nvdec {\ninterrupts \u003d \u003cGIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0\u003e;\niommus \u003d \u003c\u0026iommu0 M4U_PORT_L4_VDEC_MC_EXT\u003e;\npower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC\u003e;\nmediatek, vdec_lt \u003d \u003c\u0026vdec_lt\u003e; /* Refer to vdec_lt */\n}\n\nvdec_lt {\ninterrupts \u003d \u003cGIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0\u003e;\niommus \u003d \u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT\u003e;\npower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC2\u003e;\n}\n\nFrom your description, the two HW unit should work together for a image(vdec_lt input is the output of vdec). the two HW unit work one by one...\n\n\"vdec_lt\" driver only control the vdec_lt\u0027s power and clocks. and all the vdec control flow you could put in the driver \"vdec\".\n\nis this ok for you?",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

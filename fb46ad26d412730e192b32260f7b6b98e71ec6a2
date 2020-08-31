@@ -87,6 +87,24 @@
       "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a1dae0c_c46657ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-08-31T20:59:29Z",
+      "side": 1,
+      "message": "Above issue is resolved with CL#2373929.\nAnd since we have another FROMLIST patch CL#2369491, we can abandon this.",
+      "parentUuid": "5cb87dd9_9c0df683",
+      "revId": "fb46ad26d412730e192b32260f7b6b98e71ec6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

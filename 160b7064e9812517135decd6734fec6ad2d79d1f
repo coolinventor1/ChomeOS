@@ -34,6 +34,24 @@
       "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9555c28d_503c6b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-08-31T06:36:52Z",
+      "side": 1,
+      "message": "\u003e Could you please help us point out what needs to be modified, we don’t understand the Seanbot\u0027s prompt? thx for your help.\n\u003e \n\u003e should we add \"BACKPORT\"?\n\u003e BACKPORT: FROMLIST: media: platform: Change the call functions of getting/enable/disable the jpeg\u0027s clock\n\nwe got it. plz ignore the previous note",
+      "parentUuid": "edcc584b_7d9ab6ff",
+      "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

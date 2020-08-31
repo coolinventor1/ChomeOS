@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e84ba1f_ac594233",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-31T09:49:59Z",
+      "side": 1,
+      "message": "Context conflict due to larb removal.\n\n\"node \u003d of_parse_phandle(jpeg-\u003edev-\u003eof_node, \"mediatek,larb\", 0);\"",
+      "revId": "a9456f852bf9dd9b5fa6ccd42e25829abb03ec11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1356,14 +1356,15 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 	dp_add_event(dp, EV_HPD_INIT_SETUP, 0, 100);
 }
 
-int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
-			struct drm_encoder *encoder)
+struct drm_connector *msm_dp_modeset_init(struct msm_dp *dp_display,
+					  struct drm_device *dev,
+					  struct drm_encoder *encoder)
 {
 	struct msm_drm_private *priv;
 	int ret;
 
 	if (WARN_ON(!encoder) || WARN_ON(!dp_display) || WARN_ON(!dev))
-		return -EINVAL;
+		return ERR_PTR(-EINVAL);
 
 	priv = dev->dev_private;
 	dp_display->drm_dev = dev;
@@ -1371,22 +1372,22 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 	ret = dp_display_request_irq(dp_display);
 	if (ret) {
 		DRM_ERROR("request_irq failed, ret=%d\n", ret);
-		return ret;
+		return ERR_PTR(ret);
 	}
 
 	dp_display->encoder = encoder;
 
 	dp_display->connector = dp_drm_connector_init(dp_display);
 	if (IS_ERR(dp_display->connector)) {
-		ret = PTR_ERR(dp_display->connector);
+		void *err = dp_display->connector;
 		DRM_DEV_ERROR(dev->dev,
-			"failed to create dp connector: %d\n", ret);
+			"failed to create dp connector: %d\n", PTR_ERR(err));
 		dp_display->connector = NULL;
-		return ret;
+		return err;
 	}
 
 	priv->connectors[priv->num_connectors++] = dp_display->connector;
-	return 0;
+	return dp_display->connector;
 }
 
 int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)

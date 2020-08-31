@@ -493,10 +493,10 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 					    struct dpu_kms *dpu_kms)
 {
 	struct drm_encoder *encoder = NULL;
-	int rc = 0;
+	struct drm_connector *connector;
 
 	if (!priv->dp)
-		return rc;
+		return 0;
 
 	encoder = dpu_encoder_init(dev, DRM_MODE_ENCODER_TMDS);
 	if (IS_ERR(encoder)) {
@@ -504,15 +504,16 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 		return PTR_ERR(encoder);
 	}
 
-	rc = msm_dp_modeset_init(priv->dp, dev, encoder);
-	if (rc) {
-		DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
+	connector = msm_dp_modeset_init(priv->dp, dev, encoder);
+	if (IS_ERR_OR_NULL(connector)) {
+		DPU_ERROR("modeset_init failed for DP, rc = %d\n",
+			  PTR_ERR(connector));
 		drm_encoder_cleanup(encoder);
-		return rc;
+		return connector ? PTR_ERR(connector) : -EINVAL;
 	}
 
 	priv->encoders[priv->num_encoders++] = encoder;
-	return rc;
+	return 0;
 }
 
 /**

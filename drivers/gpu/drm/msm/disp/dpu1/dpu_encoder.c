@@ -1188,7 +1188,9 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 					   struct drm_atomic_state *state)
 {
 	struct dpu_encoder_virt *dpu_enc = NULL;
+	struct drm_connector_state *conn_state;
 	struct drm_crtc_state *crtc_state;
+	struct drm_connector *connector;
 	struct drm_crtc *crtc;
 	int ret = 0, i;
 	struct msm_drm_private *priv;
@@ -1234,6 +1236,17 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 		}
 	}
 	dpu_enc->enabled = true;
+
+	if (!dpu_enc->hdcp)
+		goto out;
+
+	for_each_new_connector_in_state(state, connector, conn_state, i) {
+		if (conn_state->best_encoder != drm_enc ||
+		    conn_state->content_protection != DRM_MODE_CONTENT_PROTECTION_DESIRED)
+			continue;
+
+		dpu_hdcp_enable(dpu_enc->hdcp);
+	}
 
 out:
 	mutex_unlock(&dpu_enc->enc_lock);

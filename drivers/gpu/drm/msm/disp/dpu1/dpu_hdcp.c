@@ -18,6 +18,10 @@
 struct dpu_hdcp {
 };
 
+void dpu_hdcp_enable(struct dpu_hdcp *hdcp)
+{
+}
+
 struct dpu_hdcp *dpu_hdcp_init(struct drm_connector *connector)
 {
 	struct dpu_hdcp *dpu_hdcp;

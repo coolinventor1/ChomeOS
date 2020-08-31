@@ -15,6 +15,7 @@ struct dpu_hdcp;
 struct drm_connector;
 
 struct dpu_hdcp *dpu_hdcp_init(struct drm_connector *connector);
+void dpu_hdcp_enable(struct dpu_hdcp *hdcp);
 void dpu_hdcp_cleanup(struct dpu_hdcp *hdcp);
 
 #endif

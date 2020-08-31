@@ -87,6 +87,24 @@
       "revId": "910fe603ae1d6598adedf681615dab7068141693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab79c386_0198e0d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-31T06:08:28Z",
+      "side": 1,
+      "message": "Hi CK, does your coreboot have following patches?\n5495ed162e (HEAD) soc/mediatek/mt8192: clear mpucm working buffer\n9bee7adba9 soc/mediatek/mt8192: Reserved 44K SRAM for mcupm working buffer\n2010dc1b65 DO-NOT-SUBMIT: Asurada ToT - Coreboot\n\nI think cpufreq needs these patches",
+      "parentUuid": "baab6369_bc24d26c",
+      "revId": "910fe603ae1d6598adedf681615dab7068141693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

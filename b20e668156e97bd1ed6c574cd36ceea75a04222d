@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a9107ed_b2a34050",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-08-31T09:33:25Z",
+      "side": 0,
+      "message": "The diff from upstream is this line, but looks fine.",
+      "revId": "b20e668156e97bd1ed6c574cd36ceea75a04222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

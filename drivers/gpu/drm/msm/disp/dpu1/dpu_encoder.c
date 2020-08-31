@@ -458,6 +458,8 @@ static void dpu_encoder_destroy(struct drm_encoder *drm_enc)
 	dpu_enc = to_dpu_encoder_virt(drm_enc);
 	DPU_DEBUG_ENC(dpu_enc, "\n");
 
+	dpu_hdcp_cleanup(dpu_enc->hdcp);
+
 	mutex_lock(&dpu_enc->enc_lock);
 
 	for (i = 0; i < dpu_enc->num_phys_encs; i++) {

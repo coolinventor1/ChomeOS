@@ -70,6 +70,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6220c0c1_21cd1029",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-31T21:38:17Z",
+      "side": 1,
+      "message": "Right, from the userspace it should look like a single device. As for DT, there is some flexibility for the implementation. There can be either a primary video decoder node with two sub-nodes or just two separate nodes. Both cases can be handled by the kernel component framework. My personal choice is just two separate nodes, because it doesn\u0027t require representing the artificial container device. But both approaches are quite common.",
+      "parentUuid": "77420658_94cef979",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

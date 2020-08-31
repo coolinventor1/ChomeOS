@@ -52,6 +52,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77420658_94cef979",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-08-31T04:13:49Z",
+      "side": 1,
+      "message": "In this case it looks like Lat and Core could be defined as sub-nodes of the decoder node, since it would not make sense for user-space to use one without the other. But let\u0027s hear what Tomasz thinks.",
+      "parentUuid": "454f43be_92154847",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

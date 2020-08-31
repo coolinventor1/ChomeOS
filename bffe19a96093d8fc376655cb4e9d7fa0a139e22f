@@ -34,6 +34,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454f43be_92154847",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-08-31T01:41:06Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nFor mt8192, vdec need two hardware to decode one picture, lat and core. Lat get input buffer and temp buffer, the decode result will be put in temp buffer. Core get lat`s temp buffer and output buffer, the decode result will be put int output buffer(capture queue). Core need lat`s result to decode.",
+      "parentUuid": "5811ea05_510f1d32",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

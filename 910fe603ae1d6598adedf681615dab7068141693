@@ -16,6 +16,23 @@
       "revId": "910fe603ae1d6598adedf681615dab7068141693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580b3411_8e091b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-31T01:58:40Z",
+      "side": 1,
+      "message": "CK: Can you please help pull in all the cpufreq-related patches mentionned here: http://issuetracker.google.com/issues/160296339#comment8 ?\n\nThanks!",
+      "revId": "910fe603ae1d6598adedf681615dab7068141693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

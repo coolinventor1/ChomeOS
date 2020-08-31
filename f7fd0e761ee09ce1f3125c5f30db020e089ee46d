@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04894937_b528a13f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 141
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-31T02:32:18Z",
+      "side": 1,
+      "message": "Update CL:2173847 (WIP: arm64: dts: mt8192: Add SD card/msdc1)",
+      "revId": "f7fd0e761ee09ce1f3125c5f30db020e089ee46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

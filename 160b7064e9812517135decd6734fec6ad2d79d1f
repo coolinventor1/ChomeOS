@@ -52,6 +52,24 @@
       "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15988149_e6a68ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-08-31T08:22:43Z",
+      "side": 1,
+      "message": "Hi,Nicolas, \n\n\nabout Seanbot\u0027s comments we have already fix this comments, \n  --- a/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h\n  +++ b/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h\n  + - * @job_timeout_work:\tIRQ timeout structure\n  + +*  @job_timeout_work:\tIRQ timeout structur\n\n\nbut we have no idea what we should do about the below comment,\ncould you kindly help us point it out for?\n  --- a/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c\n  +++ b/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c\n  + +\tint ret;\n  + +\n  - +\tint ret;\n  + +\tint ret;\n  + +\n\n\n\nThank you for your patient assistance",
+      "parentUuid": "9555c28d_503c6b1e",
+      "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

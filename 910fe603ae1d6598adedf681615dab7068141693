@@ -105,6 +105,24 @@
       "revId": "910fe603ae1d6598adedf681615dab7068141693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49c0e16e_c7ded260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-08-31T06:31:49Z",
+      "side": 1,
+      "message": "This my coreboot tree:\n\n0a203ad54b (HEAD) DO-NOT-SUBMIT: Asurada ToT - Coreboot\n838b204b26 soc/mediatek/mt8192: Reserved 44K SRAM for mcupm working buffer\n\nI think \"soc/mediatek/mt8192: clear mpucm working buffer\" is not necessary.",
+      "parentUuid": "ab79c386_0198e0d5",
+      "revId": "910fe603ae1d6598adedf681615dab7068141693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

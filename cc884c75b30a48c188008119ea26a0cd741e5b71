@@ -50,6 +50,24 @@
       "revId": "cc884c75b30a48c188008119ea26a0cd741e5b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "978d2e4e_dc8fd345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-31T04:22:36Z",
+      "side": 1,
+      "message": "Sure, but please fix this one first: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2362221",
+      "parentUuid": "73c70a36_8f792f20",
+      "revId": "cc884c75b30a48c188008119ea26a0cd741e5b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

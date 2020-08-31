@@ -33,6 +33,23 @@
       "revId": "cc884c75b30a48c188008119ea26a0cd741e5b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c70a36_8f792f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-08-31T03:34:32Z",
+      "side": 1,
+      "message": "hi, sirs can we merge those patchs into chromeos-4.19?",
+      "revId": "cc884c75b30a48c188008119ea26a0cd741e5b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

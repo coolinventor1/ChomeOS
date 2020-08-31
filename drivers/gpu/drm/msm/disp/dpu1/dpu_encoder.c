@@ -1187,10 +1187,10 @@ out:
 static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 					   struct drm_atomic_state *state)
 {
-	struct drm_device *dev = drm_enc->dev;
 	struct dpu_encoder_virt *dpu_enc = NULL;
+	struct drm_crtc_state *crtc_state;
 	struct drm_crtc *crtc;
-	int ret = 0;
+	int ret = 0, i;
 	struct msm_drm_private *priv;
 	struct drm_display_mode *cur_mode = NULL;
 
@@ -1200,11 +1200,9 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 	}
 	dpu_enc = to_dpu_encoder_virt(drm_enc);
 
-	drm_for_each_crtc(crtc, dev) {
-		if (!(crtc->state->encoder_mask & drm_encoder_mask(drm_enc)))
-			continue;
-
-		trace_dpu_kms_enc_enable(DRMID(crtc));
+	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
+		 if (!(crtc_state->encoder_mask & drm_encoder_mask(drm_enc)))
+			trace_dpu_kms_enc_enable(DRMID(crtc));
 	}
 
 	mutex_lock(&dpu_enc->enc_lock);

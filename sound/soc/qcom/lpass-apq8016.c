@@ -287,6 +287,7 @@ static struct lpass_variant apq8016_data = {
 	.exit			= apq8016_lpass_exit,
 	.alloc_dma_channel	= apq8016_lpass_alloc_dma_channel,
 	.free_dma_channel	= apq8016_lpass_free_dma_channel,
+	.id			= I2S_INTERFACE,
 };
 
 static const struct of_device_id apq8016_lpass_cpu_device_id[] = {

@@ -159,6 +159,7 @@ static struct lpass_variant ipq806x_data = {
 	.exit			= ipq806x_lpass_exit,
 	.alloc_dma_channel	= ipq806x_lpass_alloc_dma_channel,
 	.free_dma_channel	= ipq806x_lpass_free_dma_channel,
+	.id			= I2S_INTERFACE,
 };
 
 static const struct of_device_id ipq806x_lpass_cpu_device_id[] = {

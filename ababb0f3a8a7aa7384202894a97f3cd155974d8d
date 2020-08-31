@@ -50,6 +50,24 @@
       "revId": "ababb0f3a8a7aa7384202894a97f3cd155974d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8573aeb_305c112c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-31T20:17:17Z",
+      "side": 1,
+      "message": "I think the real problem is that this test builds the kernel using gcc, not clang.\nOur antique version of gcc won\u0027t be supported much longer and should be avoided for all but the oldest kernel branches.",
+      "parentUuid": "2109669b_dd65e52f",
+      "revId": "ababb0f3a8a7aa7384202894a97f3cd155974d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

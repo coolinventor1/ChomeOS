@@ -70,6 +70,24 @@
       "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4629ece_f43c9590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-31T10:33:34Z",
+      "side": 1,
+      "message": "The list of changes is informational for FROMLIST/BACKPORT patches to prevent accidental merge errors. If the difference is expected, the CL is okay to be merged with the BACKPORT: prefix.",
+      "parentUuid": "15988149_e6a68ff3",
+      "revId": "160b7064e9812517135decd6734fec6ad2d79d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

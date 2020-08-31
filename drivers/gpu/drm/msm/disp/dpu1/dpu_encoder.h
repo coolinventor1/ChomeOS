@@ -18,6 +18,8 @@
 
 #define IDLE_TIMEOUT	(66 - 16/2)
 
+struct dpu_hdcp;
+
 /**
  * Encoder functions and data types
  * @intfs:	Interfaces this encoder is using, INTF_MODE_NONE if unused
@@ -131,6 +133,13 @@ void dpu_encoder_virt_runtime_resume(struct drm_encoder *encoder);
 struct drm_encoder *dpu_encoder_init(
 		struct drm_device *dev,
 		int drm_enc_mode);
+
+/**
+ * dpu_encoder_set_hdcp - Sets the hdcp shim on the encoder for later use
+ * @encoder: Pointer to drm encoder object
+ * @hdcp: Pointer to the hdcp structure
+ */
+void dpu_encoder_set_hdcp(struct drm_encoder *encoder, struct dpu_hdcp *hdcp);
 
 /**
  * dpu_encoder_setup - setup dpu_encoder for the display probed

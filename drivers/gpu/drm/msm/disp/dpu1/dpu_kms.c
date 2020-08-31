@@ -522,6 +522,8 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 		goto err;
 	}
 
+	dpu_encoder_set_hdcp(encoder, hdcp);
+
 	priv->encoders[priv->num_encoders++] = encoder;
 	return 0;
 

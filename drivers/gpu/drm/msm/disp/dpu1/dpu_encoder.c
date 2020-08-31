@@ -16,6 +16,7 @@
 
 #include "msm_drv.h"
 #include "dpu_kms.h"
+#include "dpu_hdcp.h"
 #include "dpu_hwio.h"
 #include "dpu_hw_catalog.h"
 #include "dpu_hw_intf.h"
@@ -204,6 +205,8 @@ struct dpu_encoder_virt {
 	struct msm_display_topology topology;
 
 	u32 idle_timeout;
+
+	struct dpu_hdcp *hdcp;
 };
 
 #define to_dpu_encoder_virt(x) container_of(x, struct dpu_encoder_virt, base)
@@ -2260,6 +2263,13 @@ struct drm_encoder *dpu_encoder_init(struct drm_device *dev,
 	mutex_init(&dpu_enc->rc_lock);
 
 	return &dpu_enc->base;
+}
+
+void dpu_encoder_set_hdcp(struct drm_encoder *encoder, struct dpu_hdcp *hdcp)
+{
+	struct dpu_encoder_virt *dpu_enc = to_dpu_encoder_virt(encoder);
+
+	dpu_enc->hdcp = hdcp;
 }
 
 int dpu_encoder_wait_for_event(struct drm_encoder *drm_enc,

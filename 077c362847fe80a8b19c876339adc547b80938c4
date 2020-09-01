@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "676afd1b_160523b7",
+        "filename": "drivers/thunderbolt/tb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-01T22:51:37Z",
+      "side": 1,
+      "message": "Great. Will wait for additional data, but please feel free to abandon this.",
+      "parentUuid": "762fad60_b166f1b6",
+      "range": {
+        "startLine": 538,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 32
+      },
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fe57a5d_a238b5e6",
         "filename": "drivers/thunderbolt/tb.c",
         "patchSetId": 1

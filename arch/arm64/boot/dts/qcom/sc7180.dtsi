@@ -697,8 +697,8 @@
 				 <&lpasscc LPASS_AUDIO_CORE_LPAIF_PRI_IBIT_CLK>,
 				 <&lpasscc LPASS_AUDIO_CORE_LPAIF_SEC_IBIT_CLK>;
 
-			clock-names = "noc", "audio-core", "mclk0", "sysnoc_mport",
-				      "pri_ibit", "sec_ibit";
+			clock-names = "pcnoc-sway-clk", "audio-core", "mclk0", "pcnoc-mport-clk",
+				      "mi2s-bit-clk0", "mi2s-bit-clk1";
 
 			#sound-dai-cells = <1>;
 
@@ -721,7 +721,7 @@
 				 <&lpasscc LPASS_AUDIO_CORE_CORE_CLK>,
 				 <&lpasscc LPASS_AUDIO_CORE_SYSNOC_MPORT_CORE_CLK>;
 
-			clock-names = "noc", "audio-core", "sysnoc_mport";
+			clock-names = "pcnoc-sway-clk", "audio-core", "pcnoc-mport-clk";
 
 			#sound-dai-cells = <0>;
 

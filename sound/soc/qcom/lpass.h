@@ -252,6 +252,6 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev);
 int asoc_qcom_lpass_cpu_dai_probe(struct snd_soc_dai *dai);
 extern const struct snd_soc_dai_ops asoc_qcom_lpass_cpu_dai_ops;
 extern const struct snd_soc_dai_ops asoc_qcom_lpass_hdmi_dai_ops;
-struct regmap_config lpass_hdmi_regmap_config;
+extern struct regmap_config lpass_hdmi_regmap_config;
 extern int lpass_hdmi_init_bitfields(struct device *dev, struct regmap *map);
 #endif /* __LPASS_H__ */

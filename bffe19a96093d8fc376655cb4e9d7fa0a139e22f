@@ -124,6 +124,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacd1741_7177ec7f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-01T17:05:02Z",
+      "side": 1,
+      "message": "Note that the vcodec@ node doesn\u0027t add any information. The two nodes for the real devices are the only thing the kernel needs.",
+      "parentUuid": "857ba5e2_b1ff693e",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

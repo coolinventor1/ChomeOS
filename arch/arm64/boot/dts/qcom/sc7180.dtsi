@@ -679,7 +679,7 @@
 		};
 
 		lpass_cpu: lpass {
-			compatible = "qcom,lpass-cpu-sc7180";
+			compatible = "qcom,sc7180-lpass-cpu";
 
 			reg = <0 0x62F00000 0 0x29000>;
 			reg-names = "lpass-lpaif";
@@ -706,7 +706,7 @@
 			interrupt-names = "lpass-irq-lpaif";
 		};
 		lpass_hdmi: lpassh {
-			compatible = "qcom,lpass-hdmi-sc7180";
+			compatible = "qcom,sc7180-lpass-hdmi";
 
 			reg = <0 0x62d87000 0 0x68000>;
 			reg-names = "lpass-hdmiif";

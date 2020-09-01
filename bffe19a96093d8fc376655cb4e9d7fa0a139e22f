@@ -106,6 +106,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857ba5e2_b1ff693e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-01T05:32:14Z",
+      "side": 1,
+      "message": "In that case I think we can have two nodes (one for Lat, one for Core) that define one iommu entry each, and which the actual vcodec node will refer to. If we specify that the mediatek,mt8192-vcodec-dec node requires these extra references, then things should be clear on the DT side.\n\nSomething like:\n\nvcodec_lat: vcodec-lat@XXXX {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_core: vcodec-core@YYYY {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_dec: vcodec@16000000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    ...\n    mediatek,lat \u003d \u003c\u0026vcodec_lat\u003e;\n    mediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n    ...\n};",
+      "parentUuid": "2a4a5c39_4fa989ac",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

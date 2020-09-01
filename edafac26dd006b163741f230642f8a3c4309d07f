@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "384e4fc4_71e8e927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-01T15:15:30Z",
+      "side": 1,
+      "message": "Looking good",
+      "revId": "edafac26dd006b163741f230642f8a3c4309d07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee8eca4_e9ea7930",
+        "filename": "drivers/input/mouse/psmouse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-01T15:15:30Z",
+      "side": 1,
+      "message": "Can you make the psmouse-base changes into their own CL. Then squash the trackpoint changes.",
+      "revId": "edafac26dd006b163741f230642f8a3c4309d07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e5e65c_a20bec26",
+        "filename": "drivers/input/mouse/trackpoint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-01T15:15:30Z",
+      "side": 1,
+      "message": "If this part of the Trackpoint spec? I didn\u0027t see it in the \"TrackPoint System Version 4.0\nEngineering Specification\". If it\u0027s ELAN specific can you name it TP_ELAN_POWER_UP.",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "edafac26dd006b163741f230642f8a3c4309d07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c58fa7_55a19851",
+        "filename": "drivers/input/mouse/trackpoint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-01T15:15:30Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 23
+      },
+      "revId": "edafac26dd006b163741f230642f8a3c4309d07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

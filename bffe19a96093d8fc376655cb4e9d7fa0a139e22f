@@ -88,6 +88,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a4a5c39_4fa989ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-01T01:15:08Z",
+      "side": 1,
+      "message": "If using sub-nodes, it\u0027s not the standard platform device, then iommu can not get its iommu information(iommu use bus_set_iommu to get this).",
+      "parentUuid": "6220c0c1_21cd1029",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

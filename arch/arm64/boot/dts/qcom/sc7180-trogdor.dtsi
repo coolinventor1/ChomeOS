@@ -269,9 +269,9 @@
 				sound-dai = <&max98357a>;
 			};
 		};
-		dai-link-2 {
+		dai-link@2 {
 			link-name = "MultiMedia2";
-			unidirectional = <0>;
+			reg = <2>;
 			cpu {
 				sound-dai = <&lpass_hdmi 0>;
 			};

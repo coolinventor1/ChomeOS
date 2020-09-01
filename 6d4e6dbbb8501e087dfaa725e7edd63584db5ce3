@@ -34,6 +34,24 @@
       "revId": "6d4e6dbbb8501e087dfaa725e7edd63584db5ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaf0b611_8bf1cd1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2020-09-01T18:24:50Z",
+      "side": 1,
+      "message": "This is now in tip/tip.git core/build: https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/commit/?id\u003deff8728fe69880d3f7983bec3fb6cea4c306261f\n\nSo this patch could be FROMGIT: in the subject line rather than FROMLIST:. Also, (am from ...) could be replaced with (cherry picked from commit \teff8728fe69880d3f7983bec3fb6cea4c306261f git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git core/build)",
+      "parentUuid": "d1522fbc_afb3f4f9",
+      "revId": "6d4e6dbbb8501e087dfaa725e7edd63584db5ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

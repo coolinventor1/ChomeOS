@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4592766e_fa2025dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2020-09-01T10:47:51Z",
+      "side": 1,
+      "message": "Hi Sathya, Dhara,\n  Still no luck on echo ref, per mail discussion, could you take a look the codes if anything is missing? Thanks.",
+      "revId": "b912d8ed866a9596ffa003c702232d49b1af5317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

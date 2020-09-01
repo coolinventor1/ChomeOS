@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3682396_d0041a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-01T20:27:22Z",
+      "side": 1,
+      "message": "Can we apply this independently of this series (as a FROMLIST patch)?\n\nWe can do the revert+reapply when everything lands upstream.",
+      "revId": "e2e52f69d6cc3a3d3d17f7e5502eebcc46a8b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

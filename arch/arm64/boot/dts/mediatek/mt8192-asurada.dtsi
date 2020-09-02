@@ -1319,3 +1319,7 @@
 &afe {
 	i2s9-share = "I2S8";
 };
+
+&ddr_emi {
+	status = "disabled";
+};

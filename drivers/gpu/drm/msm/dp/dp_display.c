@@ -3,6 +3,7 @@
  * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
+#include "acpi/acpixf.h"
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
@@ -25,6 +26,7 @@
 #include "dp_display.h"
 #include "dp_drm.h"
 #include "dp_audio.h"
+#include "dp_hdcp.h"
 
 static struct msm_dp *g_dp_display;
 #define HPD_STRING_SIZE 30
@@ -96,6 +98,7 @@ struct dp_display_private {
 	struct dp_panel   *panel;
 	struct dp_ctrl    *ctrl;
 	struct dp_debug   *debug;
+	struct dp_hdcp	  *hdcp;
 
 	struct dp_usbpd_cb usbpd_cb;
 	struct dp_display_mode dp_mode;
@@ -812,9 +815,19 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 		dp->audio = NULL;
 		goto error_audio;
 	}
+ 
+	dp->hdcp = dp_hdcp_get(dp->parser, dp->aux);
+	if (IS_ERR(dp->hdcp)) {
+		rc = PTR_ERR(dp->hdcp);
+		DRM_ERROR("failed to initialize hdcp, rc = %d\n", rc);
+		dp->hdcp = NULL;
+		goto error_hdcp;
+	}
 
 	return rc;
 
+error_hdcp:
+	dp_audio_put(dp->audio);
 error_audio:
 	dp_ctrl_put(dp->ctrl);
 error_ctrl:
@@ -925,6 +938,24 @@ int dp_display_set_plugged_cb(struct msm_dp *dp_display,
 	dp_display_handle_plugged_change(dp_display, plugged);
 
 	return 0;
+}
+
+int dp_display_hdcp_enable(struct msm_dp *dp)
+{
+	struct dp_display_private *dp_display;
+
+	dp_display = container_of(dp, struct dp_display_private, dp_display);
+
+	return dp_hdcp_enable(dp_display->hdcp);
+}
+
+int dp_display_hdcp_disable(struct msm_dp *dp)
+{
+	struct dp_display_private *dp_display;
+
+	dp_display = container_of(dp, struct dp_display_private, dp_display);
+
+	return dp_hdcp_disable(dp_display->hdcp);
 }
 
 int dp_display_validate_mode(struct msm_dp *dp, u32 mode_pclk_khz)
@@ -1360,11 +1391,15 @@ struct drm_connector *msm_dp_modeset_init(struct msm_dp *dp_display,
 					  struct drm_device *dev,
 					  struct drm_encoder *encoder)
 {
+	struct dp_display_private *dp_display_priv;
 	struct msm_drm_private *priv;
 	int ret;
 
 	if (WARN_ON(!encoder) || WARN_ON(!dp_display) || WARN_ON(!dev))
 		return ERR_PTR(-EINVAL);
+
+	dp_display_priv = container_of(dp_display, struct dp_display_private,
+				       dp_display);
 
 	priv = dev->dev_private;
 	dp_display->drm_dev = dev;
@@ -1386,11 +1421,18 @@ struct drm_connector *msm_dp_modeset_init(struct msm_dp *dp_display,
 		return err;
 	}
 
+	ret = dp_hdcp_attach(dp_display_priv->hdcp, dp_display->connector);
+	if (ret) {
+		DRM_ERROR("Failed to attach hdcp, ret=%d\n", ret);
+		return ERR_PTR(ret);
+	}
+
 	priv->connectors[priv->num_connectors++] = dp_display->connector;
 	return dp_display->connector;
 }
 
-int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
+int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder,
+			  struct drm_atomic_state *atomic_state)
 {
 	int rc = 0;
 	struct dp_display_private *dp_display;
@@ -1458,7 +1500,8 @@ int msm_dp_display_pre_disable(struct msm_dp *dp, struct drm_encoder *encoder)
 	return 0;
 }
 
-int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder)
+int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder,
+			  struct drm_atomic_state *atomic_state)
 {
 	int rc = 0;
 	u32 state;

@@ -12,6 +12,13 @@
 #include "msm_drv.h"
 #include "msm_kms.h"
 #include "dp_drm.h"
+#include "dp_hdcp.h"
+
+struct dp_connector_state {
+	struct drm_connector_state base;
+	bool hdcp_transition;
+};
+#define to_dp_connector_state(x) container_of(x, struct dp_connector_state, base)
 
 struct dp_connector {
 	struct drm_connector base;
@@ -120,8 +127,30 @@ static int dp_connector_atomic_check(struct drm_connector *connector,
 				     struct drm_atomic_state *state)
 
 {
-	drm_hdcp_atomic_check(connector, state);
+	struct drm_connector_state *conn_state;
+	struct dp_connector_state *dp_state;
+
+	conn_state = drm_atomic_get_new_connector_state(state, connector);
+	dp_state = to_dp_connector_state(conn_state);
+
+	dp_state->hdcp_transition = drm_hdcp_atomic_check(connector, state);
+
 	return 0;
+}
+
+static struct drm_connector_state *
+dp_connector_atomic_duplicate_state(struct drm_connector *connector)
+{
+	struct dp_connector_state *state;
+
+	state = kzalloc(sizeof(*state), GFP_KERNEL);
+	if (!state)
+		return NULL;
+
+	state->hdcp_transition = false;
+
+	__drm_atomic_helper_connector_duplicate_state(connector, &state->base);
+	return &state->base;
 }
 
 static const struct drm_connector_funcs dp_connector_funcs = {
@@ -129,7 +158,7 @@ static const struct drm_connector_funcs dp_connector_funcs = {
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.destroy = drm_connector_cleanup,
 	.reset = drm_atomic_helper_connector_reset,
-	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
+	.atomic_duplicate_state = dp_connector_atomic_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
 
@@ -138,6 +167,33 @@ static const struct drm_connector_helper_funcs dp_connector_helper_funcs = {
 	.mode_valid = dp_connector_mode_valid,
 	.atomic_check = dp_connector_atomic_check,
 };
+
+bool dp_drm_is_connector_msm_dp(struct drm_connector *connector)
+{
+	return connector->funcs == &dp_connector_funcs;
+}
+
+void dp_drm_atomic_commit(struct drm_connector *connector,
+			  struct drm_connector_state *conn_state)
+{
+	struct dp_connector_state *dp_state;
+	struct msm_dp *dp_disp;
+
+	dp_state = to_dp_connector_state(conn_state);
+
+	DRM_ERROR("sphdcp: connector commit\n");
+	if (!dp_state->hdcp_transition)
+		return;
+
+	dp_disp = to_dp_connector(connector)->dp_display;
+
+	drm_err(connector->dev, "sphdcp: cp=%d\n", conn_state->content_protection);
+	if (conn_state->crtc &&
+	    conn_state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED)
+		dp_display_hdcp_enable(dp_disp);
+	else
+		dp_display_hdcp_disable(dp_disp);
+}
 
 /* connector initialization */
 struct drm_connector *dp_drm_connector_init(struct msm_dp *dp_display)

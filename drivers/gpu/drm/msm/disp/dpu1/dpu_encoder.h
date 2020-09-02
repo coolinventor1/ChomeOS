@@ -135,13 +135,6 @@ struct drm_encoder *dpu_encoder_init(
 		int drm_enc_mode);
 
 /**
- * dpu_encoder_set_hdcp - Sets the hdcp shim on the encoder for later use
- * @encoder: Pointer to drm encoder object
- * @hdcp: Pointer to the hdcp structure
- */
-void dpu_encoder_set_hdcp(struct drm_encoder *encoder, struct dpu_hdcp *hdcp);
-
-/**
  * dpu_encoder_setup - setup dpu_encoder for the display probed
  * @dev:		Pointer to drm device structure
  * @enc:		Pointer to the drm_encoder

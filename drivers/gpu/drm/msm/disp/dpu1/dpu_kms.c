@@ -23,7 +23,6 @@
 #include "dpu_crtc.h"
 #include "dpu_encoder.h"
 #include "dpu_formats.h"
-#include "dpu_hdcp.h"
 #include "dpu_hw_vbif.h"
 #include "dpu_kms.h"
 #include "dpu_plane.h"
@@ -473,7 +472,6 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 {
 	struct drm_encoder *encoder = NULL;
 	struct drm_connector *connector;
-	struct dpu_hdcp *hdcp;
 	int ret;
 
 	if (!priv->dp)
@@ -492,15 +490,6 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 		ret = connector ? PTR_ERR(connector) : -EINVAL;
 		goto err;
 	}
-
-	hdcp = dpu_hdcp_init(connector);
-	if (IS_ERR(hdcp)) {
-		ret = PTR_ERR(hdcp);
-		DPU_ERROR("Failed to initialize hdcp, ret=%d\n", ret);
-		goto err;
-	}
-
-	dpu_encoder_set_hdcp(encoder, hdcp);
 
 	priv->encoders[priv->num_encoders++] = encoder;
 	return 0;

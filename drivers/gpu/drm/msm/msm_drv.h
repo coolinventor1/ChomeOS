@@ -341,8 +341,10 @@ void __exit msm_dp_unregister(void);
 struct drm_connector *msm_dp_modeset_init(struct msm_dp *dp_display,
 					  struct drm_device *dev,
 					  struct drm_encoder *encoder);
-int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder);
-int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder);
+int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder,
+			  struct drm_atomic_state *state);
+int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder,
+			  struct drm_atomic_state *state);
 int msm_dp_display_pre_disable(struct msm_dp *dp, struct drm_encoder *encoder);
 void msm_dp_display_mode_set(struct msm_dp *dp, struct drm_encoder *encoder,
 				struct drm_display_mode *mode,
@@ -364,12 +366,14 @@ static inline int msm_dp_modeset_init(struct msm_dp *dp_display,
 	return -EINVAL;
 }
 static inline int msm_dp_display_enable(struct msm_dp *dp,
-					struct drm_encoder *encoder)
+					struct drm_encoder *encoder,
+					struct drm_atomic_state *state)
 {
 	return -EINVAL;
 }
 static inline int msm_dp_display_disable(struct msm_dp *dp,
-					struct drm_encoder *encoder)
+					struct drm_encoder *encoder,
+					struct drm_atomic_state *state)
 {
 	return -EINVAL;
 }

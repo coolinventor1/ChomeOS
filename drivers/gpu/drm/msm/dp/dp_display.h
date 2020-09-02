@@ -9,11 +9,14 @@
 #include "dp_panel.h"
 #include <sound/hdmi-codec.h>
 
+struct dp_hdcp;
+
 struct msm_dp {
 	struct drm_device *drm_dev;
 	struct device *codec_dev;
 	struct drm_connector *connector;
 	struct drm_encoder *encoder;
+	struct dp_hdcp *hdcp;
 	bool is_connected;
 	bool audio_enabled;
 	bool power_on;
@@ -28,6 +31,8 @@ struct msm_dp {
 
 int dp_display_set_plugged_cb(struct msm_dp *dp_display,
 		hdmi_codec_plugged_cb fn, struct device *codec_dev);
+int dp_display_hdcp_enable(struct msm_dp *dp_display);
+int dp_display_hdcp_disable(struct msm_dp *dp_display);
 int dp_display_validate_mode(struct msm_dp *dp_display, u32 mode_pclk_khz);
 int dp_display_get_modes(struct msm_dp *dp_display,
 		struct dp_display_mode *dp_mode);

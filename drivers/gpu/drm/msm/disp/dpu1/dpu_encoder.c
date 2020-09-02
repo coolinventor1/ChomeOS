@@ -16,7 +16,6 @@
 
 #include "msm_drv.h"
 #include "dpu_kms.h"
-#include "dpu_hdcp.h"
 #include "dpu_hwio.h"
 #include "dpu_hw_catalog.h"
 #include "dpu_hw_intf.h"
@@ -205,8 +204,6 @@ struct dpu_encoder_virt {
 	struct msm_display_topology topology;
 
 	u32 idle_timeout;
-
-	struct dpu_hdcp *hdcp;
 };
 
 #define to_dpu_encoder_virt(x) container_of(x, struct dpu_encoder_virt, base)
@@ -460,8 +457,6 @@ static void dpu_encoder_destroy(struct drm_encoder *drm_enc)
 
 	dpu_enc = to_dpu_encoder_virt(drm_enc);
 	DPU_DEBUG_ENC(dpu_enc, "\n");
-
-	dpu_hdcp_cleanup(dpu_enc->hdcp);
 
 	mutex_lock(&dpu_enc->enc_lock);
 
@@ -1188,9 +1183,7 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 					   struct drm_atomic_state *state)
 {
 	struct dpu_encoder_virt *dpu_enc = NULL;
-	struct drm_connector_state *conn_state;
 	struct drm_crtc_state *crtc_state;
-	struct drm_connector *connector;
 	struct drm_crtc *crtc;
 	int ret = 0, i;
 	struct msm_drm_private *priv;
@@ -1228,7 +1221,7 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 
 	if (drm_enc->encoder_type == DRM_MODE_ENCODER_TMDS && priv->dp) {
 		ret = msm_dp_display_enable(priv->dp,
-						drm_enc);
+						drm_enc, state);
 		if (ret) {
 			DPU_ERROR_ENC(dpu_enc, "dp display enable failed: %d\n",
 				ret);
@@ -1237,16 +1230,6 @@ static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
 	}
 	dpu_enc->enabled = true;
 
-	if (!dpu_enc->hdcp)
-		goto out;
-
-	for_each_new_connector_in_state(state, connector, conn_state, i) {
-		if (conn_state->best_encoder != drm_enc ||
-		    conn_state->content_protection != DRM_MODE_CONTENT_PROTECTION_DESIRED)
-			continue;
-
-		dpu_hdcp_enable(dpu_enc->hdcp);
-	}
 
 out:
 	mutex_unlock(&dpu_enc->enc_lock);
@@ -1304,7 +1287,7 @@ static void dpu_encoder_virt_atomic_disable(struct drm_encoder *drm_enc,
 	DPU_DEBUG_ENC(dpu_enc, "encoder disabled\n");
 
 	if (drm_enc->encoder_type == DRM_MODE_ENCODER_TMDS && priv->dp) {
-		if (msm_dp_display_disable(priv->dp, drm_enc))
+		if (msm_dp_display_disable(priv->dp, drm_enc, state))
 			DPU_ERROR_ENC(dpu_enc, "dp display disable failed\n");
 	}
 
@@ -2270,13 +2253,6 @@ struct drm_encoder *dpu_encoder_init(struct drm_device *dev,
 	mutex_init(&dpu_enc->rc_lock);
 
 	return &dpu_enc->base;
-}
-
-void dpu_encoder_set_hdcp(struct drm_encoder *encoder, struct dpu_hdcp *hdcp)
-{
-	struct dpu_encoder_virt *dpu_enc = to_dpu_encoder_virt(encoder);
-
-	dpu_enc->hdcp = hdcp;
 }
 
 int dpu_encoder_wait_for_event(struct drm_encoder *drm_enc,

@@ -1262,6 +1262,7 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl,
 	ret = dp_ctrl_link_train_2(ctrl, cr, training_step);
 	if (ret) {
 		DRM_ERROR("link training #2 failed. ret=%d\n", ret);
+		dump_stack();
 		goto end;
 	}
 
@@ -1608,20 +1609,24 @@ void dp_ctrl_handle_sink_request(struct dp_ctrl *dp_ctrl)
 
 	if (sink_request & DP_TEST_LINK_PHY_TEST_PATTERN) {
 		DRM_DEBUG_DP("PHY_TEST_PATTERN request\n");
+		DRM_ERROR("PHY_TEST_PATTERN request\n");
 		if (dp_ctrl_process_phy_test_request(ctrl)) {
 			DRM_ERROR("process phy_test_req failed\n");
 			return;
 		}
 	}
-
+#if 0
 	if (sink_request & DP_LINK_STATUS_UPDATED) {
+		DRM_ERROR("LINK STATUS_UPDATED\n");
 		if (dp_ctrl_link_maintenance(ctrl)) {
 			DRM_ERROR("LM failed: TEST_LINK_TRAINING\n");
 			return;
 		}
 	}
+#endif
 
 	if (sink_request & DP_TEST_LINK_TRAINING) {
+		DRM_ERROR("LINK TRAINING REQ\n");
 		dp_link_send_test_response(ctrl->link);
 		dp_ctrl_link_idle_reset(ctrl);
 		if (dp_ctrl_link_maintenance(ctrl)) {

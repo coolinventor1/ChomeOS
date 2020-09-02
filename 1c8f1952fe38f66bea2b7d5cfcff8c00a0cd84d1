@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "737db916_97d727af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442981
+      },
+      "writtenOn": "2020-09-02T10:14:19Z",
+      "side": 1,
+      "message": "This patch set changes the author to me and remove B company information.",
+      "revId": "1c8f1952fe38f66bea2b7d5cfcff8c00a0cd84d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

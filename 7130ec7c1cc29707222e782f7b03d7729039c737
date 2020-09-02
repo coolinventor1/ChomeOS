@@ -22,6 +22,53 @@
       "revId": "7130ec7c1cc29707222e782f7b03d7729039c737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f394f07_c6e0b984",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-02T13:12:46Z",
+      "side": 1,
+      "message": "Okay, actually not, it has landed upstream. I was confused by Seanbot giving wsa\u0027s tree as an upstream link...",
+      "parentUuid": "c4116948_c815a24f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "7130ec7c1cc29707222e782f7b03d7729039c737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e82e8d7_a284d168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-02T13:12:46Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be there for UPSTREAM CLs, but I guess it doesn\u0027t break anything at least. :)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 75
+      },
+      "revId": "7130ec7c1cc29707222e782f7b03d7729039c737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

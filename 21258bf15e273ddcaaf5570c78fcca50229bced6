@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a130b455_d1855d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2020-09-02T04:28:39Z",
+      "side": 1,
+      "message": "Patch for mounting net_cls: https://crrev.com/c/2388542\nPatch for update engine: https://crrev.com/c/2387886\nThey are still WIP yet and I think I need to cherry-pick this one to other kernel branches at first if it looks good...\n\nHave tried `chromeos/scripts/kernelconfig olddefconfig`, one line was modified but not related to this patch (it will be modified without this change).",
+      "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

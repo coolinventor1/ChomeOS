@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bfc6758_df5db214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-02T06:27:18Z",
+      "side": 1,
+      "message": "Looks reasonable (rpmsg_register_device calls put_device(...) on failure, which would trigger the .release), and it\u0027s also what other call site of rpmsg_register_device is doing on the error path.",
+      "revId": "9f8a0ba99305699de1f6010f041432022657f90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

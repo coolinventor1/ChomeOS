@@ -142,6 +142,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937964b3_491b1cfe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-02T01:09:52Z",
+      "side": 1,
+      "message": "After discuss with yunfei, this dtsi could be something like this:\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    iommu \u003d ...\n    ...\n};\nvcodec_core: vcodec-core@0x16025000 {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_dec: vcodec@0x16000000{\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    ...\n    mediatek,lat \u003d \u003c\u0026vcodec_lat\u003e;\n    mediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n    ...\n};\n\nthe vcodec is something like \"vcodec top\" hw, it is also a real HW.\nIt will access the register of vcodec_lat and vcodec_core and control the whole flow.\n\nTwo little questions:\na) For vcodec-core/vcodec-lat, Both also has their owner probe which only control power/clocks,\n   right?\nb) vcodec-core/vcodec-lat driver don\u0027t access its owner register, Only vcodec access their register.\n   In this case, vcodec only allow to use \"regmap\" to access vcodec-core/vcodec-lat register, right?",
+      "parentUuid": "bacd1741_7177ec7f",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

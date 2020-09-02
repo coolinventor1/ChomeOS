@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5280b0dd_8c5c9829",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-02T04:52:49Z",
+      "side": 1,
+      "message": "Is this OK to enable PM before we done setting everything up? I\u0027d expect a different order - init and register first, then expose the device to PM calls.",
+      "revId": "64bfc516ed4a14719a5a45d775aff6f4ba4bba1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b06f50_b7201bc6",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-02T04:52:49Z",
+      "side": 1,
+      "message": "Do we want to do this in reverse order instead - first disable PM (so there won\u0027t be any unexpected PM calls), then destroy the device?",
+      "revId": "64bfc516ed4a14719a5a45d775aff6f4ba4bba1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

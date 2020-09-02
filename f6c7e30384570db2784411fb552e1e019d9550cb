@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98c53f41_b06e05c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436344
+      },
+      "writtenOn": "2020-09-02T03:52:07Z",
+      "side": 1,
+      "message": "I\u0027d like you review these source code changes.",
+      "revId": "f6c7e30384570db2784411fb552e1e019d9550cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

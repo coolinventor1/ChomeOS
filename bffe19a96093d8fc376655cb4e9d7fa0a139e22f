@@ -160,6 +160,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9422a00_0591c11a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-02T13:00:48Z",
+      "side": 1,
+      "message": "As I said, the \"vcodec@\" node doesn\u0027t add any information and in fact it doesn\u0027t represent any physical hardware block, which is in principle a requirement for DT. Please describe the real hardware IP blocks, together with their register addresses in vcodec-lat and vcodec-core nodes and have the driver bind to both using the kernel component framework.",
+      "parentUuid": "937964b3_491b1cfe",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

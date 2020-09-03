@@ -16,6 +16,23 @@
       "revId": "5d8f772b62ad12d16b32ff44084979221a77cd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41245ede_f2a8579d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-03T23:14:57Z",
+      "side": 1,
+      "message": "As a reminder to self:\n\nRelying on lazy IRQ disable may be a bad idea in general because _clients_ of an IRQ can request for it to not be lazy.\n",
+      "revId": "5d8f772b62ad12d16b32ff44084979221a77cd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

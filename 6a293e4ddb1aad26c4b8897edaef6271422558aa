@@ -34,6 +34,24 @@
       "revId": "6a293e4ddb1aad26c4b8897edaef6271422558aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b8b806_388ef32f",
+        "filename": "sound/soc/sof/intel/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2020-09-03T15:40:54Z",
+      "side": 1,
+      "message": "No its not correct Mike. Look the diff carefully with this exact upstream patch. This change is not there in upstream patch.",
+      "parentUuid": "4b2f556c_e9ab5ad1",
+      "revId": "6a293e4ddb1aad26c4b8897edaef6271422558aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

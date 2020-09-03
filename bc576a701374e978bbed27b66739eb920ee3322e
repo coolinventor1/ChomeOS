@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8a8ad24_4247785a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-09-03T23:53:58Z",
+      "side": 1,
+      "message": "Hi Prashant, https://chromium-review.googlesource.com/c/chromiumos/platform2/+/2333357has landed. Can you please provide +2?",
+      "revId": "bc576a701374e978bbed27b66739eb920ee3322e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

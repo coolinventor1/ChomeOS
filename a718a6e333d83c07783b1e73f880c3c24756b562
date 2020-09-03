@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5dc4fd_e4bd9226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-03T14:36:17Z",
+      "side": 1,
+      "message": "evgreen@, levinale@ for conflict resolution in arch/x86/kernel/smpboot.c\n    context conflict of commit 150ff0949cad (\"FROMLIST: x86/hotplug: Silence APIC only after\n    all irq\u0027s are migrated\") against 1adf8c19f974 (\"x86/hotplug: Silence APIC only after all \n    interrupts are migrated\")\nmarcheu@ for conflict resolution in drivers/gpu/drm/i915/i915_cmd_parser.c\n    context conflicts of commit f8e4c5297fcd (\"drm/i915: Fix cmd parser desc matching with masks\")\n    against 3a1afa16c329 (\"UPSTREAM: drm/i915: Fix cmdparser drm.debug\") and\n    906f0384ac6b2 (\"UPSTREAM: drm/i915: Remove vestigal i915_gem_context locals from cmdparser\")\ndianders@, joelaf@ for conflict resolution in kernel/sched/sched.h, kernel/sched/core.c:\n    Commit 88435320ebc1 (\"sched/uclamp: Protect uclamp fast path code with static key\")\n    against feb7287f4415 (\"BACKPORT: sched/uclamp: Protect uclamp fast path code with static key\")\n    and 67ce4b1a2e11 (\"UPSTREAM: sched/uclamp: Make uclamp util helpers use and return UL values\")",
+      "revId": "a718a6e333d83c07783b1e73f880c3c24756b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

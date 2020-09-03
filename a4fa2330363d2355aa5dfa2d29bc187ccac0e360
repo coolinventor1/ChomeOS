@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03b2320d_7432c43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 142
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-03T06:47:50Z",
+      "side": 1,
+      "message": "Pick CL:2387982 (WIP: xhci: mediatek: improve bandwidth scheduling with multi-TT)",
+      "revId": "a4fa2330363d2355aa5dfa2d29bc187ccac0e360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

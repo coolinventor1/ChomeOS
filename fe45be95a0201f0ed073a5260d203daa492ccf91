@@ -16,6 +16,23 @@
       "revId": "fe45be95a0201f0ed073a5260d203daa492ccf91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75892ec2_cca3440c",
+        "filename": "fs/proc/root.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-09-03T06:28:33Z",
+      "side": 1,
+      "message": "`s` wasn\u0027t actually used within this function so isn\u0027t this change a no-op because it\u0027s just deleting an unused parameter?",
+      "revId": "fe45be95a0201f0ed073a5260d203daa492ccf91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

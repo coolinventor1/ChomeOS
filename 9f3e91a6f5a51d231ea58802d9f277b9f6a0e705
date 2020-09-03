@@ -16,6 +16,23 @@
       "revId": "9f3e91a6f5a51d231ea58802d9f277b9f6a0e705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47df9033_dd93a6e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-03T17:49:43Z",
+      "side": 1,
+      "message": "The command:\n\n  git diff m/master.. -- kernel/sched/sched.h kernel/sched/core.c\n\nLooks good now.",
+      "revId": "9f3e91a6f5a51d231ea58802d9f277b9f6a0e705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

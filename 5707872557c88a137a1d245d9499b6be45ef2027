@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef6b04ac_535956c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-03T05:59:32Z",
+      "side": 1,
+      "message": "COMPLICATED!\nif 1ms interval FS EP with maxpkt\u003c188 is queued,\nIt this correct that 1 SS and 3 CS are allocated?\nss and cs bitmap will be like this?\n[s.ccc...] [s.ccc...] ... [s.ccc...]",
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64c29b54_bc068607",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-03T05:59:32Z",
+      "side": 1,
+      "message": "sch_ep-\u003eoffset should be just \u0027offset\u0027 ?",
+      "range": {
+        "startLine": 457,
+        "startChar": 17,
+        "endLine": 457,
+        "endChar": 23
+      },
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75154292_190a9bc9",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-03T05:59:32Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any usages of this. I guess your intend is replacing this by ss_bit_map + cs_bit_map?",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 39
+      },
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -103,6 +103,24 @@
       "revId": "fe45be95a0201f0ed073a5260d203daa492ccf91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3f7284d_98e99d99",
+        "filename": "fs/proc/root.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-03T13:41:29Z",
+      "side": 1,
+      "message": "Ys, the change in line 159 is the only relevant change. The change to remove the unused parameter is just noise and may result in future conflicts. Please drop that part of the change. You can either pass NULL from line 159 for the unused parameter, or get the super block from fc-\u003eroot-\u003ed_sb as in line 146.",
+      "parentUuid": "21b1eac4_6a339da9",
+      "revId": "fe45be95a0201f0ed073a5260d203daa492ccf91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "6a293e4ddb1aad26c4b8897edaef6271422558aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2f556c_e9ab5ad1",
+        "filename": "sound/soc/sof/intel/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1248508
+      },
+      "writtenOn": "2020-09-03T08:11:25Z",
+      "side": 1,
+      "message": "That line is actually put there by this patch: \n\n396b4386b6d CHROMIUM: ASoC: SOF: Intel: add build support for SoundWire\n\nAs far as I can tell, it\u0027s correct.",
+      "parentUuid": "9e1ffe70_106b0d1a",
+      "revId": "6a293e4ddb1aad26c4b8897edaef6271422558aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

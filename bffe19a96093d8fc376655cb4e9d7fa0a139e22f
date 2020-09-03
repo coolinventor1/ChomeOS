@@ -196,6 +196,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "567872ea_7d854080",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-03T03:39:55Z",
+      "side": 1,
+      "message": "There is also another HW register region 0x16000000. the question is that if we should create a new node for it.\n\nAfter confirmed with yunfei, 0x16000000 only is accessed in the lat irq(for reading the hw status). thus putting it in the lat node may be proper.\n\nthen the nodes meets your expectation: (add a ref for mediatek,vcodec_core)\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-lat\";    \n    reg \u003d \u003c0 0x16000000 0 0x1000\u003e;  /* vdec_sys */\n          \u003c0 0x16010000 0 0x800\u003e;   /* lat */\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n    mediatek,vcodec_core \u003d \u003c\u0026vcodec_core\u003e; /* Add a refer. */\n};\n\nvcodec_core: vcodec-core@0x16025000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-core\";\n    reg \u003d \u003c0 0x16025000 0 0x1000\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};",
+      "parentUuid": "4b0e0a6a_17d7534b",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

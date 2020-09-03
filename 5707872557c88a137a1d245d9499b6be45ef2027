@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9ad141d9_973b92b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436344
+      },
+      "writtenOn": "2020-09-03T07:06:00Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "ef6b04ac_535956c2",
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64c29b54_bc068607",
         "filename": "drivers/usb/host/xhci-mtk-sch.c",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "036076e0_168ee5b6",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1436344
+      },
+      "writtenOn": "2020-09-03T07:06:00Z",
+      "side": 1,
+      "message": "The \"offset\" means that xhci should issue data in which MicroFrame, \nand to re-calculate this value of \"offset\" according current endpoint bandwidth requirement when invoking xhci_mtk_add_ep_quirk.",
+      "parentUuid": "64c29b54_bc068607",
+      "range": {
+        "startLine": 457,
+        "startChar": 17,
+        "endLine": 457,
+        "endChar": 23
+      },
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75154292_190a9bc9",
         "filename": "drivers/usb/host/xhci-mtk-sch.c",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56a10a8_847f1752",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1436344
+      },
+      "writtenOn": "2020-09-03T07:06:00Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "75154292_190a9bc9",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 39
+      },
+      "revId": "5707872557c88a137a1d245d9499b6be45ef2027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

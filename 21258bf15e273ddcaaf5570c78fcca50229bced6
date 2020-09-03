@@ -39,6 +39,30 @@
       "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd593441_eeb14fee",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2020-09-03T03:14:39Z",
+      "side": 1,
+      "message": "Thanks for your question and suggestion!\n\n\u003e Why was this not listed before with a leading # ?\nI\u0027m new to kernel config here but I guess it\u0027s because this does not have a default value so \"# xx is not set\" is not useful? I tried to add a \"# CONFIG_NETFILTER_XT_MATCH_CGROUP is not set\" without this patch and it was deleted by that script.\n\n\u003e Also this should be a \u0027m\u0027 if possible.\nDone and yes it works, xt_cgroup module is loaded automatically when an iptables rule using it is created. I saw for other NETFILTER_XT_MATCH we are using \u0027y\u0027 now, do we want to review and change them if it is possible?",
+      "parentUuid": "1a48ecc9_5eb6d8b7",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 34
+      },
+      "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

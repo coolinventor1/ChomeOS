@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "43fc0453_e0a57853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2020-09-03T04:10:04Z",
+      "side": 1,
+      "message": "Please retain the original patch description as much as possible,\nand add yourself to Signed-off-by\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/factory-atlas-11907.B/kernel_faq.md#How-do-I-backport-an-upstream-patch\n\nI think it will look something like the following:\n\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nANDROID: make sure proc mount options are applied\n\nAndroid relies on the \"hidepid\" mount option for /proc on\nthe 2nd mount, however the upstream kernel requires options\non the first mount and ignores options afterwards.\n\nIn prevous Android kernels, this was fixed by reverting\nupstream commit e94591d0d90c (\"proc: Convert proc_mount\nto use mount_ns.\"). The upstream code has now been\nrefactored to the point that a new fix is needed. This\npatch applies mount options during proc_get_tree() to\nensure the most recently parsed options are applied.\n\nThis is a cherry-pick from Android Kernel Common 5.4 for\nAndroid compatibility of ARCVM.\n\nBUG\u003db:159450824\nTEST\u003dtest_that -b eve-arc-r $DUT --autotest_dir\n{autotest_dir} cheets_CTS_R.11_r1.x86.CtsOs\nChange-Id: I829ce428b890440968e19f25f878ebc3b0aaf973\nSigned-off-by: Todd Kjos \u003ctkjos@google.com\u003e\nSigned-off-by: Jiyoun Ha \u003cjiyounha@google.com\u003e\n(cherry picked from commit 57a853e0582280280c1ec19a1a25db150c484e22)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "4761af68d12f7d6aa6fff578647eefb8e1f4260d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11d5a899_b130f48b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

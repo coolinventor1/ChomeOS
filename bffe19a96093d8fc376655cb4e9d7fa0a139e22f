@@ -214,6 +214,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd5df71_86669ab4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-03T15:55:00Z",
+      "side": 1,
+      "message": "Two notes:\n\n1) What is the \"mediatek,vcodec_core\" property needed for? The driver can just match according to the compatible strings.\n\n2) The original CL mentions more register banks:\n\nreg \u003d \u003c0 0x16000000 0 0x1000\u003e,\t\t/* VDEC_SYS */\n\t \u003c0 0x16010000 0 0x800\u003e,\t\t/* VDEC_MISC */\n\t \u003c0 0x16020000 0 0x800\u003e,\t\t/* VDEC_VLD */\n\t \u003c0 0x16020800 0 0x800\u003e,\t\t/* VDEC_TOP */\n\t \u003c0 0x16021000 0 0x1000\u003e,\t\t/* VDEC_MC */\n\t \u003c0 0x16022000 0 0x1000\u003e,\t\t/* VDEC_AVCVLD */\n\t \u003c0 0x16023000 0 0x1000\u003e,\t\t/* VDEC_AVCMV */\n\t \u003c0 0x16024000 0 0x1000\u003e,\t\t/* VDEC_PP */\n\t \u003c0 0x16027800 0 0x800\u003e,\t\t/* VP8_VD */\n\t \u003c0 0x16026000 0 0x800\u003e,\t\t/* VP6_VD */\n\t \u003c0 0x16026800 0 0x800\u003e,\t\t/* VP8_VL */\n\t \u003c0 0x16028400 0 0x400\u003e,\t\t/* VP9_VD */\n\t \u003c0 0x16025000 0 0x1000\u003e;\t\t/* VDEC_LAT_MISC */\n\nShouldn\u0027t all of them be defined?",
+      "parentUuid": "567872ea_7d854080",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12b089f0_832668f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 144
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-03T07:40:00Z",
+      "side": 1,
+      "message": "Pick CL:2336416 (CHROMIUM: arm64: dts: mt8192: asurada: add bt_wake)",
+      "revId": "b63a51ebf1c8bf45d25cdbc4ed87360116f4cf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

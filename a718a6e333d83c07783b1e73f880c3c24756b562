@@ -16,6 +16,24 @@
       "revId": "a718a6e333d83c07783b1e73f880c3c24756b562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dd9034c_4293f9fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-03T14:48:10Z",
+      "side": 1,
+      "message": "\u003e dianders@, joelaf@ for conflict resolution in kernel/sched/sched.h, kernel/sched/core.c:\n\nResolution is incorrect.  The fixing of the kerneldoc header (uclamp_util_with \u003d\u003e uclamp_rq_util_with) is correct and a more proper backport than was done in CL:2340430.  However, you\u0027ve now defined uclamp_is_used() too many times.  There are two copies of the normal version and two versions of the stub version.\n\nThe following command:\n\n  git diff m/master..a718a6e333d8 -- kernel/sched/sched.h kernel/sched/core.c\n\nShould only show:\n\n - * uclamp_rq_util_with - clamp @util with @rq and @p effective uclamp values.\n + * uclamp_util_with - clamp @util with @rq and @p effective uclamp values.\n\nFor a correct resolution.",
+      "parentUuid": "7b5dc4fd_e4bd9226",
+      "revId": "a718a6e333d83c07783b1e73f880c3c24756b562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

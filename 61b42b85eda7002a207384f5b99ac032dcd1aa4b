@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d18e50_04870127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 146
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-04T08:51:47Z",
+      "side": 1,
+      "message": "Pick CL:2339014 (WIP: rpmsg: add create rpmsg device support for mt8192 MCUPM.), CL:2339056 (WIP: remoteproc/mediatek: Support to control MCUPM), CL:2374969 (WIP: cpufreq: mediatek: add a new mcupm-based cpufreq driver), CL:2368694 (WIP: arm64: dts: mt8192: Add mcupm device node), CL:2374968 (WIP: arm64: dts: mt8192: DTS for cpufreq), CL:2392603 (CHROMIUM: config: Add ARM_MEDIATEK_MCUPM_CPUFREQ config), CL:2374970 (CHROMIUM: config: Add MTK_MCUPM_RPROC config)",
+      "revId": "61b42b85eda7002a207384f5b99ac032dcd1aa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

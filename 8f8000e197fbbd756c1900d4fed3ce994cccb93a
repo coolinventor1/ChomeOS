@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444400a9_657beee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 145
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-04T06:00:22Z",
+      "side": 1,
+      "message": "Update CL:2392600 (FROMGIT: dt-bindings: pinctrl: mt8192: add pinctrl file), CL:2392601 (FROMGIT: dt-bindings: pinctrl: mt8192: add binding document), CL:2392602 (FROMGIT: pinctrl: mediatek: Add pinctrl driver for mt8192)",
+      "revId": "8f8000e197fbbd756c1900d4fed3ce994cccb93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

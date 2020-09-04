@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93373b91_cc597d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-09-04T11:51:43Z",
+      "side": 1,
+      "message": "Hi Matthias,\n\nIt looks like build failed.Could you please reset it.",
+      "revId": "e3df7cfcb99e7b365c0bf7cad11398191fd3bbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

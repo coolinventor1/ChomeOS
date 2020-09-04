@@ -123,6 +123,24 @@
       "revId": "910fe603ae1d6598adedf681615dab7068141693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f7f29ac_0654b180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-04T08:00:33Z",
+      "side": 1,
+      "message": "CK: Not sure if it\u0027s already on your radar, would be nice to pull in https://crrev.com/c/2387984 (as a squash?), so that we get cpufreq support in ToT. Thanks,",
+      "parentUuid": "49c0e16e_c7ded260",
+      "revId": "910fe603ae1d6598adedf681615dab7068141693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

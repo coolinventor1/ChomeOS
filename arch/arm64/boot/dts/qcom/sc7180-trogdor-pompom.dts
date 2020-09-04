@@ -46,3 +46,35 @@
 	compatible = "semtech,sx9311";
 	status = "okay";
 };
+
+&pm6150_temp {
+	io-channels = <&pm6150_adc ADC5_AMUX_THM2_100K_PU>;
+};
+
+&pm6150_adc {
+	adc-chan@4e {
+		reg = <ADC5_AMUX_THM2_100K_PU>;
+		qcom,decimation = <420>;
+		qcom,ratiometric;
+		qcom,scale-fn-type = <1>;
+		qcom,hw-settle-time = <200>;
+		qcom,avg-samples = <1>;
+		qcom,pre-scaling = <1 1>;
+	};
+};
+
+&pm6150l_temp {
+	io-channels = <&pm6150l_adc ADC5_AMUX_THM3_100K_PU>;
+};
+
+&pm6150l_adc {
+	adc-chan@4f {
+		reg = <ADC5_AMUX_THM3_100K_PU>;
+		qcom,decimation = <420>;
+		qcom,ratiometric;
+		qcom,scale-fn-type = <1>;
+		qcom,hw-settle-time = <200>;
+		qcom,avg-samples = <1>;
+		qcom,pre-scaling = <1 1>;
+	};
+};

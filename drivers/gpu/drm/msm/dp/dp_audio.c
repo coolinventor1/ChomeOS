@@ -527,6 +527,8 @@ int dp_audio_hw_params(struct device *dev,
 	dp_audio_setup_acr(audio);
 	dp_audio_safe_to_exit_level(audio);
 	dp_audio_enable(audio, true);
+	//dump All DP regs afer enabling audio
+	dp_display_dump_regs(dp_display);
 	dp_display->audio_enabled = true;
 
 end:

@@ -930,7 +930,14 @@ bool dp_display_check_video_test(struct msm_dp *dp)
 
 	return dp_display->panel->video_test;
 }
+void dp_display_dump_regs(struct msm_dp *dp)
+{
+	struct dp_display_private *dp_display;
 
+	dp_display = container_of(dp, struct dp_display_private, dp_display);
+
+	dp_panel_dump_regs(dp_display->panel);
+}
 int dp_display_get_test_bpp(struct msm_dp *dp)
 {
 	struct dp_display_private *dp_display;

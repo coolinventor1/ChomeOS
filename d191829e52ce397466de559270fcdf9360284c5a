@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4126c9e1_9beb8688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438489
+      },
+      "writtenOn": "2020-09-04T12:28:58Z",
+      "side": 1,
+      "message": "Thanks, PTAL again. \n\nFrom the previous CL\u0027s it looks like the \"cherry picked from\" with branch description should be enough. https://chromium-review.googlesource.com/q/%2522backport:+android:%2522\n\n@Sean, PTAL. !!retry-bot-review!!",
+      "revId": "d191829e52ce397466de559270fcdf9360284c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

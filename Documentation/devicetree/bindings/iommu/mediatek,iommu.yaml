@@ -76,6 +76,7 @@ properties:
       - mediatek,mt7623-m4u, mediatek,mt2701-m4u #mt7623 generation one HW
       - mediatek,mt8173-m4u #mt8173 generation two HW
       - mediatek,mt8183-m4u #mt8183 generation two HW
+      - mediatek,mt8192-m4u #mt8192 generation two HW
 
   reg:
     maxItems: 1
@@ -86,7 +87,7 @@ properties:
   clocks:
     description: |
       bclk is optional. here is the list which require this bclk:
-      mt2701, mt2712, mt7623 and mt8173.
+      mt2701, mt2712, mt7623, mt8173 and mt8192.
       M4U will use the EMI clock which always has been enabled before
       kernel if there is no this bclk.
     items:
@@ -112,7 +113,11 @@ properties:
       dt-binding/memory/mt2712-larb-port.h for mt2712,
       dt-binding/memory/mt6779-larb-port.h for mt6779,
       dt-binding/memory/mt8173-larb-port.h for mt8173,
-      dt-binding/memory/mt8183-larb-port.h for mt8183.
+      dt-binding/memory/mt8183-larb-port.h for mt8183,
+      dt-binding/memory/mt8192-larb-port.h for mt8192.
+
+  power-domains:
+    maxItems: 1
 
 required:
   - compatible

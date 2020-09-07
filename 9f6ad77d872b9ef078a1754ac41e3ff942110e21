@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1f5374_c98005af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-07T03:29:50Z",
+      "side": 1,
+      "message": "Can\u0027t it be more relaxed?\nthis is still constraints.",
+      "revId": "9f6ad77d872b9ef078a1754ac41e3ff942110e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c771922_edb8af5c",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-07T03:29:50Z",
+      "side": 1,
+      "message": "I guess this should be \u0027offset\u0027 (literally).",
+      "range": {
+        "startLine": 457,
+        "startChar": 9,
+        "endLine": 457,
+        "endChar": 23
+      },
+      "revId": "9f6ad77d872b9ef078a1754ac41e3ff942110e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406d4da9_dcb691c0",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-07T03:29:50Z",
+      "side": 1,
+      "message": "we can remove this as (min_bw \u003c\u003d bw_boundary) IFF tt_offset_ok.",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 27
+      },
+      "revId": "9f6ad77d872b9ef078a1754ac41e3ff942110e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

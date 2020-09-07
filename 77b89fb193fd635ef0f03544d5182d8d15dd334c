@@ -16,6 +16,24 @@
       "revId": "77b89fb193fd635ef0f03544d5182d8d15dd334c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22dcac36_c60a15ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 148
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-07T09:20:22Z",
+      "side": 1,
+      "message": "Sorry for typo. Squash CL:2344264 (FIXUP: arm64: dts: mt8192: fixup PCIe device tree) into CL:2172923 (WIP: arm64: dts: mt8192: Add PCIe device node)",
+      "parentUuid": "6c44be26_f50866d3",
+      "revId": "77b89fb193fd635ef0f03544d5182d8d15dd334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

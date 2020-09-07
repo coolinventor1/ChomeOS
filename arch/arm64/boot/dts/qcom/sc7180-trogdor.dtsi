@@ -241,7 +241,7 @@
 			"Headphone Jack", "HPOL",
 			"Headphone Jack", "HPOR";
 
-		aux-dev = <&alc5682>;
+		audio-jack = <&alc5682>;
 
 		#address-cells = <1>;
 		#size-cells = <0>;

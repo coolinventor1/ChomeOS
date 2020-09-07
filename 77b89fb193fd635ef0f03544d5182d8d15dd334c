@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c44be26_f50866d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 148
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-07T08:15:48Z",
+      "side": 1,
+      "message": "Squash CL:2342826 (FIXUP: PCI: mediatek: PCIe set affinity) into CL:2172923 (WIP: arm64: dts: mt8192: Add PCIe device node)",
+      "revId": "77b89fb193fd635ef0f03544d5182d8d15dd334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

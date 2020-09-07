@@ -6,6 +6,8 @@
  *  Chunfeng.Yun <chunfeng.yun@mediatek.com>
  */
 
+#define DEBUG
+
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/slab.h>
@@ -70,6 +72,17 @@ static int get_bw_index(struct xhci_hcd *xhci, struct usb_device *udev,
 	return bw_index;
 }
 
+static struct mu3h_sch_bw_info* get_bw_info(struct usb_hcd *hcd,
+		struct usb_device *udev,
+		struct usb_host_endpoint *ep)
+{
+	struct xhci_hcd_mtk *mtk = hcd_to_mtk(hcd);
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+
+	int bw_index = get_bw_index(xhci, udev, ep);
+	return &mtk->sch_array[bw_index];
+}
+
 static u32 get_esit(struct xhci_ep_ctx *ep_ctx)
 {
 	u32 esit;
@@ -81,11 +94,22 @@ static u32 get_esit(struct xhci_ep_ctx *ep_ctx)
 	return esit;
 }
 
-static struct mu3h_sch_tt *find_tt(struct usb_device *udev)
+static u32 get_bw_bytes(enum usb_device_speed speed)
+{
+	switch (speed) {
+	case USB_SPEED_SUPER_PLUS:
+		return SSP_BW_BOUNDARY;
+	case USB_SPEED_SUPER:
+		return SS_BW_BOUNDARY;
+	default:
+		return HS_BW_BOUNDARY;
+	}
+}
+
+static struct mu3h_sch_tt *get_tt(struct usb_device *udev)
 {
 	struct usb_tt *utt = udev->tt;
 	struct mu3h_sch_tt *tt, **tt_index, **ptt;
-	unsigned int port;
 	bool allocated_index = false;
 
 	if (!utt)
@@ -104,13 +128,14 @@ static struct mu3h_sch_tt *find_tt(struct usb_device *udev)
 					sizeof(*tt_index), GFP_KERNEL);
 			if (!tt_index)
 				return ERR_PTR(-ENOMEM);
+
+			dev_dbg(&udev->dev, "mtk multi tt alloc %p\n", tt_index);
+
 			utt->hcpriv = tt_index;
 			allocated_index = true;
 		}
-		port = udev->ttport - 1;
-		ptt = &tt_index[port];
+		ptt = &tt_index[udev->ttport - 1];
 	} else {
-		port = 0;
 		ptt = (struct mu3h_sch_tt **) &utt->hcpriv;
 	}
 
@@ -124,47 +149,52 @@ static struct mu3h_sch_tt *find_tt(struct usb_device *udev)
 			}
 			return ERR_PTR(-ENOMEM);
 		}
-		INIT_LIST_HEAD(&tt->ep_list);
-		tt->usb_tt = utt;
-		tt->tt_port = port;
 		*ptt = tt;
 	}
+
+	tt->nr_usage++;
+	dev_dbg(&udev->dev, "mtk tt get tt %p, tt=%p, usage=%d\n", tt_index, tt, tt->nr_usage);
 
 	return tt;
 }
 
 /* Release the TT above udev, if it's not in use */
-static void drop_tt(struct usb_device *udev)
+static void put_tt(struct usb_device *udev)
 {
 	struct usb_tt *utt = udev->tt;
 	struct mu3h_sch_tt *tt, **tt_index, **ptt;
-	int i, cnt;
 
 	if (!utt || !utt->hcpriv)
 		return;		/* Not below a TT, or never allocated */
 
-	cnt = 0;
 	if (utt->multi) {
 		tt_index = utt->hcpriv;
 		ptt = &tt_index[udev->ttport - 1];
-		/*  How many entries are left in tt_index? */
-		for (i = 0; i < utt->hub->maxchild; ++i)
-			cnt += !!tt_index[i];
 	} else {
 		tt_index = NULL;
 		ptt = (struct mu3h_sch_tt **)&utt->hcpriv;
 	}
 
 	tt = *ptt;
-	if (!tt || !list_empty(&tt->ep_list))
-		return;		/* never allocated , or still in use*/
+	BUG_ON(!tt);
 
-	*ptt = NULL;
-	kfree(tt);
+	tt->nr_usage--;
+	dev_dbg(&udev->dev, "mtk tt put tt %p usage=%d\n", tt_index, tt->nr_usage);
 
-	if (cnt == 1) {
-		utt->hcpriv = NULL;
-		kfree(tt_index);
+	if (tt->nr_usage < 1) {
+		kfree(tt);
+		*ptt = NULL;
+	}
+
+	if (utt->multi) {
+		int i, cnt = 0;
+		for (i = 0; i < utt->hub->maxchild; ++i)
+			cnt += !!tt_index[i];
+		if (cnt == 1) {
+			dev_dbg(&udev->dev, "mtk multi tt free %p\n", tt_index);
+			kfree(tt_index);
+			utt->hcpriv = NULL;
+		}
 	}
 }
 
@@ -191,7 +221,7 @@ static struct mu3h_sch_ep_info *create_sch_ep(struct usb_device *udev,
 		return ERR_PTR(-ENOMEM);
 
 	if (is_fs_or_ls(udev->speed)) {
-		tt = find_tt(udev);
+		tt = get_tt(udev);
 		if (IS_ERR(tt)) {
 			kfree(sch_ep);
 			return ERR_PTR(-ENOMEM);
@@ -200,8 +230,16 @@ static struct mu3h_sch_ep_info *create_sch_ep(struct usb_device *udev,
 
 	sch_ep->sch_tt = tt;
 	sch_ep->ep = ep;
+	INIT_LIST_HEAD(&sch_ep->endpoint);
 
 	return sch_ep;
+}
+
+static void free_sch_ep(struct usb_device *udev, struct mu3h_sch_ep_info *sch_ep)
+{
+	if (is_fs_or_ls(udev->speed))
+		put_tt(udev);
+	kfree(sch_ep);
 }
 
 static void setup_sch_info(struct usb_device *udev,
@@ -213,6 +251,7 @@ static void setup_sch_info(struct usb_device *udev,
 	u32 mult;
 	u32 esit_pkts;
 	u32 max_esit_payload;
+	u32 ep_interval;
 	u32 *bwb_table = sch_ep->bw_budget_table;
 	int i;
 
@@ -224,6 +263,12 @@ static void setup_sch_info(struct usb_device *udev,
 		(CTX_TO_MAX_ESIT_PAYLOAD_HI(
 			le32_to_cpu(ep_ctx->ep_info)) << 16) |
 		 CTX_TO_MAX_ESIT_PAYLOAD(le32_to_cpu(ep_ctx->tx_info));
+	ep_interval = CTX_TO_EP_INTERVAL(le32_to_cpu(ep_ctx->ep_info));
+	dev_dbg(&udev->dev,
+	"%s() ep_type:%d, maxpkt:%d, max_burst:%d, mult:%d, max_esit_payload:%d, ep_interval:%d\n",
+	__func__, ep_type,
+	maxpkt, max_burst,
+	mult, max_esit_payload, ep_interval);
 
 	sch_ep->esit = get_esit(ep_ctx);
 	sch_ep->ep_type = ep_type;
@@ -375,15 +420,17 @@ static void update_bus_bw(struct mu3h_sch_bw_info *sch_bw,
 	}
 }
 
-static int check_sch_tt(struct usb_device *udev,
-	struct mu3h_sch_ep_info *sch_ep, u32 offset)
+static bool check_sch_tt(struct usb_device *udev,
+	struct mu3h_sch_ep_info *sch_ep, int offset)
 {
 	struct mu3h_sch_tt *tt = sch_ep->sch_tt;
 	u32 extra_cs_count;
 	u32 fs_budget_start;
 	u32 start_ss, last_ss;
 	u32 start_cs, last_cs;
-	int i;
+	u32 num_esit, base;
+	int i, j;
+	u32 tmp;
 
 	start_ss = offset % 8;
 	fs_budget_start = (start_ss + 1) % 8;
@@ -396,12 +443,15 @@ static int check_sch_tt(struct usb_device *udev,
 		 * must never schedule Start-Split in Y6
 		 */
 		if (!(start_ss == 7 || last_ss < 6))
-			return -ERANGE;
+			return false;
 
-		for (i = 0; i < sch_ep->cs_count; i++)
-			if (test_bit(offset + i, tt->split_bit_map))
-				return -ERANGE;
+		for (i = 0; i < sch_ep->cs_count; i++) {
+			if (test_bit(offset + i, tt->ss_bit_map))
+				return false;
 
+			if (test_bit(offset + i, tt->cs_bit_map))
+				return false;
+		}
 	} else {
 		u32 cs_count = DIV_ROUND_UP(sch_ep->maxpkt, FS_PAYLOAD_MAX);
 
@@ -410,14 +460,14 @@ static int check_sch_tt(struct usb_device *udev,
 		 * must never schedule Start-Split in Y6
 		 */
 		if (start_ss == 6)
-			return -ERANGE;
+			return false;
 
 		/* one uframe for ss + one uframe for idle */
 		start_cs = (start_ss + 2) % 8;
 		last_cs = start_cs + cs_count - 1;
 
 		if (last_cs > 7)
-			return -ERANGE;
+			return false;
 
 		if (sch_ep->ep_type == ISOC_IN_EP)
 			extra_cs_count = (last_cs == 7) ? 1 : 2;
@@ -428,9 +478,11 @@ static int check_sch_tt(struct usb_device *udev,
 		if (cs_count > 7)
 			cs_count = 7; /* HW limit */
 
-		for (i = 0; i < cs_count + 2; i++) {
-			if (test_bit(offset + i, tt->split_bit_map))
-				return -ERANGE;
+		if (test_bit(offset, tt->ss_bit_map))
+			return false;
+		for (i = 0; i < cs_count; i++) {
+			if (test_bit(offset + 2 + i, tt->cs_bit_map))
+				return false;
 		}
 
 		sch_ep->cs_count = cs_count;
@@ -445,11 +497,32 @@ static int check_sch_tt(struct usb_device *udev,
 			sch_ep->num_budget_microframes = sch_ep->esit;
 	}
 
-	return 0;
+	num_esit = XHCI_MTK_MAX_ESIT / sch_ep->esit;
+	for (i = 0; i < num_esit; i++) {
+		base = offset + i * sch_ep->esit;
+		if (sch_ep->ep_type == ISOC_OUT_EP) {
+			for (j = 0; j < sch_ep->num_budget_microframes; j++) {
+				tmp = tt->fs_bus_bw[base + j]
+			      + sch_ep->bw_cost_per_microframe;
+			if (tmp > FS_PAYLOAD_MAX)
+				return false;
+			}
+		} else {
+			for (j = 0; j < sch_ep->cs_count; j++) {
+				tmp = tt->fs_bus_bw[base + 2 + j]
+					+ sch_ep->bw_cost_per_microframe;
+
+				if (tmp > FS_PAYLOAD_MAX)
+					return false;
+			}
+		}
+	}
+
+	return true;
 }
 
 static void update_sch_tt(struct usb_device *udev,
-	struct mu3h_sch_ep_info *sch_ep)
+	struct mu3h_sch_ep_info *sch_ep, bool used)
 {
 	struct mu3h_sch_tt *tt = sch_ep->sch_tt;
 	u32 base, num_esit;
@@ -458,47 +531,163 @@ static void update_sch_tt(struct usb_device *udev,
 	num_esit = XHCI_MTK_MAX_ESIT / sch_ep->esit;
 	for (i = 0; i < num_esit; i++) {
 		base = sch_ep->offset + i * sch_ep->esit;
-		for (j = 0; j < sch_ep->num_budget_microframes; j++)
-			set_bit(base + j, tt->split_bit_map);
-	}
 
-	list_add_tail(&sch_ep->tt_endpoint, &tt->ep_list);
+		if (sch_ep->ep_type == ISOC_OUT_EP) {
+			for (j = 0; j < sch_ep->num_budget_microframes; j++) {
+				if (used) {
+					set_bit(base + j, tt->ss_bit_map);
+					set_bit(base + j, tt->cs_bit_map);
+					tt->fs_bus_bw[base + j] +=
+						sch_ep->bw_cost_per_microframe;
+				} else {
+					clear_bit(base + j, tt->ss_bit_map);
+					clear_bit(base + j, tt->cs_bit_map);
+					tt->fs_bus_bw[base + j] -=
+						sch_ep->bw_cost_per_microframe;
+				}
+			}
+		} else {
+			if (used)
+				set_bit(base, tt->ss_bit_map);
+			else
+				clear_bit(base, tt->ss_bit_map);
+
+			for (j = 0; j < sch_ep->cs_count; j++) {
+				if (used) {
+					set_bit(base + 2 + j, tt->cs_bit_map);
+
+					tt->fs_bus_bw[base + 2 + j] +=
+						sch_ep->bw_cost_per_microframe;
+				} else {
+					clear_bit(base + 2 + j, tt->cs_bit_map);
+					tt->fs_bus_bw[base + 2 + j] -=
+						sch_ep->bw_cost_per_microframe;
+				}
+			}
+		}
+	}
 }
 
-static int check_sch_bw(struct usb_device *udev,
+#if defined(DEBUG)
+static void dump_sch_tt(struct usb_device *udev, struct mu3h_sch_ep_info *sch_ep)
+{
+	struct usb_host_endpoint *ep = sch_ep->ep;
+	struct mu3h_sch_tt *tt = sch_ep->sch_tt;
+	char map[XHCI_MTK_MAX_ESIT + 1 + 8];
+	int offset, space;
+
+	memset(map, '\0', sizeof(map));
+	for (offset = 0, space = 0; offset < XHCI_MTK_MAX_ESIT; offset++) {
+		bool ssmark = test_bit(offset, tt->ss_bit_map);
+		bool csmark = test_bit(offset, tt->cs_bit_map);
+		char mark;
+		if (ssmark && csmark)
+			mark = '2';
+		else if (ssmark)
+			mark = 'S';
+		else if (csmark)
+			mark = 'C';
+		else
+			mark = '.';
+
+		if ((offset % 8) == 0 && offset != 0) {
+			map[offset + space] = ' ';
+			space++;
+		}
+		map[offset + space] = mark;
+	}
+
+	dev_dbg(&udev->dev, "ep%02x tt(%p) cs-count=%u bitmap: %s\n",
+			ep->desc.bEndpointAddress, tt,
+			sch_ep->cs_count, map);
+}
+static void dump_sch_bw(struct usb_device *udev, struct mu3h_sch_bw_info *sch_bw,
+		struct mu3h_sch_ep_info *sch_ep)
+{
+	int i;
+
+	pr_debug("usb %s: bw map:", dev_name(&udev->dev));
+
+	for (i = 0; i < XHCI_MTK_MAX_ESIT; i++) {
+		if (!(i & 7))
+			pr_cont("\nusb %s: ", dev_name(&udev->dev));
+		pr_cont("%6u ", sch_bw->bus_bw[i]);
+	}
+	pr_debug("\n");
+
+	if (is_fs_or_ls(udev->speed))
+		dump_sch_tt(udev, sch_ep);
+}
+#else
+static void dump_sch_bw(struct usb_device *udev, struct mu3h_sch_bw_info *sch_bw) {}
+#endif
+
+static void load_ep_bw(struct usb_device *udev,
+		      struct mu3h_sch_bw_info *sch_bw,
+		      struct mu3h_sch_ep_info *sch_ep)
+{
+	BUG_ON(sch_ep->loaded);
+
+	if (is_fs_or_ls(udev->speed))
+		update_sch_tt(udev, sch_ep, true);
+
+	/* update bus bandwidth info */
+	update_bus_bw(sch_bw, sch_ep, true);
+
+	sch_ep->loaded = true;
+}
+
+static void unload_ep_bw(struct usb_device *udev,
+		      struct mu3h_sch_bw_info *sch_bw,
+		      struct mu3h_sch_ep_info *sch_ep)
+{
+	if (!sch_ep->loaded)
+		return;
+
+	if (is_fs_or_ls(udev->speed)) {
+		dev_dbg(&udev->dev, "unload tt\n");
+		update_sch_tt(udev, sch_ep, false);
+	}
+
+	dev_dbg(&udev->dev, "unload budget\n");
+	update_bus_bw(sch_bw, sch_ep, false);
+
+	sch_ep->loaded = false;
+}
+
+
+static int check_and_load_ep(struct usb_device *udev,
 	struct mu3h_sch_bw_info *sch_bw, struct mu3h_sch_ep_info *sch_ep)
 {
+	int ret;
 	u32 offset;
-	u32 esit;
+	u32 boundary;
 	u32 min_bw;
-	u32 min_index;
+	s32 min_index;
 	u32 worst_bw;
 	u32 bw_boundary;
 	u32 min_num_budget;
 	u32 min_cs_count;
-	bool tt_offset_ok = false;
-	int ret;
-
-	esit = sch_ep->esit;
 
 	/*
 	 * Search through all possible schedule microframes.
 	 * and find a microframe where its worst bandwidth is minimum.
 	 */
 	min_bw = ~0;
-	min_index = 0;
+	min_index = -1;
 	min_cs_count = sch_ep->cs_count;
 	min_num_budget = sch_ep->num_budget_microframes;
-	for (offset = 0; offset < esit; offset++) {
-		if (is_fs_or_ls(udev->speed)) {
-			ret = check_sch_tt(udev, sch_ep, offset);
-			if (ret)
-				continue;
-			else
-				tt_offset_ok = true;
-		}
+	bw_boundary = get_bw_bytes(udev->speed);
+	if (is_fs_or_ls(udev->speed) && (sch_ep->ep_type != ISOC_OUT_EP))
+		boundary = sch_ep->esit + 1;
+	else
+		boundary = sch_ep->esit;
 
-		if ((offset + sch_ep->num_budget_microframes) > sch_ep->esit)
+	for (offset = 0; offset < sch_ep->esit; offset++) {
+		if (is_fs_or_ls(udev->speed) && !check_sch_tt(udev, sch_ep, offset))
+			continue;
+
+		if ((offset + sch_ep->num_budget_microframes) > boundary)
 			break;
 
 		worst_bw = get_max_bw(sch_bw, sch_ep, offset);
@@ -512,35 +701,59 @@ static int check_sch_bw(struct usb_device *udev,
 			break;
 	}
 
-	if (udev->speed == USB_SPEED_SUPER_PLUS)
-		bw_boundary = SSP_BW_BOUNDARY;
-	else if (udev->speed == USB_SPEED_SUPER)
-		bw_boundary = SS_BW_BOUNDARY;
-	else
-		bw_boundary = HS_BW_BOUNDARY;
-
 	/* check bandwidth */
-	if (min_bw > bw_boundary)
-		return -ERANGE;
-
-	sch_ep->offset = min_index;
-	sch_ep->cs_count = min_cs_count;
-	sch_ep->num_budget_microframes = min_num_budget;
-
-	if (is_fs_or_ls(udev->speed)) {
-		/* all offset for tt is not ok*/
-		if (!tt_offset_ok)
-			return -ERANGE;
-
-		update_sch_tt(udev, sch_ep);
+	if (min_bw > bw_boundary) {
+		ret = -ERANGE;
+		goto end_check_bw;
+	} else {
+		ret = 0;
+		sch_ep->offset = min_index;
+		sch_ep->cs_count = min_cs_count;
+		sch_ep->num_budget_microframes = min_num_budget;
+		load_ep_bw(udev, sch_bw, sch_ep);
 	}
 
-	/* update bus bandwidth info */
-	update_bus_bw(sch_bw, sch_ep, 1);
+end_check_bw:
+	dev_dbg(&udev->dev, "ep %02x: %s to allocate bw: "
+		"offset/cs count=%d/%u burst/repeat=%x/%x bw/boundary=%u/%u\n",
+		((struct usb_host_endpoint *)sch_ep->ep)->desc.bEndpointAddress,
+		(ret ? "failed" : "succeed"),
+		min_index, sch_ep->cs_count,
+		sch_ep->burst_mode, sch_ep->repeat,
+		min_bw, bw_boundary);
 
-	return 0;
+	dump_sch_bw(udev, sch_bw, sch_ep);
+
+	return ret;
 }
 
+int check_sch_bw(struct usb_hcd *hcd, struct usb_device *udev)
+{
+	struct xhci_hcd_mtk *mtk = hcd_to_mtk(hcd);
+	struct mu3h_sch_ep_info *sch_ep, *tmp;
+	struct xhci_hcd *xhci;
+	int ret;
+
+	dev_dbg(&udev->dev, "%s\n", __func__);
+
+	xhci = hcd_to_xhci(hcd);
+	list_for_each_entry(sch_ep, &mtk->bw_ep_list_new, endpoint) {
+		struct mu3h_sch_bw_info *sch_bw = get_bw_info(hcd, udev, sch_ep->ep);
+
+		ret = check_and_load_ep(udev, sch_bw, sch_ep);
+		if (ret) {
+			xhci_err(xhci, "Not enough bandwidth!\n");
+			return ret;
+		}
+	}
+
+	list_for_each_entry_safe(sch_ep, tmp, &mtk->bw_ep_list_new, endpoint) {
+		struct mu3h_sch_bw_info *sch_bw = get_bw_info(hcd, udev, sch_ep->ep);
+		list_move_tail(&sch_ep->endpoint, &sch_bw->bw_ep_list);
+	}
+
+    return 0;
+}
 static bool need_bw_sch(struct usb_host_endpoint *ep,
 	enum usb_device_speed speed, int has_tt)
 {
@@ -581,6 +794,7 @@ int xhci_mtk_sch_init(struct xhci_hcd_mtk *mtk)
 	for (i = 0; i < num_usb_bus; i++)
 		INIT_LIST_HEAD(&sch_array[i].bw_ep_list);
 
+	INIT_LIST_HEAD(&mtk->bw_ep_list_new);
 	mtk->sch_array = sch_array;
 
 	return 0;
@@ -601,11 +815,8 @@ int xhci_mtk_add_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 	struct xhci_ep_ctx *ep_ctx;
 	struct xhci_slot_ctx *slot_ctx;
 	struct xhci_virt_device *virt_dev;
-	struct mu3h_sch_bw_info *sch_bw;
 	struct mu3h_sch_ep_info *sch_ep;
-	struct mu3h_sch_bw_info *sch_array;
 	unsigned int ep_index;
-	int bw_index;
 	int ret = 0;
 
 	xhci = hcd_to_xhci(hcd);
@@ -613,12 +824,34 @@ int xhci_mtk_add_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 	ep_index = xhci_get_endpoint_index(&ep->desc);
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->in_ctx);
 	ep_ctx = xhci_get_ep_ctx(xhci, virt_dev->in_ctx, ep_index);
-	sch_array = mtk->sch_array;
 
-	xhci_dbg(xhci, "%s() type:%d, speed:%d, mpkt:%d, dir:%d, ep:%p\n",
-		__func__, usb_endpoint_type(&ep->desc), udev->speed,
+	xhci_dbg(xhci, "%s() speed:%s, num:%d, type:%s, mpks:%d, dir:%s, ep@0x%p\n",
+	    __func__, usb_speed_string(udev->speed),
+		usb_endpoint_num(&ep->desc),
+		({char *type;
+		switch (usb_endpoint_type(&ep->desc)) {
+		case USB_ENDPOINT_XFER_CONTROL:
+			type = "ctrl";
+			break;
+
+		case USB_ENDPOINT_XFER_ISOC:
+			type = "isoc";
+			break;
+
+		case USB_ENDPOINT_XFER_BULK:
+			type = "bulk";
+			break;
+
+		case USB_ENDPOINT_XFER_INT:
+			type = "intr";
+			break;
+
+		default:
+			type = "unknown type";
+			break;
+		} type; }),
 		usb_endpoint_maxp(&ep->desc),
-		usb_endpoint_dir_in(&ep->desc), ep);
+		usb_endpoint_dir_in(&ep->desc) ? "in" : "out", ep);
 
 	if (!need_bw_sch(ep, udev->speed, slot_ctx->tt_info & TT_SLOT)) {
 		/*
@@ -632,77 +865,85 @@ int xhci_mtk_add_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 		return 0;
 	}
 
-	bw_index = get_bw_index(xhci, udev, ep);
-	sch_bw = &sch_array[bw_index];
-
 	sch_ep = create_sch_ep(udev, ep, ep_ctx);
 	if (IS_ERR_OR_NULL(sch_ep))
 		return -ENOMEM;
 
 	setup_sch_info(udev, ep_ctx, sch_ep);
 
-	ret = check_sch_bw(udev, sch_bw, sch_ep);
-	if (ret) {
-		xhci_err(xhci, "Not enough bandwidth!\n");
-		if (is_fs_or_ls(udev->speed))
-			drop_tt(udev);
+	list_add_tail(&sch_ep->endpoint, &mtk->bw_ep_list_new);
 
-		kfree(sch_ep);
+	ret = check_sch_bw(hcd, udev);
+
+	if (ret) {
+		free_sch_ep(udev, sch_ep);
+		list_del(&sch_ep->endpoint);
 		return -ENOSPC;
 	}
-
-	list_add_tail(&sch_ep->endpoint, &sch_bw->bw_ep_list);
 
 	ep_ctx->reserved[0] |= cpu_to_le32(EP_BPKTS(sch_ep->pkts)
 		| EP_BCSCOUNT(sch_ep->cs_count) | EP_BBM(sch_ep->burst_mode));
 	ep_ctx->reserved[1] |= cpu_to_le32(EP_BOFFSET(sch_ep->offset)
 		| EP_BREPEAT(sch_ep->repeat));
 
-	xhci_dbg(xhci, " PKTS:%x, CSCOUNT:%x, BM:%x, OFFSET:%x, REPEAT:%x\n",
-			sch_ep->pkts, sch_ep->cs_count, sch_ep->burst_mode,
-			sch_ep->offset, sch_ep->repeat);
+	xhci_info(xhci,
+		"hardware ep ctx pkts:%u, cs_count:%u, burst_mode:%u, offset:%u, repeat:%u\n",
+		sch_ep->pkts, sch_ep->cs_count, sch_ep->burst_mode, sch_ep->offset, sch_ep->repeat);
 
-	return 0;
+	return ret;
 }
 EXPORT_SYMBOL_GPL(xhci_mtk_add_ep_quirk);
 
 void xhci_mtk_drop_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 		struct usb_host_endpoint *ep)
 {
-	struct xhci_hcd_mtk *mtk = hcd_to_mtk(hcd);
-	struct xhci_hcd *xhci;
+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	struct xhci_slot_ctx *slot_ctx;
 	struct xhci_virt_device *virt_dev;
-	struct mu3h_sch_bw_info *sch_array;
 	struct mu3h_sch_bw_info *sch_bw;
 	struct mu3h_sch_ep_info *sch_ep;
-	int bw_index;
 
-	xhci = hcd_to_xhci(hcd);
 	virt_dev = xhci->devs[udev->slot_id];
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->in_ctx);
-	sch_array = mtk->sch_array;
 
-	xhci_dbg(xhci, "%s() type:%d, speed:%d, mpks:%d, dir:%d, ep:%p\n",
-		__func__, usb_endpoint_type(&ep->desc), udev->speed,
+	xhci_info(xhci, "%s() speed:%s, num:%d, type:%s, mpks:%d, dir:%s, ep@0x%p\n",
+		__func__, usb_speed_string(udev->speed),
+		usb_endpoint_num(&ep->desc),
+		({char *type;
+		switch (usb_endpoint_type(&ep->desc)) {
+		case USB_ENDPOINT_XFER_CONTROL:
+			type = "ctrl";
+			break;
+
+		case USB_ENDPOINT_XFER_ISOC:
+			type = "isoc";
+			break;
+
+		case USB_ENDPOINT_XFER_BULK:
+			type = "bulk";
+			break;
+
+		case USB_ENDPOINT_XFER_INT:
+			type = "intr";
+			break;
+
+		default:
+			type = "unknown type";
+			break;
+		} type; }),
 		usb_endpoint_maxp(&ep->desc),
-		usb_endpoint_dir_in(&ep->desc), ep);
+		usb_endpoint_dir_in(&ep->desc) ? "in" : "out", ep);
 
 	if (!need_bw_sch(ep, udev->speed, slot_ctx->tt_info & TT_SLOT))
 		return;
 
-	bw_index = get_bw_index(xhci, udev, ep);
-	sch_bw = &sch_array[bw_index];
+	sch_bw = get_bw_info(hcd, udev, ep);
 
 	list_for_each_entry(sch_ep, &sch_bw->bw_ep_list, endpoint) {
 		if (sch_ep->ep == ep) {
-			update_bus_bw(sch_bw, sch_ep, 0);
+			unload_ep_bw(udev, sch_bw, sch_ep);
 			list_del(&sch_ep->endpoint);
-			if (is_fs_or_ls(udev->speed)) {
-				list_del(&sch_ep->tt_endpoint);
-				drop_tt(udev);
-			}
-			kfree(sch_ep);
+			free_sch_ep(udev, sch_ep);
 			break;
 		}
 	}

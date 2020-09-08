@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f3a9108_32457432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 151
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-08T08:41:35Z",
+      "side": 1,
+      "message": "Pick CL:2383371 (HACK: mmc: enable necessary clock) and CL:2397911 (HACK: arm64: dts: mt8192: Enable necessary mmc clock)",
+      "revId": "7092bc1e772ded62fb95f80892dc443dbe015e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

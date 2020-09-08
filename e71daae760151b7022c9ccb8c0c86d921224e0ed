@@ -16,6 +16,23 @@
       "revId": "e71daae760151b7022c9ccb8c0c86d921224e0ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4abf51b_01113cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-08T02:39:32Z",
+      "side": 1,
+      "message": "Is this going to be enabled in other kernels we well ? It seems to make little sense to only enable it in chromeos-4.4.",
+      "revId": "e71daae760151b7022c9ccb8c0c86d921224e0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

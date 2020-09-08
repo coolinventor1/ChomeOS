@@ -843,7 +843,7 @@
 &i2c3 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c3_pins>;
-	status = "okay";
+	status = "disable";
 	clock-frequency = <100000>;
 
 	anx_bridge: anx7625@58 {

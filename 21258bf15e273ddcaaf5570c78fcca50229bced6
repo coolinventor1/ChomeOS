@@ -63,6 +63,30 @@
       "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d90aff_1b605f94",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-09-08T02:16:25Z",
+      "side": 1,
+      "message": "Most if not all netfilter modules should probably be \u0027m\u0027, but this is potentially tedious and risky to change, so that should be investigated separately.\n\nFor instance as long as we have ARC container, since autoloading inside teh container is disabled by Android itself, any module currently needed only for ARC that we would move from \u0027y\u0027 to \u0027m\u0027 would likely cause something to break inside ARC and we would need to manually force load the module instead.",
+      "parentUuid": "fd593441_eeb14fee",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 34
+      },
+      "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

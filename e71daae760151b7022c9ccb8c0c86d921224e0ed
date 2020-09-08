@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1934ecc_10460f31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-09-08T02:16:25Z",
+      "side": 1,
+      "message": "LGTM. Deferring to groeck@ or jorgelo@ for approval.\n\nOn top of what Jie wrote in the commit descr, the immediate application will be tagging update engine traffic so that we can finally download image updates over a VPN when there is no other options (inside China for instance).",
+      "revId": "e71daae760151b7022c9ccb8c0c86d921224e0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

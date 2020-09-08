@@ -87,6 +87,30 @@
       "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cae1916_89187442",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2020-09-08T02:54:45Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation!",
+      "parentUuid": "29d90aff_1b605f94",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 34
+      },
+      "revId": "21258bf15e273ddcaaf5570c78fcca50229bced6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

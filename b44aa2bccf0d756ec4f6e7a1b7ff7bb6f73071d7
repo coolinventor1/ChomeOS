@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dddda6af_d7529ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-08T02:09:23Z",
+      "side": 1,
+      "message": "Pick CL:2397120 (DO-NOT-SUBMIT: Snapshot of SPI-nor patches), CL:2352392 (WIP: spi: support 36bit dma addressing to mediatek spi-nor), CL:2355646 (WIP: spi: spi-mtk-nor: fix supports_op to apply standard spi properties), CL:2340939 (DO-NOT-SUBMIT: CHROMIUM: config: switch mtk spi-nor driver), squash CL:2340940 (HACK: CHROMIUM: arm64: dts: mt8192: Specify clock and interrupt to spi-nor controller), CL:2355647 (HACK: CHROMIUM: arm64: dts: mt8192: use 52Mhz for AP spi-nor), CL:2355648 (HACK: CHROMIUM: arm64: dts: mt8192: use dual mode for API spi-nor flash) into CL:2217583 (WIP: arm64: dts: mt8192: Add SPI-NOR controller) and CL:2217582 (CHROMIUM: arm64: dts: mt8192: asurada: Add SPI-NOR controller)",
+      "revId": "b44aa2bccf0d756ec4f6e7a1b7ff7bb6f73071d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

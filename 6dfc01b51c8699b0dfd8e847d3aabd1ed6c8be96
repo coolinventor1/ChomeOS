@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2898f576_388bbd4b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-08T16:05:27Z",
+      "side": 1,
+      "message": "Please add \"mediatek,mt8183-jpgenc\" as the first compatible string to take into account possible divergence between SoCs in the future.",
+      "revId": "6dfc01b51c8699b0dfd8e847d3aabd1ed6c8be96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9bdf623_321aeb62",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-08T16:05:27Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary, because larbs are now managed automatically by the iommu driver.",
+      "revId": "6dfc01b51c8699b0dfd8e847d3aabd1ed6c8be96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

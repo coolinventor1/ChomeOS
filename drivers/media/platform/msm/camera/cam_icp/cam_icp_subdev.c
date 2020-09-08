@@ -192,13 +192,13 @@ static int cam_icp_probe(struct platform_device *pdev)
 		goto hw_alloc_fail;
 	}
 
-	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
-	devm_of_platform_populate(&pdev->dev);
-
 	rc = cam_icp_hw_mgr_init(pdev->dev.of_node, (uint64_t *)hw_mgr_intf,
 				 &iommu_hdl);
 	if (rc) {
-		CAM_ERR(CAM_ICP, "ICP HW manager init failed: %d", rc);
+		if (rc == -EPROBE_DEFER)
+			CAM_DBG(CAM_ICP, "ICP HW manager init deferred");
+		else
+			CAM_ERR(CAM_ICP, "ICP HW manager init failed: %d", rc);
 		goto hw_init_fail;
 	}
 
@@ -225,7 +225,7 @@ static int cam_icp_probe(struct platform_device *pdev)
 	g_icp_dev.open_cnt = 0;
 	mutex_init(&g_icp_dev.icp_lock);
 
-	CAM_DBG(CAM_ICP, "ICP probe complete");
+	CAM_INFO(CAM_ICP, "ICP probe complete");
 
 	return rc;
 

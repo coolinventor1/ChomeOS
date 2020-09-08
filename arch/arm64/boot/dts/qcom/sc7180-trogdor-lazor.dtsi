@@ -53,6 +53,10 @@ ap_ts_pen_1v8: &i2c4 {
 	};
 };
 
+&trackpad {
+	interrupts = <58 IRQ_TYPE_EDGE_FALLING>;
+};
+
 /* PINCTRL - modifications to sc7180-trogdor.dtsi */
 
 &ts_reset_l {
@@ -189,4 +193,14 @@ ap_ts_pen_1v8: &i2c4 {
 			  "AP_TS_PEN_I2C_SCL",
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL";
+
+	tp_int_odl: tp-int-odl {
+		pinmux {
+			pins = "gpio58";
+		};
+
+		pinconf {
+			pins = "gpio58";
+		};
+	};
 };

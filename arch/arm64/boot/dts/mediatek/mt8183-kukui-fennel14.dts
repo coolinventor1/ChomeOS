@@ -5,7 +5,11 @@
 
 /dts-v1/;
 #include "mt8183-kukui-jacuzzi.dtsi"
+<<<<<<< HEAD   (42030e CHROMIUM: arm64: dts: mt8183: kodama: Separate UF camera nod)
 #include "mt8183-kukui-audio-da7219.dtsi"
+=======
+#include "mt8183-kukui-audio-da7219-rt1015p.dtsi"
+>>>>>>> CHANGE (0bcb0b CHROMIUM: arm64: dts: mt8183: use da7219-rt1015p on fennel a)
 
 / {
 	model = "Google fennel14 board";

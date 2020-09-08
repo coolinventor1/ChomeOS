@@ -16,6 +16,23 @@
       "revId": "91a562916d0eb730deac7c4cdab0cad2a03b6e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22fb358_3dda0b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 152
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-09-08T09:46:10Z",
+      "side": 1,
+      "message": "hi CK,\n\nWith this CL https://crrev.com/c/2184671, we\u0027ll hit issue http://b/167988392. As long as we don\u0027t insert a usb and reboot, the kernel can\u0027t detect usb.",
+      "revId": "91a562916d0eb730deac7c4cdab0cad2a03b6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

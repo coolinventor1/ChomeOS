@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41efc47d_a0e3ce47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 150
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-08T02:42:34Z",
+      "side": 1,
+      "message": "Squash CL:2310550 (CHROMIUM: MALI: Fixup for Mali core) into CL:2286174 (CHROMIUM: MALI: Mali core changes for platform) and squash CL:2310551 (CHROMIUM: MALI: Fixup for platform code) into CL:2286173 (CHROMIUM: MALI: Add platform depenedent files)",
+      "revId": "9198b541b7428e80ff0ae4ae423a2bbb52d99d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

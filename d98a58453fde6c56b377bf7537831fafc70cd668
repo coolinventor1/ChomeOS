@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc92229b_a6cc6450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-08T07:10:09Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nHelp merge the three ones into master?\n\nThen I pull the mt8192 v2 here?",
+      "revId": "d98a58453fde6c56b377bf7537831fafc70cd668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

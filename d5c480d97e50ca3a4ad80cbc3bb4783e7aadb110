@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df253a73_f3e5ebec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-08T22:30:29Z",
+      "side": 1,
+      "message": "Oh, that\u0027s with an old patch.  Should have been:\n\n  dd if\u003d/sys/devices/platform/soc@0/784000.efuse/qfprom0/nvmem bs\u003d1 skip\u003d$((0x000)) count\u003d$((0x128 - 0x000 )) | hexdump -C\n  dd if\u003d/sys/devices/platform/soc@0/784000.efuse/qfprom0/nvmem bs\u003d1 skip\u003d$((0x148)) count\u003d$((0x220 - 0x148)) | hexdump -C\n  dd if\u003d/sys/devices/platform/soc@0/784000.efuse/qfprom0/nvmem bs\u003d1 skip\u003d$((0x228)) count\u003d$((0x8ff - 0x228)) | hexdump -C",
+      "parentUuid": "733753ba_70e9c5de",
+      "revId": "d5c480d97e50ca3a4ad80cbc3bb4783e7aadb110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "252e07c7_ac497b68",
         "filename": "drivers/nvmem/qfprom.c",
         "patchSetId": 1

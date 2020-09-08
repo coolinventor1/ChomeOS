@@ -300,6 +300,16 @@ ap_ts_pen_1v8: &i2c4 {
 			  "AP_TS_PEN_I2C_SCL",
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL";
+
+	tp_int_odl: tp-int-odl {
+		pinmux {
+			pins = "gpio58";
+		};
+
+		pinconf {
+			pins = "gpio58";
+		};
+	};
 };
 
 &uart3 {

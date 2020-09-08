@@ -117,16 +117,16 @@ int cam_a5_probe(struct platform_device *pdev)
 	struct cam_a5_device_core_info *core_info = NULL;
 	struct cam_a5_device_hw_info *hw_info = NULL;
 	struct device_node *cdm_intf;
-	struct platform_device *cdm_pdev;
+	struct platform_device *cdm_dev;
 
 	/* Check, that the CPAS interface is available */
 	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
-	cdm_pdev = of_find_device_by_node(cdm_intf);
-	if (!cdm_pdev || !cdm_pdev->dev.driver) {
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
 		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
 		return -EPROBE_DEFER;
 	}
-	put_device(&cdm_pdev->dev);
+	put_device(&cdm_dev->dev);
 
 	a5_dev_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!a5_dev_intf)

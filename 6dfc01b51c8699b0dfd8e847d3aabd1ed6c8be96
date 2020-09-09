@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b22e2e3e_28ca81a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T21:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0e40ef_b2841197",
+      "revId": "6dfc01b51c8699b0dfd8e847d3aabd1ed6c8be96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2898f576_388bbd4b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 3

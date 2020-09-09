@@ -16,6 +16,24 @@
       "revId": "455561fb20918efc0537d9d9222f93625d5cf67d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3606567_ccb93cfe",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-09-09T22:11:49Z",
+      "side": 1,
+      "message": "The default for mesh interface is still 0 (disabled), just for be cautious not to drop mesh control or STP frames.\n\nThe per interface tuning for 2G (500kbps) and 5G (1000mbps) are also not applied here, which can be tuned using experiment flags.",
+      "parentUuid": "a187b7a5_261ec48c",
+      "revId": "455561fb20918efc0537d9d9222f93625d5cf67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

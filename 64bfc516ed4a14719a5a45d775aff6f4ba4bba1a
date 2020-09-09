@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "458504f5_065f7182",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-09T11:14:06Z",
+      "side": 1,
+      "message": "Ack\n\nDiscussed on the mailing list",
+      "parentUuid": "5280b0dd_8c5c9829",
+      "revId": "64bfc516ed4a14719a5a45d775aff6f4ba4bba1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95b06f50_b7201bc6",
         "filename": "drivers/media/i2c/dw9768.c",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "64bfc516ed4a14719a5a45d775aff6f4ba4bba1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a48f9a1_cff783dd",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-09T11:14:06Z",
+      "side": 1,
+      "message": "Ack\n\nDiscussed on the mailing list",
+      "parentUuid": "95b06f50_b7201bc6",
+      "revId": "64bfc516ed4a14719a5a45d775aff6f4ba4bba1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

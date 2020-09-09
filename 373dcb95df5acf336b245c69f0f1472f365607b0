@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1a62371_ab9491fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 153
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-09T05:35:57Z",
+      "side": 1,
+      "message": "Drop CL:2184671 (WIP: xhci: mediatek: add mt8192 xHCI runtime support) because of issue 167988392",
+      "revId": "373dcb95df5acf336b245c69f0f1472f365607b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

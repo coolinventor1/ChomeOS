@@ -16,6 +16,24 @@
       "revId": "535fb1fe926b73b2c15500620748b5f92a84d228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177a22f8_aba0a30e",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4709,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-09T20:41:34Z",
+      "side": 1,
+      "message": "Sure. Will fix that.",
+      "parentUuid": "c4419a49_a1bebbca",
+      "revId": "535fb1fe926b73b2c15500620748b5f92a84d228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

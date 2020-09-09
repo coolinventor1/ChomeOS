@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc2cf697_cade48c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-09-09T18:27:28Z",
+      "side": 1,
+      "message": "generate-its-script.sh is the actual name of the script with dashes instead of underscores.",
+      "revId": "64b272189a3fc35004125391fdfa0127cb8a781a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7337bbf1_8f305f32",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -30,6 +47,23 @@
       "writtenOn": "2020-09-08T12:51:13Z",
       "side": 1,
       "message": "Reminder ~ Can anyone kindly review this and provide comments ?",
+      "revId": "64b272189a3fc35004125391fdfa0127cb8a781a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bc05270_16bcc604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-09-09T18:27:28Z",
+      "side": 1,
+      "message": "This looks okay to me, but I haven\u0027t done any work with either this script or device trees in years, so I think it\u0027s probably worthwhile getting a +2 from someone who actually has some more recent context.\n",
       "revId": "64b272189a3fc35004125391fdfa0127cb8a781a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

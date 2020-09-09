@@ -16,6 +16,24 @@
       "revId": "f20fec5647887b98d847af694e671b9444113155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5ac6f13_9271ea5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-09T06:04:01Z",
+      "side": 1,
+      "message": "I mean my local CtsDeqpTestCases passed in a row, but lab doesn\u0027t give the green light on that due to unknown crashes, still retrying.",
+      "parentUuid": "4ae43781_2f5cd611",
+      "revId": "f20fec5647887b98d847af694e671b9444113155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

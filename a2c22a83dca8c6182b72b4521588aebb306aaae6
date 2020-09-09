@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73541014_bcd8627b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-09T18:30:59Z",
+      "side": 1,
+      "message": "dbasehore@ for conflict resolution in cpuidle.c: Context conflict between commits\n    c12a4e6ac32c (\"cpuidle: Fixup IRQ state\")\nand\n    dac9f7e8f74b (\"FROMLIST: BACKPORT: freeze: Add error reporting\")",
+      "revId": "a2c22a83dca8c6182b72b4521588aebb306aaae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

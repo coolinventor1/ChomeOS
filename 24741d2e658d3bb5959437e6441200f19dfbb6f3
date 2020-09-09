@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9e89b57_38fede9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-09-09T03:52:24Z",
+      "side": 1,
+      "message": "Some missing fixes for crrev.com/c/1827047. PTAL.",
+      "revId": "24741d2e658d3bb5959437e6441200f19dfbb6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

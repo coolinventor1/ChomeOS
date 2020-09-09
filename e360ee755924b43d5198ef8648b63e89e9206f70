@@ -16,6 +16,24 @@
       "revId": "e360ee755924b43d5198ef8648b63e89e9206f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "009191a7_3e4cda48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-09T20:39:53Z",
+      "side": 1,
+      "message": "Hi Sean, \nThis series also has its own conflicts. In short this series is also not clean backport. \nUnfortunately its a huge gap in i915 driver w.r.t v5.4 kernel which is why we see lot of conflicts now.",
+      "parentUuid": "93c843b5_ca8fb0e9",
+      "revId": "e360ee755924b43d5198ef8648b63e89e9206f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6633f08a_966c131f",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T23:42:51Z",
+      "side": 1,
+      "message": "Since we return an error in this case, shouldn\u0027t this stay as CAM_ERR?",
+      "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375b177b_5f3212bc",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T23:42:51Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this happen automatically for any platform device that has the power-domains property in its DT node?",
+      "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

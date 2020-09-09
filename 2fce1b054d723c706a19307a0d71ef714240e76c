@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414d8574_791096f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-09T21:04:17Z",
+      "side": 1,
+      "message": "Let\u0027s not keep DRM_DEBUG, it\u0027ll just cause more conflicts in the future.\n\nI wonder if we should just run the cocci script in af67009c14391 on our kernel to catch up. @marcheu, @jsbarnes, thoughts on that?",
+      "revId": "2fce1b054d723c706a19307a0d71ef714240e76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cb25e64_4bbcca55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-09T03:43:34Z",
+      "side": 1,
+      "message": "@lkjoon, I\u0027ve pick this patch into Asurada ToT, should I pick your latest modification into ToT?",
+      "revId": "eda463beb0bf4f75594199142b3a8368803f1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

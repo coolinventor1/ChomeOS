@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac18abea_627c3310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T23:16:34Z",
+      "side": 1,
+      "message": "I commented on this issue in the initial driver patch, but I see it\u0027s fixed here, so feel free to ignore that comment.",
+      "revId": "f4d70c8e7c3b8d79ce34e5b0f369a18b83a99014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

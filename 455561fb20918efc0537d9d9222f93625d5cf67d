@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a187b7a5_261ec48c",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-09-09T21:35:33Z",
+      "side": 1,
+      "message": "default value for mesh interface (500 Kbps?) ?",
+      "revId": "455561fb20918efc0537d9d9222f93625d5cf67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

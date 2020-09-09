@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bebfbee6_5da27261",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_io_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:42:52Z",
+      "side": 1,
+      "message": "I wonder what\u0027s the point of writel_relaxed() if it\u0027s preceded by a wmb().",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

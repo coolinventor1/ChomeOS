@@ -302,6 +302,7 @@ static int tpm_tis_plat_remove(struct platform_device *pdev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(&pdev->dev);
 
+	printk(KERN_ERR "%s unregister", __func__);
 	tpm_chip_unregister(chip);
 	tpm_tis_remove(chip);
 

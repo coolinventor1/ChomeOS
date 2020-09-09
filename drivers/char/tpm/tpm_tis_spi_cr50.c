@@ -12,6 +12,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/pm.h>
+#include <linux/reboot.h>
 #include <linux/spi/spi.h>
 #include <linux/wait.h>
 
@@ -47,6 +48,8 @@ struct cr50_spi_phy {
 	unsigned int irq_confirmation_attempt;
 	bool irq_needs_confirmation;
 	bool irq_confirmed;
+
+	struct notifier_block restart_handler;
 };
 
 static inline struct cr50_spi_phy *to_cr50_spi_phy(struct tpm_tis_spi_phy *phy)
@@ -245,6 +248,54 @@ static void cr50_print_fw_version(struct tpm_tis_data *data)
 	dev_info(&phy->spi_device->dev, "Cr50 firmware version: %s\n", fw_ver);
 }
 
+#define CONFIG_EXTENSION_COMMAND 0xbaccd00a
+#define VENDOR_CC_RESET_EC 53
+
+static int cr50_reset_ec(struct tpm_chip *chip)
+{
+	struct tpm_buf buf;
+	int rc;
+
+	if (chip == NULL) {
+		return -EINVAL;
+	}
+	printk(KERN_INFO "chip = %p, chip->ops = %p", chip, chip->ops);
+
+	/* TODO(pihsun): What's the tag argument for? */
+	rc = tpm_buf_init(&buf, TPM2_ST_NO_SESSIONS, CONFIG_EXTENSION_COMMAND);
+	if (rc)
+		return rc;
+
+	tpm_buf_append_u16(&buf, VENDOR_CC_RESET_EC);
+
+	if (chip->ops != NULL)
+		rc = tpm_transmit_cmd(chip, &buf, 0, "extension reset ec");
+	printk(KERN_INFO "rc = %d\n", rc);
+	tpm_buf_destroy(&buf);
+
+	return rc;
+}
+
+static int cr50_restart_handler(struct notifier_block *this,
+		unsigned long code, void *unused) {
+	struct cr50_spi_phy *cr50_phy =
+		container_of(this, struct cr50_spi_phy, restart_handler);
+	struct tpm_chip *chip =
+		dev_get_drvdata(&cr50_phy->spi_phy.spi_device->dev);
+	int ret;
+
+	dev_info(&cr50_phy->spi_phy.spi_device->dev,
+		 "Restart handler code = %d\n", code);
+
+	/* if (code != REBOOT_HARD) */
+		/* return NOTIFY_DONE; */
+
+	ret = cr50_reset_ec(chip);
+	printk(KERN_ERR "ret = %d\n", ret);
+
+	return NOTIFY_DONE;
+}
+
 int cr50_spi_probe(struct spi_device *spi)
 {
 	struct tpm_tis_spi_phy *phy;
@@ -301,6 +352,11 @@ int cr50_spi_probe(struct spi_device *spi)
 
 	chip = dev_get_drvdata(&spi->dev);
 	chip->flags |= TPM_CHIP_FLAG_FIRMWARE_POWER_MANAGED;
+
+	cr50_phy->restart_handler.notifier_call = cr50_restart_handler;
+	cr50_phy->restart_handler.priority = 192;
+
+	register_restart_handler(&cr50_phy->restart_handler);
 
 	return 0;
 }

@@ -33,6 +33,24 @@
       "revId": "91a562916d0eb730deac7c4cdab0cad2a03b6e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a1cff06_5f246823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 152
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-09T01:51:43Z",
+      "side": 1,
+      "message": "@Zhanyong, please help to fix this USB problem.",
+      "parentUuid": "c22fb358_3dda0b8d",
+      "revId": "91a562916d0eb730deac7c4cdab0cad2a03b6e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

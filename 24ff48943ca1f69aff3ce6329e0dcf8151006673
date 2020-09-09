@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dde82341_881e9e6a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "nit: No need to explicitly add status \u003d \"ok\", because it\u0027s so by default.",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa9a4c7_6a4aacf5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "Please use the right macros, like GIC_SPI or IRQ_TYPE_LEVEL_HIGH (of course depending on what\u0027s the right value).",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc6996d_f2613022",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "What is regulator-names? Aren\u0027t regulators exposed by the \u003cname\u003e-supply \u003d \u003cspecifier\u003e bindings?",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c15d8ef_538d5e77",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this have a corresponding clocks property with specifiers of these clocks?",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8d7610_cdd6a247",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "What is \"label\"? Is it a standard property?",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b86de8_c576d780",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T22:27:26Z",
+      "side": 1,
+      "message": "What\u0027s cell-index?",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

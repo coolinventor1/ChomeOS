@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c76682df_91bf54f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-09T23:51:03Z",
+      "side": 1,
+      "message": "this is actually a cfg80211 def, IIUC: enum rate_info_bw. (Not your fault -- that\u0027s the original description.)\n\nThis also seems like an area where ath10k should be error-checking, to make sure the cfg80211 enum size doesn\u0027t exceed the array.\n\nFood for thought, if you care to spend any time on ath10k driver patching. We should probably get you set up with upstream workflows for this sometime. I threw a few short notes (\"upstreaming patches\") on the Noogler checklist previously, if you haven\u0027t seen this before:\nhttps://docs.google.com/document/d/1GA-RMmtE71XlvO0nsoANwYxRduGTxWlOjYv6R_OW4jQ/edit",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "24741d2e658d3bb5959437e6441200f19dfbb6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9e89b57_38fede9e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -13,6 +36,23 @@
       "writtenOn": "2020-09-09T03:52:24Z",
       "side": 1,
       "message": "Some missing fixes for crrev.com/c/1827047. PTAL.",
+      "revId": "24741d2e658d3bb5959437e6441200f19dfbb6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "896fe18a_86b7afb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-09T23:51:03Z",
+      "side": 1,
+      "message": "it\u0027s a little dangerous if we do backport ath10k_dbg_sta_dump_tx_stats() someday, but we likely don\u0027t need to port a ton more stuff to 4.14, so hopefully this doesn\u0027t become a problem",
       "revId": "24741d2e658d3bb5959437e6441200f19dfbb6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

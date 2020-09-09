@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c36726e_b98e05e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 154
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-09T07:47:39Z",
+      "side": 1,
+      "message": "Pick CL:2397108 (WIP: clk: mediatek: add clk flag for i2c_sel), squash CL:2395635 (WIP: arm64: dts: modify i2c controller nodes for MT8192) into CL:2131647 (WIP: arm64: dts: mt8192: Add i2c node), CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes), CL:2164406 (CHROMIUM: arm64: dts: mt8192: asurada: Add I2C busses), CL:2167673 (CHROMIUM: arm64: dts: mt8192: asurada: Add i2c1/i2c6 buses), CL:2247581 (CHROMIUM: arm64: dts: mt8192: asurada: Add i2c7 buses).",
+      "revId": "40ad5c4d47ec824f0c6844744f0594bf2b474e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

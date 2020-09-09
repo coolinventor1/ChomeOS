@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e7c11db_2ed4497d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-09T13:32:44Z",
+      "side": 1,
+      "message": "To enable kernel logs on serial console: earlycon\ndisable kernel logs on serial console: console\u003d",
+      "revId": "5f7ea30238715eeb7bf6308a48acb1ddc7fd0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

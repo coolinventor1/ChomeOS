@@ -232,6 +232,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593f8f70_5bfa0d10",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-09-09T07:16:38Z",
+      "side": 1,
+      "message": "1) What is the \"mediatek,vcodec_core\" property needed for? The driver can just match according to the compatible strings.\napply: There are two hw, one is lat ,another is core. \"mediatek,vcodec_core\" is used for core hw. The control flow is handled by lat, using \"mediatek,core \u003d \u003c\u0026vcodec_core\u003e\" to get core`s node when need to open core`s clk and power.\n2) The original CL mentions more register banks:\napply: will remove useless register define.\n\nwill like this:\n\t\tvcodec_lat: vcodec_lat@16000000 {\n\t\t\tcompatible \u003d \"mediatek,mt8192-vcodec-lat\";\n\t\t\treg \u003d \u003c0 0x16000000 0 0x1000\u003e,\t\t/* VDEC_SYS */\n\t\t\t\t \u003c0 0x16010000 0 0x800\u003e;\t\t/* VDEC_MISC */\n\t\t\tinterrupts \u003d \u003cGIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n\t\t\tiommus \u003d \u003c\u0026iommu0 M4U_PORT_L4_VDEC_MC_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_UFO_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PP_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_TILE_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_VLD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_VLD2_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT\u003e;\n\t\t\tmediatek,scp \u003d \u003c\u0026scp\u003e;\n\t\t\tmediatek,hw_id \u003d \u003c0\u003e;\n\t\t\tmediatek,larbs \u003d \u003c\u0026larb4\u003e;\n\t\t\tdma-ranges \u003d \u003c0x1 0x0 0x1 0x0 0x1 0x0\u003e;\n\t\t\tclocks \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_VDEC\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LAT\u003e,\n\t\t\t\t \u003c\u0026vdecsys CLK_VDEC_VDEC\u003e,\n\t\t\t\t \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tclock-names \u003d \"vdec-sel\", \"vdec-soc-vdec\", \"vdec-soc-lat\", \"vdec-vdec\", \"vdec-top\";\n\t\t\tassign-clock \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e;\n\t\t\tassign-clock-parent \u003d \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tpower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC2\u003e;\n\t\t\tmediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n\t\t};\n\n\t\tvcodec_core: vcodec_core@0x16025000 {\n\t\t\tcompatible \u003d \"mediatek,mt8192-vcodec-core\";\n\t\t\treg \u003d \u003c0 0x16025000 0 0x1000\u003e;\t\t/* VDEC_CORE_MISC */\n\t\t\tinterrupts \u003d \u003cGIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n\t\t\tiommus \u003d \u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT\u003e;\n\t\t\tmediatek,hw_id \u003d \u003c2\u003e;\n\t\t\tmediatek,larbs \u003d \u003c\u0026larb5\u003e;\n\t\t\tdma-ranges \u003d \u003c0x1 0x0 0x1 0x0 0x1 0x0\u003e;\n\t\t\tclocks \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_VDEC\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LAT\u003e,\n\t\t\t\t \u003c\u0026vdecsys CLK_VDEC_VDEC\u003e,\n\t\t\t\t \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tclock-names \u003d \"vdec-sel\", \"vdec-soc-vdec\", \"vdec-soc-lat\", \"vdec-vdec\", \"vdec-top\";\n\t\t\tassign-clock \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e;\n\t\t\tassign-clock-parent \u003d \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tpower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC\u003e;\n\t\t};",
+      "parentUuid": "1cd5df71_86669ab4",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

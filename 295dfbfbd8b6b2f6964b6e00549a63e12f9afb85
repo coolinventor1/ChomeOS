@@ -17,6 +17,46 @@
       "revId": "295dfbfbd8b6b2f6964b6e00549a63e12f9afb85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "506cdb8a_b34c5070",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-09T22:52:22Z",
+      "side": 1,
+      "message": "Looks like the biggest is that we have (\"FROMLIST: arm64: dts: qcom: sc7180: Increase the number of interconnect cells\")",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "295dfbfbd8b6b2f6964b6e00549a63e12f9afb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593c195d_629f009d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-09T22:52:22Z",
+      "side": 1,
+      "message": "It seems like Qualcomm is going to spin this to be partly / fully in the board files.  I\u0027m inclined to skip this change and just make a CHROMIUM patch in the trogdor dts file if we\u0027re going to land something as a short term fix since it seems like even Qualcomm is moving that way for IDP.  Then we don\u0027t need a pile of patches to revert later.  We can skip the picking sc7180.dtsi and the IDP patches.  I don\u0027t feel super strongly about it, though, so if you really think picking this patch is the way to go for a short term solution we can do it...",
+      "revId": "295dfbfbd8b6b2f6964b6e00549a63e12f9afb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

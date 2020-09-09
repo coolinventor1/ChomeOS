@@ -16,6 +16,24 @@
       "revId": "f9a2e7433b3f0de929afe6f4c9826d0019d0e4ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca77fd2c_1c1925e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-09T20:44:04Z",
+      "side": 1,
+      "message": "Already backported by bot: \nf07d9cf13d0c UPSTREAM: drm/i915/tgl: Add Wa_14010477008:tgl [Linux Patches Robot        Mon Jul 6 22:32:09 2020 +0000]",
+      "parentUuid": "cbbf4016_8a836a8b",
+      "revId": "f9a2e7433b3f0de929afe6f4c9826d0019d0e4ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

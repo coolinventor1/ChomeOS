@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ffff33f_24afe8ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-09T07:48:38Z",
+      "side": 1,
+      "message": "Squashed into CL:2131647 (WIP: arm64: dts: mt8192: Add i2c node), CL:2157432 (CHROMIUM: arm64: dts: mt8192: asurada: Add display nodes), CL:2164406 (CHROMIUM: arm64: dts: mt8192: asurada: Add I2C busses), CL:2167673 (CHROMIUM: arm64: dts: mt8192: asurada: Add i2c1/i2c6 buses), CL:2247581 (CHROMIUM: arm64: dts: mt8192: asurada: Add i2c7 buses).",
+      "revId": "9db87b9c6caafd97ac7cbb4fa7b2889a12a90340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

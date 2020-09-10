@@ -258,7 +258,7 @@ static void xhci_mtk_seal_work(struct work_struct *work)
 	xhci_dbg(xhci, "spm unseals xHCI controller %i\n", mtk->seal_status);
 	if (mtk->seal_status == SEAL_SUSPENDED) {
 		mtk->seal_status = SEAL_RESUMING;
-		pm_runtime_put_sync_autosuspend(mtk->dev);
+		pm_runtime_get(mtk->dev);
 	} else
 		xhci_warn(xhci,
 		 "Ignore seal wakeup source disordered in xHCI controller\n");

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d7aaa8_6101a6d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-10T16:19:07Z",
+      "side": 1,
+      "message": "Thanks you sean for all reviews. I had to rebase the series as it was way behind(behind 200+ patches). It was a clean rebase so no code changes. I have address all your comments. There are two patches where I cannot pull additional patches as that also causing conflicts. Replied in patches - let me know what you think.",
+      "revId": "1829542e57fc7806213cfd05831b404880bc13b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -131,6 +131,11 @@ config SND_SOC_ALL_CODECS
 	select SND_SOC_RT286 if I2C
 	select SND_SOC_RT298 if I2C
 	select SND_SOC_RT1011 if I2C
+<<<<<<< HEAD   (42030e CHROMIUM: arm64: dts: mt8183: kodama: Separate UF camera nod)
+=======
+	select SND_SOC_RT1015 if I2C
+	select SND_SOC_RT1015P if GPIOLIB
+>>>>>>> CHANGE (864883 BACKPORT: FROMGIT: ASoC: rt1015p: add codec driver)
 	select SND_SOC_RT1305 if I2C
 	select SND_SOC_RT5514 if I2C
 	select SND_SOC_RT5616 if I2C
@@ -796,6 +801,11 @@ config SND_SOC_RL6231
 	default y if SND_SOC_RT5677=y
 	default y if SND_SOC_RT5682=y
 	default y if SND_SOC_RT1011=y
+<<<<<<< HEAD   (42030e CHROMIUM: arm64: dts: mt8183: kodama: Separate UF camera nod)
+=======
+	default y if SND_SOC_RT1015=y
+	default y if SND_SOC_RT1015P=y
+>>>>>>> CHANGE (864883 BACKPORT: FROMGIT: ASoC: rt1015p: add codec driver)
 	default y if SND_SOC_RT1305=y
 	default m if SND_SOC_RT5514=m
 	default m if SND_SOC_RT5616=m
@@ -811,6 +821,11 @@ config SND_SOC_RL6231
 	default m if SND_SOC_RT5677=m
 	default m if SND_SOC_RT5682=m
 	default m if SND_SOC_RT1011=m
+<<<<<<< HEAD   (42030e CHROMIUM: arm64: dts: mt8183: kodama: Separate UF camera nod)
+=======
+	default m if SND_SOC_RT1015=m
+	default m if SND_SOC_RT1015P=m
+>>>>>>> CHANGE (864883 BACKPORT: FROMGIT: ASoC: rt1015p: add codec driver)
 	default m if SND_SOC_RT1305=m
 
 config SND_SOC_RL6347A
@@ -837,6 +852,16 @@ config SND_SOC_RT298
 config SND_SOC_RT1011
 	tristate
 
+<<<<<<< HEAD   (42030e CHROMIUM: arm64: dts: mt8183: kodama: Separate UF camera nod)
+=======
+config SND_SOC_RT1015
+	tristate
+
+config SND_SOC_RT1015P
+	tristate
+	depends on GPIOLIB
+
+>>>>>>> CHANGE (864883 BACKPORT: FROMGIT: ASoC: rt1015p: add codec driver)
 config SND_SOC_RT1305
 	tristate
 

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0fe40f5_aa361f44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-10T05:48:11Z",
+      "side": 1,
+      "message": "Sent to the list. I\u0027ll update this once it gets accepted. Thanks!\nhttps://lore.kernel.org/lkml/20200910054635.3337487-1-hsinyi@chromium.org/T/#u",
+      "parentUuid": "04231d9a_1ba18212",
+      "revId": "5f7ea30238715eeb7bf6308a48acb1ddc7fd0557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e7c11db_2ed4497d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

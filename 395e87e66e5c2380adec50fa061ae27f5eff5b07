@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8b54180_c10c968b",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-10T06:31:12Z",
+      "side": 1,
+      "message": "This message a little bit misleading. In fact some clocks like a \"ife_dsp_clk\" are not required for functional camera. Anyway, I will recover the old error message. We may modify this piece of code somehow later.",
+      "parentUuid": "6633f08a_966c131f",
+      "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "375b177b_5f3212bc",
         "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
         "patchSetId": 22
@@ -33,6 +51,24 @@
       "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982ec24b_345191e9",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-10T06:31:12Z",
+      "side": 1,
+      "message": "It sound like a common sense, but by design it is not. If we have more than one power domain for node (see cam_csidX), the only first domain will be enabled by automatically. In case of more domains the power up/down sequence can be more complicated and driver should take care to perform the sequence properly.",
+      "parentUuid": "375b177b_5f3212bc",
+      "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

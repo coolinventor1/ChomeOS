@@ -46,6 +46,30 @@
       "revId": "a0edafac7579cbf5be95218dc74bfc258f55c56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c074c754_30aaa697",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-10T10:21:46Z",
+      "side": 1,
+      "message": "Patch set 6 still has mt8173. Did you forget to amend the commit?",
+      "parentUuid": "79286983_788468f5",
+      "range": {
+        "startLine": 2025,
+        "startChar": 26,
+        "endLine": 2025,
+        "endChar": 32
+      },
+      "revId": "a0edafac7579cbf5be95218dc74bfc258f55c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

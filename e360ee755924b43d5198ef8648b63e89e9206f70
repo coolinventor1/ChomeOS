@@ -34,6 +34,24 @@
       "revId": "e360ee755924b43d5198ef8648b63e89e9206f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a23c959_60665f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-10T21:01:44Z",
+      "side": 1,
+      "message": "Right, but that\u0027s how we get into a mess like our 4.4/4.14/4.19 kernels.\n\nWe introduce small conflict resolutions everywhere and then backporting becomes increasingly more difficult because of these resolutions and missing series.\n\nI did a test run and the backport for that series (and its dependencies) is about 32 patches. The biggest conflicts are the cocci conversions that have been done upstream.\n\nSo I backported the cocci conversions and their dependencies, the set is here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2405291\n\nI think we should rebase this set on top once it lands.",
+      "parentUuid": "009191a7_3e4cda48",
+      "revId": "e360ee755924b43d5198ef8648b63e89e9206f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

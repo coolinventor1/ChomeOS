@@ -1202,7 +1202,8 @@ struct ath10k {
 
 	u8 aggr_sw_retry_thold;
 	u8 non_aggr_sw_retry_thold;
-	u8 ani_level;
+	u8 ofdm_level;
+	u8 cck_level;
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));

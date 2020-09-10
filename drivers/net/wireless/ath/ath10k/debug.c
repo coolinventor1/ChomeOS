@@ -1482,7 +1482,7 @@ static const struct file_operations fops_fw_dbglog = {
 
 #define ATH10K_ANI_CAP_SHIFT	16
 #define ATH10K_ANI_CAP_MASK	0x80000000
-#define ATH10K_ANI_LEVEL_MAX	9
+#define ATH10K_ANI_LEVEL_MAX	6
 #define ATH10K_ANI_LEVEL_AUTO	255
 
 static ssize_t ath10k_write_ani_level(struct file *file,
@@ -1493,8 +1493,8 @@ static ssize_t ath10k_write_ani_level(struct file *file,
 	char buf[32] = {0};
 	ssize_t rc;
 	u8 cap_enable;
-	u32 param;
-	u32 value;
+	u32 ofdm_param = 0, cck_param = 0;
+	u32 ofdm_level, cck_level;
 	int ret;
 
 	rc = simple_write_to_buffer(buf, sizeof(buf) - 1,
@@ -1504,10 +1504,9 @@ static ssize_t ath10k_write_ani_level(struct file *file,
 
 	buf[*ppos - 1] = '\0';
 
-	ret = sscanf(buf, "%u %u", &cap_enable, &value);
+	ret = sscanf(buf, "%u %u %u", &cap_enable, &ofdm_level, &cck_level);
 
-	if (ret != 2 ||
-	    (value >  ATH10K_ANI_LEVEL_MAX && value != ATH10K_ANI_LEVEL_AUTO))
+	if (ret != 3)
 		return -EINVAL;
 
 	mutex_lock(&ar->conf_mutex);
@@ -1518,27 +1517,54 @@ static ssize_t ath10k_write_ani_level(struct file *file,
 		goto exit;
 	}
 
-	if (!(ar->phy_capability & WHAL_WLAN_11G_CAPABILITY))
-		param = ar->wmi.pdev_param->ani_ofdm_level;
-	else
-		param = ar->wmi.pdev_param->ani_cck_level;
+	if (!(ar->phy_capability & WHAL_WLAN_11G_CAPABILITY)) {
+		if (ofdm_level > ATH10K_ANI_LEVEL_MAX &&
+		    ofdm_level != ATH10K_ANI_LEVEL_AUTO) {
+			ret = -EINVAL;
+			goto exit;
+		}
+
+		ofdm_param = ar->wmi.pdev_param->ani_ofdm_level;
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX) {
+			ret = -EINVAL;
+			goto exit;
+		}
+	} else {
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX ||
+		    cck_level == ATH10K_ANI_LEVEL_AUTO)
+			cck_param = ar->wmi.pdev_param->ani_cck_level;
+
+		if (ofdm_level <= ATH10K_ANI_LEVEL_MAX ||
+		    ofdm_level == ATH10K_ANI_LEVEL_AUTO)
+			ofdm_param = ar->wmi.pdev_param->ani_ofdm_level;
+	}
 
 	if (cap_enable) {
-		value <<= ATH10K_ANI_CAP_SHIFT;
-		value |= ATH10K_ANI_CAP_MASK;
-	} else {
-		if (ar->ani_level == value)
+		if (ofdm_level <= ATH10K_ANI_LEVEL_MAX) {
+			ofdm_level <<= ATH10K_ANI_CAP_SHIFT;
+			ofdm_level |= ATH10K_ANI_CAP_MASK;
+		}
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX) {
+			cck_level <<= ATH10K_ANI_CAP_SHIFT;
+			cck_level |= ATH10K_ANI_CAP_MASK;
+		}
+	}
+
+	if (ofdm_param) {
+		ret = ath10k_wmi_pdev_set_param(ar, ofdm_param, ofdm_level);
+		if (ret) {
+			ath10k_warn(ar, "failed to set ANI level :%d\n", ret);
 			goto exit;
+		}
 	}
 
-	ret = ath10k_wmi_pdev_set_param(ar, param, value);
-	if (ret) {
-		ath10k_warn(ar, "failed to set ANI level :%d\n", ret);
-		goto exit;
+	if (cck_param) {
+		ret = ath10k_wmi_pdev_set_param(ar, cck_param, cck_level);
+		if (ret) {
+			ath10k_warn(ar, "failed to set ANI level :%d\n", ret);
+			goto exit;
+		}
 	}
-
-	if (!cap_enable)
-		ar->ani_level = value;
 
 	ret = count;
 
@@ -1553,6 +1579,7 @@ static const struct file_operations fops_ani_level = {
 	.owner = THIS_MODULE,
 	.llseek = default_llseek,
 };
+
 static ssize_t ath10k_write_fw_test(struct file *file,
 				    const char __user *user_buf,
 				    size_t count, loff_t *ppos)

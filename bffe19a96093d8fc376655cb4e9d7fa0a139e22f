@@ -268,6 +268,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99200838_33513d50",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-09-10T08:43:15Z",
+      "side": 1,
+      "message": "1) If use component, then we need a master and use lat and core as component, the nodes will be \n like this:\n\nvcodec_dec: vcodec@0x16000000{ /* master node */\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    reg \u003d \u003c0 0x16000000 0 0x800\u003e; /* sys */\n    ...\n};\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-lat\";    \n    reg \u003d \u003c0 0x16010000 0 0x800\u003e;   /* lat */\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\nvcodec_core: vcodec-core@0x16025000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-core\";\n    reg \u003d \u003c0 0x16025000 0 0x1000\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\n\n  All the control flow will be in master node driver. lat/core only control their clock /power/interrupt.\n\n   is this OK?\n\n2) From the HW, all the register base exist, But we don\u0027t use them in kernel because their register only be controlled in SCP. kernel never control their register.\nonly the three register regions above are used in kernel and they only are used to get the HW status in irq.",
+      "parentUuid": "a0917651_bb75b1fe",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

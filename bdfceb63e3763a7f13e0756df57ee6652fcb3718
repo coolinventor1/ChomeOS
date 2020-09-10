@@ -16,6 +16,24 @@
       "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "654ea279_7d2f1f65",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_io_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-10T11:17:07Z",
+      "side": 1,
+      "message": "Yes, it doesn\u0027t make sense. I have missed the line above.",
+      "parentUuid": "bebfbee6_5da27261",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

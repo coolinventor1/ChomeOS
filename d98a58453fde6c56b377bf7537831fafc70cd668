@@ -16,6 +16,23 @@
       "revId": "d98a58453fde6c56b377bf7537831fafc70cd668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ed11e2b_cfd0e683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-10T03:39:43Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nI can not see the build fail log.\n\nWhat should I do for this? or just wait?\n",
+      "revId": "d98a58453fde6c56b377bf7537831fafc70cd668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

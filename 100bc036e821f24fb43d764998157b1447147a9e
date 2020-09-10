@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fd8e347_44696811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-10T15:18:32Z",
+      "side": 1,
+      "message": "Patch #2/5 in the series (and we picked patch 1/5).  Shouldn\u0027t hurt and avoids conflicts in future patches.",
+      "revId": "100bc036e821f24fb43d764998157b1447147a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

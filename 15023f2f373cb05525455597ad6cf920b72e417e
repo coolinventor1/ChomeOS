@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "737e82da_82ad00d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-10T13:21:13Z",
+      "side": 1,
+      "message": "This becomes UPSTREAM when you backport the other patch in the series that I mentioned in the other review.\n\n  8b9f3437ff5b drm/dp_mst: Sanitize mgr-\u003eqlock locking in drm_dp_mst_wait_tx_reply()",
+      "revId": "15023f2f373cb05525455597ad6cf920b72e417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

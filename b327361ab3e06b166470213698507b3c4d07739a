@@ -16,6 +16,24 @@
       "revId": "b327361ab3e06b166470213698507b3c4d07739a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9309be37_c0b4cd5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-10T13:19:18Z",
+      "side": 1,
+      "message": "The patch in question is more than 211 lines and adds several dozen other controls related to HEVC. Sure I can BACKPORT: it and remove all but 5 lines of it, but is there any benefit?",
+      "parentUuid": "5343a7ea_8d93f1c7",
+      "revId": "b327361ab3e06b166470213698507b3c4d07739a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

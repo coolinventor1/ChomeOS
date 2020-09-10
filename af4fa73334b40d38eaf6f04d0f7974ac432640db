@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b8d29c7_3a8872a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-10T01:27:40Z",
+      "side": 1,
+      "message": "This seemed right last time I looked at it, and I think it\u0027s right now. The mac80211 vs. ath10k interactions here are a little weird, but workable.",
+      "revId": "af4fa73334b40d38eaf6f04d0f7974ac432640db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

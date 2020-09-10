@@ -34,6 +34,24 @@
       "revId": "b327361ab3e06b166470213698507b3c4d07739a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621ff154_7fe4ee33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-10T13:20:43Z",
+      "side": 1,
+      "message": "Also the original commit message only mentions HEVC and is completely uninformative for our purposes (2c02837bd99cda8e4f8b if you want to take a look).",
+      "parentUuid": "9309be37_c0b4cd5f",
+      "revId": "b327361ab3e06b166470213698507b3c4d07739a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

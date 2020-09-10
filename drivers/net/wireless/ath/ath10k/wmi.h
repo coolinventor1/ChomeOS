@@ -6977,6 +6977,10 @@ struct wmi_echo_ev_arg {
 	__le32 value;
 };
 
+struct wmi_pdev_ani_event {
+	__le32 ani_level;
+} __packed;
+
 struct wmi_pdev_temperature_event {
 	/* temperature value in Celcius degree */
 	__le32 temperature;

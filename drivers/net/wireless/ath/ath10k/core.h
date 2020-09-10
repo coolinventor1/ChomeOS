@@ -648,6 +648,8 @@ struct ath10k_debug {
 	int ftmr_enabled[ATH10K_FTMR_MAX_NUM_VDEVS];
 	u32 burst_dur[4];
 	struct ath10k_tx_delay_stats *tx_delay_stats[IEEE80211_NUM_TIDS];
+	struct completion ofdm_ani_event;
+	struct completion cck_ani_event;
 };
 
 enum ath10k_state {

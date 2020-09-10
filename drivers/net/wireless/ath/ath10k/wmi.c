@@ -5858,6 +5858,34 @@ static int ath10k_wmi_event_temperature(struct ath10k *ar, struct sk_buff *skb)
 	return 0;
 }
 
+static int ath10k_wmi_event_ofdm_ani_level(struct ath10k *ar,
+					   struct sk_buff *skb)
+{
+	const struct wmi_pdev_ani_event *ev;
+
+	ev = (struct wmi_pdev_ani_event *)skb->data;
+	if (WARN_ON(skb->len < sizeof(*ev)))
+		return -EPROTO;
+
+	ar->ofdm_level = __le32_to_cpu(ev->ani_level);
+	complete(&ar->debug.ofdm_ani_event);
+	return 0;
+}
+
+static int ath10k_wmi_event_cck_ani_level(struct ath10k *ar,
+					  struct sk_buff *skb)
+{
+	const struct wmi_pdev_ani_event *ev;
+
+	ev = (struct wmi_pdev_ani_event *)skb->data;
+	if (WARN_ON(skb->len < sizeof(*ev)))
+		return -EPROTO;
+
+	ar->cck_level = __le32_to_cpu(ev->ani_level);
+	complete(&ar->debug.cck_ani_event);
+	return 0;
+}
+
 static int
 ath10k_wmi_op_pull_pdev_bss_ch_info_ev(struct ath10k *ar,
 				       struct sk_buff *skb,
@@ -6464,6 +6492,12 @@ static void ath10k_wmi_10_4_op_rx(struct ath10k *ar, struct sk_buff *skb)
 		break;
 	case WMI_10_4_DFS_STATUS_CHECK_EVENTID:
 		ath10k_wmi_event_dfs_status_check(ar, skb);
+		break;
+	case WMI_10_4_PDEV_ANI_CCK_LEVEL_EVENTID:
+		ath10k_wmi_event_cck_ani_level(ar, skb);
+		break;
+	case WMI_10_4_PDEV_ANI_OFDM_LEVEL_EVENTID:
+		ath10k_wmi_event_ofdm_ani_level(ar, skb);
 		break;
 	default:
 		ath10k_warn(ar, "Unknown eventid: %d\n", id);
@@ -8125,6 +8159,19 @@ ath10k_wmi_10_4_op_gen_dbglog_cfg(struct ath10k *ar, u64 module_enable,
 }
 
 static struct sk_buff *
+ath10k_wmi_10_4_op_gen_pdev_get_ani_level(struct ath10k *ar)
+{
+	struct sk_buff *skb;
+
+	skb = ath10k_wmi_alloc_skb(ar, 0);
+	if (!skb)
+		return ERR_PTR(-ENOMEM);
+
+	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi pdev get ani level\n");
+	return skb;
+}
+
+static struct sk_buff *
 ath10k_wmi_op_gen_pktlog_enable(struct ath10k *ar, u32 ev_bitmap)
 {
 	struct wmi_pdev_pktlog_enable_cmd *cmd;
@@ -9550,6 +9597,7 @@ static const struct wmi_ops wmi_10_4_ops = {
 	.gen_echo = ath10k_wmi_op_gen_echo,
 	.gen_pdev_get_tpc_config = ath10k_wmi_10_2_4_op_gen_pdev_get_tpc_config,
 	.gen_peer_cfr_capture_conf = ath10k_wmi_10_4_op_gen_peer_cfr_capture_conf,
+	.gen_pdev_get_ani_level = ath10k_wmi_10_4_op_gen_pdev_get_ani_level,
 };
 
 int ath10k_wmi_attach(struct ath10k *ar)

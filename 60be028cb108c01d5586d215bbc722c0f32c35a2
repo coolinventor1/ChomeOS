@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da068c8_0a963f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438489
+      },
+      "writtenOn": "2020-09-10T00:56:06Z",
+      "side": 1,
+      "message": "Looks like most of the failing tests are due to \"Test did not finish\".\n\nSince the failing tests are different from the previous run, I\u0027m assuming there is no direct relation with this CL.",
+      "revId": "60be028cb108c01d5586d215bbc722c0f32c35a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

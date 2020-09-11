@@ -33,6 +33,24 @@
       "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "144c8141_a4869676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-09-11T03:04:13Z",
+      "side": 1,
+      "message": "These patches have been uploaded to the chromeos-4.19 branch very early. At the time, the jpeg driver was still upstream. Now the jpeg driver has been merged, so we directly git amend these two patchs, and did not git commit -s but executed git commit --amend. In fact, only the following two are required.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1839991\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1839484\n\nI am hesitating whether to completely abandon this series and regenerate two new gerrit id(dtsi jpeg node and jpeg config)",
+      "parentUuid": "9e10cf98_b859c6e0",
+      "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

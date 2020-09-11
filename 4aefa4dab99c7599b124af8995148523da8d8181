@@ -69,6 +69,24 @@
       "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4057a36_531fc8dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-11T12:00:34Z",
+      "side": 1,
+      "message": "I believe Nicolas meant upstream indeed.\n\nIndeed, I missed the fact that we already have mt8183.dtsi upstream. In this case this patch should be sent too.\n\nNicolas, can we still merge this as is or you would prefer to wait for a FROMLIST CL?",
+      "parentUuid": "d7737798_a0b9e9b7",
+      "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

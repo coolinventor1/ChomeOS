@@ -16,6 +16,24 @@
       "revId": "0270d85233a7e86dd9cafc75646ead97fcdb00e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f67144f_7e62f99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-11T14:49:18Z",
+      "side": 1,
+      "message": "Depends on review and CQ, hopefully we can.\n\nI\u0027ve just uploaded a new version which has been tested on eve-kernelnext. I\u0027d appreciate if you could run it through some tests on your end as well.",
+      "parentUuid": "786abe07_e5fb064d",
+      "revId": "0270d85233a7e86dd9cafc75646ead97fcdb00e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

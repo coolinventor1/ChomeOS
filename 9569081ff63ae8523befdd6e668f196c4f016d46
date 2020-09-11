@@ -104,6 +104,24 @@
       "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cef36119_d85812f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 155
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-11T09:29:33Z",
+      "side": 1,
+      "message": "I see.\n\nBTW, the CL stack in PS#158 looks weird. (too short?)",
+      "parentUuid": "c466461a_abd2bf3f",
+      "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

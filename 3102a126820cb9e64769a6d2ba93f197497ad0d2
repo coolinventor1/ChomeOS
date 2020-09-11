@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5618e641_416d2d45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 159
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-09-11T09:51:38Z",
+      "side": 1,
+      "message": "CK, can you please drop CL:2340939 - back to old \u0027mtk-quad\u0027 spi driver?\nI\u0027m not still confident on this new driver.\n",
+      "revId": "3102a126820cb9e64769a6d2ba93f197497ad0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

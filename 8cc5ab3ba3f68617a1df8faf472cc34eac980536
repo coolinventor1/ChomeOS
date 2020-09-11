@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cf73768_46cdca2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 156
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-11T07:53:21Z",
+      "side": 1,
+      "message": "Pick CL:2404294 (FROMLIST: cpufreq: mediatek-hw: Add support for Mediatek cpufreq HW driver), CL:2397920 (WIP: arm64: dts: mt8192: DTS for cpufreq), CL:2397921 (CHROMIUM: config: Add ARM_MEDIATEK_CPUFREQ_HW config), drop CL:2374969 (WIP: cpufreq: mediatek: add a new mcupm-based cpufreq driver), CL:2374968 (WIP: arm64: dts: mt8192: DTS for cpufreq), CL:2374970 (CHROMIUM: config: Add MTK_MCUPM_RPROC config).",
+      "revId": "8cc5ab3ba3f68617a1df8faf472cc34eac980536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

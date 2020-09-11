@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de0f71cf_3b307c85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-11T07:54:02Z",
+      "side": 1,
+      "message": "Drop this patch from Asurada ToT.",
+      "revId": "153fa8168c93ae0979ff5f4c9f65e0fc52fd241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

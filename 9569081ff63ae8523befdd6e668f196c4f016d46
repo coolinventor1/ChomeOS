@@ -86,6 +86,24 @@
       "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c466461a_abd2bf3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 155
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-11T09:07:52Z",
+      "side": 1,
+      "message": "@Tzung-Bi:\n\nI move device tree and config into ToT because these two are easily to conflict. If you want to modify dts or config, add a fixup patch and I would squash that patch into the patch to be fixed.",
+      "parentUuid": "8988a8d8_2982566b",
+      "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

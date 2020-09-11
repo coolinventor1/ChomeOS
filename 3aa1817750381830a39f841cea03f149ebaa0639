@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "138d6d4b_63a04e78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 158
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-11T09:16:18Z",
+      "side": 1,
+      "message": "Pick CL:2328310 (FROMLIST: soc: mediatek: Check if power domains can be powered on at boot time)",
+      "revId": "3aa1817750381830a39f841cea03f149ebaa0639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -51,6 +51,24 @@
       "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7737798_a0b9e9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-09-11T10:13:43Z",
+      "side": 1,
+      "message": "Do you mean why  not sent this patch to upstream?",
+      "parentUuid": "144c8141_a4869676",
+      "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

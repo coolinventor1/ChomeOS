@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd3ae9e_aa615e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 157
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-11T09:05:17Z",
+      "side": 1,
+      "message": "Pick CL:2400819 (FROMGIT: ASoC: mt6359: fix failed to parse DT properties), CL:2404297 (DO-NOT-SUBMIT: Snapshot of Audio patches), CL:2299958 (WIP: arm64: dts: mt8192: add audio-related nodes), CL:2404298 (WIP: arm64: dts: mt6359: add audio-related nodes), CL:2404299 (CHROMIUM: arm64: dts: mt8192: asurada: add audio-related nodes), CL:2299957 (CHROMIUM: config: enable Mediatek MT8192 audio).",
+      "revId": "f8d51c4cb997b957bf8c910116a9a08bdfb4abaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

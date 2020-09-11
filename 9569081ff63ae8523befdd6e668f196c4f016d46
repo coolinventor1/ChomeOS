@@ -34,6 +34,23 @@
       "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8988a8d8_2982566b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 155
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-11T05:33:27Z",
+      "side": 1,
+      "message": "CK,\n\nThis is for Asurada ToT to have audio patches.\n\nCould you rebase the following patches on top of the latest Asurada ToT:\n- CHROMIUM: arm64: mt8192: add audio-related nodes (CL:2299958)\n- CHROMIUM: config: enable Mediatek MT8192 audio (CL:2299957)\n- WIP: dt-bindings: mediatek: mt8192: add mt8192-mt6358-rt1015-rt5682 document (CL:2299956)\n- WIP: ASoC: mediatek: mt8192: add machine driver with mt6359 and rt1015 (CL:2299955)\n- WIP: dt-bindings: mediatek: mt8192: add audio afe document (CL:2299954)\n- WIP: ASoC: mediatek: mt8192: add platform driver (CL:2299953)\n- WIP: ASoC: mediatek: mt6359: add the calibration functions (CL:2353641)\n- FROMGIT: ASoC: mt6359: fix failed to parse DT properties (CL:2400819)\n\n\nMove the last one to the bottom-most for merging.\n- FROMGIT: ASoC: mt6359: fix failed to parse DT properties (CL:2400819)\n\n\nSquash the rest of patches into 1 \"DO-NOT-SUBMIT: Snapshot of Audio patches\":\n- CHROMIUM: arm64: mt8192: add audio-related nodes (CL:2299958)\n- CHROMIUM: config: enable Mediatek MT8192 audio (CL:2299957)\n- WIP: dt-bindings: mediatek: mt8192: add mt8192-mt6358-rt1015-rt5682 document (CL:2299956)\n- WIP: ASoC: mediatek: mt8192: add machine driver with mt6359 and rt1015 (CL:2299955)\n- WIP: dt-bindings: mediatek: mt8192: add audio afe document (CL:2299954)\n- WIP: ASoC: mediatek: mt8192: add platform driver (CL:2299953)\n- WIP: ASoC: mediatek: mt6359: add the calibration functions (CL:2353641)\n\nAdd a revert CL and re-apply them.\n\n\n\nExpect to get the CL stack:\n\n...\nCHROMIUM: arm64: mt8192: add audio-related nodes (CL:2299958)\nCHROMIUM: config: enable Mediatek MT8192 audio (CL:2299957)\nWIP: dt-bindings: mediatek: mt8192: add mt8192-mt6358-rt1015-rt5682 document (CL:2299956)\nWIP: ASoC: mediatek: mt8192: add machine driver with mt6359 and rt1015 (CL:2299955)\nWIP: dt-bindings: mediatek: mt8192: add audio afe document (CL:2299954)\nWIP: ASoC: mediatek: mt8192: add platform driver (CL:2299953)\nWIP: ASoC: mediatek: mt6359: add the calibration functions (CL:2353641)\nDO-NOT-SUBMIT: Revert \"DO-NOT-SUBMIT: Snapshot of Audio patches\" (new CL)\nDO-NOT-SUBMIT: Asurada ToT\n...\nDO-NOT-SUBMIT: Snapshot of Audio patches (new CL)\n...\nFROMGIT: ASoC: mt6359: fix failed to parse DT properties (CL:2400819)\ncros/chromeos-5.4",
+      "revId": "9569081ff63ae8523befdd6e668f196c4f016d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

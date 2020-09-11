@@ -16,6 +16,23 @@
       "revId": "60be028cb108c01d5586d215bbc722c0f32c35a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34e420c5_f9bc6939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438489
+      },
+      "writtenOn": "2020-09-11T01:58:06Z",
+      "side": 1,
+      "message": "\"Failed to start ARC\", \"Devserver call timeout\", \"provision fail\" look more relevant to the lab, and not to the CL. (Please tell me if it is relevant).\n\nRetrying the CL submit.",
+      "revId": "60be028cb108c01d5586d215bbc722c0f32c35a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

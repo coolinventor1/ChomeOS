@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40e05b52_bbb00e44",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2020-09-12T00:23:13Z",
+      "side": 1,
+      "message": "Standard says EDP_PWMGEN_BIT_COUNT is bit 0-4, you need to discard bit 5-7 as it is reserved for future version",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "e35c90967b6bcc1b531840eb7e781e247e93ac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

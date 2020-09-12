@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "11f2f88b_9df3c14d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2020-09-12T03:58:10Z",
+      "side": 1,
+      "message": "typically in chrome os we upstream stuff first. Since there is no urgent deadline here, can we please do that the right way?",
+      "revId": "e35c90967b6bcc1b531840eb7e781e247e93ac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40e05b52_bbb00e44",
         "filename": "drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c",
         "patchSetId": 2

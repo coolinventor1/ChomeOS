@@ -16,6 +16,23 @@
       "revId": "f4b200c9110789808a1cf4e7f86f75d919610a7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c28b49f_0184325a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-12T19:58:16Z",
+      "side": 1,
+      "message": "Re-add lost +2 because of rebase because of editing commit message in a previous CL.",
+      "revId": "f4b200c9110789808a1cf4e7f86f75d919610a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

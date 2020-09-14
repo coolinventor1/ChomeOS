@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f79ada3_17155b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T17:56:54Z",
+      "side": 1,
+      "message": "Since I think you\u0027ll probably spin, +1 so you notice slightly nit.  Feel free to self-+2 after fixing.",
+      "revId": "3d29901264dbb3bce924cb9d19626f6bffe470c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7d94647_319d7af1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T17:56:54Z",
+      "side": 1,
+      "message": "These could just be one line now.",
+      "range": {
+        "startLine": 780,
+        "startChar": 14,
+        "endLine": 781,
+        "endChar": 29
+      },
+      "revId": "3d29901264dbb3bce924cb9d19626f6bffe470c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

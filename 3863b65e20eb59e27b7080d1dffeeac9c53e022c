@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4a837cc_82883c93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-14T05:17:23Z",
+      "side": 1,
+      "message": "This stack is ready to be reviewed now.",
+      "parentUuid": "5b72de33_2914af86",
+      "revId": "3863b65e20eb59e27b7080d1dffeeac9c53e022c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdfcef9b_ef43e71b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "s/comment/commit/",
       "parentUuid": "fdfcef9b_ef43e71b",
+      "revId": "3863b65e20eb59e27b7080d1dffeeac9c53e022c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "388ced8d_3193a329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-14T05:17:23Z",
+      "side": 1,
+      "message": "My thought is to keep this CL as a clean drop from internal drivers/gpu/arm/bifrost/ (exclude platform code), and stack config and platform CLs on top of it. Does that make sense?",
+      "parentUuid": "af830991_96f3df87",
       "revId": "3863b65e20eb59e27b7080d1dffeeac9c53e022c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

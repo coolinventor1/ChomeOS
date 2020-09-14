@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39688970_57cf6086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T17:53:28Z",
+      "side": 1,
+      "message": "I\u0027m no expert at audio stuff, but +2 for the idea of updating to the newer version of the series since we already had the previous version picked.",
+      "revId": "e87ef29fc972281e3fcaacf32e8dcd49312ddd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

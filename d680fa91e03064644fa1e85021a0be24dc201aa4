@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "675247c5_4ae48dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T17:55:33Z",
+      "side": 1,
+      "message": "Please pick FROMGIT:\n\n 1b839d3e15fd ASoC: qcom: common: Parse auxiliary devices from device tree\n",
+      "revId": "d680fa91e03064644fa1e85021a0be24dc201aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -939,8 +939,8 @@
 				<&infracfg CLK_INFRA_PCIE_PERI_26M>,
 				<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
 				<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
-			clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
-				 "sys_ck3", "axi_ck0", "pipe_ck0";
+			clock-names = "sys_ck0", "ahb_ck0", "aux_ck0",
+				 "obff_ck0", "axi_ck0", "pipe_ck0";
 			assigned-clocks = <&topckgen CLK_TOP_TL_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D6_D4>;
 			resets = <&infracfg_rst 0>;

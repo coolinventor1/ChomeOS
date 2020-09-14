@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5046436_7e282186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-14T23:03:12Z",
+      "side": 1,
+      "message": "Raj, could Intel kindly try out this stack? I ran into mux configuration issues (https://b.corp.google.com/issues/163149935#comment6) when I tried this, so I don\u0027t know if something else needs to be picked.\n\nThanks!",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

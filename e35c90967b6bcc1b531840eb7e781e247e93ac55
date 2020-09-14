@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed3d9e82_bb1f2a51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-14T19:28:00Z",
+      "side": 1,
+      "message": "I will get started on the upstreaming now.\n\nI do think that that \"urgent\" is in the eye of the beholder - with my bad eyes, having a lower brightness on a laptop is pretty annoying. Ideally we\u0027d get this fix out to users sooner than later.",
+      "parentUuid": "11f2f88b_9df3c14d",
+      "revId": "e35c90967b6bcc1b531840eb7e781e247e93ac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40e05b52_bbb00e44",
         "filename": "drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "e35c90967b6bcc1b531840eb7e781e247e93ac55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecca6e7c_a29eb9c6",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-14T19:28:00Z",
+      "side": 1,
+      "message": "Great point, thanks for noticing! Done.",
+      "parentUuid": "40e05b52_bbb00e44",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "e35c90967b6bcc1b531840eb7e781e247e93ac55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

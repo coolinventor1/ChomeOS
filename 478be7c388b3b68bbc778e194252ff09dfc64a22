@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea8a7d50_41d0566a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-14T23:56:55Z",
+      "side": 1,
+      "message": "I\u0027ve got a version I can send upstream, but Stephen wants to see if we can change the firmware to be RAZ/WI for these secret fuses. So I\u0027ll wait for that discussion to resolve in case no kernel changes are needed. \n\nIt won\u0027t be in time for the build, so let\u0027s put the ugly version in the factory branch for now.",
+      "revId": "478be7c388b3b68bbc778e194252ff09dfc64a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

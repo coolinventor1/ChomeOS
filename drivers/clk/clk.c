@@ -1225,9 +1225,6 @@ static int clk_disable_unused_count;
 char do_not_disable_me[][30] = {
 	/* GPU hang without this */
 	"infra_device_apc_sync",
-	/* This is probably just a matter of having SCPSYS not set the right clock. */
-	"infra_scpsys",
-	"scp_sel",
 };
 
 static void clk_disable_unused_subtree(struct clk_core *core)

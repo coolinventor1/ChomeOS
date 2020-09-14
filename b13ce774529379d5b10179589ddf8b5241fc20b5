@@ -22,6 +22,29 @@
       "revId": "b13ce774529379d5b10179589ddf8b5241fc20b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa53b7a9_b30557a4",
+        "filename": "drivers/gpu/drm/i915/intel_engine_cs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-14T15:36:05Z",
+      "side": 1,
+      "message": "Could you please explain this change? It doesn\u0027t seem to be in the upstream version.",
+      "range": {
+        "startLine": 819,
+        "startChar": 1,
+        "endLine": 819,
+        "endChar": 63
+      },
+      "revId": "b13ce774529379d5b10179589ddf8b5241fc20b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

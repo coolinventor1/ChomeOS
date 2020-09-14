@@ -923,6 +923,10 @@ static const struct mtk_gate_regs infra5_cg_regs = {
 #define GATE_INFRA0(_id, _name, _parent, _shift)	\
 	GATE_MTK(_id, _name, _parent, &infra0_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
+#define GATE_INFRA0_FLAGS(_id, _name, _parent, _shift, _flag)		\
+	GATE_MTK_FLAGS(_id, _name, _parent, &infra0_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, _flag)
+
 #define GATE_INFRA1(_id, _name, _parent, _shift)	\
 	GATE_MTK(_id, _name, _parent, &infra1_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "63df963b_d67f0ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-14T23:35:31Z",
+      "side": 1,
+      "message": "Hi Sonny, I thought I\u0027d respond while you had the context in your head. I\u0027ve posted answers to two of your questions, and I\u0027ll upload a new patch addressing your comments as soon as I can.\n\nThanks!",
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0994f609_d324d6fb",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -48,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "f51c4e66_a7ff169d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7534,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-14T23:35:31Z",
+      "side": 1,
+      "message": "Hi Sonny, yes I\u0027ve actually just landed this change from upstream in the last 24 hours: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2406513 . I will be rebasing to include this minor change.",
+      "parentUuid": "31eb0dc5_c7c8310f",
+      "range": {
+        "startLine": 7534,
+        "startChar": 40,
+        "endLine": 7534,
+        "endChar": 61
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f60c911f_87605a04",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -59,6 +100,30 @@
       "writtenOn": "2020-09-14T23:29:29Z",
       "side": 1,
       "message": "I see that the software rotation advertising is also handled by these new APIs. Do we plan to deprecate and eventually remove the old APIs? Or do we expect that the two APIs will coexist for long term?",
+      "range": {
+        "startLine": 7713,
+        "startChar": 0,
+        "endLine": 7754,
+        "endChar": 6
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e333e9ef_dd313035",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7754,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-14T23:35:31Z",
+      "side": 1,
+      "message": "Unfortunately, I believe they will need to co-exist for a while. Devices like Krane that are running 4.19 kernel but don\u0027t support BT5 will limit how quickly we can get rid of the rotation implementation.\n\nI didn\u0027t see a clean way to pull this logic out into its own function, unfortunately. I\u0027m open to suggestions since this block is roughly shared with add_advertising.",
+      "parentUuid": "f60c911f_87605a04",
       "range": {
         "startLine": 7713,
         "startChar": 0,

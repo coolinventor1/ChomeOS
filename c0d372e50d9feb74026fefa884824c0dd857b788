@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "459ced38_cce2f79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2020-09-14T07:30:15Z",
+      "side": 1,
+      "message": "Will merge this revert after all DUT are using firmware \u003e\u003d 13430.0.0",
+      "revId": "c0d372e50d9feb74026fefa884824c0dd857b788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

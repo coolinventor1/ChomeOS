@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d25a84_50ec7b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 161
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-14T07:43:16Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master and pick CL:2406232 (WIP: gpu: drm: bridge: anx7625: wrong edid with get_edid)",
+      "revId": "3c729d8075c0ffec72c268b2e0234623adac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

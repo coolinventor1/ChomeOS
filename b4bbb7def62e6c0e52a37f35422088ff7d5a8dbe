@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0994f609_d324d6fb",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7377,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-09-14T23:29:29Z",
+      "side": 1,
+      "message": "since this is getting more complex and reused in 3 different places, how about refactor this logic into a single function? Something like\n\n if (adv_busy(hdev))\n     // return busy",
+      "range": {
+        "startLine": 7372,
+        "startChar": 0,
+        "endLine": 7377,
+        "endChar": 46
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31eb0dc5_c7c8310f",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7534,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-09-14T23:29:29Z",
+      "side": 1,
+      "message": "a question unrelated to this change but still related to ext adv:\nDo we plan to get this value from the controller instead of hardcoding it as a constant? e.g. using HCI LE Read Number of Supported Advertising Sets command.",
+      "range": {
+        "startLine": 7534,
+        "startChar": 40,
+        "endLine": 7534,
+        "endChar": 61
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60c911f_87605a04",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7754,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-09-14T23:29:29Z",
+      "side": 1,
+      "message": "I see that the software rotation advertising is also handled by these new APIs. Do we plan to deprecate and eventually remove the old APIs? Or do we expect that the two APIs will coexist for long term?",
+      "range": {
+        "startLine": 7713,
+        "startChar": 0,
+        "endLine": 7754,
+        "endChar": 6
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

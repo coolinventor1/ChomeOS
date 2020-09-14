@@ -173,6 +173,8 @@ struct cros_ec_device {
 	/* The platform devices used by the mfd driver */
 	struct platform_device *ec;
 	struct platform_device *pd;
+
+	struct notifier_block restart_handler;
 };
 
 /**

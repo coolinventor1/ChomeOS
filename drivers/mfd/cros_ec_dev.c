@@ -14,6 +14,7 @@
 #include <linux/platform_data/cros_ec_chardev.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/reboot.h>
 #include <linux/slab.h>
 
 #define DRV_NAME "cros-ec-dev"
@@ -127,6 +128,35 @@ static void cros_ec_class_release(struct device *dev)
 	kfree(to_cros_ec_dev(dev));
 }
 
+/* TODO(pihsun): Should this be here or in cros_ec.c? */
+static int ec_restart_handler(struct notifier_block *this, unsigned long code,
+			      void *unused)
+{
+	struct cros_ec_device *ec_dev =
+		container_of(this, struct cros_ec_device, restart_handler);
+	int ret;
+	struct {
+		struct cros_ec_command msg;
+		struct ec_params_reboot_ec req;
+	} __packed buf;
+
+	dev_info(ec_dev->dev, "Restart handler code = %d\n", code);
+
+	/* if (code != REBOOT_HARD) */
+		/* return NOTIFY_DONE; */
+
+	memset(&buf, 0, sizeof(buf));
+	buf.msg.command = EC_CMD_REBOOT_EC;
+	buf.msg.outsize = sizeof(buf.req);
+	buf.req.cmd = EC_REBOOT_COLD;
+
+	ret = cros_ec_cmd_xfer(ec_dev, &buf.msg);
+
+	printk(KERN_ERR "ret = %d\n", ret);
+
+	return NOTIFY_DONE;
+}
+
 static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOMEM;
@@ -135,6 +165,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	struct cros_ec_platform *ec_platform = dev_get_platdata(dev);
 	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
 	int i;
+	bool is_main_ec = true;
 
 	if (!ec)
 		return retval;
@@ -160,6 +191,7 @@ static int ec_device_probe(struct platform_device *pdev)
 			 * regardless of the probing order.
 			 */
 			ec_platform->ec_name = cros_mcu_devices[i].name;
+			is_main_ec = false;
 			break;
 		}
 	}
@@ -244,6 +276,19 @@ static int ec_device_probe(struct platform_device *pdev)
 		if (retval)
 			dev_warn(ec->dev, "failed to add VBC devices: %d\n",
 				 retval);
+	}
+	
+	if (is_main_ec) {
+		/*
+		 * TODO(pihsun): How to identify which device is the "real" EC
+		 * that can be used to reset the system? Is absence of mcu
+		 * feature flags enough? Or do we need to use another device
+		 * tree setting / EC feature flag?
+		 */
+		ec->ec_dev->restart_handler.notifier_call = ec_restart_handler;
+		ec->ec_dev->restart_handler.priority = 192;
+
+		register_restart_handler(&ec->ec_dev->restart_handler);
 	}
 
 	return 0;

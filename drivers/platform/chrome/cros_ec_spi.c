@@ -646,7 +646,7 @@ static int cros_ec_xfer_high_pri(struct cros_ec_device *ec_dev,
 				 struct cros_ec_command *ec_msg,
 				 cros_ec_xfer_fn_t fn)
 {
-	struct cros_ec_spi *ec_spi = ec_dev->priv;
+	/* struct cros_ec_spi *ec_spi = ec_dev->priv; */
 	struct cros_ec_xfer_work_params params = {
 		.work = KTHREAD_WORK_INIT(params.work,
 					  cros_ec_xfer_high_pri_work),
@@ -664,8 +664,10 @@ static int cros_ec_xfer_high_pri(struct cros_ec_device *ec_dev,
 	 * context switched out for too long and the EC giving up on
 	 * the transfer.
 	 */
-	kthread_queue_work(ec_spi->high_pri_worker, &params.work);
-	kthread_flush_work(&params.work);
+	/* TODO(pihsun): the work would never be executed in reboot handler */
+	params.work.func(&params.work);
+	/* kthread_queue_work(ec_spi->high_pri_worker, &params.work); */
+	/* kthread_flush_work(&params.work); */
 
 	return params.ret;
 }

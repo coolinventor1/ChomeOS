@@ -1221,6 +1221,8 @@ static void clk_unprepare_unused_subtree(struct clk_core *core)
 	clk_pm_runtime_put(core);
 }
 
+static int clk_disable_unused_count;
+
 static void clk_disable_unused_subtree(struct clk_core *core)
 {
 	struct clk_core *child;
@@ -1230,6 +1232,9 @@ static void clk_disable_unused_subtree(struct clk_core *core)
 
 	hlist_for_each_entry(child, &core->children, child_node)
 		clk_disable_unused_subtree(child);
+
+	if (clk_disable_unused_count <= 0)
+		return;
 
 	if (core->flags & CLK_OPS_PARENT_ENABLE)
 		clk_core_prepare_enable(core->parent);
@@ -1251,12 +1256,18 @@ static void clk_disable_unused_subtree(struct clk_core *core)
 	 * back to .disable
 	 */
 	if (clk_core_is_enabled(core)) {
+		pr_info("Disabling %s\n", core->name);
+
 		trace_clk_disable(core);
 		if (core->ops->disable_unused)
 			core->ops->disable_unused(core->hw);
 		else if (core->ops->disable)
 			core->ops->disable(core->hw);
 		trace_clk_disable_complete(core);
+		if (!clk_core_is_enabled(core)) {
+			pr_info("Disabled %s\n", core->name);
+			clk_disable_unused_count--;
+		}
 	}
 
 unlock_out:
@@ -3231,6 +3242,37 @@ static void clk_debug_unregister(struct clk_core *core)
 	mutex_unlock(&clk_debug_lock);
 }
 
+static int clk_unused_set(void *data, u64 val)
+{
+	struct clk_core *core;
+
+	clk_disable_unused_count = val;
+	pr_info("Disabling %d unused\n", clk_disable_unused_count);
+
+	clk_prepare_lock();
+
+	hlist_for_each_entry(core, &clk_root_list, child_node)
+		clk_disable_unused_subtree(core);
+
+	hlist_for_each_entry(core, &clk_orphan_list, child_node)
+		clk_disable_unused_subtree(core);
+
+	pr_info("Done disabling\n");
+
+/*	hlist_for_each_entry(core, &clk_root_list, child_node)
+		clk_unprepare_unused_subtree(core);
+
+	hlist_for_each_entry(core, &clk_orphan_list, child_node)
+		clk_unprepare_unused_subtree(core);*/
+
+	clk_prepare_unlock();
+
+
+	return 0;
+}
+DEFINE_SIMPLE_ATTRIBUTE(clk_unused_fops, NULL, clk_unused_set, "%llu\n");
+
+
 /**
  * clk_debug_init - lazily populate the debugfs clk directory
  *
@@ -3254,6 +3296,7 @@ static int __init clk_debug_init(void)
 			    &clk_summary_fops);
 	debugfs_create_file("clk_orphan_dump", 0444, rootdir, &orphan_list,
 			    &clk_dump_fops);
+	debugfs_create_file("clk_disable_unused", 0444, rootdir, NULL, &clk_unused_fops);
 
 	mutex_lock(&clk_debug_lock);
 	hlist_for_each_entry(core, &clk_debug_list, debug_node)

@@ -1225,10 +1225,6 @@ static int clk_disable_unused_count;
 char do_not_disable_me[][30] = {
 	/* GPU hang without this */
 	"infra_device_apc_sync",
-	/* Those as only needed if PCI-e module is present */
-	"infra_pcie_tl_32k",
-	"infra_pcie_tl_96m",
-	"tl_sel",
 	/* This is probably just a matter of having SCPSYS not set the right clock. */
 	"infra_scpsys",
 	"scp_sel",

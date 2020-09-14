@@ -122,6 +122,24 @@
       "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e472a5e_c50c60b3",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2020-09-14T03:38:18Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nCan you help to review upstream patch?\nhttps://patchwork.kernel.org/patch/11742071/",
+      "parentUuid": "4a98fbef_ea1befcb",
+      "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

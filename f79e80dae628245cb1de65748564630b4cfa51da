@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d0465e_25287441",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-14T07:55:41Z",
+      "side": 1,
+      "message": "b:168286326",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "f79e80dae628245cb1de65748564630b4cfa51da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f04bc8_f54b0166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-14T07:55:41Z",
+      "side": 1,
+      "message": "Jiaxin, please fix the commit message (to point to more specific bug) and ask CK to rebase to the bottom-most for merging.",
+      "revId": "f79e80dae628245cb1de65748564630b4cfa51da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

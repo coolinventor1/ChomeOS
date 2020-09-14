@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe51df7a_4bf96854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T20:42:22Z",
+      "side": 1,
+      "message": "Assuming we\u0027re sure that we\u0027ve got the C0 / C1 mapping correct and we aren\u0027t accidentally disabling the main type C port!  ;-)",
+      "revId": "c4675b4efff70bfaecf1959a87d9e3bbf6969661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

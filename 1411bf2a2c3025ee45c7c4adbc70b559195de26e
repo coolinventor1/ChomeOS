@@ -16,6 +16,23 @@
       "revId": "1411bf2a2c3025ee45c7c4adbc70b559195de26e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de24d0f6_9d76a693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T20:23:54Z",
+      "side": 1,
+      "message": "Why not post upstream now and at least pick back FROMLIST?  I don\u0027t think there\u0027s any policy that labels in device tree nodes need to be used and it\u0027ll save us from a difference to resolve later...",
+      "revId": "1411bf2a2c3025ee45c7c4adbc70b559195de26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

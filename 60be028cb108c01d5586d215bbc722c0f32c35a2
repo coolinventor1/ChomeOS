@@ -33,6 +33,23 @@
       "revId": "60be028cb108c01d5586d215bbc722c0f32c35a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d489f5_66a522fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438489
+      },
+      "writtenOn": "2020-09-14T01:57:46Z",
+      "side": 1,
+      "message": "The recurring failing tests on presubmits (arc.BuildProperties.vm and arc.StartStop.vm) only occur on rammus-arc-r with the following somewhat flaky result, so I continue to suspect this issue is irrelevant to this CL.\n\nDo you suggest there\u0027s any methods of confirmation to test this is not the fault of this CL?\n\narc.BuildProperties.vm : https://tastboard.corp.google.com/test/arc.BuildProperties.vm\narc.StartStop.vm : https://tastboard.corp.google.com/test/arc.StartStop.vm\n\n",
+      "revId": "60be028cb108c01d5586d215bbc722c0f32c35a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

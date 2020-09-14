@@ -16,6 +16,23 @@
       "revId": "ab34248c4cdd1b3f32304500cd18a0d69958f43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6178ba8_17d861e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-09-14T12:24:13Z",
+      "side": 1,
+      "message": "Hi Ajye, could you please update based on latest machine driver ?\nYou can use my sandbox at\nrefs/sandbox/cychiang/20200914-dp-audio",
+      "revId": "ab34248c4cdd1b3f32304500cd18a0d69958f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

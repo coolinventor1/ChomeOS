@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa4ae57_72a26734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-14T17:55:49Z",
+      "side": 1,
+      "message": "Please pick FROMGIT:\n\n cdd3b8daf26e ASoC: dt-bindings: qcom: Document \"aux-devs\" property\n",
+      "revId": "043338324cdaa92cfa4a2388a2bb1e5c9c00d684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -45,6 +45,54 @@
       "revId": "b13ce774529379d5b10179589ddf8b5241fc20b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df226a8_040207d7",
+        "filename": "drivers/gpu/drm/i915/intel_engine_cs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2020-09-14T17:26:12Z",
+      "side": 1,
+      "message": "The register \"GEN8_MCR_SELECTOR _MMIO(0xfdc)\" is same register address for Gen8/9/ 10/11 since Gen8, so in function \"intel_calculate_mcr_s_ss_select\" there is Gen10/11 mcr calculation. Since we enabled mcr in Gen9 by patch 2409333, so there is necessary to add this fix into Gen9 as well.\nI\u0027ll seperate this patch to 2 patches, 1 is upstream and another is to add for Gen9.",
+      "parentUuid": "fa53b7a9_b30557a4",
+      "range": {
+        "startLine": 819,
+        "startChar": 1,
+        "endLine": 819,
+        "endChar": 63
+      },
+      "revId": "b13ce774529379d5b10179589ddf8b5241fc20b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8911522d_0699c567",
+        "filename": "drivers/gpu/drm/i915/intel_engine_cs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2020-09-14T17:26:12Z",
+      "side": 1,
+      "message": "The register \"GEN8_MCR_SELECTOR _MMIO(0xfdc)\" is same register address for Gen8/9/ 10/11 since Gen8, so in function \"intel_calculate_mcr_s_ss_select\" there is Gen10/11 mcr calculation. Since we enabled mcr in Gen9 by patch 2409333, so there is necessary to add this fix into Gen9 as well.\nI\u0027ll seperate this patch to 2 patches, 1 is upstream and another is to add for Gen9.",
+      "parentUuid": "5252da57_704dae06",
+      "range": {
+        "startLine": 819,
+        "startChar": 6,
+        "endLine": 819,
+        "endChar": 30
+      },
+      "revId": "b13ce774529379d5b10179589ddf8b5241fc20b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

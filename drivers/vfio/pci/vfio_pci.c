@@ -54,6 +54,11 @@ module_param(disable_idle_d3, bool, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(disable_idle_d3,
 		 "Disable using the PCI D3 low power state for idle, unused devices");
 
+static bool disable_function_reset = true;
+module_param(disable_function_reset, bool, 0644);
+MODULE_PARM_DESC(disable_function_reset,
+		 "Disable function reset request during device enablement.");
+
 static inline bool vfio_vga_disabled(void)
 {
 #ifdef CONFIG_VFIO_PCI_VGA
@@ -274,14 +279,22 @@ static int vfio_pci_enable(struct vfio_pci_device *vdev)
 	if (ret)
 		return ret;
 
-	/* If reset fails because of the device lock, fail this path entirely */
-	ret = pci_try_reset_function(pdev);
-	if (ret == -EAGAIN) {
-		pci_disable_device(pdev);
-		return ret;
+	if (disable_function_reset) {
+		/* Do not issue function reset to the device.
+		 * Use with care.
+		 */
+		vdev->reset_works = 0;
+	} else {
+		/* If reset fails because of the device lock,
+		 * fail this path entirely
+		 */
+		ret = pci_try_reset_function(pdev);
+		if (ret == -EAGAIN) {
+			pci_disable_device(pdev);
+			return ret;
+		}
+		vdev->reset_works = !ret;
 	}
-
-	vdev->reset_works = !ret;
 	pci_save_state(pdev);
 	vdev->pci_saved_state = pci_store_saved_state(pdev);
 	if (!vdev->pci_saved_state)

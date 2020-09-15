@@ -1108,6 +1108,11 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb)
 
 	mutex_lock(&inst->lock);
 
+	if (inst->session_type == VIDC_SESSION_TYPE_DEC && vb->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE && !inst->last_buf) {
+		inst->last_buf = vb;
+		goto unlock;
+	}
+
 	v4l2_m2m_buf_queue(m2m_ctx, vbuf);
 
 	cache_payload(inst, vb);

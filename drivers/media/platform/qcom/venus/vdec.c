@@ -1088,7 +1088,9 @@ static int vdec_stop_capture(struct venus_inst *inst)
 		inst->codec_state = VENUS_DEC_STATE_STOPPED;
 		break;
 	case VENUS_DEC_STATE_DRC:
-		WARN_ON(1);
+		/* This is ok - we need to stop and start the capture queue
+		 * during a resolution change event. */
+		/* WARN_ON(1); */
 		fallthrough;
 	case VENUS_DEC_STATE_DRC_FLUSH_DONE:
 		inst->codec_state = VENUS_DEC_STATE_CAPTURE_SETUP;
@@ -1142,8 +1144,13 @@ static void vdec_stop_streaming(struct vb2_queue *q)
 
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
 		inst->streamon_out = 0;
-	else
+	else {
 		inst->streamon_cap = 0;
+		if (inst->last_buf) {
+			vb2_buffer_done(inst->last_buf, VB2_BUF_STATE_ERROR);
+			inst->last_buf = NULL;
+		}
+	}
 
 unlock:
 	mutex_unlock(&inst->lock);
@@ -1260,13 +1267,6 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
 		vb->timestamp = timestamp_us * NSEC_PER_USEC;
 		vbuf->sequence = inst->sequence_cap++;
 
-		if (inst->last_buf == vb) {
-			inst->last_buf = NULL;
-			vbuf->flags |= V4L2_BUF_FLAG_LAST;
-			vb2_set_plane_payload(vb, 0, 0);
-			vb->timestamp = 0;
-		}
-
 		if (vbuf->flags & V4L2_BUF_FLAG_LAST) {
 			const struct v4l2_event ev = { .type = V4L2_EVENT_EOS };
 
@@ -1329,6 +1329,8 @@ static void vdec_event_change(struct venus_inst *inst,
 	dev_dbg(dev, VDBGM "event %s sufficient resources (%ux%u)\n",
 		sufficient ? "" : "not", ev_data->width, ev_data->height);
 
+	sufficient = false;
+
 	if (sufficient) {
 		hfi_session_continue(inst);
 	} else {
@@ -1351,12 +1353,17 @@ static void vdec_event_change(struct venus_inst *inst,
 	 */
 
 	if (!sufficient && inst->codec_state == VENUS_DEC_STATE_DRC) {
-		struct vb2_v4l2_buffer *last;
 		int ret;
 
-		last = v4l2_m2m_last_dst_buf(inst->m2m_ctx);
-		if (last)
-			inst->last_buf = &last->vb2_buf;
+		if (inst->last_buf) {
+			struct vb2_v4l2_buffer *last = to_vb2_v4l2_buffer(inst->last_buf);
+			last->flags |= V4L2_BUF_FLAG_LAST;
+			vb2_set_plane_payload(&last->vb2_buf, 0, 0);
+			vb2_buffer_done(&last->vb2_buf, VB2_BUF_STATE_DONE);
+			inst->last_buf = NULL;
+		} else {
+			dev_err(dev, "Resolution change requested but no LAST buffer!\n");
+		}
 
 		ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
 		if (ret)

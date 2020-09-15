@@ -33,6 +33,24 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bda63554_4bbd0b6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-15T18:44:59Z",
+      "side": 1,
+      "message": "Thanks for the update, Azhar.\n\nPlease append any new patches to this series (I\u0027ve annotated the relevant bugs) or let me know and I can include them once they\u0027re posted upstream.",
+      "parentUuid": "c51695d9_5d84a99d",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

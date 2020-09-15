@@ -53,16 +53,46 @@ static void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp)
 {
 	struct mtk_mdp_comp *comp_node;
 
-	list_for_each_entry(comp_node, &mdp->comp_list, node)
+	list_for_each_entry(comp_node, &mdp->comp_list, node) {
+		/*
+		 * Don't call pm_runtime_get on &mdp->comp_self because we
+		 * assume that mtk_mdp_clock_on is being called through...
+		 * mtk_mdp_m2m_start_streaming
+		 * -> pm_runtime_get_sync(mdp->dev)
+		 * ...
+		 * -> mtk_mdp_pm_resume.
+		 * If we call pm_runtime_get_sync here for comp_self->dev
+		 * (again) then this code will wedge.
+		 */
+		if (comp_node != &mdp->comp_self) {
+			int err;
+
+			err = pm_runtime_get_sync(comp_node->dev);
+			if (err < 0)
+				dev_err(comp_node->dev,
+					"failed to runtime get, err %d.\n",
+					err);
+		}
+
 		mtk_mdp_comp_clock_on(comp_node);
+	}
 }
 
 static void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
 {
 	struct mtk_mdp_comp *comp_node;
 
-	list_for_each_entry(comp_node, &mdp->comp_list, node)
+	list_for_each_entry(comp_node, &mdp->comp_list, node) {
 		mtk_mdp_comp_clock_off(comp_node);
+
+		/*
+		 * Don't call pm_runtime_put on &mdp->comp_self for similar
+		 * reasons why we don't call pm_runtime_get_sync inside
+		 * mtk_mdp_clock_on.
+		 */
+		if (comp_node != &mdp->comp_self)
+			pm_runtime_put_sync(comp_node->dev);
+	}
 }
 
 static void mtk_mdp_wdt_worker(struct work_struct *work)

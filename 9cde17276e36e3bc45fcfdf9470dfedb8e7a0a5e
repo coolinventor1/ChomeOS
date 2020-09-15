@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42d84a55_b26fae4e",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-15T06:53:12Z",
+      "side": 1,
+      "message": "And set kbdev-\u003enr_regulators to 2 or 1.",
+      "revId": "9cde17276e36e3bc45fcfdf9470dfedb8e7a0a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

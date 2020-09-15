@@ -16,6 +16,23 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c51695d9_5d84a99d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-09-15T18:41:49Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nI have been working on getting this series in.\n\nI have found an issue and shared a fix with Heikki. He will be posting it upstream soon. Hence the hold up on uploading this series.\n\nIf you push this series as it is it will break the TCSS functionality.\n\nHence the -1 to avoid this from being merged.",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

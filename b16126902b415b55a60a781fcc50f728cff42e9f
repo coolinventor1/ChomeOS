@@ -16,6 +16,24 @@
       "revId": "b16126902b415b55a60a781fcc50f728cff42e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55944a61_688d5b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-15T15:32:18Z",
+      "side": 1,
+      "message": "Oh, that\u0027s fancier than what I had in mind. I\u0027ll upload what I was gearing up to send upstream at [1]. I was figuring that although these regions are technically locked down in a firmware-specific matter, they\u0027re architecturally always secrets on this SoC. So I simply keyed the soc-specific compatible string (which I had to introduce) to a set of keepout regions. We could build the translation of read permission to fuse numbers as you suggest. I was trying to think about what that would buy you. The only fuse described as OK to blow in the Excel spreadsheet is User Data Key Read Disable. I\u0027m not sure what that is. PK Hash 0? I\u0027m also not sure I really know the mapping between read permission bits and fuses. We\u0027d have to ask QC for that. Maybe it\u0027s linear and I\u0027m just missing it.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2412240",
+      "parentUuid": "13c4a5a6_4b46690f",
+      "revId": "b16126902b415b55a60a781fcc50f728cff42e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

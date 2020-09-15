@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13c4a5a6_4b46690f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T00:31:14Z",
+      "side": 1,
+      "message": "Presumably the correct thing to do here (if we can\u0027t fix this in firmware as being discussed in b:158582023) would be to:\n* Look at the SoC based on the compatible string.\n* Use that to know where the read permissions are stored.\n* Interpret the read permissions to figure out which areas to avoid reading.\n\n...I assume that the read permissions are what controls this?",
+      "revId": "b16126902b415b55a60a781fcc50f728cff42e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

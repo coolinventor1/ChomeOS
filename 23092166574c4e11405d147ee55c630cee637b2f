@@ -87,6 +87,24 @@
       "revId": "23092166574c4e11405d147ee55c630cee637b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c38fe1_1ab47951",
+        "filename": "drivers/iommu/io-pgtable-arm-v7s.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-15T06:12:23Z",
+      "side": 1,
+      "message": "So I toyed with a test program, added all these preprocessor symbols and a dummy function:\n\n  int main() {\n  \tARM_V7S_LVL_IDX(myaddr, mylvl, mycfg);\n  }\n\nThen ran the preprocessor only:\n\n  clang -E test.c\n\nThe result looks like this:\n\n  int main() {\n   (\n    { int _l \u003d mylvl; // ARM_V7S_LVL_IDX\n      ((myaddr) \u003e\u003e (32 - (4 + 8 * (_l)))) \u0026 //ARM_V7S_LVL_SHIFT\n      (({ int _l \u003d _l; //_ARM_V7S_IDX_MASK \u003d\u003e ARM_V7S_PTES_PER_LVL\n         !arm_v7s_is_mtk_enabled(mycfg) ? (1 \u003c\u003c (16 - (_l) * 4)) : (1 \u003c\u003c (20 - (_l) * \n  6));}) - 1); });\n  }\n\nSee the problem? You _need_ 2 different variable names as ARM_V7S_LVL_IDX expands _ARM_V7S_IDX_MASK, which expands ARM_V7S_PTES_PER_LVL, which also tries to declare a _l variable so you end up with int _l \u003d _l;",
+      "parentUuid": "47a13f22_3113c67f",
+      "revId": "23092166574c4e11405d147ee55c630cee637b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

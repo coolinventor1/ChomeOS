@@ -34,6 +34,23 @@
       "revId": "cb7bf8c7815951a7dc0a2fabf05ca3fd33775e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e20f33c4_0e599d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T19:43:38Z",
+      "side": 1,
+      "message": "FYI that bug to investigate this more broadly is at b/168635484.  I\u0027m going to give this a day and then send it in if there are no objections.  I assume Matthias will help track any powerload test regressions, hopefully that\u0027s OK.",
+      "revId": "cb7bf8c7815951a7dc0a2fabf05ca3fd33775e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

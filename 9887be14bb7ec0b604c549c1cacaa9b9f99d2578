@@ -134,6 +134,24 @@
     },
     {
       "key": {
+        "uuid": "34f3e6ac_1af24adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-09-15T13:39:40Z",
+      "side": 1,
+      "message": "You are referring to the binding problem? where mdp_rdma0 node is used as a way to instantiate the mtk_mdp driver?\n\n                mdp_rdma0: rdma@14001000 {                                                                                                                         \n                        compatible \u003d \"mediatek,mt8173-mdp-rdma\",                 \n                                     \"mediatek,mt8173-mdp\";                      \n                        reg \u003d \u003c0 0x14001000 0 0x1000\u003e;                                                                                                             \n                        clocks \u003d \u003c\u0026mmsys CLK_MM_MDP_RDMA0\u003e,                      \n                                 \u003c\u0026mmsys CLK_MM_MUTEX_32K\u003e;                      \n                        power-domains \u003d \u003c\u0026scpsys MT8173_POWER_DOMAIN_MM\u003e;                                                                                          \n                        iommus \u003d \u003c\u0026iommu M4U_PORT_MDP_RDMA0\u003e;\n                        mediatek,larb \u003d \u003c\u0026larb0\u003e;\n                        mediatek,vpu \u003d \u003c\u0026vpu\u003e;\n                };\n\nFor the component binding problem, MDP is similar to DRM driver [1], the DRM is probed by mmsys driver [2] and the same should be done for MDP.\n\nAnd then you should get rid of the \"mediatek,mt8173-mdp\" of the node (that is wrong)\n\n[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/mediatek/mtk_drm_drv.c?h\u003dv5.8-rc6\n[2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?h\u003dv5.8-rc6\u0026id\u003d667c769246b01c53ad0925d603d2a2531abd3ef2",
+      "parentUuid": "a1ee522f_ab171a71",
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be4ab8da_7e7adb29",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 4

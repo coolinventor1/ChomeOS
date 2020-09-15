@@ -34,6 +34,24 @@
       "revId": "9cde17276e36e3bc45fcfdf9470dfedb8e7a0a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066a818d_09274f5b",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-15T10:30:15Z",
+      "side": 1,
+      "message": "Oh right, the count will be validated later anyway so we don\u0027t need to do that here. Thanks.",
+      "parentUuid": "553fffa6_ef778d44",
+      "revId": "9cde17276e36e3bc45fcfdf9470dfedb8e7a0a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

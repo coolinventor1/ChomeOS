@@ -16,6 +16,24 @@
       "revId": "cb7bf8c7815951a7dc0a2fabf05ca3fd33775e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b945ca_24385e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-09-15T18:55:15Z",
+      "side": 1,
+      "message": "It has a bit of overhead, but I think will help us schedule better (by scaling freq for IRQ loaded CPUs more, and also placing tasks better to avoid IRQ loaded CPUs).",
+      "parentUuid": "9dfe6616_7d24c310",
+      "revId": "cb7bf8c7815951a7dc0a2fabf05ca3fd33775e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -65,6 +65,7 @@ static int i2c_access_workaround(struct anx7625_data *ctx,
 		offset = RSVD_00_ADDR;
 
 	ret = i2c_smbus_write_byte_data(client, offset, 0x00);
+
 	if (ret < 0)
 		DRM_DEV_ERROR(dev,
 			      "fail to access i2c id=%x\n:%x",
@@ -1674,8 +1675,8 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 	struct device *dev = &ctx->client->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm attach\n");
-	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
-		return -EINVAL;
+	//if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
+	//	return -EINVAL;
 
 	if (!bridge->encoder) {
 		DRM_DEV_ERROR(dev, "Parent encoder object not found");

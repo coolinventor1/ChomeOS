@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdbcb378_5bff1188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 163
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-15T02:00:07Z",
+      "side": 1,
+      "message": "Squash CL:2409674 (FIXUP: arm64: dts: mt8192: fixup PCIe clock name) into CL:2172923 (WIP: arm64: dts: mt8192: Add PCIe device node)",
+      "revId": "5587992b2f64c1970c9620261ea85c7cb5da9b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

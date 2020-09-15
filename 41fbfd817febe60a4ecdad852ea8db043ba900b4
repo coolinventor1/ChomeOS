@@ -158,6 +158,24 @@
       "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90d1ab9_866dc871",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2020-09-15T03:35:30Z",
+      "side": 1,
+      "message": "Thank you Dmitry.\n\nHi Sirs,\nPlease help to review the new CL : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2409844",
+      "parentUuid": "234de85f_7931f0d3",
+      "revId": "41fbfd817febe60a4ecdad852ea8db043ba900b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

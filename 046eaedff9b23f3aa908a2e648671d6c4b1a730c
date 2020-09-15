@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d5544de_9f0d6ed2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T16:36:46Z",
+      "side": 1,
+      "message": "You need a comma, I believe.  So:\n\n  chromium:2409458, chromium:2410141\n\n...or just drop chromium:2410141 since you\u0027re going to wait for it to land anyway.",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "046eaedff9b23f3aa908a2e648671d6c4b1a730c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

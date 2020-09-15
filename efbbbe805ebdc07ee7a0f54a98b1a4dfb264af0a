@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2576219_0435ce08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-15T10:46:21Z",
+      "side": 1,
+      "message": "Tested CL stack under this CL on Krane and Fennel.",
+      "revId": "efbbbe805ebdc07ee7a0f54a98b1a4dfb264af0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

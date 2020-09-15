@@ -22,6 +22,30 @@
       "revId": "5d5f822532b80442a3578407599b1df7f64d6451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd76a0b_42575f43",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-15T22:34:00Z",
+      "side": 1,
+      "message": "Thanks for the update. If the fix is posted on top of this patch, we\u0027ll have to take both this patch and the fix.",
+      "parentUuid": "b86aff08_f095dfbb",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "5d5f822532b80442a3578407599b1df7f64d6451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

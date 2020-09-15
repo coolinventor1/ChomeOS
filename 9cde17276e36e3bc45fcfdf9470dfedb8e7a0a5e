@@ -16,6 +16,24 @@
       "revId": "9cde17276e36e3bc45fcfdf9470dfedb8e7a0a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553fffa6_ef778d44",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 3537,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-09-15T09:30:26Z",
+      "side": 1,
+      "message": "The nr_regulators value should be decided in line #3581.\nDo we need to assign it here?",
+      "parentUuid": "42d84a55_b26fae4e",
+      "revId": "9cde17276e36e3bc45fcfdf9470dfedb8e7a0a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

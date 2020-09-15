@@ -69,6 +69,24 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07012ef2_1a5fe20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-15T20:12:24Z",
+      "side": 1,
+      "message": "That one got pulled in by one of our patch watcher bots (which looks for fixes which go into stable etc.):\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2408931",
+      "parentUuid": "6bf1068a_a2ce91cb",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

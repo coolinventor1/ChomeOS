@@ -51,6 +51,24 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bf1068a_a2ce91cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-09-15T20:08:55Z",
+      "side": 1,
+      "message": "Sure Prashant, will add the patch as soon as it is posted.\nThere is one more patch which we can pull in with this series:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/usb/typec/mux/intel_pmc_mux.c?id\u003d290a405ce318d036666c4155d5899eb8cd6e0d97",
+      "parentUuid": "bda63554_4bbd0b6a",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

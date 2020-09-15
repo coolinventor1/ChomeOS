@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b86aff08_f095dfbb",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-09-15T22:29:13Z",
+      "side": 1,
+      "message": "This should be \"port-\u003eusb3_port - 1\".\nHeikki will be posting this / the above fix (from Azhar / Utkarsh) along with his other fixes.",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "5d5f822532b80442a3578407599b1df7f64d6451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

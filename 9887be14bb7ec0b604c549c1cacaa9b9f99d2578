@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f67b868a_127fc43d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "I would apply this guideline here:\n\nhttps://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#describe-your-changes\n\n\u003e If you want to refer to a specific commit, don’t just refer to the SHA-1 ID of the commit. Please also include the oneline summary of the commit, to make it easier for reviewers to know what it is about. Example:",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db0fab7_127bc87d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "this is not intuitively obvious - can you describe why this happens in 20 words or less?",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849fcd23_5c7f970a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "Nit: maybe start by explaining that this was the intent, but due to bug ... , what actually happened was ....  The bug was fixed by ... , but now what happens is ... because of ...",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec0b47b_7f968c1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "perhaps add \"(ie rdma0)\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8451c01_36609875",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "perhaps add: \u0027including the \"master\" component (ie rdma0)\u0027",
+      "range": {
+        "startLine": 16,
+        "startChar": 51,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4ab8da_7e7adb29",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "This should probably be int and propagate any errors during power/clock on.",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cafa900_2da092f0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-15T07:28:05Z",
+      "side": 1,
+      "message": "This is ok .... but the code comments could be made a bit simpler, and the code a little cleaner if we:\n\n (1) don\u0027t add comp_self to the comp_list [is there any down side to doing this?]\n (2) split current mtk_mdp_comp_clock_on() into two functions:\n\n```\nmtk_mdp_comp_clock_on(comp) {\n  // clock stuff\n}\n\nmtk_mdp_comp_power_on() {\n  pm_runtime_get_sync(comp-\u003edev);\n  mtk_mdp_comp_clock_on(comp);  \n}\n```\n (2) perform mtk_mdp_comp_clock_on(\u0026mdp-\u003ecom_self) before the loop\n (3) perform mtk_mdp_comp_power_on(comp_node) in the loop\n\n\n(and same for _off())",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

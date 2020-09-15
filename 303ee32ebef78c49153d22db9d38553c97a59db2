@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62983ca9_c0861c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T23:05:59Z",
+      "side": 1,
+      "message": "* All 3 patches in upstream series.\n* Nothing else super relevant landed nearby.\n* Picking seems nice to make future picks easier\n",
+      "revId": "303ee32ebef78c49153d22db9d38553c97a59db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -133,6 +133,30 @@
       "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9caf8759_5d658b6a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7754,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-09-15T00:08:46Z",
+      "side": 1,
+      "message": "I see. If that\u0027s the case I was thinking that we could try to refactor to be shared code since this is complex and likely to keep changing in the future, but I didn\u0027t see a clear way either. Let\u0027s leave this to upstream maintainer\u0027s decision.",
+      "parentUuid": "e333e9ef_dd313035",
+      "range": {
+        "startLine": 7713,
+        "startChar": 0,
+        "endLine": 7754,
+        "endChar": 6
+      },
+      "revId": "b4bbb7def62e6c0e52a37f35422088ff7d5a8dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

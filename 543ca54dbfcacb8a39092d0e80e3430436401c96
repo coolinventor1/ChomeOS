@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "edd0159d_c218045c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T06:45:45Z",
+      "side": 1,
+      "message": "Is there plan to use the reserved memory later or should this be made optional?",
+      "parentUuid": "96eff06b_8e6c5464",
+      "range": {
+        "startLine": 917,
+        "startChar": 3,
+        "endLine": 917,
+        "endChar": 39
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09176e06_4c2eb41b",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16

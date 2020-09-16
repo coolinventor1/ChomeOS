@@ -105,6 +105,24 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1265ebb6_b548927b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-09-16T17:07:20Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nThe patch is now on Greg\u0027s usb-testing branch https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git/commit/?h\u003dusb-testing\u0026id\u003d8dba20101aaf67462934e40cb5e6c3641f87d460",
+      "parentUuid": "61b9b94d_a302e20a",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

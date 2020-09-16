@@ -16,6 +16,24 @@
       "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "144d8a97_cd178e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-16T21:07:53Z",
+      "side": 1,
+      "message": "Had to reapply manually to figure this out again since I hadn\u0027t looked at it in a while.\n\nSo, from this PM patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2233541\n\nWe differed from upstream on the comment for the tb_switch_is_usb4() function.\n\nThe actual conflict I get when applying this patch from Mika\u0027s maintainer tree is the following, of which I keep both (also caused by same patch since we are adding tb_switch_is_tgl_es()):\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\nstatic bool tb_switch_is_tgl_es(const struct tb_switch *sw)\n{\n        return sw-\u003econfig.thunderbolt_version !\u003d USB4_VERSION_1_0 \u0026\u0026\n               (sw-\u003econfig.device_id \u003d\u003d PCI_DEVICE_ID_INTEL_TGL_NHI0 ||\n                sw-\u003econfig.device_id \u003d\u003d PCI_DEVICE_ID_INTEL_TGL_NHI1);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nstatic inline bool tb_switch_is_ice_lake(const struct tb_switch *sw)\n{\n        if (sw-\u003econfig.vendor_id \u003d\u003d PCI_VENDOR_ID_INTEL) {\n                switch (sw-\u003econfig.device_id) {\n                case PCI_DEVICE_ID_INTEL_ICL_NHI0:\n                case PCI_DEVICE_ID_INTEL_ICL_NHI1:\n                        return true;\n                }\n        }\n        return false;\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e 8c3b15a60065... thunderbolt: Introduce tb_switch_is_ice_lake()\n\nIf we want to keep this clean, we would have to revert the CHROMIUM patches involved here.",
+      "parentUuid": "67cdb4ff_0211d3ba",
+      "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

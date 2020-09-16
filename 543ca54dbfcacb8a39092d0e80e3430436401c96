@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "553fde10_6336a7e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd14c08_ba8b2ffb",
+      "range": {
+        "startLine": 917,
+        "startChar": 3,
+        "endLine": 917,
+        "endChar": 39
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09176e06_4c2eb41b",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -216,6 +240,30 @@
     },
     {
       "key": {
+        "uuid": "d6ea0c54_dfc2a663",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ba395a_4b53a591",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c157914_34eb6c81",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -260,6 +308,30 @@
       "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e84402_bf52e26b",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc18d781_b06d2e00",
+      "range": {
+        "startLine": 212,
+        "startChar": 46,
+        "endLine": 212,
+        "endChar": 66
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -310,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "d46c9698_c010c2ee",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1afbd971_3b5cde58",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dffcdb4_c4d9e8db",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -324,6 +420,24 @@
       "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39c80fb_230422d0",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dffcdb4_c4d9e8db",
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +461,30 @@
       "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b006cea_2da32301",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05a0eca8_ab92d772",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -418,6 +556,30 @@
       "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fc7de9_20249032",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T09:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f101065_b077f464",
+      "range": {
+        "startLine": 777,
+        "startChar": 24,
+        "endLine": 777,
+        "endChar": 27
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

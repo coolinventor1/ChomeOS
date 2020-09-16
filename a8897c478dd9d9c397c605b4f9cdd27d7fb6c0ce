@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67cdb4ff_0211d3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-16T20:02:10Z",
+      "side": 1,
+      "message": "Why is there a conflict here? Sounds like it should apply cleanly? Is there a missing upstream commit which would enable this to apply cleanly?",
+      "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

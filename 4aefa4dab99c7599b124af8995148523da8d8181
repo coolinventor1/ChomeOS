@@ -122,6 +122,24 @@
       "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71dbc180_759aec44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-16T10:29:54Z",
+      "side": 1,
+      "message": "When merging a patch that was posted to the upstream mailing lists, the commit message should follow the FROMLIST pattern. Please check [1] for reference.\n\nI fixed it up for you this time.\n\n[1] https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you",
+      "parentUuid": "76a67fd6_88e4a9c6",
+      "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

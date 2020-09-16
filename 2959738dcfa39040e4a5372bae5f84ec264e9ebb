@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "f2f21ad6_340f9770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-09-16T22:28:55Z",
+      "side": 1,
+      "message": "Discussed with Bjorn in 1-1, he applied an earlier version of the patch, so this is good to go now.",
+      "parentUuid": "87c754d0_b6de0ad8",
+      "revId": "2959738dcfa39040e4a5372bae5f84ec264e9ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091ba04e_1cc9616a",
         "filename": "drivers/pci/pci.c",
         "patchSetId": 3

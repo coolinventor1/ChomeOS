@@ -1913,47 +1913,6 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_VENC>;
 		};
 
-		iommu_vpu: m4u@19010000 {
-			compatible = "mediatek,mt8192-m4u-vpu";
-			reg = <0 0x19010000 0 0x1000>;
-			interrupts = <GIC_SPI 394 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&apu_conn CLK_APU_CONN_IOMMU_0>;
-			clock-names = "bclk";
-			/* TODO */
-			power-domains = <&scpsys MT8192_POWER_DOMAIN_IPE>;
-			#iommu-cells = <1>;
-		};
-
-		apu_conn: apu_conn@19020000 {
-			compatible = "mediatek,mt8192-apu_conn", "syscon";
-			reg = <0 0x19020000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		apu_vcore: apu_vcore@19029000 {
-			compatible = "mediatek,mt8192-apu_vcore", "syscon";
-			reg = <0 0x19029000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		apu0: apu0@19030000 {
-			compatible = "mediatek,mt8192-apu0", "syscon";
-			reg = <0 0x19030000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		apu1: apu1@19031000 {
-			compatible = "mediatek,mt8192-apu1", "syscon";
-			reg = <0 0x19031000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		apu_mdla0: apu_mdla0@19034000 {
-			compatible = "mediatek,mt8192-apu_mdla0", "syscon";
-			reg = <0 0x19034000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		camsys: syscon@1a000000 {
 			compatible = "mediatek,mt8192-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;

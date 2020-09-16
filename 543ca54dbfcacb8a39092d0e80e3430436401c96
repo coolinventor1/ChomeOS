@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d27350cd_06fd6554",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T07:18:30Z",
+      "side": 1,
+      "message": "No, the watchdog handling is the same as MT8183 (but different registers).\nMT8183 uses the same register to read/write.\nMT8192 uses 2 registers to set/clear.\n\nThe logic here: when receiving interrupt,\nif BIT(0) is on, IPI from SCP.\nothers, watchdog.\n\nAs you already pointed out in previous comment, should not use the same macro here.",
+      "parentUuid": "82f729cb_4b77e9cc",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c157914_34eb6c81",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "fc18d781_b06d2e00",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T07:18:30Z",
+      "side": 1,
+      "message": "I mean: \"/* SCP won\u0027t send another interrupt until we clear this. */\"",
+      "parentUuid": "1c157914_34eb6c81",
+      "range": {
+        "startLine": 212,
+        "startChar": 46,
+        "endLine": 212,
+        "endChar": 66
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9eb9143_49d63236",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -154,6 +202,30 @@
       "writtenOn": "2020-09-16T03:19:18Z",
       "side": 1,
       "message": "MT8192_SCP_IPC_INT_BIT",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afbd971_3b5cde58",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T07:18:30Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "b9eb9143_49d63236",
       "range": {
         "startLine": 213,
         "startChar": 8,
@@ -241,6 +313,30 @@
       "side": 1,
       "message": "Since this is used to write to MT8192_GIPC_IN, but the previous comment (in mt8192_scp_irq_handler) it\u0027s writing to MT8192_SCP2APMCU_IPC, should these two be using two different #define for BIT(0)?",
       "parentUuid": "2cb54193_8a942f76",
+      "range": {
+        "startLine": 777,
+        "startChar": 24,
+        "endLine": 777,
+        "endChar": 27
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f101065_b077f464",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T07:18:30Z",
+      "side": 1,
+      "message": "Right.  I was confused.",
+      "parentUuid": "6da5afae_8fc96f89",
       "range": {
         "startLine": 777,
         "startChar": 24,

@@ -123,6 +123,24 @@
       "revId": "05833dc8d48593dec804a4de98c4be9866674114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32a1bc7c_c46472d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-16T18:28:57Z",
+      "side": 1,
+      "message": "Great, thanks Azhar!\n\nI\u0027ve pulled in the three additional patches. I did some basic testing (connect+disconnect TBT(Alpine Ridge), Gatkex and DP monitor). It would be great if Intel could run this set of changes with through it\u0027s functional testing suite.",
+      "parentUuid": "1265ebb6_b548927b",
+      "revId": "05833dc8d48593dec804a4de98c4be9866674114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

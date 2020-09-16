@@ -52,6 +52,24 @@
       "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fd4605d_6c2a7c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-16T22:00:58Z",
+      "side": 1,
+      "message": "I think that should be the only revert, but I\u0027ll check with Utkarsh on this and we\u0027ll test it out to make sure nothing has drastically changed with this revert.",
+      "parentUuid": "ed2c5608_b9bb02fc",
+      "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

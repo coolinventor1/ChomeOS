@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67f13c43_249c2e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-16T10:52:12Z",
+      "side": 1,
+      "message": "Propagating drinkcat@\u0027s CR+2 from patchset 8 after a rebase.",
+      "revId": "ebeb80418f7f5b5bbbb4b40dd07a0b559a32102d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

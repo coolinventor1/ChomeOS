@@ -34,6 +34,24 @@
       "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed2c5608_b9bb02fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-16T21:18:45Z",
+      "side": 1,
+      "message": "Thanks Casey,\n\nIs it just CL:2233541 that we have to revert? If that\u0027s the case we should just revert that patch given that we\u0027re moving to EVT imminently.\n\nCL:2233541 was supposed to be ES-specific anyway.\nAs long as reverting CL:2233541 doesn\u0027t cause Proto devices to completely crash and basic USB4 tunneling still works, we can drop that CL. Please include it in this series if so.",
+      "parentUuid": "144d8a97_cd178e6c",
+      "revId": "a8897c478dd9d9c397c605b4f9cdd27d7fb6c0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

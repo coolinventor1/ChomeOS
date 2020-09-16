@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96eff06b_8e6c5464",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "we are not using this in Asurada SCP, but it is a mandatory field in scp_map_memory_region()",
+      "range": {
+        "startLine": 917,
+        "startChar": 3,
+        "endLine": 917,
+        "endChar": 39
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09176e06_4c2eb41b",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "MT8192_SCP_IPC_INT_BIT",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c157914_34eb6c81",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "clear this",
+      "range": {
+        "startLine": 212,
+        "startChar": 46,
+        "endLine": 212,
+        "endChar": 66
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9eb9143_49d63236",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "MT8192_SCP_IPC_INT_BIT",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dffcdb4_c4d9e8db",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "better to have an inverse function to power off SRAM when scp_stop()",
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a0eca8_ab92d772",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "can be removed",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb54193_8a942f76",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T03:19:18Z",
+      "side": 1,
+      "message": "define a \"MT8192_SCP_IPC_INT_BIT BIT(0)\"",
+      "range": {
+        "startLine": 777,
+        "startChar": 24,
+        "endLine": 777,
+        "endChar": 27
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

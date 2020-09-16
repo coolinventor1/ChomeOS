@@ -105,6 +105,23 @@
       "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76a67fd6_88e4a9c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-09-16T07:48:38Z",
+      "side": 1,
+      "message": "hi,pals\nsomeone,could you kindly help me merge this patch?\n\n",
+      "revId": "4aefa4dab99c7599b124af8995148523da8d8181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "ab5315ac_04022384",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-16T07:43:18Z",
+      "side": 1,
+      "message": "See b/156220845#comment5 and b/156220845#comment7.\n\nIn short, the register SCP2APMCU_IPC_{SET, CLR} is not related to WDT.  It has 16 bits for SCP to tell which event happens (as we use BIT0 for IPI event).\n\nEither SCP2APMCU_IPC_* or wdt_irq will raise the interrupt on AP.\n\nThus, the logic in the function is:\n1. if anything interested event happens (BIT0)\n2. else, must be WDT",
+      "parentUuid": "a9c1f08c_3b0c8b82",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c157914_34eb6c81",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16

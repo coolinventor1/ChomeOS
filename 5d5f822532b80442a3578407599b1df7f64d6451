@@ -70,6 +70,30 @@
       "revId": "5d5f822532b80442a3578407599b1df7f64d6451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "947d95d0_745cac0e",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-16T20:43:25Z",
+      "side": 1,
+      "message": "Hey Raj, I\u0027ve updated the series with the additional fixes posted upstream.\nCould you kindly review these, and have them tested by Intel? I tried these locally and they seem fine, but would be good to get additional coverage.\n\nThanks!",
+      "parentUuid": "25b9deeb_463ebadd",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "5d5f822532b80442a3578407599b1df7f64d6451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

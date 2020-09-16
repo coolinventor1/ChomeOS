@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "82f729cb_4b77e9cc",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T06:56:35Z",
+      "side": 1,
+      "message": "From what I\u0027ve seen the watchdog path is completely different from MT8183? So should the scp_wdt_handler part be removed?",
+      "parentUuid": "09176e06_4c2eb41b",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c157914_34eb6c81",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 16
@@ -193,6 +217,30 @@
       "writtenOn": "2020-09-16T03:19:18Z",
       "side": 1,
       "message": "define a \"MT8192_SCP_IPC_INT_BIT BIT(0)\"",
+      "range": {
+        "startLine": 777,
+        "startChar": 24,
+        "endLine": 777,
+        "endChar": 27
+      },
+      "revId": "543ca54dbfcacb8a39092d0e80e3430436401c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da5afae_8fc96f89",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-16T06:56:35Z",
+      "side": 1,
+      "message": "Since this is used to write to MT8192_GIPC_IN, but the previous comment (in mt8192_scp_irq_handler) it\u0027s writing to MT8192_SCP2APMCU_IPC, should these two be using two different #define for BIT(0)?",
+      "parentUuid": "2cb54193_8a942f76",
       "range": {
         "startLine": 777,
         "startChar": 24,

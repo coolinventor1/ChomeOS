@@ -152,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "7151020e_f46539b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-16T07:29:00Z",
+      "side": 1,
+      "message": "What node do you suggest we should use as the component master? I had thought about creating a dummy one, but it was mentioned to me that the device tree should contain a description of the actual devices available, not virtual ones.",
+      "parentUuid": "34f3e6ac_1af24adf",
+      "revId": "9887be14bb7ec0b604c549c1cacaa9b9f99d2578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be4ab8da_7e7adb29",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 4

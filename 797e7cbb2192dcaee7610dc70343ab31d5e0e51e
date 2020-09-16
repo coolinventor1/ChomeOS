@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41561339_b93224ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-16T23:45:57Z",
+      "side": 1,
+      "message": "Landing fromgit suspend/resume patch, PTAL, thanks!",
+      "revId": "797e7cbb2192dcaee7610dc70343ab31d5e0e51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

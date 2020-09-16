@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c584defa_f59a3ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-09-16T20:31:34Z",
+      "side": 1,
+      "message": "Thanks for the code review Stéphane. I uploaded a few additional changes based on Sean Paul\u0027s automated feedback for fixes: commits.",
+      "revId": "ba68f89a48b1e85ae1943eaa04db43f3dd1a1c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

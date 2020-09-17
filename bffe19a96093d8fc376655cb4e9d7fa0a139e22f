@@ -286,6 +286,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d9f2fbe_e2f06789",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-17T20:07:55Z",
+      "side": 1,
+      "message": "1) There is no difference from the hardware and DT point of view between primary (let\u0027s use it instead of master) and component nodes. The primary and component concepts are internal Linux implementation details. The DT only needs to represent the real hardware devices.\n\n2) DT must not rely on any Linux implementation details. It\u0027s a universal firmware interface that must be compatible with different Linux kernel versions or even different (non-Linux) kernels. Imagine having an implementation that doesn\u0027t rely on SCP in the future. Please define the binding in a way that such implementation would work.",
+      "parentUuid": "99200838_33513d50",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

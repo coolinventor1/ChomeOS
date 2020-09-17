@@ -69,6 +69,24 @@
       "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ca27bb_e03f6d3c",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_soc_util.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-17T20:18:38Z",
+      "side": 1,
+      "message": "Okay, right. I guess that\u0027s because usually one device stays only within one PM domain. I suspect here it\u0027s actually about multiple different hardware blocks, but they are handled as one because of the driver design. Since it\u0027s vendor code, let\u0027s just keep it like this.",
+      "parentUuid": "982ec24b_345191e9",
+      "revId": "395e87e66e5c2380adec50fa061ae27f5eff5b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

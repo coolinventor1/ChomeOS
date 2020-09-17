@@ -34,6 +34,24 @@
       "revId": "284da26ec48cec612129c259bd19c616e2710b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ca58073_2de6ea43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-09-17T16:33:22Z",
+      "side": 1,
+      "message": "Try to upgrade git tool from 2.17.1 to 2.28.0. Cherry pick this CL again but commit log shows the same as before.",
+      "parentUuid": "6b8b623d_6dd83c4f",
+      "revId": "284da26ec48cec612129c259bd19c616e2710b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,23 @@
       "revId": "35d9cbbf0ed4e866c50a10173dbdb01bd77141a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de6d69d8_5231c6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-17T04:51:00Z",
+      "side": 1,
+      "message": "Why not! Should be split in 2 parts though (dts and config changes)",
+      "revId": "35d9cbbf0ed4e866c50a10173dbdb01bd77141a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

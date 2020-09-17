@@ -70,6 +70,24 @@
       "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bdf993e_11672fc3",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_io_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T21:48:36Z",
+      "side": 1,
+      "message": "As a description in comment above, to be ensure that previous writes is done. Actually reads and writes to memory can be re-ordered by hardware. As I understanding this is valid for 32 bits ARM\u0027s. For 64 bits, the writel_relaxed using special ARM instruction to prevent possible reordering. Anyway, I\u0027m not expert on this, so if you insist we can remove it.",
+      "parentUuid": "ac7aefde_27fccce7",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "81b5671c_5a439955",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1182779
+      },
+      "writtenOn": "2020-09-17T18:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285afbb5_fda207f1",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce032ca8_b23c45d7",
         "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "No.  We cannot use snd_soc_dapm_sync_unlocked() at this point (which should hold dapm-\u003ecard-\u003edapm_mutex).\n\n\nIf we cannot use non-atomic trigger in the case, we should find another solution for the bug.",
       "parentUuid": "e1d3a4b0_b6cbab45",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 27
+      },
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b0f92d_878aa9af",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1182779
+      },
+      "writtenOn": "2020-09-17T18:37:40Z",
+      "side": 1,
+      "message": "I believe the trigger is called in atomic context and so having a call that can sleep, then we might hit a bug sometime.",
+      "parentUuid": "9fa50354_aece80e2",
       "range": {
         "startLine": 225,
         "startChar": 0,

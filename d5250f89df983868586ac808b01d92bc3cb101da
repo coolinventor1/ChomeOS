@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7525c90b_07a496fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T21:28:31Z",
+      "side": 1,
+      "message": "The CMA isn\u0027t fixed/removed yet. To remove SPI support, I should rework a little bit the sensor driver. This is my next task ...",
+      "revId": "d5250f89df983868586ac808b01d92bc3cb101da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

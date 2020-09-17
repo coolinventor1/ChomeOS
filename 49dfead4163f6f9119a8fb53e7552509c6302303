@@ -22,6 +22,30 @@
       "revId": "49dfead4163f6f9119a8fb53e7552509c6302303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead47815_b91fa83c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-17T13:37:45Z",
+      "side": 1,
+      "message": "Oops",
+      "parentUuid": "13473071_b37f5cfc",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "49dfead4163f6f9119a8fb53e7552509c6302303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

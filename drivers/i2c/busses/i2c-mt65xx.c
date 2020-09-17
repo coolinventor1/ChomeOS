@@ -458,8 +458,13 @@ static int mtk_i2c_calculate_speed(struct mtk_i2c *i2c, unsigned int clk_src,
 	unsigned int best_mul;
 	unsigned int cnt_mul;
 
+<<<<<<< HEAD   (a22263 CHROMIUM: ARM64: dts: modify qca_wifi node for kakadu)
 	if (target_speed > MAX_HS_MODE_SPEED)
 		target_speed = MAX_HS_MODE_SPEED;
+=======
+	if (target_speed > I2C_MAX_HIGH_SPEED_MODE_FREQ)
+		target_speed = I2C_MAX_HIGH_SPEED_MODE_FREQ;
+>>>>>>> CHANGE (8452c2 UPSTREAM: i2c: mediatek: Fix generic definitions for bus fre)
 
 	if (target_speed > MAX_FS_MODE_SPEED)
 		max_step_cnt = MAX_HS_STEP_CNT_DIV;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e180d0b0_d2d72197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 165
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-17T04:11:14Z",
+      "side": 1,
+      "message": "Pick CL:2351569 (WIP: thermal: mediatek: relocate driver to mediatek folder), CL:2351732 (WIP: thermal: mediatek: add LVTS drivers for SoC theraml zones), CL:2331788 (WIP: arm64: dts: mt8182: add efuse to read), CL:2351733 (WIP: arm64: dts: mt8192: add thermal zone node), CL:2351570 (CHROMIUM: config: enable soc_temp_lvts driver)",
+      "revId": "fb9553a784392d144005d1bb0f9fa24e265e2fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

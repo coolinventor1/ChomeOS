@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbe609a7_1ea5a412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T14:36:04Z",
+      "side": 1,
+      "message": "As per comments in the old pick of this CL (CL:2412109), LGTM.  We already have the needed patch in CL:2328430 and it seems fine to just take this machine driver.",
+      "revId": "e951cfeb5204a00956125e9f9bfc647e0129d41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

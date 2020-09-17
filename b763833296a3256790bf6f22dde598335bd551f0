@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d24deb_fb08931b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T14:33:53Z",
+      "side": 1,
+      "message": "3 of the 6 (B).  Not sure why split up from (A), but OK.  LGTM.",
+      "revId": "b763833296a3256790bf6f22dde598335bd551f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

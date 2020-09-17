@@ -34,6 +34,24 @@
       "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb00db3_051edbcf",
+        "filename": "drivers/media/platform/msm/camera/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/cam_vfe_core.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:06Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b5827b8d_f3b005b9",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

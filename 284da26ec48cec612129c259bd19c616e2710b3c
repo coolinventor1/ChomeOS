@@ -16,6 +16,24 @@
       "revId": "284da26ec48cec612129c259bd19c616e2710b3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b8b623d_6dd83c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-09-17T15:48:40Z",
+      "side": 1,
+      "message": "Below is coming from original patch. Seems git tool adjust the sequence automatically. Try to modify this CL like the original change manually. After apply it, git log still shows the same result.\n\n dm_dp_mst_connector_destroy(struct drm_connector *connector)\n {\n-\tstruct amdgpu_dm_connector *amdgpu_dm_connector \u003d to_amdgpu_dm_connector(connector);\n-\tstruct amdgpu_encoder *amdgpu_encoder \u003d amdgpu_dm_connector-\u003emst_encoder;\n+\tstruct amdgpu_dm_connector *aconnector \u003d\n+\t\tto_amdgpu_dm_connector(connector);\n+\tstruct amdgpu_encoder *amdgpu_encoder \u003d aconnector-\u003emst_encoder;\n \n-\tkfree(amdgpu_dm_connector-\u003eedid);\n+\tif (aconnector-\u003edc_sink) {\n+\t\tdc_link_remove_remote_sink(aconnector-\u003edc_link,\n+\t\t\t\t\t   aconnector-\u003edc_sink);\n+\t\tdc_sink_release(aconnector-\u003edc_sink);\n+\t}\n+\n+\tkfree(aconnector-\u003eedid);\n \n \tdrm_encoder_cleanup(\u0026amdgpu_encoder-\u003ebase);\n \tkfree(amdgpu_encoder);",
+      "parentUuid": "58784a47_255998ec",
+      "revId": "284da26ec48cec612129c259bd19c616e2710b3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

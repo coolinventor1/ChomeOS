@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b19108d_01a3878c",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-17T04:18:17Z",
+      "side": 1,
+      "message": "Note that originally this line was brought in by CL:2233541, so normally this variable would be reverted as well, but it was also supposed to be brought in by CL:2369476, which is the reason for keeping it here.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "b831709f1b659148739ec76c7ef5dc0649d4fc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

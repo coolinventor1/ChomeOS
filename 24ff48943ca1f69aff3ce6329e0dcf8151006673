@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7b31612_687c49a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2e23c1_3893a57f",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dde82341_881e9e6a",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
         "patchSetId": 23
@@ -39,6 +63,42 @@
       "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e729f0b_a98435df",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "dde82341_881e9e6a",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aae73be9_6f46c82b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde82341_881e9e6a",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "a04800e8_93593d5a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "This initial and almost original downstream DTS used in reference kernel. The next patches fix-up most of this issues.",
+      "parentUuid": "3aa9a4c7_6a4aacf5",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc6996d_f2613022",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
         "patchSetId": 23
@@ -73,6 +151,24 @@
       "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ec520c_3bc695cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "One more custom property ...",
+      "parentUuid": "0cc6996d_f2613022",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "1657859e_ce654573",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "This initial and almost original downstream DTS used in reference kernel. The next patches fix-up most of this issues. Probably can be a good idea to merge DTS changes?",
+      "parentUuid": "9c15d8ef_538d5e77",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db8d7610_cdd6a247",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
         "patchSetId": 23
@@ -110,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "0102b1d3_8be18f41",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "No it isn\u0027t standard. Camera drivers using this internally to perform some matching. Better, don\u0027t ask me, why/how ;)",
+      "parentUuid": "db8d7610_cdd6a247",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b86de8_c576d780",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
         "patchSetId": 23
@@ -124,6 +256,24 @@
       "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e047896d_0ffd87f8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:38Z",
+      "side": 1,
+      "message": "The device sub-device index. Like a IPE0, IPE1 etc. The most of the QC drivers use this property to enumerate nodes internally",
+      "parentUuid": "44b86de8_c576d780",
+      "revId": "24ff48943ca1f69aff3ce6329e0dcf8151006673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

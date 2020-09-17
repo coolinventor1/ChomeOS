@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea678a72_44559219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-09-17T17:21:07Z",
+      "side": 1,
+      "message": "Other than Power Management flow,there should not be any impact w.r.t USB4 functionality on ES by reverting CL:2233541. \nHowever, We need to make sure that by reverting this we are not regressing PM flow on QS.\nCasey, I think we may need to revert CL:2002140 as well.",
+      "parentUuid": "839b8849_3d2a5a9c",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b831709f1b659148739ec76c7ef5dc0649d4fc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b19108d_01a3878c",
         "filename": "drivers/thunderbolt/nhi_ops.c",
         "patchSetId": 1

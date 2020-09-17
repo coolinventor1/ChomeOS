@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e63c62_3a25c7e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T14:30:16Z",
+      "side": 1,
+      "message": "3 patch series.  We have all 3 patches.  LGTM.",
+      "revId": "de3f0f46a1d7b11486f5ef95d26dc639d48dec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

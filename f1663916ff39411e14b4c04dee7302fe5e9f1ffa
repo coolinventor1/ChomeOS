@@ -34,6 +34,24 @@
       "revId": "f1663916ff39411e14b4c04dee7302fe5e9f1ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26066868_d300a4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T21:28:08Z",
+      "side": 1,
+      "message": "You want to make sure it doesn\u0027t crash, or that LTE works?  I try to keep my LTE device with an official build, so if we actually want to confirm LTE works we might need to bug Sujit?\n\nLet\u0027s see though, testing on my lazor-rev0 (which has LTE but isn\u0027t really setup but at least is loading the LTE firmware).  I can confirm that the device boots up and can scan WiFi.  Running \u0027mmcli -m 0\u0027 also seems to work OK...  Should we call that Verified?  I\u0027m still on v16 FW if that matters...",
+      "parentUuid": "7dc3c1f2_886c9d9f",
+      "revId": "f1663916ff39411e14b4c04dee7302fe5e9f1ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

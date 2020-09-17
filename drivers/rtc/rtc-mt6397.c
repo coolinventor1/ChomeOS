@@ -31,7 +31,7 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
 					MTK_RTC_POLL_DELAY_US,
 					MTK_RTC_POLL_TIMEOUT);
 	if (ret < 0)
-		dev_err(rtc->dev, "failed to write WRTGE: %d\n", ret);
+		dev_err(rtc->dev, "failed to write WRTGR: %d\n", ret);
 
 	return ret;
 }
@@ -271,6 +271,8 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 	rtc->addr_base = res->start;
 
 	rtc->data = of_device_get_match_data(&pdev->dev);
+
+	rtc->dev = &pdev->dev;
 
 	rtc->irq = platform_get_irq(pdev, 0);
 	if (rtc->irq < 0)

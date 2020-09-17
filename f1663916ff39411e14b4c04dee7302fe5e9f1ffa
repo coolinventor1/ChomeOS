@@ -52,6 +52,24 @@
       "revId": "f1663916ff39411e14b4c04dee7302fe5e9f1ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98599b3d_db7378ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-17T21:32:56Z",
+      "side": 1,
+      "message": "Yeah I want to make sure a firmware upgrade isn\u0027t required. Any SKU will work.",
+      "parentUuid": "26066868_d300a4c0",
+      "revId": "f1663916ff39411e14b4c04dee7302fe5e9f1ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

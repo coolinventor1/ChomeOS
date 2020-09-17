@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf11edad_95d49137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-09-17T23:58:17Z",
+      "side": 1,
+      "message": "Hi Curtis,\nIs it possible to add BUG id in to this description? or is it some automated msg? ",
+      "revId": "30cf2f194bb1ea7252cb282e12971548f1f9a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cfca737_896175a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-17T04:38:08Z",
+      "side": 1,
+      "message": "Not sure if we should enable this. To make elm boot on 5.4 with UI",
+      "revId": "35d9cbbf0ed4e866c50a10173dbdb01bd77141a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

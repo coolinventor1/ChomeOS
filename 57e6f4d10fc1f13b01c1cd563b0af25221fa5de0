@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b25abd69_eabfcdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T14:29:39Z",
+      "side": 1,
+      "message": "Singleton fix of previous patch.  LGTM.",
+      "revId": "57e6f4d10fc1f13b01c1cd563b0af25221fa5de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

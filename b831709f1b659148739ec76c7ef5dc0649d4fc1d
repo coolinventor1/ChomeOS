@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f0ceb89f_77b92aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-17T21:09:24Z",
+      "side": 1,
+      "message": "I agree that CL:2002140 should be reverted and replaced with the upstream version, but I think that can be done outside of this series, right?\n\nUPDATE: Talked with Utkarsh about CL:2002140 and it seems that some PM behaviors are not defined properly (though the initial testing seems ok) with this revert and will require the revert of CL:2002140.\n\n@Prashant, would you prefer that I revert CL:2002140, replace it with the upstream version, file these under a separate bug, and rebase the TBT debugfs series on top of these?",
+      "parentUuid": "ea678a72_44559219",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b831709f1b659148739ec76c7ef5dc0649d4fc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b19108d_01a3878c",
         "filename": "drivers/thunderbolt/nhi_ops.c",
         "patchSetId": 1

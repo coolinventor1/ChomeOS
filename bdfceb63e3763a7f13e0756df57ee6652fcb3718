@@ -34,6 +34,24 @@
       "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881c3fe7_e4642ec1",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_io_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:58:15Z",
+      "side": 1,
+      "message": "Actually, for arm 32 bits it is required, for arm64 no. Let\u0027s keep it, even we build 64 bits kernel.",
+      "parentUuid": "654ea279_7d2f1f65",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

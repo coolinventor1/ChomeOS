@@ -16,6 +16,24 @@
       "revId": "30cf2f194bb1ea7252cb282e12971548f1f9a3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e77b6fe4_301c423e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-17T23:59:48Z",
+      "side": 1,
+      "message": "Hi Sathya, its there, you have to expand it as its down at the bottom",
+      "parentUuid": "bf11edad_95d49137",
+      "revId": "30cf2f194bb1ea7252cb282e12971548f1f9a3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

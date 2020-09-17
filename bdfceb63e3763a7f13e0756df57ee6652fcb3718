@@ -52,6 +52,24 @@
       "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7aefde_27fccce7",
+        "filename": "drivers/media/platform/msm/camera/cam_utils/cam_io_util.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-17T20:46:45Z",
+      "side": 1,
+      "message": "Could you elaborate why is it required? Could the two be just replaced by a regular writel()?",
+      "parentUuid": "881c3fe7_e4642ec1",
+      "revId": "bdfceb63e3763a7f13e0756df57ee6652fcb3718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

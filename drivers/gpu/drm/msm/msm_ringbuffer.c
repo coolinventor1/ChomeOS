@@ -27,8 +27,13 @@ struct msm_ringbuffer *msm_ringbuffer_new(struct msm_gpu *gpu, int id,
 	ring->id = id;
 
 	ring->start = msm_gem_kernel_new(gpu->dev, MSM_GPU_RINGBUFFER_SZ,
+<<<<<<< HEAD   (a3108a FROMGIT: Bluetooth: pause/resume advertising around suspend)
 		check_apriv(gpu, MSM_BO_WC | MSM_BO_GPU_READONLY),
 		gpu->aspace, &ring->bo, &ring->iova);
+=======
+		MSM_BO_WC | MSM_BO_GPU_READONLY, gpu->aspace, &ring->bo,
+		&ring->iova);
+>>>>>>> BRANCH (bdc3a8 Linux 5.4.66)
 
 	if (IS_ERR(ring->start)) {
 		ret = PTR_ERR(ring->start);

@@ -701,8 +701,12 @@ static int a5xx_hw_init(struct msm_gpu *gpu)
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (a3108a FROMGIT: Bluetooth: pause/resume advertising around suspend)
 	if (!adreno_is_a510(adreno_gpu))
 		a5xx_gpmu_ucode_init(gpu);
+=======
+	a5xx_gpmu_ucode_init(gpu);
+>>>>>>> BRANCH (bdc3a8 Linux 5.4.66)
 
 	ret = a5xx_ucode_init(gpu);
 	if (ret)

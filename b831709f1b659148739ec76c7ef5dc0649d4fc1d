@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f200ff9a_b575e6cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-17T21:16:18Z",
+      "side": 1,
+      "message": "\u003e @Prashant, would you prefer that I revert CL:2002140, replace it with the upstream version, file these under a separate bug, and rebase the TBT debugfs series on top of these?\n\nYes this sounds like a plan. Let\u0027s clean up the CHROMIUM patches while we\u0027re here.\n\nSo, the summary sounds like:\n1. Revert CL:2002140 and replace with the upstream variant (which should apply cleanly?) - No functionality regression expected from this.\n2. Rebase this debugfs series on top of 1.); again, no functional regression expected here.\n\nIf the above sounds right, please go ahead and upload the revert+upstream variant.",
+      "parentUuid": "f0ceb89f_77b92aca",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b831709f1b659148739ec76c7ef5dc0649d4fc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b19108d_01a3878c",
         "filename": "drivers/thunderbolt/nhi_ops.c",
         "patchSetId": 1

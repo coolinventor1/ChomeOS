@@ -16,6 +16,24 @@
       "revId": "847aa43f853b40d872e2275afd29f25b19672014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1ac814_200dc77e",
+        "filename": "drivers/gpu/drm/msm/msm_fbdev.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-09-17T14:52:01Z",
+      "side": 1,
+      "message": "Gittool add it back when backport this CL again. The fix will update later. I\u0027m sorry that I did not find it.",
+      "parentUuid": "521dba2d_6ba1683f",
+      "revId": "847aa43f853b40d872e2275afd29f25b19672014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

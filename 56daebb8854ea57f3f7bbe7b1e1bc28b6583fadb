@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f94f63d_30361268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-17T15:22:35Z",
+      "side": 1,
+      "message": "robdclark@ for conflict resolution in drivers/gpu/drm/msm/msm_ringbuffer.c:\n    Interference between\n        874e1e64c8ca UPSTREAM: drm/msm: Enable expanded apriv support for a650\n        70a8c1964637 FROMLIST: drm/msm/gpu: make ringbuffer readonly\n    and:\n        8cbe9b765487 drm/msm/gpu: make ringbuffer readonly\n    [keep local code]\n\n",
+      "revId": "56daebb8854ea57f3f7bbe7b1e1bc28b6583fadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

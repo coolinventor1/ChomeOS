@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "521dba2d_6ba1683f",
+        "filename": "drivers/gpu/drm/msm/msm_fbdev.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-17T14:36:21Z",
+      "side": 1,
+      "message": "This is still here from Patchset 1.",
+      "revId": "847aa43f853b40d872e2275afd29f25b19672014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

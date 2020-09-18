@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52b24e2f_6bf408aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-18T04:32:38Z",
+      "side": 1,
+      "message": "Note that Sean\u0027s script claims that there\u0027s a difference in the upstream patch mentioned, but this patch applied entirely clean on my end, there were no changes made to the patch when it was cherry-picked.\n\nTo test this out, I checked out the parent patch (CL:2412609) and cherry-picked the patch on Mika\u0027s maintainer tree to ensure nothing was wrong here.",
+      "revId": "a829f90cc2e42ecf2c08b6291f367f42e6d0c08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

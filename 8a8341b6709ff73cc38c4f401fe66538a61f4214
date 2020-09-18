@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76fdac96_893ebb4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2020-09-18T19:07:27Z",
+      "side": 1,
+      "message": "We should also tag REVERT-ME:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "8a8341b6709ff73cc38c4f401fe66538a61f4214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221193e6_bfab584e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2020-09-18T19:07:27Z",
+      "side": 1,
+      "message": "I\u0027m fine with submit this and revert to upstream version later to unblock M87\n\nStephane what do you think?",
+      "revId": "8a8341b6709ff73cc38c4f401fe66538a61f4214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

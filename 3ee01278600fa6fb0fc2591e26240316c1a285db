@@ -34,6 +34,24 @@
       "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fc460e4_16c83d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447572
+      },
+      "writtenOn": "2020-09-18T12:18:51Z",
+      "side": 1,
+      "message": "That\u0027s correct, without this S0ix will not work on ES.",
+      "parentUuid": "764a2c33_86f81099",
+      "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

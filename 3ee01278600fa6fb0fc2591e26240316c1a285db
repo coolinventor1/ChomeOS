@@ -52,6 +52,23 @@
       "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af6b1b81_1b943dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-09-18T17:48:54Z",
+      "side": 1,
+      "message": "I don\u0027t want this to land at (the very) least until we have all Volteer team members to get their evt devices.",
+      "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

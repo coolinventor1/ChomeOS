@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07023923_eca159b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-18T05:03:34Z",
+      "side": 1,
+      "message": "Hi Casey,\n\nLooks like this CL is available upstream:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/commit/?h\u003dnext\u0026id\u003d80e7c5dd1ee0e79e8690c13066d866a455193892\n\nCould you kindly add it to the series? Thanks!",
+      "revId": "7cd2772430191bb7d71c118b89594b07905cb419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "764a2c33_86f81099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-18T06:26:02Z",
+      "side": 1,
+      "message": "Yes, I believe that statement to be true, as this will remove the ES-specific exceptions in the PM flows that would normally cause issues. Thus, ES devices would attempt to enter the various flows only to fail.\n\nAdded Utkarsh to confirm, since he was the original author.",
+      "parentUuid": "d9c700d1_fcad9dec",
+      "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

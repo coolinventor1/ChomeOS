@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0708c94b_0dede28d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-18T22:21:55Z",
+      "side": 1,
+      "message": "FYI: Filed b/168930159 to track upstream.",
+      "revId": "f8f02e2b102d82741f4c6301ba7bd1c73ccc1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

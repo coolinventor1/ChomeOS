@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfadffca_76f0a638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-18T21:59:40Z",
+      "side": 1,
+      "message": "* Part of a 2-patch series upstream.  We have both patches.\n* Nothing else landed upstream nearby this patch that looks related.\n* No other upstream patches in the net/qrtr look needed.\n* Fixes a patch earlier in the series.",
+      "revId": "c8453ee67459cadefbedd5199d2f8d881a4d9b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

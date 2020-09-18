@@ -69,6 +69,23 @@
       "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6b53358_dc6b1b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-18T18:05:57Z",
+      "side": 1,
+      "message": "Marking this as -2 until we\u0027ve transitioned to EVT.",
+      "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

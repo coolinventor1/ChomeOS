@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace9a8d0_c0a858ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-18T06:18:02Z",
+      "side": 1,
+      "message": "This does not match binding document [1]. Maybe need to modify binding document.\n\n[1] https://www.kernel.org/doc/Documentation/devicetree/bindings/mailbox/mtk-gce.txt",
+      "range": {
+        "startLine": 456,
+        "startChar": 24,
+        "endLine": 456,
+        "endChar": 35
+      },
+      "revId": "2d7c1f89d627d64ef8744f292e6dd18e99f493f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

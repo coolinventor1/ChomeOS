@@ -1108,6 +1108,15 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb)
 
 	mutex_lock(&inst->lock);
 
+	if (inst->reconfig && inst->codec_state == VENUS_DEC_STATE_DRC &&
+	    !inst->last_buf) {
+		vbuf->flags |= V4L2_BUF_FLAG_LAST;
+		vb2_set_plane_payload(vb, 0, 0);
+		vb->timestamp = 0;
+		v4l2_m2m_buf_done(vbuf, VB2_BUF_STATE_ERROR);
+		goto unlock;
+	}
+
 	v4l2_m2m_buf_queue(m2m_ctx, vbuf);
 
 	cache_payload(inst, vb);

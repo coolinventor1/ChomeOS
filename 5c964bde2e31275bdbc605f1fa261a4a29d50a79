@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6709ebc1_46f6dfb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-09-18T09:27:44Z",
+      "side": 1,
+      "message": "We need to revert 2 CLs. So please help +2 on this one too. Thanks!\nI will verify it next week when going into office. Thanks!",
+      "revId": "5c964bde2e31275bdbc605f1fa261a4a29d50a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -36,6 +36,8 @@
 #define CMDQ_THR_WAIT_TOKEN		0x30
 #define CMDQ_THR_PRIORITY		0x40
 
+#define GCE_GCTL_VALUE			0x48
+
 #define CMDQ_THR_ACTIVE_SLOT_CYCLES	0x3200
 #define CMDQ_THR_ENABLED		0x1
 #define CMDQ_THR_DISABLED		0x0
@@ -53,6 +55,7 @@
 
 struct cmdq_data {
 	u32			thread_nr;
+	bool			control_by_sw;
 };
 
 struct cmdq_thread {
@@ -111,6 +114,8 @@ static void cmdq_init(struct cmdq *cmdq)
 	int i;
 
 	WARN_ON(clk_enable(cmdq->clock) < 0);
+	if (cmdq->data->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
@@ -535,10 +540,12 @@ static int cmdq_probe(struct platform_device *pdev)
 
 static const struct cmdq_data mt8173_cmdq_data = {
 	.thread_nr = 16,
+	.control_by_sw = false,
 };
 
 static const struct cmdq_data mt8183_cmdq_data = {
 	.thread_nr = 24,
+	.control_by_sw = false,
 };
 
 static const struct dev_pm_ops cmdq_pm_ops = {

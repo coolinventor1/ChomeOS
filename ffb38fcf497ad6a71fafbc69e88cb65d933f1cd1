@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d917b31_ef2934df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-09-18T15:23:09Z",
+      "side": 1,
+      "message": "This seems to be the last patch in the series of three (yay!)\nbut needs to change the commit message to point to some upstream\nreview/commit, correct?",
+      "revId": "ffb38fcf497ad6a71fafbc69e88cb65d933f1cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

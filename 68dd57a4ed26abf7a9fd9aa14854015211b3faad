@@ -16,6 +16,24 @@
       "revId": "68dd57a4ed26abf7a9fd9aa14854015211b3faad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e58b88_c91866e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-18T18:33:37Z",
+      "side": 1,
+      "message": "Alright, things are moving more smoothly upstream now. I will continue pushing forward on that front.\n\nIn the meantime, just in case we decide to go with this temporary CHROMIUM patch, I\u0027ve resolved the merge conflict and rebased up to the current cros/chromeos-5.4 branch. I also double-checked that this code fixes the bug we are seeing for the uprev.",
+      "parentUuid": "3f0dcc22_70b27253",
+      "revId": "68dd57a4ed26abf7a9fd9aa14854015211b3faad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

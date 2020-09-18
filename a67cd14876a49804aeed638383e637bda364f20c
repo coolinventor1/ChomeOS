@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83e7b412_1e725351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 167
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-18T06:01:56Z",
+      "side": 1,
+      "message": "Squash CL:2413730 (FIXUP: xhci: mediatek: add mt8192 xHCI runtime support) into CL:2184671 (WIP: xhci: mediatek: add mt8192 xHCI runtime support)",
+      "revId": "a67cd14876a49804aeed638383e637bda364f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

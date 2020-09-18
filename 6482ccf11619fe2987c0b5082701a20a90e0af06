@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681f58de_c25231d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-18T06:19:54Z",
+      "side": 1,
+      "message": "I am thinking of: do we really need to revert this (to eliminate 1 CHROMIUM patch)?  Eventually, it should be SND_SOC_RT5682_I2C.",
+      "revId": "6482ccf11619fe2987c0b5082701a20a90e0af06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

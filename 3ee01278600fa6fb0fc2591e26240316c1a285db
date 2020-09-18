@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c700d1_fcad9dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-18T05:56:15Z",
+      "side": 1,
+      "message": "Hi Casey,\n\nJust to confirm, submitting this will break S0ix for pre-EVT devices?\n\nIf so, Alex are we OK with breaking S0ix for pre-EVT? We\u0027ll of course hold of on submitting this series until developers have received their EVT.",
+      "revId": "3ee01278600fa6fb0fc2591e26240316c1a285db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

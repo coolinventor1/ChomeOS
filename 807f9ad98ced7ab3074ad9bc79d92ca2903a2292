@@ -16,6 +16,23 @@
       "revId": "807f9ad98ced7ab3074ad9bc79d92ca2903a2292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05579f86_ce79144c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-19T01:21:45Z",
+      "side": 1,
+      "message": "Yeah looks like a valuable fix. Thanks Doug.",
+      "revId": "807f9ad98ced7ab3074ad9bc79d92ca2903a2292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a015b2cb_3fd5703d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-21T22:16:23Z",
+      "side": 1,
+      "message": "@Tzung-bi ping on this as it is blocking a CL from intel.",
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65ed3ad0_d2ea6b82",
         "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
         "patchSetId": 1

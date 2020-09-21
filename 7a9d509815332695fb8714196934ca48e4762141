@@ -16,6 +16,23 @@
       "revId": "7a9d509815332695fb8714196934ca48e4762141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3af76d32_f5920169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000684
+      },
+      "writtenOn": "2020-09-21T19:10:09Z",
+      "side": 1,
+      "message": "After a +2 Code Review, please wait for branch point before marking CQ+2.",
+      "revId": "7a9d509815332695fb8714196934ca48e4762141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

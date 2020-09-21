@@ -33,6 +33,24 @@
       "revId": "3890a703333fc62b99e4a9f656f874f0b8228976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25332a59_2d29a7bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T19:43:14Z",
+      "side": 1,
+      "message": "\u003e After Code Review, please do not mark CQ+2 until after the branch point.\n\nThat\u0027s pretty much a direct contradiction of you marking this as \"Auto-Submit\", which means: \"When you CR +2 this patch, please add a CQ +2 at the same time for me, thanks!\"  ...and, in fact, the gerrit UI will add the CQ +2 automatically for reviewers and they have to manually remove the CQ +2.  Please remove the AutoSubmit vote if you don\u0027t want this.",
+      "parentUuid": "e47af352_8bef8e51",
+      "revId": "3890a703333fc62b99e4a9f656f874f0b8228976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

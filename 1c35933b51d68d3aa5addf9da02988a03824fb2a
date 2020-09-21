@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e571be27_eef2d2e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "where",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2def52c_4ebf23c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "Has this landed by now?",
+      "range": {
+        "startLine": 20,
+        "startChar": 55,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6186bfdc_97c4cd02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "or this?",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49b23cc_5f0dcee0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "not necessary... since this is committed to linus\u0027 tree, the sha is good enough.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 122
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0f6ef5_d1a6942c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "At some point, these functions should be re-written to propagate errors.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2e6ab8_630f5159",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-21T11:25:54Z",
+      "side": 1,
+      "message": "no  {} for one-liners.",
+      "range": {
+        "startLine": 58,
+        "startChar": 55,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

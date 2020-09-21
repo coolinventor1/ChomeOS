@@ -16,6 +16,23 @@
       "revId": "a67cd14876a49804aeed638383e637bda364f20c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c69929b_b8253b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 167
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-21T02:06:26Z",
+      "side": 1,
+      "message": "Hi CK,\n\nI have updated the Asurada Coded ToT branch (crrev.com/c/2282451) with one extra patch (crrev.com/c/2419098), could you please pick it up?",
+      "revId": "a67cd14876a49804aeed638383e637bda364f20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

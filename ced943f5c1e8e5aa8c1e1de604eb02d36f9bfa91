@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e208edb_662429e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T18:30:57Z",
+      "side": 1,
+      "message": "I have no knowledge of the -manatee kernel.  Leaving to others to +2.",
+      "revId": "ced943f5c1e8e5aa8c1e1de604eb02d36f9bfa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

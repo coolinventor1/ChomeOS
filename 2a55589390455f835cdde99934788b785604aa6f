@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "649aeea7_27b991f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-09-21T20:23:54Z",
+      "side": 1,
+      "message": "Received chump permission from current sheriff sonnysasaka@.",
+      "revId": "2a55589390455f835cdde99934788b785604aa6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

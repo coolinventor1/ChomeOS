@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96f3c4e8_c75c941b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T18:27:30Z",
+      "side": 1,
+      "message": "Seems fine to me.\n\nNOTE: Normally it\u0027s nice to use the same Change-Id for all branches so gerrit will help you get between the same patch in different branches...\n\n",
+      "revId": "178f03dfb699564834f892c19256f54b108bddc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

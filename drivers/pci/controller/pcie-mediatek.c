@@ -1157,6 +1157,7 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		goto err_pipe_clk;
 	}
 
+/*
 	if (port->reset) {
 		err = reset_control_reset(port->reset);
 		if (err) {
@@ -1164,6 +1165,23 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 			goto err_phy_rst;
 		}
 	}
+*/
+       {
+                void __iomem *infra = ioremap( 0x10001000, 0x1000);
+		void __iomem *spm = ioremap(0x10006000, 0x1000);
+		void __iomem *pic_base = ioremap(0x11230000, 0x1000);
+                int val;
+                val = readl(infra + 0x138);
+                dev_info(dev, "%s 0x10001138 val=%08x\n", __func__, val);
+                if ((val & 0x8000) == 0) {
+                        writel(0x8000 | val, infra + 0x140);
+                        pr_info( "%s infra+ 140 val=%08x\n", __func__, readl(infra + 0x140));
+                }
+		val = readl(pic_base + 0x84);
+		writel(val | 0x4, pic_base + 0x84);
+		pr_info( "%s pic_base + 0x84 val=%08x\n", __func__, readl(pic_base + 0x84));
+		pr_info( "%s  spm + 0x12c val=%08x\n", __func__, readl(spm + 0x12c));
+        }
 
 	err = phy_init(port->phy);
 	if (err) {
@@ -1203,8 +1221,8 @@ err_ahb_clk:
 	clk_disable_unprepare(port->sys_ck);
 err_sys_clk:
 	mtk_pcie_port_free(port);
-err_phy_rst:
-	reset_control_put(port->reset);
+//err_phy_rst:
+//	reset_control_put(port->reset);
 }
 
 static int mtk_pcie_parse_port(struct mtk_pcie *pcie,

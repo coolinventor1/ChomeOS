@@ -63,6 +63,24 @@
       "revId": "8a8341b6709ff73cc38c4f401fe66538a61f4214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cadbac88_c87b40b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-21T20:21:33Z",
+      "side": 1,
+      "message": "Friendly ping, any thoughts here Stéphane?\n\nUnfortunately the conversation upstream has stalled a bit. Plus, given one of the maintainer\u0027s thoughts that Pixelbook is \"right\" and other laptops are \"not right\", it will take a bit more time to verify any changes given that we need to introduce quirks for an unknown number of other laptops. On the other hand, this CL is simple and will only affect Pixelbook, so it is a low-impact change with fewer possible unintended consequences.\n\nI promise to continue following up upstream, tracked by b/163412221 :)",
+      "parentUuid": "221193e6_bfab584e",
+      "revId": "8a8341b6709ff73cc38c4f401fe66538a61f4214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

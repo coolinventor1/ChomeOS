@@ -2023,6 +2023,13 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		goto free_wq;
 	}
 
+	/* hook for low power mode inconsistence */
+	if (platform->pdata.is_dpi && platform->pdata.low_power_mode) {
+		anx7625_power_on_init(platform);
+		DRM_DEV_ERROR(dev, "power on anx7625 at none low power mode.\n");
+		platform->pdata.low_power_mode = 0;
+	}
+
 	if (platform->pdata.low_power_mode == 0) {
 		anx7625_disable_pd_protocol(platform);
 		check_hdcp_support(platform);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abfd21bd_a09697dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-21T04:16:23Z",
+      "side": 1,
+      "message": "We can wait a bit, see what upstream says, but I feel that we may need to carry this as CHROMIUM for now...",
+      "revId": "19d1c2f4b798122c0681871064a10e176e122720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

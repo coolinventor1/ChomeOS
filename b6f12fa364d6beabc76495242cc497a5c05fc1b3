@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c00f94ad_53708520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-21T13:04:39Z",
+      "side": 1,
+      "message": "Hi Xin Ji, \n\nHere are a few fixes that needs to be applied for DPI support. They make no difference on DSI only case, so you can consider these fixes when you want to upstream DPI part. ",
+      "revId": "b6f12fa364d6beabc76495242cc497a5c05fc1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

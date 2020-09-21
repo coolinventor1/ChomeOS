@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeef1021_58287532",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-21T09:15:23Z",
+      "side": 0,
+      "message": "Do you mean you can use the setting from the mt8183-kukui-jacuzzi.dtsi? Please point me the setting you expect to use.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "ebb5351cdb3b0186d4f178328673383f476278cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

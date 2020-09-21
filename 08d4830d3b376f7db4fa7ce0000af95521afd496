@@ -16,6 +16,23 @@
       "revId": "08d4830d3b376f7db4fa7ce0000af95521afd496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57fd36e9_274e2b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000684
+      },
+      "writtenOn": "2020-09-21T19:07:07Z",
+      "side": 1,
+      "message": "Marking these CQ+1 for now; after the branch point will submit them.",
+      "revId": "08d4830d3b376f7db4fa7ce0000af95521afd496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

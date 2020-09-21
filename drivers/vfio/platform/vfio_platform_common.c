@@ -39,8 +39,11 @@ static vfio_platform_reset_fn_t vfio_platform_lookup_reset(const char *compat,
 	struct vfio_platform_reset_node *iter;
 	vfio_platform_reset_fn_t reset_fn = NULL;
 
+	printk(KERN_EMERG "MICAH in vfio_platform_lookup_reset. compat: %s\n", compat);
+
 	mutex_lock(&driver_lock);
 	list_for_each_entry(iter, &reset_list, link) {
+		printk(KERN_EMERG "MICAH comparing %s to %s\n", iter->compat, compat);
 		if (!strcmp(iter->compat, compat) &&
 			try_module_get(iter->owner)) {
 			*module = iter->owner;
@@ -219,7 +222,7 @@ static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
 		return vdev->of_reset(vdev);
 	}
 
-	dev_warn(vdev->device, "no reset function found!\n");
+	dev_warn(vdev->device, "no reeset function found!\n");
 	return -EINVAL;
 }
 
@@ -778,7 +781,7 @@ int vfio_platform_probe_common(struct vfio_platform_device *vdev,
 
 	ret = vfio_platform_get_reset(vdev);
 	if (ret && vdev->reset_required) {
-		dev_err(dev, "No reset function found for device %s\n",
+		dev_err(dev, "No reseet function found for device %s\n",
 			vdev->name);
 		return ret;
 	}

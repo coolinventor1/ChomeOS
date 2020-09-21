@@ -13,3 +13,5 @@ obj-$(CONFIG_VFIO_PLATFORM_AMDXGBE_RESET) += vfio-platform-amdxgbe.o
 obj-$(CONFIG_VFIO_PLATFORM_BCMFLEXRM_RESET) += vfio_platform_bcmflexrm.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_WIFI_RESET) += vfio_platform_qcom_wifi.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_SDHCI_RESET) += vfio_platform_qcom_sdhci.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_GPU_RESET) += vfio_platform_qcom_gpu.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_GMU_RESET) += vfio_platform_qcom_gmu.o

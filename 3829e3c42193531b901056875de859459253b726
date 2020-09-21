@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e48043_a86544ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T16:41:52Z",
+      "side": 1,
+      "message": "NOTE: I see feedback from Stanmir upstream, though it\u0027s just a tiny nit.  Since this patch series itself doesn\u0027t fix problems (it needs to be combined with the other series) and the other patch series also needs to be spun, maybe Mansur can post a v5 w/ the nitfix and then we\u0027ll have something w/ no outstanding comments?\n\n...but if we\u0027re in a hurry, feel free to ignore my -1 and land and we can pick a fixed up version when it lands upstream.",
+      "revId": "3829e3c42193531b901056875de859459253b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

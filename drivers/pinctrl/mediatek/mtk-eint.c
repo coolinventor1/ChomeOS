@@ -215,10 +215,26 @@ static void mtk_eint_chip_write_mask(const struct mtk_eint *eint,
 	int port;
 	void __iomem *reg;
 
+	pr_info("BEFORE");
+	for (port = 0; port < eint->hw->ports; port++) {
+		reg = base + (port << 2) + eint->regs->mask;
+		pr_info("EINT port %d(%08x) mask now %08x", port, reg, readl(reg));
+	}
+
 	for (port = 0; port < eint->hw->ports; port++) {
 		reg = base + (port << 2);
 		writel_relaxed(~buf[port], reg + eint->regs->mask_set);
 		writel_relaxed(buf[port], reg + eint->regs->mask_clr);
+
+		pr_info("EINT port %d(%08x/%08x) mask %08x", port,
+		(void*)(reg + eint->regs->mask_set),
+		(void*)(reg + eint->regs->mask_clr), buf[port]);
+	}
+
+	pr_info("AFTER");
+	for (port = 0; port < eint->hw->ports; port++) {
+		reg = base + (port << 2) + eint->regs->mask;
+		pr_info("EINT port %d(%08x) mask now %08x", port, reg, readl(reg));
 	}
 }
 
@@ -376,6 +392,7 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 
 int mtk_eint_do_suspend(struct mtk_eint *eint)
 {
+	pr_info("EINT SLEEP\n");
 	mtk_eint_chip_write_mask(eint, eint->base, eint->wake_mask);
 
 	return 0;
@@ -384,6 +401,17 @@ EXPORT_SYMBOL_GPL(mtk_eint_do_suspend);
 
 int mtk_eint_do_resume(struct mtk_eint *eint)
 {
+	pr_info("EINT RESUME\n");
+
+	{
+	unsigned int eint_num;
+	void __iomem *reg =  mtk_eint_get_offset(eint, 0, eint->regs->stat);
+
+	for (eint_num = 0; eint_num < eint->hw->ap_num; eint_num += 32,
+	     reg += 4)
+		pr_info("EINT port %d (%08x) status %08x", eint_num/32, reg, readl(reg));
+	}
+
 	mtk_eint_chip_write_mask(eint, eint->base, eint->cur_mask);
 
 	return 0;

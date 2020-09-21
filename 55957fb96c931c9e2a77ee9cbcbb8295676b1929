@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0f62db_02dec2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T18:30:13Z",
+      "side": 1,
+      "message": "I have no knowledge of the -ht kernel.  Leaving to others to +2.",
+      "revId": "55957fb96c931c9e2a77ee9cbcbb8295676b1929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

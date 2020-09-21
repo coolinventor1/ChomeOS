@@ -16,6 +16,24 @@
       "revId": "19d1c2f4b798122c0681871064a10e176e122720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96fcd406_d13b37b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T15:12:14Z",
+      "side": 1,
+      "message": "I\u0027m curious: what about simply proposing a new upstream property: \"arm,inaccurate-tick-in-suspend\"?  The implementation can be the same but all of a sudden it\u0027s not a misuse of the property?  If someone later wants to use some sort of hybrid approach (use the RTC only if a certain number of ticks has passed?) they can but in the short term there\u0027s a simple solution...\n\nI\u0027m curious why you think upstream wouldn\u0027t accept a solution to this problem.  Definitely using this inaccurate timer during suspend is worse than using the RTC and upstream should be interested in the code working well...",
+      "parentUuid": "abfd21bd_a09697dc",
+      "revId": "19d1c2f4b798122c0681871064a10e176e122720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "415a9c5b_ec0b0a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289009
+      },
+      "writtenOn": "2020-09-21T13:30:56Z",
+      "side": 1,
+      "message": "The CL only pass compiler so far.\nWait device to verify the function.",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

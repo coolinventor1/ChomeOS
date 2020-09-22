@@ -1,6 +1,7 @@
 config INCREMENTAL_FS
 	tristate "Incremental file system support"
 	depends on BLOCK
+	depends on 64BIT
 	select DECOMPRESS_LZ4
 	select CRC32
 	select CRYPTO

@@ -21,7 +21,7 @@ int incfs_validate_pkcs7_signature(struct mem_range pkcs7_blob,
 
 	pkcs7 = pkcs7_parse_message(pkcs7_blob.data, pkcs7_blob.len);
 	if (IS_ERR(pkcs7)) {
-		pr_debug("PKCS#7 parsing error. ptr=%p size=%ld err=%ld\n",
+		pr_debug("PKCS#7 parsing error. ptr=%p size=%zu err=%ld\n",
 			pkcs7_blob.data, pkcs7_blob.len, -PTR_ERR(pkcs7));
 		return PTR_ERR(pkcs7);
 	}

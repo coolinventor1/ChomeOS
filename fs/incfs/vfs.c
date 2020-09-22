@@ -23,6 +23,7 @@
 #include "format.h"
 #include "integrity.h"
 #include "internal.h"
+#include "vfs.h"
 
 #define INCFS_PENDING_READS_INODE 2
 #define INCFS_LOG_INODE 3

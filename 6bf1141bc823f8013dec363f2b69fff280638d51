@@ -16,6 +16,23 @@
       "revId": "6bf1141bc823f8013dec363f2b69fff280638d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48dd9cd3_78bb599a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 168
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-22T01:52:03Z",
+      "side": 1,
+      "message": "CK: I\u0027m not sure if you\u0027ve done that already, can you check with Weiyi to refresh ToT with the clock patches here: https://crrev.com/c/2414006/1?\n\nWe might also want to include my stack of HACK, uploaded on top here: https://crrev.com/c/2407940/2\n\nThanks!",
+      "revId": "6bf1141bc823f8013dec363f2b69fff280638d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

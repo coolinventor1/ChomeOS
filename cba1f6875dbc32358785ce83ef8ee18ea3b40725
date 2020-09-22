@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b687c2dc_f0df3ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-22T15:24:46Z",
+      "side": 1,
+      "message": "Pick the \"gap\" CLs to apply this CL smoothly.",
+      "revId": "cba1f6875dbc32358785ce83ef8ee18ea3b40725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

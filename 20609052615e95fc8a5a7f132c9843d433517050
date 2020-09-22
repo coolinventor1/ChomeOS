@@ -33,6 +33,23 @@
       "revId": "20609052615e95fc8a5a7f132c9843d433517050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d31ee03e_66e1f136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2020-09-22T14:03:11Z",
+      "side": 1,
+      "message": "There are 2 commit hashes in the commit message, an upstream commit hash and an android commit hash.",
+      "revId": "20609052615e95fc8a5a7f132c9843d433517050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

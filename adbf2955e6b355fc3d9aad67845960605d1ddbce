@@ -16,6 +16,23 @@
       "revId": "adbf2955e6b355fc3d9aad67845960605d1ddbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "627e0c35_5429f74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-09-22T06:38:53Z",
+      "side": 1,
+      "message": "Have verified that the original NBS could play\u0026record and switch with A2DP smoothly after reverting the 2 kernel CLs.",
+      "revId": "adbf2955e6b355fc3d9aad67845960605d1ddbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

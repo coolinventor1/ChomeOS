@@ -52,6 +52,24 @@
       "revId": "19d1c2f4b798122c0681871064a10e176e122720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec6ecc4_ebd36d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-22T00:31:10Z",
+      "side": 1,
+      "message": "Sure, if we want to land and have a bug tracking something better upstream we can.  All depends on how much of a hurry we\u0027re in.  One issue with your current patch, though, is that it\u0027s all up to the Mediatek maintainer, right?  I think Rob Herring has enough filters in place that he totally ignores dts patches these days so you\u0027ve gotta send a bindings patch to get his attention.  I\u0027m not sure that others on the list will care enough Mediatek dts files to chime in one way or the other...",
+      "parentUuid": "2f629542_31e73672",
+      "revId": "19d1c2f4b798122c0681871064a10e176e122720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,23 @@
       "revId": "242b2bcfc5d817e158a64cedbf2a5259bcaf92d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3ed2482_feaae47c",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-22T23:21:11Z",
+      "side": 1,
+      "message": "That is too late. The important checkpoint would be at enqueue, not at dequeue (presumably ieee80211_txq_enqueue). We already know the traceback from rtw_tx_tasklet to skb_panic, so adding another one won\u0027t add any value. The question is how it comes that packets with less than necessary headroom are enqueued, not how they are dequeued.\nYes, I understand there is the secondary question about what appears to be totally corrupted skbs. I don\u0027t know how those happen, but there are indications that those may be seen occassionally as result of ordinary headroom misses. See upstream commits 7901cd97963d, 02612bb05e51df for examples. Given that those \u0027total corruptions\u0027 happen only rarely in this driver, we need to focus on the 12-byte headroom miss - which as it looks like to me may well originate from outside the rtw88 driver. Unfortunately I have no idea whatsoever where that might be.",
+      "revId": "242b2bcfc5d817e158a64cedbf2a5259bcaf92d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

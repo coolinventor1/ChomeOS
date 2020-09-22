@@ -45,6 +45,30 @@
       "revId": "2f731e89ed3b39843bb0c9ef350dd102b8348fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a6f45f_efa81e59",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-22T22:41:13Z",
+      "side": 1,
+      "message": "Ah, that\u0027s why it\u0027s marked as no stuff.  OK.  Should I just remove the TODO?",
+      "parentUuid": "a285ef96_92a2590f",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "2f731e89ed3b39843bb0c9ef350dd102b8348fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

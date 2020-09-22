@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12672cda_dd30cc04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-22T01:27:29Z",
+      "side": 1,
+      "message": "I guess you are referring https://crrev.com/c/2356104\n\nI am trying to get an Atlas.  If I couldn\u0027t get one, could Intel take over the CL?  (IIRC, we have few Atlas; most of them have recalled)",
+      "parentUuid": "a015b2cb_3fd5703d",
+      "revId": "dd1a7bd757bb82aa7e280d9710731aae15556957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65ed3ad0_d2ea6b82",
         "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
         "patchSetId": 1

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fd94f19_350b77ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "Done - thanks for catching that.",
+      "parentUuid": "e571be27_eef2d2e6",
+      "range": {
+        "startLine": 13,
+        "startChar": 27,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2def52c_4ebf23c9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d68f4e_75f85bf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "It has not - https://screenshot.googleplex.com/7tju6YpZNDZHfaZ",
+      "parentUuid": "d2def52c_4ebf23c9",
+      "range": {
+        "startLine": 20,
+        "startChar": 55,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "21b67d91_e036c071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "It has not: https://screenshot.googleplex.com/3qdyiitp684M96o\n\nThis one is still a work in progress and not having the driver use the mmsys node as the mdp master component is blocking upstream acceptance.",
+      "parentUuid": "6186bfdc_97c4cd02",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b49b23cc_5f0dcee0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d787bf_38dc12e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49b23cc_5f0dcee0",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 122
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "993e4d24_5bdf9e32",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "It is addressed in https://crrev.com/c/2419105",
+      "parentUuid": "4a0f6ef5_d1a6942c",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb2e6ab8_630f5159",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4052c50d_17fb4021",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-22T01:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2e6ab8_630f5159",
+      "range": {
+        "startLine": 58,
+        "startChar": 55,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "1c35933b51d68d3aa5addf9da02988a03824fb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

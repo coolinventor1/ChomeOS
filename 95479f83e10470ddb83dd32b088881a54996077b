@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6fa3434_fc9e2fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-22T00:25:51Z",
+      "side": 1,
+      "message": "I think the build errors are due to this:\n\ndt-bindings/clock/mt6765-clk.h file not found",
+      "revId": "95479f83e10470ddb83dd32b088881a54996077b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

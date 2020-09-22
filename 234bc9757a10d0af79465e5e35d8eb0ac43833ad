@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83003fb3_0c077b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 170
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-22T03:41:03Z",
+      "side": 1,
+      "message": "Add signed-off-by me at mmc patches.",
+      "revId": "234bc9757a10d0af79465e5e35d8eb0ac43833ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

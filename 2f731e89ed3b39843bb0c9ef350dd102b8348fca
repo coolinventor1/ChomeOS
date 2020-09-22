@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cdc7700a_1bb75fa5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-22T22:41:38Z",
+      "side": 1,
+      "message": "Would it be possible to put the \u0027panel\u0027 node in trogdor.dtsi and override the compatible string in each board? May cut down on the duplication.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "2f731e89ed3b39843bb0c9ef350dd102b8348fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7197cf5a_629ae41b",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
         "patchSetId": 1

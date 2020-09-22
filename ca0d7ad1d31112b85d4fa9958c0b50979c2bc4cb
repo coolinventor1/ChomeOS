@@ -51,6 +51,24 @@
       "revId": "ca0d7ad1d31112b85d4fa9958c0b50979c2bc4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03877fa_2ca18a26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-22T14:38:16Z",
+      "side": 1,
+      "message": "\u003e I\u0027ll upstream this patch and change commit message by then. Thanks,\n\nCould you please send this upstream?",
+      "parentUuid": "c36212f2_6d495244",
+      "revId": "ca0d7ad1d31112b85d4fa9958c0b50979c2bc4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

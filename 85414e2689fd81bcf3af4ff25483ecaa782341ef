@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1ac8f39_6e12ea7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-22T15:26:54Z",
+      "side": 1,
+      "message": "Yuxin, I guess you should know: only picking this CL is not enough.\n\n\nCHROMIUM: arm64: dts: mt8183: use da7219-rt1015p on fennel and fennel14\n(Merged)\nCHROMIUM: arm64: dts: mt8183: add da7219-rt1015p sound card\n(Merged)\nCHROMIUM: arm64: dts: mt8183: add rt1015p-specific dtsi\n(Merged)\nCHROMIUM: arm64: dts: mt8183: extract da7219-specific dtsi\n(Merged)\nCHROMIUM: arm64: dts: mt8183: rename dtsi for da7219-max98357a\n(Merged)\nCHROMIUM: arm64: dts: mt8183: extract max98357a-specific dtsi\n(Merged)\nCHROMIUM: arm64: dts: mt8183: move krane-specific sound card setting\n(Merged)\nCHROMIUM: arm64: dts: mt8183: add ts3a227e-max98357a sound card\n(Merged)",
+      "revId": "85414e2689fd81bcf3af4ff25483ecaa782341ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

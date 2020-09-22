@@ -16,6 +16,24 @@
       "revId": "b6f12fa364d6beabc76495242cc497a5c05fc1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42b7672_8b82549a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-09-22T01:46:21Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, OK, thanks!",
+      "parentUuid": "c00f94ad_53708520",
+      "revId": "b6f12fa364d6beabc76495242cc497a5c05fc1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

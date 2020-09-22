@@ -34,6 +34,24 @@
       "revId": "19d1c2f4b798122c0681871064a10e176e122720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f629542_31e73672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-22T00:23:40Z",
+      "side": 1,
+      "message": "That new property is a good idea, I suggested that on the list submission (but with a sillier name), let\u0027s see.\n\nI tagged this as CHROMIUM as I don\u0027t expect the current code to be merged as-is, but I\u0027d like it to be included for kukui sometimes soon.",
+      "parentUuid": "96fcd406_d13b37b4",
+      "revId": "19d1c2f4b798122c0681871064a10e176e122720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

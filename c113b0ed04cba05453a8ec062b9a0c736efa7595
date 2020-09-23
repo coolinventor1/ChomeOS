@@ -39,6 +39,24 @@
       "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2b1d22_e77a0725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-09-23T00:22:52Z",
+      "side": 1,
+      "message": "yeah I\u0027d say just remove it",
+      "parentUuid": "963b26dd_c6095bb4",
+      "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

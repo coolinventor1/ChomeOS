@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "963b26dd_c6095bb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-23T00:16:14Z",
+      "side": 1,
+      "message": "I mean, can you try something like ARC++ and crostini, and if nothing breaks, remove it completely?",
+      "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -803,7 +803,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 
 	touchscreen: touchscreen@10 {
 		compatible = "hid-over-i2c";
@@ -823,7 +823,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c1_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 
 	/* TODO: Add audio components */
 };
@@ -832,7 +832,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 
 	touchpad@15 {
 		compatible = "elan,ekth3000";
@@ -853,7 +853,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c3_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 
 	anx_bridge: anx7625@58 {
 		compatible = "analogix,anx7625";
@@ -898,7 +898,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c7_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 
 	/* TODO: Add ANX7625 external DP bridge. */
 };

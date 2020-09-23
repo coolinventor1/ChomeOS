@@ -15,7 +15,10 @@
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-core.h>
+#include <linux/io.h>
+#include <linux/component.h>
 #include "mtk_vcodec_util.h"
+#include "mtk_vcodec_msg_queue.h"
 
 #define MTK_VCODEC_DRV_NAME	"mtk_vcodec_drv"
 #define MTK_VCODEC_DEC_NAME	"mtk-vcodec-dec"
@@ -24,13 +27,14 @@
 #define MTK_VCODEC_MAX_PLANES	3
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
+#define VDEC_IS_LAT(hw_arch) (hw_arch >= MTK_VDEC_LAT_SIN_CORE)
 
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
  */
 enum mtk_hw_reg_idx {
-	VDEC_SYS,
 	VDEC_MISC,
+	VDEC_SYS,
 	VDEC_LD,
 	VDEC_TOP,
 	VDEC_CM,
@@ -46,7 +50,7 @@ enum mtk_hw_reg_idx {
 	VENC_SYS = NUM_MAX_VDEC_REG_BASE,
 	/* vp8 encoder */
 	VENC_LT_SYS,
-	NUM_MAX_VCODEC_REG_BASE
+	NUM_MAX_VCODEC_REG_BASE,
 };
 
 /**
@@ -282,6 +286,9 @@ struct mtk_vcodec_ctx {
 	int int_cond;
 	int int_type;
 	wait_queue_head_t queue;
+	int int_core_cond;
+	int int_core_type;
+	wait_queue_head_t core_queue;
 	unsigned int irq_status;
 
 	struct v4l2_ctrl_handler ctrl_hdl;
@@ -301,11 +308,26 @@ struct mtk_vcodec_ctx {
 	int decoded_frame_cnt;
 	struct mutex lock;
 
+	struct mtk_vdec_msg_queue msg_queue;
 };
 
 enum mtk_chip {
 	MTK_MT8173,
 	MTK_MT8183,
+	MTK_MT8192,
+};
+
+enum mtk_vdec_hw_arch {
+	MTK_VDEC_PURE_SIN_CORE,
+	MTK_VDEC_LAT_SIN_CORE,
+	MTK_VDEC_LAT_DUAL_CORE,
+};
+
+enum mtk_vdec_hw_id {
+	MTK_VDEC_LAT0,
+	MTK_VDEC_LAT1,
+	MTK_VDEC_CORE,
+	MTK_VDEC_HW_MAX,
 };
 
 /**
@@ -335,6 +357,8 @@ struct mtk_vcodec_dec_pdata {
 	int (*ctrls_setup)(struct mtk_vcodec_ctx *ctx);
 	void (*worker)(struct work_struct *work);
 	void (*flush_decoder)(struct mtk_vcodec_ctx *ctx);
+	struct vdec_fb* (*get_cap_buffer)(struct mtk_vcodec_ctx *ctx);
+	void (*cap_to_disp)(struct mtk_vcodec_ctx *ctx, struct vdec_fb *fb, int error);
 
 	struct vb2_ops *vdec_vb2_ops;
 
@@ -347,6 +371,7 @@ struct mtk_vcodec_dec_pdata {
 	const int num_framesizes;
 
 	enum mtk_chip chip;
+	enum mtk_vdec_hw_arch hw_arch;
 
 	bool uses_stateless_api;
 };
@@ -431,7 +456,7 @@ struct mtk_vcodec_dev {
 	struct list_head ctx_list;
 	spinlock_t irqlock;
 	struct mtk_vcodec_ctx *curr_ctx;
-	void __iomem *reg_base[NUM_MAX_VCODEC_REG_BASE];
+	void __iomem *reg_base[NUM_MAX_VDEC_REG_BASE];
 	const struct mtk_vcodec_dec_pdata *vdec_pdata;
 	const struct mtk_vcodec_enc_pdata *venc_pdata;
 
@@ -455,6 +480,16 @@ struct mtk_vcodec_dev {
 	struct mtk_vcodec_pm pm;
 	unsigned int dec_capability;
 	unsigned int enc_capability;
+
+	struct mtk_vcodec_dev *hw_dev[MTK_VDEC_HW_MAX];
+	struct device_node *component_node[MTK_VDEC_HW_MAX];
+	int hw_id;
+
+	struct task_struct		*kthread_h264;
+	wait_queue_head_t core_read;
+	struct list_head	core_queue;
+	struct mutex core_lock;
+	int num_core;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)
@@ -465,6 +500,30 @@ static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)
 static inline struct mtk_vcodec_ctx *ctrl_to_ctx(struct v4l2_ctrl *ctrl)
 {
 	return container_of(ctrl->handler, struct mtk_vcodec_ctx, ctrl_hdl);
+}
+
+static inline int vdec_compare_of(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
+static inline void vdec_release_of(struct device *dev, void *data)
+{
+	of_node_put(data);
+}
+
+static inline int mtk_vdec_bind(struct device *dev)
+{
+	struct mtk_vcodec_dev *data = dev_get_drvdata(dev);
+
+	return component_bind_all(dev, data);
+}
+
+static inline void mtk_vdec_unbind(struct device *dev)
+{
+	struct mtk_vcodec_dev *data = dev_get_drvdata(dev);
+
+	component_unbind_all(dev, data);
 }
 
 #endif /* _MTK_VCODEC_DRV_H_ */

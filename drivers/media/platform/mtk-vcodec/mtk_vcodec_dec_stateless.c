@@ -61,9 +61,9 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.num_planes = 1,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_MM21,
+		.fourcc = V4L2_PIX_FMT_NV12,
 		.type = MTK_FMT_FRAME,
-		.num_planes = 2,
+		.num_planes = 1,
 	},
 };
 
@@ -254,7 +254,7 @@ static void mtk_vdec_worker(struct work_struct *work)
 		container_of(work, struct mtk_vcodec_ctx, decode_work);
 	struct mtk_vcodec_dev *dev = ctx->dev;
 	struct vb2_buffer *src_buf;
-	struct vdec_fb *dst_buf;
+	//struct vdec_fb *dst_buf;
 	struct mtk_vcodec_mem *buf;
 	struct mtk_video_dec_buf *src_buf_info;
 	struct vb2_v4l2_buffer *src_vb2_v4l2;
@@ -297,12 +297,12 @@ static void mtk_vdec_worker(struct work_struct *work)
 	else
 		mtk_v4l2_err("vb2 buffer media request is NULL");
 
-	dst_buf = vdec_get_cap_buffer(ctx);
+	//dst_buf = vdec_get_cap_buffer(ctx);
 
-	v4l2_m2m_buf_copy_metadata(src_vb2_v4l2,
-				   v4l2_m2m_next_dst_buf(ctx->m2m_ctx), true);
-	ret = vdec_if_decode(ctx, buf, dst_buf, &res_chg);
-	if (ret) {
+	//v4l2_m2m_buf_copy_metadata(src_vb2_v4l2,
+				   //v4l2_m2m_next_dst_buf(ctx->m2m_ctx), true);
+	ret = vdec_if_decode(ctx, buf, NULL, &res_chg);
+	if (ret < 0) {
 		mtk_v4l2_err(
 			" <===[%d], src_buf[%d] sz=0x%zx pts=%llu vdec_if_decode() ret=%d res_chg=%d===>",
 			ctx->id,
@@ -317,11 +317,12 @@ static void mtk_vdec_worker(struct work_struct *work)
 		}
 	}
 
-	mtk_vdec_stateless_out_to_done(ctx, buf, ret);
-	if (!ret)
-		mtk_vdec_stateless_cap_to_disp(ctx, dst_buf, 0);
-
-	v4l2_ctrl_request_complete(src_buf_req, &ctx->ctrl_hdl);
+	if (ret <= 0) {
+		mtk_vdec_stateless_out_to_done(ctx, buf, ret);
+		//if (!ret)
+			//mtk_vdec_stateless_cap_to_disp(ctx, dst_buf, 0);
+		v4l2_ctrl_request_complete(src_buf_req, &ctx->ctrl_hdl);
+	}
 
 	v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
 }
@@ -371,6 +372,8 @@ static void mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 {
 	bool res_chg;
 
+	mtk_v4l2_debug(3, "dyf flush decoder %d",
+					ctx->state);
 	vdec_if_decode(ctx, NULL, NULL, &res_chg);
 }
 
@@ -442,6 +445,7 @@ static void mtk_init_vdec_params(struct mtk_vcodec_ctx *ctx)
 
 	src_vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
 				 V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	v4l2_m2m_set_dst_buffered(ctx->m2m_ctx, 1);
 
 	/* Support request api for output plane */
 	src_vq->supports_requests = true;
@@ -482,4 +486,24 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata = {
 	.uses_stateless_api = true,
 	.worker = mtk_vdec_worker,
 	.flush_decoder = mtk_vdec_flush_decoder,
+	.hw_arch = MTK_VDEC_PURE_SIN_CORE,
+};
+
+const struct mtk_vcodec_dec_pdata mtk_req_8192_pdata = {
+	.chip = MTK_MT8192,
+	.init_vdec_params = mtk_init_vdec_params,
+	.ctrls_setup = mtk_vcodec_dec_ctrls_setup,
+	.vdec_vb2_ops = &mtk_vdec_request_vb2_ops,
+	.vdec_formats = mtk_video_formats,
+	.num_formats = NUM_FORMATS,
+	.default_out_fmt = &mtk_video_formats[DEFAULT_OUT_FMT_IDX],
+	.default_cap_fmt = &mtk_video_formats[DEFAULT_CAP_FMT_IDX],
+	.vdec_framesizes = mtk_vdec_framesizes,
+	.num_framesizes = NUM_SUPPORTED_FRAMESIZE,
+	.uses_stateless_api = true,
+	.worker = mtk_vdec_worker,
+	.flush_decoder = mtk_vdec_flush_decoder,
+	.cap_to_disp = mtk_vdec_stateless_cap_to_disp,
+	.get_cap_buffer = vdec_get_cap_buffer,
+	.hw_arch = MTK_VDEC_LAT_SIN_CORE,
 };

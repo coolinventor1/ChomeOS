@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb03b7f_af9c02e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 171
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-23T01:42:27Z",
+      "side": 1,
+      "message": "Drop CL:2206702 (HACK: Always set clk_ignore_unused), CL:2411918 (HACK: config: enable DVFSRC and other features on MT8183), CL:2411917 (HACK: arm64: dts: mt8192: add driver for DVFSRC test on MT8192), CL:2339019 (WIP: arm64: dts: mt8192: add performance state support of scpsys), CL:2131594 (WIP: arm64: dts: mt8192: Add power controller device node of MT8192), CL:2411916 (DO-NOT-SUBMIT: Snapshot of DVFSRC patches), CL:2309311 (soc: mediatek: remove MSDC power domain from MT8192 scpsys), CL:2309312 (dt-bindings: soc: remove MSDC power domain from MT8192), CL:2379359 (WIP: clk: mediatek: update critical clocks of MT8192), pick CL:2407940 (HACK: clk: mediatek: Make infra_mcupm critical), CL:2407747 (HACK: clk: mediatek: Reparent infra_flashif_fsflash clock to infra_flashif_top_h_133m), CL:2407746 (HACK: clk: mediatek: Make infra_device_apc_sync critical), CL:2407744 (HACK: clk: mediatek: Make infra_scpsys critical), CL:2414007 (WIP: arm64: dts: mt8192: Remove vpu related nodes), clk upstream patches, update CL:2414006 (FROMLIST: arm64: dts: Add power controller device node of MT8192), CL:2206577 (DO-NOT-SUBMIT: Snapshot of CCF patches)",
+      "revId": "f7c0fceba5df8cc7a7f917cb80b5ef4b05a6a847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

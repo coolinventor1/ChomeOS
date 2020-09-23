@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d50b6f4_c8cde487",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-23T00:17:28Z",
+      "side": 1,
+      "message": "When was it introduced? When was it no longer used?",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "963b26dd_c6095bb4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

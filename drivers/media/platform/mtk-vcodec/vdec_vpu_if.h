@@ -29,15 +29,17 @@ struct mtk_vcodec_ctx;
  */
 struct vdec_vpu_inst {
 	int id;
+	int core_id;
 	void *vsi;
 	int32_t failure;
-	uint32_t inst_addr;
+	uint64_t inst_addr;
 	uint32_t fw_abi_version;
 	uint32_t inst_id;
 	unsigned int signaled;
 	struct mtk_vcodec_ctx *ctx;
 	wait_queue_head_t wq;
 	mtk_vcodec_ipi_handler handler;
+	unsigned int codec_type;
 };
 
 /**
@@ -81,5 +83,7 @@ int vpu_dec_deinit(struct vdec_vpu_inst *vpu);
  * @vpu: instance for vdec_vpu_inst
  */
 int vpu_dec_reset(struct vdec_vpu_inst *vpu);
+int vpu_dec_core(struct vdec_vpu_inst *vpu);
+int vpu_dec_core_end(struct vdec_vpu_inst *vpu);
 
 #endif

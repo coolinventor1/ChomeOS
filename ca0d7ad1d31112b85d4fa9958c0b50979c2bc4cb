@@ -69,6 +69,24 @@
       "revId": "ca0d7ad1d31112b85d4fa9958c0b50979c2bc4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b4fa04_a285a0e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180364
+      },
+      "writtenOn": "2020-09-23T03:27:39Z",
+      "side": 1,
+      "message": "Hi Paul,\nupstream doesn\u0027t need this patch due to following reason.\n\nSince upstream has removed intel_calculate_mcr_s_ss_select function\nin https://patchwork.freedesktop.org/patch/318602/ and set\nif (INTEL_GEN(i915) \u003e\u003d 11) {\n\tmcr \u003d GEN11_MCR_SLICE(slice) | GEN11_MCR_SUBSLICE(subslice);\n\tmcr_mask \u003d GEN11_MCR_SLICE_MASK | GEN11_MCR_SUBSLICE_MASK;\n} else { // for Gen9, Gen10\n\tmcr \u003d GEN8_MCR_SLICE(slice) | GEN8_MCR_SUBSLICE(subslice);\n\tmcr_mask \u003d GEN8_MCR_SLICE_MASK | GEN8_MCR_SUBSLICE_MASK;\n}\nso this patch has included Gen9 fix, therefore we implement this fix\nfor Chromium specifically to align patch#318602 change.",
+      "parentUuid": "b03877fa_2ca18a26",
+      "revId": "ca0d7ad1d31112b85d4fa9958c0b50979c2bc4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

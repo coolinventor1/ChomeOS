@@ -74,6 +74,23 @@
       "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc47a2ab_0ae35bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-09-23T00:53:22Z",
+      "side": 1,
+      "message": "We need dm_integrity for swap, so we can defer loading it until we run the init swap script.",
+      "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

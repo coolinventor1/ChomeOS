@@ -16049,6 +16049,21 @@ static void intel_early_display_was(struct drm_i915_private *dev_priv)
 		I915_WRITE(CHICKEN_PAR1_1,
 			   I915_READ(CHICKEN_PAR1_1) | FORCE_ARB_IDLE_PLANES);
 	}
+
+	if (IS_KABYLAKE(dev_priv) || IS_COFFEELAKE(dev_priv) || IS_CML_ULT(dev_priv)) {
+		/* Display WA #1142:kbl,cfl,cml */
+		u32 old, val;
+
+		old = I915_READ(CHICKEN_PAR1_1);
+		val = (old & ~KBL_ARB_FILL_SPARE_22) | KBL_ARB_FILL_SPARE_22;
+		if (val != old)
+			I915_WRITE(CHICKEN_PAR1_1, val);
+
+		old = I915_READ(CHICKEN_MISC_2);
+		val = (old & ~(KBL_ARB_FILL_SPARE_13 | KBL_ARB_FILL_SPARE_14)) | KBL_ARB_FILL_SPARE_14;
+		if (val != old)
+			I915_WRITE(CHICKEN_MISC_2, val);
+	}
 }
 
 /* Scan out the current hw modeset state,

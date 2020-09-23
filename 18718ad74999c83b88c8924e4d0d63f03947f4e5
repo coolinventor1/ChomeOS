@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02b5c220_6108a1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 172
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-23T02:42:10Z",
+      "side": 1,
+      "message": "Pick CL:2411916 (DO-NOT-SUBMIT: Snapshot of DVFSRC patches), CL:2339022 (WIP: arm64: dts: mt8192: add dvfsrc related nodes), CL:2339027 (WIP: arm64: dts: mt8192: add dvfsrc related nodes), CL:2339029 (WIP: arm64: dts: mt8192: add dvfsrc regulator nodes), CL:2387916 (HACK: arm64: dts: mt8192: asurada: default disable dvfsrc), CL:2423693 (CHROMIUM: config: enable Mediatek MT8192 dvfsrc)",
+      "revId": "18718ad74999c83b88c8924e4d0d63f03947f4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

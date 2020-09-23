@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "882cd9fe_1d6836f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 177
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-23T09:22:07Z",
+      "side": 1,
+      "message": "Pick CL:2425803 (CHROMIUM: arm64: dts: mt8192: asurada: modify i2c speed and pinmux setting)",
+      "revId": "e1d65b9fa980dd751ace3fee415df103d5c938da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

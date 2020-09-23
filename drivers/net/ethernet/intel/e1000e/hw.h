@@ -92,11 +92,14 @@ struct e1000_hw;
 #define E1000_DEV_ID_PCH_CMP_I219_V11		0x0D4D
 #define E1000_DEV_ID_PCH_CMP_I219_LM12		0x0D53
 #define E1000_DEV_ID_PCH_CMP_I219_V12		0x0D55
+<<<<<<< HEAD   (bec816 FROMLIST:drm/amd/display: fix crash/reboot while accessing s)
 #define E1000_DEV_ID_PCH_TGP_I219_LM13		0x15FB
 #define E1000_DEV_ID_PCH_TGP_I219_V13		0x15FC
 #define E1000_DEV_ID_PCH_TGP_I219_LM14		0x15F9
 #define E1000_DEV_ID_PCH_TGP_I219_V14		0x15FA
 #define E1000_DEV_ID_PCH_TGP_I219_LM15		0x15F4
+=======
+>>>>>>> BRANCH (a4bea6 Linux 5.4.67)
 
 #define E1000_REVISION_4	4
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "408dfc43_f3ccf3bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 174
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-23T03:48:27Z",
+      "side": 1,
+      "message": "Drop CL:2419106 (UPSTREAM: mmc: core: Enable erase/discard/trim support for all mmc hosts), CL:2419107 (UPSTREAM: mmc: host: Drop redundant MMC_CAP_ERASE), CL:2419108 (UPSTREAM: mmc: mediatek: add MT6779 MMC driver support), CL:2419109 (UPSTREAM: mmc: mediatek: refine msdc timeout api), CL:2419110 (UPSTREAM: mmc: mediatek: command queue support), CL:2421228 (FROMGIT: mmc: mediatek: add pre_enable() and post_disable() hook function), CL:2421229 (FROMGIT: mmc: cqhci: add new cqhci_host_ops pre_enable() and post_disable()), pick CL:2423790 (UPSTREAM: mmc: mediatek: add MT6779 MMC driver support), CL:2423791 (UPSTREAM: mmc: mediatek: refine msdc timeout api), CL:2423792 (BACKPORT: mmc: mediatek: command queue support), CL:2423793 (FROMGIT: mmc: mediatek: add pre_enable() and post_disable() hook function), CL:2423794 (FROMGIT: mmc: cqhci: add new cqhci_host_ops pre_enable() and post_disable())",
+      "revId": "2540f5601962439d873ff8da86d3f95dc605f401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

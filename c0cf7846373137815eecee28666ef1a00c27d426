@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76e21609_d063dd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 175
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-23T04:57:57Z",
+      "side": 1,
+      "message": "drop CL:2406232 and CL:2289303 and pick CL:2421773",
+      "revId": "c0cf7846373137815eecee28666ef1a00c27d426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

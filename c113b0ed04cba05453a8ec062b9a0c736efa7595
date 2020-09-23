@@ -57,6 +57,23 @@
       "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ae2e1d_366bc74c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-23T00:26:50Z",
+      "side": 1,
+      "message": "Ah, I guess it was added (on purpose) here, but nothing here seems to indicate it\u0027s needed for boot:\n\nhttps://crrev.com/c/2387526",
+      "revId": "c113b0ed04cba05453a8ec062b9a0c736efa7595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

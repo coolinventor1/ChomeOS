@@ -9,6 +9,8 @@
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_util.h"
+#include <linux/of_device.h>
+#include <linux/of.h>
 
 /* For encoder, this will enable logs in venc/*/
 bool mtk_vcodec_dbg;
@@ -81,25 +83,66 @@ void mtk_vcodec_mem_free(struct mtk_vcodec_ctx *data,
 }
 EXPORT_SYMBOL(mtk_vcodec_mem_free);
 
-void mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *dev,
-	struct mtk_vcodec_ctx *ctx)
+struct mtk_vcodec_dev *mtk_vcodec_get_hw_dev(struct mtk_vcodec_dev *dev, int hw_id)
+{
+	struct platform_device *hw_pdev;
+	struct device_node *node;
+	struct mtk_vcodec_dev *hw_dev;
+
+	if (dev->hw_dev[hw_id] != NULL)
+		return dev->hw_dev[hw_id];
+	else {
+		node = dev->component_node[hw_id];
+		if (!node) {
+			mtk_v4l2_err("mtk get lat node fail: %d", hw_id);
+			return NULL;
+		}
+		hw_pdev = of_find_device_by_node(node);
+		if (!WARN_ON(!hw_pdev))
+			mtk_v4l2_err("Get hw id(%d) node fail", hw_id);
+
+		of_node_put(node);
+		hw_dev = platform_get_drvdata(hw_pdev);
+		if (hw_dev != NULL)
+			dev->hw_dev[hw_dev->hw_id] = platform_get_drvdata(hw_pdev);
+		else {		
+			mtk_v4l2_err("Get hw id(%d) pdev fail", hw_id);
+			return ERR_PTR(-EINVAL);
+		}
+		mtk_v4l2_err("Get hw id(%d) dev fail", hw_id);
+
+		return hw_dev;
+	}
+
+	return NULL;
+}
+EXPORT_SYMBOL(mtk_vcodec_get_hw_dev);
+
+void mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *vdec_dev,
+	struct mtk_vcodec_ctx *ctx, int hw_id)
 {
 	unsigned long flags;
+	struct mtk_vcodec_dev *comp_dev;
 
-	spin_lock_irqsave(&dev->irqlock, flags);
-	dev->curr_ctx = ctx;
-	spin_unlock_irqrestore(&dev->irqlock, flags);
+	spin_lock_irqsave(&vdec_dev->irqlock, flags);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	if (comp_dev == NULL) {
+		pr_err("Failed to get hw dev %s %d\n", __FUNCTION__, __LINE__);
+		return;
+	}
+	comp_dev->curr_ctx = ctx;
+	spin_unlock_irqrestore(&vdec_dev->irqlock, flags);
 }
 EXPORT_SYMBOL(mtk_vcodec_set_curr_ctx);
 
-struct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *dev)
+struct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *vdec_dev)
 {
 	unsigned long flags;
 	struct mtk_vcodec_ctx *ctx;
 
-	spin_lock_irqsave(&dev->irqlock, flags);
-	ctx = dev->curr_ctx;
-	spin_unlock_irqrestore(&dev->irqlock, flags);
+	spin_lock_irqsave(&vdec_dev->irqlock, flags);
+	ctx = vdec_dev->curr_ctx;
+	spin_unlock_irqrestore(&vdec_dev->irqlock, flags);
 	return ctx;
 }
 EXPORT_SYMBOL(mtk_vcodec_get_curr_ctx);

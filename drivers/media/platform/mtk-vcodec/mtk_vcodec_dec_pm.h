@@ -12,9 +12,13 @@
 int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *dev);
 void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev);
 
-void mtk_vcodec_dec_pw_on(struct mtk_vcodec_pm *pm);
-void mtk_vcodec_dec_pw_off(struct mtk_vcodec_pm *pm);
-void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm);
-void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm);
+void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev,
+	int hw_id);
+void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
+	int hw_id);
+void mtk_vcodec_dec_clock_on(struct mtk_vcodec_dev *vdec_dev,
+	int hw_id);
+void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev,
+	int hw_id);
 
 #endif /* _MTK_VCODEC_DEC_PM_H_ */

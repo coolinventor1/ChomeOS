@@ -16,6 +16,23 @@
       "revId": "2540f5601962439d873ff8da86d3f95dc605f401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c73d02ea_7c35016a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 174
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-23T04:21:50Z",
+      "side": 1,
+      "message": "hi CK, can you drop CL:2406232 and CL:2289303 and pick CL:2421773? thanks",
+      "revId": "2540f5601962439d873ff8da86d3f95dc605f401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

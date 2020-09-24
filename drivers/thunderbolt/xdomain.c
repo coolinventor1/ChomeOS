@@ -8,6 +8,7 @@
  */
 
 #include <linux/device.h>
+#include <linux/delay.h>
 #include <linux/kmod.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
@@ -21,6 +22,7 @@
 #define XDOMAIN_UUID_RETRIES			10
 #define XDOMAIN_PROPERTIES_RETRIES		60
 #define XDOMAIN_PROPERTIES_CHANGED_RETRIES	10
+#define XDOMAIN_BONDING_WAIT			100  /* ms */
 
 struct xdomain_request_work {
 	struct work_struct work;
@@ -1512,6 +1514,70 @@ void tb_xdomain_remove(struct tb_xdomain *xd)
 	else
 		device_unregister(&xd->dev);
 }
+
+/**
+ * tb_xdomain_bonding_enable() - Enable bonding on XDomain.
+ * @xd: XDomain connection
+ * @timeout: timeout in milliseconds after which the function
+ *	     will stop waiting for CL0 state on port.
+ *
+ * Bonding is disabled by default for XDomains. This function tries
+ * to enable bonding by first enabling the port and waiting for the
+ * CL0 state. In case of timeout ETIMEDOUT is returned otherwise
+ * width and bonding bit are set to have bonding enabled.
+ *
+ * Return: %0 in case of success and negative errno in case of error
+ */
+int tb_xdomain_bonding_enable(struct tb_xdomain *xd, int timeout)
+{
+	struct tb_port *down;
+	int elapsed = 0;
+	int state, ret;
+
+	down = tb_port_at(xd->route, tb_xdomain_parent(xd));
+	tb_port_enable(down->dual_link_port);
+
+	state = tb_port_state(down->dual_link_port);
+	while (state != TB_PORT_UP && elapsed < timeout) {
+		msleep(100);
+		state = tb_port_state(down->dual_link_port);
+		elapsed += 100;
+	}
+
+	if (elapsed >= timeout)
+		return -ETIMEDOUT;
+
+	ret = tb_port_lane_bonding_enable(down);
+	if (ret) {
+		tb_port_warn(down, "failed to enable lane bonding on XDomain\n");
+		return ret;
+	}
+
+	tb_xdomain_update_link_attributes(xd);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(tb_xdomain_bonding_enable);
+
+/**
+ * tb_xdomain_bonding_disable() - Disable bonding on XDomain.
+ * @xd: XDomain connection
+ *
+ * Bonding is disabled by default for XDomains. If bonding has
+ * been enabled, this function can be used to disable it.
+ *
+ */
+void tb_xdomain_bonding_disable(struct tb_xdomain *xd)
+{
+	struct tb_port *down;
+
+	down = tb_port_at(xd->route, tb_xdomain_parent(xd));
+
+	tb_port_lane_bonding_disable(down);
+
+	tb_xdomain_update_link_attributes(xd);
+}
+EXPORT_SYMBOL_GPL(tb_xdomain_bonding_disable);
 
 /**
  * tb_xdomain_enable_paths() - Enable DMA paths for XDomain connection

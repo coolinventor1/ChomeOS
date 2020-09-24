@@ -253,6 +253,8 @@ int tb_xdomain_enable_paths(struct tb_xdomain *xd, s16 transmit_path,
 int tb_xdomain_disable_paths(struct tb_xdomain *xd);
 struct tb_xdomain *tb_xdomain_find_by_uuid(struct tb *tb, const uuid_t *uuid);
 struct tb_xdomain *tb_xdomain_find_by_route(struct tb *tb, u64 route);
+int tb_xdomain_bonding_enable(struct tb_xdomain *xd, int timeout);
+void tb_xdomain_bonding_disable(struct tb_xdomain *xd);
 
 static inline struct tb_xdomain *
 tb_xdomain_find_by_uuid_locked(struct tb *tb, const uuid_t *uuid)

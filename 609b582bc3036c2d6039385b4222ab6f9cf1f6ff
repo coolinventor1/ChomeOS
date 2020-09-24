@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86ddba3d_e78eacb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-09-24T17:32:12Z",
+      "side": 1,
+      "message": "These are dependencies for controlling the power of the trogdor USB hub during suspend. Let\u0027s land them even though we\u0027ll probably wait for another iteration before landing the hub driver.",
+      "revId": "609b582bc3036c2d6039385b4222ab6f9cf1f6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

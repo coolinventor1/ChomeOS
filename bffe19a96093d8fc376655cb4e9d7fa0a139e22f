@@ -304,6 +304,24 @@
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7946c25e_aa9c613f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2020-09-24T08:13:23Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nI already update the patch with component framework. Could you please help to check whether it is ok?\nAnd dtsi in another patch : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2425547/1",
+      "parentUuid": "2d9f2fbe_e2f06789",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

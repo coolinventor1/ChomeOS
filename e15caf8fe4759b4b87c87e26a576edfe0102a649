@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b334c1bf_1af479ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T20:05:56Z",
+      "side": 1,
+      "message": "You\u0027re ignoring the Sean-bot!  ;-)",
+      "revId": "e15caf8fe4759b4b87c87e26a576edfe0102a649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

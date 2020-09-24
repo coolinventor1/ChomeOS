@@ -976,6 +976,76 @@ static int tb_xdomain_update_link_attributes(struct tb_xdomain *xd)
 	return 0;
 }
 
+static int populate_loopback_service(struct tb_service *svc)
+{
+	svc->prtcid = 1;
+	svc->prtcvers = 1;
+	svc->prtcrevs = 0;
+	svc->prtcstns = 0;
+
+	svc->key = kstrdup("dma_test", GFP_KERNEL);
+	if (!svc->key)
+		return -ENOMEM;
+
+	return 0;
+}
+
+static int loopback_service_alloc(struct tb_xdomain *xd)
+{
+	struct tb_service *svc;
+	int ret;
+
+	svc = kzalloc(sizeof(*svc), GFP_KERNEL);
+	if (!svc)
+		return -ENOMEM;
+
+	ret = populate_loopback_service(svc);
+	if (ret < 0) {
+		kfree(svc);
+		return ret;
+	}
+
+	ret = ida_simple_get(&xd->service_ids, 0, 0, GFP_KERNEL);
+	if (ret < 0) {
+		kfree(svc->key);
+		kfree(svc);
+		return ret;
+	}
+
+	svc->id = ret;
+	svc->dev.bus = &tb_bus_type;
+	svc->dev.type = &tb_service_type;
+	svc->dev.parent = &xd->dev;
+	dev_set_name(&svc->dev, "%s.%d", dev_name(&xd->dev), svc->id);
+
+	ret = device_register(&svc->dev);
+	if (ret) {
+		put_device(&svc->dev);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void tb_xdomain_loopback_add(struct tb_xdomain *xd)
+{
+	if (!xd->remote_uuid) {
+		xd->remote_uuid = kmemdup(xd->local_uuid, sizeof(uuid_t), GFP_KERNEL);
+		if (!xd->remote_uuid)
+			return;
+	}
+
+	tb_xdomain_update_link_attributes(xd);
+
+	if (device_add(&xd->dev)) {
+		dev_err(&xd->dev, "failed to add loopback device\n");
+		return;
+	}
+
+	if (loopback_service_alloc(xd))
+		dev_err(&xd->dev, "failed to add loopback service\n");
+}
+
 static void tb_xdomain_get_uuid(struct work_struct *work)
 {
 	struct tb_xdomain *xd = container_of(work, typeof(*xd),
@@ -997,6 +1067,7 @@ static void tb_xdomain_get_uuid(struct work_struct *work)
 
 	if (uuid_equal(&uuid, xd->local_uuid)) {
 		dev_dbg(&xd->dev, "intra-domain loop detected\n");
+		tb_xdomain_loopback_add(xd);
 		return;
 	}
 

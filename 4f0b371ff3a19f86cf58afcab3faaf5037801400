@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "850d2887_fbbdf79d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:10:37Z",
+      "side": 1,
+      "message": "err, and where do you set it back to 0?",
+      "revId": "4f0b371ff3a19f86cf58afcab3faaf5037801400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

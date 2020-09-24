@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd41a2ff_4a80cfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-24T13:55:14Z",
+      "side": 1,
+      "message": "drinkcat@ for pre-merge revert. It appears our local changes removed a variable from a data structure. This causes a compile failure if this patch is applied.\n",
+      "revId": "ed805d13d19a6f6671c647828a85a8a55e9a9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

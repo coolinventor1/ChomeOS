@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ea4e9bf_94b3cd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-24T08:26:34Z",
+      "side": 1,
+      "message": "Kerker,\nBetter to have b:169296994 for the whole stack.",
+      "revId": "c9b1631020e326d09075ecb58f4d6c1e8cf266d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

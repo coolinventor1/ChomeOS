@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a49dea7_1403c0bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 178
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-24T03:02:29Z",
+      "side": 1,
+      "message": "Move GPU patches to bottom of ToT.\n\nCL:2286173\nCL:2286174\nCL:2246204\nCL:2211986\nCL:2211987",
+      "revId": "fc591823c8daef7b04436dfc658bbdd14e618fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

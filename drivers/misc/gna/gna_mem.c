@@ -5,7 +5,6 @@
 
 #include <linux/device.h>
 #include <linux/mm.h>
-#include <linux/mmap_lock.h>
 #include <linux/pagemap.h>
 #include <linux/pci.h>
 #include <linux/sched.h>
@@ -249,6 +248,7 @@ static int gna_get_pages(struct gna_memory_object *mo, u64 offset, u64 size)
 	int skip_size;
 	int ents;
 	int ret;
+	int i;
 
 	ret = 0;
 	gna_priv = mo->gna_priv;
@@ -280,10 +280,10 @@ static int gna_get_pages(struct gna_memory_object *mo, u64 offset, u64 size)
 		ret = -ENOENT;
 		goto err_put_task;
 	}
-	mmap_read_lock(mm);
-	num_pinned = get_user_pages_remote(mm, effective_address, num_pages,
+	down_read(&mm->mmap_sem);
+	num_pinned = get_user_pages_remote(mo->task, mm, effective_address, num_pages,
 					   FOLL_WRITE, pages, NULL, NULL);
-	mmap_read_unlock(mm);
+	up_read(&mm->mmap_sem);
 	mmput(mm);
 
 	if (num_pinned <= 0) {
@@ -336,7 +336,8 @@ err_free_sgt:
 	kfree(sgt);
 
 err_put_pages:
-	release_pages(pages, num_pinned);
+        for (i = 0; i < num_pinned; i++)
+            put_page(pages[i]);
 
 err_free_pages:
 	kvfree(pages);
@@ -353,6 +354,7 @@ static void gna_put_pages(struct gna_memory_object *mo)
 {
 	struct gna_private *gna_priv;
 	struct sg_table *sgt;
+        int i;
 
 	gna_priv = mo->gna_priv;
 
@@ -368,7 +370,8 @@ static void gna_put_pages(struct gna_memory_object *mo)
 	kfree(sgt);
 	mo->sgt = NULL;
 
-	release_pages(mo->pages, mo->num_pinned);
+        for (i = 0; i < mo->num_pinned; i++)
+            put_page(mo->pages[i]);
 	kvfree(mo->pages);
 	mo->pages = NULL;
 	mo->num_pinned = 0;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35173722_3b1896fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T03:30:51Z",
+      "side": 1,
+      "message": "No differences from v3 to v4 other than rebase and change of title.  Self-+2.",
+      "revId": "fd24e4c97d17233fee752f618acdf6d5b0de696a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

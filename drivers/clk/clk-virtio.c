@@ -119,7 +119,19 @@ int virtio_clk_set_rate(struct clk_hw *hw, unsigned long rate,
 static long virtio_clk_round_rate(struct clk_hw *hw, unsigned long rate,
 				unsigned long *parent_rate)
 {
-	return rate;
+	struct vfio_clk_dev *clk = to_virtio_clk(hw);
+	struct virtio_vfio_clk_round_rate msg = {
+			.hdr.dev_type = VIRTIO_ID_CLK,
+			.hdr.req_type = VIRTIO_VFIO_REQ_CLK_ROUND_RATE,
+			.hdr.req_len = sizeof(rate),
+			.hdr.resp_len = sizeof(rate) +
+					sizeof(struct virtio_vfio_resp_status),
+			.rate = rate,
+	};
+
+	WARN_ON(virtio_transport_send_req_sync(clk->virtio_trans, &msg,
+					       sizeof(msg)));
+	return msg.rate_round;
 }
 
 static const struct clk_ops virtio_clk_ops = {

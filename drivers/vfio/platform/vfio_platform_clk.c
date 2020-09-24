@@ -157,7 +157,7 @@ int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
 	uint32_t index = req->dev_idx;
 	size_t status_sz = sizeof(struct virtio_vfio_resp_status);
 	struct clk_bulk_data *clk_bulk = vdev->clk_res.clk_bulk;
-	uint64_t set_rate, *get_rate, *flags;
+	uint64_t set_rate, *get_rate, *flags, *round_rate;
 	int ret = 0;
 
 	if (index > vdev->clk_res.num_clks - 1) {
@@ -187,6 +187,17 @@ int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
 
 		get_rate = (uint64_t *)req->vq_resp;
 		*get_rate = clk_get_rate_recalc(clk_bulk[index].clk);
+		break;
+      case VIRTIO_VFIO_REQ_CLK_ROUND_RATE:
+		if (req_hdr->resp_len - status_sz < sizeof(*round_rate)) {
+			ret = -EINVAL;
+			break;
+		}
+
+		set_rate = ((uint64_t *)req_msg->buf)[0];
+		round_rate = (uint64_t *)req->vq_resp;
+		*round_rate = clk_round_rate(clk_bulk[index].clk, set_rate);
+
 		break;
 	case VIRTIO_VFIO_REQ_CLK_SET_RATE:
 		if (req_hdr->req_len < sizeof(set_rate)) {

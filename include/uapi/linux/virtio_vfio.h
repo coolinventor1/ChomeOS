@@ -46,6 +46,7 @@ struct virtio_vfio_resp_status {
 #define VIRTIO_VFIO_REQ_CLK_SET_RATE		0x05
 #define VIRTIO_VFIO_REQ_CLK_RECALC_RATE		0x06
 #define VIRTIO_VFIO_REQ_CLK_GET_FLAGS		0x07
+#define VIRTIO_VFIO_REQ_CLK_ROUND_RATE		0x08
 
 struct virtio_vfio_clk_prepare {
 	struct virtio_vfio_req_hdr	hdr;
@@ -71,6 +72,13 @@ struct virtio_vfio_clk_rate {
 	struct virtio_vfio_req_hdr	hdr;
 	__le64				parent_rate;
 	__le64				rate;
+	struct virtio_vfio_resp_status	resp;
+} __attribute__((packed));
+
+struct virtio_vfio_clk_round_rate {
+	struct virtio_vfio_req_hdr	hdr;
+	__le64				rate;
+	__le64				rate_round;
 	struct virtio_vfio_resp_status	resp;
 } __attribute__((packed));
 

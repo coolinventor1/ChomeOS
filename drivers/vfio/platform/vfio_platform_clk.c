@@ -194,7 +194,7 @@ int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
 			break;
 		}
 
-		set_rate = ((uint64_t *)req_msg->buf)[0];
+		set_rate = ((uint64_t *)req_msg->buf)[1];
 		ret = clk_set_rate(clk_bulk[index].clk, set_rate);
 		if (ret)
 			dev_err(vdev->device, "clock set rate failed\n");

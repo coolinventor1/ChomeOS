@@ -16,6 +16,23 @@
       "revId": "fd24e4c97d17233fee752f618acdf6d5b0de696a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "064c55e1_e67b888e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T13:53:06Z",
+      "side": 1,
+      "message": "* Only HWTests failed last run.\n* hatch-arc-r and rammus-arc-r look like typical flakes and this code isn\u0027t even executed there.\n* volteer and zork timed out waiting for DUTs and this code isn\u0027t even executed there.\n* Sending this in since we\u0027re looking for a build the parts that needed to be tested have been tested.",
+      "revId": "fd24e4c97d17233fee752f618acdf6d5b0de696a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

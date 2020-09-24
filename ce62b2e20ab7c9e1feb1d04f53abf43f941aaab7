@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9ed41a4_7050a7e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T21:17:03Z",
+      "side": 1,
+      "message": "I believe this wouldn\u0027t have really hurt without a driver that used this feature, but good to take it.",
+      "revId": "ce62b2e20ab7c9e1feb1d04f53abf43f941aaab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

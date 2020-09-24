@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95f3c783_109280f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-24T08:27:54Z",
+      "side": 1,
+      "message": "Better to have cq-depends 2428249 (\"BACKPORT: FROMGIT: ASoC: mediatek: mt8183-da7219: support HDMI jack reporting\")",
+      "revId": "2dc06716bb1cedc9c72e17418cb945ff3b20a856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

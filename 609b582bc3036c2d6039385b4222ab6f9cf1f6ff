@@ -16,6 +16,23 @@
       "revId": "609b582bc3036c2d6039385b4222ab6f9cf1f6ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d14da3e7_033b0ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T20:12:17Z",
+      "side": 1,
+      "message": "* Patches 1-5 of a 6 patch series.  Patch 6 isn\u0027t needed for us.\n* No obvious dependencies missing from looking at earlier patches to this subsystem.\n* No obviously related patches that landed nearby.\n* Sane to take\n",
+      "revId": "609b582bc3036c2d6039385b4222ab6f9cf1f6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

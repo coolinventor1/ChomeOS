@@ -1517,10 +1517,16 @@ void tb_xdomain_remove(struct tb_xdomain *xd)
  * tb_xdomain_enable_paths() - Enable DMA paths for XDomain connection
  * @xd: XDomain connection
  * @transmit_path: HopID of the transmit path the other end is using to
- *		   send packets
+ *		   send packets or %-1 when automatic allocation is
+ *		   required (i.e loopback traffic)
+ *		   When %-1 is used, the XDomain transmit_path is updated
+ *		   with the allocated HopID
  * @transmit_ring: DMA ring used to receive packets from the other end
  * @receive_path: HopID of the receive path the other end is using to
- *		  receive packets
+ *		  receive packets or %-1 when automatic allocation is
+ *		  required (i.e. loopback traffic)
+ *		  When %-1 is used, the XDomain receive_path is updated
+ *		  with the allocated HopID
  * @receive_ring: DMA ring used to send packets to the other end
  *
  * The function enables DMA paths accordingly so that after successful
@@ -1529,8 +1535,8 @@ void tb_xdomain_remove(struct tb_xdomain *xd)
  *
  * Return: %0 in case of success and negative errno in case of error
  */
-int tb_xdomain_enable_paths(struct tb_xdomain *xd, u16 transmit_path,
-			    u16 transmit_ring, u16 receive_path,
+int tb_xdomain_enable_paths(struct tb_xdomain *xd, s16 transmit_path,
+			    u16 transmit_ring, s16 receive_path,
 			    u16 receive_ring)
 {
 	int ret;

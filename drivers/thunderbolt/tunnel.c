@@ -830,17 +830,19 @@ static void tb_dma_init_path(struct tb_path *path, unsigned int isb,
  * @dst: Destination null port which the other domain is connected to
  * @transmit_ring: NHI ring number used to send packets towards the
  *		   other domain
- * @transmit_path: HopID used for transmitting packets
+ * @transmit_path: HopID used for transmitting packets or %-1 when
+ *		   automatic allocation is required
  * @receive_ring: NHI ring number used to receive packets from the
  *		  other domain
- * @reveive_path: HopID used for receiving packets
+ * @receive_path: HopID used for receiving packets or %-1 when automatic
+ * 		  allocation is required
  *
  * Return: Returns a tb_tunnel on success or NULL on failure.
  */
 struct tb_tunnel *tb_tunnel_alloc_dma(struct tb *tb, struct tb_port *nhi,
 				      struct tb_port *dst, int transmit_ring,
-				      int transmit_path, int receive_ring,
-				      int receive_path)
+				      s16 *transmit_path, int receive_ring,
+				      s16 *receive_path)
 {
 	struct tb_tunnel *tunnel;
 	struct tb_path *path;
@@ -856,7 +858,7 @@ struct tb_tunnel *tb_tunnel_alloc_dma(struct tb *tb, struct tb_port *nhi,
 
 	credits = tb_dma_credits(nhi);
 
-	path = tb_path_alloc(tb, dst, receive_path, nhi, receive_ring, 0, "DMA RX");
+	path = tb_path_alloc(tb, dst, *receive_path, nhi, receive_ring, 0, "DMA RX");
 	if (!path) {
 		tb_tunnel_free(tunnel);
 		return NULL;
@@ -865,13 +867,23 @@ struct tb_tunnel *tb_tunnel_alloc_dma(struct tb *tb, struct tb_port *nhi,
 			 credits);
 	tunnel->paths[TB_DMA_PATH_IN] = path;
 
-	path = tb_path_alloc(tb, nhi, transmit_ring, dst, transmit_path, 0, "DMA TX");
+	path = tb_path_alloc(tb, nhi, transmit_ring, dst, *transmit_path, 0, "DMA TX");
 	if (!path) {
 		tb_tunnel_free(tunnel);
 		return NULL;
 	}
 	tb_dma_init_path(path, TB_PATH_SOURCE, TB_PATH_ALL, credits);
 	tunnel->paths[TB_DMA_PATH_OUT] = path;
+
+	/* -1 may be provided for allocating automatically HopIDs */
+	if (*receive_path < 0) {
+		path = tunnel->paths[TB_DMA_PATH_IN];
+		*receive_path = path->hops[0].in_hop_index;
+	}
+	if (*transmit_path < 0) {
+		path = tunnel->paths[TB_DMA_PATH_OUT];
+		*transmit_path = path->hops[path->path_length - 1].next_hop_index;
+	}
 
 	return tunnel;
 }

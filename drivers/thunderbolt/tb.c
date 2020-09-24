@@ -1051,8 +1051,8 @@ static int tb_approve_xdomain_paths(struct tb *tb, struct tb_xdomain *xd)
 
 	mutex_lock(&tb->lock);
 	tunnel = tb_tunnel_alloc_dma(tb, nhi_port, dst_port, xd->transmit_ring,
-				     xd->transmit_path, xd->receive_ring,
-				     xd->receive_path);
+				     &xd->transmit_path, xd->receive_ring,
+				     &xd->receive_path);
 	if (!tunnel) {
 		mutex_unlock(&tb->lock);
 		return -ENOMEM;

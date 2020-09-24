@@ -230,9 +230,9 @@ struct tb_xdomain {
 	bool is_unplugged;
 	bool resume;
 	bool needs_uuid;
-	u16 transmit_path;
+	s16 transmit_path;
 	u16 transmit_ring;
-	u16 receive_path;
+	s16 receive_path;
 	u16 receive_ring;
 	struct ida service_ids;
 	struct tb_property_dir *properties;
@@ -247,8 +247,8 @@ struct tb_xdomain {
 	u8 depth;
 };
 
-int tb_xdomain_enable_paths(struct tb_xdomain *xd, u16 transmit_path,
-			    u16 transmit_ring, u16 receive_path,
+int tb_xdomain_enable_paths(struct tb_xdomain *xd, s16 transmit_path,
+			    u16 transmit_ring, s16 receive_path,
 			    u16 receive_ring);
 int tb_xdomain_disable_paths(struct tb_xdomain *xd);
 struct tb_xdomain *tb_xdomain_find_by_uuid(struct tb *tb, const uuid_t *uuid);

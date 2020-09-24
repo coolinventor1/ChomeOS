@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c26036e9_90187206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 179
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-24T07:48:01Z",
+      "side": 1,
+      "message": "Pick CL:2409664 (WIP: drm: mediatek: Start CCORR component in relay_mode)",
+      "revId": "0f82e11226da183580c867e4aa712a3058dfed49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

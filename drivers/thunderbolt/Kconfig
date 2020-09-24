@@ -30,3 +30,14 @@ config USB4_KUNIT_TEST
 	bool "KUnit tests"
 	depends on KUNIT=y
 	depends on USB4=y
+
+config USB4_DMA_TEST
+	tristate "DMA traffic test driver"
+	depends on DEBUG_FS
+	help
+	  This allows sending and receiving DMA traffic through loopback connection.
+	  Loopback connection can be done by either special dongle that has TX/RX
+	  lines crossed, or by simply connecting a cable back to the host.
+
+	  To compile this driver a module, choose M here. The module will be
+	  called thunderbolt_dma_test.

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096aa41f_ad77bad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-09-24T08:18:53Z",
+      "side": 1,
+      "message": "@Tzung-Bi, could you help to take a quick look if I miss sth ?\n@Yuxin, please help to check if these CLs work",
+      "revId": "e2c0d1eb070a1d465af1f35879e9dba70e30bf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

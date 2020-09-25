@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4e38d887_c06c5d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-25T08:37:50Z",
+      "side": 1,
+      "message": "As per our discussion elsewhere, this change won\u0027t be upstreamed explicitly, but will be indirectly upstreamed as part of work to refactor the MDP driver to use the mmsys node as the component master.",
+      "parentUuid": "71f315b7_0c68d2d5",
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c06cf745_e93a5ce1",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 7

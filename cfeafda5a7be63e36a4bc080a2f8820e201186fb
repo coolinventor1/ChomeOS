@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9fedf80_ef421eba",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-25T03:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa5711c_82982f75",
+      "revId": "cfeafda5a7be63e36a4bc080a2f8820e201186fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "289a084a_74deb354",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "cfeafda5a7be63e36a4bc080a2f8820e201186fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba9a6f1_b4284b2e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-25T03:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289a084a_74deb354",
+      "revId": "cfeafda5a7be63e36a4bc080a2f8820e201186fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

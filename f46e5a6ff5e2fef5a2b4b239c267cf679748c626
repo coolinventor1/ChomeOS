@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be247bb7_f0deeaee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-25T19:14:25Z",
+      "side": 1,
+      "message": "* We have this whole series of 3 fixes (we skipped the revert by not picking the patch that was reverted).\n* Looks good to me.",
+      "revId": "f46e5a6ff5e2fef5a2b4b239c267cf679748c626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

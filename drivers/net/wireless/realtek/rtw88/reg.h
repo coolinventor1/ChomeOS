@@ -633,6 +633,8 @@
 #define BIT_PI_IGNORE_GNT_BT	BIT(3)
 #define BIT_NOMASK_TXBT_ENABLE	BIT(3)
 
+#define REG_HRCV_MSG	0x1cf
+
 #define REG_IGN_GNTBT4	0x4160
 
 #define RF_MODE		0x00

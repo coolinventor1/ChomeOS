@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b65a763b_2c2bec49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2020-09-25T19:59:52Z",
+      "side": 1,
+      "message": "This issue is only present in the 4.19 LTS kernel. See http://b/168800073#comment17",
+      "parentUuid": "c9adf44a_bf2301f5",
+      "revId": "7b53835e7383b500eb0eae87740ee424ed0b5fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c07323b_229490ac",
         "filename": "drivers/hid/hid-ids.h",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "7b53835e7383b500eb0eae87740ee424ed0b5fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3787510_fc32ff9f",
+        "filename": "drivers/hid/hid-ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2020-09-25T19:59:52Z",
+      "side": 1,
+      "message": "I agree but upstream has it here, https://github.com/torvalds/linux/blob/master/drivers/hid/hid-ids.h#L851",
+      "parentUuid": "6c07323b_229490ac",
+      "revId": "7b53835e7383b500eb0eae87740ee424ed0b5fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

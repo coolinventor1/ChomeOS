@@ -16,6 +16,24 @@
       "revId": "ed805d13d19a6f6671c647828a85a8a55e9a9ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f7ed793_564119b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-25T01:25:51Z",
+      "side": 1,
+      "message": "So IIUC, we should merge this, then figure out how to properly backport https://chromium.googlesource.com/chromiumos/third_party/kernel/+/0d191f84b65cd2daa8d2fa7294a509d2d1ec0fc1%5E%21/#F0 .\n\nHsin-Yi: Can you please take a look? Thanks.",
+      "parentUuid": "dd41a2ff_4a80cfd8",
+      "revId": "ed805d13d19a6f6671c647828a85a8a55e9a9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

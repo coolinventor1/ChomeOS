@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e46f60_357c9631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-25T02:13:01Z",
+      "side": 1,
+      "message": "I don\u0027t see an obvious/immediate way forward otherwise, and this seems to work OK for me on rtw88 (at least, doesn\u0027t break horribly, even playing around with it a bit to \"force\" it into the unexpected codepaths). The ieee80211_txq_enqueue() WARN_ONCE() shouldn\u0027t be much problem for any other drivers.\n\nSo, LGTM?",
+      "revId": "4a2a583b4de61cd84d1c287c0eaab3b55623f4df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

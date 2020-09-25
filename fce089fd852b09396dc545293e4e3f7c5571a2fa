@@ -17,6 +17,23 @@
       "revId": "fce089fd852b09396dc545293e4e3f7c5571a2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7f4e0fa_a6377996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T12:33:40Z",
+      "side": 1,
+      "message": "Keith,\n\nI recommend that you please upload related kernel cherry-picks together as a series to ensure that the ordering matches what is on the primary branch.",
+      "revId": "fce089fd852b09396dc545293e4e3f7c5571a2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

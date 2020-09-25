@@ -16,6 +16,23 @@
       "revId": "ddcd0ae536a08aecb8aefb04dd42dc7656b0366c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ab70f8c_1827b559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2020-09-25T15:09:39Z",
+      "side": 1,
+      "message": "could we land this?\nmerge request was approved:  https://partnerissuetracker.corp.google.com/issues/150913962#comment71\nthanks.",
+      "revId": "ddcd0ae536a08aecb8aefb04dd42dc7656b0366c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

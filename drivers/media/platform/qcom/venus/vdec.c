@@ -727,12 +727,13 @@ static int vdec_output_conf(struct venus_inst *inst)
 		if (bufreq.size > inst->output_buf_size)
 			return -EINVAL;
 
-		ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2, &bufreq);
-		if (ret)
-			return ret;
-
-		if (bufreq.size > inst->output2_buf_size)
-			return -EINVAL;
+		if (inst->dpb_fmt) {
+			ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2, &bufreq);
+			if (ret)
+				return ret;
+			if (bufreq.size > inst->output2_buf_size)
+				return -EINVAL;
+		}
 
 		if (inst->output2_buf_size) {
 			ret = venus_helper_set_bufsize(inst,

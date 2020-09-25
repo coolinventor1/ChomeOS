@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5644fe_f521b669",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-25T09:03:10Z",
+      "side": 1,
+      "message": "pm is disabled when suspend.\nthus we can not call pm_runtime_suspended here.",
+      "range": {
+        "startLine": 966,
+        "startChar": 5,
+        "endLine": 966,
+        "endChar": 47
+      },
+      "revId": "a805af72becfa8064b6735bf6c2e0bb73396954d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

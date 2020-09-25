@@ -588,6 +588,12 @@ static const struct cmdq_data mt8183_cmdq_data = {
 	.control_by_sw = false,
 };
 
+static const struct cmdq_data mt8192_cmdq_data = {
+	.thread_nr = 24,
+	.addr_shift_bits = 3,
+	.control_by_sw = true,
+};
+
 static const struct dev_pm_ops cmdq_pm_ops = {
 	.suspend = cmdq_suspend,
 	.resume = cmdq_resume,
@@ -596,6 +602,7 @@ static const struct dev_pm_ops cmdq_pm_ops = {
 static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt8173-gce", .data = &mt8173_cmdq_data},
 	{.compatible = "mediatek,mt8183-gce", .data = &mt8183_cmdq_data},
+	{.compatible = "mediatek,mt8192-gce", .data = &mt8192_cmdq_data},
 	{}
 };
 

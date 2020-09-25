@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af9b68e_a041a4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T06:17:39Z",
+      "side": 1,
+      "message": "Hm. I forgot what the upstreaming plan for this is (ie why \"CHROMIUM\"), so maybe the best thing would be a pointer to the corresponding UPSTREAM-tracking bug for this CL.  I also forgot what we decided was the best way to note this in a bug/CL.",
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c06cf745_e93a5ce1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T06:17:39Z",
+      "side": 1,
+      "message": "Nit: a comment why here might help.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd15a408_2f198f3a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T06:17:39Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bd7246_c90c0ed3",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T06:17:39Z",
+      "side": 1,
+      "message": "and this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

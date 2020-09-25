@@ -33,6 +33,23 @@
       "revId": "ddcd0ae536a08aecb8aefb04dd42dc7656b0366c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ded5d966_3e9ea770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-09-25T15:18:38Z",
+      "side": 1,
+      "message": "Please merge to factory branch as well.",
+      "revId": "ddcd0ae536a08aecb8aefb04dd42dc7656b0366c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

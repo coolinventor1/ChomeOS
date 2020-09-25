@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8556340_5b48460d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-25T20:12:36Z",
+      "side": 1,
+      "message": "Hi Alain, this adds the adv changes as FROMLIST into 5.4",
+      "revId": "b1dbcd7f9dded2bbb268bd460735ef29e026d9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

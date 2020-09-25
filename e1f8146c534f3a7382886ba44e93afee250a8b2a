@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "273e43ac_737d2eb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-25T07:32:52Z",
+      "side": 1,
+      "message": "Tzung-Bi, do you have any concern to merge this patch?",
+      "revId": "e1f8146c534f3a7382886ba44e93afee250a8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71f315b7_0c68d2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-25T07:42:52Z",
+      "side": 1,
+      "message": "This should be upstreamed to complement the change that follows it that was pulled UPSTREAM. Once this CL is ready to go in, I will start upstreaming it, making the \u0027CHROMIUM\u0027 label a bit unnecessary, I suppose.",
+      "parentUuid": "5af9b68e_a041a4ff",
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c06cf745_e93a5ce1",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f17da5f_b3005d18",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-25T07:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06cf745_e93a5ce1",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0bc14dd8_3054248b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-25T07:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd15a408_2f198f3a",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93bd7246_c90c0ed3",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28f3222_c50edd70",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-09-25T07:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bd7246_c90c0ed3",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "b35074ff0c9f2e5daeccc3bafd4b38553cb3933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

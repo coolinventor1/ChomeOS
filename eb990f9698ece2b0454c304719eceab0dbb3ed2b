@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3648d6_9b1dd894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-25T23:27:16Z",
+      "side": 1,
+      "message": "Just getting some feedback before I send this patch train upstream.",
+      "revId": "eb990f9698ece2b0454c304719eceab0dbb3ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

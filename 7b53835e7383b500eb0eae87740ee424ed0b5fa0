@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c13d01b0_3d1b6250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-09-25T10:35:15Z",
+      "side": 1,
+      "message": "Looks good to me, with one small thing",
+      "revId": "7b53835e7383b500eb0eae87740ee424ed0b5fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c07323b_229490ac",
+        "filename": "drivers/hid/hid-ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-09-25T10:35:15Z",
+      "side": 1,
+      "message": "Nit: let\u0027s keep this list sorted (by putting the new entry below `USB_DEVICE_ID_MS_PIXART_MOUSE`).",
+      "revId": "7b53835e7383b500eb0eae87740ee424ed0b5fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

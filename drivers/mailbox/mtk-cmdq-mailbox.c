@@ -55,6 +55,7 @@
 
 struct cmdq_data {
 	u32			thread_nr;
+	u32			addr_shift_bits;
 	bool			control_by_sw;
 };
 
@@ -83,6 +84,47 @@ struct cmdq {
 	const struct cmdq_data *data;
 	bool			suspended;
 };
+
+static inline struct cmdq *thread_to_cmdq(struct cmdq_thread *thread)
+{
+	return container_of(thread->chan->mbox, struct cmdq, mbox);
+}
+
+static dma_addr_t cmdq_thread_get_start(struct cmdq_thread *thread)
+{
+	struct cmdq *cmdq = thread_to_cmdq(thread);
+	u32 shift_bits = cmdq->data->addr_shift_bits;
+	dma_addr_t start = readl(thread->base + CMDQ_THR_CURR_ADDR);
+
+	return CMDQ_REG_REVERT_ADDR(start, shift_bits);
+}
+
+static dma_addr_t cmdq_thread_get_end(struct cmdq_thread *thread)
+{
+	struct cmdq *cmdq = thread_to_cmdq(thread);
+	u32 shift_bits = cmdq->data->addr_shift_bits;
+	dma_addr_t end = readl(thread->base + CMDQ_THR_END_ADDR);
+
+	return CMDQ_REG_REVERT_ADDR(end, shift_bits);
+}
+
+static void cmdq_thread_set_start(struct cmdq_thread *thread, dma_addr_t addr)
+{
+	struct cmdq *cmdq = thread_to_cmdq(thread);
+	u32 shift_bits = cmdq->data->addr_shift_bits;
+	dma_addr_t start = CMDQ_REG_SHIFT_ADDR(addr, shift_bits);
+
+	writel(start, thread->base + CMDQ_THR_CURR_ADDR);
+}
+
+static void cmdq_thread_set_end(struct cmdq_thread *thread, dma_addr_t addr)
+{
+	struct cmdq *cmdq = thread_to_cmdq(thread);
+	u32 shift_bits = cmdq->data->addr_shift_bits;
+	dma_addr_t end = CMDQ_REG_SHIFT_ADDR(addr, shift_bits);
+
+	writel(end, thread->base + CMDQ_THR_END_ADDR);
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -147,8 +189,7 @@ static void cmdq_thread_disable(struct cmdq *cmdq, struct cmdq_thread *thread)
 /* notify GCE to re-fetch commands by setting GCE thread PC */
 static void cmdq_thread_invalidate_fetched_data(struct cmdq_thread *thread)
 {
-	writel(readl(thread->base + CMDQ_THR_CURR_ADDR),
-	       thread->base + CMDQ_THR_CURR_ADDR);
+	cmdq_thread_set_start(thread, cmdq_thread_get_start(thread));
 }
 
 static void cmdq_task_insert_into_thread(struct cmdq_task *task)
@@ -198,7 +239,7 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
 	next_task = list_first_entry_or_null(&thread->task_busy_list,
 			struct cmdq_task, list_entry);
 	if (next_task)
-		writel(next_task->pa_base, thread->base + CMDQ_THR_CURR_ADDR);
+		cmdq_thread_set_start(thread, next_task->pa_base);
 	cmdq_thread_resume(thread);
 }
 
@@ -228,7 +269,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	else
 		return;
 
-	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR);
+	curr_pa = cmdq_thread_get_start(thread);
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -344,28 +385,25 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		WARN_ON(clk_enable(cmdq->clock) < 0);
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
 
-		writel(task->pa_base, thread->base + CMDQ_THR_CURR_ADDR);
-		writel(task->pa_base + pkt->cmd_buf_size,
-		       thread->base + CMDQ_THR_END_ADDR);
+		cmdq_thread_set_start(thread, task->pa_base);
+		cmdq_thread_set_end(thread, task->pa_base + pkt->cmd_buf_size);
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
-		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR);
-		end_pa = readl(thread->base + CMDQ_THR_END_ADDR);
+		curr_pa = cmdq_thread_get_start(thread);
+		end_pa = cmdq_thread_get_end(thread);
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
 		    curr_pa == end_pa) {
 			/* set to this task directly */
-			writel(task->pa_base,
-			       thread->base + CMDQ_THR_CURR_ADDR);
+			cmdq_thread_set_start(thread, task->pa_base);
 		} else {
 			cmdq_task_insert_into_thread(task);
 			smp_mb(); /* modify jump before enable thread */
 		}
-		writel(task->pa_base + pkt->cmd_buf_size,
-		       thread->base + CMDQ_THR_END_ADDR);
+		cmdq_thread_set_end(thread, task->pa_base + pkt->cmd_buf_size);
 		cmdq_thread_resume(thread);
 	}
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
@@ -540,11 +578,13 @@ static int cmdq_probe(struct platform_device *pdev)
 
 static const struct cmdq_data mt8173_cmdq_data = {
 	.thread_nr = 16,
+	.addr_shift_bits = 0,
 	.control_by_sw = false,
 };
 
 static const struct cmdq_data mt8183_cmdq_data = {
 	.thread_nr = 24,
+	.addr_shift_bits = 0,
 	.control_by_sw = false,
 };
 

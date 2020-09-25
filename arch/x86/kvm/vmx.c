@@ -10771,13 +10771,16 @@ static void __noclone vmx_vcpu_run(struct kvm_vcpu *vcpu)
 	/* VM entries need to wait if the core is not ready. */
 #ifdef CONFIG_SCHED_CORE
 	sched_core_user_enter();
-#endif
 
+	/* Don't need to flush if VM is trusted. */
+	if (current->core_cookie)
+#else
 	/* L1D Flush includes CPU buffer clear to mitigate MDS */
 	if (static_branch_unlikely(&vmx_l1d_should_flush))
 		vmx_l1d_flush(vcpu);
 	else if (static_branch_unlikely(&mds_user_clear))
 		mds_clear_cpu_buffers();
+#endif
 
 	asm volatile (
 		/* Store host registers */

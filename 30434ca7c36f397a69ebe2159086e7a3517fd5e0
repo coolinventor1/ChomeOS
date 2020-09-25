@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2741d84_be6c39ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 180
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-25T02:43:38Z",
+      "side": 1,
+      "message": "Pick CL:2425546 (WIP: PCI: mediatek: PCIe host driver fix suspend), CL:2428404 (WIP: PCI: mediatek: PCIe host driver fix refclk), CL:2428485 (CHROMIUM: arm64: dtsi: mt8192: asurada: Add PCIe internal pull-up)",
+      "revId": "30434ca7c36f397a69ebe2159086e7a3517fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

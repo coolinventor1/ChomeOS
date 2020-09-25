@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "524662e2_fecca015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-25T20:03:08Z",
+      "side": 1,
+      "message": "Hi Alain, this adds the adv changes as FROMLIST into 4.19",
+      "revId": "7fa8424f76561b7098994ad1a22eab977b2fb390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

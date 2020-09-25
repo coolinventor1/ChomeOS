@@ -20,6 +20,9 @@
 #define CMDQ_WFE_WAIT			BIT(15)
 #define CMDQ_WFE_WAIT_VALUE		0x1
 
+#define CMDQ_REG_SHIFT_ADDR(addr, bits)		((addr) >> (bits))
+#define CMDQ_REG_REVERT_ADDR(addr, bits)	((addr) << (bits))
+
 /*
  * WFE arg_b
  * bit 0-11: wait value

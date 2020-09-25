@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20089962_f36c87fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2020-09-25T23:29:42Z",
+      "side": 1,
+      "message": "Just wondering, could the retries be #ifdef guarded to only get compiled on Eve builds?  Or is that considered bad form?",
+      "revId": "98a34b645872562a36e2e040d8f4baf0f7658915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

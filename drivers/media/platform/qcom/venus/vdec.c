@@ -1365,6 +1365,7 @@ static void vdec_event_change(struct venus_inst *inst,
 		struct vb2_v4l2_buffer *last;
 		int ret;
 
+		inst->last_buf_sent = false;
 		last = v4l2_m2m_last_dst_buf(inst->m2m_ctx);
 		if (last)
 			inst->last_buf = &last->vb2_buf;

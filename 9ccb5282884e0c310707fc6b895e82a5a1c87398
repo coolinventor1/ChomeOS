@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27d40656_4ee9c888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-27T16:26:14Z",
+      "side": 1,
+      "message": "evgreen@ for context resolution in drivers/immu/Kconfig:\n    Context conflict between\n        168b12adbffd2 (\"UPSTREAM: iommu/amd: Convert AMD iommu driver to the dma-iommu api\")\n    and\n        071f42defada1 (\"iommu/amd: Use cmpxchg_double() when updating 128-bit IRTE\")\n\nmka@ for conflict resolution in net/qrtr/qrtr.c:\n    Conflict between\n        401c9646c1a53 (\"UPSTREAM: net: qrtr: Implement outgoing flow control\")\n    and\n        0d5a7af160bd2 (\"net: qrtr: check skb_put_padto() return value\")\n    Align with upstream code.\n\ndianders@ Cc: for both.",
+      "revId": "9ccb5282884e0c310707fc6b895e82a5a1c87398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

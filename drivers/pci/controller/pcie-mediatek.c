@@ -1699,7 +1699,45 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 }
 #endif
 
+static int mtk_pcie_runtime_pm_suspend(struct device *dev)
+{
+	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	const struct mtk_pcie_soc *soc = pcie->soc;
+	struct mtk_pcie_port *port;
+
+	list_for_each_entry(port, &pcie->ports, list) {
+		clk_disable_unprepare(port->pipe_ck);
+		clk_disable_unprepare(port->obff_ck);
+		clk_disable_unprepare(port->axi_ck);
+		clk_disable_unprepare(port->aux_ck);
+		clk_disable_unprepare(port->ahb_ck);
+		clk_disable_unprepare(port->sys_ck);
+	}
+
+	return 0;
+}
+
+static int mtk_pcie_runtime_pm_resume(struct device *dev)
+{
+	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	const struct mtk_pcie_soc *soc = pcie->soc;
+	struct mtk_pcie_port *port;
+
+	list_for_each_entry(port, &pcie->ports, list) {
+		clk_prepare_enable(port->sys_ck);
+		clk_prepare_enable(port->ahb_ck);
+		clk_prepare_enable(port->pipe_ck);
+		clk_prepare_enable(port->obff_ck);
+		clk_prepare_enable(port->axi_ck);
+		clk_prepare_enable(port->aux_ck);
+	}
+
+	return 0;
+}
+
 static const struct dev_pm_ops mtk_pcie_pm_ops = {
+	SET_RUNTIME_PM_OPS(mtk_pcie_runtime_pm_suspend,
+			 mtk_pcie_runtime_pm_resume, NULL)
 	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_pcie_suspend_noirq,
 				      mtk_pcie_resume_noirq)
 };

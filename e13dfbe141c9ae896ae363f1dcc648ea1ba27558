@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa0100b_da9590b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-09-27T22:40:46Z",
+      "side": 1,
+      "message": "nit: line wrap is too long\nalso I think you mean to say \"this does *not* make a lot of sense, because threads share the same virtual memory space\" ...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "e13dfbe141c9ae896ae363f1dcc648ea1ba27558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

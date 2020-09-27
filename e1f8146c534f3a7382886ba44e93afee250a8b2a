@@ -16,6 +16,23 @@
       "revId": "e1f8146c534f3a7382886ba44e93afee250a8b2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8a8eec8_7e39693e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2020-09-27T08:29:14Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi\n\nThe commit Queue seems still have something wrong,could you please help to deal with it",
+      "revId": "e1f8146c534f3a7382886ba44e93afee250a8b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

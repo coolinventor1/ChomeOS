@@ -6,6 +6,7 @@
  * Ramalingam C <ramalingam.c@intel.com>
  */
 
+#include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/gfp.h>
@@ -23,6 +24,8 @@
 #include <drm/drm_mode_object.h>
 
 #include "drm_internal.h"
+
+#define NUM_R0_MATCH_TRIES	3
 
 static struct hdcp_srm {
 	u32 revoked_ksv_cnt;
@@ -523,3 +526,334 @@ bool drm_hdcp_atomic_check(struct drm_connector *connector,
 	return true;
 }
 EXPORT_SYMBOL(drm_hdcp_atomic_check);
+
+struct drm_hdcp_helper_data {
+	struct drm_connector *connector;
+	const struct drm_hdcp_helper_funcs *funcs;
+	struct mutex mutex;
+	u64 value;
+	struct delayed_work check_work;
+	struct work_struct prop_work;
+};
+
+static void drm_hdcp_update_value(struct drm_hdcp_helper_data *data,
+				  u64 value, bool update_property)
+{
+	WARN_ON(!mutex_is_locked(&data->mutex));
+
+	if (data->value == value)
+		return;
+
+	data->value = value;
+	if (update_property)
+		schedule_work(&data->prop_work);
+}
+
+
+static void drm_hdcp_helper_check_work(struct work_struct *work)
+{
+#if 0
+	struct intel_hdcp *hdcp = container_of(to_delayed_work(work),
+					       struct intel_hdcp,
+					       check_work);
+	struct intel_connector *connector = intel_hdcp_to_connector(hdcp);
+
+	if (!intel_hdcp2_check_link(connector))
+		schedule_delayed_work(&hdcp->check_work,
+				      DRM_HDCP2_CHECK_PERIOD_MS);
+	else if (!intel_hdcp_check_link(connector))
+		schedule_delayed_work(&hdcp->check_work,
+				      DRM_HDCP_CHECK_PERIOD_MS);
+#endif
+}
+
+static void drm_hdcp_helper_prop_work(struct work_struct *work)
+{
+#if 0
+	struct intel_hdcp *hdcp = container_of(work, struct intel_hdcp,
+					       prop_work);
+	struct intel_connector *connector = intel_hdcp_to_connector(hdcp);
+	struct drm_i915_private *dev_priv = to_i915(connector->base.dev);
+
+	drm_modeset_lock(&dev_priv->drm.mode_config.connection_mutex, NULL);
+	mutex_lock(&hdcp->mutex);
+
+	/*
+	 * This worker is only used to flip between ENABLED/DESIRED. Either of
+	 * those to UNDESIRED is handled by core. If value == UNDESIRED,
+	 * we're running just after hdcp has been disabled, so just exit
+	 */
+	if (hdcp->value != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+		drm_hdcp_update_content_protection(&connector->base,
+						   hdcp->value);
+
+	mutex_unlock(&hdcp->mutex);
+	drm_modeset_unlock(&dev_priv->drm.mode_config.connection_mutex);
+#endif
+}
+
+static
+bool drm_hdcp_is_ksv_valid(struct drm_hdcp_ksv *ksv)
+{
+	unsigned hweight = 0;
+
+	hweight = hweight32(ksv->words[0]);
+	hweight += hweight32(ksv->words[1]);
+
+	/* Valid Ksv has 20 0's and 20 1's */
+	return hweight == 20;
+}
+
+static
+int drm_hdcp_read_valid_bksv(struct drm_hdcp_helper_data *data,
+			     struct drm_hdcp_ksv *bksv)
+{
+	int ret, i, tries = 2;
+
+	/* HDCP spec states that we must retry the bksv if it is invalid */
+	for (i = 0; i < tries; i++) {
+		ret = data->funcs->hdcp1_read_bksv(data->connector, bksv->bytes);
+		if (ret)
+			return ret;
+		if (drm_hdcp_is_ksv_valid(bksv))
+			break;
+	}
+	if (i == tries) {
+		drm_dbg_kms(data->connector->dev, "Bksv is invalid %*ph\n",
+			    DRM_HDCP_KSV_LEN, bksv->bytes);
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+struct drm_hdcp_helper_data *drm_hdcp_helper_initialize(struct drm_connector *connector,
+							const struct drm_hdcp_helper_funcs *funcs)
+{
+	struct drm_hdcp_helper_data *out;
+
+	drm_err(connector->dev, "sphdcp: helper_init %s:%d\n", connector->name,
+		connector->base.id);
+
+	out = kzalloc(sizeof(*out), GFP_KERNEL);
+	if (!out)
+		return ERR_PTR(-ENOMEM);
+
+	out->connector = connector;
+	out->funcs = funcs;
+
+	mutex_init(&out->mutex);
+	out->value = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+
+	INIT_DELAYED_WORK(&out->check_work, drm_hdcp_helper_check_work);
+	INIT_WORK(&out->prop_work, drm_hdcp_helper_prop_work);
+
+	return out;
+}
+
+void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data)
+{
+	kfree(data);
+}
+
+static int
+drm_hdcp_helper_hdcp1_authenticate_downstream(struct drm_hdcp_helper_data *data)
+{
+	return 0;
+}
+
+static int drm_hdcp_helper_hdcp1_authenticate(struct drm_hdcp_helper_data *data)
+{
+	const struct drm_hdcp_helper_funcs *funcs = data->funcs;
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+	unsigned long r0_prime_timeout, tmp_jiffies;
+	struct drm_hdcp_ksv bksv;
+	bool repeater_present;
+	int ret, i;
+
+	ret = funcs->hdcp1_write_an_aksv(connector);
+	if (ret) {
+		drm_err(dev, "Failed to write An/Aksv values, %d\n", ret);
+		return ret;
+	}
+
+	/*
+	 * Timeout for R0' to become available. The spec says 100ms from Aksv,
+	 * but some monitors can take longer than this. We'll set the timeout at
+	 * 300ms just to be sure.
+	 */
+	r0_prime_timeout = jiffies + msecs_to_jiffies(300);
+
+	memset(&bksv, 0, sizeof(bksv));
+
+	ret = drm_hdcp_read_valid_bksv(data, &bksv);
+	if (ret < 0)
+		return ret;
+
+	if (drm_hdcp_check_ksvs_revoked(dev, bksv.bytes, 1)) {
+		drm_err(dev, "BKSV is revoked\n");
+		return -EPERM;
+	}
+
+	ret = funcs->hdcp1_store_bksv(connector, bksv.words);
+	if (ret) {
+		drm_err(dev, "Failed to store bksv, %d\n", ret);
+		return ret;
+	}
+
+	ret = funcs->hdcp1_repeater_present(connector, &repeater_present);
+	if (ret)
+		return ret;
+
+	ret = funcs->hdcp1_enable_encryption(connector);
+	if (ret)
+		return ret;
+
+	ret = funcs->hdcp1_wait_for_r0(connector);
+	if (ret)
+		return ret;
+
+	/*
+	 * Wait for R0' to become available.
+	 *
+	 * On DP, there's an R0_READY bit available but no such bit
+	 * exists on HDMI. Since the upper-bound is the same, we'll just do
+	 * the stupid thing instead of polling on one and not the other.
+	 */
+	tmp_jiffies = jiffies;
+	if (time_before(tmp_jiffies, r0_prime_timeout)) {
+		unsigned long us = jiffies_to_usecs(r0_prime_timeout - tmp_jiffies);
+		usleep_range(us, us + 1000);
+		drm_err(dev, "sphdcp: %ld is after %ld, sleep for %ld us\n",
+			tmp_jiffies, r0_prime_timeout, us);
+	} else {
+		drm_err(dev, "sphdcp: %ld is before %ld\n", tmp_jiffies, r0_prime_timeout);
+
+	}
+
+	/*
+	 * DP HDCP Spec mandates the two more reattempt to read R0, incase
+	 * of R0 mismatch.
+	 */
+	for (i = 0; i < NUM_R0_MATCH_TRIES; i++) {
+		union {
+			u32 word;
+			u8 bytes[DRM_HDCP_RI_LEN];
+		} r0_prime = { .word = 0 };
+
+		ret = funcs->hdcp1_read_ri_prime(connector, r0_prime.bytes);
+		if (ret)
+			return ret;
+
+		ret = funcs->hdcp1_match_ri(connector, r0_prime.word);
+		if (!ret)
+			break;
+	}
+	if (ret) {
+		drm_err(dev, "Failed to match R0/R0', aborting HDCP %d\n", ret);
+		return ret;
+	}
+
+	if (repeater_present)
+		return drm_hdcp_helper_hdcp1_authenticate_downstream(data);
+
+	drm_dbg_kms(dev, "HDCP is enabled (no repeater present)\n");
+	return 0;
+}
+
+static int drm_hdcp_helper_hdcp1_disable(struct drm_hdcp_helper_data *data)
+{
+	return 0;
+}
+
+static int drm_hdcp_helper_hdcp1_enable(struct drm_hdcp_helper_data *data)
+{
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+	int i, ret, tries = 3;
+
+	drm_dbg_kms(dev, "[%s:%d] HDCP is being enabled...\n", connector->name,
+		    connector->base.id);
+
+	/* Incase of authentication failures, HDCP spec expects reauth. */
+	for (i = 0; i < tries; i++) {
+		ret = drm_hdcp_helper_hdcp1_authenticate(data);
+		if (!ret)
+			return 0;
+
+		drm_dbg_kms(dev, "HDCP Auth failure (%d)\n", ret);
+
+		/* Ensuring HDCP encryption and signalling are stopped. */
+		drm_hdcp_helper_hdcp1_disable(data);
+	}
+
+	drm_err(dev, "HDCP authentication failed (%d tries/%d)\n", tries, ret);
+	return ret;
+}
+
+int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
+				unsigned int content_type)
+{
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+	unsigned long check_link_interval;
+	bool capable;
+	int ret;
+
+	drm_err(connector->dev, "sphdcp: ENABLE %s:%d\n", connector->name,
+		connector->base.id);
+
+	mutex_lock(&data->mutex);
+	drm_WARN_ON(dev, data->value == DRM_MODE_CONTENT_PROTECTION_ENABLED);
+
+	if (!data->funcs->are_keys_valid(connector)) {
+		ret = data->funcs->load_keys(connector);
+		if (ret) {
+			drm_err(dev, "Failed to load HDCP keys %d\n", ret);
+			goto out;
+		}
+	}
+
+	/*
+	 * Considering that HDCP2.2 is more secure than HDCP1.4, If the setup
+	 * is capable of HDCP2.2, it is preferred to use HDCP2.2.
+	 */
+	ret = data->funcs->hdcp2_capable(connector, &capable);
+	if (ret) {
+		drm_err(dev, "HDCP 2.x capability check failed %d\n", ret);
+		goto out;
+	}
+	if (capable) {
+		ret = data->funcs->hdcp2_enable(connector);
+		if (!ret) {
+			check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
+			goto out;
+		}
+	}
+
+	/*
+	 * When HDCP2.2 fails and Content Type is not Type1, HDCP1.4 will
+	 * be attempted.
+	 */
+	ret = data->funcs->hdcp1_capable(connector, &capable);
+	if (ret) {
+		drm_err(dev, "HDCP 1.x capability check failed %d\n", ret);
+		goto out;
+	}
+	if (capable && content_type != DRM_MODE_HDCP_CONTENT_TYPE1) {
+		ret = drm_hdcp_helper_hdcp1_enable(data);
+		if (!ret)
+			check_link_interval = DRM_HDCP_CHECK_PERIOD_MS;
+	}
+
+out:
+	if (!ret) {
+		schedule_delayed_work(&data->check_work, check_link_interval);
+		drm_hdcp_update_value(data, DRM_MODE_CONTENT_PROTECTION_ENABLED,
+				      true);
+	}
+
+	mutex_unlock(&data->mutex);
+	return ret;
+}

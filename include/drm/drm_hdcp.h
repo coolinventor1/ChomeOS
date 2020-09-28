@@ -292,6 +292,13 @@ struct drm_atomic_state;
 struct drm_device;
 struct drm_connector;
 
+struct drm_hdcp_ksv {
+	union {
+		u32 words[2];
+		u8 bytes[DRM_HDCP_KSV_LEN];
+	};
+};
+
 bool drm_hdcp_check_ksvs_revoked(struct drm_device *dev,
 				 u8 *ksvs, u32 ksv_count);
 int drm_connector_attach_content_protection_property(
@@ -304,5 +311,119 @@ bool drm_hdcp_atomic_check(struct drm_connector *connector,
 /* Content Type classification for HDCP2.2 vs others */
 #define DRM_MODE_HDCP_CONTENT_TYPE0		0
 #define DRM_MODE_HDCP_CONTENT_TYPE1		1
+
+/**
+ * struct drm_hdcp_helper_funcs - A vtable of function hooks for the hdcp helper
+ *
+ * These hooks are used by the hdcp helper to call into the driver/connector
+ * code to read/write to hw.
+ */
+struct drm_hdcp_helper_funcs {
+	/**
+	 * @are_keys_valid - Checks if the HDCP transmitter keys are valid
+	 *
+	 * Returns: true if the display controller has valid keys loaded
+	 */
+	bool (*are_keys_valid)(struct drm_connector *connector);
+
+	/**
+	 * @load_keys - Instructs the driver to load its HDCP transmitter keys
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*load_keys)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp2_capable - Checks if both source and sink support HDCP 2.x
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp2_capable)(struct drm_connector *connector, bool *capable);
+
+	/**
+	 * @hdcp2_enable - Enables HDCP 2.x on the specified connector
+	 *
+	 * Since we don't have multiple examples of HDCP 2.x enablement, we
+	 * provide the bare minimum support for HDCP 2.x help. Once we have
+	 * more examples, perhaps we can be more helpful.
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp2_enable)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp1_capable - Checks if both source and sink support HDCP 1.x
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_capable)(struct drm_connector *connector, bool *capable);
+
+	/**
+	 * @hdcp1_write_an_aksv - Writes transmitter's An & Aksv to the receiver
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_write_an_aksv)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp1_read_bksv - Read the receiver's ksv from ddc/aux
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_read_bksv)(struct drm_connector *connector, u8 *ksv);
+
+	/**
+	 * @hdcp1_store_bksv - Stores the receiver's ksv in the transmitter
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_store_bksv)(struct drm_connector *connector, u32 *ksv);
+
+	/**
+	 * @hdcp1_repeater_present - Determine if the receiver is a repeater
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_repeater_present)(struct drm_connector *connector,
+				      bool *repeater_present);
+
+	/**
+	 * @hdcp1_enable_encryption - Enables encryption of the outgoing signal
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_enable_encryption)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp1_wait_for_r0 - Wait for transmitter to calculate R0
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_wait_for_r0)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp1_read_ri_prime - Reads Ri from the receiver
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_read_ri_prime)(struct drm_connector *connector, u8 *ri);
+
+	/**
+	 * @hdcp1_match_ri - Matches the given Ri from the receiver with Ri in
+	 * the transmitter
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_match_ri)(struct drm_connector *connector, u32 ri_prime);
+};
+
+struct drm_hdcp_helper_data;
+
+struct drm_hdcp_helper_data *drm_hdcp_helper_initialize(struct drm_connector *connector,
+							const struct drm_hdcp_helper_funcs *funcs);
+void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data);
+
+int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
+				unsigned int content_type);
 
 #endif

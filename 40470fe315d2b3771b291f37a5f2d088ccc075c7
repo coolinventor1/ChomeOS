@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd426b0c_b143cd5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-28T07:47:53Z",
+      "side": 1,
+      "message": "Pick CL:2434848 (WIP: drm/mediatek: Add pm runtime support for color)",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

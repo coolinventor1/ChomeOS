@@ -16,6 +16,24 @@
       "revId": "704c1e2699287af79c16839209cdc4eefbb2e77e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7546fe3e_ac6c410c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442119
+      },
+      "writtenOn": "2020-09-28T01:27:50Z",
+      "side": 1,
+      "message": "Hi Raul:\nI can\u0027t verify, only if Code-Review +2.",
+      "parentUuid": "b0536ff1_ed042dfd",
+      "revId": "704c1e2699287af79c16839209cdc4eefbb2e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

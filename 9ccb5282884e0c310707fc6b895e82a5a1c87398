@@ -34,6 +34,24 @@
       "revId": "9ccb5282884e0c310707fc6b895e82a5a1c87398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3966017_465c41d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-28T15:45:13Z",
+      "side": 1,
+      "message": "Ah yes, I saw that commit. That means this merge no longer applies. I submitted an updated version, where the merge resolution is \"pick code from chromeos-5.4\".",
+      "parentUuid": "a0b7a39f_559b767d",
+      "revId": "9ccb5282884e0c310707fc6b895e82a5a1c87398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

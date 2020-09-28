@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6562bf0_0f748ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-09-28T15:22:21Z",
+      "side": 1,
+      "message": "Sign off is there 2 times. Please remove one.",
+      "revId": "17f89b1686fbd2c9f984c2d2cbde4e35469a28a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

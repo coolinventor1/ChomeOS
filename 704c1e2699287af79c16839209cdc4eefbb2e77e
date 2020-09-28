@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "108e32d0_3f843526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-28T21:51:04Z",
+      "side": 1,
+      "message": "Oh, you need a CHROMIUM:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "704c1e2699287af79c16839209cdc4eefbb2e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0536ff1_ed042dfd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

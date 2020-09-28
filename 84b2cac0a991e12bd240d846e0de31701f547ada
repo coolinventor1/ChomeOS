@@ -16,6 +16,24 @@
       "revId": "84b2cac0a991e12bd240d846e0de31701f547ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "432f6080_168129c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-09-28T17:33:54Z",
+      "side": 1,
+      "message": "Done, how careless I am.",
+      "parentUuid": "027f293f_74306e85",
+      "revId": "84b2cac0a991e12bd240d846e0de31701f547ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,23 @@
       "revId": "9965cdf9ff1fb1e406dff5b563011f108bdf7655",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a6b952_74f04bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-09-28T18:13:47Z",
+      "side": 1,
+      "message": "I still see the reset described in b/160901904 due to which this patch was reverted. This is reproducible on both a WiFi unit and a LTE unit with WiFi-only firmware. My tree was synced today (76c3871eccc4 (\"FROMLIST: xhci: Tune interrupt blocking for isochronous transfers\")), so it should have all patches that supposedly fixed the underlying problem.",
+      "revId": "9965cdf9ff1fb1e406dff5b563011f108bdf7655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

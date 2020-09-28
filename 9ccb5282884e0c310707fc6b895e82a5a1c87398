@@ -16,6 +16,24 @@
       "revId": "9ccb5282884e0c310707fc6b895e82a5a1c87398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b7a39f_559b767d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-28T15:35:35Z",
+      "side": 1,
+      "message": "\u003e evgreen@ for context resolution in drivers/immu/Kconfig:\n\u003e     Context conflict between\n\u003e         168b12adbffd2 (\"UPSTREAM: iommu/amd: Convert AMD iommu driver to the dma-iommu api\")\n\u003e     and\n\u003e         071f42defada1 (\"iommu/amd: Use cmpxchg_double() when updating 128-bit IRTE\")\n\nEvan: I\u0027ll let you double-check this one.  ;-)\n\n\n\u003e mka@ for conflict resolution in net/qrtr/qrtr.c:\n\u003e     Conflict between\n\u003e         401c9646c1a53 (\"UPSTREAM: net: qrtr: Implement outgoing flow control\")\n\u003e     and\n\u003e         0d5a7af160bd2 (\"net: qrtr: check skb_put_padto() return value\")\n\u003e     Align with upstream code.\n\u003e \n\u003e dianders@ Cc: for both.\n\nWe actually just landed the upstream commit that the patches robot found.  See CL:2429848.  Since we had extra patches the upstream commit applied cleanly even if the backport from the stable tree didn\u0027t.  ;-)  Resolution looks sane in that m/master and the head of this merge have no differences in \"net/qrtr/qrtr.c\", which is what you\u0027d expect if we already have the patch.",
+      "parentUuid": "27d40656_4ee9c888",
+      "revId": "9ccb5282884e0c310707fc6b895e82a5a1c87398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

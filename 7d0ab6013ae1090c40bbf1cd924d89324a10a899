@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f51c8f7_1975bc79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-28T20:18:44Z",
+      "side": 1,
+      "message": "What a pain. Why isn\u0027t this series handled as merge ?",
+      "revId": "7d0ab6013ae1090c40bbf1cd924d89324a10a899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

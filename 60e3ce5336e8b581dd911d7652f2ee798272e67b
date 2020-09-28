@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd729d5b_f1c82d5b",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-09-28T22:28:35Z",
+      "side": 0,
+      "message": "Hi Abhishek, to confirm, this is the flow that causes the issue, correct? We can\u0027t put any data into the scan response of a non-scannable adv?\n\nBut this behavior is ok if we aren\u0027t using extended advertising?",
+      "range": {
+        "startLine": 1615,
+        "startChar": 3,
+        "endLine": 1615,
+        "endChar": 53
+      },
+      "revId": "60e3ce5336e8b581dd911d7652f2ee798272e67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

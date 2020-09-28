@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c59ad0f_13137b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-28T17:48:49Z",
+      "side": 1,
+      "message": "Looks good to me, but I\u0027ll leave it to Matthias to +2 since this was the change that was causing suspend issues earlier.",
+      "revId": "9965cdf9ff1fb1e406dff5b563011f108bdf7655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

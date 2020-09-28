@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e8d964d_1f40937f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-28T17:38:52Z",
+      "side": 1,
+      "message": "drivers/iommu/Kconfig looks good. They are basically independent changes, but on adjacent lines. Thanks Guenter for pointing towards the commits that caused the conflicts. Luxury mode :)",
+      "revId": "132fd268de76efe66f0c4e503578af49577e6f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

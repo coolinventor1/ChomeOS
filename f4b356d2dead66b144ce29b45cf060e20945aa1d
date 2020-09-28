@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb2c1af0_76e4b5bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 182
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-28T07:31:21Z",
+      "side": 1,
+      "message": "Pick CL:2425552 (WIP: drm/mediatek: adjust main display path), CL:2416624 (dt-binding: gce: add gce header file for mt8192), CL:2430871 (WIP: mailbox: mediatek: add thread_nr into cmdq private data), CL:2417796 (WIP: mailbox: mediatek: add controy_by_sw private data), CL:2430872 (WIP: mailbox: mediatek: add addr_shift_bit private data), CL:2428501 (WIP: mailbox: cmdq: add mt8192 support), CL:2417795 (WIP: arm64: dts: mt8192: add gce node), CL:2426126 (WIP: arm64: dts: mt8192: add gce info for display)",
+      "revId": "f4b356d2dead66b144ce29b45cf060e20945aa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

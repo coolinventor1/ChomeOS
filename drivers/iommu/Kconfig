@@ -138,8 +138,12 @@ config AMD_IOMMU
 	select PCI_PASID
 	select IOMMU_API
 	select IOMMU_IOVA
+<<<<<<< HEAD   (76c387 FROMLIST: xhci: Tune interrupt blocking for isochronous tran)
 	select IOMMU_DMA
 	depends on X86_64 && PCI && ACPI
+=======
+	depends on X86_64 && PCI && ACPI && HAVE_CMPXCHG_DOUBLE
+>>>>>>> BRANCH (5d087e Linux 5.4.68)
 	---help---
 	  With this option you can enable support for AMD IOMMU hardware in
 	  your system. An IOMMU is a hardware component which provides

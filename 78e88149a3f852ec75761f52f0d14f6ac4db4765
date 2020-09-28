@@ -46,6 +46,30 @@
       "revId": "78e88149a3f852ec75761f52f0d14f6ac4db4765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e283227e_f60a1ef9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-28T22:17:37Z",
+      "side": 1,
+      "message": "I\u0027d get rid of it.  It\u0027s possible this might let us default to having this regulator on if we don\u0027t bother loading the hub driver or if we want to load the hub driver as a module, but:\n* In general we don\u0027t try to do that for other supplies (though we could if there was a good reason).\n* The regulator framework is a bit persnickety with this attribute and there have been some weird bugs in the past.  Unless I have a really good reason, I just always pair it with regulator-always-on.\n* If we forget to include the hub driver module, this would make it harder to notice that it\u0027s missing.",
+      "parentUuid": "7ac232e5_1d1b50d8",
+      "range": {
+        "startLine": 545,
+        "startChar": 3,
+        "endLine": 545,
+        "endChar": 21
+      },
+      "revId": "78e88149a3f852ec75761f52f0d14f6ac4db4765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

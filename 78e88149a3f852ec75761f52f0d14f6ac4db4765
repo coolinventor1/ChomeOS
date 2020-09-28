@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5e7f39b_763b2067",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-28T21:21:12Z",
+      "side": 1,
+      "message": "I\u0027d probably just get rid of this too?",
+      "range": {
+        "startLine": 545,
+        "startChar": 3,
+        "endLine": 545,
+        "endChar": 21
+      },
+      "revId": "78e88149a3f852ec75761f52f0d14f6ac4db4765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

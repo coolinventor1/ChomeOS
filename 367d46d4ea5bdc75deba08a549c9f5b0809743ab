@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9091f497_d30218ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-28T22:19:19Z",
+      "side": 1,
+      "message": "As long as we have a bug tracking landing this upstream and we make sure we follow-up and get it resolved, I\u0027m fine w/ this in the current state.  I\u0027m pretty sure it won\u0027t land exactly as-is upstream, but it looks like there\u0027s at least some pretty reasonable momentum and no objections to the general idea.",
+      "revId": "367d46d4ea5bdc75deba08a549c9f5b0809743ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

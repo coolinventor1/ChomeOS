@@ -22,6 +22,30 @@
       "revId": "60e3ce5336e8b581dd911d7652f2ee798272e67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f94f9e_4e7ba877",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-09-28T23:20:52Z",
+      "side": 0,
+      "message": "I took a look at the code as well as the spec. It is ok to leave this as-is but it also makes sense to zero this out.\n\n  if (!connectable)\n   if (get_adv_instance_scan_rsp_len \u003d\u003d 0)\n     cp.type \u003d LE_ADV_NONCONN_IND \n   else\n     LE_ADV_SCAN_IND",
+      "parentUuid": "bd729d5b_f1c82d5b",
+      "range": {
+        "startLine": 1615,
+        "startChar": 3,
+        "endLine": 1615,
+        "endChar": 53
+      },
+      "revId": "60e3ce5336e8b581dd911d7652f2ee798272e67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

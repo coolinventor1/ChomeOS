@@ -1556,23 +1556,20 @@ static u8 append_appearance(struct hci_dev *hdev, u8 *ptr, u8 ad_len)
 	return eir_append_le16(ptr, ad_len, EIR_APPEARANCE, hdev->appearance);
 }
 
-static u8 create_default_scan_rsp_data(struct hci_dev *hdev, u8 *ptr)
-{
-	u8 scan_rsp_len = 0;
-
-	if (hdev->appearance) {
-		scan_rsp_len = append_appearance(hdev, ptr, scan_rsp_len);
-	}
-
-	return append_local_name(hdev, ptr, scan_rsp_len);
-}
-
 static u8 create_instance_scan_rsp_data(struct hci_dev *hdev, u8 instance,
 					u8 *ptr)
 {
 	struct adv_info *adv_instance;
 	u32 instance_flags;
 	u8 scan_rsp_len = 0;
+
+	/* If there is no scan response data, the instance won't be scannable
+	 * so we shouldn't set any scan response data at all. Setting scan
+	 * response data for non-scannable instances will cause Invalid Params
+	 * error when using extended advertising commands.
+	 */
+	if (!get_adv_instance_scan_rsp_len(hdev, instance))
+		return 0;
 
 	adv_instance = hci_find_adv_instance(hdev, instance);
 	if (!adv_instance)
@@ -1607,12 +1604,7 @@ void __hci_req_update_scan_rsp_data(struct hci_request *req, u8 instance)
 		struct hci_cp_le_set_ext_scan_rsp_data cp;
 
 		memset(&cp, 0, sizeof(cp));
-
-		if (instance)
-			len = create_instance_scan_rsp_data(hdev, instance,
-							    cp.data);
-		else
-			len = create_default_scan_rsp_data(hdev, cp.data);
+		len = create_instance_scan_rsp_data(hdev, instance, cp.data);
 
 		if (hdev->scan_rsp_data_len == len &&
 		    !memcmp(cp.data, hdev->scan_rsp_data, len))
@@ -1632,15 +1624,7 @@ void __hci_req_update_scan_rsp_data(struct hci_request *req, u8 instance)
 		struct hci_cp_le_set_scan_rsp_data cp;
 
 		memset(&cp, 0, sizeof(cp));
-
-		/* Extended scan response data doesn't allow a response to be
-		 * set if the instance isn't scannable.
-		 */
-		if (get_adv_instance_scan_rsp_len(hdev, instance))
-			len = create_instance_scan_rsp_data(hdev, instance,
-							    cp.data);
-		else
-			len = 0;
+		len = create_instance_scan_rsp_data(hdev, instance, cp.data);
 
 		if (hdev->scan_rsp_data_len == len &&
 		    !memcmp(cp.data, hdev->scan_rsp_data, len))

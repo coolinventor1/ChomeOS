@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c0af105_99988e3b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-29T10:01:10Z",
+      "side": 1,
+      "message": "chromeos-kernel-4_19-4.19.147-r1617: \u001b[1m/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.147-r1617/work/chromeos-kernel-4_19-4.19.147/drivers/media/platform/mtk-mdp/mtk_mdp_core.c:61:2: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1muse of undeclared identifier \u0027err\u0027\u001b[0m\n chromeos-kernel-4_19-4.19.147-r1617:         err \u003d mtk_mdp_comp_clock_on(\u0026mdp-\u003ecomp_self);\n chromeos-kernel-4_19-4.19.147-r1617: \u001b[0;1;32m        ^\n chromeos-kernel-4_19-4.19.147-r1617: \u001b[0m1 error generated.\n chromeos-kernel-4_19-4.19.147-r1617: make[5]: *** [/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.147-r1617/work/chromeos-kernel-4_19-4.19.147/scripts/Makefile.build:302: drivers/media/platform/mtk-mdp/mtk_mdp_core.o] Error 1",
+      "revId": "aeb35fca548f88447386dccb79a38aaf560aaa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

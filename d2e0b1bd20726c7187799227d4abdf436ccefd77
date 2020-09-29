@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db13aae8_6bdf6629",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-29T11:47:04Z",
+      "side": 1,
+      "message": "v2 may skip this suspend for mt8183 whose m4u don\u0027t has pm-domain.\n(if a device dtsi node don\u0027t has pm_domain, the dev-\u003epower.runtime_status *default* is RPM_SUSPENDED.)\n\nThus I add this \"dev-\u003epm_domain\" for mt8192.",
+      "range": {
+        "startLine": 965,
+        "startChar": 5,
+        "endLine": 965,
+        "endChar": 19
+      },
+      "revId": "d2e0b1bd20726c7187799227d4abdf436ccefd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

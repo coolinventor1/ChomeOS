@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad1ceb4_e91d2432",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 3535,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-29T02:08:29Z",
+      "side": 1,
+      "message": "err, the original code doesn\u0027t have this, drop it here too?",
+      "range": {
+        "startLine": 3534,
+        "startChar": 0,
+        "endLine": 3535,
+        "endChar": 32
+      },
+      "revId": "587bc2427a442c0b1ff5ceb2aec0f421b357b088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

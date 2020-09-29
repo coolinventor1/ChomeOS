@@ -33,6 +33,23 @@
       "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92d41386_d7951fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-29T02:33:14Z",
+      "side": 1,
+      "message": "CK: please note that a bunch of patches from the Asurada codec ToT have been merged, so make sure to rebase on the latest version to avoid applying the same patches twice: crrev.com/c/2282451.",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

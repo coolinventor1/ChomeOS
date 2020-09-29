@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21f0a92d_603e462c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-29T02:36:51Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nI\u0027d like to send a new version for fix this issue ,the suspend issue and binding issue.\n\nI noticed that \"drivers/memory\" has a new maintainer.\n\nthus, I\u0027d like to split my patchset into 2 patchset, one is iommu patchset and the other is smi patchset. Is this OK? If it is ok, both should be v3?",
+      "revId": "d5af13ff219cfee1240d604a2a9e3ed6b0ef72b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

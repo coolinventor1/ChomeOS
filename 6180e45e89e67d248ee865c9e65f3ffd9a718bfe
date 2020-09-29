@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d4a29022_fd7412d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345866
+      },
+      "writtenOn": "2020-09-29T16:07:31Z",
+      "side": 1,
+      "message": "change merged into 5.4-manatee kernel branch.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2250717",
+      "revId": "6180e45e89e67d248ee865c9e65f3ffd9a718bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02ab55a1_512be675",
         "filename": "virt/lib/platirqforward.c",
         "patchSetId": 9

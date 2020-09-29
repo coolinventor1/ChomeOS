@@ -816,8 +816,8 @@
 			clocks = <&infracfg CLK_INFRA_THERM>;
 			clock-names = "lvts_clk";
 
-			resets = <&infracfg_rst 0>,
-				 <&infracfg_rst 1>;
+			resets = <&infracfg_rst 1>,
+				 <&infracfg_rst 2>;
 
 			nvmem-cells = <&lvts_e_data1>;
 			nvmem-cell-names = "e_data1";

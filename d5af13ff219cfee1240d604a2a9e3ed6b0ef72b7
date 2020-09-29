@@ -16,6 +16,24 @@
       "revId": "d5af13ff219cfee1240d604a2a9e3ed6b0ef72b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7b06886_247ff8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-29T03:08:33Z",
+      "side": 1,
+      "message": "huh, I think you could still keep the patches in the same v3 series (it\u0027s ok to split in 2 patches if you think that\u0027s clearer), and let the maintainers figure out how to apply the patches.",
+      "parentUuid": "21f0a92d_603e462c",
+      "revId": "d5af13ff219cfee1240d604a2a9e3ed6b0ef72b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

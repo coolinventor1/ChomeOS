@@ -16,6 +16,24 @@
       "revId": "2369fca731c2a4360861c63f301badde51b8e756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7919d118_90436904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-29T16:01:35Z",
+      "side": 1,
+      "message": "Sure, Curtis!",
+      "parentUuid": "b8f76815_d9fcb2be",
+      "revId": "2369fca731c2a4360861c63f301badde51b8e756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed98d8d_c12ec7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-29T20:23:41Z",
+      "side": 1,
+      "message": "I double-checked the patch by reapplying to top-of-tree and testing locally, and things are working correctly. Going ahead with submit; b/163412221 tracks the ultimate revert of this change.",
+      "revId": "5e88f559cb2ba57712315c3929e529c2d43af9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

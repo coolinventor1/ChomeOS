@@ -16,6 +16,24 @@
       "revId": "367d46d4ea5bdc75deba08a549c9f5b0809743ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2228889_18f6f406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-09-29T00:54:03Z",
+      "side": 1,
+      "message": "Thanks, I\u0027m still holding back due to an issue with usb_wakeup_enabled_descendants() that I discovered last minute. It might not affect us, at least I hadn\u0027t seen in earlier tests, without forcing a bind/unbind of the drivers. Obviously this needs to be fixed for upstream, but might be good enough for us now if it is confirmed that it doesn\u0027t affect us.",
+      "parentUuid": "9091f497_d30218ee",
+      "revId": "367d46d4ea5bdc75deba08a549c9f5b0809743ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

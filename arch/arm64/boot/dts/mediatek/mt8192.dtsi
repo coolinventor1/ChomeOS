@@ -1913,18 +1913,15 @@
 			compatible = "mediatek,mt8192-vcodec-lat";
 			reg = <0 0x16010000 0 0x800>;		/* VDEC_MISC */
 			interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>;
-			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_UFO_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PP_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_TILE_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_VLD_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_VLD2_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT>;
-			mediatek,larbs = <&larb4>;
+			iommus = <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT>,
+				<&iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT>;
+			mediatek,larbs = <&larb5>;
 			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
 			clocks = <&topckgen CLK_TOP_VDEC_SEL>,
 				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
@@ -1941,15 +1938,18 @@
 			compatible = "mediatek,mt8192-vcodec-core";
 			reg = <0 0x16025000 0 0x1000>;		/* VDEC_CORE_MISC */
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
-			iommus = <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT>;
-			mediatek,larbs = <&larb5>;
+			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_UFO_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PP_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_TILE_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_VLD_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_VLD2_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT>,
+				<&iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT>;
+			mediatek,larbs = <&larb4>;
 			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
 			clocks = <&topckgen CLK_TOP_VDEC_SEL>,
 				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,

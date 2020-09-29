@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f84ef04_86baac86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 184
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-29T07:24:04Z",
+      "side": 1,
+      "message": "Update CL:2404299 (CHROMIUM: arm64: dts: mt8192: asurada: add audio-related nodes)",
+      "revId": "a5360a730ec443566a6867bc0bfd4a15675a5bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

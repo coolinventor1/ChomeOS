@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992f9a9e_e6d7c6e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-30T17:33:55Z",
+      "side": 1,
+      "message": "The code for CL:2426987 is exactly the same, so only the commit message is changing.",
+      "revId": "8578930aef8f9d7d2dba01028ae5f73ff5e51abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

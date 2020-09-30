@@ -16,6 +16,23 @@
       "revId": "d485c302568f30f66c21ead63dd7ab522e6a1841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "761b9e7e_3de1f524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-30T16:46:43Z",
+      "side": 1,
+      "message": "Giving this a day or so to sit as Intel is testing it internally.",
+      "revId": "d485c302568f30f66c21ead63dd7ab522e6a1841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

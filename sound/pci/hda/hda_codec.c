@@ -892,6 +892,10 @@ int snd_hda_codec_new(struct hda_bus *bus, struct snd_card *card,
 
 	if (codecp)
 		*codecp = codec;
+
+	/* PM runtime needs to be enabled later after binding codec */
+	pm_runtime_forbid(&codec->core.dev);
+
 	return 0;
 
  error:

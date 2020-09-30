@@ -139,6 +139,60 @@
       "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b71e22f4_eb0922a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T06:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a166cd1f_8b5bd5c3",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b25c8a68_45c54587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T06:02:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "12c68acd_8cac8019",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e9136a5_4cb70e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T06:02:18Z",
+      "side": 1,
+      "message": "@Alexandre: I just drop snapshot of codec ToT in Asurada ToT, could you rebase codec ToT onto asurada ToT, and then I create new snapshot into Asurada ToT.",
+      "parentUuid": "92d41386_d7951fcc",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

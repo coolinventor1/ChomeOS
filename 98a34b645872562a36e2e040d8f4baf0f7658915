@@ -16,6 +16,24 @@
       "revId": "98a34b645872562a36e2e040d8f4baf0f7658915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebeb38e7_a85af494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-09-30T19:54:23Z",
+      "side": 1,
+      "message": "We check for specific i2c address.\nConditional compilation in kernel should be done by CONFIG_ which is a bit an overkill for workaround we should get rid of it soon.",
+      "parentUuid": "20089962_f36c87fd",
+      "revId": "98a34b645872562a36e2e040d8f4baf0f7658915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

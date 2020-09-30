@@ -577,47 +577,12 @@ static void rtw_pci_stop(struct rtw_dev *rtwdev)
 
 static void rtw_pci_deep_ps_enter(struct rtw_dev *rtwdev)
 {
-	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
-	struct rtw_pci_tx_ring *tx_ring;
-	bool tx_empty = true;
-	u8 queue;
-
-	lockdep_assert_held(&rtwpci->irq_lock);
-
-	/* Deep PS state is not allowed to TX-DMA */
-	for (queue = 0; queue < RTK_MAX_TX_QUEUE_NUM; queue++) {
-		/* BCN queue is rsvd page, does not have DMA interrupt
-		 * H2C queue is managed by firmware
-		 */
-		if (queue == RTW_TX_QUEUE_BCN ||
-		    queue == RTW_TX_QUEUE_H2C)
-			continue;
-
-		tx_ring = &rtwpci->tx_rings[queue];
-
-		/* check if there is any skb DMAing */
-		if (skb_queue_len(&tx_ring->queue)) {
-			tx_empty = false;
-			break;
-		}
-	}
-
-	if (!tx_empty) {
-		rtw_dbg(rtwdev, RTW_DBG_PS,
-			"TX path not empty, cannot enter deep power save state\n");
-		return;
-	}
-
 	set_bit(RTW_FLAG_LEISURE_PS_DEEP, rtwdev->flags);
 	rtw_power_mode_change(rtwdev, true);
 }
 
 static void rtw_pci_deep_ps_leave(struct rtw_dev *rtwdev)
 {
-	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
-
-	lockdep_assert_held(&rtwpci->irq_lock);
-
 	if (test_and_clear_bit(RTW_FLAG_LEISURE_PS_DEEP, rtwdev->flags))
 		rtw_power_mode_change(rtwdev, false);
 }
@@ -711,7 +676,6 @@ static void rtw_pci_tx_kick_off_queue(struct rtw_dev *rtwdev, u8 queue)
 	bd_idx = rtw_pci_tx_queue_idx_addr[queue];
 
 	spin_lock_bh(&rtwpci->irq_lock);
-	rtw_pci_deep_ps_leave(rtwdev);
 	rtw_write16(rtwdev, bd_idx, ring->r.wp & TRX_BD_IDX_MASK);
 	spin_unlock_bh(&rtwpci->irq_lock);
 }

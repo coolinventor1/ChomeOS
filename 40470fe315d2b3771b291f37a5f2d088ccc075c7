@@ -103,6 +103,24 @@
       "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca418b59_fd1cd50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T04:11:12Z",
+      "side": 1,
+      "message": "But these two patches merged, should I also rebase that upstream patches?\n\nCHROMIUM: MALI: Mali core changes for platform\n(Merged)\nCHROMIUM: MALI: Add platform depenedent files\n(Merged)",
+      "parentUuid": "532651a6_4ea3ce5a",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

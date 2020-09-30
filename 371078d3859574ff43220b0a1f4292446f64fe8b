@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b953181_8e8f1ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-30T12:07:39Z",
+      "side": 1,
+      "message": "With this series I can see the APU being probed and instantiated, but it (of course) fails to load its \"firmware\".\n\n```\n[    0.697564] iommu: Adding device 19280000.apu to group 0\n[    0.697572] mtk_apu-rproc 19280000.apu: Linked as a consumer to 1a002000.larb\n[    0.697717] mtk_apu-rproc 19280000.apu: assigned reserved memory node apu_mem_region\n[    0.697744] remoteproc remoteproc0: 19280000.apu is available\n[    0.697830] remoteproc remoteproc0: Direct firmware load for rproc-19280000.apu-fw failed with error -2\n[    0.697837] remoteproc remoteproc0: powering up 19280000.apu\n[    0.697853] remoteproc remoteproc0: Direct firmware load for rproc-19280000.apu-fw failed with error -2\n[    0.697858] remoteproc remoteproc0: request_firmware failed: -2\n```",
+      "revId": "371078d3859574ff43220b0a1f4292446f64fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

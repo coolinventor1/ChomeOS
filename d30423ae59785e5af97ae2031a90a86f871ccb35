@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d27e2bb_00bde05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 187
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T06:43:05Z",
+      "side": 1,
+      "message": "Update CL:2371784 (FROMLIST: dt-binding: mediatek: watchdog: fix the description of compatible), CL:2371782 (FROMLIST: dt-binding: mediatek: mt8192: update mtk-wdt document), CL:2371785 (FROMLIST: dt-binding: mt8192: add toprgu reset-controller head file), CL:2371783 (FROMLIST: watchdog: mt8192: add wdt support) to FROMLIST v5.",
+      "revId": "d30423ae59785e5af97ae2031a90a86f871ccb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

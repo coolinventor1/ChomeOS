@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efb7f092_4d9b18b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 185
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T02:34:55Z",
+      "side": 1,
+      "message": "Drop CL:2407744 (HACK: clk: mediatek: Make infra_scpsys critical) and update CL:2407940 (HACK: clk: mediatek: Make infra_mcupm critical)",
+      "revId": "6f1ffb849f26d803050ab248d5327149ef3ec49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

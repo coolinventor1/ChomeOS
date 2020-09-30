@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db4e6ccb_7fa8cc93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 186
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T05:58:39Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master and drop CL:2286184 (DO-NOT-SUBMIT: Snapshot of Asurada codec ToT), CL:2387985 (FROMLIST: rpmsg: Avoid double-free in mtk_rpmsg_register_device), pick CL:2438555 (Revert \"drm/mediatek: Add exception handing in mtk_drm_probe() if component init fail\")",
+      "revId": "dca6626eac142423b607af01646e6ad2a1a984b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

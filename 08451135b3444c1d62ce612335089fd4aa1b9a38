@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9fe6ff_6e7840e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-30T14:38:46Z",
+      "side": 1,
+      "message": "Alright, now that all the \"needed for PM functionality\" patches are in, can we have this series rebased? I can then create the merge commit.",
+      "revId": "08451135b3444c1d62ce612335089fd4aa1b9a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

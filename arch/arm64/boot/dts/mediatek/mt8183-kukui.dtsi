@@ -120,6 +120,12 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+
+		apu_mem_reserved: apu_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x60000000 0 0x01000000>;
+			no-map;
+		};
 	};
 
 	btsco: bt-sco {
@@ -232,6 +238,10 @@
 &afe {
 	i2s3-share = "I2S2";
 	i2s0-share = "I2S5";
+};
+
+&apu1 {
+	 memory-region = <&apu_mem_reserved>;
 };
 
 &auxadc {

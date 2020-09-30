@@ -121,6 +121,24 @@
       "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12c68acd_8cac8019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-30T05:09:25Z",
+      "side": 1,
+      "message": "Argh, I see your problem, we merged the patches in 2 different stacks...\n\nGood news! the patches just landed (CL:2339015), so you can just rebase the whole thing on chromeos-5.4.\n\nSorry for the confusion ,-(",
+      "parentUuid": "ca418b59_fd1cd50c",
+      "revId": "40470fe315d2b3771b291f37a5f2d088ccc075c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

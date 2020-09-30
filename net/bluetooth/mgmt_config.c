@@ -11,74 +11,193 @@
 #include "mgmt_util.h"
 #include "mgmt_config.h"
 
-#define HDEV_PARAM_U16(_param_code_, _param_name_) \
-{ \
-	{ cpu_to_le16(_param_code_), sizeof(__u16) }, \
-	{ cpu_to_le16(hdev->_param_name_) } \
-}
+#define MGMT_TLV_SIG_PARAM_U16(_param_code_) \
+	{ cpu_to_le16(_param_code_), sizeof(__u16) } \
 
-#define HDEV_PARAM_U16_JIFFIES_TO_MSECS(_param_code_, _param_name_) \
-{ \
-	{ cpu_to_le16(_param_code_), sizeof(__u16) }, \
-	{ cpu_to_le16(jiffies_to_msecs(hdev->_param_name_)) } \
-}
+#define MGMT_TLV_SIG_PARAM_U16_JIFFIES_TO_MSECS(_param_code_) \
+	{ cpu_to_le16(_param_code_), sizeof(__u16) } \
+
+#define TLV_SET_LE16(tlv, _param_name_) \
+	(*(__le16 *)(tlv)->value = hdev->(_param_name_))
+
+#define TLV_SET_LE16_JIFFIES_TO_MSECS(tlv, _param_name_) \
+	(*(__le16 *)(tlv)->value = jiffies_to_msecs(hdev->(_param_name_)))
 
 int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
 			   u16 data_len)
 {
-	struct {
-		struct mgmt_tlv entry;
-		union {
-			/* This is a simplification for now since all values
-			 * are 16 bits.  In the future, this code may need
-			 * refactoring to account for variable length values
-			 * and properly calculate the required buffer size.
-			 */
-			__le16 value;
-		};
-	} __packed params[] = {
+	int i, ret;
+	u8 *buf, *cur;
+	u16 total_size = 0, num_entries = 0;
+	struct mgmt_rp_read_def_system_config *rp;
+	struct mgmt_tlv *entry = NULL;
+	struct mgmt_tlv param_signatures[] = {
 		/* Please see mgmt-api.txt for documentation of these values */
-		HDEV_PARAM_U16(0x0000, def_page_scan_type),
-		HDEV_PARAM_U16(0x0001, def_page_scan_int),
-		HDEV_PARAM_U16(0x0002, def_page_scan_window),
-		HDEV_PARAM_U16(0x0003, def_inq_scan_type),
-		HDEV_PARAM_U16(0x0004, def_inq_scan_int),
-		HDEV_PARAM_U16(0x0005, def_inq_scan_window),
-		HDEV_PARAM_U16(0x0006, def_br_lsto),
-		HDEV_PARAM_U16(0x0007, def_page_timeout),
-		HDEV_PARAM_U16(0x0008, sniff_min_interval),
-		HDEV_PARAM_U16(0x0009, sniff_max_interval),
-		HDEV_PARAM_U16(0x000a, le_adv_min_interval),
-		HDEV_PARAM_U16(0x000b, le_adv_max_interval),
-		HDEV_PARAM_U16(0x000c, def_multi_adv_rotation_duration),
-		HDEV_PARAM_U16(0x000d, le_scan_interval),
-		HDEV_PARAM_U16(0x000e, le_scan_window),
-		HDEV_PARAM_U16(0x000f, le_scan_int_suspend),
-		HDEV_PARAM_U16(0x0010, le_scan_window_suspend),
-		HDEV_PARAM_U16(0x0011, le_scan_int_discovery),
-		HDEV_PARAM_U16(0x0012, le_scan_window_discovery),
-		HDEV_PARAM_U16(0x0013, le_scan_int_adv_monitor),
-		HDEV_PARAM_U16(0x0014, le_scan_window_adv_monitor),
-		HDEV_PARAM_U16(0x0015, le_scan_int_connect),
-		HDEV_PARAM_U16(0x0016, le_scan_window_connect),
-		HDEV_PARAM_U16(0x0017, le_conn_min_interval),
-		HDEV_PARAM_U16(0x0018, le_conn_max_interval),
-		HDEV_PARAM_U16(0x0019, le_conn_latency),
-		HDEV_PARAM_U16(0x001a, le_supv_timeout),
-		HDEV_PARAM_U16_JIFFIES_TO_MSECS(0x001b,
-						def_le_autoconnect_timeout),
-		HDEV_PARAM_U16(0x001c, eir_max_name_len),
-		HDEV_PARAM_U16(0x001d, advmon_allowlist_duration),
-		HDEV_PARAM_U16(0x001e, advmon_no_filter_duration),
-		HDEV_PARAM_U16(0x001f, enable_advmon_interleave_scan),
+		MGMT_TLV_SIG_PARAM_U16(0x0000),
+		MGMT_TLV_SIG_PARAM_U16(0x0001),
+		MGMT_TLV_SIG_PARAM_U16(0x0002),
+		MGMT_TLV_SIG_PARAM_U16(0x0003),
+		MGMT_TLV_SIG_PARAM_U16(0x0004),
+		MGMT_TLV_SIG_PARAM_U16(0x0005),
+		MGMT_TLV_SIG_PARAM_U16(0x0006),
+		MGMT_TLV_SIG_PARAM_U16(0x0007),
+		MGMT_TLV_SIG_PARAM_U16(0x0008),
+		MGMT_TLV_SIG_PARAM_U16(0x0009),
+		MGMT_TLV_SIG_PARAM_U16(0x000a),
+		MGMT_TLV_SIG_PARAM_U16(0x000b),
+		MGMT_TLV_SIG_PARAM_U16(0x000c),
+		MGMT_TLV_SIG_PARAM_U16(0x000d),
+		MGMT_TLV_SIG_PARAM_U16(0x000e),
+		MGMT_TLV_SIG_PARAM_U16(0x000f),
+		MGMT_TLV_SIG_PARAM_U16(0x0010),
+		MGMT_TLV_SIG_PARAM_U16(0x0011),
+		MGMT_TLV_SIG_PARAM_U16(0x0012),
+		MGMT_TLV_SIG_PARAM_U16(0x0013),
+		MGMT_TLV_SIG_PARAM_U16(0x0014),
+		MGMT_TLV_SIG_PARAM_U16(0x0015),
+		MGMT_TLV_SIG_PARAM_U16(0x0016),
+		MGMT_TLV_SIG_PARAM_U16(0x0017),
+		MGMT_TLV_SIG_PARAM_U16(0x0018),
+		MGMT_TLV_SIG_PARAM_U16(0x0019),
+		MGMT_TLV_SIG_PARAM_U16(0x001a),
+		MGMT_TLV_SIG_PARAM_U16_JIFFIES_TO_MSECS(0x001b),
+		MGMT_TLV_SIG_PARAM_U16(0x001c),
+		MGMT_TLV_SIG_PARAM_U16(0x001d),
+		MGMT_TLV_SIG_PARAM_U16(0x001e),
+		MGMT_TLV_SIG_PARAM_U16(0x001f),
 	};
-	struct mgmt_rp_read_def_system_config *rp = (void *)params;
+
+	num_entries = sizeof(param_signatures) / sizeof(*param_signatures);
+
+	for (i = 0; i < num_entries; i++)
+		total_size += param_signatures[i].length;
+
+	buf = kmalloc(sizeof(*entry) * num_entries + total_size, GFP_KERNEL);
+	cur = buf;
+	if (!buf)
+		return -ENOMEM;
+
+	for (i = 0; i < num_entries; i++) {
+		entry = (struct mgmt_tlv *)cur;
+		entry->type = param_signatures[i].type;
+		entry->length = param_signatures[i].length;
+		cur += sizeof(*entry) + entry->length;
+
+		switch (entry->type) {
+		case 0x0000:
+			TLV_SET_LE16(entry, def_page_scan_type);
+			break;
+		case 0x0001:
+			TLV_SET_LE16(entry, def_page_scan_int);
+			break;
+		case 0x0002:
+			TLV_SET_LE16(entry, def_page_scan_window);
+			break;
+		case 0x0003:
+			TLV_SET_LE16(entry, def_inq_scan_type);
+			break;
+		case 0x0004:
+			TLV_SET_LE16(entry, def_inq_scan_int);
+			break;
+		case 0x0005:
+			TLV_SET_LE16(entry, def_inq_scan_window);
+			break;
+		case 0x0006:
+			TLV_SET_LE16(entry, def_br_lsto);
+			break;
+		case 0x0007:
+			TLV_SET_LE16(entry, def_page_timeout);
+			break;
+		case 0x0008:
+			TLV_SET_LE16(entry, sniff_min_interval);
+			break;
+		case 0x0009:
+			TLV_SET_LE16(entry, sniff_max_interval);
+			break;
+		case 0x000a:
+			TLV_SET_LE16(entry, le_adv_min_interval);
+			break;
+		case 0x000b:
+			TLV_SET_LE16(entry, le_adv_max_interval);
+			break;
+		case 0x000c:
+			TLV_SET_LE16(entry, def_multi_adv_rotation_duration);
+			break;
+		case 0x000d:
+			TLV_SET_LE16(entry, le_scan_interval);
+			break;
+		case 0x000e:
+			TLV_SET_LE16(entry, le_scan_window);
+			break;
+		case 0x000f:
+			TLV_SET_LE16(entry, le_scan_int_suspend);
+			break;
+		case 0x0010:
+			TLV_SET_LE16(entry, le_scan_window_suspend);
+			break;
+		case 0x0011:
+			TLV_SET_LE16(entry, le_scan_int_discovery);
+			break;
+		case 0x0012:
+			TLV_SET_LE16(entry, le_scan_window_discovery);
+			break;
+		case 0x0013:
+			TLV_SET_LE16(entry, le_scan_int_adv_monitor);
+			break;
+		case 0x0014:
+			TLV_SET_LE16(entry, le_scan_window_adv_monitor);
+			break;
+		case 0x0015:
+			TLV_SET_LE16(entry, le_scan_int_connect);
+			break;
+		case 0x0016:
+			TLV_SET_LE16(entry, le_scan_window_connect);
+			break;
+		case 0x0017:
+			TLV_SET_LE16(entry, le_conn_min_interval);
+			break;
+		case 0x0018:
+			TLV_SET_LE16(entry, le_conn_max_interval);
+			break;
+		case 0x0019:
+			TLV_SET_LE16(entry, le_conn_latency);
+			break;
+		case 0x001a:
+			TLV_SET_LE16(entry, le_supv_timeout);
+			break;
+		case 0x001b:
+			TLV_SET_LE16_JIFFIES_TO_MSECS(entry,
+						      def_le_autoconnect_timeout);
+			break;
+		case 0x001c:
+			TLV_SET_LE16(entry, eir_max_name_len);
+			break;
+		case 0x001d:
+			TLV_SET_LE16(entry, advmon_allowlist_duration);
+			break;
+		case 0x001e:
+			TLV_SET_LE16(entry, advmon_no_filter_duration);
+			break;
+		case 0x001f:
+			TLV_SET_LE16(entry, enable_advmon_interleave_scan);
+			break;
+		default:
+			bt_dev_warn(hdev, "unsupported parameter %u",
+				    entry->type);
+			break;
+		}
+	};
+	rp = (void *)buf;
 
 	bt_dev_dbg(hdev, "sock %p", sk);
 
-	return mgmt_cmd_complete(sk, hdev->id,
-				 MGMT_OP_READ_DEF_SYSTEM_CONFIG,
-				 0, rp, sizeof(params));
+	ret = mgmt_cmd_complete(sk, hdev->id,
+				MGMT_OP_READ_DEF_SYSTEM_CONFIG,
+				0, rp, cur - buf);
+
+	kfree(buf);
+
+	return ret;
 }
 
 #define TO_TLV(x)		((struct mgmt_tlv *)(x))

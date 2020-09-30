@@ -1000,6 +1000,9 @@
 			pinmux = <PINMUX_GPIO158__FUNC_SPI1_A_MI>;
 			bias-pull-down;
 		};
+		pin_srcclkena0 {
+			pinmux = <PINMUX_GPIO206__FUNC_SRCLKENA0>;
+		};
 	};
 
 	spi_pins_5: spi5@0 {

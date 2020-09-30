@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5010bce4_75bf550f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-09-30T16:44:03Z",
+      "side": 1,
+      "message": "Looks like this was the only patch in the series of 3 that was applied. Seems ok to me.",
+      "revId": "d485c302568f30f66c21ead63dd7ab522e6a1841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

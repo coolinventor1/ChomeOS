@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2012fcad_7aa713f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-01T15:10:22Z",
+      "side": 1,
+      "message": "* This is patch #2 in the series, but patch #1 is not a dependency for this patch.\n* This patch doesn\u0027t do anything on its own (if nobody sets the flag), but it doesn\u0027t hurt.\n* This patch makes picking the future (\"genirq/PM: Introduce IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND flag\") cleaner.\n* Backport here is because we have commit a11f42496ac8 (\"genirq/affinity: Make affinity setting if activated opt-in\") from stable tree.  Kinda wish stable tree had just added this patch rather than doing a backport, but oh well.  ;-)\n\nSummary: LGTM.",
+      "revId": "99a1340bd780399d109bbf6b27f9081171d9fda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -685,6 +685,7 @@ mt7615_ampdu_action(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 		break;
 	}
 	mutex_unlock(&dev->mt76.mutex);
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 
 	return ret;
 }
@@ -912,6 +913,8 @@ static int mt7615_remain_on_channel(struct ieee80211_hw *hw,
 
 		return -ETIMEDOUT;
 	}
+=======
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 
 	return 0;
 }

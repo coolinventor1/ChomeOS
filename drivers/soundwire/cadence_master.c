@@ -264,6 +264,22 @@ static int cdns_config_update(struct sdw_cdns *cdns)
 }
 
 /*
+ * all changes to the MCP_CONFIG, MCP_CONTROL, MCP_CMDCTRL and MCP_PHYCTRL
+ * need to be confirmed with a write to MCP_CONFIG_UPDATE
+ */
+static int cdns_update_config(struct sdw_cdns *cdns)
+{
+	int ret;
+
+	ret = cdns_clear_bit(cdns, CDNS_MCP_CONFIG_UPDATE,
+			     CDNS_MCP_CONFIG_UPDATE_BIT);
+	if (ret < 0)
+		dev_err(cdns->dev, "Config update timedout\n");
+
+	return ret;
+}
+
+/*
  * debugfs
  */
 #ifdef CONFIG_DEBUG_FS
@@ -947,6 +963,7 @@ int sdw_cdns_exit_reset(struct sdw_cdns *cdns)
 		     CDNS_MCP_CONTROL_HW_RST,
 		     CDNS_MCP_CONTROL_HW_RST);
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	/* commit changes */
 	cdns_updatel(cdns, CDNS_MCP_CONFIG_UPDATE,
 		     CDNS_MCP_CONFIG_UPDATE_BIT,
@@ -964,6 +981,23 @@ EXPORT_SYMBOL(sdw_cdns_exit_reset);
  * @state: boolean for true/false
  */
 static void cdns_enable_slave_interrupts(struct sdw_cdns *cdns, bool state)
+=======
+	/* enable bus operations with clock and data */
+	cdns_updatel(cdns, CDNS_MCP_CONFIG,
+		     CDNS_MCP_CONFIG_OP,
+		     CDNS_MCP_CONFIG_OP_NORMAL);
+
+	/* commit changes */
+	return cdns_update_config(cdns);
+}
+EXPORT_SYMBOL(sdw_cdns_exit_reset);
+
+/**
+ * sdw_cdns_enable_interrupt() - Enable SDW interrupts and update config
+ * @cdns: Cadence instance
+ */
+int sdw_cdns_enable_interrupt(struct sdw_cdns *cdns)
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 {
 	u32 mask;
 
@@ -1031,7 +1065,12 @@ update_masks:
 	cdns_writel(cdns, CDNS_MCP_SLAVE_INTMASK1, slave_intmask1);
 	cdns_writel(cdns, CDNS_MCP_INTMASK, mask);
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	return 0;
+=======
+	/* commit changes */
+	return cdns_update_config(cdns);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 }
 EXPORT_SYMBOL(sdw_cdns_enable_interrupt);
 
@@ -1197,6 +1236,10 @@ int sdw_cdns_init(struct sdw_cdns *cdns)
 	cdns_updatel(cdns, CDNS_MCP_CONTROL, CDNS_MCP_CONTROL_CMD_RST,
 		     CDNS_MCP_CONTROL_CMD_RST);
 
+	/* flush command FIFOs */
+	cdns_updatel(cdns, CDNS_MCP_CONTROL, CDNS_MCP_CONTROL_CMD_RST,
+		     CDNS_MCP_CONTROL_CMD_RST);
+
 	/* Set cmd accept mode */
 	cdns_updatel(cdns, CDNS_MCP_CONTROL, CDNS_MCP_CONTROL_CMD_ACCEPT,
 		     CDNS_MCP_CONTROL_CMD_ACCEPT);
@@ -1211,6 +1254,7 @@ int sdw_cdns_init(struct sdw_cdns *cdns)
 	/* Set cmd mode for Tx and Rx cmds */
 	val &= ~CDNS_MCP_CONFIG_CMD;
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	/* Disable sniffer mode */
 	val &= ~CDNS_MCP_CONFIG_SNIFFER;
 
@@ -1225,10 +1269,17 @@ int sdw_cdns_init(struct sdw_cdns *cdns)
 
 	/* leave command retry to hardware default of 0 */
 
+=======
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 	cdns_writel(cdns, CDNS_MCP_CONFIG, val);
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	/* changes will be committed later */
 	return 0;
+=======
+	/* commit changes */
+	return cdns_update_config(cdns);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 }
 EXPORT_SYMBOL(sdw_cdns_init);
 

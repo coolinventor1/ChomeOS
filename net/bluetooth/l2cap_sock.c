@@ -1218,7 +1218,11 @@ static int l2cap_sock_release(struct socket *sock)
 
 	bt_sock_unlink(&l2cap_sk_list, sk);
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	err = l2cap_sock_shutdown(sock, SHUT_RDWR);
+=======
+	err = l2cap_sock_shutdown(sock, 2);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 	chan = l2cap_pi(sk)->chan;
 
 	l2cap_chan_hold(chan);

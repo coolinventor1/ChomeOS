@@ -1535,6 +1535,7 @@ int intel_master_startup(struct platform_device *pdev)
 		goto err_init;
 	}
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	/*
 	 * follow recommended programming flows to avoid timeouts when
 	 * gsync is enabled
@@ -1560,6 +1561,18 @@ int intel_master_startup(struct platform_device *pdev)
 			dev_err(dev, "sync go failed: %d\n", ret);
 			goto err_interrupt;
 		}
+=======
+	ret = sdw_cdns_enable_interrupt(&sdw->cdns);
+	if (ret < 0) {
+		dev_err(sdw->cdns.dev, "cannot enable interrupts\n");
+		goto err_init;
+	}
+
+	ret = sdw_cdns_exit_reset(&sdw->cdns);
+	if (ret < 0) {
+		dev_err(sdw->cdns.dev, "unable to exit bus reset sequence\n");
+		goto err_init;
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 	}
 
 	/* Register DAIs */

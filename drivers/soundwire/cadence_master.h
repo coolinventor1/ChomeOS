@@ -153,11 +153,15 @@ int sdw_cdns_init(struct sdw_cdns *cdns);
 int sdw_cdns_pdi_init(struct sdw_cdns *cdns,
 		      struct sdw_cdns_stream_config config);
 int sdw_cdns_exit_reset(struct sdw_cdns *cdns);
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 int sdw_cdns_enable_interrupt(struct sdw_cdns *cdns, bool state);
 
 bool sdw_cdns_is_clock_stop(struct sdw_cdns *cdns);
 int sdw_cdns_clock_stop(struct sdw_cdns *cdns, bool block_wake);
 int sdw_cdns_clock_restart(struct sdw_cdns *cdns, bool bus_reset);
+=======
+int sdw_cdns_enable_interrupt(struct sdw_cdns *cdns);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 
 #ifdef CONFIG_DEBUG_FS
 void sdw_cdns_debugfs_init(struct sdw_cdns *cdns, struct dentry *root);

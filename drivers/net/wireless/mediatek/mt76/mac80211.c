@@ -106,6 +106,17 @@ static int mt76_led_init(struct mt76_dev *dev)
 	}
 
 	return led_classdev_register(dev->dev, &dev->led_cdev);
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
+=======
+}
+
+static void mt76_led_cleanup(struct mt76_dev *dev)
+{
+	if (!dev->led_cdev.brightness_set && !dev->led_cdev.blink_set)
+		return;
+
+	led_classdev_unregister(&dev->led_cdev);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 }
 
 static void mt76_led_cleanup(struct mt76_dev *dev)

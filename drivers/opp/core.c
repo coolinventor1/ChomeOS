@@ -1321,6 +1321,7 @@ void dev_pm_opp_remove(struct device *dev, unsigned long freq)
 }
 EXPORT_SYMBOL_GPL(dev_pm_opp_remove);
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 bool _opp_remove_all_static(struct opp_table *opp_table)
 {
 	struct dev_pm_opp *opp, *tmp;
@@ -1345,6 +1346,24 @@ unlock:
 	mutex_unlock(&opp_table->lock);
 
 	return ret;
+=======
+void _opp_remove_all_static(struct opp_table *opp_table)
+{
+	struct dev_pm_opp *opp, *tmp;
+
+	mutex_lock(&opp_table->lock);
+
+	if (!opp_table->parsed_static_opps || --opp_table->parsed_static_opps)
+		goto unlock;
+
+	list_for_each_entry_safe(opp, tmp, &opp_table->opp_list, node) {
+		if (!opp->dynamic)
+			dev_pm_opp_put_unlocked(opp);
+	}
+
+unlock:
+	mutex_unlock(&opp_table->lock);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 }
 
 /**
@@ -2447,12 +2466,16 @@ void _dev_pm_opp_find_and_remove_table(struct device *dev)
 		return;
 	}
 
+<<<<<<< HEAD   (55a03c UPSTREAM: dt-bindings: power: Rename back power_domain.txt b)
 	/*
 	 * Drop the extra reference only if the OPP table was successfully added
 	 * with dev_pm_opp_of_add_table() earlier.
 	 **/
 	if (_opp_remove_all_static(opp_table))
 		dev_pm_opp_put_opp_table(opp_table);
+=======
+	_opp_remove_all_static(opp_table);
+>>>>>>> BRANCH (a9518c Linux 5.4.69)
 
 	/* Drop reference taken by _find_opp_table() */
 	dev_pm_opp_put_opp_table(opp_table);

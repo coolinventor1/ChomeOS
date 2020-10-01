@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd34ed8d_103675e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-01T19:08:33Z",
+      "side": 1,
+      "message": "I believe you need hyphens:\nhttps://g3doc.corp.google.com/company/teams/chrome/ops/chromeos/chromeos-infra/continuous_integration/cq-relnotes.md?cl\u003dhead",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 22
+      },
+      "revId": "a148b1f12d04d30d8485830c5dc94414be684900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c33151e_1776d4fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

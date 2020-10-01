@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3c80f8_37a2e2ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-01T21:07:51Z",
+      "side": 1,
+      "message": "* I\u0027d prefer to have Daniel / Gwendal give their stamp of approval for the series for it to land since they know the most about this driver.  I can rubber-stamp the dts if needed.  I can also come up to speed on this driver more as needed if Daniel / Gwendal don\u0027t have time, so yell if this is needed.\n* At per email/bugs/IMs, something still isn\u0027t working.  Presumably we want to figure that out before landing FROMLIST.",
+      "revId": "7d9fa8a0f0c5b86d6fefdbce738e7c20facaa4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "340bfb0a_c9fc23fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-01T00:05:51Z",
+      "side": 1,
+      "message": "has this been tested on CML (assuming CML has an HDA device, I can\u0027t remember if it does)",
+      "revId": "65880cae7f2850ddde1892eca8d0ef1c759793c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

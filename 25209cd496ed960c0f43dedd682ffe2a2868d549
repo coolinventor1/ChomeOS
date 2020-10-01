@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "00b1d36f_c1cdfc8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-01T16:29:02Z",
+      "side": 1,
+      "message": "Blocked for now:\n* Not urgent enough to land before it\u0027s upstream.\n* We need to add \"irqchip.gicv3_pseudo_nmi\u003d1\" to the command line for this to work (or introduce an equivalent CONFIG_).\n* There are claims that \"irqchip.gicv3_pseudo_nmi\u003d1\" adds a performance regression.",
+      "revId": "25209cd496ed960c0f43dedd682ffe2a2868d549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e52e610_b2665b0f",
         "filename": "arch/arm64/Kconfig",
         "patchSetId": 2

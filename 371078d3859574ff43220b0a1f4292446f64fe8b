@@ -16,6 +16,29 @@
       "revId": "371078d3859574ff43220b0a1f4292446f64fe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98eba77_bf97e0e7",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-01T02:05:53Z",
+      "side": 1,
+      "message": "you probably want \u003dm, with \u003dy there is often an issue with loading the FW as the rootfs is not ready yet.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "371078d3859574ff43220b0a1f4292446f64fe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

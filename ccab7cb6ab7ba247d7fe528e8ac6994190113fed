@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d316873e_15872fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-01T20:56:24Z",
+      "side": 1,
+      "message": "Here\u0027s my WIP for i2c-mux-gpio. ",
+      "revId": "ccab7cb6ab7ba247d7fe528e8ac6994190113fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

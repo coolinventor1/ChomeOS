@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8af6bfa_d2728e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-10-01T19:25:42Z",
+      "side": 1,
+      "message": "Context conflict between\n    599387e4bec0 Bluetooth: prefetch channel before killing sock\nand\n    64886ef99ede FROMGIT: Bluetooth: prefetch channel before killing sock\ndue to\n    16444f9c4928 UPSTREAM: Bluetooth: L2CAP: add support for waiting disconnection resp\nwhich is only present in chromeos-4.14",
+      "revId": "41de80953de02f78cde673b255f4bdffc8d1a1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

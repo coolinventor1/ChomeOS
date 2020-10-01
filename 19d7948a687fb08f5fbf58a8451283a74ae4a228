@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fcd5cfe_da23ee28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108899
+      },
+      "writtenOn": "2020-10-01T02:37:32Z",
+      "side": 1,
+      "message": "This patch is for development/sharing purpose to intercept TBT manufacturing test. It doesn\u0027t mean that it will be merged to the mainline in that shape.",
+      "revId": "19d7948a687fb08f5fbf58a8451283a74ae4a228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -47,6 +47,7 @@
 #define VIRTIO_ID_FS           26 /* virtio filesystem */
 #define VIRTIO_ID_PMEM         27 /* virtio pmem */
 #define VIRTIO_ID_CLK          28 /* virtio clock */
+#define VIRTIO_ID_REGULATOR    29 /* virtio regulator */
 #define VIRTIO_ID_VIDEO_ENC    30 /* virtio video encoder */
 #define VIRTIO_ID_VIDEO_DEC    31 /* virtio video decoder */
 

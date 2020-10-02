@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02aad6cb_7bc93c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-02T17:36:33Z",
+      "side": 1,
+      "message": "@Prashant, can you review this patch? We can start submitting to CQ afterwards.",
+      "revId": "373f4e43b4008cca66b8fc7b02305d0cdf4cd27c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

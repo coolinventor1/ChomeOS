@@ -33,6 +33,24 @@
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eef965ec_ba0f753f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349565
+      },
+      "writtenOn": "2020-10-02T00:42:30Z",
+      "side": 1,
+      "message": "This is debug code for b/161454405.\nWhen the issue happened, wmi mgmt work was not scheduled to run. Looks one of the works in 80211 work queue was hung. So Zhonglin tries to use a different work queue, to check if the issue could still happen.\nBy the way, Qualcomm didn\u0027t repro this issue internally.",
+      "parentUuid": "e6c9bffe_20359548",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

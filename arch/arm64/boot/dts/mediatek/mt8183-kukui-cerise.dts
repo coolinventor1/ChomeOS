@@ -20,6 +20,8 @@
 	mediatek,dmic-mode = <1>; /* one-wire */
 };
 
-&touchscreen {
-	status = "disabled";
+&i2c0 {
+	touchscreen {
+		status = "disabled";
+	};
 };

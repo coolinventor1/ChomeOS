@@ -114,7 +114,7 @@
 &i2c0 {
 	status = "okay";
 
-	touchscreen: touchscreen@10 {
+	touchscreen@10 {
 		compatible = "elan,ekth3500";
 		reg = <0x10>;
 

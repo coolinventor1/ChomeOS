@@ -22,6 +22,30 @@
       "revId": "76c3871eccc467701e084567d51cfaae39a58471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e138e1_15388f8c",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-02T09:21:39Z",
+      "side": 0,
+      "message": "Are you sure this is what it means? Could also be that the option is set implicitly right? (I think that\u0027s what happens actually, since we now have CONFIG_MALI_VALHALL\u003dy above)",
+      "parentUuid": "652c088d_bdee2c27",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "76c3871eccc467701e084567d51cfaae39a58471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

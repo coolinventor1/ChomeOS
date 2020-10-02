@@ -5,6 +5,8 @@
  * Peter Korsgaard <peter.korsgaard@barco.com>
  */
 
+#define DEBUG 1
+
 #include <linux/i2c.h>
 #include <linux/i2c-mux.h>
 #include <linux/platform_data/i2c-mux-gpio.h>
@@ -28,6 +30,7 @@ static void i2c_mux_gpio_set(const struct gpiomux *mux, unsigned val)
 
 	values[0] = val;
 
+printk("EVAN i2c_mux_gpio_set %d\n", val);
 	gpiod_set_array_value_cansleep(mux->ngpios, mux->gpios, NULL, values);
 }
 
@@ -59,12 +62,14 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 	struct i2c_adapter *adapter = NULL;
 	struct fwnode_handle *child = NULL;
 	unsigned *values;
-	int i = 0;
+	int rc, i = 0;
 
-	if (!np)
-		return -ENODEV;
-
+	printk("EVAN i2c_mux_gpio_probe_fw\n");
 	if (is_of_node(dev->fwnode)) {
+		np = dev->of_node;
+		if (!np)
+			return -ENODEV;
+
 		adapter_np = of_parse_phandle(np, "i2c-parent", 0);
 		if (!adapter_np) {
 			dev_err(&pdev->dev, "Cannot parse i2c-parent\n");
@@ -74,6 +79,7 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 		of_node_put(adapter_np);
 
 	} else if (is_acpi_node(dev->fwnode)) {
+printk("EVAN is_acpi_node!\n");
 		/*
 		 * In ACPI land the mux should be a direct child of the i2c
 		 * bus it muxes.
@@ -82,6 +88,7 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 		adapter = i2c_acpi_find_adapter_by_handle(dev_handle);
 	}
 
+printk("EVAN adapter %lx!\n", (unsigned long)adapter);
 	if (!adapter)
 		return -EPROBE_DEFER;
 
@@ -89,7 +96,7 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 	put_device(&adapter->dev);
 
 	mux->data.n_values = device_get_child_node_count(dev);
-
+printk("EVAN child_node_count %d!\n", mux->data.n_values);
 	values = devm_kcalloc(&pdev->dev,
 			      mux->data.n_values, sizeof(*mux->data.values),
 			      GFP_KERNEL);
@@ -99,7 +106,26 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 	}
 
 	device_for_each_child_node(dev, child) {
-		fwnode_property_read_u32(child, "reg", values + i);
+		if (is_of_node(child)) {
+			rc = fwnode_property_read_u32(child, "reg", values + i);
+			if (rc) {
+				printk("EVAN rc for reg index %d: %d!\n", i, rc);
+			}
+
+		} else if (is_acpi_node(child)) {
+			unsigned long long adr;
+			acpi_status status;
+
+			status = acpi_evaluate_integer(ACPI_HANDLE_FWNODE(child),
+						       METHOD_NAME__ADR,
+						       NULL, &adr);
+printk("EVAN acpi_status for reg index %d: %d!\n", i, status);
+			if (ACPI_SUCCESS(status)) {
+				*(values + i) = adr;
+			}
+		}
+
+printk("EVAN value for index %d: %d!\n", i, *(values + i));
 		i++;
 	}
 	mux->data.values = values;
@@ -112,6 +138,7 @@ static int i2c_mux_gpio_probe_fw(struct gpiomux *mux,
 
 static int i2c_mux_gpio_probe(struct platform_device *pdev)
 {
+	const char *mux_con_id = NULL;
 	struct i2c_mux_core *muxc;
 	struct gpiomux *mux;
 	struct i2c_adapter *parent;
@@ -132,7 +159,10 @@ static int i2c_mux_gpio_probe(struct platform_device *pdev)
 			sizeof(mux->data));
 	}
 
-	ngpios = gpiod_count(&pdev->dev, "mux");
+	if (is_of_node(pdev->dev.fwnode))
+		mux_con_id = "mux";
+
+	ngpios = gpiod_count(&pdev->dev, mux_con_id);
 	if (ngpios <= 0) {
 		dev_err(&pdev->dev, "no valid gpios provided\n");
 		return ngpios ?: -EINVAL;
@@ -175,7 +205,7 @@ static int i2c_mux_gpio_probe(struct platform_device *pdev)
 			flag = GPIOD_OUT_HIGH;
 		else
 			flag = GPIOD_OUT_LOW;
-		gpiod = devm_gpiod_get_index(&pdev->dev, "mux", i, flag);
+		gpiod = devm_gpiod_get_index(&pdev->dev, mux_con_id, i, flag);
 		if (IS_ERR(gpiod)) {
 			ret = PTR_ERR(gpiod);
 			goto alloc_failed;
@@ -233,7 +263,7 @@ static const struct of_device_id i2c_mux_gpio_of_match[] = {
 MODULE_DEVICE_TABLE(of, i2c_mux_gpio_of_match);
 
 static const struct acpi_device_id i2c_mux_gpio_acpi_match[] = {
-	{ "INT9991"}, // Obviously this is wrong.
+	{ "MUX0000"}, // Obviously this is wrong.
 	{ }
 };
 MODULE_DEVICE_TABLE(acpi, i2c_mux_gpio_acpi_match);

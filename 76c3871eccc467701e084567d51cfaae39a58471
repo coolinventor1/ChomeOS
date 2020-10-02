@@ -46,6 +46,30 @@
       "revId": "76c3871eccc467701e084567d51cfaae39a58471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a93c67_309e0ab0",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-02T15:29:26Z",
+      "side": 0,
+      "message": "Yep, you\u0027re right. I realized that too as I was falling asleep last night, but decided not to get out of bed :) Thanks for taking a look.",
+      "parentUuid": "d5e138e1_15388f8c",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "76c3871eccc467701e084567d51cfaae39a58471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

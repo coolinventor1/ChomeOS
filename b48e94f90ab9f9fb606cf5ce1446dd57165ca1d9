@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5feb1037_c3cee7c9",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-03T18:49:52Z",
+      "side": 0,
+      "message": "much better. This seemed silly to me to pass pointer and pointer-to-pointers that would get modified by amdgpu_bo_free_kernel to 0. Null seems the safer choice.",
+      "revId": "b48e94f90ab9f9fb606cf5ce1446dd57165ca1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

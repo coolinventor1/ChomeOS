@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3e1b6d8_a6a695f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-03T02:12:44Z",
+      "side": 1,
+      "message": "I have some questions upstream but it at least improves the plug/unplug race.",
+      "revId": "19f83241d3ed655e4b1cbdd5e7255fb759f12b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

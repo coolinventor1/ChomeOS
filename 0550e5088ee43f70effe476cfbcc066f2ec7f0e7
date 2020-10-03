@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2041db3f_ee717f92",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-03T00:55:34Z",
+      "side": 0,
+      "message": "That was dropped from mediatek splitconfig because CONFIG_DRM_POWERVR_ROGUE_1_10 is now enabled.\n\nConfusing? Yes. Intended? Also yes.",
+      "revId": "0550e5088ee43f70effe476cfbcc066f2ec7f0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486423a2_9b3e4c0d",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-03T00:55:34Z",
+      "side": 0,
+      "message": "From CL:2383374, pinged there.",
+      "revId": "0550e5088ee43f70effe476cfbcc066f2ec7f0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

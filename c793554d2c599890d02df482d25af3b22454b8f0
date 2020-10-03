@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ecaa4f4_3aa59e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-03T00:43:16Z",
+      "side": 1,
+      "message": "This is not the correct way to update kernel splitconfig. (https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#Kernel-configuration)\n\nFixed here: https://crrev.com/c/2443578",
+      "revId": "c793554d2c599890d02df482d25af3b22454b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

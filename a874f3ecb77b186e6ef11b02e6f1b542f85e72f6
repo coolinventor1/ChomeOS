@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f7eef9_a95cd1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-03T18:26:53Z",
+      "side": 1,
+      "message": "Deepak - mark verified/cq+2 when you\u0027re ready, or I can. ",
+      "revId": "a874f3ecb77b186e6ef11b02e6f1b542f85e72f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

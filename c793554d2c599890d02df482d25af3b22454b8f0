@@ -33,6 +33,24 @@
       "revId": "c793554d2c599890d02df482d25af3b22454b8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40ae8dba_d5ce0cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-03T04:13:06Z",
+      "side": 1,
+      "message": "Right. For next time you can validate that your configs are normalized by running `./chromeos/scripts/kernelconfig olddefconfig`.",
+      "parentUuid": "5ecaa4f4_3aa59e89",
+      "revId": "c793554d2c599890d02df482d25af3b22454b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

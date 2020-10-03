@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d7d1e45_7a2b7630",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-03T02:51:44Z",
+      "side": 1,
+      "message": "not necessary, only used in 1 place. remove.",
+      "range": {
+        "startLine": 500,
+        "startChar": 34,
+        "endLine": 500,
+        "endChar": 45
+      },
+      "revId": "a8a9fc203e5c6a52c183707f39f2aabca2484b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181d7d61_e19271dc",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-03T02:51:44Z",
+      "side": 1,
+      "message": "not necesary. remove.",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 502,
+        "endChar": 8
+      },
+      "revId": "a8a9fc203e5c6a52c183707f39f2aabca2484b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e04f5cd_59125e98",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-03T02:51:44Z",
+      "side": 1,
+      "message": "It is probably better to set this to dev_connected. Then the set_port_params function can be collapsed into one.",
+      "range": {
+        "startLine": 613,
+        "startChar": 15,
+        "endLine": 613,
+        "endChar": 25
+      },
+      "revId": "a8a9fc203e5c6a52c183707f39f2aabca2484b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7713d23_5740757c",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-03T02:51:44Z",
+      "side": 1,
+      "message": "drop this. It\u0027s only used in 1 place.",
+      "range": {
+        "startLine": 658,
+        "startChar": 1,
+        "endLine": 658,
+        "endChar": 46
+      },
+      "revId": "a8a9fc203e5c6a52c183707f39f2aabca2484b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "395d14e1_21643c00",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-03T02:51:44Z",
+      "side": 1,
+      "message": "Improve the debug prints, OR, move into a consolidated cros_typec_set_port_params.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 61
+      },
+      "revId": "a8a9fc203e5c6a52c183707f39f2aabca2484b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

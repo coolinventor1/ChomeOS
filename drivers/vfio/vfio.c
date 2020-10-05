@@ -184,6 +184,10 @@ static void vfio_noiommu_release(void *iommu_data)
 {
 }
 
+// MICAH i think the only point of this ioctl is to check if noiommu is enabled?
+// This is a dummy version of the ioctl handler for the real iommu code in
+// vfio_iommu_type1.c. In that file you can actually make map and unmap calls
+// on the ioctl since its dealing with a real IOMMU
 static long vfio_noiommu_ioctl(void *iommu_data,
 			       unsigned int cmd, unsigned long arg)
 {
@@ -219,6 +223,7 @@ static const struct vfio_iommu_driver_ops vfio_noiommu_ops = {
 /**
  * IOMMU driver registration
  */
+// MICAH so this gets called for the vfio_iommu_type1 iommu and the noiommu iommu
 int vfio_register_iommu_driver(const struct vfio_iommu_driver_ops *ops)
 {
 	struct vfio_iommu_driver *driver, *tmp;
@@ -1143,6 +1148,7 @@ static long vfio_ioctl_set_iommu(struct vfio_container *container,
 		 * magic, allowing a single driver to support multiple
 		 * interfaces if they'd like.
 		 */
+		// MICAH interesting I'm not used to seeing ioctl()'s within the kernel
 		if (driver->ops->ioctl(NULL, VFIO_CHECK_EXTENSION, arg) <= 0) {
 			module_put(driver->ops->owner);
 			continue;
@@ -1155,6 +1161,8 @@ static long vfio_ioctl_set_iommu(struct vfio_container *container,
 			continue;
 		}
 
+                // MICAH so looks like these few lines are the main point of setting IOCTL stuff?
+                // Mostly just init'ing pointers relating to the host iommu driver
 		ret = __vfio_container_attach_groups(container, driver, data);
 		if (ret) {
 			driver->ops->release(data);
@@ -1245,6 +1253,7 @@ static int vfio_fops_release(struct inode *inode, struct file *filep)
 /*
  * Once an iommu driver is set, we optionally pass read/write/mmap
  * on to the driver, allowing management interfaces beyond ioctl.
+ * MICAH SO IS THIS HOW QEMU SETS UP MAPPINGS FOR IOMMUS?
  */
 static ssize_t vfio_fops_read(struct file *filep, char __user *buf,
 			      size_t count, loff_t *ppos)
@@ -1276,6 +1285,9 @@ static ssize_t vfio_fops_write(struct file *filep, const char __user *buf,
 	return ret;
 }
 
+// MICAH so i think in order to set up IOMMU mappings qemu calls this fop
+// which gets redirected to the mmap function in the iommu driver. And the
+// iommu driver could be different for different containers i guess
 static int vfio_fops_mmap(struct file *filep, struct vm_area_struct *vma)
 {
 	struct vfio_container *container = filep->private_data;
@@ -1395,6 +1407,7 @@ static int vfio_group_set_container(struct vfio_group *group, int container_fd)
 	down_write(&container->group_lock);
 
 	/* Real groups and fake groups cannot mix */
+	// MICAH interesting ^
 	if (!list_empty(&container->group_list) &&
 	    container->noiommu != group->noiommu) {
 		ret = -EPERM;
@@ -1736,7 +1749,7 @@ static const struct file_operations vfio_device_fops = {
  *  1. do normal VFIO init operation:
  *	- opening a new container;
  *	- attaching group(s) to it;
- *	- setting an IOMMU driver for a container.
+ *	- setting an IOMMU driver for a container.  <-- MICAH this explains stuff, although the external user stuff can be ignored
  * When IOMMU is set for a container, all groups in it are
  * considered ready to use by an external user.
  *
@@ -1872,6 +1885,7 @@ int vfio_info_add_capability(struct vfio_info_cap *caps,
 }
 EXPORT_SYMBOL(vfio_info_add_capability);
 
+// MICAH this is called from both vfio-pci and vfio-platform
 int vfio_set_irqs_validate_and_prepare(struct vfio_irq_set *hdr, int num_irqs,
 				       int max_irq_type, size_t *data_size)
 {
@@ -2236,6 +2250,7 @@ static int __init vfio_init(void)
 	pr_info(DRIVER_DESC " version: " DRIVER_VERSION "\n");
 
 #ifdef CONFIG_VFIO_NOIOMMU
+        // MICAH this is interesting, we actually register a dummy IOMMU driver?
 	vfio_register_iommu_driver(&vfio_noiommu_ops);
 #endif
 	return 0;

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * VFIO: IOMMU DMA mapping support for Type1 IOMMU
+ * MICAH gotta figure out what this file does
  *
  * Copyright (C) 2012 Red Hat, Inc.  All rights reserved.
  *     Author: Alex Williamson <alex.williamson@redhat.com>
@@ -9,6 +10,7 @@
  * Copyright 2010 Cisco Systems, Inc.  All rights reserved.
  * Author: Tom Lyon, pugs@cisco.com
  *
+ * MICAH this is interesting. should figure out if trogdor uses type 1 or type 2 IOMMU --> the answer is 2
  * We arbitrarily define a Type1 IOMMU as one matching the below code.
  * It could be called the x86 IOMMU as it's designed for AMD-Vi & Intel
  * VT-d, but that makes it harder to re-use as theoretically anyone
@@ -2069,6 +2071,7 @@ static void *vfio_iommu_type1_open(unsigned long arg)
 		iommu->nesting = true;
 		/* fall through */
 	case VFIO_TYPE1v2_IOMMU:
+	        printk(KERN_EMERG "MICAH setting v2 to true\n");
 		iommu->v2 = true;
 		break;
 	default:
@@ -2216,6 +2219,8 @@ static long vfio_iommu_type1_ioctl(void *iommu_data,
 {
 	struct vfio_iommu *iommu = iommu_data;
 	unsigned long minsz;
+	
+	printk(KERN_EMERG "MICAH in vfio_iommu_type1_ioctl\n");
 
 	if (cmd == VFIO_CHECK_EXTENSION) {
 		switch (arg) {
@@ -2360,6 +2365,7 @@ static const struct vfio_iommu_driver_ops vfio_iommu_driver_ops_type1 = {
 
 static int __init vfio_iommu_type1_init(void)
 {
+        printk(KERN_EMERG "MICAH in vfio_iommu_type1_init\n");
 	return vfio_register_iommu_driver(&vfio_iommu_driver_ops_type1);
 }
 

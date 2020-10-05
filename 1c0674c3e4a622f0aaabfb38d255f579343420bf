@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "952ade82_51687442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 191
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-05T09:17:41Z",
+      "side": 1,
+      "message": "Pick CL:2448719 (DO-NOT-SUBMIT: External display ToT squash).",
+      "revId": "1c0674c3e4a622f0aaabfb38d255f579343420bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac073ae4_77c12992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 190
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-10-05T07:33:31Z",
+      "side": 1,
+      "message": "Hi CK, can you pick CL:2448719? thanks",
+      "revId": "1f6da67aab5391a50d131f529e8c3c37cf58004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

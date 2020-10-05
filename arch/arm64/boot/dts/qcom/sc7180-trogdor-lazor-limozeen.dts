@@ -15,6 +15,10 @@
 	compatible = "google,lazor-sku4", "qcom,sc7180";
 };
 
+&ap_sar_sensor {
+	status = "okay";
+};
+
 &panel {
 	compatible = "boe,nv116whm-t01";
 };

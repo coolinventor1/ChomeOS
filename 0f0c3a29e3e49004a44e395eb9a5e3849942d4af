@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f56e1c26_52ed42f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 189
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-05T07:24:16Z",
+      "side": 1,
+      "message": "Drop CL:2409664 (WIP: drm: mediatek: Start CCORR component in relay_mode), pick CL:2438560 (CHROMIUM: drm/mediatek: enable dither function), CL:2437561 (CHROMIUM: drm/mediatek: separate gamma module to fixup gamma lut function), CL:2438564 (CHROMIUM: drm/mediatek: gamma set with cmdq), CL:2437567 (WIP: drm/mediatek: separate ccorr module to fixup ccorr matrix issue), CL:2439915 (WIP: drm/mediatek: Add pm runtime support for gamma), CL:2439935 (WIP: drm/mediatek: add gamma function support for mt8192)",
+      "revId": "0f0c3a29e3e49004a44e395eb9a5e3849942d4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

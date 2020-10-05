@@ -16,6 +16,23 @@
       "revId": "d30423ae59785e5af97ae2031a90a86f871ccb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98759ce_0700bc1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 187
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-05T04:28:02Z",
+      "side": 1,
+      "message": "CK: Can you please help pull in CL:2448714 to fix a bug in the thermal driver? Thanks.",
+      "revId": "d30423ae59785e5af97ae2031a90a86f871ccb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

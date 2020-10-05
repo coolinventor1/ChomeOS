@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fead0c3a_595901f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-10-05T13:24:02Z",
+      "side": 1,
+      "message": "(Carrying over Verified+1 from the last patch set, since only the commit message changed.)",
+      "revId": "faa5da901c897831eb19ac0cfd78397fe36ec049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

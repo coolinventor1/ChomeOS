@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6789e1d_ddbe4e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-05T21:03:35Z",
+      "side": 1,
+      "message": "There are legitimate errors here:\n\n```\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/drivers/thunderbolt/debugfs.c:63:7: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027access_ok\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.69-r1274:         if (!access_ok(user_buf, *count))\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0;1;32m             ^\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0m\u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/drivers/thunderbolt/debugfs.c:71:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027copy_from_user\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.69-r1274:         if (copy_from_user(buf, user_buf, nbytes)) {\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0;1;32m            ^\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0m2 errors generated.\nchromeos-kernel-5_4-5.4.69-r1274: make[3]: *** [/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/scripts/Makefile.build:265: drivers/thunderbolt/debugfs.o] Error 1\nchromeos-kernel-5_4-5.4.69-r1274: make[3]: Target \u0027__build\u0027 not remade because of errors.\nchromeos-kernel-5_4-5.4.69-r1274: make[2]: *** [/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5\n```",
+      "revId": "47726156a23652a67eabf83b506513e539fa2682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

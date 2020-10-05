@@ -50,6 +50,23 @@
       "revId": "ced943f5c1e8e5aa8c1e1de604eb02d36f9bfa91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cfc2ac5_8b9a13c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2020-10-05T17:59:28Z",
+      "side": 1,
+      "message": "Verified locally with emerge-eve-manatee chromeos-kernel-5_4.",
+      "revId": "ced943f5c1e8e5aa8c1e1de604eb02d36f9bfa91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

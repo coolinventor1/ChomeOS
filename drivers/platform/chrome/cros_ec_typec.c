@@ -14,6 +14,7 @@
 #include <linux/platform_data/cros_usbpd_notify.h>
 #include <linux/platform_device.h>
 #include <linux/usb/pd.h>
+#include <linux/usb/pd_vdo.h>
 #include <linux/usb/typec.h>
 #include <linux/usb/typec_altmode.h>
 #include <linux/usb/typec_dp.h>
@@ -51,6 +52,7 @@ struct cros_typec_port {
 
 	/* Flag indicating that PD discovery data parsing is completed. */
 	bool disc_done;
+	struct ec_response_typec_discovery sop_disc;
 };
 
 /* Platform-specific data for the Chrome OS EC Type C controller. */
@@ -577,6 +579,50 @@ static int cros_typec_get_mux_info(struct cros_typec_data *typec, int port_num,
 				     sizeof(req), resp, sizeof(*resp));
 }
 
+static int cros_typec_handle_sop_disc(struct cros_typec_data *typec, int port_num)
+{
+	struct cros_typec_port *port = typec->ports[port_num];
+	struct ec_params_typec_discovery req = {
+		.port = port_num,
+		.partner_type = TYPEC_PARTNER_SOP,
+	};
+	int ret = 0;
+	int i;
+
+	if (!port->partner) {
+		dev_err(typec->dev,
+			"SOP Discovery received without partner registered, port: %d\n",
+			port_num);
+		ret = -EINVAL;
+		goto sop_cleanup;
+	}
+
+	memset(&port->sop_disc, 0, sizeof(port->sop_disc));
+	ret = cros_typec_ec_command(typec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
+				    &port->sop_disc, sizeof(port->sop_disc));
+	if (ret < 0) {
+		dev_err(typec->dev, "Failed to get SOP discovery data for port: %d\n", port_num);
+		goto sop_cleanup;
+	}
+
+	/* First, update the PD identity VDOs for the partner. */
+	if (port->sop_disc.identity_count > 0)
+		port->p_identity.id_header = port->sop_disc.discovery_vdo[VDO_INDEX_IDH - 1];
+	if (port->sop_disc.identity_count > 1)
+		port->p_identity.cert_stat = port->sop_disc.discovery_vdo[VDO_INDEX_CSTAT - 1];
+	if (port->sop_disc.identity_count > 2)
+		port->p_identity.product = port->sop_disc.discovery_vdo[VDO_INDEX_PRODUCT - 1];
+
+	/* Copy the remaining identity VDOs till a maximum of 6. */
+	for (i = 3; i < port->sop_disc.identity_count && i < VDO_MAX_OBJECTS; i++)
+		port->p_identity.vdo[i - 3] = port->sop_disc.discovery_vdo[i];
+
+	ret = typec_partner_set_identity(port->partner);
+
+sop_cleanup:
+	return ret;
+}
+
 static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num)
 {
 	struct ec_response_typec_status resp;
@@ -596,8 +642,13 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
 		return;
 
 	/* Handle any events appropriately. */
-	if (resp.events & PD_STATUS_EVENT_SOP_DISC_DONE)
-		dev_dbg(typec->dev, "SOP Discovery done for port: %d\n", port_num);
+	if (resp.events & PD_STATUS_EVENT_SOP_DISC_DONE) {
+		ret = cros_typec_handle_sop_disc(typec, port_num);
+		if (ret < 0) {
+			dev_err(typec->dev, "Couldn't parse SOP Disc data, port: %d\n", port_num);
+			return;
+		}
+	}
 
 	typec->ports[port_num]->disc_done = true;
 }

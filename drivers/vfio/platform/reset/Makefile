@@ -15,3 +15,5 @@ obj-$(CONFIG_VFIO_PLATFORM_QCOM_WIFI_RESET) += vfio_platform_qcom_wifi.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_SDHCI_RESET) += vfio_platform_qcom_sdhci.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_GPU_RESET) += vfio_platform_qcom_gpu.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_GMU_RESET) += vfio_platform_qcom_gmu.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_MDSS_RESET) += vfio_platform_qcom_mdss.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_DSI_PHY_RESET) += vfio_platform_qcom_dsi_phy.o

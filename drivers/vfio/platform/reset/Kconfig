@@ -79,3 +79,19 @@ config VFIO_PLATFORM_QCOM_GMU_RESET
 	  Enables the VFIO platform driver to handle reset for GMU
 
 	  If you don't know what to do here, say N.
+
+config VFIO_PLATFORM_QCOM_MDSS_RESET
+	tristate "VFIO support for Qualcomm MDSS reset"
+	depends on VFIO_PLATFORM
+	help
+	  Enables the VFIO platform driver to handle reset for MDSS
+
+	  If you don't know what to do here, say N.
+
+config VFIO_PLATFORM_QCOM_DSI_PHY_RESET
+	tristate "VFIO support for Qualcomm DSI PHY reset"
+	depends on VFIO_PLATFORM
+	help
+	  Enables the VFIO platform driver to handle reset for DSI PHY
+
+	  If you don't know what to do here, say N.

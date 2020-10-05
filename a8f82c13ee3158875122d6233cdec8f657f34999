@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58fe3057_0ffcc447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-05T06:37:52Z",
+      "side": 1,
+      "message": "In original code, setting gamma is not necessary in vblank period. So this patch is not necessary.",
+      "revId": "a8f82c13ee3158875122d6233cdec8f657f34999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "6963b33dd1fa951a09a39b5b6f58201ffca3297e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971b3d98_8588822a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-06T05:18:53Z",
+      "side": 1,
+      "message": "With the dust settled and the other patches being landed now, can we try to upstream this change? It does seem worthwhile for it to be pr_warn, but I don\u0027t know why upstream wouldn\u0027t want it to be pr_warn as well.",
+      "parentUuid": "9645e169_18a5d5c4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6963b33dd1fa951a09a39b5b6f58201ffca3297e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

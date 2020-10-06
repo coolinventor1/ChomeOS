@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bce2243_53fb5445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 195
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-06T09:17:24Z",
+      "side": 1,
+      "message": "Pick CL:2452291 (UPSTREAM: usb: mtk-xhci: Do not explicitly set the DMA mask), update CL:2387982 (FROMLIST: usb: xhci-mtk: improve bandwidth scheduling with multi-TT), CL:2184669 (FROMLIST: usb: xhci-mtk: add mt8192 wakeup), CL:2184671 (FROMLIST: usb: xhci-mtk: add support runtime pm) to FROMLIST v2.",
+      "revId": "89b7896836e0b8047e21b4f53f51d0d8bccf5992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

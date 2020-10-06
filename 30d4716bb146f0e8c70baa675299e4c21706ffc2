@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "1887ed47_479cedf7",
         "filename": "/COMMIT_MSG",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "This CL is for chromeos-4.14.",
       "revId": "30d4716bb146f0e8c70baa675299e4c21706ffc2",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d6cc403e_13df0d02",
         "filename": "/COMMIT_MSG",
@@ -32,10 +33,28 @@
       "message": "Fixed - I don\u0027t even think we have ARM boards using 4.14, so tested build arbitrarily with Hana.",
       "parentUuid": "1887ed47_479cedf7",
       "revId": "30d4716bb146f0e8c70baa675299e4c21706ffc2",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2815b035_062cf999",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-06T15:50:09Z",
+      "side": 1,
+      "message": "Thanks.\n\nTo be precise, we do have some x86 chromeboxes with an extra video codec card using the go2001 driver, but it doesn\u0027t seem to be using this control, so I\u0027d consider this just dead code. :)",
+      "parentUuid": "d6cc403e_13df0d02",
+      "revId": "30d4716bb146f0e8c70baa675299e4c21706ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
       "key": {
         "uuid": "2ea9da5c_1610ae17",
         "filename": "/PATCHSET_LEVEL",
@@ -49,8 +68,7 @@
       "side": 1,
       "message": "Last occurrence in kernels we are actually using AFAICT. PTAL!",
       "revId": "30d4716bb146f0e8c70baa675299e4c21706ffc2",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,23 @@
       "message": "(I\u0027d really like a Verified+1 from someone with a dev system. I can lease a lab DUT if that\u0027s not easy, but my only system is a dogfood / verified-mode one.)",
       "revId": "82fc5268bd40212491dbcbf0c6fcecce69c931d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48b29f0_4ea6b1a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-06T18:56:53Z",
+      "side": 1,
+      "message": "Confirmed that the thermal file isn\u0027t even there after this CL.",
+      "revId": "82fc5268bd40212491dbcbf0c6fcecce69c931d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

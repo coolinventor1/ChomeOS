@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6cc403e_13df0d02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-06T00:39:09Z",
+      "side": 1,
+      "message": "Fixed - I don\u0027t even think we have ARM boards using 4.14, so tested build arbitrarily with Hana.",
+      "parentUuid": "1887ed47_479cedf7",
+      "revId": "30d4716bb146f0e8c70baa675299e4c21706ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ea9da5c_1610ae17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

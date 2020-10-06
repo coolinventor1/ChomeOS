@@ -70,6 +70,30 @@
       "revId": "6963b33dd1fa951a09a39b5b6f58201ffca3297e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d833543c_bb5d3e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-10-06T05:32:04Z",
+      "side": 1,
+      "message": "Yeah, we can see what upstream has to say. Kevin, can you please send this upstream?",
+      "parentUuid": "971b3d98_8588822a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6963b33dd1fa951a09a39b5b6f58201ffca3297e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

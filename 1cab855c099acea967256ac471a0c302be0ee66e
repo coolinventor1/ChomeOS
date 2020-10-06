@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fe3cd80_aaeef8b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 194
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-06T07:38:23Z",
+      "side": 1,
+      "message": "Pick CL:2449616 (UPSTREAM: mailbox: cmdq: variablize address shift in platform), drop CL:2430871 (WIP: mailbox: mediatek: add thread_nr into cmdq private data), CL:2430872 (WIP: mailbox: mediatek: add addr_shift_bit private data), update CL:2417796 (WIP: mailbox: mediatek: add controy_by_sw private data), CL:2428501 (WIP: mailbox: cmdq: add mt8192 support).",
+      "revId": "1cab855c099acea967256ac471a0c302be0ee66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

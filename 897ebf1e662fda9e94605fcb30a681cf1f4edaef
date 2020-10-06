@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e1f5f02_a825cdc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-06T02:45:22Z",
+      "side": 1,
+      "message": "Adding tfiga@ for review since this could affect other V4L2 devices.",
+      "revId": "897ebf1e662fda9e94605fcb30a681cf1f4edaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b5e6ea_acd417b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 193
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-06T06:57:09Z",
+      "side": 1,
+      "message": "Pick CL:2345878 (CHROMIUM: arm64: dts: mt8192: asurada: Enable external display bridge) and CL:2409856 (CHROMIUM: arm64: dts: mt8192: asurada: Changes gpio required for P1)",
+      "revId": "d3d076b7dcf29ef3cabaaad77f0d180f3409b96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "I see this in stable tree. https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/drivers/base/platform.c?h\u003dlinux-5.4.y\u0026id\u003dcdfee5623290bc893f595636b44fa28e8207c5b3",
       "revId": "897ebf1e662fda9e94605fcb30a681cf1f4edaef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18df28d_e4236232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-06T23:27:41Z",
+      "side": 1,
+      "message": "Oh nevermind that is a different commit.",
+      "parentUuid": "05f3d62f_dd5d1c67",
+      "revId": "897ebf1e662fda9e94605fcb30a681cf1f4edaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

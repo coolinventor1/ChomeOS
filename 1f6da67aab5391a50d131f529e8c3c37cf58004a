@@ -87,6 +87,24 @@
       "revId": "1f6da67aab5391a50d131f529e8c3c37cf58004a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b4b28ce_58bee638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 190
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-10-06T06:35:42Z",
+      "side": 1,
+      "message": "Hi CK, can you pull in dts changes as well? CL:2345878 and CL:2409856",
+      "parentUuid": "2b90932f_81a5a4d3",
+      "revId": "1f6da67aab5391a50d131f529e8c3c37cf58004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

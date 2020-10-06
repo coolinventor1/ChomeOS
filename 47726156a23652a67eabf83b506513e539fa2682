@@ -33,6 +33,24 @@
       "revId": "47726156a23652a67eabf83b506513e539fa2682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9d1df8e_8d7b67a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-06T00:13:21Z",
+      "side": 1,
+      "message": "Interesting failure, I wasn\u0027t expecting other SoC failures because we hadn\u0027t touched their configs, but yes, I\u0027ll look into this. Thanks for attaching the logs!",
+      "parentUuid": "36b9d32e_145dd396",
+      "revId": "47726156a23652a67eabf83b506513e539fa2682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

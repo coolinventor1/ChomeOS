@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "326822b9_83eba422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-06T04:17:21Z",
+      "side": 1,
+      "message": "Not without \u003chttps://lore.kernel.org/r/20201005071642.9621-1-manivannan.sadhasivam@linaro.org\u003e.  Unfortunately, I guess the maintainer didn\u0027t consider my report important enough to either revert the original patch or pick the fix, so upstream will be stuck with the breakage for a little while.  :(",
+      "revId": "ca43b74abaca407b65383a2c18f6efc809207eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

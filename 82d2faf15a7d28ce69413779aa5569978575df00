@@ -22,6 +22,30 @@
       },
       "revId": "82d2faf15a7d28ce69413779aa5569978575df00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf5e42f_18270594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-06T17:31:13Z",
+      "side": 1,
+      "message": "Yes, but probably not worth it to tag and mess with the CQ.  I\u0027ll just mention it in that bug.",
+      "parentUuid": "aaacea20_f112852e",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "82d2faf15a7d28ce69413779aa5569978575df00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

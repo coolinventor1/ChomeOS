@@ -74,6 +74,23 @@
       "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acf18d81_74fde5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-06T00:59:21Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this is just wrong. ath10k_thermal_event_temperature() won\u0027t have ever put a real value in here if it never called complete().\n\nWe don\u0027t actually care about the temperature anyway; we just care that this doesn\u0027t sit here for 5 seconds.",
+      "revId": "c0e810951411cb6df1c71bf767eebd37ccfe8fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

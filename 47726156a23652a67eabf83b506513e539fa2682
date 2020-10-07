@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "d6789e1d_ddbe4e0f",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "There are legitimate errors here:\n\n```\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/drivers/thunderbolt/debugfs.c:63:7: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027access_ok\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.69-r1274:         if (!access_ok(user_buf, *count))\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0;1;32m             ^\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0m\u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/drivers/thunderbolt/debugfs.c:71:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027copy_from_user\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.69-r1274:         if (copy_from_user(buf, user_buf, nbytes)) {\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0;1;32m            ^\nchromeos-kernel-5_4-5.4.69-r1274: \u001b[0m2 errors generated.\nchromeos-kernel-5_4-5.4.69-r1274: make[3]: *** [/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5_4-5.4.69/scripts/Makefile.build:265: drivers/thunderbolt/debugfs.o] Error 1\nchromeos-kernel-5_4-5.4.69-r1274: make[3]: Target \u0027__build\u0027 not remade because of errors.\nchromeos-kernel-5_4-5.4.69-r1274: make[2]: *** [/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.69-r1274/work/chromeos-kernel-5\n```",
       "revId": "47726156a23652a67eabf83b506513e539fa2682",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "36b9d32e_145dd396",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Casey, could you kindly look at the failure log I attached? It seems like there may be genuine errors while building for ARM.",
       "revId": "47726156a23652a67eabf83b506513e539fa2682",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d9d1df8e_8d7b67a5",
         "filename": "/PATCHSET_LEVEL",
@@ -49,8 +50,24 @@
       "message": "Interesting failure, I wasn\u0027t expecting other SoC failures because we hadn\u0027t touched their configs, but yes, I\u0027ll look into this. Thanks for attaching the logs!",
       "parentUuid": "36b9d32e_145dd396",
       "revId": "47726156a23652a67eabf83b506513e539fa2682",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca58b85f_1d3078b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-07T16:22:49Z",
+      "side": 1,
+      "message": "Just an update here, these failures are coming because these calls are from linux/uaccess.h and it is not referenced in debugfs.c.\n\nI plan on submitting a fix for this upstream, which will add \u0027#include \u003clinux/uaccess.h\u003e\u0027.",
+      "revId": "47726156a23652a67eabf83b506513e539fa2682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

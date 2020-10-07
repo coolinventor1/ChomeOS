@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cd0edb_45e3f76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-07T02:23:47Z",
+      "side": 1,
+      "message": "please add the following to the CL description.\nBUG\u003d169984485, \nTEST\u003d\u003cdescription of testing performed\u003e ",
+      "revId": "9e992f3c835048bb6708f3290cbb1f9526dd4321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

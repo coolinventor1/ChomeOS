@@ -16,6 +16,23 @@
       "message": "V+1 ?",
       "revId": "a8d0ffccf35b6fda846f83370ab2e57fc345ce24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e5b3a4_4dc8e478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-07T14:33:45Z",
+      "side": 1,
+      "message": "Ah, it was in patch set #2.  This should be functionally the same, so I\u0027ll carry it over.",
+      "revId": "a8d0ffccf35b6fda846f83370ab2e57fc345ce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

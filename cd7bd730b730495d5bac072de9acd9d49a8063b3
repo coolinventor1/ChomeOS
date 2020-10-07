@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb128a9_6aa44170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 196
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-07T02:58:54Z",
+      "side": 1,
+      "message": "Update CL:2139553 (BACKPORT: FROMLIST: arm64: dts: mt8192: add SSUSB related nodes) to FROMLIST v2.",
+      "revId": "cd7bd730b730495d5bac072de9acd9d49a8063b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

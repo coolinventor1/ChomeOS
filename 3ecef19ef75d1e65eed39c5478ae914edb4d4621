@@ -67,6 +67,23 @@
       "message": "Ping?  Still waiting for a code review...",
       "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b083b856_1883bde4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2020-10-07T17:52:52Z",
+      "side": 1,
+      "message": "chromeos-4.19-lakitu branch is not in use anymore (it can probably be locked down / set to read-only).\nlakitu kernel sources now live at https://cos.googlesource.com/third_party/kernel/ and our dev is on 5.4 kernel now.\n\nIf this change is still relevant for lakitu, may be we should do it there? But this one here is probably not needed.",
+      "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

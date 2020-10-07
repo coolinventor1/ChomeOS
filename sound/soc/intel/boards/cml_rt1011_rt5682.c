@@ -26,38 +26,46 @@
 
 /* The platform clock outputs 24Mhz clock to codec as I2S MCLK */
 #define CML_PLAT_CLK	24000000
-#define CML_RT1011_CODEC_DAI "rt1011-aif"
-#define CML_RT5682_CODEC_DAI "rt5682-aif1"
 #define NAME_SIZE 32
 
-#define SOF_RT1011_SPEAKER_WL		BIT(0)
-#define SOF_RT1011_SPEAKER_WR		BIT(1)
-#define SOF_RT1011_SPEAKER_TL		BIT(2)
-#define SOF_RT1011_SPEAKER_TR		BIT(3)
-#define SPK_CH 4
+#define SOF_RT5682_SSP_CODEC(quirk)		((quirk) & GENMASK(2, 0))
+#define SOF_RT5682_SSP_CODEC_MASK		(GENMASK(2, 0))
+/* bit 3, 4 are reserved */
+#define SOF_SPEAKER_AMP_PRESENT			BIT(5)
+#define SOF_RT5682_SSP_AMP_SHIFT		6
+#define SOF_RT5682_SSP_AMP_MASK			(GENMASK(8, 6))
+#define SOF_RT5682_SSP_AMP(quirk)	\
+	(((quirk) << SOF_RT5682_SSP_AMP_SHIFT) & SOF_RT5682_SSP_AMP_MASK)
+/* bit 9~12 are reserved */
+#define SOF_RT1011_SPEAKER_AMP_PRESENT		BIT(13)
+#define SOF_RT1011_SPEAKER_TL_TR		BIT(14)
 
 /* Default: Woofer speakers  */
-static unsigned long sof_rt1011_quirk = SOF_RT1011_SPEAKER_WL |
-					SOF_RT1011_SPEAKER_WR;
+static unsigned long sof_rt5682_quirk = (SOF_RT5682_SSP_CODEC(0) |
+					SOF_SPEAKER_AMP_PRESENT |
+					SOF_RT5682_SSP_AMP(1) |
+					SOF_RT1011_SPEAKER_AMP_PRESENT);
 
-static int sof_rt1011_quirk_cb(const struct dmi_system_id *id)
+static int sof_rt5682_quirk_cb(const struct dmi_system_id *id)
 {
-	sof_rt1011_quirk = (unsigned long)id->driver_data;
+	sof_rt5682_quirk = (unsigned long)id->driver_data;
 	return 1;
 }
 
-static const struct dmi_system_id sof_rt1011_quirk_table[] = {
+static const struct dmi_system_id sof_rt5682_quirk_table[] = {
 	{
-		.callback = sof_rt1011_quirk_cb,
+		.callback = sof_rt5682_quirk_cb,
 		.matches = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
 			DMI_MATCH(DMI_PRODUCT_NAME, "Helios"),
+		},
+		.driver_data = (void *)(SOF_RT5682_SSP_CODEC(0) |
+					SOF_SPEAKER_AMP_PRESENT |
+					SOF_RT5682_SSP_AMP(1) |
+					SOF_RT1011_SPEAKER_AMP_PRESENT |
+					SOF_RT1011_SPEAKER_TL_TR),
 	},
-		.driver_data = (void *)(SOF_RT1011_SPEAKER_WL | SOF_RT1011_SPEAKER_WR |
-					SOF_RT1011_SPEAKER_TL | SOF_RT1011_SPEAKER_TR),
-	},
-	{
-	}
+	{}
 };
 
 static struct snd_soc_jack hdmi_jack[3];
@@ -165,8 +173,7 @@ static int cml_rt1011_spk_init(struct snd_soc_pcm_runtime *rtd)
 	int ret = 0;
 	struct snd_soc_card *card = rtd->card;
 
-	if (sof_rt1011_quirk & (SOF_RT1011_SPEAKER_TL |
-				SOF_RT1011_SPEAKER_TR)) {
+	if (sof_rt5682_quirk & (SOF_RT1011_SPEAKER_TL_TR)) {
 
 		ret = snd_soc_add_card_controls(card, cml_rt1011_tt_controls,
 					ARRAY_SIZE(cml_rt1011_tt_controls));
@@ -258,25 +265,21 @@ static int cml_rt1011_hw_params(struct snd_pcm_substream *substream,
 		 * The feedback is captured for each codec individually.
 		 * Hence all 4 codecs use 1 Tx slot each for feedback.
 		 */
-		if (sof_rt1011_quirk & (SOF_RT1011_SPEAKER_WL |
-					SOF_RT1011_SPEAKER_WR)) {
-			if (!strcmp(codec_dai->component->name, "i2c-10EC1011:00")) {
-				ret = snd_soc_dai_set_tdm_slot(codec_dai,
-							       0x4, 0x1, 4, 24);
-				if (ret < 0)
-					break;
-			}
-
-			if (!strcmp(codec_dai->component->name, "i2c-10EC1011:01")) {
-				ret = snd_soc_dai_set_tdm_slot(codec_dai,
-							       0x8, 0x2, 4, 24);
-				if (ret < 0)
-					break;
-			}
+		if (!strcmp(codec_dai->component->name, "i2c-10EC1011:00")) {
+			ret = snd_soc_dai_set_tdm_slot(codec_dai,
+						       0x4, 0x1, 4, 24);
+			if (ret < 0)
+				break;
 		}
 
-		if (sof_rt1011_quirk & (SOF_RT1011_SPEAKER_TL |
-					SOF_RT1011_SPEAKER_TR)) {
+		if (!strcmp(codec_dai->component->name, "i2c-10EC1011:01")) {
+			ret = snd_soc_dai_set_tdm_slot(codec_dai,
+						       0x8, 0x2, 4, 24);
+			if (ret < 0)
+				break;
+		}
+
+		if (sof_rt5682_quirk & (SOF_RT1011_SPEAKER_TL_TR)) {
 			if (!strcmp(codec_dai->component->name, "i2c-10EC1011:02")) {
 				ret = snd_soc_dai_set_tdm_slot(codec_dai,
 							       0x1, 0x1, 4, 24);
@@ -365,13 +368,19 @@ static struct snd_soc_codec_conf rt1011_conf[] = {
 		.dev_name = "i2c-10EC1011:01",
 		.name_prefix = "WR",
 	},
+	{
+		.dev_name = "i2c-10EC1011:02",
+		.name_prefix = "TL",
+	},
+	{
+		.dev_name = "i2c-10EC1011:03",
+		.name_prefix = "TR",
+	},
 };
 
 /* Cometlake audio machine driver for RT1011 and RT5682 */
 static struct snd_soc_card snd_soc_card_cml = {
 	.name = "cml_rt1011_rt5682",
-	.codec_conf = rt1011_conf,
-	.num_configs = ARRAY_SIZE(rt1011_conf),
 	.dapm_widgets = cml_rt1011_rt5682_widgets,
 	.num_dapm_widgets = ARRAY_SIZE(cml_rt1011_rt5682_widgets),
 	.dapm_routes = cml_rt1011_rt5682_map,
@@ -404,12 +413,22 @@ static struct snd_soc_dai_link_component dmic_component[] = {
 };
 
 static struct snd_soc_dai_link_component rt1011_components[] = {
+	/* WL WR */
 	{
 		.name = "i2c-10EC1011:00",
 		.dai_name = "rt1011-aif",
 	},
 	{
 		.name = "i2c-10EC1011:01",
+		.dai_name = "rt1011-aif",
+	},
+	/* TL TR */
+	{
+		.name = "i2c-10EC1011:02",
+		.dai_name = "rt1011-aif",
+	},
+	{
+		.name = "i2c-10EC1011:03",
 		.dai_name = "rt1011-aif",
 	},
 };
@@ -527,26 +546,23 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 	}
 
 	/* speaker amp */
-	// FIXME!!
-	//if (sof_rt5682_quirk & SOF_SPEAKER_AMP_PRESENT) {
+	if (sof_rt5682_quirk & SOF_SPEAKER_AMP_PRESENT) {
 		links[id].name = devm_kasprintf(dev, GFP_KERNEL,
 						"SSP%d-Codec", ssp_amp);
 		if (!links[id].name)
 			goto devm_err;
 
 		links[id].id = id;
-		// FIXME!!
-		//if (sof_rt5682_quirk & SOF_RT1015_SPEAKER_AMP_PRESENT) {
-		if (1) {
+		if (sof_rt5682_quirk & SOF_RT1011_SPEAKER_AMP_PRESENT) {
 			links[id].codecs = rt1011_components;
 			links[id].num_codecs = ARRAY_SIZE(rt1011_components);
 			links[id].init = cml_rt1011_spk_init;
 			links[id].ops = &cml_rt1011_ops;
 
 			links[id].dpcm_capture = 1; /* IV sense */
-		} else {
-			// FIXME!!
-		}
+		} else
+			goto devm_err;
+
 		links[id].platforms = platform_component;
 		links[id].num_platforms = ARRAY_SIZE(platform_component);
 		links[id].dpcm_playback = 1;
@@ -558,7 +574,12 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 							  ssp_amp);
 		if (!links[id].cpus->dai_name)
 			goto devm_err;
-	//}
+
+		if (!(sof_rt5682_quirk & SOF_RT1011_SPEAKER_TL_TR)) {
+			/* remove TL TR */
+			links[id].num_codecs = 2;
+		}
+	}
 
 	return links;
 devm_err:
@@ -567,40 +588,38 @@ devm_err:
 
 static int snd_cml_rt1011_probe(struct platform_device *pdev)
 {
-	struct snd_soc_dai_link_component *rt1011_dais_components;
-	struct snd_soc_codec_conf *rt1011_dais_confs;
-	struct card_private *ctx;
 	struct snd_soc_dai_link *dai_links;
 	struct snd_soc_acpi_mach *mach;
-	const char *platform_name;
+	struct card_private *ctx;
 	int dmic_be_num, hdmi_num;
-	int ret, i, ssp_amp, ssp_codec;
+	int ret, ssp_amp, ssp_codec;
 
 	ctx = devm_kzalloc(&pdev->dev, sizeof(*ctx), GFP_ATOMIC);
 	if (!ctx)
 		return -ENOMEM;
 
-	INIT_LIST_HEAD(&ctx->hdmi_pcm_list);
-	mach = (&pdev->dev)->platform_data;
-	snd_soc_card_cml.dev = &pdev->dev;
-	platform_name = mach->mach_params.platform;
+	if (pdev->id_entry && pdev->id_entry->driver_data)
+		sof_rt5682_quirk = (unsigned long)pdev->id_entry->driver_data;
 
-	dmi_check_system(sof_rt1011_quirk_table);
+	dmi_check_system(sof_rt5682_quirk_table);
+
+	mach = pdev->dev.platform_data;
 
 	dmic_be_num = 2;
 	hdmi_num = 3;
 
-	dev_info(&pdev->dev, "sof_rt1011_quirk = %lx\n", sof_rt1011_quirk);
+	dev_info(&pdev->dev, "sof_rt5682_quirk = %lx\n", sof_rt5682_quirk);
 
-	// FIXME!
-	ssp_amp = 1;
-	ssp_codec = 0;
+	ssp_amp = (sof_rt5682_quirk & SOF_RT5682_SSP_AMP_MASK) >>
+			SOF_RT5682_SSP_AMP_SHIFT;
+
+	ssp_codec = sof_rt5682_quirk & SOF_RT5682_SSP_CODEC_MASK;
 
 	/* compute number of dai links */
 	snd_soc_card_cml.num_links = 1 + dmic_be_num + hdmi_num;
 
-	// FIXME!
-	snd_soc_card_cml.num_links++;
+	if (sof_rt5682_quirk & SOF_SPEAKER_AMP_PRESENT)
+		snd_soc_card_cml.num_links++;
 
 	dai_links = sof_card_dai_links_create(&pdev->dev, ssp_codec, ssp_amp,
 					      dmic_be_num, hdmi_num);
@@ -609,78 +628,43 @@ static int snd_cml_rt1011_probe(struct platform_device *pdev)
 
 	snd_soc_card_cml.dai_link = dai_links;
 
-	if (sof_rt1011_quirk & (SOF_RT1011_SPEAKER_TL |
-				SOF_RT1011_SPEAKER_TR)) {
-		rt1011_dais_confs = devm_kzalloc(&pdev->dev,
-					sizeof(struct snd_soc_codec_conf) *
-					SPK_CH, GFP_KERNEL);
+	if (sof_rt5682_quirk & SOF_SPEAKER_AMP_PRESENT) {
+		if (sof_rt5682_quirk & SOF_RT1011_SPEAKER_AMP_PRESENT) {
+			snd_soc_card_cml.codec_conf = rt1011_conf;
+			snd_soc_card_cml.num_configs = ARRAY_SIZE(rt1011_conf);
 
-		if (!rt1011_dais_confs)
-			return -ENOMEM;
-
-		rt1011_dais_components = devm_kzalloc(&pdev->dev,
-					sizeof(struct snd_soc_dai_link_component) *
-					SPK_CH, GFP_KERNEL);
-
-		if (!rt1011_dais_components)
-			return -ENOMEM;
-
-		for (i = 0; i < SPK_CH; i++) {
-			rt1011_dais_confs[i].dev_name = devm_kasprintf(&pdev->dev,
-								GFP_KERNEL,
-								"i2c-10EC1011:0%d",
-								i);
-
-			if (!rt1011_dais_confs[i].dev_name)
-				return -ENOMEM;
-
-			switch (i) {
-			case 0:
-				rt1011_dais_confs[i].name_prefix = "WL";
-				break;
-			case 1:
-				rt1011_dais_confs[i].name_prefix = "WR";
-				break;
-			case 2:
-				rt1011_dais_confs[i].name_prefix = "TL";
-				break;
-			case 3:
-				rt1011_dais_confs[i].name_prefix = "TR";
-				break;
-			default:
-				return -EINVAL;
-			}
-			rt1011_dais_components[i].name = devm_kasprintf(&pdev->dev,
-								GFP_KERNEL,
-								"i2c-10EC1011:0%d",
-								i);
-			if (!rt1011_dais_components[i].name)
-				return -ENOMEM;
-
-			rt1011_dais_components[i].dai_name = CML_RT1011_CODEC_DAI;
-		}
-
-		snd_soc_card_cml.codec_conf = rt1011_dais_confs;
-		snd_soc_card_cml.num_configs = SPK_CH;
-
-		for (i = 0; i < snd_soc_card_cml.num_links; i++) {
-			if (!strcmp(snd_soc_card_cml.dai_link[i].codecs->dai_name,
-					CML_RT1011_CODEC_DAI)) {
-				snd_soc_card_cml.dai_link[i].codecs = rt1011_dais_components;
-				snd_soc_card_cml.dai_link[i].num_codecs = SPK_CH;
+			if (!(sof_rt5682_quirk & SOF_RT1011_SPEAKER_TL_TR)) {
+				/* remove TL TR */
+				snd_soc_card_cml.num_configs = 2;
 			}
 		}
 	}
 
+	INIT_LIST_HEAD(&ctx->hdmi_pcm_list);
+
+	snd_soc_card_cml.dev = &pdev->dev;
+
 	/* set platform name for each dailink */
 	ret = snd_soc_fixup_dai_links_platform_name(&snd_soc_card_cml,
-						    platform_name);
+						    mach->mach_params.platform);
 	if (ret)
 		return ret;
+
 	snd_soc_card_set_drvdata(&snd_soc_card_cml, ctx);
 
 	return devm_snd_soc_register_card(&pdev->dev, &snd_soc_card_cml);
 }
+
+static const struct platform_device_id board_ids[] = {
+	{
+		.name = "cml_rt1011_rt5682",
+		.driver_data = (kernel_ulong_t)(SOF_RT5682_SSP_CODEC(0) |
+					SOF_SPEAKER_AMP_PRESENT |
+					SOF_RT5682_SSP_AMP(1) |
+					SOF_RT1011_SPEAKER_AMP_PRESENT),
+	},
+	{ }
+};
 
 static struct platform_driver snd_cml_rt1011_rt5682_driver = {
 	.probe = snd_cml_rt1011_probe,
@@ -688,6 +672,7 @@ static struct platform_driver snd_cml_rt1011_rt5682_driver = {
 		.name = "cml_rt1011_rt5682",
 		.pm = &snd_soc_pm_ops,
 	},
+	.id_table = board_ids,
 };
 module_platform_driver(snd_cml_rt1011_rt5682_driver);
 
@@ -697,5 +682,6 @@ MODULE_AUTHOR("Naveen Manohar <naveen.m@intel.com>");
 MODULE_AUTHOR("Sathya Prakash M R <sathya.prakash.m.r@intel.com>");
 MODULE_AUTHOR("Shuming Fan <shumingf@realtek.com>");
 MODULE_AUTHOR("Mac Chiang <mac.chiang@intel.com>");
+MODULE_AUTHOR("Brent Lu <brent.lu@intel.com>");
 MODULE_LICENSE("GPL v2");
 MODULE_ALIAS("platform:cml_rt1011_rt5682");

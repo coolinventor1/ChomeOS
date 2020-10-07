@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "850d2887_fbbdf79d",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "err, and where do you set it back to 0?",
       "revId": "4f0b371ff3a19f86cf58afcab3faaf5037801400",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6e5e80d1_ae66179c",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
@@ -32,8 +33,25 @@
       "message": "anx7625_stop_dp_work() sets this variable to 0. So the base patch would set to 1 again if on\u003d\u003d0",
       "parentUuid": "850d2887_fbbdf79d",
       "revId": "4f0b371ff3a19f86cf58afcab3faaf5037801400",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fbdd18_cea9b626",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1446408
+      },
+      "writtenOn": "2020-10-07T09:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e5e80d1_ae66179c",
+      "revId": "4f0b371ff3a19f86cf58afcab3faaf5037801400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

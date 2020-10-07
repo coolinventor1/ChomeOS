@@ -16,6 +16,29 @@
       "message": "Conflicts:\n\nfs/eventpoll.c\n    Conflict between\n        ef228d4a2998 FROMGIT: PM / wakeup: Show wakeup sources stats in sysfs\n    and\n        ced8ce5d21571 ep_create_wakeup_source(): dentry name can change under you...\n    since commit ef228d4a2998 is not in v5.4.y. Match code with upstream\n    to fix the problem.\n    Reviewer: swboyd@\n\nnet/vmw_vsock/virtio_transport.c\n    Conflict between\n        7d3bf00b80632 CHROMIUM: vsock: Disable loopback connections\n    and\n        1fa81b7cadc47 vsock/virtio: use RCU to avoid use-after-free on the_virtio_vsock\n    Do we still need this Chrome OS hack ?\n    Reviewers: chirantan@, smbarber@\n",
       "revId": "aa96be4508a335ab04e524e199e208751ef2825a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf402e5_2c4f7696",
+        "filename": "fs/eventpoll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-07T19:24:28Z",
+      "side": 1,
+      "message": "I see upstream has n.name.name here. Is it different in stable tree?",
+      "range": {
+        "startLine": 1390,
+        "startChar": 35,
+        "endLine": 1390,
+        "endChar": 41
+      },
+      "revId": "aa96be4508a335ab04e524e199e208751ef2825a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

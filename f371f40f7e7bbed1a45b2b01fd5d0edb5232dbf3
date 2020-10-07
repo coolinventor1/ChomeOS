@@ -39,6 +39,30 @@
       },
       "revId": "f371f40f7e7bbed1a45b2b01fd5d0edb5232dbf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76322ffc_e2889d31",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-10-07T03:07:09Z",
+      "side": 1,
+      "message": "Hi, Douglas\nI move sound node to line 51, please check , thanks",
+      "parentUuid": "233a7149_9e21b16e",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 2
+      },
+      "revId": "f371f40f7e7bbed1a45b2b01fd5d0edb5232dbf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

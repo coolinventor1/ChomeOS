@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2184100f_cd89a33a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-10-07T23:32:07Z",
+      "side": 1,
+      "message": "net/vmw_vsock LGTM\n\nAFAIK we still need the hack until ARCVM is default, as alt-syscall doesn\u0027t let us block ARC++ from using vsock.",
+      "parentUuid": "b4cc0faa_a2cc2086",
+      "revId": "aa96be4508a335ab04e524e199e208751ef2825a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf402e5_2c4f7696",

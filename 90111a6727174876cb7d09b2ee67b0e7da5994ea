@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e73f7c5_d362fa06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-07T01:29:13Z",
+      "side": 1,
+      "message": "partner",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "90111a6727174876cb7d09b2ee67b0e7da5994ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7592a562_3dc77c32",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-07T01:29:13Z",
+      "side": 1,
+      "message": "ending period.",
+      "range": {
+        "startLine": 640,
+        "startChar": 61,
+        "endLine": 640,
+        "endChar": 62
+      },
+      "revId": "90111a6727174876cb7d09b2ee67b0e7da5994ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02c4b28_c1e71813",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-07T01:29:13Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 707,
+        "startChar": 64,
+        "endLine": 707,
+        "endChar": 65
+      },
+      "revId": "90111a6727174876cb7d09b2ee67b0e7da5994ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

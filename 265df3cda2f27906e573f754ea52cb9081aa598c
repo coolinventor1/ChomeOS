@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddc6e0a_7961cf5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 197
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-07T09:09:07Z",
+      "side": 1,
+      "message": "Pick CL:2434854 (WIP: arm64: dts: mt8192: PCIe: Fixup Temporary test spm)",
+      "revId": "265df3cda2f27906e573f754ea52cb9081aa598c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

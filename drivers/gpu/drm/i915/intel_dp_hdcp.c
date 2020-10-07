@@ -288,6 +288,14 @@ bool intel_dp_mst_hdcp_check_link(struct intel_digital_port *dig_port,
 		return false;
 	}
 
+	DRM_DEBUG_KMS(
+		"[CONNECTOR:%d:%s] check link: state=%d repeater=%d encryption=%d auth=%d 1.x=%d 2.x=%d query_capable_device=%d legacy_device=%d unauthorizable=%d signed=%d\n",
+		connector->base.base.id, connector->base.name, reply.state,
+		reply.repeater_present, reply.encryption_enabled,
+		reply.auth_completed, reply.hdcp_1x_device_present,
+		reply.hdcp_2x_device_present,
+		reply.query_capable_device_present, reply.legacy_device_present,
+		reply.unauthorizable_device_present, reply.reply_signed);
 	return reply.auth_completed && reply.encryption_enabled;
 }
 

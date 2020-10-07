@@ -39,6 +39,30 @@
       },
       "revId": "aa96be4508a335ab04e524e199e208751ef2825a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626938d7_fa694c7a",
+        "filename": "fs/eventpoll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-10-07T19:50:46Z",
+      "side": 1,
+      "message": "Good catch. Upstream is\nstruct name_snapshot {\n        struct qstr name;\nvs. stable\nstruct name_snapshot {\n        const unsigned char *name;\nThat was changed upstream with commit 230c6402b1b30 (\"ovl_lookup_real_one(): don\u0027t bother with strlen()\").",
+      "parentUuid": "dbf402e5_2c4f7696",
+      "range": {
+        "startLine": 1390,
+        "startChar": 35,
+        "endLine": 1390,
+        "endChar": 41
+      },
+      "revId": "aa96be4508a335ab04e524e199e208751ef2825a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

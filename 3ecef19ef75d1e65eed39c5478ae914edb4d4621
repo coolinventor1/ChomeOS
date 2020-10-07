@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "b29ee25c_1fdd5fa2",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "I have no knowledge of the -lakitu kernel.  Leaving to others to +2.",
       "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "843ccc70_9f9ea8d9",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "After +2 Code Review, please wait until branch point before marking CQ+2.",
       "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "164c4b82_d2a0e38d",
         "filename": "/PATCHSET_LEVEL",
@@ -48,8 +49,24 @@
       "side": 1,
       "message": "Ping?  Can somebody please review this?  Is there a different reviewer I should add?",
       "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d629f486_f64b1dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000684
+      },
+      "writtenOn": "2020-10-07T00:20:31Z",
+      "side": 1,
+      "message": "Ping?  Still waiting for a code review...",
+      "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

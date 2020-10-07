@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "19d427d1_422124b1",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "what does this CL do ? how does it help if we use auxilary work queue?\nis this a fix for b/161454405",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e6c9bffe_20359548",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "ping ? can you please explain the CL.",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "eef965ec_ba0f753f",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +50,10 @@
       "message": "This is debug code for b/161454405.\nWhen the issue happened, wmi mgmt work was not scheduled to run. Looks one of the works in 80211 work queue was hung. So Zhonglin tries to use a different work queue, to check if the issue could still happen.\nBy the way, Qualcomm didn\u0027t repro this issue internally.",
       "parentUuid": "e6c9bffe_20359548",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ea5ae740_8397e5d5",
         "filename": "/PATCHSET_LEVEL",
@@ -66,8 +67,25 @@
       "side": 1,
       "message": "I can not fully agree with the CL. I am no sure if using another work queue will help here.\nIf the work queue is stuck , we need to understand why it is stuck and root cause it.\nAdded ashok to may be jump in and clarify here.",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4a92eb_72273775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349565
+      },
+      "writtenOn": "2020-10-07T02:39:58Z",
+      "side": 1,
+      "message": "Agree with your point. Actually we need a way to reproduce this issue.",
+      "parentUuid": "ea5ae740_8397e5d5",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

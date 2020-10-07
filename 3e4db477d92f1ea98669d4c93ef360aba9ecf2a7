@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93026f1a_3aef859d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-07T21:38:34Z",
+      "side": 1,
+      "message": "Can we mark these as FROMGIT (and pull them from HanDG\u0027s git repo)? He\u0027s already pushed them to the review-hans branch (https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/log/?h\u003dreview-hans)\n\nHe\u0027s said the patches are going to make it to the next merge window once he runs some tests on it:\n\nhttps://patchwork.kernel.org/cover/11819351/#23671917",
+      "revId": "3e4db477d92f1ea98669d4c93ef360aba9ecf2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

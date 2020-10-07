@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab93c467_23690944",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-07T01:25:50Z",
+      "side": 1,
+      "message": "use max?",
+      "range": {
+        "startLine": 302,
+        "startChar": 42,
+        "endLine": 302,
+        "endChar": 69
+      },
+      "revId": "b6e85822bc7b11175eab009c41a9bb0b2448bf72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

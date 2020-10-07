@@ -13,6 +13,7 @@
 #include <linux/regmap.h>
 #include <linux/thermal.h>
 
+#include <linux/bitfield.h>
 #include "../../iio/adc/qcom-vadc-common.h"
 
 #define ADC5_MAX_CHANNEL                        0xc0

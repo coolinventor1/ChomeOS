@@ -16,6 +16,8 @@
 #include "lpass-lpaif-reg.h"
 #include "lpass.h"
 
+#define LOG_HDMI 1
+
 static int lpass_hdmi_daiops_hw_params(struct snd_pcm_substream *substream,
 		struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
 {
@@ -33,6 +35,9 @@ static int lpass_hdmi_daiops_hw_params(struct snd_pcm_substream *substream,
 	unsigned int ch = 0;
 	struct lpass_dp_metadata_ctl *meta_ctl = drvdata->meta_ctl;
 	struct lpass_sstream_ctl *sstream_ctl = drvdata->sstream_ctl;
+#if LOG_HDMI
+	unsigned int val;
+#endif
 
 	bitwidth = snd_pcm_format_width(format);
 	if (bitwidth < 0) {
@@ -186,6 +191,31 @@ static int lpass_hdmi_daiops_hw_params(struct snd_pcm_substream *substream,
 	if (ret)
 		return ret;
 
+#if LOG_HDMI
+	pr_err("%s sujith\n", __func__);
+	ret = regmap_read(drvdata->hdmiif_map, 0x1000, &val);
+	pr_err("%s sujith LPASS_HDMITX_CTL =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x1008, &val);
+	pr_err("%s sujith LPASS_HDMITX_LEGACY =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x61034, &val);
+	pr_err("%s sujith LPASS_HDMITX_PARITY =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map,  0x610c0, &val);
+	pr_err("%s sujith LPASS_HDMITX_VBIT_CTRL =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x61048, &val);
+	pr_err("%s sujith LPASS_HDMITX_CHS0_LSB =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x6104c, &val);
+	pr_err("%s sujith LPASS_HDMITX_CHS0_MSB =%x\n", __func__, val);
+
+	ret = regmap_read(drvdata->hdmiif_map, 0x61038, &val);
+	pr_err("%s sujith LPASS_HDMITX_DMA0_CTRL =%x\n", __func__, val);
+
+	ret = regmap_read(drvdata->hdmiif_map, 0x610c8, &val);
+	pr_err("%s sujith LPASS_HDMITX_DP_METADATA_CTRL =%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x6101c, &val);
+	pr_err("%s sujith LPASS_HDMITX_SSTREAM_CTRL =%x\n", __func__, val);
+	pr_err("%s sujith end\n", __func__);
+
+#endif
 	return ret;
 }
 
@@ -194,6 +224,9 @@ static int lpass_hdmi_daiops_prepare(struct snd_pcm_substream *substream,
 {
 	int ret;
 	struct lpass_data *drvdata = snd_soc_dai_get_drvdata(dai);
+#if LOG_HDMI
+	unsigned int val;
+#endif
 
 	ret = regmap_field_write(drvdata->sstream_ctl->sstream_en, LPASS_SSTREAM_ENABLE);
 	if (ret)
@@ -203,6 +236,14 @@ static int lpass_hdmi_daiops_prepare(struct snd_pcm_substream *substream,
 	if (ret)
 		return ret;
 
+#if LOG_HDMI
+	pr_err("%s sujith\n", __func__);
+	ret = regmap_read(drvdata->hdmiif_map, 0x6101c, &val);
+	pr_err("%s sujith start streamctrl=%x\n", __func__, val);
+	ret = regmap_read(drvdata->hdmiif_map, 0x610c8, &val);
+	pr_err("%s sujith HDMITX_DP_METADATA=%x\n", __func__, val);
+	pr_err("%s sujith end\n", __func__);
+#endif
 	return ret;
 }
 
@@ -213,6 +254,9 @@ static int lpass_hdmi_daiops_trigger(struct snd_pcm_substream *substream,
 	struct lpass_dp_metadata_ctl *meta_ctl = drvdata->meta_ctl;
 	struct lpass_sstream_ctl *sstream_ctl = drvdata->sstream_ctl;
 	int ret = -EINVAL;
+#if LOG_HDMI
+	unsigned int val;
+#endif
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -226,6 +270,14 @@ static int lpass_hdmi_daiops_trigger(struct snd_pcm_substream *substream,
 		if (ret)
 			return ret;
 
+#if LOG_HDMI
+		pr_err("%s sujith\n", __func__);
+		ret = regmap_read(drvdata->hdmiif_map, 0x6101c, &val);
+		pr_err("%s sujith start streamctrl=%x\n", __func__, val);
+		ret = regmap_read(drvdata->hdmiif_map, 0x610c8, &val);
+		pr_err("%s sujith start HDMITX_DP_METADATA=%x\n", __func__, val);
+		pr_err("%s sujith end\n", __func__);
+#endif
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
@@ -242,6 +294,13 @@ static int lpass_hdmi_daiops_trigger(struct snd_pcm_substream *substream,
 		if (ret)
 			return ret;
 
+#if LOG_HDMI
+		ret = regmap_read(drvdata->hdmiif_map, 0x6101c, &val);
+		pr_err("%s sujith stop streamctrl=%x\n", __func__, val);
+		ret = regmap_read(drvdata->hdmiif_map, 0x610c8, &val);
+		pr_err("%s sujith stop HDMITX_DP_METADATA=%x\n", __func__, val);
+		pr_err("%s sujith end\n", __func__);
+#endif
 		break;
 	}
 	return ret;

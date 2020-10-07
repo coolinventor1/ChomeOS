@@ -17,7 +17,7 @@
 #include "lpass.h"
 
 #define DRV_NAME "lpass-platform"
-
+#define LOG_PLATFORM 1
 struct lpass_pcm_data {
 	int dma_ch;
 	int i2s_port;
@@ -133,6 +133,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 		drvdata->substream[dma_ch] = substream;
 	}
 	data->dma_ch = dma_ch;
+	pr_err("sujith++ =%s =dai_id==%d  dma_ch=%d\n", __func__, cpu_dai->driver->id, dma_ch);
 	ret = regmap_write(map,
 			LPAIF_DMACTL_REG(v, dma_ch, dir, data->i2s_port), 0);
 	if (ret) {
@@ -176,6 +177,9 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
 	if (v->free_dma_channel)
 		v->free_dma_channel(drvdata, data->dma_ch, dai_id);
 
+	pr_err("sujith++ =%s =dai_id==%d  dma_ch=%d\n", __func__, cpu_dai->driver->id,
+		data->dma_ch);
+
 	kfree(data);
 	return 0;
 }
@@ -197,8 +201,12 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
 	int id, dir = substream->stream;
 	int bitwidth;
 	int ret, dma_port = pcm_data->i2s_port + v->dmactl_audif_start;
+#if LOG_PLATFORM
+	struct regmap *map;
+	unsigned int reg, val;
+#endif
 	unsigned int dai_id = cpu_dai->driver->id;
-
+	pr_err("sujith++ =%s ===%d\n", __func__, cpu_dai->driver->id);
 	if (dir ==  SNDRV_PCM_STREAM_PLAYBACK) {
 		id = pcm_data->dma_ch;
 		if (dai_id == LPASS_DP_RX)
@@ -210,7 +218,7 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
 		dmactl = drvdata->wr_dmactl;
 		id = pcm_data->dma_ch - v->wrdma_channel_start;
 	}
-
+	pr_err("sujith++ =%s =dai_id==%d  dma_ch=%d\n", __func__, cpu_dai->driver->id, id);
 	bitwidth = snd_pcm_format_width(format);
 	if (bitwidth < 0) {
 		dev_err(soc_runtime->dev, "invalid bit width given: %d\n",
@@ -332,7 +340,21 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
 			ret);
 		return ret;
 	}
+#if LOG_PLATFORM
+	if (dai_id == LPASS_DP_RX)
+		map = drvdata->hdmiif_map;
+	else
+		map = drvdata->lpaif_map;
 
+	pr_err("%s sujith ", __func__);
+	reg = LPAIF_DMACTL_REG(v, pcm_data->dma_ch, substream->stream, dai_id);
+	ret = regmap_read(map, reg, &val);
+	if (ret)
+		dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n", ret);
+
+	pr_err("%s sujith hdmireaddma=%x\n", __func__, val);
+	pr_err("%s sujith end", __func__);
+#endif
 	return 0;
 }
 
@@ -355,6 +377,8 @@ static int lpass_platform_pcmops_hw_free(struct snd_soc_component *component,
 	else
 		map = drvdata->lpaif_map;
 
+	pr_err("sujith++ =%s =dai_id==%d  dma_ch=%d\n", __func__, cpu_dai->driver->id,
+		pcm_data->dma_ch);
 	reg = LPAIF_DMACTL_REG(v, pcm_data->dma_ch, substream->stream, dai_id);
 	ret = regmap_write(map, reg, 0);
 	if (ret)
@@ -377,6 +401,9 @@ static int lpass_platform_pcmops_prepare(struct snd_soc_component *component,
 	struct lpaif_dmactl *dmactl;
 	struct regmap *map;
 	int ret, id, ch, dir = substream->stream;
+#if LOG_PLATFORM
+	unsigned int reg, val;
+#endif
 	unsigned int dai_id = cpu_dai->driver->id;
 
 
@@ -396,6 +423,8 @@ static int lpass_platform_pcmops_prepare(struct snd_soc_component *component,
 		id = pcm_data->dma_ch - v->wrdma_channel_start;
 		map = drvdata->lpaif_map;
 	}
+	pr_err("sujith++ =%s =dai_id==%d  dma_ch=%d\n", __func__, cpu_dai->driver->id,
+		pcm_data->dma_ch);
 
 	ret = regmap_write(map, LPAIF_DMABASE_REG(v, ch, dir, dai_id),
 				runtime->dma_addr);
@@ -427,7 +456,17 @@ static int lpass_platform_pcmops_prepare(struct snd_soc_component *component,
 			ret);
 		return ret;
 	}
-
+#if LOG_PLATFORM
+	pr_err("%s sujith\n", __func__);
+	reg = LPAIF_DMACTL_REG(v, ch, substream->stream, dai_id);
+	ret = regmap_read(map, reg, &val);
+	if (ret) {
+		dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n",
+				ret);
+	}
+	pr_err("%s sujith hdmireaddma=%x\n", __func__, val);
+	pr_err("%s sujith end\n", __func__);
+#endif
 	return 0;
 }
 
@@ -447,8 +486,11 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 	int dir = substream->stream;
 	unsigned int reg_irqclr = 0, val_irqclr = 0;
 	unsigned int  reg_irqen = 0, val_irqen = 0, val_mask = 0;
+#if LOG_PLATFORM
+	unsigned int val;
+#endif
 	unsigned int dai_id = cpu_dai->driver->id;
-
+	pr_err("sujith++ =%s ===%d\n", __func__, cpu_dai->driver->id);
 	ch = pcm_data->dma_ch;
 	if (dir ==  SNDRV_PCM_STREAM_PLAYBACK) {
 		id = pcm_data->dma_ch;
@@ -524,6 +566,16 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 			dev_err(soc_runtime->dev, "error writing to irqen reg: %d\n", ret);
 			return ret;
 		}
+#if LOG_PLATFORM
+		pr_err("%s sujith\n", __func__);
+		ret = regmap_read(map, LPAIF_DMACTL_REG(v, ch, substream->stream, dai_id), &val);
+		if (ret) {
+			dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n",
+				ret);
+		}
+		pr_err("%s sujith start hdmireaddma=%x\n", __func__, val);
+		pr_err("%s sujith end\n", __func__);
+#endif
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
@@ -570,6 +622,16 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 				"error writing to irqen reg: %d\n", ret);
 			return ret;
 		}
+#if LOG_PLATFORM
+		pr_err("%s sujith\n", __func__);
+		ret = regmap_read(map, LPAIF_DMACTL_REG(v, ch, substream->stream, dai_id), &val);
+			if (ret) {
+				dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n",
+				ret);
+		}
+		pr_err("%s sujith stop hdmireaddma=%x\n", __func__, val);
+		pr_err("%s sujith end\n", __func__);
+#endif
 		break;
 	}
 
@@ -613,7 +675,9 @@ static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 			"error reading from rdmacurr reg: %d\n", ret);
 		return ret;
 	}
-
+#if LOG_PLATFORM
+	pr_err("%s sujith current_addr=%x base_Address=%x\n", __func__, curr_addr, base_addr);
+#endif
 	return bytes_to_frames(substream->runtime, curr_addr - base_addr);
 }
 
@@ -721,7 +785,9 @@ static irqreturn_t lpass_platform_lpaif_irq(int irq, void *data)
 		pr_err("error reading from irqstat reg: %d\n", rv);
 		return IRQ_NONE;
 	}
-
+#if LOG_PLATFORM
+	pr_err("%s sujith irq_stat=%x\n", __func__, irqs);
+#endif
 	/* Handle per channel interrupts */
 	for (chan = 0; chan < LPASS_MAX_DMA_CHANNELS; chan++) {
 		if (irqs & LPAIF_IRQ_ALL(chan) && drvdata->substream[chan]) {
@@ -749,7 +815,9 @@ static irqreturn_t lpass_platform_hdmiif_irq(int irq, void *data)
 		pr_err("error reading from irqstat reg: %d\n", rv);
 		return IRQ_NONE;
 	}
-
+#if LOG_PLATFORM
+	pr_err("%s sujith hdmi irq_stat=%x\n", __func__, irqs);
+#endif
 	/* Handle per channel interrupts */
 	for (chan = 0; chan < LPASS_MAX_HDMI_DMA_CHANNELS; chan++) {
 		if (irqs & (LPAIF_IRQ_ALL(chan) | LPAIF_IRQ_HDMI_REQ_ON_PRELOAD(chan) |

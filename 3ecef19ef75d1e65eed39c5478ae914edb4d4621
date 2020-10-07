@@ -102,6 +102,24 @@
       "parentUuid": "b083b856_1883bde4",
       "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0601f9d6_b633d7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-10-07T18:05:43Z",
+      "side": 1,
+      "message": "Looks this options try to enhance gdb debugging to resolve symbols, maybe we also need this feature to debug crashs",
+      "parentUuid": "5c968f9f_16d4aba9",
+      "revId": "3ecef19ef75d1e65eed39c5478ae914edb4d4621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

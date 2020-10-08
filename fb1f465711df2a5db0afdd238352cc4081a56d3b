@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ff3165_e1d42dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-08T21:35:12Z",
+      "side": 1,
+      "message": "What about the other patch in this series: https://patchwork.kernel.org/patch/11463531/",
+      "revId": "fb1f465711df2a5db0afdd238352cc4081a56d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

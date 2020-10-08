@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1a4a52_8adeb422",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-08T21:28:08Z",
+      "side": 1,
+      "message": "You should add a Cq-Depend: chromium:2444972 (or maybe even the top of the stack) so this doesn\u0027t get reverted without its reapplication.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "0f2ec7448a835d178f2b44e39d7a6e930ebb6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

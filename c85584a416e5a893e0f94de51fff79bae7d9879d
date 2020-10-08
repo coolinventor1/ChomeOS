@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bce0b8_bcc8d7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-08T22:51:11Z",
+      "side": 1,
+      "message": "Ran the allmodconfig locally to ensure this worked:\nARCH\u003darm64 CROSS_COMPILE\u003daarch64-cros-linux-gnu- make -j64 all",
+      "revId": "c85584a416e5a893e0f94de51fff79bae7d9879d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

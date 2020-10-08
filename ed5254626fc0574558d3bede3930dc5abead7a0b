@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9df7889_d600d079",
+        "filename": "drivers/net/wireless/realtek/rtw88/ps.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1453412
+      },
+      "writtenOn": "2020-10-08T08:33:28Z",
+      "side": 1,
+      "message": "add a missing dump status for debug",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 31
+      },
+      "revId": "ed5254626fc0574558d3bede3930dc5abead7a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

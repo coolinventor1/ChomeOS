@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f111f308_719602f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-08T00:52:49Z",
+      "side": 1,
+      "message": "Hey Grant, I reckon we can submit this. I\u0027ve not heard \"anything bad\" from the 4.19 patches being submitted 2 months ago, and our request to get NIC metadata info into stainless seems like it may take a little longer.\n\nWDYT?",
+      "revId": "b129cf9af4bf20852ab6925d9061ae27c631376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

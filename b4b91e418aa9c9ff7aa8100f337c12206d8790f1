@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cd37c1_6c5ce136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-08T20:41:13Z",
+      "side": 1,
+      "message": "Qualifies for merge exception for 87: https://g3doc.corp.google.com/company/teams/chromeos/processes/release/merging.md?cl\u003dhead#exceptions",
+      "revId": "b4b91e418aa9c9ff7aa8100f337c12206d8790f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

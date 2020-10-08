@@ -476,6 +476,9 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 out:
 	dev_err(scp->dev, "Failed to power off domain %s\n", genpd->name);
 
+	/* TODO(b/168839892): Revert after receiving some crash data */
+	BUG();
+
 	return ret;
 }
 

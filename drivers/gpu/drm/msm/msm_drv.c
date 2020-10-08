@@ -1187,6 +1187,7 @@ static int compare_name_mdp(struct device *dev, void *data)
 	return (strstr(dev_name(dev), "mdp") != NULL);
 }
 
+// MICAH looks like this is how we populate the sub devices??
 static int add_display_components(struct device *dev,
 				  struct component_match **matchptr)
 {

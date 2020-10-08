@@ -105,6 +105,20 @@ module_param_named(enable_unsafe_noiommu_mode,
 MODULE_PARM_DESC(enable_unsafe_noiommu_mode, "Enable UNSAFE, no-IOMMU mode.  This mode provides no device isolation, no DMA translation, no host kernel protection, cannot be used for device assignment to virtual machines, requires RAWIO permissions, and will taint the kernel.  If you do not know what this is for, step away. (default: false)");
 #endif
 
+struct iommu_group {
+	struct kobject kobj;
+	struct kobject *devices_kobj;
+	struct list_head devices;
+	struct mutex mutex;
+	struct blocking_notifier_head notifier;
+	void *iommu_data;
+	void (*iommu_data_release)(void *iommu_data);
+	char *name;
+	int id;
+	struct iommu_domain *default_domain;
+	struct iommu_domain *domain;
+};
+
 /*
  * vfio_iommu_group_{get,put} are only intended for VFIO bus driver probe
  * and remove functions, any use cases other than acquiring the first
@@ -118,31 +132,41 @@ struct iommu_group *vfio_iommu_group_get(struct device *dev)
 	struct iommu_group *group;
 	int __maybe_unused ret;
 
+	printk(KERN_EMERG "MICAH in vfio_iommu_group_get\n");
+
 	group = iommu_group_get(dev);
 
 #ifdef CONFIG_VFIO_NOIOMMU
+	printk(KERN_EMERG "MICAH in vfio_iommu_group_get inside ifdef\n");
 	/*
 	 * With noiommu enabled, an IOMMU group will be created for a device
 	 * that doesn't already have one and doesn't have an iommu_ops on their
 	 * bus.  We set iommudata simply to be able to identify these groups
 	 * as special use and for reclamation later.
 	 */
-	if (group || !noiommu)
+	if (group || !noiommu) {
+		printk(KERN_EMERG "MICAH last possible spot\n");
+		if (group)
+			printk(KERN_EMERG "MICAH returning group %s from iommu_group_get\n", group->name);
 		return group;
+	}
 
 	if (iommu_present(dev->bus))
-		dev_warn(dev, "iommu present (%ps), ignoring\n",
+		dev_warn(dev, "MICAH iommu present (%ps), ignoring\n",
 			 dev->bus->iommu_ops);
 
 	group = iommu_group_alloc();
-	if (IS_ERR(group))
+	if (IS_ERR(group)) {
+		printk(KERN_EMERG "MICAH warn spot 1\n");
 		return NULL;
+	}
 
 	iommu_group_set_name(group, "vfio-noiommu");
 	iommu_group_set_iommudata(group, &noiommu, NULL);
 	ret = iommu_group_add_device(group, dev);
 	if (ret) {
 		iommu_group_put(group);
+		printk(KERN_EMERG "MICAH warn spot 2\n");
 		return NULL;
 	}
 
@@ -155,9 +179,10 @@ struct iommu_group *vfio_iommu_group_get(struct device *dev)
 	 * it here.
 	 */
 	add_taint(TAINT_USER, LOCKDEP_STILL_OK);
-	dev_warn(dev, "Adding kernel taint for vfio-noiommu group on device\n");
+	dev_warn(dev, "MICAH Adding kernel taint for vfio-noiommu group on device\n");
 #endif
 
+	printk(KERN_EMERG "MICAH in vfio_iommu_group_get returning in the normal spot\n");
 	return group;
 }
 EXPORT_SYMBOL_GPL(vfio_iommu_group_get);
@@ -755,21 +780,21 @@ static int vfio_iommu_group_notifier(struct notifier_block *nb,
 		 */
 		break;
 	case IOMMU_GROUP_NOTIFY_BIND_DRIVER:
-		dev_dbg(dev, "%s: group %d binding to driver\n", __func__,
+		printk(KERN_EMERG "MICAH %s: group %d binding to driver\n", __func__,
 			iommu_group_id(group->iommu_group));
 		break;
 	case IOMMU_GROUP_NOTIFY_BOUND_DRIVER:
-		dev_dbg(dev, "%s: group %d bound to driver %s\n", __func__,
+		printk(KERN_EMERG "MICAH %s: group %d bound to driver %s\n", __func__,
 			iommu_group_id(group->iommu_group), dev->driver->name);
 		BUG_ON(vfio_group_nb_verify(group, dev));
 		break;
 	case IOMMU_GROUP_NOTIFY_UNBIND_DRIVER:
-		dev_dbg(dev, "%s: group %d unbinding from driver %s\n",
+		printk(KERN_EMERG "MICAH %s: group %d unbinding from driver %s\n",
 			__func__, iommu_group_id(group->iommu_group),
 			dev->driver->name);
 		break;
 	case IOMMU_GROUP_NOTIFY_UNBOUND_DRIVER:
-		dev_dbg(dev, "%s: group %d unbound from driver\n", __func__,
+		printk(KERN_EMERG "MICAH %s: group %d unbound from driver\n", __func__,
 			iommu_group_id(group->iommu_group));
 		/*
 		 * XXX An unbound device in a live group is ok, but we'd

@@ -338,6 +338,8 @@ static long vfio_platform_ioctl(void *device_data,
 		info.num_clks = vdev->clk_res.num_clks;
 		info.num_regulators = vdev->regulator_res.num_regulators;
 
+		printk(KERN_EMERG "MICAH device %s has %d clocks\n", vdev->name, vdev->clk_res.num_clks);
+
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
 
@@ -767,6 +769,8 @@ int vfio_platform_probe_common(struct vfio_platform_device *vdev,
 	struct iommu_group *group;
 	int ret;
 
+	printk(KERN_EMERG "MICAH In vfio_platform_probe_common\n");
+
 	if (!vdev)
 		return -EINVAL;
 
@@ -781,14 +785,14 @@ int vfio_platform_probe_common(struct vfio_platform_device *vdev,
 
 	ret = vfio_platform_get_reset(vdev);
 	if (ret && vdev->reset_required) {
-		dev_err(dev, "No reseet function found for device %s\n",
+		dev_err(dev, "No reset function found for device %s\n",
 			vdev->name);
 		return ret;
 	}
 
 	group = vfio_iommu_group_get(dev);
 	if (!group) {
-		dev_err(dev, "No IOMMU group for device %s\n", vdev->name);
+		dev_err(dev, "MICAH No IOMMU group for device %s\n", vdev->name);
 		ret = -EINVAL;
 		goto put_reset;
 	}

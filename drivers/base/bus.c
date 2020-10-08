@@ -247,6 +247,8 @@ static ssize_t drivers_probe_store(struct bus_type *bus,
 	struct device *dev;
 	int err = -EINVAL;
 
+	printk(KERN_EMERG "MICAH in drivers_probe_store\n");
+
 	dev = bus_find_device_by_name(bus, NULL, buf);
 	if (!dev)
 		return -ENODEV;

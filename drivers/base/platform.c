@@ -674,16 +674,23 @@ static int platform_drv_probe(struct device *_dev)
 	struct platform_device *dev = to_platform_device(_dev);
 	int ret;
 
+	printk(KERN_EMERG "MICAH in platform_drv_probe\n");
+
 	ret = of_clk_set_defaults(_dev->of_node, false);
-	if (ret < 0)
+	if (ret < 0) {
+		printk(KERN_EMERG "MICAH return 1\n");
 		return ret;
+	}
 
 	ret = dev_pm_domain_attach(_dev, true);
-	if (ret)
+	if (ret) {
+		printk(KERN_EMERG "MICAH goto out\n");
 		goto out;
+	}
 
 	if (drv->probe) {
 		ret = drv->probe(dev);
+		printk(KERN_EMERG "MICAH drv->probe error\n");
 		if (ret)
 			dev_pm_domain_detach(_dev, true);
 	}
@@ -694,6 +701,7 @@ out:
 		ret = -ENXIO;
 	}
 
+	printk(KERN_EMERG "MICAH normal return spot\n");
 	return ret;
 }
 

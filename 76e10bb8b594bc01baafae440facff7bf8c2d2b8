@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a655f353_7a9c6eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-10-08T07:21:54Z",
+      "side": 1,
+      "message": "yep, different between v3 (applied as FROMLIST) and v4 (current).",
+      "parentUuid": "1bc397c6_ecb90a5a",
+      "revId": "76e10bb8b594bc01baafae440facff7bf8c2d2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a904475f_1f697ef3",
@@ -54,6 +72,24 @@
       "writtenOn": "2020-10-08T05:20:19Z",
       "side": 1,
       "message": "Is the indentation also wrong upstream?",
+      "revId": "76e10bb8b594bc01baafae440facff7bf8c2d2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee0943a_1f3004dd",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-10-08T07:21:54Z",
+      "side": 1,
+      "message": "oops I had to reindent these as upstream has winbond.c splitted and using different indentation styles.",
+      "parentUuid": "a904475f_1f697ef3",
       "revId": "76e10bb8b594bc01baafae440facff7bf8c2d2b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

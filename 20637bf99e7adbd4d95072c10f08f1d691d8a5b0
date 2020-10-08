@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfbafec_76290f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-08T21:38:37Z",
+      "side": 1,
+      "message": "Is this coupled to some of the other patches in this 13 patch series? https://lkml.org/lkml/2020/7/14/931",
+      "revId": "20637bf99e7adbd4d95072c10f08f1d691d8a5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

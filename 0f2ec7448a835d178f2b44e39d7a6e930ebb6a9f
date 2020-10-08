@@ -22,6 +22,30 @@
       },
       "revId": "0f2ec7448a835d178f2b44e39d7a6e930ebb6a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d94ea64_ce887029",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-10-08T21:35:38Z",
+      "side": 1,
+      "message": "Thanks Evan. I linked it to the top of the stack.",
+      "parentUuid": "3a1a4a52_8adeb422",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "0f2ec7448a835d178f2b44e39d7a6e930ebb6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

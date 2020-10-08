@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc397c6_ecb90a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-08T05:20:19Z",
+      "side": 1,
+      "message": "It might be best to revert the FROMGIT patch, then reapply a clean(-ish) backport.",
+      "revId": "76e10bb8b594bc01baafae440facff7bf8c2d2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a904475f_1f697ef3",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-08T05:20:19Z",
+      "side": 1,
+      "message": "Is the indentation also wrong upstream?",
+      "revId": "76e10bb8b594bc01baafae440facff7bf8c2d2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

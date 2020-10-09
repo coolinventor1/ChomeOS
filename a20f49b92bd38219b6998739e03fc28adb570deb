@@ -34,6 +34,24 @@
       "parentUuid": "136999af_5d888faa",
       "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133d8919_8ad1dc50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-10-09T13:57:04Z",
+      "side": 1,
+      "message": "Unfortunately I do not have permissions to add your Intel email to CC list.\nI asked other Googlers with wider permissions to do that.\nIn the meantime can you share your thoughts about the possibility of read/write lock instead of mutex or even some diagnose why this change increase access time to this debugfs?",
+      "parentUuid": "1647c0b0_499d1145",
+      "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

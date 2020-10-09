@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c60ac2f_fdfed806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-10-09T19:56:55Z",
+      "side": 1,
+      "message": "why is this chromium? seems that it fixes a patch that landed in an upstream git",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "c85584a416e5a893e0f94de51fff79bae7d9879d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38bce0b8_bcc8d7a2",

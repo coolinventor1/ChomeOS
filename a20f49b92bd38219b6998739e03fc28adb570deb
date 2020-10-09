@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136999af_5d888faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-10-09T13:27:23Z",
+      "side": 1,
+      "message": "Mohanram can you please look at the following bugs?\nhttps://buganizer.corp.google.com/issues/170150180\nhttps://buganizer.corp.google.com/issues/170215628\nSeems contention on this lock causes a dramatic increase of access time (to about 2000ms).\nCan we use read/write lock of some kind here (it this would help of course)\n",
+      "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

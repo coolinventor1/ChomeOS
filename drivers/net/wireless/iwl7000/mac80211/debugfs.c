@@ -150,68 +150,14 @@ static const struct file_operations aqm_ops = {
 	.llseek = default_llseek,
 };
 
-static ssize_t
-uapsd_black_list_write(struct file *file, const char __user *user_buf,
-		       size_t count, loff_t *ppos)
+static ssize_t aql_txq_limit_read(struct file *file,
+				  char __user *user_buf,
+				  size_t count,
+				  loff_t *ppos)
 {
-	struct uapsd_black_list *uapsd_bl = NULL, *old;
 	struct ieee80211_local *local = file->private_data;
-	unsigned int oui, num_oui, blsz;
-	char *buf, *pos, *buf_ptr;
-	int ret;
-
-	buf = memdup_user_nul(user_buf, count);
-	if (!buf)
-		return -ENOMEM;
-
-	mutex_lock(&local->mtx);
-
-	old = rcu_dereference_protected(local->uapsd_black_list,
-					lockdep_is_held(&local->mtx));
-	if (old)
-		num_oui = old->num_oui + 1;
-	else
-		num_oui = 1;
-
-	for (buf_ptr = buf; *buf_ptr; buf_ptr++) {
-		if (*buf_ptr == '\n')
-			num_oui++;
-	}
-	buf_ptr = buf;
-
-	/* can't use krealloc since it would free old */
-	blsz = sizeof(*uapsd_bl) + sizeof(uapsd_bl->oui[0]) * num_oui;
-	uapsd_bl = kzalloc(blsz, GFP_KERNEL);
-	if (!uapsd_bl) {
-		ret = -ENOMEM;
-		goto out_unlock;
-	}
-
-	if (old) {
-		memcpy(&uapsd_bl->oui[0], &old->oui[0],
-		       sizeof(uapsd_bl->oui[0]) * old->num_oui);
-		uapsd_bl->num_oui = old->num_oui;
-	}
-
-	pos = buf_ptr;
-	while ((buf_ptr = strsep(&pos, "\n"))) {
-		if (!*buf_ptr)
-			continue;
-
-		ret = kstrtouint(buf_ptr, 16, &oui);
-		if (ret)
-			goto out_unlock;
-
-		uapsd_bl->oui[uapsd_bl->num_oui] = oui;
-		uapsd_bl->num_oui++;
-	}
-
-	rcu_assign_pointer(local->uapsd_black_list, uapsd_bl);
-	if (old)
-		kfree_rcu(old, rcu_head);
-	buf = NULL;
-	uapsd_bl = NULL;
-	ret = count;
+	char buf[400];
+	int len = 0;
 
 out_unlock:
 	mutex_unlock(&local->mtx);
@@ -501,6 +447,13 @@ void debugfs_hw_add(struct ieee80211_local *local)
 
 	if (local->ops->wake_tx_queue)
 		DEBUGFS_ADD_MODE(aqm, 0600);
+
+	debugfs_create_u16("airtime_flags", 0600,
+			   phyd, &local->airtime_flags);
+
+	DEBUGFS_ADD(aql_txq_limit);
+	debugfs_create_u32("aql_threshold", 0600,
+			   phyd, &local->aql_threshold);
 
 	statsd = debugfs_create_dir("statistics", phyd);
 

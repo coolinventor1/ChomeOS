@@ -2705,3 +2705,64 @@ static inline void cfg80211_bss_iter(struct wiphy *wiphy,
 	 */
 }
 #endif /* CFG80211_VERSION < KERNEL_VERSION(5,3,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(5,4,0)
+static inline bool nl80211_is_6ghz(enum nl80211_band band)
+{
+	return false;
+}
+#else
+static inline bool nl80211_is_6ghz(enum nl80211_band band)
+{
+	return band == NL80211_BAND_6GHZ;
+}
+#endif /* CFG80211_VERSION < KERNEL_VERSION(5,4,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(9,9,9)
+#define ieee80211_preamble_he() 0
+#define ftm_non_trigger_based(peer)	0
+#define ftm_trigger_based(peer)	0
+#else
+#define ftm_non_trigger_based(peer)	((peer)->ftm.non_trigger_based)
+#define ftm_trigger_based(peer)	((peer)->ftm.trigger_based)
+#define ieee80211_preamble_he() BIT(NL80211_PREAMBLE_HE)
+#endif
+
+#if CFG80211_VERSION < KERNEL_VERSION(5,6,0)
+int ieee80211_get_vht_max_nss(struct ieee80211_vht_cap *cap,
+			      enum ieee80211_vht_chanwidth bw,
+			      int mcs, bool ext_nss_bw_capable,
+			      unsigned int max_vht_nss);
+#endif
+
+#if CFG80211_VERSION < KERNEL_VERSION(99,99,0)
+#define NL80211_EXT_FEATURE_PROTECTED_TWT -1
+#endif
+
+static inline size_t cfg80211_rekey_get_kek_len(struct cfg80211_gtk_rekey_data *data)
+{
+#if CFG80211_VERSION < KERNEL_VERSION(5,8,0)
+	return NL80211_KEK_LEN;
+#else
+	return data->kek_len;
+#endif
+}
+
+static inline size_t cfg80211_rekey_get_kck_len(struct cfg80211_gtk_rekey_data *data)
+{
+#if CFG80211_VERSION < KERNEL_VERSION(5,8,0)
+	return NL80211_KCK_LEN;
+#else
+	return data->kck_len;
+#endif
+}
+
+static inline size_t cfg80211_rekey_akm(struct cfg80211_gtk_rekey_data *data)
+{
+#if CFG80211_VERSION < KERNEL_VERSION(5,8,0)
+	/* we dont really use this */
+	return 0;
+#else
+	return data->akm;
+#endif
+}

@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "abf064e1_4d670f40",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,25 @@
       "side": 1,
       "message": "I believe mt8183-gamma, mt8192-gamma still has dither function, but in display pipeline, there is another dither function block. In order to activate only one dither function, you disable dither function inside gamma. But I would like to keep dither function in gamma because it really has it, and modify crtc code to decide which dither function it want to use (use dither\u0027s dither function or gamma\u0027s dither function).",
       "revId": "b37f196fe5f884e0edd681375dcb1f59978a7a0d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33b9ec2_24a715c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-10-09T01:24:36Z",
+      "side": 1,
+      "message": "there is no dither function in mt8183 or mt8192 gamma module, please double confirm this in gamma coda(register map)",
+      "parentUuid": "abf064e1_4d670f40",
+      "revId": "b37f196fe5f884e0edd681375dcb1f59978a7a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

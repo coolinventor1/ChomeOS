@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "683b1c7c_1b5f405e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-09T20:39:55Z",
+      "side": 1,
+      "message": "Because it\u0027s not submitted upstream yet. I wrote up this patch on Wednesday, based on the failures that Prashant posted last week for arm/arm64 compilation in the CQ run. I submitted the patch to Mika and he told me that he\u0027ll submit it upstream after v5.10-rc1 is released.",
+      "parentUuid": "6c60ac2f_fdfed806",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "c85584a416e5a893e0f94de51fff79bae7d9879d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38bce0b8_bcc8d7a2",

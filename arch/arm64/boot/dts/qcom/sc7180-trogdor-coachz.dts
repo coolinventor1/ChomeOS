@@ -52,7 +52,10 @@ ap_ts_pen_1v8: &i2c4 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <9 IRQ_TYPE_LEVEL_LOW>;
 
-		post-power-on-delay-ms = <20>;
+		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
+
+		post-power-on-delay-ms = <10>;
+		post-gpio-reset-delay-ms = <120>;
 		hid-descr-addr = <0x0001>;
 
 		vdd-supply = <&pp3300_ts>;
@@ -97,6 +100,16 @@ i2c_wlc: &i2c5 {
 
 	pinconf {
 		pins = "gpio52";
+	};
+};
+
+&ts_reset_l {
+	pinconf {
+		/*
+		 * We want reset state by default and it will be up to the
+		 * driver to disable this when it's ready.
+		 */
+		output-low;
 	};
 };
 

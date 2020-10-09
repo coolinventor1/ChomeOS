@@ -16,6 +16,24 @@
       "message": "What about the other patch in this series: https://patchwork.kernel.org/patch/11463531/",
       "revId": "fb1f465711df2a5db0afdd238352cc4081a56d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffc84a1_79501215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-10-09T07:25:51Z",
+      "side": 1,
+      "message": "Thanks. Added to the series https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2461169 .",
+      "parentUuid": "95ff3165_e1d42dda",
+      "revId": "fb1f465711df2a5db0afdd238352cc4081a56d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

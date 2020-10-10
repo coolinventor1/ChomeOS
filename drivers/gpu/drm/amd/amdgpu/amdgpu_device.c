@@ -30,6 +30,7 @@
 #include <linux/module.h>
 #include <linux/console.h>
 #include <linux/slab.h>
+#include <linux/gpio.h>
 
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_probe_helper.h>
@@ -2962,6 +2963,16 @@ fence_driver_init:
 		r = amdgpu_pmu_init(adev);
 	if (r)
 		dev_err(adev->dev, "amdgpu_pmu_init failed\n");
+		
+	adev->power_gpio = gpio_to_desc(504);
+	if (adev->power_gpio) {
+	        int ret;
+		printk("DDD found gpio %p\n");
+		ret = gpio_request_one(504, GPIOF_ACTIVE_LOW|GPIOF_INIT_HIGH|GPIOF_DIR_OUT|GPIOF_EXPORT, "amdgpu_dgpu_power");
+		if (!(ret == 0 || ret == -EBUSY)) {
+			adev->power_gpio = NULL;
+		}
+	}
 
 	return 0;
 
@@ -3138,6 +3149,10 @@ int amdgpu_device_suspend(struct drm_device *dev, bool suspend, bool fbcon)
 		/* Shut down the device */
 		pci_disable_device(dev->pdev);
 		pci_set_power_state(dev->pdev, PCI_D3hot);
+		if (adev->power_gpio) {
+			printk("amdgpu power off\n");
+			gpiod_set_value(adev->power_gpio, 0);
+		}
 	} else {
 		r = amdgpu_asic_reset(adev);
 		if (r)
@@ -3169,6 +3184,12 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 		return 0;
 
 	if (resume) {
+		if (adev->power_gpio) {
+			msleep(1000); // give some time for gpio to resume?
+			gpiod_set_value(adev->power_gpio, 1);
+			printk("amdgpu power on\n");
+			msleep(500);
+		}
 		pci_set_power_state(dev->pdev, PCI_D0);
 		pci_restore_state(dev->pdev);
 		r = pci_enable_device(dev->pdev);

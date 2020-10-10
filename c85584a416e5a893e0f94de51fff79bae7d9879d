@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b200aa_ff4ff265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-10T02:07:47Z",
+      "side": 1,
+      "message": "We\u0027d discussed this earlier and Casey\u0027s already created the bug: https://buganizer.corp.google.com/issues/170413196",
+      "parentUuid": "9eae81d7_47de6a78",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "c85584a416e5a893e0f94de51fff79bae7d9879d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38bce0b8_bcc8d7a2",

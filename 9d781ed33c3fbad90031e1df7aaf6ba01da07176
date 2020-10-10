@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "92db20bc_a46613a3",
         "filename": "/COMMIT_MSG",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Will this patch be sent to upstream for review? If no, please prefix with \"CHROMIUM:\".",
       "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a9d16023_29d05e78",
         "filename": "/COMMIT_MSG",
@@ -32,10 +33,28 @@
       "message": "Currently we have enable the link statistics by default on bluetooth as per the ask from Google. So we shall not publish this CL to open source. \n\nAlso, in future once we have this feature under experimental feature then this could be published to open source",
       "parentUuid": "92db20bc_a46613a3",
       "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d069f76c_fedfd97a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-10-10T02:13:14Z",
+      "side": 1,
+      "message": "Then please prefix with \"CHROMIUM: \".",
+      "parentUuid": "a9d16023_29d05e78",
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
       "key": {
         "uuid": "5e1c6a96_1f9b8fd0",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +68,33 @@
       "side": 1,
       "message": "Just nits. Otherwise, LGTM. Thanks.",
       "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95af971_ce640db6",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-10-10T02:13:14Z",
+      "side": 1,
+      "message": "In our internal discussion, we would prefer 1-second period to have a finer resolution of events. Could you please update it here?",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 10
+      },
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "65ebc320_846fd4e0",
         "filename": "drivers/bluetooth/btintel.c",
@@ -66,10 +108,10 @@
       "side": 1,
       "message": "Do you need to check if the features support the new debug events prior to setting the period?",
       "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9b54c184_dea1f0e1",
         "filename": "drivers/bluetooth/btintel.c",
@@ -84,8 +126,7 @@
       "message": "This check already done @ line no. 816",
       "parentUuid": "65ebc320_846fd4e0",
       "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

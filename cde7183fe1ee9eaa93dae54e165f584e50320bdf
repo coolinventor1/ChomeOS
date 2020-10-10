@@ -70,6 +70,23 @@
       },
       "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f72a99a_e3d44f2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-10T00:52:29Z",
+      "side": 1,
+      "message": "lgtm\n\nThis CL reverts back to c3927ddf5ac25bf02d2e880addf24b8f321281df\n\nNo differences with the state of the tree at c3927ddf5ac25bf02d2e880addf24b8f321281df:\n\n$ git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/38/2463338/2\n\u003csnip\u003e\n$ git diff FETCH_HEAD..c3927ddf5ac25bf02d2e880addf24b8f321281df -- drivers/net/wireless/iwl7000\n$ \n\nNo other commits in iwl7000 that could be a problem:\n\n$ git diff FETCH_HEAD^..02fbd39ea9f03022fb381fa2cce7a0303eb54275 -- drivers/net/wireless/iwl7000\n$",
+      "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

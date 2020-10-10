@@ -22,6 +22,30 @@
       },
       "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2551daf4_8baeaf23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2020-10-10T00:15:19Z",
+      "side": 1,
+      "message": "After testing the command without the flag again, I didn\u0027t see any conflicts.\n\nI was originally struggling with conflicts because i used cros/master as my TOT and that created lots of problems when reverting the patch.",
+      "parentUuid": "d320751a_0b90f17d",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

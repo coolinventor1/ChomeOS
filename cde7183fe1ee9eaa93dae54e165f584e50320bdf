@@ -46,6 +46,30 @@
       },
       "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c739830d_66c1eed3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-10T00:28:10Z",
+      "side": 1,
+      "message": "That\u0027s reassuring :-) Can you update the commit messages to remove \u0027-X theirs\u0027? So it doesn\u0027t get copy-pasted in the future.",
+      "parentUuid": "2551daf4_8baeaf23",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

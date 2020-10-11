@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b19af110_523c2e4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2020-10-11T12:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d069f76c_fedfd97a",
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5e1c6a96_1f9b8fd0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -84,6 +102,30 @@
       "writtenOn": "2020-10-10T02:13:14Z",
       "side": 1,
       "message": "In our internal discussion, we would prefer 1-second period to have a finer resolution of events. Could you please update it here?",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 10
+      },
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39251c2c_cac7d042",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2020-10-11T12:40:25Z",
+      "side": 1,
+      "message": "Keeping 1 sec periodicity  shall be too aggressive and this may affect the audio use case as well. Let me discuss with FW team and get back to you",
+      "parentUuid": "b95af971_ce640db6",
       "range": {
         "startLine": 809,
         "startChar": 4,

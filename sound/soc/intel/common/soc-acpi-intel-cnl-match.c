@@ -47,6 +47,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_cnl_machines[] = {
 		.sof_tplg_filename = "sof-cml-rt1011-rt5682.tplg",
 	},
 	{
+                .id = "10EC1015",
+                .drv_name = "cml_rt1015_rt5682",
+                .quirk_data = &cml_codecs,
+                .sof_fw_filename = "sof-cnl.ri",
+                .sof_tplg_filename = "sof-cml-rt1015-rt5682.tplg",
+        }, 
+	{
 		.id = "DLGS7219",
 		.drv_name = "cml_da7219_max98357a",
 		.quirk_data = &cml_spk_codecs,

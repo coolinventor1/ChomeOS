@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ab105c_06b6a736",
+        "filename": "sound/soc/intel/boards/cml_rt1015_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2020-10-12T08:40:41Z",
+      "side": 1,
+      "message": "remove the tdm settings. By default 1015 config i2s mode with 2 speakers.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 36
+      },
+      "revId": "873924a1629a2bd083fea3809832c753a97c415a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "42396375_920d6de1",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,24 @@
       "side": 1,
       "message": "The Sean Paul script doesn\u0027t show a meaningful diff, so I\u0027m OK with ignoring the script on this occasion.",
       "revId": "eec9876e7b278695408ac9f6b8d410390aa7515e",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259712bf_79b32955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-12T23:48:10Z",
+      "side": 1,
+      "message": "submitted via merge commit chromium:2441476",
+      "revId": "eec9876e7b278695408ac9f6b8d410390aa7515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

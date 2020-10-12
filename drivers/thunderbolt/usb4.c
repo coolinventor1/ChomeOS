@@ -1186,6 +1186,21 @@ int usb4_port_enumerate_retimers(struct tb_port *port)
 				  USB4_SB_OPCODE, &val, sizeof(val));
 }
 
+int usb4_port_router_offline(struct tb_port *port, bool offline)
+{
+	u32 val = offline;
+	int ret;
+
+	ret = usb4_port_sb_write(port, USB4_SB_TARGET_ROUTER, 0,
+				  USB4_SB_METADATA, &val, sizeof(val));
+	if (ret)
+		return ret;
+
+	val = USB4_SB_OPCODE_ROUTER_OFFLINE;
+	return usb4_port_sb_write(port, USB4_SB_TARGET_ROUTER, 0,
+				  USB4_SB_OPCODE, &val, sizeof(val));
+}
+
 static inline int usb4_port_retimer_op(struct tb_port *port, u8 index,
 				       enum usb4_sb_opcode opcode,
 				       int timeout_msec)
@@ -1258,6 +1273,23 @@ int usb4_port_retimer_is_last(struct tb_port *port, u8 index)
 	ret = usb4_port_retimer_read(port, index, USB4_SB_METADATA, &metadata,
 				     sizeof(metadata));
 	return ret ? ret : metadata & 1;
+}
+
+int usb4_port_set_inbound_sbtx(struct tb_port *port, u8 index, bool set)
+{
+	int ret = usb4_port_retimer_op(port, index, set ?
+				       USB4_SB_OPCODE_SET_INBOUND_SBTX :
+				       USB4_SB_OPCODE_UNSET_INBOUND_SBTX, 500);
+	/*
+	 * Per the USB4 retimer spec, the retimer is not required to send an
+	 * RT (Retimer Transaction) response for the first SET_INBOUND_SBTX
+	 * command
+	 */
+	if (ret == -ENODEV && set)
+		return usb4_port_retimer_op(port, index,
+					    USB4_SB_OPCODE_SET_INBOUND_SBTX,
+					    500);
+	return ret;
 }
 
 /**

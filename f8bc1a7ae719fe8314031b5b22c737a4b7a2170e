@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaa21ce_2ae1db35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-10-12T12:00:52Z",
+      "side": 1,
+      "message": "Hi Nicolas, please help to review this patch, fix display shift issue at kernel stage. This patch reset anx7625 MIPI RX module after MIPI tx signal stable.\nThanks,\nXin",
+      "revId": "f8bc1a7ae719fe8314031b5b22c737a4b7a2170e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

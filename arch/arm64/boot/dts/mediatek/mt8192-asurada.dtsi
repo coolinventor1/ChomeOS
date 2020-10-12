@@ -239,6 +239,7 @@
 	mediatek,dmic-mode = <1>; /* one-wire */
 	mediatek,mic-type-0 = <2>; /* DMIC */
 	mediatek,mic-type-2 = <2>; /* DMIC */
+	mediatek,ul_sleep_ms = <50>;
 };
 
 /* for CORE */

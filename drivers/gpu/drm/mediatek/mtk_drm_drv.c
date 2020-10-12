@@ -611,7 +611,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			}
 
 			ret = mtk_ddp_comp_init(dev->parent, node, comp,
-						comp_id, NULL);
+						comp_id);
 			if (ret) {
 				of_node_put(node);
 				goto err_node;

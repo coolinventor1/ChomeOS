@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffffdd67_67455970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-10-12T05:51:17Z",
+      "side": 1,
+      "message": "Friendly ping.  This is just a cleanup to prevent unnecessary noise in future changes.",
+      "revId": "545afbfdf021e5a811172e8ee3372b6998fbcb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

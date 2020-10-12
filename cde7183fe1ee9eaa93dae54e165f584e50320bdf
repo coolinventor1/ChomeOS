@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf58312c_7fbfc701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-12T22:07:50Z",
+      "side": 1,
+      "message": "BTW, the +2 was assuming that this comment would be resolved before landing the CL. Too late now and relatively low severity so not a big deal, but in the future please make sure comments have been addressed before submitting the CLs.",
+      "parentUuid": "c739830d_66c1eed3",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "cde7183fe1ee9eaa93dae54e165f584e50320bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0f72a99a_e3d44f2c",

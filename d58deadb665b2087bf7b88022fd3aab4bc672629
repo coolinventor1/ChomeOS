@@ -16,6 +16,23 @@
       "message": "Maybe we can land this first to mitigate b:170050587, and revert it if Arm prefers a different fix in the future.",
       "revId": "d58deadb665b2087bf7b88022fd3aab4bc672629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38782b03_e2901aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-12T05:43:10Z",
+      "side": 1,
+      "message": "I\u0027d really like to have Anders review this as I don\u0027t have context. But if that takes more than a couple of days, fine by me.",
+      "revId": "d58deadb665b2087bf7b88022fd3aab4bc672629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

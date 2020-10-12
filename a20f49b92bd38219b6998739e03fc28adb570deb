@@ -52,6 +52,24 @@
       "parentUuid": "1647c0b0_499d1145",
       "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bffe91e_d533cb79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305524
+      },
+      "writtenOn": "2020-10-12T11:15:06Z",
+      "side": 1,
+      "message": "Typically Gem context closure is serialized with ctx-\u003emutex. So holding mutex is stable to access the memory in GEM context.\nif i915_gem_object debugfs called during the GEM context getting closed by corresponding client/FD, then debugfs will be crashed due to accessing freed memory. Hence debugfs access to file_priv protected with ctx-\u003emutex.\n\nChecked debugfs with kernel 5.4.69 and Access time not increased on dedede board.\n\n   #time(cat /sys/kernel/debug/dri/0/i915_gem_objects)\n   real    0m0.022s\n   user    0m0.002s\n   sys     0m0.006s\n\n\n\nTook i915_gem_object_info function trace and duration is 2ms to 4ms. \nChecked the trace with/without this CL and execution time almost same. \n\nBelow log you can see multiple \"cat i915_gem_objects\" trace.\n\n#     TIME        CPU  TASK/PID       ||||     DURATION                  FUNCTION CALLS\n#      |          |     |    |        ||||      |   |                     |   |   |   |\n12880.085040 |   3)   cat-17549    |  .... | # 3559.323 us |  i915_gem_object_info();\n12894.140895 |   3)   cat-17551    |  .... | # 2753.000 us |  i915_gem_object_info();\n12905.797407 |   2)   cat-17553    |  .... | # 2763.251 us |  i915_gem_object_info();",
+      "parentUuid": "133d8919_8ad1dc50",
+      "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

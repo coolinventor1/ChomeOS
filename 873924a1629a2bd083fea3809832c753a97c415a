@@ -22,6 +22,30 @@
       },
       "revId": "873924a1629a2bd083fea3809832c753a97c415a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c293a7c7_0dc3d976",
+        "filename": "sound/soc/intel/boards/cml_rt1015_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2020-10-12T13:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ab105c_06b6a736",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 36
+      },
+      "revId": "873924a1629a2bd083fea3809832c753a97c415a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

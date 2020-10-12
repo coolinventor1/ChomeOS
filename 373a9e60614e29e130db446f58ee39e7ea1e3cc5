@@ -33,6 +33,24 @@
       "message": "@Yong @Evan - should we cherry pick this patch to R87 branch ?",
       "revId": "373a9e60614e29e130db446f58ee39e7ea1e3cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69563580_df5c8d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-12T18:50:50Z",
+      "side": 1,
+      "message": "Yes, but we should get confirmation from somebody that the issue is resolved. I\u0027ve asked on the bug for Quanta to test.",
+      "parentUuid": "b196df1c_36502c2f",
+      "revId": "373a9e60614e29e130db446f58ee39e7ea1e3cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

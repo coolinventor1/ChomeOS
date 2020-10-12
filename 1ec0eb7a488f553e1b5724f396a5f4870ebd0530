@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1b6db1_531a20de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-12T23:47:28Z",
+      "side": 1,
+      "message": "submitted via merge commit chromium:2441476",
+      "revId": "1ec0eb7a488f553e1b5724f396a5f4870ebd0530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

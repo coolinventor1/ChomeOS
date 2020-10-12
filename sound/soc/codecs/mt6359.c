@@ -1302,6 +1302,10 @@ static int mt_ul_src_dmic_event(struct snd_soc_dapm_widget *w,
 		regmap_write(priv->regmap,
 			     MT6359_AFE_UL_SRC_CON0_H, 0x0000);
 		break;
+	case SND_SOC_DAPM_POST_PMU:
+		/* skip first 50ms to avoid recording pop noise */
+		msleep(50);
+		break;
 	default:
 		break;
 	}
@@ -1329,6 +1333,10 @@ static int mt_ul_src_34_dmic_event(struct snd_soc_dapm_widget *w,
 	case SND_SOC_DAPM_POST_PMD:
 		regmap_write(priv->regmap,
 			     MT6359_AFE_ADDA6_L_SRC_CON0_H, 0x0000);
+		break;
+	case SND_SOC_DAPM_POST_PMU:
+		/* skip first 50ms to avoid recording pop noise */
+		msleep(50);
 		break;
 	default:
 		break;
@@ -2049,25 +2057,18 @@ static const struct snd_soc_dapm_widget mt6359_dapm_widgets[] = {
 			      mt_mtkaif_tx_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
 
-	SND_SOC_DAPM_SUPPLY_S("UL_SRC", SUPPLY_SEQ_UL_SRC,
-			      MT6359_AFE_UL_SRC_CON0_L,
-			      UL_SRC_ON_TMP_CTL_SFT, 0,
-			      NULL, 0),
-
 	SND_SOC_DAPM_SUPPLY_S("UL_SRC_DMIC", SUPPLY_SEQ_UL_SRC_DMIC,
-			      SND_SOC_NOPM, 0, 0,
-			      mt_ul_src_dmic_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-
-	SND_SOC_DAPM_SUPPLY_S("UL_SRC_34", SUPPLY_SEQ_UL_SRC,
-			      MT6359_AFE_ADDA6_UL_SRC_CON0_L,
-			      ADDA6_UL_SRC_ON_TMP_CTL_SFT, 0,
-			      NULL, 0),
+			      MT6359_AFE_UL_SRC_CON0_L, UL_SRC_ON_TMP_CTL_SFT,
+			      0, mt_ul_src_dmic_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD |
+			      SND_SOC_DAPM_POST_PMU),
 
 	SND_SOC_DAPM_SUPPLY_S("UL_SRC_34_DMIC", SUPPLY_SEQ_UL_SRC_DMIC,
-			      SND_SOC_NOPM, 0, 0,
+			      MT6359_AFE_ADDA6_UL_SRC_CON0_L,
+			      ADDA6_UL_SRC_ON_TMP_CTL_SFT, 0,
 			      mt_ul_src_34_dmic_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD |
+			      SND_SOC_DAPM_POST_PMU),
 
 	SND_SOC_DAPM_MUX("MISO0_MUX", SND_SOC_NOPM, 0, 0, &miso0_mux_control),
 	SND_SOC_DAPM_MUX("MISO1_MUX", SND_SOC_NOPM, 0, 0, &miso1_mux_control),
@@ -2253,11 +2254,9 @@ static const struct snd_soc_dapm_route mt6359_dapm_routes[] = {
 	{"UL_SRC_MUX", "AMIC", "ADC_R"},
 	{"UL_SRC_MUX", "DMIC", "DMIC0_MUX"},
 	{"UL_SRC_MUX", "DMIC", "DMIC1_MUX"},
-	{"UL_SRC_MUX", NULL, "UL_SRC"},
 
 	{"UL2_SRC_MUX", "AMIC", "ADC_3"},
 	{"UL2_SRC_MUX", "DMIC", "DMIC2_MUX"},
-	{"UL2_SRC_MUX", NULL, "UL_SRC_34"},
 
 	{"DMIC0_MUX", "DMIC_DATA0", "AIN0_DMIC"},
 	{"DMIC0_MUX", "DMIC_DATA1_L", "AIN2_DMIC"},

@@ -1408,6 +1408,10 @@ static int mt_ul_src_dmic_event(struct snd_soc_dapm_widget *w,
 		/* default one wire, 3.25M */
 		regmap_update_bits(priv->regmap, MT6359_AFE_UL_SRC_CON0_L,
 				   0xfffc, 0x0000);
+
+		/* skip first 50ms to avoid recording pop noise */
+		msleep(50);
+
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		regmap_write(priv->regmap,

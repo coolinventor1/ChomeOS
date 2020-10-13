@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350cf56b_395a8f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:10:31Z",
+      "side": 1,
+      "message": "Part of a 2-part series here: https://patchwork.kernel.org/project/linux-pm/patch/1665283.zxI7kaGBi8@kreacher/\n\nWe have both. Interestingly they\u0027re not next to each other here or in upstream, there\u0027s a patch injected between them. Maybe it\u0027s a fix to this one. Either way, cq-depend bundle again to the rescue.",
+      "revId": "0d0bbcd5f81f92f34bb0e4449096cde4689a997c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

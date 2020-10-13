@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68572bfa_ca04e9de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-13T20:00:20Z",
+      "side": 1,
+      "message": "Guenter, is this something that would inconvenience your debugging?",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

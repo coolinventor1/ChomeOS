@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323c0d1a_2b71b3f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:01:25Z",
+      "side": 1,
+      "message": "2-part series from here, we have both: https://lore.kernel.org/lkml/20200623051233.1419218-1-srinivas.pandruvada@linux.intel.com/",
+      "revId": "94c65199ea5c03849d752cf69a6230a0e7ecf8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

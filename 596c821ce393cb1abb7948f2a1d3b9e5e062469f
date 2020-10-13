@@ -34,6 +34,23 @@
       "parentUuid": "7db2e6c6_6e4cd768",
       "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d815bbc_88e27885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-13T21:57:32Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e Correct, I can only test on a skylab dut, which shows some alsa devices in alsamixer, but can\u0027t verify whether they actually make any sound.\n\nWe do have some loopback tests you can run in the lab, can you send this patch to ALSA mailing list and get feedback from Pierre from intel on it?",
+      "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18c13f6_ec752d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:08:24Z",
+      "side": 1,
+      "message": "One-off patch here: https://lkml.org/lkml/2020/7/14/1158 . Possibly needed a Fixes tag? But since this whole bundle is cq-depended together everything should be fine.",
+      "revId": "ef18a2ad365ac877ec2858b0c1bbf842f27ab0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

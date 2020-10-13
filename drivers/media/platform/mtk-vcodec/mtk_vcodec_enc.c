@@ -293,13 +293,6 @@ static int vidioc_try_fmt(struct v4l2_format *f,
 			(pix_fmt_mp->height + 32) <= MTK_VENC_MAX_H)
 			pix_fmt_mp->height += 32;
 
-		mtk_v4l2_debug(0,
-			"before resize width=%d, height=%d, after resize width=%d, height=%d, sizeimage=%d %d",
-			tmp_w, tmp_h, pix_fmt_mp->width,
-			pix_fmt_mp->height,
-			pix_fmt_mp->plane_fmt[0].sizeimage,
-			pix_fmt_mp->plane_fmt[1].sizeimage);
-
 		pix_fmt_mp->num_planes = fmt->num_planes;
 		pix_fmt_mp->plane_fmt[0].sizeimage =
 				pix_fmt_mp->width * pix_fmt_mp->height +
@@ -323,6 +316,14 @@ static int vidioc_try_fmt(struct v4l2_format *f,
 				pix_fmt_mp->plane_fmt[2].bytesperline =
 				pix_fmt_mp->width / 2;
 		}
+
+		mtk_v4l2_debug(0,
+			"before resize width=%d, height=%d, after resize width=%d, height=%d, sizeimage=%d %d %d",
+			tmp_w, tmp_h, pix_fmt_mp->width,
+			pix_fmt_mp->height,
+			pix_fmt_mp->plane_fmt[0].sizeimage,
+			pix_fmt_mp->plane_fmt[1].sizeimage,
+			pix_fmt_mp->plane_fmt[2].sizeimage);
 	}
 
 	for (i = 0; i < pix_fmt_mp->num_planes; i++)
@@ -490,6 +491,7 @@ static int vidioc_venc_s_fmt_out(struct file *file, void *priv,
 	q_data->coded_height = f->fmt.pix_mp.height;
 
 	q_data->field = f->fmt.pix_mp.field;
+
 	ctx->colorspace = f->fmt.pix_mp.colorspace;
 	ctx->ycbcr_enc = f->fmt.pix_mp.ycbcr_enc;
 	ctx->quantization = f->fmt.pix_mp.quantization;
@@ -1087,8 +1089,8 @@ static int mtk_venc_param_change(struct mtk_vcodec_ctx *ctx)
 
 	if (mtk_buf->param_change & MTK_ENCODE_PARAM_BITRATE) {
 		enc_prm.bitrate = mtk_buf->enc_params.bitrate;
-		mtk_v4l2_debug(1, "[%d] id=%d, change param br=%d",
-				ctx->id,
+		mtk_v4l2_debug(0, "[%p] id=%d, change param br=%d",
+				ctx,
 				vb2_v4l2->vb2_buf.index,
 				enc_prm.bitrate);
 		ret |= venc_if_set_param(ctx,
@@ -1195,19 +1197,28 @@ static void mtk_venc_worker(struct work_struct *work)
 		frm_buf.fb_addr[i].size =
 				(size_t)src_buf->vb2_buf.planes[i].length -
 			src_buf->planes[i].data_offset;
+
+		frm_buf.fb_addr[i].va = vb2_plane_vaddr(&src_buf->vb2_buf, i) +
+			src_buf->planes[i].data_offset;
 	}
 	bs_buf.va = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
 	bs_buf.dma_addr = vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
 	bs_buf.size = (size_t)dst_buf->vb2_buf.planes[0].length;
 
 	mtk_v4l2_debug(2,
-			"Framebuf PA=%llx Size=0x%zx;PA=0x%llx Size=0x%zx;PA=0x%llx Size=%zu",
+			"Framebuf PA=0x%llx Size=0x%zx VA=%p;PA=0x%llx Size=0x%zx VA=%p;PA=0x%llx Size=0x%zx VA=%p;data_offset=%d,%d,%d",
 			(u64)frm_buf.fb_addr[0].dma_addr,
 			frm_buf.fb_addr[0].size,
+			frm_buf.fb_addr[0].va,
 			(u64)frm_buf.fb_addr[1].dma_addr,
 			frm_buf.fb_addr[1].size,
+			frm_buf.fb_addr[1].va,
 			(u64)frm_buf.fb_addr[2].dma_addr,
-			frm_buf.fb_addr[2].size);
+			frm_buf.fb_addr[2].size
+			frm_buf.fb_addr[2].va
+			src_buf->planes[0].data_offset,
+			src_buf->planes[1].data_offset,
+			src_buf->planes[2].data_offset);
 
 	ret = venc_if_encode(ctx, VENC_START_OPT_ENCODE_FRAME,
 			     &frm_buf, &bs_buf, &enc_result);

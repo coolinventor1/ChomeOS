@@ -131,6 +131,7 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 		mtk_vcodec_err(vpu, "AP_IPIMSG_ENC_INIT fail");
 		return -EINVAL;
 	}
+	//mtk_vcodec_fw_dump_log(vpu->ctx->dev->fw_handler);
 
 	mtk_vcodec_debug_leave(vpu);
 
@@ -216,6 +217,7 @@ int vpu_enc_set_param(struct venc_vpu_inst *vpu,
 			       "AP_IPIMSG_ENC_SET_PARAM %d fail", id);
 		return -EINVAL;
 	}
+	//mtk_vcodec_fw_dump_log(vpu->ctx->dev->fw_handler);
 
 	mtk_vcodec_debug(vpu, "id %d <-", id);
 
@@ -268,6 +270,7 @@ int vpu_enc_encode(struct venc_vpu_inst *vpu, unsigned int bs_mode,
 			       bs_mode);
 		return -EINVAL;
 	}
+	//mtk_vcodec_fw_dump_log(vpu->ctx->dev->fw_handler);
 
 	mtk_vcodec_debug(vpu, "bs_mode %d state %d size %d key_frm %d <-",
 			 bs_mode, vpu->state, vpu->bs_size, vpu->is_key_frm);

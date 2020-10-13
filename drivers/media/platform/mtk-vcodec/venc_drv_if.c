@@ -63,7 +63,6 @@ int venc_if_encode(struct mtk_vcodec_ctx *ctx,
 	unsigned long flags;
 
 	mtk_venc_lock(ctx);
-
 	spin_lock_irqsave(&ctx->dev->irqlock, flags);
 	ctx->dev->curr_ctx = ctx;
 	spin_unlock_irqrestore(&ctx->dev->irqlock, flags);

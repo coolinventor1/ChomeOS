@@ -183,4 +183,5 @@ int vpu_load_firmware(struct platform_device *pdev);
  **/
 void *vpu_mapping_dm_addr(struct platform_device *pdev,
 			  u32 dtcm_dmem_addr);
+int vpu_dump_log(struct platform_device *pdev);
 #endif /* _MTK_VPU_H */

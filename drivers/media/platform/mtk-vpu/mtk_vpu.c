@@ -138,6 +138,7 @@ struct vpu_run {
 	char fw_ver[VPU_FW_VER_LEN];
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+	//u32 log_buf;
 	wait_queue_head_t wq;
 };
 
@@ -297,6 +298,39 @@ static void vpu_unlock_ipi(struct mtk_vpu *vpu, enum ipi_id id)
 		break;
 	}
 }
+
+int vpu_dump_log(struct platform_device *pdev){
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+	u32 log_buf;
+	void *log = NULL;
+	int ret;
+	if (!vpu) {
+		dev_err(&pdev->dev, "vpu device in not ready\n");
+		return -EPROBE_DEFER;
+	}
+	ret = vpu_clock_enable(vpu);
+	if (ret) {
+		dev_err(vpu->dev, "[VPU] enable clock failed %d\n", ret);
+		return 0;
+	}
+	//log_buf = vpu->run.log_buf;
+	if (!log_buf ||
+		(log_buf > (VPU_DTCM_SIZE + VPU_EXT_D_SIZE))) {
+		dev_err(vpu->dev, "invalid virtual data memory address\n");
+		return 0;
+	}
+	if (log_buf < VPU_DTCM_SIZE)
+		log = (__force void *)(log_buf + vpu->reg.tcm + VPU_DTCM_OFFSET);
+	else 
+		log = vpu->extmem[D_FW].va + (log_buf - VPU_DTCM_SIZE);
+
+	pr_info("\n+log_buf:%d DTCM_SIZE:%d,DTCM_OFFSET:%d VPU_EXT_D_SIZE:%d\n",log_buf,VPU_DTCM_SIZE,VPU_DTCM_OFFSET,VPU_EXT_D_SIZE);
+	pr_info("%s", (char *)log);
+	pr_info("\n-\n", (char *)log);
+	vpu_clock_disable(vpu);
+	return 0;
+}
+EXPORT_SYMBOL_GPL(vpu_dump_log);
 
 int vpu_ipi_register(struct platform_device *pdev,
 		     enum ipi_id id, ipi_handler_t handler,
@@ -651,6 +685,7 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(vpu->run.fw_ver, run->fw_ver, VPU_FW_VER_LEN);
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
+	//vpu->run.log_buf = run->log_buf;
 	wake_up_interruptible(&vpu->run.wq);
 }
 

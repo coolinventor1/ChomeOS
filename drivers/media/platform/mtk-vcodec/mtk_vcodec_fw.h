@@ -33,6 +33,7 @@ int mtk_vcodec_fw_ipi_register(struct mtk_vcodec_fw *fw, int id,
 	mtk_vcodec_ipi_handler handler, const char *name, void *priv);
 int mtk_vcodec_fw_ipi_send(struct mtk_vcodec_fw *fw,
 	int id, void *buf, unsigned int len, unsigned int wait);
+int mtk_vcodec_fw_dump_log(struct mtk_vcodec_fw * fw);
 
 #endif /* _MTK_VCODEC_FW_H_ */
 

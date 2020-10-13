@@ -13,6 +13,7 @@ struct mtk_vcodec_fw_ops {
 		mtk_vcodec_ipi_handler handler, const char *name, void *priv);
 	int (*ipi_send)(struct mtk_vcodec_fw *fw, int id, void *buf,
 		unsigned int len, unsigned int wait);
+	int (*dump_log)(struct mtk_vcodec_fw *fw);
 };
 
 struct mtk_vcodec_fw {
@@ -55,6 +56,11 @@ static int mtk_vcodec_vpu_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
 	return vpu_ipi_send(fw->pdev, id, buf, len);
 }
 
+static int mtk_vcodec_vpu_dump_log(struct mtk_vcodec_fw *fw)
+{
+	return vpu_dump_log(fw->pdev);
+}
+
 static const struct mtk_vcodec_fw_ops mtk_vcodec_vpu_msg = {
 	.load_firmware = mtk_vcodec_vpu_load_firmware,
 	.get_vdec_capa = mtk_vcodec_vpu_get_vdec_capa,
@@ -62,6 +68,7 @@ static const struct mtk_vcodec_fw_ops mtk_vcodec_vpu_msg = {
 	.map_dm_addr = mtk_vcodec_vpu_map_dm_addr,
 	.ipi_register = mtk_vcodec_vpu_set_ipi_register,
 	.ipi_send = mtk_vcodec_vpu_ipi_send,
+	.dump_log = mtk_vcodec_vpu_dump_log,
 };
 
 static int mtk_vcodec_scp_load_firmware(struct mtk_vcodec_fw *fw)
@@ -218,3 +225,10 @@ int mtk_vcodec_fw_ipi_send(struct mtk_vcodec_fw *fw,
 	return fw->ops->ipi_send(fw, id, buf, len, wait);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_fw_ipi_send);
+
+int mtk_vcodec_fw_dump_log(struct mtk_vcodec_fw *fw)
+{
+	return fw->ops->dump_log(fw);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_fw_dump_log);
+

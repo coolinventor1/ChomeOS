@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c92466_2ab5275c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T18:40:29Z",
+      "side": 1,
+      "message": "Based on author and pull request [1] appears to be a oneoff patch. Looks good.\n\n\n[1] https://lore.kernel.org/linux-pm/CAJZ5v0hNKs11t2d0L\u003dGkMN5RgOBfQ7sgss4U0VEJtS\u003dEETwtNA@mail.gmail.com/T/",
+      "revId": "c7b36c621affff00fc3eba56bdef13f609908813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

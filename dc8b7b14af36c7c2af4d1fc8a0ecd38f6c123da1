@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17be2fef_b44f1c1a",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-13T23:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f22dd3_053d2c5a",
+      "range": {
+        "startLine": 1055,
+        "startChar": 10,
+        "endLine": 1055,
+        "endChar": 13
+      },
+      "revId": "dc8b7b14af36c7c2af4d1fc8a0ecd38f6c123da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f9da09c_935a4713",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-13T22:38:24Z",
       "side": 1,
       "message": "Wonder why these are int vs. unsigned int (or long).",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "dc8b7b14af36c7c2af4d1fc8a0ecd38f6c123da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fcefddb_7ddb0ae6",
+        "filename": "include/linux/platform_data/i2c-hid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-13T23:46:39Z",
+      "side": 1,
+      "message": "I matched post_power_delay_ms.  I suppose I would argue that \"int\" could be a more sensible value than \"unsigned int\" (or long) here.  Specifically:\n* There\u0027s no way we\u0027ll need so many ms that it can\u0027t fit in an \"int\".\n* Having this as an int (in theory) allows us to store sentinel values if that\u0027s ever needed.\n\nI\u0027ll probably leave this as \u0027int\u0027 but will change if the maintainer wants me to.",
+      "parentUuid": "1f9da09c_935a4713",
       "range": {
         "startLine": 42,
         "startChar": 1,

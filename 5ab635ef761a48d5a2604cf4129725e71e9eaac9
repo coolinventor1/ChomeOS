@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bce58d_5d528560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:15:48Z",
+      "side": 1,
+      "message": "5 part series, we\u0027ve got all 5 including patch 1 which came in from stable: https://patchwork.kernel.org/project/linux-pm/cover/3748218.V0HrpZKF9g@kreacher/",
+      "revId": "5ab635ef761a48d5a2604cf4129725e71e9eaac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

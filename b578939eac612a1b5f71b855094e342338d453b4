@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d281fb7_a636094d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T18:56:36Z",
+      "side": 1,
+      "message": "misc one-off patch here: https://www.spinics.net/lists/linux-doc/msg76821.html",
+      "revId": "b578939eac612a1b5f71b855094e342338d453b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

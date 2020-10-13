@@ -16,6 +16,23 @@
       "message": "Same comments here as in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2468198.",
       "revId": "72362bc9f1ef533984ea7138e206c000e0c1d8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd480eb_8a45f03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-13T18:35:49Z",
+      "side": 1,
+      "message": "Sorry, I messed up the recommendation in the other CL.\n\nIt\u0027s:\n\nCHROMIUM: config: Enable dmesg_restrict option.",
+      "revId": "72362bc9f1ef533984ea7138e206c000e0c1d8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

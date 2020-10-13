@@ -652,20 +652,7 @@ static bool lpass_hdmi_regmap_readable(struct device *dev, unsigned int reg)
 
 static bool lpass_hdmi_regmap_volatile(struct device *dev, unsigned int reg)
 {
-	struct lpass_data *drvdata = dev_get_drvdata(dev);
-	struct lpass_variant *v = drvdata->variant;
-	int i;
-
-	if (reg == LPASS_HDMITX_APP_IRQSTAT_REG(v))
-		return true;
-	if (reg == LPASS_HDMI_TX_LEGACY_ADDR(v))
-		return true;
-
-	for (i = 0; i < v->rdma_channels; ++i) {
-		if (reg == LPAIF_HDMI_RDMACURR_REG(v, i))
-			return true;
-	}
-	return false;
+	return true;
 }
 
 struct regmap_config lpass_hdmi_regmap_config = {

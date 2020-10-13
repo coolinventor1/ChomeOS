@@ -16,6 +16,24 @@
       "message": "Did you try the workaround Ville mentioned in https://patchwork.freedesktop.org/patch/388206/?series\u003d81087\u0026rev\u003d1#comment_710018?\n\nI don\u0027t see any mention of it in the bug\n\nThe patch is https://github.com/vsyrjala/linux/commit/844dd10e61e0fa6aede4fe291daa092f1b35a609",
       "revId": "f395d601cf53d1d5768f9595efd6a7792ff6859d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a179955_5749bdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-10-13T14:33:54Z",
+      "side": 1,
+      "message": "Yes, we already backport the patch from Ville and share to samsung.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2431307\n\nAccording to the test result, the abnormal display still happen with Ville\u0027s patch.\nhttps://partnerissuetracker.corp.google.com/issues/166305733#comment23",
+      "parentUuid": "c56f0b43_55b5d2ac",
+      "revId": "f395d601cf53d1d5768f9595efd6a7792ff6859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

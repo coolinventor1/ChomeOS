@@ -16,6 +16,24 @@
       "message": "Hi Curtis, this fixes boot crashes on Soraka, but I have no way to verify whether the sound actually works. Do you have any idea how we could proceed with this? Thanks.",
       "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067badbc_59001cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-13T20:03:26Z",
+      "side": 1,
+      "message": "+Ben as I believe he is more familiar with Soraka. Hi Tomasz, not sure what you mean, do you not have a device to test on?",
+      "parentUuid": "7db2e6c6_6e4cd768",
+      "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

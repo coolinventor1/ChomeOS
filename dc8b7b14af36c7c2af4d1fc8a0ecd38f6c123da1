@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d235f1f_9a04feb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-13T22:38:24Z",
+      "side": 1,
+      "message": "Drive by review day",
+      "revId": "dc8b7b14af36c7c2af4d1fc8a0ecd38f6c123da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f22dd3_053d2c5a",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-13T22:38:24Z",
+      "side": 1,
+      "message": "out?",
+      "range": {
+        "startLine": 1055,
+        "startChar": 10,
+        "endLine": 1055,
+        "endChar": 13
+      },
+      "revId": "dc8b7b14af36c7c2af4d1fc8a0ecd38f6c123da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9da09c_935a4713",
+        "filename": "include/linux/platform_data/i2c-hid.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-13T22:38:24Z",
+      "side": 1,
+      "message": "Wonder why these are int vs. unsigned int (or long).",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "dc8b7b14af36c7c2af4d1fc8a0ecd38f6c123da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

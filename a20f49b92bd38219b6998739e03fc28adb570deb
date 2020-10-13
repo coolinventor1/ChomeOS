@@ -70,6 +70,24 @@
       "parentUuid": "133d8919_8ad1dc50",
       "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5ace47_877a4600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-10-13T15:40:09Z",
+      "side": 1,
+      "message": "I think it might depend on actual number of objects.\nLike in https://buganizer.corp.google.com/issues/170150180 following results can be seen.\n\nEve with kernel 5.4, eve-kernelnext/R87-13505.4.0/test\n# time cat /run/debugfs_gpu/i915_gem_objects                                                                                                              \n6236 shrinkable [0 free] objects, 957448192 bytes\n…\nreal    0m2.290s\nuser    0m0.000s\nsys     0m2.234s",
+      "parentUuid": "7bffe91e_d533cb79",
+      "revId": "a20f49b92bd38219b6998739e03fc28adb570deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -11,6 +11,9 @@
 #include <linux/types.h>
 #include <linux/dma-direction.h>
 
+#define DUMP_DATA_ENC 0
+#define DUMP_DATA_DEC 0
+
 struct mtk_vcodec_mem {
 	size_t size;
 	void *va;

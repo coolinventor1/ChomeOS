@@ -130,7 +130,42 @@ struct vdec_h264_inst {
 	struct mtk_vcodec_mem mv_buf[H264_MAX_FB_NUM];
 	struct vdec_vpu_inst vpu;
 	struct vdec_h264_vsi *vsi;
+#if DUMP_DATA_DEC
+	char dump_file_in[64];
+	char dump_file_out_y[64];
+	char dump_file_out_c[64];
+#endif
 };
+
+#if DUMP_DATA_DEC
+static int vdec_sdcard_write_file(char *file_name,
+	char *buf_addr, ssize_t write_size)
+{
+	mm_segment_t old_fs;
+	struct file *file = NULL;
+	loff_t pos = 0;
+	int real_write_size;
+
+	if (write_size <= 0 || buf_addr == NULL || file_name == NULL)
+		return -1;
+
+	file = filp_open(file_name, O_RDWR | O_CREAT | O_APPEND, 0666);
+
+	if (IS_ERR(file)) {
+		pr_err("w:open %s fail %p\n", file_name, file);
+		return -1;
+	}
+
+	old_fs = get_fs();
+	set_fs(get_ds());
+	real_write_size = kernel_write(file, buf_addr, write_size, &pos);
+	set_fs(old_fs);
+	fput(file);
+	filp_close(file, NULL);
+	file->f_pos = pos;
+	return real_write_size;
+}
+#endif
 
 static unsigned int get_mv_buf_size(unsigned int width, unsigned int height)
 {
@@ -354,7 +389,13 @@ static int vdec_h264_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	/* bs NULL means flush decoder */
 	if (bs == NULL)
 		return vpu_dec_reset(vpu);
-
+#if DUMP_DATA_DEC
+	++inst->num_nalu;
+	if ((inst->num_nalu > 1000) && (inst->num_nalu < 1020)) {
+		sprintf(inst->dump_file_in,"/media/bs_%p.264", inst);
+		vdec_sdcard_write_file(inst->dump_file_in, (char *)bs->va, bs->size);
+	}
+#endif
 	buf = (unsigned char *)bs->va;
 	buf_sz = bs->size;
 	nal_start_idx = find_start_code(buf, buf_sz);
@@ -422,6 +463,20 @@ static int vdec_h264_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 
 	mtk_vcodec_debug(inst, "\n - NALU[%d] type=%d -\n", inst->num_nalu,
 			 nal_type);
+#if DUMP_DATA_DEC
+	if (nal_type == NAL_NON_IDR_SLICE || nal_type == NAL_IDR_SLICE) {
+		if ((fb != NULL) && ((inst->num_nalu > 1000) && (inst->num_nalu < 1020))) {
+			pr_err("y(%d,%d,%d), c(%d,%d,%d)\n",
+				inst->vsi->pic.fb_sz[0], inst->vsi->pic.fb_sz[4],inst->vsi->pic.fb_sz[5],
+				inst->vsi->pic.fb_sz[1], inst->vsi->pic.fb_sz[6],inst->vsi->pic.fb_sz[7]);
+			sprintf(inst->dump_file_out_y,"/media/y_%d_%p.raw",inst->num_nalu, inst);
+			vdec_sdcard_write_file(inst->dump_file_out_y, (char *)(fb->base_y.va), inst->vsi->pic.fb_sz[0]);
+
+			sprintf(inst->dump_file_out_c,"/media/c_%d_%p.raw",inst->num_nalu, inst);
+			vdec_sdcard_write_file(inst->dump_file_out_c, (char *)(fb->base_c.va), inst->vsi->pic.fb_sz[1]);
+		}
+	}
+#endif
 	return 0;
 
 err_free_fb_out:

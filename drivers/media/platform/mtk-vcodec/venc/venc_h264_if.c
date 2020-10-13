@@ -9,6 +9,7 @@
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/slab.h>
+#include <linux/fs.h>
 
 #include "../mtk_vcodec_drv.h"
 #include "../mtk_vcodec_util.h"
@@ -153,7 +154,41 @@ struct venc_h264_inst {
 	struct venc_vpu_inst vpu_inst;
 	struct venc_h264_vsi *vsi;
 	struct mtk_vcodec_ctx *ctx;
+#if DUMP_DATA_ENC
+	char dump_file[128];
+#endif
 };
+#if DUMP_DATA_ENC
+static int venc_sdcard_write_file(char *file_name,
+	char *buf_addr, ssize_t write_size)
+{
+	mm_segment_t old_fs;
+	struct file *file = NULL;
+	loff_t pos = 0;
+	int real_write_size;
+
+	if (write_size <= 0 || buf_addr == NULL || file_name == NULL)
+		return -1;
+
+	pr_err("file path:%s\n", file_name);
+
+	file = filp_open(file_name, O_RDWR | O_CREAT | O_APPEND, 0666);
+
+	if (IS_ERR(file)) {
+		pr_err("w:open %s fail %p\n", file_name, file);
+		return -1;
+	}
+
+	old_fs = get_fs();
+	set_fs(get_ds());
+	real_write_size = kernel_write(file, buf_addr, write_size, &pos);
+	set_fs(old_fs);
+	fput(file);
+	filp_close(file, NULL);
+	file->f_pos = pos;
+	return real_write_size;
+}
+#endif
 
 static inline u32 h264_read_reg(struct venc_h264_inst *inst, u32 addr)
 {
@@ -377,7 +412,10 @@ static int h264_encode_sps(struct venc_h264_inst *inst,
 
 	*bs_size = h264_read_reg(inst, VENC_PIC_BITSTREAM_BYTE_CNT);
 	mtk_vcodec_debug(inst, "bs size %d <-", *bs_size);
-
+#if DUMP_DATA_ENC
+	sprintf(inst->dump_file,"/media/%p.264", inst);
+	venc_sdcard_write_file(inst->dump_file, (char *)bs_buf->va, *bs_size);
+#endif
 	return ret;
 }
 
@@ -405,6 +443,10 @@ static int h264_encode_pps(struct venc_h264_inst *inst,
 	*bs_size = h264_read_reg(inst, VENC_PIC_BITSTREAM_BYTE_CNT);
 	mtk_vcodec_debug(inst, "bs size %d <-", *bs_size);
 
+#if DUMP_DATA_ENC
+	sprintf(inst->dump_file,"/media/%p.264", inst);
+	venc_sdcard_write_file(inst->dump_file, (char *)bs_buf->va, *bs_size);
+#endif
 	return ret;
 }
 
@@ -480,7 +522,10 @@ static int h264_encode_frame(struct venc_h264_inst *inst,
 
 	mtk_vcodec_debug(inst, "frm %d bs_size %d key_frm %d <-",
 			 inst->frm_cnt, *bs_size, inst->vpu_inst.is_key_frm);
-
+#if DUMP_DATA_ENC
+	sprintf(inst->dump_file,"/media/%p.264", inst);
+	venc_sdcard_write_file(inst->dump_file, (char *)bs_buf->va, *bs_size);
+#endif
 	return ret;
 }
 

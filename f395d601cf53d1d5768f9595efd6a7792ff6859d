@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56f0b43_55b5d2ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-13T14:25:51Z",
+      "side": 1,
+      "message": "Did you try the workaround Ville mentioned in https://patchwork.freedesktop.org/patch/388206/?series\u003d81087\u0026rev\u003d1#comment_710018?\n\nI don\u0027t see any mention of it in the bug\n\nThe patch is https://github.com/vsyrjala/linux/commit/844dd10e61e0fa6aede4fe291daa092f1b35a609",
+      "revId": "f395d601cf53d1d5768f9595efd6a7792ff6859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

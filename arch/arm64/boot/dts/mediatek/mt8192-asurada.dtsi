@@ -1211,6 +1211,15 @@
 	pinctrl-0 = <&pwm0_pin_default>;
 };
 
+&scp {
+	status = "okay";
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mtk,rpmsg-name = "cros-ec-rpmsg";
+	};
+};
+
 &spi1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi_pins_1>;

@@ -85,6 +85,24 @@
       "message": "Ian, Miriam, does the current crash-reporting/crash-sending code access the kernel\u0027s ring buffer (dmesg), and if so, does this code run with CAP_SYS_ADMIN?",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ca7cc5_23718c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-10-14T17:49:54Z",
+      "side": 1,
+      "message": "Yes, we do access dmesg, in a few places:\n\n1. multiple commands in src/platform2/crash-reporter/crash_reporter_logs.conf\n2. src/platform2/debugd/src/log_tool.cc\n\nCurrently these all run as root, though in particular for crash_reporter we would love to eventually change it to not run as root, and instead have more restricted, locked-down permissions. (https://crbug.com/782243)",
+      "parentUuid": "97a27eeb_0d79844e",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

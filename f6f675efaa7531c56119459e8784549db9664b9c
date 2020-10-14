@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2425ff5d_35d8eed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 199
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-14T05:38:35Z",
+      "side": 1,
+      "message": "Pick CL:2297082 (FROMGIT: remoteproc/mediatek: Add support for mt8192 SCP), CL:2413727 (WIP: arm64: dts: mt8192: Add SCP node.), CL:2469649 (CHROMIUM: arm64: dts: mt8192: asurada: Add SCP node.)",
+      "revId": "f6f675efaa7531c56119459e8784549db9664b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

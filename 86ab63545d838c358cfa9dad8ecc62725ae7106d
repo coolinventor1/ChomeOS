@@ -121,6 +121,23 @@
       "message": "Explanation about this debug CL.",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9488361_bb72de5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453583
+      },
+      "writtenOn": "2020-10-14T09:47:13Z",
+      "side": 1,
+      "message": "We could also use  \"cat /sys/kernel/debug/ieee80211/phy0/ath10k/tx_wmi_mgmt\"  to check \"num_tx_work\" and \"num_tx_wmi_mgmt\" timely after this issue got reproduced.  We need to check whether \"num_tx_work\" value increased after issue reproduced. \n\n1) If Google is willing to use \"another queue\" patch, if issue reproduced, num_tx_work values directly printed also.  If issue not reproduced, then it indicate  ieee80211_queue_work doesn\u0027t work as expected in some cases.\n\n2) If Google is not willing to use \"another queue\" patch, and after issue reproduced, If num_tx_work freeze for a period of time and \"wmi mgmt tx queue is full\" error message appears continuously. Then it shows that ieee80211_queue_work doesn\u0027t work as expected. \n\nSo my personal suggestion is to try \"another queue\" patch and check whether it could fix this issue.  And if it could be and Google also wants to root cause it, I think we need to add some debug code in mac80211 module.",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

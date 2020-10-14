@@ -3021,12 +3021,15 @@ void hci_adv_monitors_clear(struct hci_dev *hdev)
 	int handle;
 
 	idr_for_each_entry(&hdev->adv_monitors_idr, monitor, handle)
-		hci_free_adv_monitor(monitor);
+		hci_free_adv_monitor(hdev, monitor);
 
 	idr_destroy(&hdev->adv_monitors_idr);
 }
 
-void hci_free_adv_monitor(struct adv_monitor *monitor)
+/* Frees the monitor structure and do some bookkeepings.
+ * This function requires the caller holds hdev->lock.
+ */
+void hci_free_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 {
 	struct adv_pattern *pattern;
 	struct adv_pattern *tmp;
@@ -3036,6 +3039,12 @@ void hci_free_adv_monitor(struct adv_monitor *monitor)
 
 	list_for_each_entry_safe(pattern, tmp, &monitor->patterns, list)
 		kfree(pattern);
+
+	if (monitor->handle)
+		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
+
+	if (monitor->active)
+		hdev->adv_monitors_cnt--;
 
 	kfree(monitor);
 }
@@ -3070,39 +3079,28 @@ int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 	return 0;
 }
 
-static int free_adv_monitor(int id, void *ptr, void *data)
-{
-	struct hci_dev *hdev = data;
-	struct adv_monitor *monitor = ptr;
-
-	idr_remove(&hdev->adv_monitors_idr, monitor->handle);
-	hci_free_adv_monitor(monitor);
-	hdev->adv_monitors_cnt--;
-
-	return 0;
-}
-
-/* This function requires the caller holds hdev->lock */
+/* Attempts to tell the controller to stop the monitor.
+ * This function requires the caller holds hdev->lock.
+ */
 int hci_remove_adv_monitor(struct hci_dev *hdev, u16 handle)
 {
 	struct adv_monitor *monitor;
+	int idr_next_id = 0;
 
 	if (handle) {
 		monitor = idr_find(&hdev->adv_monitors_idr, handle);
 		if (!monitor)
 			return -ENOENT;
-
-		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
-		hci_free_adv_monitor(monitor);
-		hdev->adv_monitors_cnt--;
 	} else {
-		/* Remove all monitors if handle is 0. */
-		idr_for_each(&hdev->adv_monitors_idr, &free_adv_monitor, hdev);
+		monitor = idr_get_next(&hdev->adv_monitors_idr, &idr_next_id);
+		if (!monitor)
+			return -EALREADY;
 	}
 
-	hci_update_background_scan(hdev);
+	if (monitor->ext == HCI_ADV_MONITOR_MSFT_EXT)
+		return msft_remove_monitor(hdev, monitor);
 
-	return 0;
+	return -ENOENT;
 }
 
 /* This function requires the caller holds hdev->lock */

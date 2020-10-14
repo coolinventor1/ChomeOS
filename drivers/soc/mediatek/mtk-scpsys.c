@@ -711,7 +711,7 @@ static int traverse_scp(struct platform_device *pdev, struct scp *scp,
 	for_each_available_child_of_node(np, sub) {
 		ret = scpsys_get_domain(pdev, scp, sub, scp_domain_data);
 		if (ret) {
-			dev_err(&pdev->dev, "failed to handle node %pOFn: %d\n", sub, ret);
+			dev_err_probe(&pdev->dev, ret, "failed to handle node %pOFn: %d\n", sub, ret);
 			goto err;
 		}
 	}

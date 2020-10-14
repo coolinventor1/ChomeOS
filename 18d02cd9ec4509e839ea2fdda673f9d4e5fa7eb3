@@ -33,6 +33,23 @@
       "message": "OK from me obv but let\u0027s wait to see what Guenter thinks.",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838dd19a_1bb96d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-10-14T02:30:14Z",
+      "side": 1,
+      "message": "I am fine with that unless it prevents the system from sending crash reports or feedback reports. I\u0027ll assume that has been verified.\n",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

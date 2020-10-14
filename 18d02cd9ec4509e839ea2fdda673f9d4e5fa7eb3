@@ -68,6 +68,23 @@
       "parentUuid": "838dd19a_1bb96d04",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a27eeb_0d79844e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-14T17:46:16Z",
+      "side": 1,
+      "message": "Ian, Miriam, does the current crash-reporting/crash-sending code access the kernel\u0027s ring buffer (dmesg), and if so, does this code run with CAP_SYS_ADMIN?",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

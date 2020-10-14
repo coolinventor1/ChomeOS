@@ -3484,7 +3484,10 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, struct sk_buff *skb,
 		break;
 
 	default:
-		BT_DBG("%s opcode 0x%4.4x", hdev->name, *opcode);
+		if (msft_check_opcode(hdev, *opcode))
+			msft_handle_cmd_complete(hdev, skb);
+		else
+			BT_DBG("%s opcode 0x%4.4x", hdev->name, *opcode);
 		break;
 	}
 

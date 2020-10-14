@@ -3044,6 +3044,7 @@ void hci_free_adv_monitor(struct adv_monitor *monitor)
 int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 {
 	int min, max, handle;
+	int err = 0;
 
 	if (!monitor)
 		return -EINVAL;
@@ -3055,10 +3056,16 @@ int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 	if (handle < 0)
 		return handle;
 
-	hdev->adv_monitors_cnt++;
 	monitor->handle = handle;
 
-	hci_update_background_scan(hdev);
+	if (!msft_monitor_pattern_supported(monitor))
+		return -EINVAL;
+
+	err = msft_add_monitor_pattern(hdev, monitor);
+	if (err)
+		return err;
+
+	monitor->ext = HCI_ADV_MONITOR_MSFT_EXT;
 
 	return 0;
 }

@@ -246,11 +246,13 @@ struct adv_monitor {
 	struct list_head patterns;
 	bool		active;
 	__u16		handle;
+	__u8		ext;
 };
 
 #define HCI_MIN_ADV_MONITOR_HANDLE		1
-#define HCI_MAX_ADV_MONITOR_NUM_HANDLES	32
+#define HCI_MAX_ADV_MONITOR_NUM_HANDLES		32
 #define HCI_MAX_ADV_MONITOR_NUM_PATTERNS	16
+#define HCI_ADV_MONITOR_MSFT_EXT		1
 
 #define HCI_MAX_SHORT_NAME_LENGTH	10
 

@@ -12,16 +12,37 @@
 
 #if IS_ENABLED(CONFIG_BT_MSFTEXT)
 
+bool msft_check_opcode(struct hci_dev *hdev, u16 op);
 void msft_do_open(struct hci_dev *hdev);
 void msft_do_close(struct hci_dev *hdev);
 void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb);
 __u64 msft_get_features(struct hci_dev *hdev);
+void msft_handle_cmd_complete(struct hci_dev *hdev, struct sk_buff *skb);
+int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor);
+bool msft_monitor_pattern_supported(struct adv_monitor *m);
 
 #else
+
+static inline bool msft_check_opcode(struct hci_dev *hdev, u16 op)
+{
+	return false;
+}
 
 static inline void msft_do_open(struct hci_dev *hdev) {}
 static inline void msft_do_close(struct hci_dev *hdev) {}
 static inline void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb) {}
 static inline __u64 msft_get_features(struct hci_dev *hdev) { return 0; }
+static inline void msft_handle_cmd_complete(struct hci_dev *hdev,
+					    struct sk_buff *skb) {}
+static inline int msft_add_monitor_pattern(struct hci_dev *hdev,
+					   struct adv_monitor *monitor)
+{
+	return -EOPNOTSUPP;
+}
+
+static inline bool msft_monitor_pattern_supported(struct adv_monitor *m)
+{
+	return false;
+}
 
 #endif

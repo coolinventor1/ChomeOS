@@ -3997,6 +3997,27 @@ static int read_adv_mon_features(struct sock *sk, struct hci_dev *hdev,
 	return err;
 }
 
+static int add_adv_patterns_monitor_cmd_complete(struct mgmt_pending_cmd *cmd,
+						 u8 hci_status)
+{
+	struct mgmt_rp_add_adv_patterns_monitor rp;
+	struct hci_dev *hdev = hci_dev_get(cmd->index);
+	struct adv_monitor *monitor = cmd->user_data;
+
+	if (hci_status) {
+		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
+		hci_free_adv_monitor(monitor);
+		goto done;
+	}
+
+	mgmt_adv_monitor_added(cmd->sk, hdev, monitor->handle);
+	rp.monitor_handle = cpu_to_le16(monitor->handle);
+
+done:
+	return mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode,
+				 mgmt_status(hci_status), &rp, sizeof(rp));
+}
+
 static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 				    void *data, u16 len)
 {
@@ -4004,7 +4025,8 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_rp_add_adv_patterns_monitor rp;
 	struct adv_monitor *m = NULL;
 	struct adv_pattern *p = NULL;
-	unsigned int mp_cnt = 0, prev_adv_monitors_cnt;
+	struct mgmt_pending_cmd *cmd;
+	unsigned int mp_cnt = 0;
 	__u8 cp_ofst = 0, cp_len = 0;
 	int err, i;
 
@@ -4069,7 +4091,19 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 
 	hci_dev_lock(hdev);
 
-	prev_adv_monitors_cnt = hdev->adv_monitors_cnt;
+	if (pending_find(MGMT_OP_ADD_ADV_PATTERNS_MONITOR, hdev)) {
+		err = mgmt_cmd_status(sk, hdev->id,
+				      MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+				      MGMT_STATUS_BUSY);
+		goto unlock;
+	}
+
+	cmd = mgmt_pending_add(sk, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+			       hdev, data, len);
+	if (!cmd) {
+		err = -ENOMEM;
+		goto unlock;
+	}
 
 	err = hci_add_adv_monitor(hdev, m);
 	if (err) {
@@ -4078,25 +4112,24 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 					MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
 					MGMT_STATUS_NO_RESOURCES);
 		}
+		mgmt_pending_remove(cmd);
 		goto unlock;
 	}
 
-	if (hdev->adv_monitors_cnt > prev_adv_monitors_cnt)
-		mgmt_adv_monitor_added(sk, hdev, m->handle);
-
 	hci_dev_unlock(hdev);
 
-	rp.monitor_handle = cpu_to_le16(m->handle);
+	cmd->user_data = m;
+	cmd->cmd_complete = add_adv_patterns_monitor_cmd_complete;
 
-	return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-				 MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	return 0;
 
 unlock:
 	hci_dev_unlock(hdev);
 
 failed:
 	hci_free_adv_monitor(m);
-	return err;
+	return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+				 MGMT_STATUS_FAILED, &rp, sizeof(rp));
 }
 
 static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,

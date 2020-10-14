@@ -33,6 +33,24 @@
       "message": "Hi CK,\nCan you help pull crrev.com/c/2297082/25 and crrev.com/c/2413727/7 into ToT? Thanks.",
       "revId": "7575c07733ecf0bb7d4a609883de6af125149aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5685d9f0_8bd6195e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 198
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-14T05:39:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c63fd287_89550f19",
+      "revId": "7575c07733ecf0bb7d4a609883de6af125149aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

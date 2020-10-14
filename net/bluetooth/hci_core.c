@@ -3040,7 +3040,9 @@ void hci_free_adv_monitor(struct adv_monitor *monitor)
 	kfree(monitor);
 }
 
-/* This function requires the caller holds hdev->lock */
+/* Assign handle and ext to a monitor, doesn't attempt to tell the controller.
+ * This function requires the caller holds hdev->lock.
+ */
 int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 {
 	int min, max, handle;
@@ -3055,10 +3057,12 @@ int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 	if (handle < 0)
 		return handle;
 
-	hdev->adv_monitors_cnt++;
 	monitor->handle = handle;
 
-	hci_update_background_scan(hdev);
+	if (!msft_monitor_pattern_supported(monitor))
+		return -EINVAL;
+
+	monitor->ext = HCI_ADV_MONITOR_MSFT_EXT;
 
 	return 0;
 }
@@ -3073,6 +3077,19 @@ static int free_adv_monitor(int id, void *ptr, void *data)
 	hdev->adv_monitors_cnt--;
 
 	return 0;
+}
+
+/* Attempts to tell the controller to begin monitoring.
+ * This function requires the caller holds hdev->lock.
+ */
+int hci_send_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
+{
+	switch (monitor->ext) {
+	case HCI_ADV_MONITOR_MSFT_EXT:
+		return msft_add_monitor_pattern(hdev, monitor);
+	}
+
+	return -EINVAL;
 }
 
 /* This function requires the caller holds hdev->lock */

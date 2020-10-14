@@ -3997,6 +3997,27 @@ static int read_adv_mon_features(struct sock *sk, struct hci_dev *hdev,
 	return err;
 }
 
+static int add_adv_patterns_monitor_cmd_complete(struct mgmt_pending_cmd *cmd,
+						 u8 hci_status)
+{
+	struct mgmt_rp_add_adv_patterns_monitor rp;
+	struct hci_dev *hdev = hci_dev_get(cmd->index);
+	struct adv_monitor *monitor = cmd->user_data;
+
+	if (hci_status) {
+		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
+		hci_free_adv_monitor(monitor);
+		goto done;
+	}
+
+	mgmt_adv_monitor_added(cmd->sk, hdev, monitor->handle);
+	rp.monitor_handle = cpu_to_le16(monitor->handle);
+
+done:
+	return mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode,
+				 mgmt_status(hci_status), &rp, sizeof(rp));
+}
+
 static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 				    void *data, u16 len)
 {
@@ -4004,22 +4025,21 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_rp_add_adv_patterns_monitor rp;
 	struct adv_monitor *m = NULL;
 	struct adv_pattern *p = NULL;
-	unsigned int mp_cnt = 0, prev_adv_monitors_cnt;
+	struct mgmt_pending_cmd *cmd;
+	unsigned int mp_cnt = 0;
 	__u8 cp_ofst = 0, cp_len = 0;
 	int err, i;
 
 	BT_DBG("request for %s", hdev->name);
 
 	if (len <= sizeof(*cp) || cp->pattern_count == 0) {
-		err = mgmt_cmd_status(sk, hdev->id,
-				      MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-				      MGMT_STATUS_INVALID_PARAMS);
+		err = MGMT_STATUS_INVALID_PARAMS;
 		goto failed;
 	}
 
 	m = kmalloc(sizeof(*m), GFP_KERNEL);
 	if (!m) {
-		err = -ENOMEM;
+		err = MGMT_STATUS_NO_RESOURCES;
 		goto failed;
 	}
 
@@ -4036,9 +4056,7 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 
 	for (i = 0; i < cp->pattern_count; i++) {
 		if (++mp_cnt > HCI_MAX_ADV_MONITOR_NUM_PATTERNS) {
-			err = mgmt_cmd_status(sk, hdev->id,
-					      MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-					      MGMT_STATUS_INVALID_PARAMS);
+			err = MGMT_STATUS_INVALID_PARAMS;
 			goto failed;
 		}
 
@@ -4047,15 +4065,13 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 		if (cp_ofst >= HCI_MAX_AD_LENGTH ||
 		    cp_len > HCI_MAX_AD_LENGTH ||
 		    (cp_ofst + cp_len) > HCI_MAX_AD_LENGTH) {
-			err = mgmt_cmd_status(sk, hdev->id,
-					      MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-					      MGMT_STATUS_INVALID_PARAMS);
+			err = MGMT_STATUS_INVALID_PARAMS;
 			goto failed;
 		}
 
 		p = kmalloc(sizeof(*p), GFP_KERNEL);
 		if (!p) {
-			err = -ENOMEM;
+			err = MGMT_STATUS_NO_RESOURCES;
 			goto failed;
 		}
 
@@ -4069,42 +4085,71 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 	}
 
 	if (mp_cnt != cp->pattern_count) {
-		err = mgmt_cmd_status(sk, hdev->id,
-				      MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-				      MGMT_STATUS_INVALID_PARAMS);
+		err = MGMT_STATUS_INVALID_PARAMS;
 		goto failed;
 	}
 
 	hci_dev_lock(hdev);
 
-	prev_adv_monitors_cnt = hdev->adv_monitors_cnt;
-
 	err = hci_add_adv_monitor(hdev, m);
 	if (err) {
-		if (err == -ENOSPC) {
-			mgmt_cmd_status(sk, hdev->id,
-					MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-					MGMT_STATUS_NO_RESOURCES);
-		}
+		if (err == -ENOSPC)
+			err = MGMT_STATUS_NO_RESOURCES;
+		else if (err == -EINVAL)
+			err = MGMT_STATUS_INVALID_PARAMS;
+		else
+			err = MGMT_STATUS_FAILED;
+
 		goto unlock;
 	}
 
-	if (hdev->adv_monitors_cnt > prev_adv_monitors_cnt)
-		mgmt_adv_monitor_added(sk, hdev, m->handle);
+	if (pending_find(MGMT_OP_ADD_ADV_PATTERNS_MONITOR, hdev)) {
+		err = MGMT_STATUS_BUSY;
+		goto unlock;
+	}
+
+	/* if not powered on, no need to send hci command */
+	if (!hdev_is_powered(hdev)) {
+		hci_dev_unlock(hdev);
+		rp.monitor_handle = m->handle;
+		return mgmt_cmd_complete(sk, hdev->id,
+					 MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+					 MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	}
+
+	cmd = mgmt_pending_add(sk, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+			       hdev, data, len);
+	if (!cmd) {
+		err = MGMT_STATUS_NO_RESOURCES;
+		goto unlock;
+	}
+
+	err = hci_send_add_adv_monitor(hdev, m);
+	if (err) {
+		if (err == -EINVAL)
+			err = MGMT_STATUS_INVALID_PARAMS;
+		else if (err == -ENOMEM)
+			err = MGMT_STATUS_NO_RESOURCES;
+		else
+			err = MGMT_STATUS_FAILED;
+
+		mgmt_pending_remove(cmd);
+		goto unlock;
+	}
 
 	hci_dev_unlock(hdev);
 
-	rp.monitor_handle = cpu_to_le16(m->handle);
-
-	return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
-				 MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	cmd->user_data = m;
+	cmd->cmd_complete = add_adv_patterns_monitor_cmd_complete;
+	return 0;
 
 unlock:
 	hci_dev_unlock(hdev);
 
 failed:
 	hci_free_adv_monitor(m);
-	return err;
+	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+			       err);
 }
 
 static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,

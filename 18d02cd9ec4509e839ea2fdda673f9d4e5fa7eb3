@@ -121,6 +121,24 @@
       "parentUuid": "05ca7cc5_23718c1a",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff2a73a_71b6c971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305461
+      },
+      "writtenOn": "2020-10-14T18:27:24Z",
+      "side": 1,
+      "message": "Acknowledged.\n\nProbably it\u0027s worth running a manual crash reporter tests on here. Perhaps:\n\necho WARNING \u003e /sys/kernel/debug/provoke-crash/DIRECT\n\nthen check in /var/spool/crash to make sure that (a) a log file is generated and (b) that log file contains relevant content from dmesg.\n\nCurrently our automated tests only verify that a crash report is generated. They do not check anything about the contents of the report. (in most cases)",
+      "parentUuid": "191b9ad9_ec3390db",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

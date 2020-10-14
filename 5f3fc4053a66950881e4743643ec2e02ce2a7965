@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab231898_57857dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 201
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-14T07:40:01Z",
+      "side": 1,
+      "message": "Update CL:2407746 (WIP: clk: mediatek: Make infra_device_apc_sync critical)",
+      "revId": "5f3fc4053a66950881e4743643ec2e02ce2a7965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3021,12 +3021,15 @@ void hci_adv_monitors_clear(struct hci_dev *hdev)
 	int handle;
 
 	idr_for_each_entry(&hdev->adv_monitors_idr, monitor, handle)
-		hci_free_adv_monitor(monitor);
+		hci_free_adv_monitor(hdev, monitor);
 
 	idr_destroy(&hdev->adv_monitors_idr);
 }
 
-void hci_free_adv_monitor(struct adv_monitor *monitor)
+/* Frees the monitor structure and do some bookkeepings.
+ * This function requires the caller holds hdev->lock.
+ */
+void hci_free_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 {
 	struct adv_pattern *pattern;
 	struct adv_pattern *tmp;
@@ -3034,8 +3037,18 @@ void hci_free_adv_monitor(struct adv_monitor *monitor)
 	if (!monitor)
 		return;
 
-	list_for_each_entry_safe(pattern, tmp, &monitor->patterns, list)
+	list_for_each_entry_safe(pattern, tmp, &monitor->patterns, list) {
+		list_del(&pattern->list);
 		kfree(pattern);
+	}
+
+	if (monitor->handle)
+		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
+
+	if (monitor->reported) {
+		hdev->adv_monitors_cnt--;
+		mgmt_adv_monitor_removed(hdev, monitor->handle);
+	}
 
 	kfree(monitor);
 }
@@ -3081,39 +3094,70 @@ int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor,
 	return err;
 }
 
-static int free_adv_monitor(int id, void *ptr, void *data)
-{
-	struct hci_dev *hdev = data;
-	struct adv_monitor *monitor = ptr;
-
-	idr_remove(&hdev->adv_monitors_idr, monitor->handle);
-	hci_free_adv_monitor(monitor);
-	hdev->adv_monitors_cnt--;
-
-	return 0;
-}
-
-/* This function requires the caller holds hdev->lock */
-int hci_remove_adv_monitor(struct hci_dev *hdev, u16 handle)
+/* Attempts to tell the controller and free the monitor. If somehow the
+ * controller doesn't have a corresponding handle, remove anyway.
+ * This function requires the caller holds hdev->lock.
+ */
+int hci_remove_adv_monitor(struct hci_dev *hdev, u16 handle,
+			   bool *pending_result)
 {
 	struct adv_monitor *monitor;
+	int err = 0;
 
-	if (handle) {
-		monitor = idr_find(&hdev->adv_monitors_idr, handle);
-		if (!monitor)
-			return -ENOENT;
+	*pending_result = false;
 
-		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
-		hci_free_adv_monitor(monitor);
-		hdev->adv_monitors_cnt--;
-	} else {
-		/* Remove all monitors if handle is 0. */
-		idr_for_each(&hdev->adv_monitors_idr, &free_adv_monitor, hdev);
+	monitor = idr_find(&hdev->adv_monitors_idr, handle);
+	if (!monitor)
+		return -ENOENT;
+
+	/* When controller is powerer off, we can just remove the monitor */
+	if (!hdev_is_powered(hdev)) {
+		hci_free_adv_monitor(hdev, monitor);
+		return 0;
 	}
 
-	hci_update_background_scan(hdev);
+	switch (hci_get_adv_monitor_offload_ext(hdev)) {
+	case HCI_ADV_MONITOR_EXT_NONE:
+		hci_free_adv_monitor(hdev, monitor);
+		return 0;
+	case HCI_ADV_MONITOR_EXT_MSFT:
+		err = msft_remove_monitor(hdev, monitor, pending_result);
+		break;
+	default:
+		return -EINVAL;
+	}
 
-	return 0;
+	if (!err && !*pending_result) {
+		bt_dev_warn(hdev, "Removing monitor with no matching handle %d",
+			    monitor->handle);
+		hci_free_adv_monitor(hdev, monitor);
+	}
+
+	return err;
+
+}
+
+/* This function requires the caller holds hdev->lock. */
+int hci_remove_all_adv_monitor(struct hci_dev *hdev, bool *pending_result)
+{
+	struct adv_monitor *monitor;
+	int idr_next_id = 0;
+	int err;
+
+	*pending_result = false;
+
+	while (1) {
+		monitor = idr_get_next(&hdev->adv_monitors_idr, &idr_next_id);
+		if (!monitor)
+			return 0;
+
+		err = hci_remove_adv_monitor(hdev, (u16)idr_next_id,
+					     pending_result);
+
+		/* continue if not error and not pending */
+		if (err || *pending_result)
+			return err;
+	}
 }
 
 /* This function requires the caller holds hdev->lock */

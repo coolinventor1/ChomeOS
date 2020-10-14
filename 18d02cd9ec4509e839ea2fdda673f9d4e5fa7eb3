@@ -103,6 +103,24 @@
       "parentUuid": "97a27eeb_0d79844e",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191b9ad9_ec3390db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-14T18:09:38Z",
+      "side": 1,
+      "message": "Gotcha. I don\u0027t think the debugd access will be a problem.\n\nFor crash_reporter_logs.conf, it might be OK to have crash_reporter keep CAP_SYS_ADMIN if it means no other processes can leak information from dmesg.",
+      "parentUuid": "05ca7cc5_23718c1a",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

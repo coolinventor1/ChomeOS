@@ -34,6 +34,24 @@
       "parentUuid": "96d4eaae_6c50fe92",
       "revId": "04210feb783412284277dfb08b09c0560264ed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7361bce_abd6bcf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424529
+      },
+      "writtenOn": "2020-10-14T06:38:51Z",
+      "side": 1,
+      "message": "Yes, this was part of stable merge\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2443772",
+      "parentUuid": "2c81b310_4c3b32aa",
+      "revId": "04210feb783412284277dfb08b09c0560264ed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

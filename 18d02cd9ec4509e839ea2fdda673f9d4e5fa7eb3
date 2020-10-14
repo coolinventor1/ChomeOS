@@ -50,6 +50,24 @@
       "message": "I am fine with that unless it prevents the system from sending crash reports or feedback reports. I\u0027ll assume that has been verified.\n",
       "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4171ac_4e16d3ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-14T14:50:30Z",
+      "side": 1,
+      "message": "Fair. We can double-check with the crash folks to see if they\u0027re running with CAP_SYS_ADMIN.",
+      "parentUuid": "838dd19a_1bb96d04",
+      "revId": "18d02cd9ec4509e839ea2fdda673f9d4e5fa7eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

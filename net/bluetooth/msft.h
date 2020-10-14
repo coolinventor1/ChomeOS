@@ -21,6 +21,8 @@ void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb);
 __u64 msft_get_features(struct hci_dev *hdev);
 int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor,
 			     msft_generic_callback callback);
+int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor,
+			u16 handle, msft_generic_callback callback);
 
 #else
 
@@ -36,6 +38,14 @@ static inline __u64 msft_get_features(struct hci_dev *hdev) { return 0; }
 static inline int msft_add_monitor_pattern(struct hci_dev *hdev,
 					   struct adv_monitor *monitor,
 					   msft_generic_callback callback)
+{
+	return -EOPNOTSUPP;
+}
+
+static inline bool msft_remove_monitor(struct hci_dev *hdev,
+				       struct adv_monitor *monitor,
+				       u16 handle,
+				       msft_generic_callback callback)
 {
 	return -EOPNOTSUPP;
 }

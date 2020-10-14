@@ -51,6 +51,24 @@
       "message": "\u003e Patch Set 2:\n\u003e \n\u003e Correct, I can only test on a skylab dut, which shows some alsa devices in alsamixer, but can\u0027t verify whether they actually make any sound.\n\nWe do have some loopback tests you can run in the lab, can you send this patch to ALSA mailing list and get feedback from Pierre from intel on it?",
       "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d88f14_df4c2b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-14T14:21:06Z",
+      "side": 1,
+      "message": "Done:\nhttps://patchwork.kernel.org/project/alsa-devel/patch/20201014141624.4143453-1-tfiga@chromium.org/\n\nCould you give me some pointers to those loopback tests? Or would you be able to do some quick testing if you have a Soraka at hand?",
+      "parentUuid": "8d815bbc_88e27885",
+      "revId": "596c821ce393cb1abb7948f2a1d3b9e5e062469f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

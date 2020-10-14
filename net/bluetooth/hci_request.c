@@ -405,6 +405,7 @@ static void cancel_interleave_scan(struct hci_dev *hdev)
 static bool update_adv_monitor_scan_state(struct hci_dev *hdev)
 {
 	if (!hci_is_adv_monitoring(hdev) ||
+	    hci_get_adv_monitor_offload_ext(hdev) != HCI_ADV_MONITOR_EXT_NONE ||
 	    (list_empty(&hdev->pend_le_conns) &&
 	     list_empty(&hdev->pend_le_reports))) {
 		if (is_interleave_scanning(hdev)) {
@@ -867,14 +868,11 @@ static u8 update_white_list(struct hci_request *req)
 
 	/* Use the allowlist unless the following conditions are all true:
 	 * - We are not currently suspending
-	 * - There are 1 or more ADV monitors registered
+	 * - There are 1 or more ADV monitors registered and it's not offloaded
 	 * - Interleaved scanning is not currently using the allowlist
-	 *
-	 * Once the controller offloading of advertisement monitor is in place,
-	 * the above condition should include the support of MSFT extension
-	 * support.
 	 */
-	if (!idr_is_empty(&hdev->adv_monitors_idr) && !hdev->suspended &&
+	if (!hdev->suspended && !idr_is_empty(&hdev->adv_monitors_idr) &&
+	    hci_get_adv_monitor_offload_ext(hdev) == HCI_ADV_MONITOR_EXT_NONE &&
 	    hdev->adv_monitor_scan_state != ADV_MONITOR_SCAN_ALLOWLIST)
 		return 0x00;
 

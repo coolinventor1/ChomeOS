@@ -3040,10 +3040,17 @@ void hci_free_adv_monitor(struct adv_monitor *monitor)
 	kfree(monitor);
 }
 
-/* This function requires the caller holds hdev->lock */
-int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
+/* Assigns handle to a monitor and attempts to tell the controller if offloading
+ * is supported and the power is on,
+ * This function requires the caller holds hdev->lock.
+ */
+int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor,
+			bool *pending_result)
 {
 	int min, max, handle;
+	int err;
+
+	*pending_result = false;
 
 	if (!monitor)
 		return -EINVAL;
@@ -3055,12 +3062,23 @@ int hci_add_adv_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 	if (handle < 0)
 		return handle;
 
-	hdev->adv_monitors_cnt++;
 	monitor->handle = handle;
 
-	hci_update_background_scan(hdev);
+	if (!hdev_is_powered(hdev))
+		return 0;
 
-	return 0;
+	switch (hci_get_adv_monitor_offload_ext(hdev)) {
+	case HCI_ADV_MONITOR_EXT_NONE:
+		return 0;
+	case HCI_ADV_MONITOR_EXT_MSFT:
+		err = msft_add_monitor_pattern(hdev, monitor);
+		break;
+	}
+
+	if (!err)
+		*pending_result = true;
+
+	return err;
 }
 
 static int free_adv_monitor(int id, void *ptr, void *data)
@@ -3102,6 +3120,14 @@ int hci_remove_adv_monitor(struct hci_dev *hdev, u16 handle)
 bool hci_is_adv_monitoring(struct hci_dev *hdev)
 {
 	return !idr_is_empty(&hdev->adv_monitors_idr);
+}
+
+int hci_get_adv_monitor_offload_ext(struct hci_dev *hdev)
+{
+	if (msft_monitor_supported(hdev))
+		return HCI_ADV_MONITOR_EXT_MSFT;
+
+	return HCI_ADV_MONITOR_EXT_NONE;
 }
 
 struct bdaddr_list *hci_bdaddr_list_lookup(struct list_head *bdaddr_list,

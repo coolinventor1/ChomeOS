@@ -51,6 +51,24 @@
       "parentUuid": "b710f5d6_e6b4a418",
       "revId": "53938c859a82046952fad4bf5ebf97d6fcb50b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80114c5f_4dc4a63b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 200
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-15T02:18:52Z",
+      "side": 1,
+      "message": "I pull back with CL:2473972 which roll back to down stream. Without CL:2473972, boot fail. After reorganize that patch, I would pull these patches into ToT.",
+      "parentUuid": "4ee3bd25_4e98d724",
+      "revId": "53938c859a82046952fad4bf5ebf97d6fcb50b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

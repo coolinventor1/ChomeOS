@@ -468,6 +468,8 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	}
 	comp->regs_pa = res.start;
 
+	pr_err("%s comp_id %d regs 0x%px 0x%X\n", __func__, comp_id, comp->regs, comp->regs_pa);
+
 	ret = cmdq_dev_get_client_reg(dev, &cmdq_reg, 0);
 	if (ret)
 		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");

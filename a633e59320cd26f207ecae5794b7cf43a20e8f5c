@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1bcae3_13003bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-15T03:40:11Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_4-5.4.70-r1306: \u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.70-r1306/work/chromeos-kernel-5_4-5.4.70/drivers/remoteproc/mtk_scp.c:326:2: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027dsb\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.70-r1306:         dsb(sy);\n\nI thought this kind of error kernel bot should discover...",
+      "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

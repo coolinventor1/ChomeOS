@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fecd74_5de4dfaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-15T11:24:22Z",
+      "side": 1,
+      "message": "This change doesn\u0027t make much sense and was later reverted:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/include/linux/device.h?h\u003dnext-20201015\u0026id\u003df601e8f37c2c1c52f2923fffc48204a7f7dc023d",
+      "revId": "4b6709132fb9a882965049462074ebe453b16c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

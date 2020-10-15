@@ -33,6 +33,24 @@
       "message": "This is now also built on amd64-generic because of crrev.com/c/2434846, is this intended?\nThe build breaks because of the mt8192 use \u0027dsb(sy)\u0027, which is clearly arm64 specific.",
       "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4c1baa_cf8d4045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-15T03:43:48Z",
+      "side": 1,
+      "message": "I guess it\u0027s because crrev.com/c/2434846 and this CL is upstreamed through different maintainer\u0027s tree :(",
+      "parentUuid": "4f1bcae3_13003bc8",
+      "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

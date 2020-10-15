@@ -87,6 +87,24 @@
       "parentUuid": "d21262c0_9376d706",
       "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbe2a78_37196ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-15T04:37:45Z",
+      "side": 1,
+      "message": "The most simple way is just change the \u0027dsb(sy)\u0027 to \u0027mb()\u0027. I\u0027ll do the change.",
+      "parentUuid": "9af4734b_277177a3",
+      "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

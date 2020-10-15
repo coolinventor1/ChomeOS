@@ -1757,7 +1757,7 @@
 			clocks = <&mmsys CLK_MM_DISP_RDMA0>;
 			iommus = <&iommu0 M4U_PORT_L0_DISP_RDMA0>;
 			mediatek,larb = <&larb0>;
-			mediatek,rdma_fifo_size = <5>;
+			mediatek,rdma_fifo_size = <5120>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x7000 0x1000>;
 		};
@@ -1849,7 +1849,7 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_DISP_RDMA4>;
 			iommus = <&iommu0 M4U_PORT_L1_DISP_RDMA4>;
-			mediatek,rdma_fifo_size = <2>;
+			mediatek,rdma_fifo_size = <2048>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0x5000 0x1000>;
 		};
 

@@ -69,6 +69,24 @@
       "parentUuid": "7a4c1baa_cf8d4045",
       "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af4734b_277177a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-15T04:01:37Z",
+      "side": 1,
+      "message": "Having COMPILE_TEST coverage is valuable, is there a way to put the offending statements behind #ifs when we are not compiling for arm64?",
+      "parentUuid": "d21262c0_9376d706",
+      "revId": "a633e59320cd26f207ecae5794b7cf43a20e8f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

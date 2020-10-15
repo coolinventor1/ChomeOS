@@ -16,6 +16,24 @@
       "message": "There is already a flag for this (SB_NOSEC).  If we\u0027re going to go with a temporary virtiofs-only solution I\u0027d rather use the original patch as it is much smaller (https://www.redhat.com/archives/virtio-fs/2020-July/msg00022.html).  The only reason that patch didn\u0027t get merged is because the maintainer wanted a general-purpose solution that would also work for \"regular\" fuse servers.",
       "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25dc3f4_1fcb6191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-10-15T10:11:50Z",
+      "side": 1,
+      "message": "Although, if we landed that patch we\u0027d have to revert the writeback cache change since it only sets SB_NOSEC when writeback caching is disabled.",
+      "parentUuid": "efaa2d7c_184dede6",
+      "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

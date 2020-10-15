@@ -1209,17 +1209,36 @@
 		enable-gpios = <&pio 8 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 9 GPIO_ACTIVE_HIGH>;
 		anx,mipi-dpi-in = <1>;
+		anx,handle-usb = <1>;
 		interrupt-parent = <&pio>;
 		interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
 		vdd10-supply = <&pp1000_dpbrdg>;
 		vdd18-supply = <&pp1800_dpbrdg>;
 		vdd33-supply = <&pp3300_dpbrdg>;
 
+		// For typec_mux
+		accessory = <1>;
+		// For typec_switch
+		orientation-switch = <1>;
+		// For usb_role_switch
+		usb-role-switch = <1>;
+
 		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
 			port@0 {
 				reg = <0>;
 				anx7625_dp_in: endpoint {
 					remote-endpoint = <&dpi_out>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+
+				anx_typec: endpoint {
+					remote-endpoint = <&typec_port0>;
 				};
 			};
 		};
@@ -1277,12 +1296,6 @@
 			compatible = "google,cros-cbas";
 		};
 
-		usbc_extcon: extcon@0 {
-			compatible = "google,extcon-usbc-cros-ec";
-			google,usb-port-id = <0>;
-			#extcon-cells = <0>;
-		};
-
 		mt6360_ldo3_reg: regulator@0 {
 			compatible = "google,cros-ec-regulator";
 			regulator-min-microvolt = <1800000>;
@@ -1295,6 +1308,43 @@
 			regulator-min-microvolt = <3300000>;
 			regulator-max-microvolt = <3300000>;
 			reg = <1>;
+		};
+
+		typec {
+			compatible = "google,cros-ec-typec";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			usb_c0: connector@0 {
+				compatible = "usb-c-connector";
+				reg = <0>;
+				label = "left";
+				power-role = "dual";
+				data-role = "host";
+				try-power-role = "source";
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+
+						typec_port0: endpoint {
+							remote-endpoint = <&anx_typec>;
+						};
+					};
+				};
+			};
+
+			usb_c1: connector@1 {
+				compatible = "usb-c-connector";
+				reg = <1>;
+				label = "right";
+				power-role = "dual";
+				data-role = "host";
+				try-power-role = "source";
+			};
 		};
 	};
 };

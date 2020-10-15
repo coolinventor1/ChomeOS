@@ -14,6 +14,9 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
+#include <linux/usb/typec.h>
+#include <linux/usb/typec_mux.h>
+#include <linux/usb/role.h>
 
 #include <linux/of_gpio.h>
 #include <linux/of_graph.h>
@@ -1454,6 +1457,91 @@ static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
+static int anx7625_usb_mux_set(struct typec_mux *mux,
+			       struct typec_mux_state *state)
+{
+	return 0;
+}
+
+static int anx7625_usb_set_orientation(struct typec_switch *sw,
+				       enum typec_orientation orientation)
+{
+	struct anx7625_data *ctx = typec_switch_get_drvdata(sw);
+
+	printk(KERN_INFO "set_orientation %d", orientation);
+	if (orientation == TYPEC_ORIENTATION_NORMAL) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_B10_B11 | SW_SEL1_ML0_A10_A11);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_A2_A3 | SW_SEL2_ML1_B2_B3);
+	} else if (orientation == TYPEC_ORIENTATION_REVERSE) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_A10_A11 | SW_SEL1_ML0_B10_B11);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_B2_B3 | SW_SEL2_ML1_A2_A3);
+	}
+	return 0;
+}
+
+static int anx7625_usb_set_role(struct usb_role_switch *sw, enum usb_role role)
+{
+	return 0;
+}
+
+static int anx7625_register_usb(struct device *device, struct anx7625_data *data)
+{
+	struct usb_role_switch_desc desc = { };
+	struct typec_switch_desc sw_desc = { };
+	struct typec_mux_desc mux_desc = { };
+	int ret;
+	struct fwnode_handle *fwnode = of_fwnode_handle(device->of_node);
+
+	printk(KERN_INFO "of_node = %px, fwnode = %px", device->of_node, fwnode);
+	if (fwnode == NULL)
+		return 0;
+
+	sw_desc.fwnode = fwnode;
+	sw_desc.drvdata = data;
+	sw_desc.name = fwnode_get_name(fwnode);
+	sw_desc.set = anx7625_usb_set_orientation;
+
+	data->typec_sw = typec_switch_register(device, &sw_desc);
+	if (IS_ERR(data->typec_sw))
+		return PTR_ERR(data->typec_sw);
+
+	mux_desc.fwnode = fwnode;
+	mux_desc.drvdata = data;
+	mux_desc.name = fwnode_get_name(fwnode);
+	mux_desc.set = anx7625_usb_mux_set;
+
+	data->typec_mux = typec_mux_register(device, &mux_desc);
+	if (IS_ERR(data->typec_mux)) {
+		ret = PTR_ERR(data->typec_mux);
+		goto err_unregister_switch;
+	}
+
+	desc.fwnode = fwnode;
+	desc.driver_data = data;
+	desc.name = fwnode_get_name(fwnode);
+	desc.set = anx7625_usb_set_role;
+
+	data->usb_sw = usb_role_switch_register(device, &desc);
+	if (IS_ERR(data->usb_sw)) {
+		ret = PTR_ERR(data->usb_sw);
+		goto err_unregister_mux;
+	}
+
+	return 0;
+
+err_unregister_mux:
+	typec_mux_unregister(data->typec_mux);
+
+err_unregister_switch:
+	typec_switch_unregister(data->typec_sw);
+
+	return ret;
+}
+
 static int anx7625_parse_dt(struct device *dev,
 			    struct anx7625_platform_data *pdata)
 {
@@ -1476,6 +1564,11 @@ static int anx7625_parse_dt(struct device *dev,
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "found MIPI host node.\n");
+
+	ret = of_property_read_u32(dev->of_node, "anx,handle-usb",
+				   &pdata->handle_usb);
+	if (ret)
+		pdata->handle_usb = 0;
 
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
@@ -2038,6 +2131,9 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	/* Add work function */
 	if (platform->pdata.intp_irq)
 		queue_work(platform->workqueue, &platform->work);
+
+	if (platform->pdata.handle_usb)
+		anx7625_register_usb(dev, platform);
 
 	platform->bridge.funcs = &anx7625_bridge_funcs;
 	platform->bridge.of_node = client->dev.of_node;

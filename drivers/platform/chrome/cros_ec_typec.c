@@ -104,6 +104,7 @@ static int cros_typec_parse_port_props(struct typec_capability *cap,
 	cap->prefer_role = ret;
 
 	cap->fwnode = fwnode;
+	printk("cros-typec fwnode = %px", fwnode);
 
 	return 0;
 }
@@ -113,18 +114,21 @@ static int cros_typec_get_switch_handles(struct cros_typec_port *port,
 					 struct device *dev)
 {
 	port->mux = fwnode_typec_mux_get(fwnode, NULL);
+	printk(KERN_INFO "port->mux = %px", port->mux);
 	if (IS_ERR(port->mux)) {
 		dev_dbg(dev, "Mux handle not found.\n");
 		goto mux_err;
 	}
 
 	port->ori_sw = fwnode_typec_switch_get(fwnode);
+	printk(KERN_INFO "port->ori_sw = %px", port->ori_sw);
 	if (IS_ERR(port->ori_sw)) {
 		dev_dbg(dev, "Orientation switch handle not found.\n");
 		goto ori_sw_err;
 	}
 
 	port->role_sw = fwnode_usb_role_switch_get(fwnode);
+	printk(KERN_INFO "port->role_sw = %px", port->role_sw);
 	if (IS_ERR(port->role_sw)) {
 		dev_dbg(dev, "USB role switch handle not found.\n");
 		goto role_sw_err;
@@ -535,6 +539,8 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 
 	if (!port->partner)
 		return 0;
+
+	printk(KERN_INFO "mux_flags = %x\n", mux_flags);
 
 	if (mux_flags & USB_PD_MUX_POLARITY_INVERTED)
 		orientation = TYPEC_ORIENTATION_REVERSE;

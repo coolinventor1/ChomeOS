@@ -734,6 +734,65 @@ dma_addr_t swiotlb_map(struct device *dev, phys_addr_t paddr, size_t size,
 	return dma_addr;
 }
 
+void *swiotlb_alloc(struct device *dev, size_t size, dma_addr_t *dma_handle,
+		    unsigned long attrs)
+{
+	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+	int index;
+	unsigned int nslots;
+	void *vaddr;
+	phys_addr_t tlb_addr;
+
+	if (!mem)
+		return NULL;
+
+	size = ALIGN(size, 1 << IO_TLB_SHIFT);
+	nslots = size >> IO_TLB_SHIFT;
+	index = swiotlb_tbl_find_free_region(dev, mem->start, nslots, attrs);
+	if (index < 0)
+		return NULL;
+
+	tlb_addr = mem->start + (index << IO_TLB_SHIFT);
+	*dma_handle = phys_to_dma(dev, tlb_addr);
+
+	if (dma_alloc_need_uncached(dev, attrs)) {
+		/* remove any dirty cache lines on the kernel alias */
+		arch_dma_prep_coherent(phys_to_page(tlb_addr), size);
+
+		/* create a coherent mapping */
+		vaddr = dma_common_contiguous_remap(
+			phys_to_page(tlb_addr), size,
+			dma_pgprot(dev, PAGE_KERNEL, attrs),
+			__builtin_return_address(0));
+		if (!vaddr) {
+			swiotlb_tbl_release_region(dev, index, nslots);
+			return NULL;
+		}
+	} else
+		vaddr = phys_to_virt(tlb_addr);
+
+	memset(vaddr, 0, size);
+
+	return vaddr;
+}
+
+void swiotlb_free(struct device *dev, size_t size, void *vaddr,
+		  dma_addr_t dma_addr, unsigned long attrs)
+{
+	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
+	unsigned int index, nslots;
+
+	if (!mem)
+		return;
+
+	if (dma_alloc_need_uncached(dev, attrs))
+		vunmap(vaddr);
+
+	index = (dma_addr - mem->start) >> IO_TLB_SHIFT;
+	nslots = ALIGN(size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
+	swiotlb_tbl_release_region(dev, index, nslots);
+}
+
 size_t swiotlb_max_mapping_size(struct device *dev)
 {
 	return ((size_t)1 << IO_TLB_SHIFT) * IO_TLB_SEGSIZE;

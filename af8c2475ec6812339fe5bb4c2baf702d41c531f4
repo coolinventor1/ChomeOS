@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9009908b_29d15725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103594
+      },
+      "writtenOn": "2020-10-15T14:05:16Z",
+      "side": 1,
+      "message": "I discussed this with Christian and I looks like the right approach, but there are a couple of issues in core mmap code that need to be fixed up first.  For reference:\nhttps://patchwork.freedesktop.org/patch/394409/?series\u003d82517\u0026rev\u003d1\nand\nhttps://lkml.kernel.org/r/20200916090733.31427-1-linmiaohe@huawei.com\nYou might also want Christian\u0027s recent vma cleanup:\nhttps://patchwork.freedesktop.org/series/82561/\n",
+      "revId": "af8c2475ec6812339fe5bb4c2baf702d41c531f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "This change doesn\u0027t make much sense and was later reverted:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/include/linux/device.h?h\u003dnext-20201015\u0026id\u003df601e8f37c2c1c52f2923fffc48204a7f7dc023d",
       "revId": "4b6709132fb9a882965049462074ebe453b16c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2574025_05636734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-15T14:21:58Z",
+      "side": 1,
+      "message": "Thanks Tomasz, so long for trusting the bot ,-P (I assume it\u0027d have tried to apply the revert even if this landed...)",
+      "parentUuid": "64fecd74_5de4dfaa",
+      "revId": "4b6709132fb9a882965049462074ebe453b16c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

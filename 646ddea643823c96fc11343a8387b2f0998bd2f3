@@ -34,6 +34,24 @@
       "parentUuid": "efaa2d7c_184dede6",
       "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbaeeb7f_b9349bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-10-15T18:15:13Z",
+      "side": 1,
+      "message": "Then that doesn\u0027t help much. If we disable writeback, we still need to send one write request to host for every write request from guest.",
+      "parentUuid": "a25dc3f4_1fcb6191",
+      "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

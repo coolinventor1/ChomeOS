@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8124235_c3d9e577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-16T14:55:25Z",
+      "side": 1,
+      "message": "looks fine to me (given our master merge) - but letting the factory folks do the approval. ",
+      "revId": "9f8382f2637ecc687a5b7ba77ee018ee32c8c43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

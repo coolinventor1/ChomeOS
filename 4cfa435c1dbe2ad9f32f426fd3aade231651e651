@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91a258e_8a30210e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 202
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-16T06:29:35Z",
+      "side": 1,
+      "message": "Update CL:2340939 (CHROMIUM: config: switch to new mtk spi-nor driver)",
+      "revId": "4cfa435c1dbe2ad9f32f426fd3aade231651e651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

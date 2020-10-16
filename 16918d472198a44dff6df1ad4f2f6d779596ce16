@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64ae6ed_9a83835e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-16T14:54:07Z",
+      "side": 1,
+      "message": "We have R86 approval for this.\nhttps://buganizer.corp.google.com/issues/161878038#comment74",
+      "revId": "16918d472198a44dff6df1ad4f2f6d779596ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

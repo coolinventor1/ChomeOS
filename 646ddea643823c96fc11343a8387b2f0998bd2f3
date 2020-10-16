@@ -70,6 +70,24 @@
       "parentUuid": "bbaeeb7f_b9349bb5",
       "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f2cf3d_c99770c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-10-16T04:45:57Z",
+      "side": 1,
+      "message": "The bug was marked as P1 and I heard we would like to get it fixed for teamfood since candy crush is a popular game. If that\u0027s the case, then I\u0027d like to get this landed since I guess upstream patch maybe take months to land.",
+      "parentUuid": "4d98806f_69b6f9a3",
+      "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

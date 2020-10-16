@@ -2208,7 +2208,6 @@ static int iwl_trans_pcie_read_mem(struct iwl_trans *trans, u32 addr,
 {
 	unsigned long flags;
 	int offs, ret = 0;
-	int tmp = 0;
 	u32 *vals = buf;
 
 	if (iwl_trans_grab_nic_access(trans, &flags)) {

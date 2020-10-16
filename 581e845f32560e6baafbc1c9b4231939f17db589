@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d496ba_cd0c5182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 203
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-16T06:45:04Z",
+      "side": 1,
+      "message": "Update drm patch with fromlist version.",
+      "revId": "581e845f32560e6baafbc1c9b4231939f17db589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

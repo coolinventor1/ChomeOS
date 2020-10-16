@@ -402,6 +402,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de3fa5c_52416f4b",
+        "filename": "kernel/futex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-10-16T21:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90d1284_25ac6fd1",
+      "range": {
+        "startLine": 1257,
+        "startChar": 8,
+        "endLine": 1257,
+        "endChar": 9
+      },
+      "revId": "29f73fee6cf17cead70b3a6a9603e88fb534efbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc98fc82_63f6e087",
@@ -415,6 +439,30 @@
       "writtenOn": "2020-10-16T21:07:49Z",
       "side": 1,
       "message": "this doesn\u0027t quite make sense -- the mailing list version of the patch seems to call wake_up_q() unconditionally and I think that makes more sense given that a wake_up_q was removed from the prepare_wake_q() function in the non-error path",
+      "range": {
+        "startLine": 1730,
+        "startChar": 1,
+        "endLine": 1730,
+        "endChar": 13
+      },
+      "revId": "29f73fee6cf17cead70b3a6a9603e88fb534efbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e7a222_0a4f16d8",
+        "filename": "kernel/futex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-10-16T21:28:03Z",
+      "side": 1,
+      "message": "This was the approach peter took in his 5.4 rebase: https://prodkernel-review.git.corp.google.com/c/kernel/kubi/+/326019/",
+      "parentUuid": "bc98fc82_63f6e087",
       "range": {
         "startLine": 1730,
         "startChar": 1,

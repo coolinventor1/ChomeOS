@@ -976,6 +976,21 @@ static int mtk_pcie_startup_port_v3(struct mtk_pcie_port *port)
 	struct resource *mem = &port->pcie->mem;
 	const struct mtk_pcie_soc *soc = port->pcie->soc;
 
+	void __iomem *infra = ioremap(0x10001000, 0x1000);
+	void __iomem *pice_base = ioremap(0x11230000, 0x1000);
+
+	pr_info("\n\n---");
+	val = readl(infra + 0x140);
+	pr_info( "%s %d infra_base + 0x140 val=%08x\n", __func__, __LINE__, val);
+
+	val = readl(pice_base + 0x78);
+        pr_info( "%s %d pice_base + 0x78 val=%08x\n", __func__, __LINE__, val);
+	writel(val | 0x480, pice_base + 0x78);
+	val = readl(pice_base + 0x78);
+	pr_info( "%s %d pice_base + 0x78 val=%08x\n", __func__, __LINE__, val);
+	pr_info( "%s %d pice_base + 0x150 val=%08x\n", __func__, __LINE__, readl(pice_base + 0x150));
+	pr_info("\n---");
+
 	/* disable PCIe TX completion timeout */
 	val = readl(port->base + PCIE_IF_TIMEOUT);
 	writel(val | PTX_TIMEOUT_DISABLE, port->base + PCIE_IF_TIMEOUT);
@@ -1001,6 +1016,8 @@ static int mtk_pcie_startup_port_v3(struct mtk_pcie_port *port)
 	/* de-assert pe reset signals*/
 	val &= ~PCIE_PE_RSTB_V3;
 	writel(val, port->base + PCIE_RST_CTRL_V3);
+
+	pr_info( "%s %d pice_base + 0x150 val=%08x\n", __func__, __LINE__, readl(pice_base + 0x150));
 
 	/* Set up vendor ID and class code */
 	if (soc->need_fix_class_id) {

@@ -16,6 +16,23 @@
       "message": "The failures here are fwupd",
       "revId": "92cc8349077bf3ed1b77916b9346f5e26c9eeb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c861ad38_460cafd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-16T19:40:35Z",
+      "side": 1,
+      "message": "There should be 4.14 and 4.19 CLs too, right?",
+      "revId": "92cc8349077bf3ed1b77916b9346f5e26c9eeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

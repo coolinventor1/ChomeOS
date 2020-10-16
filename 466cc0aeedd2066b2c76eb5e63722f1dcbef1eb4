@@ -16,6 +16,23 @@
       "message": "Update CL:2404299 (CHROMIUM: arm64: dts: mt8192: asurada: add audio-related nodes)",
       "revId": "466cc0aeedd2066b2c76eb5e63722f1dcbef1eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510d57cc_cc2846a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 204
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-16T07:38:57Z",
+      "side": 1,
+      "message": "Pick CL:2470368 (WIP: soc: mediatek: mark MT8192 conn as default power off)",
+      "revId": "466cc0aeedd2066b2c76eb5e63722f1dcbef1eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

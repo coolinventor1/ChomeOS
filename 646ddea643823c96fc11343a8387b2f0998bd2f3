@@ -106,6 +106,24 @@
       "parentUuid": "62f2cf3d_c99770c7",
       "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a245f0c0_1b803495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-10-16T06:20:20Z",
+      "side": 1,
+      "message": "I took a look at that patch series, just feeling it\u0027s too complex to maintain it in tree. But any way, I can hold this CL to wait.",
+      "parentUuid": "6e16639e_5ca81071",
+      "revId": "646ddea643823c96fc11343a8387b2f0998bd2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

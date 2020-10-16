@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e148e6_9a4daf4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-10-16T02:34:12Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, please help to review this patch that will cause build error when upstream mt8192 platform drivers.",
+      "revId": "ed0073d916477037f67f0f21eaf8b8f369585292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Argh, messed that up :-(\nPlease ignore PS #2",
       "revId": "c3272bd208d008f9de990037453cc174cbb4232d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ef4bc7_46cf726c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-16T15:37:50Z",
+      "side": 1,
+      "message": "Patchset #3 should be back to the correct state, it should be identical to patchset #1. Sorry about the noise!",
+      "parentUuid": "4b5463b0_2a947c46",
+      "revId": "c3272bd208d008f9de990037453cc174cbb4232d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -27,6 +27,7 @@
 #include "cam_mem_mgr.h"
 #include "cam_debug_util.h"
 #include "cam_common_util.h"
+#include "cam_buf_mgr.h"
 #if defined(CONFIG_ARCH_SM6150)
 #include <linux/slub_def.h>
 #endif
@@ -660,6 +661,7 @@ static int cam_req_mgr_remove(struct platform_device *pdev)
 	cam_media_device_cleanup();
 	cam_video_device_cleanup();
 	cam_v4l2_device_cleanup();
+	cbm_exit(pdev);
 	mutex_destroy(&g_dev.dev_lock);
 	g_dev.state = false;
 	g_dev.subdev_nodes_created = false;
@@ -692,9 +694,15 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 	}
 	put_device(&smmu_pdev->dev);
 
+	rc = cbm_init(pdev);
+	if (rc) {
+		CAM_ERR(CAM_CRM, "Cannot initialize camera buffers manager");
+		return rc;
+	}
+
 	rc = cam_v4l2_device_setup(&pdev->dev);
 	if (rc)
-		return rc;
+		goto err_cbm_deinit;
 
 	rc = cam_media_device_setup(&pdev->dev);
 	if (rc)
@@ -743,6 +751,8 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 
 	return rc;
 
+err_cbm_deinit:
+	cbm_exit(pdev);
 req_mgr_core_fail:
 	cam_req_mgr_util_deinit();
 req_mgr_util_fail:

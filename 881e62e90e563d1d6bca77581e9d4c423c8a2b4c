@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a837915c_fe900d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 205
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-16T08:13:32Z",
+      "side": 1,
+      "message": "Pick CL:2463124 (WIP: memory: dramc: Add dramc driver.), CL:2462955 (WIP: memory: Add emi mpu/bwm.), CL:2462951 (WIP: arm64: dts: mt8192: add dramc node.), CL:2478743 (WIP: arm64: dts: mt8192: Add emi mpu/bwm node), CL:2470365 (CHROMIUM: config: enable Mediatek MT8192 dramc \u0026 EMI config).",
+      "revId": "881e62e90e563d1d6bca77581e9d4c423c8a2b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

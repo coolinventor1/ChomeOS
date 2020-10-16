@@ -6,10 +6,11 @@
  */
 
 #include "sc7180-trogdor-lazor-r1.dts"
+#include "sc7180-trogdor-p2a.dtsi"
 
 / {
-	model = "Google Lazor (rev1+) with KB Backlight";
-	compatible = "google,lazor-sku2", "qcom,sc7180";
+	model = "Google Lazor (rev1 - 2) with KB Backlight";
+	compatible = "google,lazor-rev1-sku2", "google,lazor-rev2-sku2", "qcom,sc7180";
 };
 
 &keyboard_backlight {

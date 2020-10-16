@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Google Trogdor dts fragment for for devices with P2A QSIP
+ *
+ * Copyright 2020 Google LLC.
+ */
+
+&wifi {
+	qcom,ath10k-calibration-variant = "p2a";
+};

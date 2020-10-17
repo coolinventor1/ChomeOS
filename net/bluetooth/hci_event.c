@@ -2593,7 +2593,7 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 				     &cp);
 		} else {
 			clear_bit(HCI_CONN_ENCRYPT_PEND, &conn->flags);
-			hci_encrypt_cfm(conn, ev->status, 0x00);
+			hci_encrypt_cfm(conn, ev->status);
 		}
 	}
 
@@ -2685,6 +2685,7 @@ static void read_enc_key_size_complete(struct hci_dev *hdev, u8 status,
 		conn->enc_key_size = rp->key_size;
 	}
 
+<<<<<<< HEAD   (210fa2 Merge "CHROMIUM: Merge 'v4.4.239' into chromeos-4.4" into ch)
 	if (conn->enc_key_size < MIN_ENC_KEY_LEN) {
 		WARN(1, "Dropping connection with weak encryption key length");
 		hci_disconnect(conn, HCI_ERROR_REMOTE_USER_TERM);
@@ -2708,6 +2709,9 @@ static void read_enc_key_size_complete(struct hci_dev *hdev, u8 status,
 
 		hci_encrypt_cfm(conn, 0, encrypt);
 	}
+=======
+	hci_encrypt_cfm(conn, 0);
+>>>>>>> BRANCH (d98913 Linux 4.4.240)
 
 unlock:
 	hci_dev_unlock(hdev);
@@ -2754,6 +2758,7 @@ static void hci_encrypt_change_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 	clear_bit(HCI_CONN_ENCRYPT_PEND, &conn->flags);
 
+<<<<<<< HEAD   (210fa2 Merge "CHROMIUM: Merge 'v4.4.239' into chromeos-4.4" into ch)
 	if (ev->status && conn->state == BT_CONNECTED) {
 		if (ev->status == HCI_ERROR_PIN_OR_KEY_MISSING)
 			set_bit(HCI_CONN_AUTH_FAILURE, &conn->flags);
@@ -2762,15 +2767,18 @@ static void hci_encrypt_change_evt(struct hci_dev *hdev, struct sk_buff *skb)
 		hci_conn_drop(conn);
 		goto unlock;
 	}
+=======
+	/* Check link security requirements are met */
+	if (!hci_conn_check_link_mode(conn))
+		ev->status = HCI_ERROR_AUTH_FAILURE;
+>>>>>>> BRANCH (d98913 Linux 4.4.240)
 
-	/* In Secure Connections Only mode, do not allow any connections
-	 * that are not encrypted with AES-CCM using a P-256 authenticated
-	 * combination key.
-	 */
-	if (hci_dev_test_flag(hdev, HCI_SC_ONLY) &&
-	    (!test_bit(HCI_CONN_AES_CCM, &conn->flags) ||
-	     conn->key_type != HCI_LK_AUTH_COMBINATION_P256)) {
-		hci_connect_cfm(conn, HCI_ERROR_AUTH_FAILURE);
+	if (ev->status && conn->state == BT_CONNECTED) {
+		/* Notify upper layers so they can cleanup before
+		 * disconnecting.
+		 */
+		hci_encrypt_cfm(conn, ev->status);
+		hci_disconnect(conn, HCI_ERROR_AUTH_FAILURE);
 		hci_conn_drop(conn);
 		goto unlock;
 	}
@@ -2811,14 +2819,7 @@ static void hci_encrypt_change_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	}
 
 notify:
-	if (conn->state == BT_CONFIG) {
-		if (!ev->status)
-			conn->state = BT_CONNECTED;
-
-		hci_connect_cfm(conn, ev->status);
-		hci_conn_drop(conn);
-	} else
-		hci_encrypt_cfm(conn, ev->status, ev->encrypt);
+	hci_encrypt_cfm(conn, ev->status);
 
 unlock:
 	hci_dev_unlock(hdev);
@@ -4966,6 +4967,7 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
 	u32 flags;
 	u8 *ptr, real_len;
 
+<<<<<<< HEAD   (210fa2 Merge "CHROMIUM: Merge 'v4.4.239' into chromeos-4.4" into ch)
 	switch (type) {
 	case LE_ADV_IND:
 	case LE_ADV_DIRECT_IND:
@@ -4981,6 +4983,10 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
 
 	if (!ext_adv && len > HCI_MAX_AD_LENGTH) {
 		bt_dev_err_ratelimited(hdev, "legacy adv larger than 31 bytes");
+=======
+	if (len > HCI_MAX_AD_LENGTH) {
+		pr_err_ratelimited("legacy adv larger than 31 bytes");
+>>>>>>> BRANCH (d98913 Linux 4.4.240)
 		return;
 	}
 
@@ -5044,7 +5050,11 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
 	 */
 	conn = check_pending_le_conn(hdev, bdaddr, bdaddr_type, type,
 								direct_addr);
+<<<<<<< HEAD   (210fa2 Merge "CHROMIUM: Merge 'v4.4.239' into chromeos-4.4" into ch)
 	if (!ext_adv && conn && type == LE_ADV_IND && len <= HCI_MAX_AD_LENGTH) {
+=======
+	if (conn && type == LE_ADV_IND && len <= HCI_MAX_AD_LENGTH) {
+>>>>>>> BRANCH (d98913 Linux 4.4.240)
 		/* Store report for later inclusion by
 		 * mgmt_device_connected
 		 */
@@ -5175,7 +5185,11 @@ static void hci_le_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
 			rssi = ev->data[ev->length];
 			process_adv_report(hdev, ev->evt_type, &ev->bdaddr,
 					   ev->bdaddr_type, NULL, 0, rssi,
+<<<<<<< HEAD   (210fa2 Merge "CHROMIUM: Merge 'v4.4.239' into chromeos-4.4" into ch)
 					   ev->data, ev->length, false);
+=======
+					   ev->data, ev->length);
+>>>>>>> BRANCH (d98913 Linux 4.4.240)
 		} else {
 			bt_dev_err(hdev, "Dropping invalid advertising data");
 		}

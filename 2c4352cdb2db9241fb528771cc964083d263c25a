@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3da340_e2c1b83c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-10-17T07:08:29Z",
+      "side": 1,
+      "message": "Thank you for updating the period to 1 second!\n\nCould you please add prefix \"CHROMIUM: \" to the commit subject?",
+      "revId": "2c4352cdb2db9241fb528771cc964083d263c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

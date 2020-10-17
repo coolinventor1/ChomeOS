@@ -5,6 +5,7 @@
 
 /dts-v1/;
 #include "mt8183-kukui-krane.dtsi"
+#include "mt8183-kukui-audio-da7219-rt1015.dtsi"
 
 / {
 	model = "MediaTek kakadu board";
@@ -22,6 +23,10 @@
 	avee-supply = <&ppvarp_lcd>;
 	pp1800-supply = <&pp1800_lcd>;
 	rotation = <270>;
+};
+
+&max98357a {
+	status = "disable";
 };
 
 &i2c0 {

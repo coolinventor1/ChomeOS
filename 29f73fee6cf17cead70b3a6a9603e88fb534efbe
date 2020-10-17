@@ -471,6 +471,30 @@
       },
       "revId": "29f73fee6cf17cead70b3a6a9603e88fb534efbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64794229_9bce8b53",
+        "filename": "kernel/futex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-10-17T01:34:08Z",
+      "side": 1,
+      "message": "I noticed it too and I think it does make sense. \u0027ret\u0027 is a local variable likely stored in a register and its literally free to check for it before doing a non-inlined function call so IMO its better.",
+      "parentUuid": "50e7a222_0a4f16d8",
+      "range": {
+        "startLine": 1730,
+        "startChar": 1,
+        "endLine": 1730,
+        "endChar": 13
+      },
+      "revId": "29f73fee6cf17cead70b3a6a9603e88fb534efbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -15,9 +15,9 @@
 #define DRIVER_AUTHOR   "Antonios Motakis <a.motakis@virtualopensystems.com>"
 #define DRIVER_DESC     "VFIO for platform devices - User Level meta-driver"
 
-static bool reset_required = true;
+static bool reset_required = false;
 module_param(reset_required, bool, 0444);
-MODULE_PARM_DESC(reset_required, "override reset requirement (default: 1)");
+MODULE_PARM_DESC(reset_required, "override reset requirement (default: 0)");
 
 /* probing devices from the linux platform bus */
 

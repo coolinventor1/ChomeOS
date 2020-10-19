@@ -70,6 +70,24 @@
       "parentUuid": "bf93c9ad_a2a92c4a",
       "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1f71cf_49c6ecaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-19T10:58:46Z",
+      "side": 1,
+      "message": "Huh, sorry, yes I think you\u0027re right here. For some reason I thought that one could flip all 4 lanes, _and_ each of the 2 lanes. But I think only the former is true. (Ayo: is that right?)\n\nI wonder how bad the code would look like to support that use case in this driver though, maybe let\u0027s give that a try. Your current solution has the advantage of being potentially generic for any USB-C mux though, so, that\u0027s nice...",
+      "parentUuid": "b3889449_d664f02f",
+      "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

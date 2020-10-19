@@ -33,6 +33,23 @@
       "message": "This merge addresses:\n\nhttps://arstechnica.com/information-technology/2020/10/google-and-intel-warn-of-high-severity-bluetooth-security-bug-in-linux/\n\nhttps://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00435.html\n",
       "revId": "14d54c18dfcd9bc1ab738a83aad5868d9f52d3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf33149_0f0821d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-10-19T12:44:38Z",
+      "side": 1,
+      "message": "Bluetooth changes LGTM",
+      "revId": "14d54c18dfcd9bc1ab738a83aad5868d9f52d3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b477269d_0dac62f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-19T07:11:52Z",
+      "side": 1,
+      "message": "I _think_ you don\u0027t need to do anything about orientation, the redrivers take care of that.",
+      "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

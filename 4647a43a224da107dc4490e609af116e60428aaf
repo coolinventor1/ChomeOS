@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3344e4c_f6d33670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 208
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-19T09:28:09Z",
+      "side": 1,
+      "message": "Pick CL:2444751 (UPSTREAM: ASoC: mediatek: Use managed buffer allocation) and update CL:2404297 (DO-NOT-SUBMIT: Snapshot of Audio patches)",
+      "revId": "4647a43a224da107dc4490e609af116e60428aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

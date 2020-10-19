@@ -16,6 +16,23 @@
       "message": "assuming the problem is actually fixed there, LGTM",
       "revId": "2ac225d429ff0e1b9e28f61d8929e602bf15863c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee896d72_87b275ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-19T18:47:37Z",
+      "side": 1,
+      "message": "Question to the reviewers,as process, do we revert the merged patch from the release branch or we cherry-pick the revert patch from Master branch to the release branch ?",
+      "revId": "2ac225d429ff0e1b9e28f61d8929e602bf15863c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

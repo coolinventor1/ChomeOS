@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure if this config is actually used in chromeos-*-manatee. Kernel config should be based on overlays/project-manatee/sys-kernel/chromeos-*-manatee overlay. Is the change made here propagated to /proc/config.gz in running host system?",
       "revId": "3d49f04c7baa2068ce34df79d12c7c5afee0a9a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea001089_4e4b9d2b",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2020-10-19T22:48:54Z",
+      "side": 1,
+      "message": "If Tomasz is right and your config isn\u0027t being applied, here is an example of config changes for manatee:\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/2458370",
+      "parentUuid": "28890320_dcd2dffe",
+      "revId": "3d49f04c7baa2068ce34df79d12c7c5afee0a9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

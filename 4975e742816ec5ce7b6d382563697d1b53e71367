@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ad0d4e_9a78bfc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 159
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-19T05:14:45Z",
+      "side": 1,
+      "message": "Dropped out of Asurada ToT.",
+      "revId": "4975e742816ec5ce7b6d382563697d1b53e71367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

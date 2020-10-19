@@ -34,6 +34,24 @@
       "parentUuid": "b477269d_0dac62f4",
       "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf93c9ad_a2a92c4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-19T10:06:25Z",
+      "side": 1,
+      "message": "Huh. Wait, I thought that ANX7625 could output on either of the 2 lanes, and/or reverse the lanes, right? (that should be required for a USB-C mux).\n\nI\u0027m tempted to say that we should have all the logic inside this driver yes (with some elaborate device tree document to cover different scenarios -- but we can also start with the case that we care about here).",
+      "parentUuid": "272378c9_a53083d3",
+      "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

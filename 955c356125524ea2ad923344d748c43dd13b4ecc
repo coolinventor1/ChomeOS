@@ -51,6 +51,24 @@
       "message": "had submit the patch to upstream mailing list:\n[PATCH] ASoC: Intel: boards: Add CML_RT1015 m/c driver",
       "revId": "955c356125524ea2ad923344d748c43dd13b4ecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43e18a5_d7b182c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-19T18:26:18Z",
+      "side": 1,
+      "message": "if you want to submit this now please change to FROMLIST, otherwise we can wait for it to land and be FROMGIT",
+      "parentUuid": "145f12f6_d8ffc6dc",
+      "revId": "955c356125524ea2ad923344d748c43dd13b4ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

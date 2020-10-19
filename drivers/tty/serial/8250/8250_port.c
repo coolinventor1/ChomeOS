@@ -1660,6 +1660,7 @@ void serial8250_read_char(struct uart_8250_port *up, unsigned char lsr)
 	up->lsr_saved_flags = 0;
 
 	if (unlikely(lsr & UART_LSR_BRK_ERROR_BITS)) {
+        dev_info(up->port.dev, "LSR error: 0x%x\n", lsr);
 		if (lsr & UART_LSR_BI) {
 			lsr &= ~(UART_LSR_FE | UART_LSR_PE);
 			port->icount.brk++;
@@ -1707,13 +1708,20 @@ unsigned char serial8250_rx_chars(struct uart_8250_port *up, unsigned char lsr)
 {
 	struct uart_port *port = &up->port;
 	int max_count = 256;
+        int bytes_read = 0;
+        ktime_t start_time, end_time;
 
+        start_time = ktime_get();
 	do {
 		serial8250_read_char(up, lsr);
+                bytes_read++;
 		if (--max_count == 0)
 			break;
 		lsr = serial_in(up, UART_LSR);
 	} while (lsr & (UART_LSR_DR | UART_LSR_BI));
+
+        end_time = ktime_get();
+        dev_info(up->port.dev, "read %d bytes in %d us\n", bytes_read, ktime_to_us(end_time-start_time));
 
 	tty_flip_buffer_push(&port->state->port);
 	return lsr;
@@ -1817,6 +1825,7 @@ int serial8250_handle_irq(struct uart_port *port, unsigned int iir)
 	unsigned long flags;
 	struct uart_8250_port *up = up_to_u8250p(port);
 	bool skip_rx = false;
+        dev_info(port->dev, "serial8250_handle_irq() IIR = 0x%x\n", iir);
 
 	if (iir & UART_IIR_NO_INT)
 		return 0;
@@ -1824,6 +1833,7 @@ int serial8250_handle_irq(struct uart_port *port, unsigned int iir)
 	spin_lock_irqsave(&port->lock, flags);
 
 	status = serial_port_in(port, UART_LSR);
+        dev_info(port->dev, "serial8250_handle_irq() LSR = 0x%x\n", status);
 
 	/*
 	 * If port is stopped and there are no error conditions in the
@@ -1835,8 +1845,10 @@ int serial8250_handle_irq(struct uart_port *port, unsigned int iir)
 	 */
 	if (!(status & (UART_LSR_FIFOE | UART_LSR_BRK_ERROR_BITS)) &&
 	    (port->status & (UPSTAT_AUTOCTS | UPSTAT_AUTORTS)) &&
-	    !(port->read_status_mask & UART_LSR_DR))
+	    !(port->read_status_mask & UART_LSR_DR)) {
 		skip_rx = true;
+        dev_err(port->dev, "serial8250_handle_irq() STOP RX\n");
+        }
 
 	if (status & (UART_LSR_DR | UART_LSR_BI) && !skip_rx) {
 		if (!up->dma || handle_rx_dma(up, iir))
@@ -2692,6 +2704,7 @@ serial8250_do_set_termios(struct uart_port *port, struct ktermios *termios,
 
 	serial_port_out(port, UART_LCR, up->lcr);	/* reset DLAB */
 	if (port->type != PORT_16750) {
+        dev_warn(up->port.dev, "setting FIFO fcr 0x%x\n", up->fcr);
 		/* emulated UARTs (Lucent Venus 167x) need two steps */
 		if (up->fcr & UART_FCR_ENABLE_FIFO)
 			serial_port_out(port, UART_FCR, UART_FCR_ENABLE_FIFO);

@@ -99,12 +99,14 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 	 * bytes than max_size, waiting process will be notified with an error.
 	 */
 	if (ec_uart->response.size + count <= ec_uart->response.max_size) {
+          dev_info(&serdev->dev, "Received %d bytes\n", count);
 		/* Copy bytes in data in buffer */
 		memcpy((void *)ec_uart->response.data + ec_uart->response.size,
 		       (void *)data, count);
 
 		/* Add incoming bytes in size */
 		ec_uart->response.size += count;
+          dev_info(&serdev->dev, "Current received bytes: %d\n", ec_uart->response.size);
 
 		/*
 		 * Read data_len if we received response header and if exp_len
@@ -118,6 +120,8 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 
 			ec_uart->response.exp_len = response->data_len +
 				sizeof(*response);
+                        dev_info(&serdev->dev, "Read header, expecting %d\n",
+                                 ec_uart->response.exp_len);
 		}
 
 		/*
@@ -126,6 +130,7 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 		 */
 		if (ec_uart->response.size >= sizeof(*response) &&
 		    ec_uart->response.size == ec_uart->response.exp_len) {
+          dev_info(&serdev->dev, "Waking up caller\n");
 			/* Set flag before waking up the caller */
 			ec_uart->response.received = true;
 
@@ -155,7 +160,7 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 
 	/* Prepare an outgoing message in the output buffer */
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
-	dev_dbg(ec_dev->dev, "Prepared len=%d\n", len);
+	dev_info(ec_dev->dev, "Prepared len=%d\n", len);
 
 	/* Setup for incoming response */
 	ec_uart->response.data = ec_dev->din;

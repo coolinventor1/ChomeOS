@@ -90,7 +90,7 @@ void dw8250_setup_port(struct uart_port *p)
 	if (!reg)
 		return;
 
-	dev_dbg(p->dev, "Designware UART version %c.%c%c\n",
+	dev_warn(p->dev, "Designware UART version %c.%c%c\n",
 		(reg >> 24) & 0xff, (reg >> 16) & 0xff, (reg >> 8) & 0xff);
 
 	dw8250_writel_ext(p, DW_UART_DLF, ~0U);
@@ -115,6 +115,8 @@ void dw8250_setup_port(struct uart_port *p)
 		p->flags |= UPF_FIXED_TYPE;
 		p->fifosize = DW_UART_CPR_FIFO_SIZE(reg);
 		up->capabilities = UART_CAP_FIFO;
+	dev_warn(p->dev, "Setting FIFO mode with size %d\n",
+                 p->fifosize);
 	}
 
 	if (reg & DW_UART_CPR_AFCE_MODE)

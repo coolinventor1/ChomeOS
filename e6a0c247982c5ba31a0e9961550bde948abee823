@@ -16,6 +16,24 @@
       "message": "I _think_ you don\u0027t need to do anything about orientation, the redrivers take care of that.",
       "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272378c9_a53083d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-19T07:58:30Z",
+      "side": 1,
+      "message": "Yeah but I think from the anx7625 part of view, the two port are actually output lanes of two different orientation?\nThe current approach of this (and chromium:2477203) is to add support for orientation detection in anx7625, and add a hack driver that \"fakes\" orientation change from the port insertion status.\nThis feels really hacky for me. I\u0027m not sure if moving all logic into anx7625 would be better though.",
+      "parentUuid": "b477269d_0dac62f4",
+      "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

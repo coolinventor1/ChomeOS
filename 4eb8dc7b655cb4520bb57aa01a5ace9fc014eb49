@@ -33,6 +33,24 @@
       "message": "I\u0027m wondering if it\u0027s possible that this function is called when vb-\u003eplanes[0].dbuf is NULL. I guess the user is expected to pass dmabuf.\nIf so, we can simply return an error if vm-\u003eplanes[0].dbuf is NULL.",
       "revId": "4eb8dc7b655cb4520bb57aa01a5ace9fc014eb49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6697477_080bba03",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-10-19T08:20:22Z",
+      "side": 1,
+      "message": "I don\u0027t think there should be any problems doing it that way. As I understand it, the virtio-gpu buffer mode will always go through __prepare_dmabuf. And looking at __prepare_dmabuf, it seems like dbuf is guaranteed to be initialized by the time we get here. Does that seem correct?",
+      "parentUuid": "c901c5b8_67a3d2b7",
+      "revId": "4eb8dc7b655cb4520bb57aa01a5ace9fc014eb49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

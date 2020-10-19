@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02552c9_28f75073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-19T14:28:37Z",
+      "side": 1,
+      "message": "Patches robot found this on 4.19 and 4.14, but seems like we want for 5.4 too?",
+      "revId": "473a6df0df77b8693ca84bc856c60a78590cc756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

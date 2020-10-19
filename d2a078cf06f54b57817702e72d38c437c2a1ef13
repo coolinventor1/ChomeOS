@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc8fcff_262a6928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 207
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-19T05:14:27Z",
+      "side": 1,
+      "message": "Pick CL:2471117 (WIP: spi: spi-mtk-nor: add axi clock control for MT8192 spi-nor), CL:2471116 (WIP: arm64: dts: mt8192: add axi clk for spi-nor), drop CL:2206574 (HACK: arm64: dts: mt8192: Reparent disp_sel to mainpll_d4), CL:2407747 (HACK: clk: mediatek: Reparent infra_flashif_fsflash clock to infra_flashif_top_h_133m)",
+      "revId": "d2a078cf06f54b57817702e72d38c437c2a1ef13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "message": "Thanks for your feedback. I will analyse the stack change caused by AFDO.",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033c3a6a_1124e727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2020-10-20T19:00:58Z",
+      "side": 1,
+      "message": "\u003e unless the compiler is smart enough to realize that it could use the same memory space for foo[] and bar[].  I don\u0027t think it is.\n\nSpecifically for this case, the compiler front end (Clang) will emit \"lifetime markers\" in the IR to denote the lifetime of locals when inlined.  The register allocator\u0027s spill placement will consume these to reuse stack slots when lifetimes do not overlap.  Except with ASAN is enabled.\n\nI recommend putting your test case in godbolt.org to confirm.",
+      "parentUuid": "3712605e_905415b2",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

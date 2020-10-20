@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe53531b_f0a4ed01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-20T13:24:51Z",
+      "side": 1,
+      "message": "This driver is only used on x86 platforms. So, another platform will have to be probably the AMD ones. I can test it before sending upstream.",
+      "parentUuid": "381128c5_e50fad2d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f8e03473_2ff01c46",

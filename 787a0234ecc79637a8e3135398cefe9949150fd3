@@ -16,6 +16,23 @@
       "message": "Thanks for reporting - this should take care of the issue until the firmware is fixed.",
       "revId": "787a0234ecc79637a8e3135398cefe9949150fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90fe535_3d396dd0",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-10-20T16:41:06Z",
+      "side": 1,
+      "message": "this originally was:\n\tinst-\u003ecrop.left \u003d ev_data-\u003einput_crop.left;\n\tinst-\u003ecrop.top \u003d ev_data-\u003einput_crop.top;\n\nwe probably want to go back to that instead of setting left/top to 0",
+      "revId": "787a0234ecc79637a8e3135398cefe9949150fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

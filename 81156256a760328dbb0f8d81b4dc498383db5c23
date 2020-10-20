@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008b1060_001efe80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-20T16:29:11Z",
+      "side": 1,
+      "message": "1k of stack does seem like a lot. It appears to come from SELECT_STACK_ALLOC, which we don\u0027t seem to have tampered with. So if it\u0027s good enough for upstream, I suppose it\u0027s good enough for here? It\u0027s interesting though that their default value for FRAME_WARN appears incompatible with this function. I\u0027ll go with +1 because I\u0027d like someone else to review as well.\n\n",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

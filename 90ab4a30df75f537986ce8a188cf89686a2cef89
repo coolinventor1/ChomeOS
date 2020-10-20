@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f12f5b2e_f3f717f4",
+        "filename": "drivers/media/platform/qcom/venus/venc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-20T08:58:27Z",
+      "side": 1,
+      "message": "Here are the details for how to use the m2m encoder helpers:\n\nhttps://github.com/torvalds/linux/commit/2b48e113866a6735de3a99531183afb6217c2a60\n\nWe have this patch in our 5.4 tree, so we can take advantage of them.",
+      "parentUuid": "3d104d63_83acb6c9",
+      "revId": "90ab4a30df75f537986ce8a188cf89686a2cef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ea80c97_abbf134b",
         "filename": "drivers/media/platform/qcom/venus/venc.c",
         "patchSetId": 1

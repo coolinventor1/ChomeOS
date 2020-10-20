@@ -168,6 +168,30 @@
       },
       "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5c682d_fe61287b",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-20T18:17:06Z",
+      "side": 1,
+      "message": "Ah yes, that\u0027s right. I will drop that.\n\nBut, I ran into a different problem. Looks like `kmalloc()` and helpers cannot really be used for allocation under the 4G boundary. (https://lore.kernel.org/patchwork/patch/891976/, https://www.mail-archive.com/linux-kernel@vger.kernel.org/msg1655766.html)\n\nThere are two ways of handling this:\n1. Use alloc_pages to request page within the 32-bit physical address space and allocate space for each buffer from that page.\n2. Use kmem_cache_create with SLAB_CACHE_DMA32 and then use kmem_cache_alloc. I see this was added and used on mediatek platforms some time back:   https://github.com/torvalds/linux/commit/0a352554da69b02f75ca3389c885c741f1f63235. One thing as noted in the commit message is kmem_cache_alloc must not use GFP_DMA32 flags else it will result in GFP_SLAB_BUG_MASK printing out a warning.\n\n#1 is used more widely in the kernel though it requires the driver to do its own buffer management which is not too bad because we need to do it just once during init. #2 is used only in that one driver, but takes the buffer management overhead out of the driver.\n\nDo you guys have any preference?",
+      "parentUuid": "784634d0_5185f1b3",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

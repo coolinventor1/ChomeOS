@@ -16,6 +16,23 @@
       "message": "Please add b:169113104 to the description.",
       "revId": "5f7567d0daf9bca3f7e9e757089212f2632aa4e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f4c5f3_1b8526ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-20T10:41:42Z",
+      "side": 1,
+      "message": "I\u0027m really confused about this patch actually. Is the reset cell ID in the device tree really 1 and 2 for PCI-e? Or was this just a simple hack to get rid of the warning in b/169113104?",
+      "revId": "5f7567d0daf9bca3f7e9e757089212f2632aa4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

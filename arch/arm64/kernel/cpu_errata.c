@@ -219,6 +219,8 @@ static int detect_harden_bp_fw(void)
 	switch ((int)res.a0) {
 	case 1:
 		/* Firmware says we're just fine */
+	case SMCCC_RET_NOT_SUPPORTED:
+		/* maybe... */
 		return 0;
 	case 0:
 		break;

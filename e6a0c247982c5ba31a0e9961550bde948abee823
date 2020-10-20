@@ -88,6 +88,24 @@
       "parentUuid": "b3889449_d664f02f",
       "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655a95e1_1cb98aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-20T00:56:38Z",
+      "side": 1,
+      "message": "Okay we had another check with Tony, and I\u0027m now 100% convinced that from this ANX7625 perspective, switching orientation is the same operation as switching from port 0 to port 1.",
+      "parentUuid": "1b1f71cf_49c6ecaf",
+      "revId": "e6a0c247982c5ba31a0e9961550bde948abee823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

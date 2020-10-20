@@ -16,6 +16,24 @@
       "message": "1k of stack does seem like a lot. It appears to come from SELECT_STACK_ALLOC, which we don\u0027t seem to have tampered with. So if it\u0027s good enough for upstream, I suppose it\u0027s good enough for here? It\u0027s interesting though that their default value for FRAME_WARN appears incompatible with this function. I\u0027ll go with +1 because I\u0027d like someone else to review as well.\n\n",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c716eac7_839750fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T17:10:34Z",
+      "side": 1,
+      "message": "\u003e 1k of stack does seem like a lot. It appears to come from SELECT_STACK_ALLOC, which we don\u0027t seem to have tampered with. So if it\u0027s good enough for upstream, I suppose it\u0027s good enough for here? It\u0027s interesting though that their default value for FRAME_WARN appears incompatible with this function. I\u0027ll go with +1 because I\u0027d like someone else to review as well.\n\nSELECT_STACK_ALLOC only contributes 256 bytes, right?  The difference between us an upstream is AFDO which presumably is doing aggressive inlining here to make one giant function.  That one giant function presumably adds enough other things on the stack to make one big stack frame.\n\nI\u0027m at least slightly concerned that this could be a real problem.  Consider this contrived example:\n\n  static int do_foo(void) {\n    int foo[256];\n    int i;\n    int sum \u003d 0;\n    get_foo_from_user(foo, 256)\n    for (i \u003d 0; i \u003c 256; i++) sum +\u003d foo[i];\n    return sum;\n  }\n  static int do_bar(void) {\n    int bar[256];\n    int i;\n    int sum \u003d 0;\n    get_bar_from_user(bar, 256)\n    for (i \u003d 0; i \u003c 256; i++) sum +\u003d bar[i];\n    return sum;\n  }\n  static int foobar(void) {\n    int foo_sum;\n    int bar_sum;\n\n    foo_sum \u003d do_foo();\n    bar_sum \u003d do_bar();\n\n    return foo_sum + bar_sum;\n  }\n\n...without inlining our stack usage is ~1K (256 ints).  With inlining our stack usage is ~2K unless the compiler is smart enough to realize that it could use the same memory space for foo[] and bar[].  I don\u0027t think it is.  Thus, it is my understanding that aggressive inlining can actually increase stack usage--it\u0027s not just a false positive.\n\nOn arm32 we only have 4K for kernel stacks.  That means 1056 is a very large percentage of the space.\n\n...so while 1056 isn\u0027t really that much more than the current warning level of 1024, even approaching the current level of 1024 is already a bit scary.  \n\nIs there any way we can just tone down the inlining that\u0027s happening a little bit?\n\nOf course, it\u0027s also possible that it _is_ just a false positive.  The check here just checks a single stack frame, right?  Maybe we\u0027re just bumping over by inlining two functions that would otherwise be counted separately but that stack atop each other?",
+      "parentUuid": "008b1060_001efe80",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,29 @@
       "message": "Prashant - whenever you get a chance, can you please give the latest patchset a try?",
       "revId": "ca48617abc644f279f9e0532d58df45dcd2342b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380b52df_b6e95b0a",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-20T23:40:58Z",
+      "side": 1,
+      "message": "Is the error path adequately handled here? If this condition fails, NULL returns but page_info remains allocated. Then, L968 will go the out_err label. Eventually gmsi_page_free() gets called, but since NULL was returned gsmi_page_alloc(), gsmi_dev.page_info will be NULL so the free calls won\u0027t happen.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 14
+      },
+      "revId": "ca48617abc644f279f9e0532d58df45dcd2342b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

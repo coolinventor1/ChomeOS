@@ -240,6 +240,30 @@
       },
       "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7b2038_de8e615f",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-20T19:41:43Z",
+      "side": 1,
+      "message": "\u003e 1. Look for `Zone ranges:` in dmesg output. It should be at the very beginning. Is the normal zone all above the 4G boundary?\n\nLooks like that is the case:\n[    0.053433] Zone ranges:\n[    0.054228]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]\n[    0.056163]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]\n[    0.058094]   Normal   [mem 0x0000000100000000-0x00000004803fffff]\n\n\u003e You can check the output of `/proc/buddyinfo`, but it might not give you a picture of the exact instance where gsmi driver makes the request.\n\nNode 0, zone      DMA      0      1      0      1      0      1      1      0      1      1      3 \nNode 0, zone    DMA32      1      1      1      0      1      1      1      2      2      1    453 \nNode 0, zone   Normal    658    920    626    540    250     91     61     44     30      7   2993\n\nCertainly looks like there should be enough space in the normal zone. Perhaps the allocator opportunistically gave us the required zone memory, but wasn\u0027t obligated to?",
+      "parentUuid": "cd5a95d1_8aabda67",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

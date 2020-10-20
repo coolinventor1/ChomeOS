@@ -87,6 +87,41 @@
       "parentUuid": "3712605e_905415b2",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015fee16_083b11ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T20:13:34Z",
+      "side": 1,
+      "message": "\u003e \u003e unless the compiler is smart enough to realize that it could use the same memory space for foo[] and bar[].  I don\u0027t think it is.\n\u003e \n\u003e Specifically for this case, the compiler front end (Clang) will emit \"lifetime markers\" in the IR to denote the lifetime of locals when inlined.  The register allocator\u0027s spill placement will consume these to reuse stack slots when lifetimes do not overlap.  Except with ASAN is enabled.\n\u003e \n\u003e I recommend putting your test case in godbolt.org to confirm.\n\nAh, OK!  I think I was remembering the huge stacks we saw when looking at KASAN builds and the fact that the compiler didn\u0027t seem to be reusing stuff.  I didn\u0027t know that was only because of ASAN.\n\nIf the compiler is doing a good job of keeping track of the lifetime of stuff then this should be fine.  It\u0027s likely just the ~256 bytes of core_sys_select() together with the \"struct poll_wqueues table\" in do_select().  The later structure is sized to be approximately (832 - 256)+ bytes (based on MAX_STACK_ALLOC).\n\n...so seems like this is all fine and it\u0027s just that we\u0027re getting everything jammed into one frame instead of two frames stacked atop each other.",
+      "parentUuid": "033c3a6a_1124e727",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc87bc5_6f83619a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T20:13:34Z",
+      "side": 1,
+      "message": "OK, seems like we\u0027re actually fine.  Would be nice if this wasn\u0027t quite so fragile, but it looks as if this isn\u0027t introducing any new regression or anything.",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

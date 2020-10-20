@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59052a21_0cc930fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-20T08:49:46Z",
+      "side": 1,
+      "message": "The URL returns a 404.",
+      "revId": "90ab4a30df75f537986ce8a188cf89686a2cef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d104d63_83acb6c9",
+        "filename": "drivers/media/platform/qcom/venus/venc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-20T08:49:46Z",
+      "side": 1,
+      "message": "Can\u0027t the v4l2_m2m_encoder_cmd() hook be used here? It updates some of the m2m state that looks relevant.\n\nI actually suspect you might be able to implement most of this CL simply by using v4l2_m2m_encoder_cmd() and looking at the last_src_buf, is_draining and has_stopped members of the m2m context.",
+      "revId": "90ab4a30df75f537986ce8a188cf89686a2cef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea80c97_abbf134b",
+        "filename": "drivers/media/platform/qcom/venus/venc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-20T08:49:46Z",
+      "side": 1,
+      "message": "This statement does not make much sense - inst has just been created using kzalloc, so it is guaranteed that enc_state will be equal to VENUS_ENC_STATE_DEINIT.",
+      "revId": "90ab4a30df75f537986ce8a188cf89686a2cef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

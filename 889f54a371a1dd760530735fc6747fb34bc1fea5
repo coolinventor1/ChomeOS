@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f89269cf_2f2ea3a6",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-10-20T17:17:41Z",
+      "side": 0,
+      "message": "then this should go as well for consistency...",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "889f54a371a1dd760530735fc6747fb34bc1fea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab8180fb_cf158e85",
         "filename": "drivers/firmware/google/gsmi.c",
         "patchSetId": 1

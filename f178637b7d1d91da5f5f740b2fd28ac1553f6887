@@ -216,6 +216,30 @@
       },
       "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5a95d1_8aabda67",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-20T18:56:58Z",
+      "side": 1,
+      "message": "\u003e I\u0027d say just grab a page use it for the three buffers. It seems simpler.\n\nThat is what I am thinking too.\n\n\u003e Why did this not yield an error when I tried the patch on volteer then?\n\nI added the check on line 166 later on when uploading this patch. So, either we were storing the SMI parameters in a different location and passing in a different address to SMI handler. Or the allocation you got was actually under 4G boundary.\n\nSince you mentioned that eventlog worked correctly for you, I am thinking it was the latter. If you still have the same kernel image running on your volteer, you can check the following things:\n\n1. Look for `Zone ranges:` in dmesg output. It should be at the very beginning. Is the normal zone all above the 4G boundary?\n\n2. If yes, then the other possibility is that when the allocation request was made, the allocator decided to do the allocation from DMA32 zone for some other reason - not enough space in normal zone? too much fragmentation? I am speculating this. You can check the output of `/proc/buddyinfo`, but it might not give you a picture of the exact instance where gsmi driver makes the request.",
+      "parentUuid": "c34102a1_ecd4c478",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

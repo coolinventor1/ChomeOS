@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba46f430_b375926b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-20T09:46:43Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2484068",
+      "revId": "b0017d4c252292282204d8329d49938d65ea87e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

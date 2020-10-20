@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1390402_8cc9b0be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-10-20T16:24:56Z",
+      "side": 1,
+      "message": "I was hoping that sean-bot would appear and tell me to fix it up.",
+      "parentUuid": "59052a21_0cc930fe",
+      "revId": "90ab4a30df75f537986ce8a188cf89686a2cef89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d104d63_83acb6c9",

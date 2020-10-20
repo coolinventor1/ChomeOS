@@ -264,6 +264,30 @@
       },
       "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563bc661_bd61d024",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-20T23:59:43Z",
+      "side": 1,
+      "message": "\u003e Certainly looks like there should be enough space in the normal zone. Perhaps the allocator opportunistically gave us the required zone memory, but wasn\u0027t obligated to?\n\nThat would be my guess too.",
+      "parentUuid": "bb7b2038_de8e615f",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 24
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

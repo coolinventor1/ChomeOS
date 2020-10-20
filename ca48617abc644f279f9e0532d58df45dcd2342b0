@@ -63,6 +63,30 @@
       },
       "revId": "ca48617abc644f279f9e0532d58df45dcd2342b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4005a7a_71a54114",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-20T23:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db61e5b_ced68410",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 14
+      },
+      "revId": "ca48617abc644f279f9e0532d58df45dcd2342b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

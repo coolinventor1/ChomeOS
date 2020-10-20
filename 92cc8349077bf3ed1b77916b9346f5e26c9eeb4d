@@ -85,6 +85,23 @@
       "message": "hatch-cq was broken. ",
       "revId": "92cc8349077bf3ed1b77916b9346f5e26c9eeb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a34e63e_90f1e867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-20T14:09:28Z",
+      "side": 1,
+      "message": "Let\u0027s give it one more shot but we might want to take a closer look at the failures.",
+      "revId": "92cc8349077bf3ed1b77916b9346f5e26c9eeb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

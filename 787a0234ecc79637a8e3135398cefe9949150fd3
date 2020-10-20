@@ -69,6 +69,24 @@
       "parentUuid": "ab9fbee6_e92a8d8e",
       "revId": "787a0234ecc79637a8e3135398cefe9949150fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbabe656_f687fd96",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-20T23:19:59Z",
+      "side": 1,
+      "message": "No worries! Thanks.",
+      "parentUuid": "3a98eac3_f54901a3",
+      "revId": "787a0234ecc79637a8e3135398cefe9949150fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

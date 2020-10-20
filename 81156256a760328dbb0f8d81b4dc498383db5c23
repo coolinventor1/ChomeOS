@@ -34,6 +34,41 @@
       "parentUuid": "008b1060_001efe80",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3712605e_905415b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2020-10-20T17:59:17Z",
+      "side": 1,
+      "message": "You are making a very good point.\nIn the bug crbug.com/1139432 I checked the stack of core_sys_select(), thanks to Nick for help.\nAnalysis showed that the largest variable in stack was \"struct poll_wqueues table\". This explains why this fix: crrev.com/c/1636485, which reduces MAX_STACK_ALLOC fixed the warning previously.\nAnd Nick noticed that there are two copies of \"table\" variable in stack which looked suspicious.\nI tried to build the kernel w/o AFDO and I didn\u0027t see any significant changes in the stack structure. Not sure why. Let me dig into this more.\nAnd let\u0027s move our discussion into crbug.com/1139432.\nI will put your comment there if you don\u0027t mind.",
+      "parentUuid": "c716eac7_839750fb",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9996fcc_1a27a8a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2020-10-20T17:59:17Z",
+      "side": 1,
+      "message": "Thanks for your feedback. I will analyse the stack change caused by AFDO.",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

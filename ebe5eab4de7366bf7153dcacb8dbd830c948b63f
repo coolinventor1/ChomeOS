@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7712fd_7a3e9ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445173
+      },
+      "writtenOn": "2020-10-20T16:28:22Z",
+      "side": 1,
+      "message": "Test failures seem to be unrelated and caused by flaky tests.",
+      "revId": "ebe5eab4de7366bf7153dcacb8dbd830c948b63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

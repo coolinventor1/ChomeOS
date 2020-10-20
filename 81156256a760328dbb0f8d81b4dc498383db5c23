@@ -122,6 +122,24 @@
       "message": "OK, seems like we\u0027re actually fine.  Would be nice if this wasn\u0027t quite so fragile, but it looks as if this isn\u0027t introducing any new regression or anything.",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d924577d_d9f7ffee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-20T20:55:55Z",
+      "side": 1,
+      "message": "Yep, I followed all this and it makes sense to me too. (I was off earlier with SELECT_STACK_ALLOC in that I missed the / sizeof(long)).",
+      "parentUuid": "015fee16_083b11ec",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

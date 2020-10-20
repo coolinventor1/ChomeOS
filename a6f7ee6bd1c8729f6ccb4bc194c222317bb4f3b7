@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba15b4d_1722aa92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-10-20T17:41:14Z",
+      "side": 1,
+      "message": "Hey Stephane, could you review when you find a break this week? I pulled in a few additional patches to fix compilation issues with my initial submissions.",
+      "revId": "a6f7ee6bd1c8729f6ccb4bc194c222317bb4f3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

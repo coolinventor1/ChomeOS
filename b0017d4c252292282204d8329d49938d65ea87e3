@@ -16,6 +16,24 @@
       "message": "Cq-Depend: chromium:2484068",
       "revId": "b0017d4c252292282204d8329d49938d65ea87e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61ece14_1ffbd5ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-20T10:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba46f430_b375926b",
+      "revId": "b0017d4c252292282204d8329d49938d65ea87e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

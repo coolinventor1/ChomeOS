@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7983a2af_409fc460",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-10-20T07:27:26Z",
+      "side": 1,
+      "message": "see your comment, missed it first time",
+      "parentUuid": "93102af8_ca14851f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "f178637b7d1d91da5f5f740b2fd28ac1553f6887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8e03473_2ff01c46",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

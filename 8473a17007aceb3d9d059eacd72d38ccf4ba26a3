@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d687d2_785c96ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 212
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-20T07:36:53Z",
+      "side": 1,
+      "message": "Pick CL:2486003 (FROMLIST: drm/mediatek: fix up 1440x900 dp display black screen issue)",
+      "revId": "8473a17007aceb3d9d059eacd72d38ccf4ba26a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

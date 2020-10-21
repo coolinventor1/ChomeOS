@@ -211,6 +211,23 @@
       "parentUuid": "d924577d_d9f7ffee",
       "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36048eb2_655fd09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2020-10-21T21:22:08Z",
+      "side": 1,
+      "message": "CQ blocker: https://crbug.com/1141133. Will wait for resolution.",
+      "revId": "81156256a760328dbb0f8d81b4dc498383db5c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

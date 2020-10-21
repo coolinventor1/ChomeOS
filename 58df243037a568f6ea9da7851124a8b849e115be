@@ -46,6 +46,30 @@
       },
       "revId": "58df243037a568f6ea9da7851124a8b849e115be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19cb700_bbd3d94f",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-21T00:21:43Z",
+      "side": 1,
+      "message": "Ah yes, my bad. Thanks for pointing that out. In that case:\n\nminor nit: Can we just inline this call? The comment can be equally appropriate next to gsmi_buf_alloc(). Not sure but upstream might prefer that to a 1 line function. No strong preference though.",
+      "parentUuid": "58fd7433_431980f1",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "58df243037a568f6ea9da7851124a8b849e115be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

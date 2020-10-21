@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290873aa_038ef251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-21T01:16:38Z",
+      "side": 1,
+      "message": "Verified that the latest revision of the patchset (patchset #6) works fine on zork. If no other concerns, I can push this for review upstream and update the commit message to reflect FROMLIST.",
+      "revId": "7572d51378efad72425cb53ad92e501643aa7f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

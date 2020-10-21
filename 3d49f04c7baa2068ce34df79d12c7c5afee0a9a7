@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8508322_cae860d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445173
+      },
+      "writtenOn": "2020-10-21T16:31:19Z",
+      "side": 1,
+      "message": "Added another CL for the real change chromium:2489717, but gonna push this one too to keep the config in sync.",
+      "revId": "3d49f04c7baa2068ce34df79d12c7c5afee0a9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28890320_dcd2dffe",

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0d07d0_bd232002",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-21T02:00:18Z",
+      "side": 1,
+      "message": "Reviewed-by: Prashant Malani \u003cpmalani@chromium.org\u003e",
+      "revId": "7572d51378efad72425cb53ad92e501643aa7f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "290873aa_038ef251",
@@ -14,6 +31,46 @@
       "writtenOn": "2020-10-21T01:16:38Z",
       "side": 1,
       "message": "Verified that the latest revision of the patchset (patchset #6) works fine on zork. If no other concerns, I can push this for review upstream and update the commit message to reflect FROMLIST.",
+      "revId": "7572d51378efad72425cb53ad92e501643aa7f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4327a0ae_e140cff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-21T02:00:18Z",
+      "side": 1,
+      "message": "minor nit aside LGTM.\n\nThanks Furquan!",
+      "revId": "7572d51378efad72425cb53ad92e501643aa7f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5527fb0c_93306247",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-21T02:00:18Z",
+      "side": 1,
+      "message": "minor nit: parentheses not required here.",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 33
+      },
       "revId": "7572d51378efad72425cb53ad92e501643aa7f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

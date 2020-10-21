@@ -32,6 +32,7 @@
 				  KBASE_DUMMY_JOB_WA_FLAG_LOGICAL_SHADER_POWER)
 
 
+int kbase_dummy_job_wa_check(struct kbase_device *kbdev);
 int kbase_dummy_job_wa_load(struct kbase_device *kbdev);
 void kbase_dummy_job_wa_cleanup(struct kbase_device *kbdev);
 int kbase_dummy_job_wa_execute(struct kbase_device *kbdev, u64 cores);

@@ -164,6 +164,10 @@ static const struct kbase_device_init dev_init[] = {
 			"Populating max frequency failed"},
 	{kbase_device_misc_init, kbase_device_misc_term,
 			"Miscellaneous device initialization failed"},
+	/* The check goes after kbase_device_misc_init to have hw_issues_mask
+	 * set, which help confirm if WA blob is needed for current GPU.
+	 */
+	{kbase_dummy_job_wa_check, NULL, "Dummy job workaround check failed"},
 	{kbase_ctx_sched_init, kbase_ctx_sched_term,
 			"Context scheduler initialization failed"},
 	{kbase_mem_init, kbase_mem_term,

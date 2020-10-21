@@ -268,6 +268,21 @@ static bool wa_blob_load_needed(struct kbase_device *kbdev)
 	return false;
 }
 
+int kbase_dummy_job_wa_check(struct kbase_device *kbdev)
+{
+	/* GPU does not need WA blob, make no change to normal dev_init flow. */
+	if (!wa_blob_load_needed(kbdev))
+		return 0;
+
+	/* Make sure rootfs is mounted so WA blob is accessible.
+	 * (TODO) SYSTEM_RUNNING implies rootfs is mounted, but the reverse
+	 * does not always hold. Find a more suitable statement for this.
+	 */
+	if (system_state != SYSTEM_RUNNING)
+		return -EPROBE_DEFER;
+	return 0;
+}
+
 int kbase_dummy_job_wa_load(struct kbase_device *kbdev)
 {
 	const struct firmware *firmware;

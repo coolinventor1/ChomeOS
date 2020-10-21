@@ -16,6 +16,24 @@
       "message": "technically you have to go through the Merge-Request dance first. but the code looks fine",
       "revId": "f8e3216e2e0ed5eba2aaccf1996f56924e70e0b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c475b4a6_4eddc8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-21T01:10:01Z",
+      "side": 1,
+      "message": "waiting for the other CL to merge and request approval for both together.",
+      "parentUuid": "f2f25835_87bb4b3a",
+      "revId": "f8e3216e2e0ed5eba2aaccf1996f56924e70e0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

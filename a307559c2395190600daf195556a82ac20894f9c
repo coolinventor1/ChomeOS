@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d49ee61_ccb652ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-10-21T02:25:06Z",
+      "side": 1,
+      "message": "The necessary virglrenderer changes are now available for crosvm, so this is ready for review now.",
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

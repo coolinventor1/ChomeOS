@@ -31,6 +31,10 @@
 /* Control supports asynchronous reporting */
 #define UVC_CTRL_FLAG_ASYNCHRONOUS	(1 << 8)
 
+/* Support entity queries */
+#define UVC_CTRL_FLAG_ENTITY_GET_CUR	(1 << 9)
+#define UVC_CTRL_FLAG_ENTITY_GET_INFO	(1 << 10)
+
 #define UVC_CTRL_FLAG_GET_RANGE \
 	(UVC_CTRL_FLAG_GET_CUR | UVC_CTRL_FLAG_GET_MIN | \
 	 UVC_CTRL_FLAG_GET_MAX | UVC_CTRL_FLAG_GET_RES | \

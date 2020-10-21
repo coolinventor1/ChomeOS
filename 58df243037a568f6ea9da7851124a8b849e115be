@@ -22,6 +22,30 @@
       },
       "revId": "58df243037a568f6ea9da7851124a8b849e115be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fd7433_431980f1",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-10-21T00:13:31Z",
+      "side": 1,
+      "message": "smibuf is still malloc\u0027ed using kzalloc() on line 205 above. That is the reason why we have kfree for smibuf. smibuf basically holds metadata about the buffer allocated in GSMI page. The buffer which is allocated in GSMI page is not really malloc\u0027ed and hence it doesn\u0027t require free. But, we still need to free the malloc\u0027ed smibuf metadata buffers.",
+      "parentUuid": "59ccd09b_aa316e06",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "58df243037a568f6ea9da7851124a8b849e115be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

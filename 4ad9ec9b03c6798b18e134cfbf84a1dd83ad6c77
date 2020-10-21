@@ -16,6 +16,24 @@
       "message": "label should be just BACKPORT, backport by itself implies UPSTREAM",
       "revId": "4ad9ec9b03c6798b18e134cfbf84a1dd83ad6c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3da0500_842d3160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2020-10-21T20:55:02Z",
+      "side": 1,
+      "message": "Ahh yes. Thanks for catching. Will fix soon.",
+      "parentUuid": "4f27031b_eac34e8d",
+      "revId": "4ad9ec9b03c6798b18e134cfbf84a1dd83ad6c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

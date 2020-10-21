@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ccd09b_aa316e06",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-21T00:07:49Z",
+      "side": 1,
+      "message": "If this is memory managed by gsmi.c then there is a case for not bothering with kfree-ing this at all (since it wasn\u0027t malloc-ed in the first place). The memory would get free-d when one calls gsmi_page_free anyway.\n\nWe can then get rid of all the gsmi_buf_free() calls.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 15
+      },
+      "revId": "58df243037a568f6ea9da7851124a8b849e115be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

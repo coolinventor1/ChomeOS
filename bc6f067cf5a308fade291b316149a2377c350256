@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fce7bf54_8693a13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-21T16:45:27Z",
+      "side": 1,
+      "message": "Cherry-picked to R86, factory and R87 branches",
+      "parentUuid": "6e6dc855_7ee64956",
+      "revId": "bc6f067cf5a308fade291b316149a2377c350256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56200e3c_9dcffca6",
         "filename": "drivers/gpu/drm/amd/display/dc/core/dc.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-21T16:02:06Z",
       "side": 1,
       "message": "this may answer part of my question on the preceding CL.",
+      "revId": "bc6f067cf5a308fade291b316149a2377c350256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582b004f_cc9f8db9",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-21T16:45:27Z",
+      "side": 1,
+      "message": "Yes. This fixes the wait part on disable.",
+      "parentUuid": "56200e3c_9dcffca6",
       "revId": "bc6f067cf5a308fade291b316149a2377c350256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

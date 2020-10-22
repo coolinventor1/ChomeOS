@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba09c68b_5f1b8748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-22T22:51:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the kind of thing we should have as a CHROMIUM patch.  I haven\u0027t done any digging into the code, but I would expect this to be posted upstream and landed there...",
+      "revId": "619f9204e7dbd97f093b80c1553e9415bb3a0bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff6d3ff5_5094a82c",

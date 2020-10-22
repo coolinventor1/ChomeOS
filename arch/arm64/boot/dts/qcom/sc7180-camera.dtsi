@@ -521,6 +521,7 @@
 			interrupts = <GIC_SPI 464 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&camcc TITAN_TOP_GDSC>,
 				<&camcc IFE_0_GDSC>;
+			power-domain-names = "titan_top", "csid0";
 			clock-names = "camera_ahb",
 				"camera_axi",
 				"soc_ahb_clk",
@@ -565,7 +566,8 @@
 			interrupt-names = "cam-csid1";
 			interrupts = <GIC_SPI 466 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&camcc TITAN_TOP_GDSC>,
-				<&camcc IFE_0_GDSC>;
+				<&camcc IFE_1_GDSC>;
+			power-domain-names = "titan_top", "csid1";
 			clock-names = "camera_ahb",
 				"camera_axi",
 				"soc_ahb_clk",
@@ -654,6 +656,7 @@
 			interrupts = <GIC_SPI 465 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&camcc TITAN_TOP_GDSC>,
 				<&camcc IFE_0_GDSC>;
+			power-domain-names = "titan_top", "vfe0";
 			clock-names = "camera_ahb",
 				"camera_axi",
 				"soc_ahb_clk",
@@ -694,6 +697,7 @@
 			interrupts = <GIC_SPI 467 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&camcc TITAN_TOP_GDSC>,
 				<&camcc IFE_1_GDSC>;
+			power-domain-names = "titan_top", "vfe1";
 			clock-names = "camera_ahb",
 				"camera_axi",
 				"soc_ahb_clk",
@@ -812,7 +816,9 @@
 		reg = <0 0xac6f000 0 0x3000>;
 		reg-names = "bps_top";
 		reg-cam-base = <0 0x6f000>;
-		power-domains = <&camcc BPS_GDSC>;
+		power-domains = <&camcc TITAN_TOP_GDSC>,
+			<&camcc BPS_GDSC>;
+		power-domain-names = "titan_top", "bps";
 		clock-names = "bps_ahb_clk",
 			"bps_areg_clk",
 			"bps_axi_clk",
@@ -841,7 +847,9 @@
 		reg = <0 0xac87000 0 0x3000>;
 		reg-names = "ipe0_top";
 		reg-cam-base = <0 0x87000>;
-		power-domains = <&camcc IPE_0_GDSC>;
+		power-domains = <&camcc TITAN_TOP_GDSC>,
+			<&camcc IPE_0_GDSC>;
+		power-domain-names = "titan_top", "ipe0";
 		clock-names = "ipe_0_ahb_clk",
 			"ipe_0_areg_clk",
 			"ipe_0_axi_clk",

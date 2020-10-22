@@ -51,6 +51,24 @@
       "message": "Great, thanks for confirming.",
       "revId": "f395d601cf53d1d5768f9595efd6a7792ff6859d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aad3620_dfd02646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-10-22T14:27:43Z",
+      "side": 1,
+      "message": "@Sean, this patch is particular work around for nightfury to disable FBC. It will not impact the shipped/ongoing project.\n\nAs you known, it is hard for upstream reviewer to accept this kind of patch dedicated for specific board/hardware. Could you please help to give us more comments about this CL for nightfury? Thanks!",
+      "parentUuid": "7df85700_5fc2a673",
+      "revId": "f395d601cf53d1d5768f9595efd6a7792ff6859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

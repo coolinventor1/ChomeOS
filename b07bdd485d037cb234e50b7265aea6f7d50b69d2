@@ -16,6 +16,23 @@
       "message": "Update CL:2434854 (WIP: arm64: dts: mt8192: PCIe: Fixup Temporary test spm)",
       "revId": "b07bdd485d037cb234e50b7265aea6f7d50b69d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424530f9_9666140b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 213
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-10-22T04:12:13Z",
+      "side": 1,
+      "message": "Hi CK, for next rebase to chromeOS 5.4 master, please drop CL:2276359, CL:2421773, CL:2276363. Might have to revert CL:2448719 then reland again since it\u0027s on top of CL:2421773.\nThanks",
+      "revId": "b07bdd485d037cb234e50b7265aea6f7d50b69d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

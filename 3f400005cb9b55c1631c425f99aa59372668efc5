@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eb4789_5a11114d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445032
+      },
+      "writtenOn": "2020-10-22T09:22:02Z",
+      "side": 1,
+      "message": "Verified this CL with the kernel config parameter “CONFIG_SLAB_MERGE_DEFAULT” is not set and below is the slabinfo output on Mistral \n\nlocalhost ~ # cat /proc/slabinfo | grep skb\nskbuff_fclone_cache     64     64    512   16    2 : tunables    0    0    0 : slabdata      4      4      0\nskbuff_head_cache   7982   8128    256   16    1 : tunables    0    0    0 : slabdata    508    508      0\n",
+      "revId": "3f400005cb9b55c1631c425f99aa59372668efc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "fe3693c6_f144789a",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "This is just  comment. Where is the option to disable SLAB merge ?",
       "revId": "3f400005cb9b55c1631c425f99aa59372668efc5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ad56d6c6_03674a00",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
@@ -32,8 +50,7 @@
       "message": "Hello Srinivas, \"CONFIG_SLAB_MERGE_DEFAULT\" can not be removed as its getting enabled through core kernel configs. If we want to disable the default slab merging, we need to override (- either set to \"Y\" or \"N\") the config using chromeos configs which is what Sasaki-san has done. Change looks good to me.",
       "parentUuid": "fe3693c6_f144789a",
       "revId": "3f400005cb9b55c1631c425f99aa59372668efc5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

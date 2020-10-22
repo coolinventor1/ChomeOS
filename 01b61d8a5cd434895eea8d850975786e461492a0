@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a88096_ae622da9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "arm64: sc7180: trogdor: Add thermal zones for thermistors\n\n(or similar)",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121fd541_80488263",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "Add thermal zones for the charger and quiet zone thermistors.\n\n(or similar)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf73147_eb6be515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "First round of review",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735879eb_5b2cf9ef",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "judging from sdm845-cheza.dtsi this should be:\n\nadc-chan@4e\n\nsame for others",
+      "range": {
+        "startLine": 1138,
+        "startChar": 1,
+        "endLine": 1138,
+        "endChar": 13
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffb9260_89d7108a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "I still need some time to understand why these seemingly redundant configurations (with pm_therm@4e) are needed.",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1152,
+        "endChar": 33
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cbd798_c427ad8e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "what is pm_therm?\n\nI suppose it corresponds to SYSTHERM1_CHARGER, so this should be reflected in the name, at least approximately. Is it the charger temperature or more than that?\n\nFollowing the convention for thermal zone names in sc7180.dtsi the name should be \n\u0027\u003csomething\u003e-thermal\u0027, so it could be \u0027charger-thermal\u0027 if that represents it correctly.",
+      "range": {
+        "startLine": 4319,
+        "startChar": 2,
+        "endLine": 4319,
+        "endChar": 10
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e55d3a_a0223831",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "sc7180.dtsi is clearly not the correct location for these entries, the file doesn\u0027t even include pm6150.dtsi or pm6150l.dtsi, in theory there could be SC7180 devices without those PMICs.\n\nThe thermistors are part of the reference schematic, hence this should be in sc7180-trogdor.dtsi. It also shouldn\u0027t be a CHROMIUM patch but sent for upstream review. This can be done even though the series it depends on hasn\u0027t landed yet, just mention it as a dependency below the commit message and/or in the cover letter.\n\nAlso these look like thermal zone configurations, hence they should be inside the first level node \u0027thermal-zones\u0027",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c67a3e_1a1ca005",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "Will the thermistor be used for throttling or is it just there for testing during bringup?\n\nIf the idea is to use it for throttling the delays need to be \u003e 0. However this can be changed when an actual cooling device configuration is added",
+      "range": {
+        "startLine": 4320,
+        "startChar": 3,
+        "endLine": 4321,
+        "endChar": 23
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0fb572_b81c41f1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "add an empty line after \u0027polling-delay\u0027 and \u0027thermal-sensors\u0027",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782d1cc2_cc4763d5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4324,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "what does active config mean?",
+      "range": {
+        "startLine": 4324,
+        "startChar": 4,
+        "endLine": 4324,
+        "endChar": 18
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1df16e2_5e3267a6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "This value seems really high. What does it represent?",
+      "range": {
+        "startLine": 4325,
+        "startChar": 20,
+        "endLine": 4325,
+        "endChar": 26
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea259fe5_f333eac3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "The zone doesn\u0027t have cooling devices, it seems this should be \u0027hot\u0027 or \u0027critical\u0027, at least for now.",
+      "range": {
+        "startLine": 4327,
+        "startChar": 13,
+        "endLine": 4327,
+        "endChar": 20
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04562075_addc6044",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4343,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-22T21:27:24Z",
+      "side": 1,
+      "message": "same as for pm_therm",
+      "range": {
+        "startLine": 4332,
+        "startChar": 2,
+        "endLine": 4343,
+        "endChar": 4
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93060381_50cfd760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-10-22T21:04:00Z",
+      "side": 1,
+      "message": "FYI, my test is still ongoing but so far it looks good. So I send out this first.",
+      "revId": "f1db1b6bb6df7b4221c75ed254ad234e2a19b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

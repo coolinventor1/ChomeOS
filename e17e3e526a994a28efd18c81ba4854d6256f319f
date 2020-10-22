@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a99ec5_af3a9337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-10-22T01:01:29Z",
+      "side": 1,
+      "message": "pending on M87 merge approval.",
+      "revId": "e17e3e526a994a28efd18c81ba4854d6256f319f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

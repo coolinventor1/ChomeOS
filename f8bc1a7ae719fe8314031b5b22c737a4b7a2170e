@@ -51,6 +51,23 @@
       "parentUuid": "5fd882f3_89a01eae",
       "revId": "f8bc1a7ae719fe8314031b5b22c737a4b7a2170e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1097904b_c7c41827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-10-22T10:15:09Z",
+      "side": 1,
+      "message": "Hi all, this test patch has committed to wrong branch, will abandon it. New test patch locate at: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2491723\n\nThanks,\nXin",
+      "revId": "f8bc1a7ae719fe8314031b5b22c737a4b7a2170e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

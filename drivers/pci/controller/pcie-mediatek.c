@@ -1653,21 +1653,6 @@ static int mtk_pcie_suspend_noirq(struct device *dev)
 		dev_info(dev, "enter L2 state success");
 	}
 
-power_off:
-	list_for_each_entry(port, &pcie->ports, list) {
-		clk_disable_unprepare(port->pipe_ck);
-		clk_disable_unprepare(port->obff_ck);
-		clk_disable_unprepare(port->axi_ck);
-		clk_disable_unprepare(port->aux_ck);
-		clk_disable_unprepare(port->ahb_ck);
-		clk_disable_unprepare(port->sys_ck);
-		phy_power_off(port->phy);
-		reset_control_assert(port->reset);
-		phy_exit(port->phy);
-	}
-
-	clk_disable_unprepare(pcie->free_ck);
-
 	return 0;
 }
 

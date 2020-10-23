@@ -71,9 +71,11 @@
 #define OV2740_REG_OTP_CUSTOMER		0x7010
 
 struct nvm_data {
-	char *nvm_buffer;
+	struct i2c_client *client;
 	struct nvmem_device *nvmem;
 	struct regmap *regmap;
+	bool nvm_ready;
+	char *nvm_buffer;
 };
 
 enum {
@@ -338,6 +340,9 @@ struct ov2740 {
 
 	/* True if the device has been identified */
 	bool identified;
+
+	/* NVM data inforamtion */
+	struct nvm_data *nvm;
 };
 
 static inline struct ov2740 *to_ov2740(struct v4l2_subdev *subdev)
@@ -624,9 +629,19 @@ static void ov2740_update_pad_format(const struct ov2740_mode *mode,
 static int ov2740_start_streaming(struct ov2740 *ov2740)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov2740->sd);
+	struct nvm_data *nvm = ov2740->nvm;
 	const struct ov2740_reg_list *reg_list;
 	int link_freq_index;
 	int ret = 0;
+
+	if (!nvm && !nvm->nvm_ready) {
+		ret = ov2740_load_otp_data(nvm->client, nvm);
+		if (ret) {
+			dev_warn(dev, "failed to load OTP data, ret %d\n", ret);
+		} else {
+			nvm->nvm_ready = true;
+		}
+	}
 
 	ret = ov2740_identify_module(ov2740);
 	if (ret)
@@ -1011,20 +1026,47 @@ static int ov2740_nvmem_read(void *priv, unsigned int off, void *val,
 			     size_t count)
 {
 	struct nvm_data *nvm = priv;
+	struct v4l2_subdev *sd = i2c_get_clientdata(nvm->client);
+	struct device *dev = &nvm->client->dev;
+	struct ov2740 *ov2740 = to_ov2740(sd);
+	int ret = 0;
+
+	mutex_lock(&ov2740->mutex);
+	if (!nvm->nvm_ready) {
+		if (ov2740->streaming) {
+			mutex_unlock(&ov2740->mutex);
+			return -EBUSY;
+		}
+		ret = pm_runtime_get_sync(dev);
+		if (ret < 0) {
+			pm_runtime_put_noidle(dev);
+			mutex_unlock(&ov2740->mutex);
+			return ret;
+		}
+		ret = ov2740_load_otp_data(nvm->client, nvm);
+		if (ret) {
+			dev_err(dev, "failed to load OTP data, ret %d\n", ret);
+			pm_runtime_put(dev);
+			mutex_unlock(&ov2740->mutex);
+			return ret;
+		}
+		pm_runtime_put(dev);
+		nvm->nvm_ready = true;
+	}
+	mutex_unlock(&ov2740->mutex);
 
 	memcpy(val, nvm->nvm_buffer + off, count);
 
 	return 0;
 }
 
-static int ov2740_register_nvmem(struct i2c_client *client)
+static int ov2740_register_nvmem(struct i2c_client *client, struct ov2740 *ov2740)
 {
 	struct nvm_data *nvm;
 	struct regmap_config regmap_config = { };
 	struct nvmem_config nvmem_config = { };
 	struct regmap *regmap;
 	struct device *dev = &client->dev;
-	int ret = 0;
 
 	nvm = devm_kzalloc(dev, sizeof(*nvm), GFP_KERNEL);
 	if (!nvm)
@@ -1042,12 +1084,7 @@ static int ov2740_register_nvmem(struct i2c_client *client)
 		return PTR_ERR(regmap);
 
 	nvm->regmap = regmap;
-
-	ret = ov2740_load_otp_data(client, nvm);
-	if (ret) {
-		dev_err(dev, "failed to load OTP data, ret %d\n", ret);
-		return ret;
-	}
+	nvm->client = client;
 
 	nvmem_config.name = dev_name(dev);
 	nvmem_config.dev = dev;
@@ -1064,6 +1101,9 @@ static int ov2740_register_nvmem(struct i2c_client *client)
 	nvmem_config.size = CUSTOMER_USE_OTP_SIZE;
 
 	nvm->nvmem = devm_nvmem_register(dev, &nvmem_config);
+
+	if (!PTR_ERR_OR_ZERO(nvm->nvmem))
+		ov2740->nvm = nvm;
 
 	return PTR_ERR_OR_ZERO(nvm->nvmem);
 }
@@ -1122,7 +1162,7 @@ static int ov2740_probe(struct i2c_client *client)
 		goto probe_error_media_entity_cleanup;
 	}
 
-	ret = ov2740_register_nvmem(client);
+	ret = ov2740_register_nvmem(client, ov2740);
 	if (ret)
 		dev_warn(&client->dev, "register nvmem failed, ret %d\n", ret);
 

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ea0235_c7f933f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-10-23T05:40:51Z",
+      "side": 1,
+      "message": "OK, I\u0027ll change the title",
+      "parentUuid": "fcd526f7_03676a06",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d7fc89cd924b14ccfffbd6502fee73f60e238731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e1562acf_9903d35a",

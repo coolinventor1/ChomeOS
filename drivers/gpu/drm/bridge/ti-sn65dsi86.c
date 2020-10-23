@@ -865,6 +865,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	u8 *buf = (u8 *)msg->buffer;
 	unsigned int val;
 	int ret, i;
+	unsigned int num_transferred;
 
 	if (msg->size > SN_AUX_MAX_PAYLOAD_BYTES)
 		return -EINVAL;
@@ -874,11 +875,17 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	case DP_AUX_I2C_WRITE:
 	case DP_AUX_NATIVE_READ:
 	case DP_AUX_I2C_READ:
+	case DP_AUX_I2C_WRITE_STATUS_UPDATE:
 		regmap_write(pdata->regmap, SN_AUX_CMD_REG, request_val);
 		break;
 	default:
 		return -EINVAL;
 	}
+
+	regmap_write(pdata->regmap, SN_AUX_CMD_STATUS_REG,
+			AUX_IRQ_STATUS_NAT_I2C_FAIL |
+			AUX_IRQ_STATUS_AUX_RPLY_TOUT |
+			AUX_IRQ_STATUS_AUX_SHORT);
 
 	regmap_write(pdata->regmap, SN_AUX_ADDR_19_16_REG,
 		     (msg->address >> 16) & 0xF);
@@ -888,7 +895,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 
 	regmap_write(pdata->regmap, SN_AUX_LENGTH_REG, msg->size);
 
-	if (request == DP_AUX_NATIVE_WRITE || request == DP_AUX_I2C_WRITE) {
+	if (request == DP_AUX_NATIVE_WRITE || request == DP_AUX_I2C_WRITE || request == DP_AUX_I2C_WRITE_STATUS_UPDATE) {
 		for (i = 0; i < msg->size; i++)
 			regmap_write(pdata->regmap, SN_AUX_WDATA_REG(i),
 				     buf[i]);
@@ -912,14 +919,22 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	if (ret)
 		return ret;
 	else if ((val & AUX_IRQ_STATUS_NAT_I2C_FAIL)
-		 || (val & AUX_IRQ_STATUS_AUX_RPLY_TOUT)
-		 || (val & AUX_IRQ_STATUS_AUX_SHORT))
+		 || (val & AUX_IRQ_STATUS_AUX_RPLY_TOUT))
 		return -ENXIO;
 
-	if (request == DP_AUX_NATIVE_WRITE || request == DP_AUX_I2C_WRITE)
-		return msg->size;
+	if (val & AUX_IRQ_STATUS_AUX_SHORT) {
+		ret = regmap_read(pdata->regmap, SN_AUX_RDATA_REG(i),
+				  &num_transferred);
+		if (ret)
+			return ret;
+	} else {
+		num_transferred = msg->size;
+	}
 
-	for (i = 0; i < msg->size; i++) {
+	if (request == DP_AUX_NATIVE_WRITE || request == DP_AUX_I2C_WRITE || request == DP_AUX_I2C_WRITE_STATUS_UPDATE)
+		return num_transferred;
+
+	for (i = 0; i < num_transferred; i++) {
 		unsigned int val;
 		ret = regmap_read(pdata->regmap, SN_AUX_RDATA_REG(i),
 				  &val);
@@ -930,7 +945,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 		buf[i] = (u8)(val & 0xFF);
 	}
 
-	return msg->size;
+	return num_transferred;
 }
 
 static int ti_sn_bridge_parse_dsi_host(struct ti_sn_bridge *pdata)

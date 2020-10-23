@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158950cb_a9935412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 214
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-23T03:53:05Z",
+      "side": 1,
+      "message": "Pick CL:2366512 (FROMLIST: pwm: mtk_disp: implement .apply())",
+      "revId": "63cfbdaadb957c581555f51a6f6b05f7f4d0fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

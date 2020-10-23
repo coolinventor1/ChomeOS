@@ -130,14 +130,14 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 			ec_uart->response.received = true;
 
 			/* Wake the calling thread */
-			wake_up_interruptible(&ec_uart->response.wait_queue);
+			wake_up(&ec_uart->response.wait_queue);
 		}
 	} else {
 		/* Received bytes are more the allocated buffer*/
 		ec_uart->response.error = -EMSGSIZE;
 
 		/* Wake the calling thread */
-		wake_up_interruptible(&ec_uart->response.wait_queue);
+		wake_up(&ec_uart->response.wait_queue);
 	}
 
 	return count;
@@ -178,9 +178,9 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 	}
 
 	/* Once request is successfully sent to EC, wait to wait_queue */
-	wait_event_interruptible_timeout(ec_uart->response.wait_queue,
-					 ec_uart->response.received,
-					 msecs_to_jiffies(EC_MSG_DEADLINE_MS));
+	wait_event_timeout(ec_uart->response.wait_queue,
+			   ec_uart->response.received,
+			   msecs_to_jiffies(EC_MSG_DEADLINE_MS));
 
 	/* Check if wait_queue was interrupted due to an error */
 	if (ec_uart->response.error < 0) {

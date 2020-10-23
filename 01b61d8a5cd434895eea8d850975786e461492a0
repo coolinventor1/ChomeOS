@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52f650e_aec2e5fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a88096_ae622da9",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "121fd541_80488263",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "Add thermal zones for the charger and quiet zone thermistors.\n\n(or similar)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc69fe3_118b9af4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121fd541_80488263",
       "range": {
         "startLine": 9,
         "startChar": 0,

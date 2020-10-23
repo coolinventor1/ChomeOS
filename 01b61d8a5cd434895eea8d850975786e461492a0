@@ -200,6 +200,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfedbcb8_42b937cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "OK I will try to move these to sc7180-trogdor.dtsi",
+      "parentUuid": "e3e55d3a_a0223831",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02426d1_a99303c0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "I will double confirm with thermal team and HW.",
+      "parentUuid": "50cbd798_c427ad8e",
+      "range": {
+        "startLine": 4319,
+        "startChar": 2,
+        "endLine": 4319,
+        "endChar": 10
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52c67a3e_1a1ca005",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -211,6 +253,30 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "Will the thermistor be used for throttling or is it just there for testing during bringup?\n\nIf the idea is to use it for throttling the delays need to be \u003e 0. However this can be changed when an actual cooling device configuration is added",
+      "range": {
+        "startLine": 4320,
+        "startChar": 3,
+        "endLine": 4321,
+        "endChar": 23
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fb1146_ae74bed0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "I will double confirm with thermal team and HW.",
+      "parentUuid": "52c67a3e_1a1ca005",
       "range": {
         "startLine": 4320,
         "startChar": 3,
@@ -263,6 +329,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6814319_b9bf7544",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4324,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "I will make sure this name rule.",
+      "parentUuid": "782d1cc2_cc4763d5",
+      "range": {
+        "startLine": 4324,
+        "startChar": 4,
+        "endLine": 4324,
+        "endChar": 18
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1df16e2_5e3267a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -274,6 +364,30 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "This value seems really high. What does it represent?",
+      "range": {
+        "startLine": 4325,
+        "startChar": 20,
+        "endLine": 4325,
+        "endChar": 26
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16193b9_46b5e0e8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "I will double confirm with thermal team and HW.",
+      "parentUuid": "b1df16e2_5e3267a6",
       "range": {
         "startLine": 4325,
         "startChar": 20,
@@ -309,6 +423,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f1e20be_65ac7bb1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "I will confirm with thermal and HW and re-write this part",
+      "parentUuid": "ea259fe5_f333eac3",
+      "range": {
+        "startLine": 4327,
+        "startChar": 13,
+        "endLine": 4327,
+        "endChar": 20
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04562075_addc6044",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -320,6 +458,30 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "same as for pm_therm",
+      "range": {
+        "startLine": 4332,
+        "startChar": 2,
+        "endLine": 4343,
+        "endChar": 4
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c18107_9fcc690d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4343,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-23T03:51:18Z",
+      "side": 1,
+      "message": "Yes, I will modify it. Thanks.",
+      "parentUuid": "04562075_addc6044",
       "range": {
         "startLine": 4332,
         "startChar": 2,

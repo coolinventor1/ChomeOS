@@ -91,8 +91,13 @@
 #define  ML_TX_NORMAL_MODE			BIT(0)
 #define SN_AUX_CMD_STATUS_REG			0xF4
 #define  AUX_IRQ_STATUS_AUX_RPLY_TOUT		BIT(3)
+#define  AUX_IRQ_STATUS_AUX_DEFR		BIT(4)
 #define  AUX_IRQ_STATUS_AUX_SHORT		BIT(5)
 #define  AUX_IRQ_STATUS_NAT_I2C_FAIL		BIT(6)
+#define SN_AUX_CMD_STATUS_ERR_MASK		(AUX_IRQ_STATUS_AUX_RPLY_TOUT | \
+						AUX_IRQ_STATUS_AUX_DEFR | \
+						AUX_IRQ_STATUS_AUX_SHORT | \
+						AUX_IRQ_STATUS_NAT_I2C_FAIL)
 
 #define MIN_DSI_CLK_FREQ_MHZ	40
 
@@ -883,7 +888,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	u32 request = msg->request & ~DP_AUX_I2C_MOT;
 	u32 request_val = AUX_CMD_REQ(msg->request);
 	u8 *buf = msg->buffer;
-	unsigned int val;
+	unsigned int val, err;
 	int ret;
 	u8 addr_len[SN_AUX_LENGTH_REG + 1 - SN_AUX_ADDR_19_16_REG];
 
@@ -896,6 +901,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	case DP_AUX_NATIVE_READ:
 	case DP_AUX_I2C_READ:
 		regmap_write(pdata->regmap, SN_AUX_CMD_REG, request_val);
+		msg->reply = 0; /* Assume it's good */
 		break;
 	default:
 		return -EINVAL;
@@ -913,9 +919,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 
 	/* Clear old status bits before start so we don't get confused */
 	regmap_write(pdata->regmap, SN_AUX_CMD_STATUS_REG,
-		     AUX_IRQ_STATUS_NAT_I2C_FAIL |
-		     AUX_IRQ_STATUS_AUX_RPLY_TOUT |
-		     AUX_IRQ_STATUS_AUX_SHORT);
+		     SN_AUX_CMD_STATUS_ERR_MASK);
 
 	regmap_write(pdata->regmap, SN_AUX_CMD_REG, request_val | AUX_CMD_SEND);
 
@@ -928,10 +932,41 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	ret = regmap_read(pdata->regmap, SN_AUX_CMD_STATUS_REG, &val);
 	if (ret)
 		return ret;
-	else if ((val & AUX_IRQ_STATUS_NAT_I2C_FAIL)
-		 || (val & AUX_IRQ_STATUS_AUX_RPLY_TOUT)
-		 || (val & AUX_IRQ_STATUS_AUX_SHORT))
+
+	err = val & SN_AUX_CMD_STATUS_ERR_MASK;
+	if (err & AUX_IRQ_STATUS_AUX_RPLY_TOUT)
+		return -ETIMEDOUT;
+	if (err & AUX_IRQ_STATUS_AUX_SHORT) {
+		ret = regmap_read(pdata->regmap, SN_AUX_LENGTH_REG, &val);
+		return ret ? : val;
+	}
+	if (err) {
+		if (err & AUX_IRQ_STATUS_AUX_DEFR) {
+			switch (request) {
+			case DP_AUX_I2C_WRITE:
+			case DP_AUX_I2C_READ:
+				msg->reply |= DP_AUX_I2C_REPLY_DEFER;
+				break;
+			case DP_AUX_NATIVE_READ:
+			case DP_AUX_NATIVE_WRITE:
+				msg->reply |= DP_AUX_NATIVE_REPLY_DEFER;
+				break;
+			}
+		}
+		if (err & AUX_IRQ_STATUS_NAT_I2C_FAIL) {
+			switch (request) {
+			case DP_AUX_I2C_WRITE:
+			case DP_AUX_I2C_READ:
+				msg->reply |= DP_AUX_I2C_REPLY_NACK;
+				break;
+			case DP_AUX_NATIVE_READ:
+			case DP_AUX_NATIVE_WRITE:
+				msg->reply |= DP_AUX_NATIVE_REPLY_NACK;
+				break;
+			}
+		}
 		return -ENXIO;
+	}
 
 	if (request == DP_AUX_NATIVE_WRITE || request == DP_AUX_I2C_WRITE)
 		return msg->size;

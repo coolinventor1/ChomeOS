@@ -50,7 +50,7 @@ static ssize_t drivers_allowlist_show(struct bus_type *bus, char *buf)
 static ssize_t drivers_allowlist_store(struct bus_type *bus, const char *buf,
 				       size_t count)
 {
-	struct allowlist_entry *entry;
+	struct allowlist_entry *entry, *tmp;
 	ssize_t ret = count;
 	unsigned int i;
 	char *drv;
@@ -78,6 +78,15 @@ static ssize_t drivers_allowlist_store(struct bus_type *bus, const char *buf,
 
 	down_write(&allowlist_sem);
 
+	if (!strcmp(drv, "0")) {
+		list_for_each_entry_safe(entry, tmp, &allowlist, node) {
+			kfree(entry->drvr_name);
+			list_del_init(&entry->node);
+			kfree(entry);
+		}
+		goto out_release_sem;
+	}
+
 	/* Lookup in the allowlist */
 	list_for_each_entry(entry, &allowlist, node)
 		if (!strcmp(drv, entry->drvr_name)) {
@@ -91,6 +100,7 @@ static ssize_t drivers_allowlist_store(struct bus_type *bus, const char *buf,
 		ret = -ENOMEM;
 		goto out_release_sem;
 	}
+
 	entry->drvr_name = drv;
 	list_add_tail(&entry->node, &allowlist);
 	up_write(&allowlist_sem);

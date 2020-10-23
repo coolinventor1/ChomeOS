@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7b0561_ae318fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:54:50Z",
+      "side": 1,
+      "message": "To me:\n\nda7219-rt1015 implies i2c mode\nda7219-rt1015p implies non-i2c mode",
+      "revId": "b456986c78d6f828e1d8d24f814332bcef3339a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3930d220_21c1867d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-10-23T22:13:04Z",
+      "side": 1,
+      "message": "would be nice to enable on arm as well :)",
+      "revId": "37944a2fa541b963a11263b64cb36c49779369fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

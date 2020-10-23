@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985fa76b_4556b03b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-23T21:13:51Z",
+      "side": 1,
+      "message": "Seems like it makes sense.  Almost doesn\u0027t seem worth having the 10 us delay between polls at this point, right?  If I did my math right, each read from the bridge chip is ~75 us (~30 bits at ~400kHz).  So we\u0027ll do this:\n* Kick off a transfer.\n* Sleep for 75 us waiting for transfer to finish and interrupt to wake us backup.\n* See it\u0027s not done, sleep for 10 us.\n* Go back to step 1.\n\n...might as well just put all our eggs in the 75 us sleep?",
+      "revId": "fead386a6a8436fc68584801b71370ca4ba431b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

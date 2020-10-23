@@ -163,16 +163,23 @@ static const struct regmap_range ti_sn_bridge_volatile_ranges[] = {
 	{ .range_min = 0, .range_max = 0xFF },
 };
 
+static const struct regmap_range ti_sn_bridge_non_volatile_ranges[] = {
+	{ .range_min = SN_AUX_WDATA_REG(0), .range_max = SN_AUX_LENGTH_REG },
+};
+
 static const struct regmap_access_table ti_sn_bridge_volatile_table = {
 	.yes_ranges = ti_sn_bridge_volatile_ranges,
 	.n_yes_ranges = ARRAY_SIZE(ti_sn_bridge_volatile_ranges),
+	.no_ranges = ti_sn_bridge_non_volatile_ranges,
+	.n_no_ranges = ARRAY_SIZE(ti_sn_bridge_non_volatile_ranges),
 };
 
 static const struct regmap_config ti_sn_bridge_regmap_config = {
 	.reg_bits = 8,
 	.val_bits = 8,
 	.volatile_table = &ti_sn_bridge_volatile_table,
-	.cache_type = REGCACHE_NONE,
+	.max_register = SN_AUX_CMD_STATUS_REG,
+	.cache_type = REGCACHE_FLAT,
 };
 
 static void ti_sn_bridge_write_u16(struct ti_sn_bridge *pdata,
@@ -268,7 +275,9 @@ static int ti_sn_bridge_connector_get_modes(struct drm_connector *connector)
 	int num, ret;
 
 	pm_runtime_get_sync(pdata->dev);
+	trace_printk("Reading edid\n");
 	edid = drm_get_edid(connector, &pdata->aux.ddc);
+	trace_printk("Done %d\n", edid && drm_edid_is_valid(edid));
 	pm_runtime_put(pdata->dev);
 
 	if (edid && drm_edid_is_valid(edid)) {

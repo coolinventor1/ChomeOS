@@ -16,6 +16,24 @@
       "message": "would be nice to enable on arm as well :)",
       "revId": "37944a2fa541b963a11263b64cb36c49779369fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cad346_d9abbc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2020-10-24T15:39:03Z",
+      "side": 1,
+      "message": "I\u0027m not set up to test ARM easily right now.",
+      "parentUuid": "3930d220_21c1867d",
+      "revId": "37944a2fa541b963a11263b64cb36c49779369fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

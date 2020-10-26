@@ -63,6 +63,23 @@
       "message": "Hi Nicolas, I upgrade this patch based on branch \"chromeos-4.19\", add a device tree flag for only Kappa platform.\n\nThanks,\nXin",
       "revId": "d7fc89cd924b14ccfffbd6502fee73f60e238731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2763174_7923a209",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-26T07:42:06Z",
+      "side": 1,
+      "message": "Can you please a DRM_DEV_ERROR here?\n\ne.g. \n\nDRM_DEV_ERROR(dev, \"Applying MIPI RX workaround.\\n\");",
+      "revId": "d7fc89cd924b14ccfffbd6502fee73f60e238731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,40 @@
       "parentUuid": "5eb76f52_9a122dd9",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b72a7c2_dda442fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-26T13:40:14Z",
+      "side": 1,
+      "message": "Just one comment wrt streaming state. Otherwise please send for review upstream.",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2c609d_b7a80d68",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-26T13:40:14Z",
+      "side": 1,
+      "message": "Is it really impossible to access the OTP if the sensor is streaming? If so, we may also want to read the contents when the streaming starts for the first time to avoid nvmem access errors.",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2455af9b_16cb3edf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "we will use \"adc-chan\" in pm6150(l).dtsi\nBut it still use difference naming when use it.",
+      "parentUuid": "735879eb_5b2cf9ef",
+      "range": {
+        "startLine": 1138,
+        "startChar": 1,
+        "endLine": 1138,
+        "endChar": 13
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ffb9260_89d7108a",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 2
@@ -148,6 +172,30 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "I still need some time to understand why these seemingly redundant configurations (with pm_therm@4e) are needed.",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1152,
+        "endChar": 33
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcf78eb_63b57852",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffb9260_89d7108a",
       "range": {
         "startLine": 1150,
         "startChar": 2,
@@ -240,6 +288,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0368f32_9b407d4d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02426d1_a99303c0",
+      "range": {
+        "startLine": 4319,
+        "startChar": 2,
+        "endLine": 4319,
+        "endChar": 10
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2529bee_2159be97",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "I will move all to sc7180-trogdor-pompom.dtsi.",
+      "parentUuid": "dfedbcb8_42b937cd",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c67a3e_1a1ca005",
@@ -289,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00838c65_ea8966ab",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "thermal team will use it in the future. I am not enabling it now.",
+      "parentUuid": "93fb1146_ae74bed0",
+      "range": {
+        "startLine": 4320,
+        "startChar": 3,
+        "endLine": 4321,
+        "endChar": 23
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d0fb572_b81c41f1",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -300,6 +414,24 @@
       "writtenOn": "2020-10-22T21:27:24Z",
       "side": 1,
       "message": "add an empty line after \u0027polling-delay\u0027 and \u0027thermal-sensors\u0027",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316948e6_13c679b0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4323,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0fb572_b81c41f1",
       "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -341,6 +473,30 @@
       "side": 1,
       "message": "I will make sure this name rule.",
       "parentUuid": "782d1cc2_cc4763d5",
+      "range": {
+        "startLine": 4324,
+        "startChar": 4,
+        "endLine": 4324,
+        "endChar": 18
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0388f8b1_5f57a9c4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4324,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6814319_b9bf7544",
       "range": {
         "startLine": 4324,
         "startChar": 4,
@@ -400,6 +556,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa29cdf1_6b2b3e10",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "thermal team will use it in the future. I am not enabling it now.",
+      "parentUuid": "c16193b9_46b5e0e8",
+      "range": {
+        "startLine": 4325,
+        "startChar": 20,
+        "endLine": 4325,
+        "endChar": 26
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea259fe5_f333eac3",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -447,6 +627,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c798216f_f36fd774",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "thermal team will use it in the future. I am not enabling it now.",
+      "parentUuid": "4f1e20be_65ac7bb1",
+      "range": {
+        "startLine": 4327,
+        "startChar": 13,
+        "endLine": 4327,
+        "endChar": 20
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04562075_addc6044",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 2
@@ -482,6 +686,30 @@
       "side": 1,
       "message": "Yes, I will modify it. Thanks.",
       "parentUuid": "04562075_addc6044",
+      "range": {
+        "startLine": 4332,
+        "startChar": 2,
+        "endLine": 4343,
+        "endChar": 4
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e7cc8a_3ffe18c0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4343,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c18107_9fcc690d",
       "range": {
         "startLine": 4332,
         "startChar": 2,

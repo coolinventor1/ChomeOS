@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710fb06c_2d2c6ec0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "this part was reference the qcom patch from qc:04833606",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce434756_6815c721",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the naming was reference the b:165442834 from thermal team.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcae1e89_f45b5919",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the setting will be fill after thermal testing in the future.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb40df19_6534e465",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the naming need special and same with adc_tm after I try.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ab3106_3dbab1e0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the naming need special and same with adc_tm after I try.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b41ccf9_07cd60d7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the naming need special and same with adc_tm after I try.",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 13
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4f564e_9a5b59ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T09:43:24Z",
+      "side": 1,
+      "message": "the naming need special and same with adc_tm after I try.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

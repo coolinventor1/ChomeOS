@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03ea0362_734d94e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-26T16:59:55Z",
+      "side": 1,
+      "message": "You keep ignoring my comments to upload this as a single series instead of updating some patches but not others (CL:2489409). I will stop looking at it until it is uploaded in a proper way.",
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "710fb06c_2d2c6ec0",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
         "patchSetId": 4

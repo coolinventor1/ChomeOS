@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54961019_ab8aba6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-10-26T10:47:59Z",
+      "side": 1,
+      "message": "Thank you for the patch!\n\n[DO NOT SUBMIT YET] This patch will enable logging of more events. This is subject to our internal privacy review and will take a while. Will let you know when the patch is okay to merge. Thanks!",
+      "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,52 @@
       "message": "The necessary virglrenderer changes are now available for crosvm, so this is ready for review now.",
       "revId": "a307559c2395190600daf195556a82ac20894f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf78b0b_eda40d05",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2020-10-26T17:14:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be a bit easier to combine these fields with a union of __le32 id in virtio_wl_ctrl_vfd_send_vfd? That would make the confusion in the tail data of virtio_wl_ctrl_vfd_send a lot cleaner?",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a054f59_513c98b5",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2020-10-26T17:14:06Z",
+      "side": 1,
+      "message": "This strikes me as really confusingly worded.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

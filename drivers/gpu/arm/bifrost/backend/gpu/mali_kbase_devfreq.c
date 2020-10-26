@@ -58,6 +58,37 @@
  * table is present in devicetree. If one is not present then it will return an
  * untranslated frequency and all cores enabled.
  */
+#if IS_ENABLED(CONFIG_MTK_SVS)
+static void opp_translate(struct kbase_device *kbdev, unsigned long freq,
+	u64 *core_mask, unsigned long *freqs)
+{
+	unsigned int i;
+
+	for (i = 0; i < kbdev->num_opps; i++) {
+		if (kbdev->devfreq_table[i].opp_freq == freq) {
+			unsigned int j;
+
+			*core_mask = kbdev->devfreq_table[i].core_mask;
+			for (j = 0; j < kbdev->nr_clocks; j++) {
+				freqs[j] =
+					kbdev->devfreq_table[i].real_freqs[j];
+			}
+
+			break;
+		}
+	}
+
+	/* If failed to find OPP, return all cores enabled
+	 * and nominal frequency
+	 */
+	if (i == kbdev->num_opps) {
+		*core_mask = kbdev->gpu_props.props.raw_props.shader_present;
+		for (i = 0; i < kbdev->nr_clocks; i++)
+			freqs[i] = freq;
+	}
+}
+
+#else
 static void opp_translate(struct kbase_device *kbdev, unsigned long freq,
 	u64 *core_mask, unsigned long *freqs, unsigned long *volts)
 {
@@ -88,6 +119,7 @@ static void opp_translate(struct kbase_device *kbdev, unsigned long freq,
 			freqs[i] = freq;
 	}
 }
+#endif
 
 static void voltage_range_check(struct kbase_device *kbdev,
 				unsigned long *voltages)
@@ -167,7 +199,7 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long freqs[BASE_MAX_NR_CLOCKS_REGULATORS] = {0};
 	unsigned long volts[BASE_MAX_NR_CLOCKS_REGULATORS] = {0};
 	u64 core_mask;
-	int err;
+	int err, i;
 
 	nominal_freq = *target_freq;
 
@@ -182,10 +214,27 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		dev_err(dev, "Failed to get opp (%ld)\n", PTR_ERR(opp));
 		return PTR_ERR(opp);
 	}
+
+#if IS_ENABLED(CONFIG_MTK_SVS)
+	for (i = 0; i < BASE_MAX_NR_CLOCKS_REGULATORS; i++)
+		volts[i] = dev_pm_opp_get_voltage_supply(opp, i);
+#endif
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
 	dev_pm_opp_put(opp);
 #endif
 
+#if IS_ENABLED(CONFIG_MTK_SVS)
+	/*
+	 * Update if there is a frequency or voltage change
+	 */
+	if (kbdev->current_nominal_freq == nominal_freq &&
+		kbdev->current_voltages[0] == volts[0]) {
+		*target_freq = nominal_freq;
+		return 0;
+	}
+
+	opp_translate(kbdev, nominal_freq, &core_mask, freqs);
+#else
 	/*
 	 * Only update if there is a change of frequency
 	 */
@@ -195,6 +244,7 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	opp_translate(kbdev, nominal_freq, &core_mask, freqs, volts);
+#endif  /* CONFIG_MTK_SVS */
 	voltage_range_check(kbdev, volts);
 
 #ifdef CONFIG_REGULATOR

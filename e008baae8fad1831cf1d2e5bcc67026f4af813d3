@@ -33,6 +33,24 @@
       "message": "\u003e Read OTP data when ov2740_nvmem_read is called\n\nMay I ask why do we want to move initialization to -\u003eread()?\n\nP.S. is this CHROMIUM patch or FROMLIST?",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74910936_8d6f53ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-26T02:55:44Z",
+      "side": 1,
+      "message": "Sergey, this is from comment Tomasz on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2306934, Tomasz mentioned the read operation was quite expensive for probe, and the major reason is that reading need power up during probe, it may cause flash LED blink if no dedicated the power control for LED.\n\nWe would like get some comments from you and Tomasz before submit to LKML.",
+      "parentUuid": "5eb76f52_9a122dd9",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

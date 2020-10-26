@@ -16,6 +16,23 @@
       "message": "Fix comment in CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2306934",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb76f52_9a122dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-10-26T00:54:12Z",
+      "side": 1,
+      "message": "\u003e Read OTP data when ov2740_nvmem_read is called\n\nMay I ask why do we want to move initialization to -\u003eread()?\n\nP.S. is this CHROMIUM patch or FROMLIST?",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

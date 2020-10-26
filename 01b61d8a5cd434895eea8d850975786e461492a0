@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db9b3a2_beb212f6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2455af9b_16cb3edf",
+      "range": {
+        "startLine": 1138,
+        "startChar": 1,
+        "endLine": 1138,
+        "endChar": 13
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ffb9260_89d7108a",
@@ -330,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e664ec56_120e7ca7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2529bee_2159be97",
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c67a3e_1a1ca005",
@@ -391,6 +433,30 @@
       "side": 1,
       "message": "thermal team will use it in the future. I am not enabling it now.",
       "parentUuid": "93fb1146_ae74bed0",
+      "range": {
+        "startLine": 4320,
+        "startChar": 3,
+        "endLine": 4321,
+        "endChar": 23
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78c72e2_250907a0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00838c65_ea8966ab",
       "range": {
         "startLine": 4320,
         "startChar": 3,
@@ -578,6 +644,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d055b30c_9a51f932",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4325,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa29cdf1_6b2b3e10",
+      "range": {
+        "startLine": 4325,
+        "startChar": 20,
+        "endLine": 4325,
+        "endChar": 26
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea259fe5_f333eac3",
@@ -639,6 +729,30 @@
       "side": 1,
       "message": "thermal team will use it in the future. I am not enabling it now.",
       "parentUuid": "4f1e20be_65ac7bb1",
+      "range": {
+        "startLine": 4327,
+        "startChar": 13,
+        "endLine": 4327,
+        "endChar": 20
+      },
+      "revId": "01b61d8a5cd434895eea8d850975786e461492a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27aadeb_5c39cada",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-26T08:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c798216f_f36fd774",
       "range": {
         "startLine": 4327,
         "startChar": 13,

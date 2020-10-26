@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ada59a9_e43cf689",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-26T03:22:48Z",
+      "side": 0,
+      "message": "Why remove this?",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 27
+      },
+      "revId": "a2a56fe0e678982badc0315c672c9c859c3066d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

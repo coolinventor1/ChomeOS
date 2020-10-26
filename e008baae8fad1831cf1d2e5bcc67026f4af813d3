@@ -51,6 +51,24 @@
       "parentUuid": "5eb76f52_9a122dd9",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d429b7_d0019925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-10-26T02:59:13Z",
+      "side": 1,
+      "message": "The flag of i2c_driver had been set to I2C_DRV_FL_ALLOW_LOW_POWER_PROBE, so it may be not power up in probe stage, which will cause failed to read OTP data.\nSo this patch reads OTP data in read stage.\n\nCurrent it is only for review in chromium. Tomasz had a similar comment in CL 2306934, so will you have a look before upstreaming?",
+      "parentUuid": "5eb76f52_9a122dd9",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

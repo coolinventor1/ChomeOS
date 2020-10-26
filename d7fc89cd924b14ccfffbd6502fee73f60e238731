@@ -80,6 +80,24 @@
       "message": "Can you please a DRM_DEV_ERROR here?\n\ne.g. \n\nDRM_DEV_ERROR(dev, \"Applying MIPI RX workaround.\\n\");",
       "revId": "d7fc89cd924b14ccfffbd6502fee73f60e238731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b865d78_791e43b4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-10-26T07:52:27Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "c2763174_7923a209",
+      "revId": "d7fc89cd924b14ccfffbd6502fee73f60e238731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

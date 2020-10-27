@@ -262,8 +262,19 @@ static void xhci_mtk_seal_work(struct work_struct *work)
 		mtk->seal_status = SEAL_RESUMING;
 		pm_runtime_put_sync_autosuspend(mtk->dev);
 	} else {
-		xhci_warn(xhci,
-		 "Ignore seal wakeup source disordered in xHCI controller\n");
+		/*
+		 * FIXME: Sometimes seal_status will keep it on SEAL_RESUMING staus not to expect
+		 * since pm_runtime_put_sync_autosuspend doesn't invoke runtime_resume of callback.
+		 * and to survey why not to invoke runtime_resume callback named
+		 * xhci_mtk_runtime_resume in time in short feature, Herely provide one solution
+		 * that make sure seal_status to match h/w state machine,and MTK xHCI clocks
+		 * on as soon as unseal event received.
+		 */
+		if (mtk->seal_status == SEAL_RESUMING)
+			xhci_mtk_runtime_resume(mtk->dev);
+		else
+			xhci_warn(xhci,
+				"Ignore seal wakeup source disordered in xHCI controller\n");
 	}
 }
 

@@ -16,6 +16,24 @@
       "message": "missing label",
       "revId": "c4532639fa4a60bf5ff5c60af34855421070bac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a7aed1_a48c0ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2020-10-27T03:13:21Z",
+      "side": 1,
+      "message": "add CHROMIUM label",
+      "parentUuid": "19129316_5f64fa2f",
+      "revId": "c4532639fa4a60bf5ff5c60af34855421070bac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

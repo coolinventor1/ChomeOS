@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c071699_0e50e1fc",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "Should we also remove the handle_data in msft-\u003ehandles?",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37598d0d_8b45e4bc",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "It looks like the logic of removing every monitor if handle \u003d\u003d 0 splits around. Is it possible and better to merge them into one place?\nI\u0027m thinking we can define another function in hci_core.c and call it from msft_le_cancel_monitor_advertisement_cb, so we can put logics not specific to msft to this function.",
+      "range": {
+        "startLine": 3156,
+        "startChar": 0,
+        "endLine": 3156,
+        "endChar": 46
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0bbf47_ca555902",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "IIUC, we\u0027ll get into here if there is no monitor registered in kernel. In this case, should we return error? I think currently we got success in the same scenario.",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d36c0f_04db416a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "We probably need to free the monitor if err \u003d\u003d EOPNOTSUPP",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5070231_3b1cda0c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "Can you please explain why returns mgmt_cmd_status in these cases?",
+      "range": {
+        "startLine": 4227,
+        "startChar": 0,
+        "endLine": 4231,
+        "endChar": 3
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbba7b4_121d98ed",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "Should we also remove it from msft-\u003ehandles?",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8993c86_112ffacf",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T10:34:34Z",
+      "side": 1,
+      "message": "When removing all of the monitors, if one of them failed to remove in the controller, the rest monitors won\u0027t be removed.",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

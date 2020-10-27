@@ -103,6 +103,24 @@
       "message": "Is it really impossible to access the OTP if the sensor is streaming? If so, we may also want to read the contents when the streaming starts for the first time to avoid nvmem access errors.",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7db0e4_41123f9b",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-10-27T03:12:24Z",
+      "side": 1,
+      "message": "yes, you are right. it is possible to access the OTP if the sensor is streaming.\nbefore reading OTP data for the first time, it also requires to set some registers which has impact on current streaming (like ISP CTRL registers, for details, you can see ov2740_load_otp_data). Just don\u0027t want to block streaming, so streaming status is checked before reading OTP data.",
+      "parentUuid": "ec2c609d_b7a80d68",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

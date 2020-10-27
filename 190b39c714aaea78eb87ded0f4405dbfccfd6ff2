@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9215a4b5_583b5071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-27T18:24:27Z",
+      "side": 1,
+      "message": "ditto on this, why is it not FROMLIST/FROMGIT",
+      "revId": "190b39c714aaea78eb87ded0f4405dbfccfd6ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

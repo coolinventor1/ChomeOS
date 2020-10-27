@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc033dba_581d0802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-10-27T16:08:41Z",
+      "side": 1,
+      "message": "Need to resolve merge conflicts.",
+      "revId": "d11080f6cc76c793f4748ee9c3545d3f05d4a32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda78647_34781f1e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-10-27T16:08:41Z",
+      "side": 1,
+      "message": "There are conflicts here to resolve.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 70
+      },
+      "revId": "d11080f6cc76c793f4748ee9c3545d3f05d4a32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f717bfe8_d61fbe14",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-10-27T16:08:41Z",
+      "side": 1,
+      "message": "There are conflicts here to resolve.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 0,
+        "endLine": 1482,
+        "endChar": 70
+      },
+      "revId": "d11080f6cc76c793f4748ee9c3545d3f05d4a32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -121,6 +121,24 @@
       "parentUuid": "ec2c609d_b7a80d68",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248be55b_ddf64bcb",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-27T03:27:18Z",
+      "side": 1,
+      "message": "Tomasz, thanks for review.\nIn both auto and manual mode, the data in OTP only can be accessed after streams starts, i.e., OV2740_REG_MODE_SELECT set to 1, so we could enable streaming mode (instead of ov2740_start_streaming()) to read the contents without access error.",
+      "parentUuid": "ec2c609d_b7a80d68",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

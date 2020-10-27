@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e48ee90_339fb3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 215
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-27T02:32:00Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master.",
+      "revId": "c8468831fc1b046382e49c40748c37ee55f7f2c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

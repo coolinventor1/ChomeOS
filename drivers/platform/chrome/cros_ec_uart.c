@@ -34,6 +34,7 @@
  * in RO.
  */
 #define EC_MSG_DEADLINE_MS		500
+#define EC_MSG_TX_TIMEOUT_MS		150
 
 /**
  * struct response_info - Encapsulate EC response related
@@ -90,9 +91,11 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 
 	/* Check if bytes were sent out of band */
 	if (!ec_uart->response.data)
+	{
+		dev_warn(&serdev->dev, "%d bytes arrived out of band\n", count);
 		/* Discard all bytes */
 		return count;
-
+	}
 	/*
 	 * Check if incoming bytes + response.size are less than allocated
 	 * buffer in din by cros_ec. This will ensure that if EC sends more
@@ -143,6 +146,39 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 	return count;
 }
 
+#include <linux/serdev.h>
+#include <linux/serial_core.h>
+#include <linux/tty.h>
+
+struct serport {
+	struct tty_port *port;
+	struct tty_struct *tty;
+	struct tty_driver *tty_drv;
+	int tty_idx;
+	unsigned long flags;
+};
+
+unsigned char jsd_8250_lsr(struct uart_port *port);
+
+static void jsd_dump_lsr(struct serdev_device *serdev)
+{
+    struct serdev_controller *ctrl=serdev->ctrl;
+    struct serport *ser;
+    struct tty_struct *tty;
+    struct uart_state *state;
+    struct uart_port *port;
+    unsigned char lsr;
+
+    ser=serdev_controller_get_drvdata(ctrl);
+    tty=ser->tty;
+    state=tty->driver_data;
+    port=state->uart_port;
+
+    lsr = jsd_8250_lsr(port);
+
+    printk("jsd ec uart lsr is 0x%02x\n", lsr);
+}
+
 static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 				 struct cros_ec_command *ec_msg)
 {
@@ -152,6 +188,7 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 	unsigned int len;
 	int ret, i;
 	u8 sum = 0;
+	u64 start_time;
 
 	/* Prepare an outgoing message in the output buffer */
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
@@ -177,6 +214,14 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 		goto exit;
 	}
 
+	start_time=ktime_get_ns();
+	serdev_device_wait_until_sent(serdev, msecs_to_jiffies(EC_MSG_TX_TIMEOUT_MS));
+	if( (ktime_get_ns()-start_time) > (EC_MSG_TX_TIMEOUT_MS * 1000000) )
+		dev_err(&serdev->dev,
+			"timed out on write to serial device %s",
+			dev_name(&serdev->dev));
+
+	start_time=ktime_get_ns();
 	/* Once request is successfully sent to EC, wait to wait_queue */
 	wait_event_interruptible_timeout(ec_uart->response.wait_queue,
 					 ec_uart->response.received,
@@ -192,8 +237,9 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 
 	/* Check if valid response was received or there was a timeout */
 	if (!ec_uart->response.received) {
-		dev_warn(&serdev->dev, "EC failed to respond in time.\n");
-
+		dev_warn(&serdev->dev, "EC failed to respond in time: waited %lluns\n", ktime_get_ns() - start_time);
+		dev_warn(&serdev->dev, "data received so far: %d bytes\n", ec_uart->response.size);
+		jsd_dump_lsr(serdev);
 		ret = -ETIMEDOUT;
 		goto exit;
 	}
@@ -204,7 +250,7 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 
 	/* Check if received response is longer than expected */
 	if (response->data_len > ec_msg->insize) {
-		dev_err(ec_dev->dev, "Resp too long (%d bytes, expected %d)",
+		printk("Resp too long (%d bytes, expected %d)",
 			response->data_len,
 			ec_msg->insize);
 		ret = -ENOSPC;
@@ -225,8 +271,7 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 		sum += ec_msg->data[i];
 
 	if (sum) {
-		dev_err(ec_dev->dev,
-			"Bad packet checksum calculated %x\n",
+		printk("Bad packet checksum calculated %x\n",
 			sum);
 		ret = -EBADMSG;
 		goto exit;

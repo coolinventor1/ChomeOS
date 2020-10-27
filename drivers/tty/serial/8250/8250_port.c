@@ -1529,6 +1529,17 @@ static inline void __start_tx(struct uart_port *port)
 	}
 }
 
+unsigned char jsd_8250_lsr(struct uart_port *port)
+{
+	struct uart_8250_port *up = up_to_u8250p(port);
+
+	unsigned char lsr;
+
+	lsr = serial_in(up, UART_LSR);
+
+	return lsr;
+}
+
 static inline void start_tx_rs485(struct uart_port *port)
 {
 	struct uart_8250_port *up = up_to_u8250p(port);
@@ -1825,6 +1836,11 @@ int serial8250_handle_irq(struct uart_port *port, unsigned int iir)
 
 	status = serial_port_in(port, UART_LSR);
 
+	if(status & UART_LSR_OE)
+	    printk("jsd UART overrun error on port nr %d\n", port->line);
+
+	if(status & UART_LSR_FE)
+	    printk("jsd UART framing error on port nr %d\n", port->line);
 	/*
 	 * If port is stopped and there are no error conditions in the
 	 * FIFO, then don't drain the FIFO, as this may lead to TTY buffer

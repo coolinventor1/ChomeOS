@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ef76a9_5bd228b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-10-27T18:23:57Z",
+      "side": 1,
+      "message": "why is this not FROMLIST or FROMGIT? This seems like it should be going upstream",
+      "revId": "93434886efeb8b66fe4ad8fd70d311a097a9b4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

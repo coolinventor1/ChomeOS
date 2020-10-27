@@ -17,6 +17,7 @@
 #include <linux/mutex.h>
 #include <linux/dma-buf.h>
 #include <media/cam_req_mgr.h>
+#include <media/videobuf2-dma-sg.h>
 #include "cam_mem_mgr_api.h"
 
 #define CAM_MEM_BUFQ_MAX 1024
@@ -63,16 +64,20 @@ struct cam_mem_buf_queue {
 /**
  * struct cam_mem_table
  *
- * @m_lock: mutex lock for table
- * @bitmap: bitmap of the mem mgr utility
- * @bits: max bits of the utility
- * @bufq: array of buffers
+ * @m_lock:  mutex lock for table
+ * @bitmap:  bitmap of the mem mgr utility
+ * @bits:    max bits of the utility
+ * @bufq:    array of buffers
+ * @dev:     device context
+ * @memops:  function pointers to VB2 operations
  */
 struct cam_mem_table {
 	struct mutex m_lock;
 	void *bitmap;
 	size_t bits;
 	struct cam_mem_buf_queue bufq[CAM_MEM_BUFQ_MAX];
+	struct device *dev;
+	const struct vb2_mem_ops *memops;
 };
 
 /**
@@ -112,17 +117,35 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd);
 int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd);
 
 /**
- * @brief: Initializes the memory manager
+ * @brief: Open the memory manager
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_init(void);
+int cam_mem_mgr_open(void);
+
+/**
+ * @brief:  Close down the memory manager
+ *
+ * @return None
+ */
+void cam_mem_mgr_close(void);
+
+/**
+ * @brief: Initializes the memory manager
+ *
+ * @pdev:  Platform device context
+ *
+ * @return Status of operation. Negative in case of error. Zero otherwise.
+ */
+int cam_mem_mgr_init(struct platform_device *pdev);
 
 /**
  * @brief:  Tears down the memory manager
  *
+ * @pdev:  Platform device context
+ *
  * @return None
  */
-void cam_mem_mgr_deinit(void);
+void cam_mem_mgr_exit(struct platform_device *pdev);
 
 #endif /* _CAM_MEM_MGR_H_ */

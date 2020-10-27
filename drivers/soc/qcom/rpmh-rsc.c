@@ -794,6 +794,9 @@ static bool rpmh_rsc_ctrlr_is_busy(struct rsc_drv *drv)
  *
  * Return: See cpu_pm_register_notifier()
  */
+
+extern int doug;
+
 static int rpmh_rsc_cpu_pm_callback(struct notifier_block *nfb,
 				    unsigned long action, void *v)
 {
@@ -845,6 +848,9 @@ static int rpmh_rsc_cpu_pm_callback(struct notifier_block *nfb,
 		/* Another CPU must be up */
 		return NOTIFY_OK;
 	}
+
+	if (doug)
+		ret = NOTIFY_BAD;
 
 	if (ret == NOTIFY_BAD) {
 		/* Double-check if we're here because someone else is up */

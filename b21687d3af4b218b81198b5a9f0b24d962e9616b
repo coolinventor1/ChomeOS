@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42b19b87_ab42b223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-27T03:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe35bc0a_6bc9a4a9",
+      "revId": "b21687d3af4b218b81198b5a9f0b24d962e9616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "710fb06c_2d2c6ec0",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
         "patchSetId": 4

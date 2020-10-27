@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43298811_86c088a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-10-27T19:11:43Z",
+      "side": 1,
+      "message": "CL:2353345 will be squashed in the DDK 1.13 uprev - you could merge this separately for DDK 1.10, addressing the bug mentioned in the commit message. Does this work for you?",
+      "revId": "054c447a3967ff8b624c3cf3ee1711bb4e14c8c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

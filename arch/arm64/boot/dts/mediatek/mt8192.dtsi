@@ -529,8 +529,8 @@
 				#reset-cells = <1>;
 				ti,reset-bits = <
 					0x140 15 0x144 15 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: pcie */
-					0x120 1 0x124 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: lvts_ap */
-					0x730 1 0x734 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 1: lvts_mcu */
+					0x120 1 0x124 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 1: lvts_ap */
+					0x730 1 0x734 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 2: lvts_mcu */
 				>;
 			};
 		};

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebef280f_6982a271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463882
+      },
+      "writtenOn": "2020-10-27T06:18:18Z",
+      "side": 1,
+      "message": "update BUG number to 171467336.",
+      "revId": "6719f3daddcacb0dca2ed8285293f522bd849549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -358,6 +358,7 @@
 	supports-cqe;
 	cap-mmc-hw-reset;
 	hs400-ds-delay = <0x12814>;
+	power-off-in-suspend;
 	no-sdio;
 	no-sd;
 	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;

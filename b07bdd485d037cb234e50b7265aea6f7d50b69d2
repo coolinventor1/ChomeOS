@@ -33,6 +33,24 @@
       "message": "Hi CK, for next rebase to chromeOS 5.4 master, please drop CL:2276359, CL:2421773, CL:2276363. Might have to revert CL:2448719 then reland again since it\u0027s on top of CL:2421773.\nThanks",
       "revId": "b07bdd485d037cb234e50b7265aea6f7d50b69d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c922b88_b2a67bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 213
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-27T02:35:46Z",
+      "side": 1,
+      "message": "I drop  CL:2276359, CL:2421773, CL:2276363, but I does nothing to  CL:2448719",
+      "parentUuid": "424530f9_9666140b",
+      "revId": "b07bdd485d037cb234e50b7265aea6f7d50b69d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

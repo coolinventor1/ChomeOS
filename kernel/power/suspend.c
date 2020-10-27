@@ -121,9 +121,12 @@ static int s2idle_enter(void)
 	return error;
 }
 
+#define MAX_S2IDLE_FAILURES	10
+
 static int s2idle_loop(void)
 {
 	int ret = 0;
+	int tries_left = MAX_S2IDLE_FAILURES;
 	pm_pr_dbg("suspend-to-idle\n");
 
 	/*
@@ -146,8 +149,24 @@ static int s2idle_loop(void)
 		pm_wakeup_clear(false);
 
 		ret = s2idle_enter();
-		if (ret < 0)
-			break;
+
+		/*
+		 * If the system got a wake event while running s2idle_enter()
+		 * then it'll return an error.  We don't want to propagate
+		 * that error out of the function just because the wakeup
+		 * happened _just_ after the checks above.  Let's just retry.
+		 */
+		if (ret < 0) {
+			if (!tries_left) {
+				pr_warn("Too many s2idle_enter failures: %d\n",
+					ret);
+				break;
+			}
+			tries_left--;
+			ret = 0;
+		} else {
+			tries_left = MAX_S2IDLE_FAILURES;
+		}
 	}
 
 	pm_pr_dbg("resume from suspend-to-idle\n");

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ee8ce33_2aaee72b",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-10-27T01:10:53Z",
+      "side": 1,
+      "message": "This struct is kept separate from virtio_wl_ctrl_vfd_send_vfd to support for Gurchetan\u0027s virtio_gpu fencing/waiting v2 proposal\u0027s multiple timeline feature. I guess it\u0027s not 100% clear what that implementation will end up looking like, but I thought it was better to try to support that now rather than having to make a breaking API change once the feature is implemented.",
+      "parentUuid": "daf78b0b_eda40d05",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a054f59_513c98b5",
         "filename": "include/uapi/linux/virtio_wl.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-26T17:14:06Z",
       "side": 1,
       "message": "This strikes me as really confusingly worded.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1c93cf_52d4c01e",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-10-27T01:10:53Z",
+      "side": 1,
+      "message": "Reworded things to try to make it easier to read.",
+      "parentUuid": "8a054f59_513c98b5",
       "range": {
         "startLine": 135,
         "startChar": 0,

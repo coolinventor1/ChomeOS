@@ -16,10 +16,7 @@
 #include <linux/mutex.h>
 #include <linux/slab.h>
 #include <asm/cacheflush.h>
-#if defined(CONFIG_ARCH_SM6150)
-#include <linux/msm_ion.h>
-#include <linux/ion_kernel.h>
-#endif
+#include <media/videobuf2-core.h>
 #include <linux/dma-buf.h>
 
 #include "cam_req_mgr_util.h"
@@ -31,18 +28,55 @@ static struct cam_mem_table tbl;
 
 static int cam_mem_util_get_dma_dir(uint32_t flags)
 {
-	int rc = -EINVAL;
+	int dir = DMA_BIDIRECTIONAL;
 
 	if (flags & CAM_MEM_FLAG_HW_READ_ONLY)
-		rc = DMA_TO_DEVICE;
+		dir = DMA_TO_DEVICE;
 	else if (flags & CAM_MEM_FLAG_HW_WRITE_ONLY)
-		rc = DMA_FROM_DEVICE;
-	else if (flags & CAM_MEM_FLAG_HW_READ_WRITE)
-		rc = DMA_BIDIRECTIONAL;
-	else if (flags & CAM_MEM_FLAG_PROTECTED_MODE)
-		rc = DMA_BIDIRECTIONAL;
+		dir = DMA_FROM_DEVICE;
 
-	return rc;
+	return dir;
+}
+
+static struct dma_buf *cmm_buffer_alloc(size_t len, unsigned int flags)
+{
+	const struct vb2_mem_ops *ops = tbl.memops;
+	struct device *dev = tbl.dev;
+	enum dma_data_direction dma_dir = cam_mem_util_get_dma_dir(flags);
+	struct dma_buf *dmabuf;
+	void *vbuf;
+
+	if (!ops) {
+		CAM_ERR(CAM_MEM, "Invalid argument(s)");
+		return NULL;
+	}
+
+	vbuf = ops->alloc(dev, 0, len, dma_dir, GFP_KERNEL);
+	if (IS_ERR_OR_NULL(vbuf)) {
+		CAM_ERR(CAM_MEM, "Cannot allocate VB2 buffer");
+		return ERR_CAST(vbuf);
+	}
+
+	dmabuf = ops->get_dmabuf(vbuf, flags);
+	if (IS_ERR_OR_NULL(dmabuf)) {
+		CAM_ERR(CAM_MEM, "Cannot get DMA buffer");
+		return ERR_CAST(dmabuf);
+	}
+
+	return dmabuf;
+}
+
+static void cmm_buffer_free(struct dma_buf *dmabuf)
+{
+	const struct vb2_mem_ops *ops = tbl.memops;
+	void *vbuf = dmabuf->priv;
+
+	if (!ops) {
+		CAM_ERR(CAM_MEM, "Invalid argument(s)");
+		return;
+	}
+
+	ops->put(vbuf);
 }
 
 static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
@@ -61,6 +95,8 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 		CAM_ERR(CAM_MEM, "dma begin access failed rc=%d", rc);
 		return rc;
 	}
+
+	*vaddr = (uintptr_t)dma_buf_vmap(dmabuf);
 
 	/*
 	 * Code could be simplified if dma_buf_vmap is
@@ -82,8 +118,6 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 			rc = -ENOSPC;
 			goto fail;
 		}
-		if (i == 0)
-			*vaddr = (uint64_t)addr;
 	}
 
 	*len = dmabuf->size;
@@ -111,6 +145,8 @@ static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 			(void *)(vaddr + (i * PAGE_SIZE)));
 	}
 
+	dma_buf_vunmap(dmabuf, (void *)vaddr);
+
 	/*
 	 * dma_buf_begin_cpu_access() and
 	 * dma_buf_end_cpu_access() need to be called in pair
@@ -126,7 +162,7 @@ static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 	return rc;
 }
 
-int cam_mem_mgr_init(void)
+int cam_mem_mgr_open(void)
 {
 	int i;
 	int bitmap_size;
@@ -363,8 +399,7 @@ int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd)
 		goto end;
 	}
 
-#if defined(CONFIG_ARCH_SM6150)
-	if (dmabuf_flag & ION_FLAG_CACHED) {
+	if (dmabuf_flag & CAM_MEM_FLAG_CACHE) {
 		switch (cmd->mem_cache_ops) {
 		case CAM_MEM_CLEAN_CACHE:
 			cache_dir = DMA_TO_DEVICE;
@@ -385,7 +420,7 @@ int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd)
 		CAM_DBG(CAM_MEM, "BUF is not cached");
 		goto end;
 	}
-#endif
+
 	rc = dma_buf_begin_cpu_access(tbl.bufq[idx].dma_buf,
 		(cmd->mem_cache_ops == CAM_MEM_CLEAN_INV_CACHE) ?
 		DMA_BIDIRECTIONAL : DMA_TO_DEVICE);
@@ -407,32 +442,8 @@ end:
 }
 EXPORT_SYMBOL(cam_mem_mgr_cache_ops);
 
-static int cam_mem_util_get_dma_buf(size_t len,
-	unsigned int heap_id_mask,
-	unsigned int flags,
-	struct dma_buf **buf)
-{
-	int rc = 0;
-
-	if (!buf) {
-		CAM_ERR(CAM_MEM, "Invalid params");
-		return -EINVAL;
-	}
-
-#if defined(CONFIG_ARCH_SM6150)
-	*buf = ion_alloc(len, heap_id_mask, flags);
-	if (IS_ERR_OR_NULL(*buf))
-		return -ENOMEM;
-#endif
-	return rc;
-}
-
-static int cam_mem_util_get_dma_buf_fd(size_t len,
-	size_t align,
-	unsigned int heap_id_mask,
-	unsigned int flags,
-	struct dma_buf **buf,
-	int *fd)
+static int cam_mem_util_get_dma_buf_fd(size_t len, unsigned int flags,
+				       struct dma_buf **buf, int *fd)
 {
 	struct dma_buf *dmabuf = NULL;
 	int rc = 0;
@@ -442,11 +453,10 @@ static int cam_mem_util_get_dma_buf_fd(size_t len,
 		return -EINVAL;
 	}
 
-#if defined(CONFIG_ARCH_SM6150)
-	*buf = ion_alloc(len, heap_id_mask, flags);
+	*buf = cmm_buffer_alloc(len, flags);
 	if (IS_ERR_OR_NULL(*buf))
 		return -ENOMEM;
-#endif
+
 	*fd = dma_buf_fd(*buf, O_CLOEXEC);
 	if (*fd < 0) {
 		CAM_ERR(CAM_MEM, "get fd fail, *fd=%d", *fd);
@@ -471,44 +481,6 @@ get_fd_fail:
 	dma_buf_put(*buf);
 	return rc;
 }
-
-static int cam_mem_util_ion_alloc(struct cam_mem_mgr_alloc_cmd *cmd,
-	struct dma_buf **dmabuf,
-	int *fd)
-{
-	uint32_t heap_id = 0;
-	uint32_t ion_flag = 0;
-	int rc;
-
-#if defined(CONFIG_ARCH_SM6150)
-	if ((cmd->flags & CAM_MEM_FLAG_PROTECTED_MODE) &&
-		(cmd->flags & CAM_MEM_FLAG_CDSP_OUTPUT)) {
-		heap_id = ION_HEAP(ION_SECURE_DISPLAY_HEAP_ID);
-		ion_flag |=
-			ION_FLAG_SECURE | ION_FLAG_CP_CAMERA | ION_FLAG_CP_CDSP;
-	} else if (cmd->flags & CAM_MEM_FLAG_PROTECTED_MODE) {
-		heap_id = ION_HEAP(ION_SECURE_DISPLAY_HEAP_ID);
-		ion_flag |= ION_FLAG_SECURE | ION_FLAG_CP_CAMERA;
-	} else {
-		heap_id = ION_HEAP(ION_SYSTEM_HEAP_ID) |
-			ION_HEAP(ION_CAMERA_HEAP_ID);
-	}
-
-	if (cmd->flags & CAM_MEM_FLAG_CACHE)
-		ion_flag |= ION_FLAG_CACHED;
-	else
-		ion_flag &= ~ION_FLAG_CACHED;
-#endif
-	rc = cam_mem_util_get_dma_buf_fd(cmd->len,
-		cmd->align,
-		heap_id,
-		ion_flag,
-		dmabuf,
-		fd);
-
-	return rc;
-}
-
 
 static int cam_mem_util_check_alloc_flags(struct cam_mem_mgr_alloc_cmd *cmd)
 {
@@ -612,12 +584,17 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	size_t len;
 	uintptr_t kvaddr = 0;
 	size_t klen;
+	size_t align;
 
 	if (!cmd) {
 		CAM_ERR(CAM_MEM, " Invalid argument");
 		return -EINVAL;
 	}
-	len = cmd->len;
+
+	/* Alignment should be bigger or equal to the PAGE_SIZE */
+	align = max_t(size_t,  PAGE_ALIGN(cmd->align), PAGE_SIZE);
+	/* Align the size of requested memory */
+	len = ALIGN(cmd->len, align);
 
 	rc = cam_mem_util_check_alloc_flags(cmd);
 	if (rc) {
@@ -626,13 +603,11 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 		return rc;
 	}
 
-	rc = cam_mem_util_ion_alloc(cmd,
-		&dmabuf,
-		&fd);
+	rc = cam_mem_util_get_dma_buf_fd(len, cmd->flags, &dmabuf, &fd);
 	if (rc) {
 		CAM_ERR(CAM_MEM,
 			"Alloc failed, len=%llu, align=%llu, flags=0x%x, num_hdl=%d",
-			cmd->len, cmd->align, cmd->flags, cmd->num_hdl);
+			len, cmd->align, cmd->flags, cmd->num_hdl);
 		return rc;
 	}
 
@@ -693,7 +668,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	tbl.bufq[idx].kmdvaddr = kvaddr;
 	tbl.bufq[idx].vaddr = hw_vaddr;
 	tbl.bufq[idx].dma_buf = dmabuf;
-	tbl.bufq[idx].len = cmd->len;
+	tbl.bufq[idx].len = len;
 	tbl.bufq[idx].num_hdl = cmd->num_hdl;
 	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
 		sizeof(int32_t) * cmd->num_hdl);
@@ -921,7 +896,7 @@ static int cam_mem_mgr_cleanup_table(void)
 	return 0;
 }
 
-void cam_mem_mgr_deinit(void)
+void cam_mem_mgr_close(void)
 {
 	cam_mem_mgr_cleanup_table();
 	mutex_lock(&tbl.m_lock);
@@ -998,7 +973,7 @@ static int cam_mem_util_unmap(int32_t idx,
 		tbl.bufq[idx].dma_buf);
 
 	if (tbl.bufq[idx].dma_buf)
-		dma_buf_put(tbl.bufq[idx].dma_buf);
+		cmm_buffer_free(tbl.bufq[idx].dma_buf);
 
 	tbl.bufq[idx].fd = -1;
 	tbl.bufq[idx].dma_buf = NULL;
@@ -1054,10 +1029,8 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	struct cam_mem_mgr_memory_desc *out)
 {
 	struct dma_buf *buf = NULL;
-	int ion_fd = -1;
+	int fd = -1;
 	int rc = 0;
-	uint32_t heap_id = 0;
-	int32_t ion_flag = 0;
 	uintptr_t kvaddr;
 	dma_addr_t iova = 0;
 	size_t request_len = 0;
@@ -1065,6 +1038,8 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	int32_t idx;
 	int32_t smmu_hdl = 0;
 	int32_t num_hdl = 0;
+	size_t align;
+	size_t len;
 
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
 
@@ -1080,23 +1055,15 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 		return -EINVAL;
 	}
 
-#if defined(CONFIG_ARCH_SM6150)
-	if (inp->flags & CAM_MEM_FLAG_CACHE)
-		ion_flag |= ION_FLAG_CACHED;
-	else
-		ion_flag &= ~ION_FLAG_CACHED;
+	/* Alignment should be bigger or equal to the PAGE_SIZE */
+	align = max_t(size_t,  PAGE_ALIGN(inp->align), PAGE_SIZE);
+	/* Align the size of requested memory */
+	len = ALIGN(inp->size, align);
 
-	heap_id = ION_HEAP(ION_SYSTEM_HEAP_ID) |
-		ION_HEAP(ION_CAMERA_HEAP_ID);
-#endif
-	rc = cam_mem_util_get_dma_buf(inp->size,
-		heap_id,
-		ion_flag,
-		&buf);
-
-	if (rc) {
-		CAM_ERR(CAM_MEM, "ION alloc failed for shared buffer");
-		goto ion_fail;
+	buf = cmm_buffer_alloc(len, inp->flags);
+	if (!buf) {
+		CAM_ERR(CAM_MEM, "Alloc failed for shared buffer");
+		goto get_dma_buf_fail;
 	} else {
 		CAM_DBG(CAM_MEM, "Got dma_buf = %pK", buf);
 	}
@@ -1148,7 +1115,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	}
 
 	mutex_lock(&tbl.bufq[idx].q_lock);
-	mem_handle = GET_MEM_HANDLE(idx, ion_fd);
+	mem_handle = GET_MEM_HANDLE(idx, fd);
 	tbl.bufq[idx].dma_buf = buf;
 	tbl.bufq[idx].fd = -1;
 	tbl.bufq[idx].flags = inp->flags;
@@ -1157,7 +1124,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 
 	tbl.bufq[idx].vaddr = iova;
 
-	tbl.bufq[idx].len = inp->size;
+	tbl.bufq[idx].len = len;
 	tbl.bufq[idx].num_hdl = num_hdl;
 	memcpy(tbl.bufq[idx].hdls, &smmu_hdl,
 		sizeof(int32_t));
@@ -1168,7 +1135,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	out->iova = (uint32_t)iova;
 	out->smmu_hdl = smmu_hdl;
 	out->mem_handle = mem_handle;
-	out->len = inp->size;
+	out->len = len;
 	out->region = region;
 
 	return rc;
@@ -1179,7 +1146,7 @@ smmu_fail:
 	cam_mem_util_unmap_cpu_va(buf, kvaddr);
 map_fail:
 	dma_buf_put(buf);
-ion_fail:
+get_dma_buf_fail:
 	return rc;
 }
 EXPORT_SYMBOL(cam_mem_mgr_request_mem);
@@ -1221,3 +1188,17 @@ int cam_mem_mgr_release_mem(struct cam_mem_mgr_memory_desc *inp)
 	return rc;
 }
 EXPORT_SYMBOL(cam_mem_mgr_release_mem);
+
+int cam_mem_mgr_init(struct platform_device *pdev)
+{
+	tbl.dev = &pdev->dev;
+	tbl.memops = &vb2_dma_sg_memops;
+
+	return 0;
+}
+
+void cam_mem_mgr_exit(struct platform_device *pdev)
+{
+	tbl.dev = NULL;
+	tbl.memops = NULL;
+}

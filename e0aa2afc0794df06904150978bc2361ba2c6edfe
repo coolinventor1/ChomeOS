@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3749346e_89e3e34c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a778e28_8b1eb039",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff4dd40_a0bd98a1",
@@ -85,6 +109,30 @@
       "writtenOn": "2020-10-28T02:19:48Z",
       "side": 1,
       "message": "This is not correct with the current configuration, no passive cooling is going on here. The trip point type should be either \u0027hot\u0027 or \u0027critical\u0027, given the high temperature I think \u0027critical\u0027 is the better choice.\n\nAlso the format you are missing node for the actual trip point. You want:\n\ntrips {\n        \u003czone name\u003e-crit {\n                temperature \u003d \u003c125000\u003e;\n\t\thysteresis \u003d \u003c1000\u003e;\n\t\ttype \u003d \"critical\";\n        };\n};",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1586907_2a80157e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff4dd40_a0bd98a1",
       "range": {
         "startLine": 26,
         "startChar": 12,
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5e782f_1176d911",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "the charger-thermal was in sc7180.dtsi when patch set 1.\nI move it into sc7180.dtsi first.\nI could move it to sc7180-trogdor.dtsi if that is better.",
+      "parentUuid": "76dc7aee_04f22d78",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1c6bd3d_9e311286",
@@ -131,6 +203,30 @@
       "writtenOn": "2020-10-28T02:19:48Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650bd98c_b8eb00f6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c6bd3d_9e311286",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -164,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8721248c_2f9c1888",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e995eb_615b3ac0",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6939ced2_bd7f9549",
@@ -177,6 +297,30 @@
       "writtenOn": "2020-10-28T02:19:48Z",
       "side": 1,
       "message": "Let\u0027s use the same prefixes as for the thermal zone, i.e. \u0027charger\u0027 in this case.\n\nIn the upstream device tree \u0027thermistor\u0027 is spelled out in several places, let\u0027s also do that.\n\nSo the name should be \u0027charger-thermistor@4f\u0027.\n\nLike the thermal zone, this entry should be specified in sc7180-trogdor.dtsi",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239b3bd5_ff294c2d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6939ced2_bd7f9549",
       "range": {
         "startLine": 104,
         "startChar": 1,
@@ -210,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a850b098_97b84b07",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3526a236_7c2a183d",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 15
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f344955a_432096f6",
@@ -223,6 +391,30 @@
       "writtenOn": "2020-10-28T02:19:48Z",
       "side": 1,
       "message": "see above",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ed0a3c_ab9cb63d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T07:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f344955a_432096f6",
       "range": {
         "startLine": 121,
         "startChar": 1,

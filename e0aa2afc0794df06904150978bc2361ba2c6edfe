@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a778e28_8b1eb039",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T03:29:57Z",
+      "side": 1,
+      "message": "After we contact with thermal team. Maybe I could modify the \"5v-reg-thermal\"\nto \"IEC-thermal\" or \"5v-choke-thermal\" or \"5V-choke-thermal\". which one is better?",
+      "parentUuid": "25a06645_6ae48135",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cff4dd40_a0bd98a1",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
         "patchSetId": 5

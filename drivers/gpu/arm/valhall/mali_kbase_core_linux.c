@@ -98,6 +98,7 @@
 #include <linux/log2.h>
 
 #include <mali_kbase_config.h>
+#include <mali_kbase_dummy_job_wa.h>
 
 
 #if (KERNEL_VERSION(3, 13, 0) <= LINUX_VERSION_CODE)
@@ -623,6 +624,16 @@ static int kbase_open(struct inode *inode, struct file *filp)
 
 	if (!kbdev)
 		return -ENODEV;
+
+	if (!kbdev->dummy_job_wa.ctx) {
+		dev_dbg(kbdev->dev, "Loading WA firmware.");
+		ret = kbase_dummy_job_wa_load(kbdev);
+
+		if (ret)
+			dev_warn(kbdev->dev,
+				 "Cannot load WA firmware: %d, but still opening the device",
+				 ret);
+	}
 
 	kfile = kbase_file_new(kbdev, filp);
 	if (!kfile) {

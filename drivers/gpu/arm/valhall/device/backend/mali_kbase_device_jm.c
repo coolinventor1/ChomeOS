@@ -216,7 +216,7 @@ static const struct kbase_device_init dev_init[] = {
 	{kbase_gpuprops_populate_user_buffer, kbase_gpuprops_free_user_buffer,
 			"GPU property population failed"},
 #endif
-	{kbase_dummy_job_wa_load, kbase_dummy_job_wa_cleanup,
+	{NULL, kbase_dummy_job_wa_cleanup,
 			"Dummy job workaround load failed"},
 };
 
@@ -247,13 +247,15 @@ int kbase_device_init(struct kbase_device *kbdev)
 	kbase_disjoint_init(kbdev);
 
 	for (i = 0; i < ARRAY_SIZE(dev_init); i++) {
-		err = dev_init[i].init(kbdev);
-		if (err) {
-			if (err != -EPROBE_DEFER)
-				dev_err(kbdev->dev, "%s error = %d\n",
-					dev_init[i].err_mes, err);
-			kbase_device_term_partial(kbdev, i);
-			break;
+		if (dev_init[i].init) {
+			err = dev_init[i].init(kbdev);
+			if (err) {
+				if (err != -EPROBE_DEFER)
+					dev_err(kbdev->dev, "%s error = %d\n",
+						dev_init[i].err_mes, err);
+				kbase_device_term_partial(kbdev, i);
+				break;
+			}
 		}
 	}
 

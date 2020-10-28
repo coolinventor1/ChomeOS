@@ -16,6 +16,23 @@
       "message": "Add BUG and TEST info in drm UPSTREAM patches.",
       "revId": "56670cf4b9ecf82d28e56f015f4f18c78abe61cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5598f79_1f170440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 219
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T06:01:12Z",
+      "side": 1,
+      "message": "CK:\n - Please help squash CL:2504441 into CL:2336415 (cleanups)\n - Please add CL:2504442\n\nNot very urgent.",
+      "revId": "56670cf4b9ecf82d28e56f015f4f18c78abe61cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

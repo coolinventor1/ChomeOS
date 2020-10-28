@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25a06645_6ae48135",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-28T03:14:23Z",
+      "side": 1,
+      "message": "Ok, let\u0027s name it \u00275v-reg-thermal\u0027 based on the input from James, it seems it isn\u0027t getting more concise.\n\nPlease use the same prefix across all entries.",
+      "parentUuid": "e66cfc27_a900b14b",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "e0aa2afc0794df06904150978bc2361ba2c6edfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cff4dd40_a0bd98a1",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
         "patchSetId": 5

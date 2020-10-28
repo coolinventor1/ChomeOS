@@ -16,6 +16,24 @@
       "message": "Can we move this change to previous patch?",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd9ab3f_d18afd27",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 0,
+      "message": "I still should call hci_free_adv_monitor here, and only delete idr_remove line. It seems I mess up the git rebase process.\n\nBtw I cannot move the idr_remove to the previous patch since the inclusion of idr_remove inside hci_free_adv_monitor is only introduced in this patch.",
+      "parentUuid": "296fb185_8f820c31",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

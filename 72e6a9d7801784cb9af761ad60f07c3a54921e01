@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cff42b_5d3e6fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "Thanks for the review.",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c071699_0e50e1fc",
@@ -14,6 +31,24 @@
       "writtenOn": "2020-10-27T10:34:34Z",
       "side": 1,
       "message": "Should we also remove the handle_data in msft-\u003ehandles?",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8b14cc_d7014401",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "I don\u0027t think so, since the case where we need to delete both the monitor and msft-\u003ehandles is when we receive a successful reply of remove monitor request from the controller. In other cases, we remove only the monitor (e.g. msft fails to register), or only msft-\u003ehandles (e.g. controller is powered off)",
+      "parentUuid": "5c071699_0e50e1fc",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -43,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a73457e_d7044e0c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "I agree that this is not the best structured code. Let me refactor it so it is easier to be understood.\nThis is a pseudocode of the removal logic, for reference.\n  \nif (controller is OFF) {\n  if (remove single) {\n    if (monitor found)\n      remove monitor; return OK\n    else\n      return ERR;\n  } else {\n    remove all monitors; return OK;\n  }\n} else {\n  if (remove single) {\n    if (monitor found) {\n      if (msft handle found)\n        forward to controller; return PENDING;\n      else\n        remove monitor; return OK;\n    } else {\n      return ERR;\n    }\n  } else {\n[1]:\n    m \u003d monitor_list.front();\n    if (!m)\n      return OK;\n    else {\n      if (msft handle found)\n        forward to controller; return PENDING; //upon callback, goto [1];\n      else\n        remove m; goto [1];\n    }\n  }\n}",
+      "parentUuid": "37598d0d_8b45e4bc",
+      "range": {
+        "startLine": 3156,
+        "startChar": 0,
+        "endLine": 3156,
+        "endChar": 46
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d0bbf47_ca555902",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 4
@@ -54,6 +113,24 @@
       "writtenOn": "2020-10-27T10:34:34Z",
       "side": 1,
       "message": "IIUC, we\u0027ll get into here if there is no monitor registered in kernel. In this case, should we return error? I think currently we got success in the same scenario.",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e55522_f860c4aa",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "Referring to pseudocode in comment above, EALREADY refers to \"return OK\", and err \u003d 0 refers to \"return PENDING\". Therefore, on this case we should not return error.\n\nThat being said, maybe returning error is not a good way to indicate success.",
+      "parentUuid": "8d0bbf47_ca555902",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +177,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b426da0_0e9253f2",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "In this case, we call mgmt_cmd_status to provide the caller with an error result (MGMT event command complete). Since these are all failure cases we need to report the failure to user space.",
+      "parentUuid": "b5070231_3b1cda0c",
+      "range": {
+        "startLine": 4227,
+        "startChar": 0,
+        "endLine": 4231,
+        "endChar": 3
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bc237c_108bdb04",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "This is a funny case, because apparently we were successful to add the monitor as MSFT hci request, but we are failed when removing because the controller claims that MSFT is not supported. However, I agree that we probably need to free the monitor here.",
+      "parentUuid": "07d36c0f_04db416a",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cbba7b4_121d98ed",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -117,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ce895b_19322a71",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "Yes, list_del() below exactly does that.",
+      "parentUuid": "0cbba7b4_121d98ed",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8993c86_112ffacf",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -128,6 +265,24 @@
       "writtenOn": "2020-10-27T10:34:34Z",
       "side": 1,
       "message": "When removing all of the monitors, if one of them failed to remove in the controller, the rest monitors won\u0027t be removed.",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31884e1a_0822234c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T09:51:34Z",
+      "side": 1,
+      "message": "Should we also attempt to remove the rest of them?\nI don\u0027t have strong opinion on this.",
+      "parentUuid": "e8993c86_112ffacf",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

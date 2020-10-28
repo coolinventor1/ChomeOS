@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cb3c76_df5683cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-28T14:38:11Z",
+      "side": 1,
+      "message": "I gave comments upstream and I\u0027d prefer a V2 to fix them.  However, if people who actually spend more time in this driver disagree with my comments feel free to ignore them and I\u0027ll remove my -1.",
+      "revId": "f09d48aaa7045966233d5ef42e7d3168deb02338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

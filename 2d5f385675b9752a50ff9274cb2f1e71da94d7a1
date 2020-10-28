@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bfd0e4_76efc83d",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T07:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90931ddf_14e48888",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba3f159_7ef891b0",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-28T00:38:28Z",
       "side": 1,
       "message": "These are not set yet. We need to get confirmation from upstream.",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 11
+      },
+      "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a061e300_f7f4e3f9",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-28T07:50:10Z",
+      "side": 1,
+      "message": "Do you mean we should separate this CL from the series, and propose it to upstream as a standalone patch?",
+      "parentUuid": "0ba3f159_7ef891b0",
       "range": {
         "startLine": 772,
         "startChar": 0,

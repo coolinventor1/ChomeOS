@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "415a9c5b_ec0b0a4a",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,58 @@
       "side": 1,
       "message": "The CL only pass compiler so far.\nWait device to verify the function.",
       "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75789f94_fe3a2290",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-10-28T10:29:56Z",
+      "side": 1,
+      "message": "Can this go before CONFIG_TCG_CR50_I2C to stay closer to sorted?",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f61e88_b1aec124",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-10-28T10:29:56Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192cdd51_b04b5395",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-10-28T10:29:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

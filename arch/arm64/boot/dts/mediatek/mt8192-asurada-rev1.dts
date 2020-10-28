@@ -7,5 +7,5 @@
 
 / {
 	model = "MediaTek Asurada rev1 board";
-	compatible = "google,asurada-rev1", "google,asurada", "mediatek,mt6873";
+	compatible = "google,asurada-rev1", "google,asurada", "mediatek,mt8192";
 };

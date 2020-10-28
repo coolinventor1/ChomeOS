@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef72629_daf5fe59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 220
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-28T06:59:15Z",
+      "side": 1,
+      "message": "Squash CL:2504441 (FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: Separate asurada rev0 and rev1 dts) into CL:2336415 (CHROMIUM: arm64: dts: mt8192: asurada: Separate asurada rev0 and rev1 dts), pick CL:2504442 (CHROMIUM: arm64: dts: mt8192: hayato: Add rev1 dts)",
+      "revId": "aafbff40932c60dda882924f4814ab27a33931dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

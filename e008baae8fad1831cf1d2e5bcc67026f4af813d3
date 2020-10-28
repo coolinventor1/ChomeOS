@@ -139,6 +139,24 @@
       "parentUuid": "ec2c609d_b7a80d68",
       "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30bb244_eac84923",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-28T20:18:38Z",
+      "side": 1,
+      "message": "Makes sense, thanks. Please update the patch and post for review upstream, with me and Sergey on CC (@chromium.org).",
+      "parentUuid": "248be55b_ddf64bcb",
+      "revId": "e008baae8fad1831cf1d2e5bcc67026f4af813d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

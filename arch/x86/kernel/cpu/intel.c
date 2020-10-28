@@ -532,6 +532,16 @@ static const struct x86_cpu_id mktme_unsupported_ids[] = {
 	{}
 };
 
+#ifndef CONFIG_DYNAMIC_PHYSICAL_MASK
+static phys_addr_t physical_mask;
+#endif
+
+static void disable_mktme(void)
+{
+	setup_clear_cpu_cap(X86_FEATURE_MKTME);
+	physical_mask = (1ULL << __PHYSICAL_MASK_SHIFT) - 1;
+}
+
 /* Values for mktme_status (SW only construct) */
 #define MKTME_ENABLED			0
 #define MKTME_DISABLED			1
@@ -600,7 +610,7 @@ detect_keyid_bits:
 		mktme_status = MKTME_DISABLED;
 
 	if (mktme_status == MKTME_DISABLED)
-		setup_clear_cpu_cap(X86_FEATURE_MKTME);
+		disable_mktme();
 
 	if (mktme_status == MKTME_UNINITIALIZED) {
 		/* MKTME is usable */
@@ -608,9 +618,28 @@ detect_keyid_bits:
 		setup_force_cpu_cap(X86_FEATURE_MKTME);
 	}
 
+	if (cpu_feature_enabled(X86_FEATURE_MKTME)) {
+		/*
+		 * Mask out bits claimed for KeyID from the physical address
+		 * mask. For instance, if a CPU enumerates 52 physical address
+		 * bits and the number of bits claimed for KeyID is 6, then
+		 * bits 51:46 of the physical address is unusable and must be
+		 * masked out.
+		 */
+		phys_addr_t keyid_mask;
+
+		keyid_mask = GENMASK_ULL(c->x86_phys_bits - 1,
+					 c->x86_phys_bits - keyid_bits);
+		physical_mask &= ~keyid_mask;
+	}
 	/*
-	 * KeyID bits effectively lower the number of physical address
-	 * bits.  Update cpuinfo_x86::x86_phys_bits accordingly.
+	 * Update cpuinfo_x86::x86_phys_bits accordingly.
+	 *
+	 * KeyID bits effectively lower the number of
+	 * physical address bits. KeyID bits can be
+	 * present with mktme_status: DISABLED|ENABLED.
+	 * Always exit here when TME is activated so the
+	 * bits get adjusted.
 	 */
 	c->x86_phys_bits -= keyid_bits;
 }

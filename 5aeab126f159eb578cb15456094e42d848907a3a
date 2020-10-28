@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3c8e8c_e3e57d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 218
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-28T02:36:21Z",
+      "side": 1,
+      "message": "Pick CL:2501541 (CHROMIUM: arm64: dts: mt8192: asurada: add power-off-in-suspend) and CL:2501542 (WIP: mmc: reinit mmc cqe register after resume)",
+      "revId": "5aeab126f159eb578cb15456094e42d848907a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

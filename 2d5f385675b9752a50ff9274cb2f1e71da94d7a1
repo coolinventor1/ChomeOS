@@ -16,6 +16,52 @@
       "message": "LGTM",
       "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90931ddf_14e48888",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-10-28T00:38:28Z",
+      "side": 1,
+      "message": "nit: s/adv_rssi_threshold/adv_rssi_thresholds",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba3f159_7ef891b0",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-10-28T00:38:28Z",
+      "side": 1,
+      "message": "These are not set yet. We need to get confirmation from upstream.",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 11
+      },
+      "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

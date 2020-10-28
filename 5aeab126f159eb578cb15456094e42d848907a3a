@@ -33,6 +33,24 @@
       "message": "Hi CK, please help drop CL:2276356 then pick up CL:2426033 and CL:2489561, thanks!",
       "revId": "5aeab126f159eb578cb15456094e42d848907a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6eadad_2b62967d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 218
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-28T03:53:08Z",
+      "side": 1,
+      "message": "Sorry please ignore that, I\u0027ll merge CL:2426033 first and let you know the next step after that.",
+      "parentUuid": "9984b401_b34444fe",
+      "revId": "5aeab126f159eb578cb15456094e42d848907a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

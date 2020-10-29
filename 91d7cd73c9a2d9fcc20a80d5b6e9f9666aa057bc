@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3928d71d_370d2b8a",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T02:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75789f94_fe3a2290",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f61e88_b1aec124",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0513598a_f5b12dc9",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T02:26:53Z",
+      "side": 1,
+      "message": "build log:\nUsing kernel config: chromeos-amd-stoneyridge\n\nYes. I will remove it.",
+      "parentUuid": "e8f61e88_b1aec124",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192cdd51_b04b5395",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-28T10:29:56Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff83aceb_50ae1483",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T02:26:53Z",
+      "side": 1,
+      "message": "build log:\nUsing kernel config: chromeos-amd-stoneyridge\n\nYes. I will remove it.",
+      "parentUuid": "192cdd51_b04b5395",
       "revId": "91d7cd73c9a2d9fcc20a80d5b6e9f9666aa057bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

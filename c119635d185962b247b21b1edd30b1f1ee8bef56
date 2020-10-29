@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc50b0a_efe1c2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 222
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-29T03:15:06Z",
+      "side": 1,
+      "message": "Pick CL:2474033 (WIP: mmc: mediatek: add HS400 enhanced strobe support) and CL:2474034 (CHROMIUM: arm64: dts: mt8192: asurada: add enhanced strobe mode support)",
+      "revId": "c119635d185962b247b21b1edd30b1f1ee8bef56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

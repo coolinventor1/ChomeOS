@@ -2273,7 +2273,8 @@ static int btusb_setup_intel_new(struct hci_dev *hdev)
 	if (ver.fw_variant == 0x23) {
 		clear_bit(BTUSB_BOOTLOADER, &data->flags);
 		btintel_check_bdaddr(hdev);
-		goto finish;
+		btintel_reset_to_bootloader(hdev);
+		return -EINVAL;
 	}
 
 	/* If the device is not in bootloader mode, then the only possible
@@ -2534,7 +2535,6 @@ done:
 
 	btintel_version_info(hdev, &ver);
 
-finish:
 	/* All Intel controllers that support the Microsoft vendor
 	 * extension are using 0xFC1E for VsMsftOpCode.
 	 */

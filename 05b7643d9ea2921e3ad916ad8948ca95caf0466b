@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8fb1f235_0d10da71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T01:43:01Z",
+      "side": 1,
+      "message": "more detail was on BUG\u003db:161759253 #30",
+      "parentUuid": "fe123d00_5550a0d9",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "05b7643d9ea2921e3ad916ad8948ca95caf0466b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9c995898_53329182",
         "filename": "Documentation/devicetree/bindings/iio/proximity/sx932x.txt",
         "patchSetId": 2

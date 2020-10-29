@@ -66,6 +66,18 @@ struct intel_debug_features {
 	__u8    page1[16];
 } __packed;
 
+struct intel_tlv {
+	__u8    type;
+	__u8	length;
+	__u8	value[];
+} __packed;
+
+#define INTEL_TLV_TYPE_ID		0x1
+
+#define INTEL_TLV_SYSTEM_EXCEPTION	0x0
+#define INTEL_TLV_FATAL_EXCEPTION	0x1
+#define INTEL_TLV_DEBUG_EXCEPTION	0x2
+
 #if IS_ENABLED(CONFIG_BT_INTEL)
 
 int btintel_check_bdaddr(struct hci_dev *hdev);

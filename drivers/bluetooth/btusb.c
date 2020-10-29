@@ -2243,33 +2243,70 @@ static void btusb_intel_secure_send_result(struct btusb_data *data,
 		wake_up_bit(&data->flags, BTUSB_DOWNLOADING);
 }
 
+static int btusb_intel_telemetry(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct intel_tlv *tlv = (void *)&skb->data[5];
+
+	/* The first event is always an event type TLV*/
+	if (tlv->type != INTEL_TLV_TYPE_ID) {
+		goto recv_frame;
+	}
+
+	switch(tlv->value[0]) {
+	case INTEL_TLV_SYSTEM_EXCEPTION:
+	case INTEL_TLV_FATAL_EXCEPTION:
+	case INTEL_TLV_DEBUG_EXCEPTION:
+		/* Generate devcoredump from exception */
+		if (!hci_devcoredump_init(hdev, skb->len)) {
+			hci_devcoredump_append(hdev, skb);
+			hci_devcoredump_complete(hdev);
+			return 0;
+		}
+		break;
+	}
+
+recv_frame:
+	return hci_recv_frame(hdev, skb);
+}
+
 static int btusb_recv_event_intel(struct btusb_data *data, struct sk_buff *skb)
 {
-	if (test_bit(BTUSB_BOOTLOADER, &data->flags)) {
-		struct hci_event_hdr *hdr = (void *)skb->data;
+	struct hci_event_hdr *hdr = (void *)skb->data;
+	const char telemetry_hdr[] = { 0x87, 0x80, 0x03 };
 
-		if (skb->len > HCI_EVENT_HDR_SIZE && hdr->evt == 0xff &&
-		    hdr->plen > 0) {
-			const void *ptr = skb->data + HCI_EVENT_HDR_SIZE + 1;
-			unsigned int len = skb->len - HCI_EVENT_HDR_SIZE - 1;
+	if (skb->len > HCI_EVENT_HDR_SIZE && hdr->evt == 0xff &&
+		hdr->plen > 0) {
+		const void *ptr = skb->data + HCI_EVENT_HDR_SIZE + 1;
+		unsigned int len = skb->len - HCI_EVENT_HDR_SIZE - 1;
 
+		if (test_bit(BTUSB_BOOTLOADER, &data->flags)) {
 			switch (skb->data[2]) {
 			case 0x02:
 				/* When switching to the operational firmware
-				 * the device sends a vendor specific event
-				 * indicating that the bootup completed.
-				 */
+				* the device sends a vendor specific event
+				* indicating that the bootup completed.
+				*/
 				btusb_intel_bootup(data, ptr, len);
 				break;
 			case 0x06:
 				/* When the firmware loading completes the
-				 * device sends out a vendor specific event
-				 * indicating the result of the firmware
-				 * loading.
-				 */
-				btusb_intel_secure_send_result(data, ptr, len);
+				* device sends out a vendor specific event
+				* indicating the result of the firmware
+				* loading.
+				*/
+				btusb_intel_secure_send_result(
+					data, ptr, len);
 				break;
 			}
+		}
+
+		/* Handle all telemetry events separately. May still call
+		 * hci_recv_frame.
+		 */
+		if (len >= sizeof(telemetry_hdr) &&
+		    memcmp(&skb->data[2], telemetry_hdr,
+			   sizeof(telemetry_hdr)) == 0) {
+			return btusb_intel_telemetry(data->hdev, skb);
 		}
 	}
 

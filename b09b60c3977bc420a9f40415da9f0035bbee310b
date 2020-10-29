@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5faa9d4a_0b7b9e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 221
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-29T02:25:19Z",
+      "side": 1,
+      "message": "Update CL:2404297 (DO-NOT-SUBMIT: Snapshot of Audio patches), pick CL:2489406 (WIP: arm64: dts: mt8192: add vendor prefix to the properties), CL:2495447 (CHROMIUM: arm64: dts: mt8192: asurada: config wakeup-delay-ms for avoiding pop noise)",
+      "revId": "b09b60c3977bc420a9f40415da9f0035bbee310b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3446,6 +3446,13 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
 			p->policy = SCHED_NORMAL;
 			p->static_prio = NICE_TO_PRIO(0);
 			p->rt_priority = 0;
+#ifdef CONFIG_RT_THREADS_ON_ISOLCPUS
+			/* Reset the allowed cpus to housekeeping only. */
+			if (housekeeping_enabled(HK_FLAG_DOMAIN))
+				__set_cpus_allowed_ptr(p,
+				    housekeeping_cpumask(HK_FLAG_DOMAIN),
+				    false);
+#endif
 		} else if (PRIO_TO_NICE(p->static_prio) < 0)
 			p->static_prio = NICE_TO_PRIO(0);
 
@@ -6206,6 +6213,20 @@ static int _sched_setscheduler(struct task_struct *p, int policy,
 		policy &= ~SCHED_RESET_ON_FORK;
 		attr.sched_policy = policy;
 	}
+
+#ifdef CONFIG_RT_THREADS_ON_ISOLCPUS
+	if (housekeeping_enabled(HK_FLAG_DOMAIN) && ((policy & SCHED_FIFO) ||
+	    (policy & SCHED_RR))) {
+		cpumask_var_t mask;
+
+		if (alloc_cpumask_var(&mask, GFP_KERNEL)) {
+			cpumask_andnot(mask, cpu_possible_mask,
+			    housekeeping_cpumask(HK_FLAG_DOMAIN));
+			sched_setaffinity(p->pid, mask);
+			free_cpumask_var(mask);
+		}
+	}
+#endif
 
 	return __sched_setscheduler(p, &attr, check, true);
 }

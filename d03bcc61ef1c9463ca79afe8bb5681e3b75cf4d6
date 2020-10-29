@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77f6d16_70c97e20",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-29T03:43:35Z",
+      "side": 1,
+      "message": "we need protect to avoid another read coming during start streaming.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 644,
+        "endChar": 2
+      },
+      "revId": "d03bcc61ef1c9463ca79afe8bb5681e3b75cf4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

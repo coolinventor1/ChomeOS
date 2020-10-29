@@ -1166,6 +1166,8 @@ static int sdhci_msm_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
 	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
 
+	pr_info("DOUG: %s start\n", __func__);
+
 	if (!sdhci_msm_is_tuning_needed(host)) {
 		msm_host->use_cdr = false;
 		sdhci_msm_set_cdr(host, false);
@@ -1259,6 +1261,8 @@ retry:
 
 	if (!rc)
 		msm_host->tuning_done = true;
+
+	pr_info("DOUG: %s end\n", __func__);
 	return rc;
 }
 

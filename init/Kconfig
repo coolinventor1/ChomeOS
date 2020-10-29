@@ -567,6 +567,17 @@ config CPU_ISOLATION
 
 	  Say Y if unsure.
 
+config RT_THREADS_ON_ISOLCPUS
+	bool "Migrate RT threads to isolated CPUs"
+	depends on CPU_ISOLATION
+	default n
+	help
+	  Automatically Migrates RT threads to isolated CPUs. This is useful
+	  for VMs that use isolated VCPUs to run guest RT threads at host RT
+	  priority.
+
+	  Say N if unsure.
+
 source "kernel/rcu/Kconfig"
 
 config BUILD_BIN2C

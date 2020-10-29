@@ -6207,6 +6207,20 @@ static int _sched_setscheduler(struct task_struct *p, int policy,
 		attr.sched_policy = policy;
 	}
 
+#ifdef CONFIG_RT_THREADS_ON_ISOLCPUS
+	if (housekeeping_enabled(HK_FLAG_DOMAIN) && ((policy & SCHED_FIFO) ||
+	    (policy & SCHED_RR))) {
+		cpumask_var_t mask;
+
+		if (alloc_cpumask_var(&mask, GFP_KERNEL)) {
+			cpumask_andnot(mask, cpu_possible_mask,
+			    housekeeping_cpumask(HK_FLAG_DOMAIN));
+			sched_setaffinity(p->pid, mask);
+			free_cpumask_var(mask);
+		}
+	}
+#endif
+
 	return __sched_setscheduler(p, &attr, check, true);
 }
 /**

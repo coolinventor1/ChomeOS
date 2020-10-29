@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f7f441_8564e7dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 223
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-10-29T09:40:45Z",
+      "side": 1,
+      "message": "Pick CL:2505384 (FIXUP: usb: xhci-mtk: add support runtime pm)",
+      "revId": "6ca38ea2576ada4e83d1ed5302ee1a7c158b283d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

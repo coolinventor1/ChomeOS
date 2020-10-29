@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0771ad19_a624e04e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T09:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc4ade5_0e5d9f19",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "5ba8520ee83ac4a917b81422dc2394501a2dd560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e9d17d_011d6bd4",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-28T22:23:05Z",
       "side": 1,
       "message": "The nodes should be added in alphabetical order, even though this file is currently not 100% consistent with that, i.e. between \u0027msm_dp\u0027 and \u0027pm6150_pwrkey\u0027.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1187,
+        "endChar": 2
+      },
+      "revId": "5ba8520ee83ac4a917b81422dc2394501a2dd560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d935c1a6_95247027",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-29T09:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e9d17d_011d6bd4",
       "range": {
         "startLine": 1170,
         "startChar": 0,

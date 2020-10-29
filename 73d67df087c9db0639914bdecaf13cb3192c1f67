@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054e0435_faf75a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2020-10-29T00:30:16Z",
+      "side": 1,
+      "message": "CL is merged into R87, could you review the CL so that we can merge CL into R86 release branch ?",
+      "revId": "73d67df087c9db0639914bdecaf13cb3192c1f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

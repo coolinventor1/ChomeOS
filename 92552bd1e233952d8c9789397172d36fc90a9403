@@ -16,6 +16,23 @@
       "message": "Also looks like Pierre acked that patch which is good.",
       "revId": "92552bd1e233952d8c9789397172d36fc90a9403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fac1185_85d25d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1253080
+      },
+      "writtenOn": "2020-10-29T08:22:21Z",
+      "side": 1,
+      "message": "I tired the patch on ToT. Unfortunately no sound are heard from Youtube, although I can hear the beep on firmware screen.\nIn dmesg, there are some errors:\n\n[ 1035.501222] snd_soc_skl 0000:00:1f.3: ipc: set pipeline state failed, err: -110\n[ 1035.501240] snd_soc_skl 0000:00:1f.3: ASoC: error at snd_soc_pcm_dai_trigger on System Pin: -110\n[ 1035.501250]  Kbl Audio Port: ASoC: trigger FE cmd: 0 failed: -110\n[ 1035.805289] snd_soc_skl 0000:00:1f.3: ipc: set pipeline state failed, err: -110\n[ 1035.805298] snd_soc_skl 0000:00:1f.3: skl_pcm_hw_free:Reset failed ret \u003d-110\n[ 1036.109207] snd_soc_skl 0000:00:1f.3: ipc: set pipeline state failed, err: -110\n[ 1036.109232] snd_soc_skl 0000:00:1f.3: ASoC: POST_PMD: spk_pb_in dsm 0 event failed: -110\n[ 1036.414174] snd_soc_skl 0000:00:1f.3: ipc: bind/unbind failed\n[ 1036.500523] audit_log_start: 2 callbacks suppressed\n[ 1036.500524] audit: audit_backlog\u003d65 \u003e audit_backlog_limit\u003d64\n[ 1036.500529] audit: audit_lost\u003d50 audit_rate_limit\u003d0 audit_backlog_limit\u003d64\n[ 1036.500531] audit: backlog limit exceeded\n[ 1036.500539] audit: audit_backlog\u003d65 \u003e audit_backlog_limit\u003d64\n[ 1036.500541] audit: audit_lost\u003d51 audit_rate_limit\u003d0 audit_backlog_limit\u003d64\n[ 1036.500542] audit: backlog limit exceeded\n[ 1036.500544] audit: audit_backlog\u003d65 \u003e audit_backlog_limit\u003d64\n[ 1036.500546] audit: audit_lost\u003d52 audit_rate_limit\u003d0 audit_backlog_limit\u003d64\n[ 1036.500547] audit: backlog limit exceeded\n[ 1036.500551] audit: audit_backlog\u003d65 \u003e audit_backlog_limit\u003d64\n[ 1036.717305] snd_soc_skl 0000:00:1f.3: ipc: set pipeline state failed, err: -110\n[ 1036.717323] snd_soc_skl 0000:00:1f.3: Failed to stop pipeline\n[ 1037.037325] snd_soc_skl 0000:00:1f.3: ipc: set dx failed, err -110\n[ 1037.037342] snd_soc_skl 0000:00:1f.3: set Dx core 0 fail: -110\n[ 1037.118912] snd_soc_skl 0000:00:1f.3: ASoC: PRE_PMU: spk_pb_in cpr 0 event failed: -22\n[ 1037.121631] snd_soc_skl 0000:00:1f.3: ipc: Unhandled error msg\u003d9b0a0000\n",
+      "revId": "92552bd1e233952d8c9789397172d36fc90a9403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22c634b_92fe24f9",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-29T09:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8b14cc_d7014401",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37598d0d_8b45e4bc",
@@ -219,6 +237,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e469e54d_fd381553",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-29T09:46:38Z",
+      "side": 1,
+      "message": "How about we free monitor in the last else block?",
+      "parentUuid": "c3bc237c_108bdb04",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea3fe71_d7bd4209",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-29T09:46:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b426da0_0e9253f2",
+      "range": {
+        "startLine": 4227,
+        "startChar": 0,
+        "endLine": 4231,
+        "endChar": 3
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cbba7b4_121d98ed",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -248,6 +308,24 @@
       "side": 1,
       "message": "Yes, list_del() below exactly does that.",
       "parentUuid": "0cbba7b4_121d98ed",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fa6619_d1c5353c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-29T09:46:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57ce895b_19322a71",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

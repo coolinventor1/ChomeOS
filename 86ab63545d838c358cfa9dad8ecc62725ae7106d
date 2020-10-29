@@ -156,6 +156,24 @@
       "parentUuid": "b9488361_bb72de5c",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a25f3a6_4750750a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-29T18:27:16Z",
+      "side": 1,
+      "message": "sorry I meant \"we can not ssh into dogfood users network and run this command. \"",
+      "parentUuid": "3ecb060b_219ef35c",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

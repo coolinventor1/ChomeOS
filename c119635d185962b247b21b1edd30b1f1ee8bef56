@@ -16,6 +16,23 @@
       "message": "Pick CL:2474033 (WIP: mmc: mediatek: add HS400 enhanced strobe support) and CL:2474034 (CHROMIUM: arm64: dts: mt8192: asurada: add enhanced strobe mode support)",
       "revId": "c119635d185962b247b21b1edd30b1f1ee8bef56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5746d59b_6feee09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 222
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:49:23Z",
+      "side": 1,
+      "message": "Hi CK, please help drop CL:2276356 then pick CL:2503538.\n\nAfter this change, people should use an OS image \u003e\u003d 13545.0.0, otherwise the login screen will not be shown.",
+      "revId": "c119635d185962b247b21b1edd30b1f1ee8bef56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

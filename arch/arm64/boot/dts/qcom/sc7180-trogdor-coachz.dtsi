@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Google Pompom board device tree source
+ *
+ * Copyright 2020 Google LLC.
+ */
+
+#include "sc7180.dtsi"
+
+ap_ec_spi: &spi6 {};
+ap_h1_spi: &spi0 {};
+
+#include "sc7180-trogdor.dtsi"
+
+/ {
+	adau7002: audio-codec-1 {
+		compatible = "adi,adau7002";
+		IOVDD-supply = <&pp1800_alc5682>;
+		#sound-dai-cells = <0>;
+	};
+};
+
+&sound {
+	/delete-property/audio-routing;
+	/delete-property/compatible;
+	/delete-property/model;
+	compatible = "qcom,sc7180-coachz";
+	model = "sc7180-adau7002-max98357a";
+	audio-routing =
+		"PDM_DAT", "DMIC";
+	pinctrl-names = "default";
+	pinctrl-0 = <&dmic_clk_en>;
+
+	dai-link@0 {
+		link-name = "MultiMedia0";
+		reg = <0>;
+		cpu {
+			sound-dai = <&lpass_cpu 0>;
+		};
+
+		codec {
+			sound-dai = <&adau7002>;
+		};
+	};
+};
+
+&tlmm {
+	dmic_clk_en: dmic_clk_en {
+		pinmux {
+			pins = "gpio83";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio83";
+			drive-strength = <8>;
+			bias-pull-up;
+		};
+	};
+};

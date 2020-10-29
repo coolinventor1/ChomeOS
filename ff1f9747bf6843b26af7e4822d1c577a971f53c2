@@ -34,6 +34,24 @@
       "message": "I prefer crrev/c/2506353 as it fixes machines beyond Kohaku.",
       "revId": "ff1f9747bf6843b26af7e4822d1c577a971f53c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45eb06c_7753661d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2020-10-29T06:23:34Z",
+      "side": 1,
+      "message": "Yes, I have updated patch.",
+      "parentUuid": "08dd84a5_08a804c7",
+      "revId": "ff1f9747bf6843b26af7e4822d1c577a971f53c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

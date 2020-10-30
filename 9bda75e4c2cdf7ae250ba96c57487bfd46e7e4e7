@@ -16,6 +16,23 @@
       "message": "Kan,\n could you review the CL ?",
       "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a5e33f_ea31f3c7",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-10-30T17:18:04Z",
+      "side": 1,
+      "message": "Is the ruc_read_lock() here necessary?",
+      "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

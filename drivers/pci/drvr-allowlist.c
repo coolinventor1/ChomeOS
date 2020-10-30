@@ -62,6 +62,9 @@ static ssize_t drivers_allowlist_store(struct bus_type *bus, const char *buf,
 	if (!drv)
 		return -ENOMEM;
 
+	pr_err("%s: thunderbolt = %s\n", __func__, drv);
+
+
 	/* Remove any trailing white spaces */
 	strim(drv);
 	if (!*drv) {
@@ -110,6 +113,7 @@ out_release_sem:
 	up_write(&allowlist_sem);
 out_kfree:
 	kfree(drv);
+	pr_err("%s: returning error %d\n", __func__, ret);
 	return ret;
 }
 static BUS_ATTR_RW(drivers_allowlist);
@@ -142,6 +146,8 @@ drivers_allowlist_lockdown_store(struct bus_type *bus, const char *buf,
 
 	if (strtobool(buf, &lockdown))
 		return -EINVAL;
+
+	pr_err("%s: thunder val = %u\n", __func__, lockdown);
 
 	down_write(&lockdown_sem);
 

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b07abd3_2ce152b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-30T09:52:05Z",
+      "side": 1,
+      "message": "Another attempt on putting everything into anx7625.c. \nThe main idea is mostly the same as crrev.com/c/2477203",
+      "revId": "06c7589e77ea9dc1d208779178d7c6e91b6875d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea332bb2_d76acec2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-10-30T09:52:05Z",
+      "side": 1,
+      "message": "typec_mux_get / fwnode_typec_mux_get only match on the fwnode of the parent of the port, so we need two different parent nodes (anx_mux0, anx_mux1) here.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1266,
+        "endChar": 4
+      },
+      "revId": "06c7589e77ea9dc1d208779178d7c6e91b6875d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

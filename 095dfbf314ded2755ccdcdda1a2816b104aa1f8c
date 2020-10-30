@@ -16,6 +16,24 @@
       "message": "Huh, that\u0027s pretty bad if it\u0027s truly taking 20 seconds. That could explain other complaints we\u0027ve seen with firmware crashes concurrent with \u003canything else\u003e in the past. It\u0027s also an argument for either keeping a closer eye on the firmware crash rate, or disabling firmware dumps in production. 20 seconds of atomic context is rather disruptive, even if broken up like this.",
       "revId": "095dfbf314ded2755ccdcdda1a2816b104aa1f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5ca75c_5660d95b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-30T04:28:46Z",
+      "side": 1,
+      "message": "b/170974763\n\nThe very long duration does look like an issue with that particular platform, to be fixed.",
+      "parentUuid": "0b3247c7_95f62ec0",
+      "revId": "095dfbf314ded2755ccdcdda1a2816b104aa1f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

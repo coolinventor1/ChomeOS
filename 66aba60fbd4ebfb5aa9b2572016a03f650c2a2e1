@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acb0877_019c48cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-10-30T22:02:01Z",
+      "side": 1,
+      "message": "Please do not pay too much attention to the commit log. It is not relevant now, as we\u0027re using a different approach now. Exporting of this attribute helps us achieve 2 things:\n\n - Identify untrusted device so that at usr log off time, we can unbind drivers to them and remove them.\n - POtentially differentiate between internal and external devices for metrics collection purposes.",
+      "revId": "66aba60fbd4ebfb5aa9b2572016a03f650c2a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

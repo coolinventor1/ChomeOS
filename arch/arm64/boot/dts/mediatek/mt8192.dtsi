@@ -938,6 +938,8 @@
 
 			nvmem-cells = <&lvts_e_data1>;
 			nvmem-cell-names = "e_data1";
+			/* HACK: Disable LVTS/thermal for now */
+			status = "disabled";
 		};
 
 		pwm0: pwm@1100e000 {

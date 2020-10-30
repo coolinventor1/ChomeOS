@@ -16,6 +16,24 @@
       "message": "you applied this to drivers/net/wireless/intel/iwlwifi/, but you probably wanted it to apply to drivers/net/wireless/iwl7000/iwlwifi/\n\nPresumably you tested the other version of this, which applied to the correct driver.",
       "revId": "84b4f0428757b65023158e29be1e49dc2dae6276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75111b68_ef322ae5",
+        "filename": "drivers/net/wireless/intel/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-30T02:01:06Z",
+      "side": 1,
+      "message": "Hum... Yes...\n\nPS #2 should apply to iwl7000 this time. I\u0027ll run a tryjob.",
+      "parentUuid": "e060be81_d5bd7668",
+      "revId": "84b4f0428757b65023158e29be1e49dc2dae6276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

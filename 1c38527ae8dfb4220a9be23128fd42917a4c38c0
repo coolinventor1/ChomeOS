@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6880e5_724d477d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-30T08:37:43Z",
+      "side": 1,
+      "message": "Trying to understand why the CQ actually tries to apply this patch (which was already applied in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2505189)",
+      "revId": "1c38527ae8dfb4220a9be23128fd42917a4c38c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

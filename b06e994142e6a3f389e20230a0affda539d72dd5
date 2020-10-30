@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1b134d_18384533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-10-30T05:14:11Z",
+      "side": 1,
+      "message": "I think this is this CL? https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2505189",
+      "revId": "b06e994142e6a3f389e20230a0affda539d72dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

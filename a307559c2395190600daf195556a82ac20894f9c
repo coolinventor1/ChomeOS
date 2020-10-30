@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75a7cc1f_02853bc7",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-10-30T01:41:04Z",
+      "side": 1,
+      "message": "The main case for multiple timelines is CPU work, so we can do stuff like the virtio-gpu wayland context.\n\nI wouldn\u0027t factor the multiple timelines stuff too much in this implementation, since ideally everyone seems to think virtio-gpu + virtwl should be unified.  If we can pull it off, this API would necessarily be deprecated [though of course this a great change on it\u0027s own, and will probably serve us for many quarters].",
+      "parentUuid": "2ee8ce33_2aaee72b",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a054f59_513c98b5",
         "filename": "include/uapi/linux/virtio_wl.h",
         "patchSetId": 2

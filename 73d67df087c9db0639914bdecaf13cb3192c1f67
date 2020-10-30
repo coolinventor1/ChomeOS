@@ -16,6 +16,23 @@
       "message": "CL is merged into R87, could you review the CL so that we can merge CL into R86 release branch ?",
       "revId": "73d67df087c9db0639914bdecaf13cb3192c1f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b192db73_cc8de0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2020-10-30T04:43:17Z",
+      "side": 1,
+      "message": "Could you code-review so that we can merge CL into R86 release branch ?",
+      "revId": "73d67df087c9db0639914bdecaf13cb3192c1f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

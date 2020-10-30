@@ -194,6 +194,10 @@ static inline unsigned long mm_mangle_tif_spec_ib(struct task_struct *next)
 	return (unsigned long)next->mm | ibpb;
 }
 
+atomic_t ibpb_requested = ATOMIC_INIT(0);
+atomic_t ibpb_issued = ATOMIC_INIT(0);
+atomic_t ibpb_avoided = ATOMIC_INIT(0);
+
 static void cond_ibpb(struct task_struct *next)
 {
 	if (!next || !next->mm)
@@ -250,8 +254,15 @@ static void cond_ibpb(struct task_struct *next)
 		 * both have the IBPB bit set.
 		 */
 		if (next_mm != prev_mm &&
-		    (next_mm | prev_mm) & LAST_USER_MM_IBPB)
-			indirect_branch_prediction_barrier();
+		    (next_mm | prev_mm) & LAST_USER_MM_IBPB) {
+			atomic_inc(&ibpb_requested);
+			if (!(prev_mm & LAST_USER_MM_IBPB)) {
+				atomic_inc(&ibpb_avoided);
+			} else {
+				atomic_inc(&ibpb_issued);
+				indirect_branch_prediction_barrier();
+			}
+		}
 
 		this_cpu_write(cpu_tlbstate.last_user_mm_ibpb, next_mm);
 	}
@@ -816,6 +827,11 @@ static int __init create_tlb_single_page_flush_ceiling(void)
 {
 	debugfs_create_file("tlb_single_page_flush_ceiling", S_IRUSR | S_IWUSR,
 			    arch_debugfs_dir, NULL, &fops_tlbflush);
+
+	debugfs_create_atomic_t("ibpb_requested", 0400, NULL, &ibpb_requested);
+	debugfs_create_atomic_t("ibpb_avoided", 0400, NULL, &ibpb_avoided);
+	debugfs_create_atomic_t("ibpb_issued", 0400, NULL, &ibpb_issued);
+
 	return 0;
 }
 late_initcall(create_tlb_single_page_flush_ceiling);

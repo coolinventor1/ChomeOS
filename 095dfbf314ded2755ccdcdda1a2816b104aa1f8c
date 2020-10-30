@@ -34,6 +34,23 @@
       "parentUuid": "0b3247c7_95f62ec0",
       "revId": "095dfbf314ded2755ccdcdda1a2816b104aa1f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86ffe8c_0b29d219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2020-10-30T09:14:19Z",
+      "side": 1,
+      "message": "For the record, we found that this doesn\u0027t help everywhere, because depending on the ktime implementation it also doesn\u0027t tick if local interrupts are disabled ...\n\nI\u0027ve now gone ahead and simply made the reg_lock not disable interrupts, since I looked at it and found we do nothing in interrupt context anyway. That will not only help with this problem, but in general make our driver not affect interrupt latency as much (or at all?) anymore.",
+      "revId": "095dfbf314ded2755ccdcdda1a2816b104aa1f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

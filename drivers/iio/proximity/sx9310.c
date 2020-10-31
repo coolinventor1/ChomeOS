@@ -1479,6 +1479,7 @@ static int __maybe_unused sx9310_suspend(struct device *dev)
 	struct sx9310_data *data = iio_priv(indio_dev);
 	u8 ctrl0;
 	int ret;
+	struct regulator *svdd = data->supplies[1].consumer;
 
 	disable_irq_nosync(data->client->irq);
 
@@ -1497,6 +1498,11 @@ static int __maybe_unused sx9310_suspend(struct device *dev)
 
 out:
 	mutex_unlock(&data->mutex);
+	if (!ret) {
+		regulator_disable(svdd);
+		regcache_mark_dirty(data->regmap);
+	}
+
 	return ret;
 }
 
@@ -1505,22 +1511,32 @@ static int __maybe_unused sx9310_resume(struct device *dev)
 	struct iio_dev *indio_dev = i2c_get_clientdata(to_i2c_client(dev));
 	struct sx9310_data *data = iio_priv(indio_dev);
 	int ret;
+	struct regulator *svdd = data->supplies[1].consumer;
+
+	ret = regulator_enable(svdd);
+	if (ret)
+		return ret;
+	usleep_range(1000, 1100);
 
 	mutex_lock(&data->mutex);
 	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 1);
 	if (ret)
-		goto out;
+		goto err;
 
 	ret = regmap_write(data->regmap, SX9310_REG_PROX_CTRL0,
 			   data->suspend_ctrl0);
-
-out:
+	if (!ret)
+		ret = regcache_sync(data->regmap);
 	mutex_unlock(&data->mutex);
 	if (ret)
-		return ret;
+		goto err;
 
 	enable_irq(data->client->irq);
 	return 0;
+err:
+	mutex_unlock(&data->mutex);
+	regulator_disable(svdd);
+	return ret;
 }
 
 static const struct dev_pm_ops sx9310_pm_ops = {

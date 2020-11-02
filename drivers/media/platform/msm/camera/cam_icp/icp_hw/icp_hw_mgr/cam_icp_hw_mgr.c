@@ -5529,9 +5529,10 @@ static int cam_icp_mgr_cmd(void *hw_mgr_priv, void *cmd_args)
 	return rc;
 }
 
-int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
-	int *iommu_hdl)
+int cam_icp_hw_mgr_init(struct platform_device *pdev, u64 *hw_mgr_hdl,
+			int *iommu_hdl)
 {
+	struct device_node *of_node = pdev->dev.of_node;
 	int i, rc = 0;
 	struct cam_hw_mgr_intf *hw_mgr_intf;
 	struct cam_cpas_query_cap query;
@@ -5578,7 +5579,7 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	if (rc)
 		goto dev_init_failed;
 
-	rc = cam_smmu_get_handle("icp", &icp_hw_mgr.iommu_hdl);
+	rc = cam_smmu_create_handle(pdev, "icp", &icp_hw_mgr.iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "get mmu handle failed: %d", rc);
 		goto icp_get_hdl_failed;

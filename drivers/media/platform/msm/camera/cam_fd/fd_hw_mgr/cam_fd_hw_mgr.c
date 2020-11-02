@@ -1896,9 +1896,10 @@ int cam_fd_hw_mgr_deinit(struct device_node *of_node)
 	return 0;
 }
 
-int cam_fd_hw_mgr_init(struct device_node *of_node,
-	struct cam_hw_mgr_intf *hw_mgr_intf)
+int cam_fd_hw_mgr_init(struct platform_device *pdev,
+		       struct cam_hw_mgr_intf *hw_mgr_intf)
 {
+	struct device_node *of_node = pdev->dev.of_node;
 	int count, i, rc = 0;
 	struct cam_hw_intf *hw_intf = NULL;
 	struct cam_fd_hw_mgr_ctx *hw_mgr_ctx;
@@ -1996,8 +1997,8 @@ int cam_fd_hw_mgr_init(struct device_node *of_node,
 	g_fd_hw_mgr.cdm_iommu.non_secure = -1;
 	g_fd_hw_mgr.cdm_iommu.secure = -1;
 
-	rc = cam_smmu_get_handle("fd",
-		&g_fd_hw_mgr.device_iommu.non_secure);
+	rc = cam_smmu_create_handle(pdev, "fd",
+				    &g_fd_hw_mgr.device_iommu.non_secure);
 	if (rc) {
 		CAM_ERR(CAM_FD, "Get iommu handle failed, rc=%d", rc);
 		goto destroy_mutex;

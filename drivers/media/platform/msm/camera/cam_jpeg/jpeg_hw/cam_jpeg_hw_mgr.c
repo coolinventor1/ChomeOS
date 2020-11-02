@@ -1649,9 +1649,10 @@ static int cam_jpeg_mgr_cmd(void *hw_mgr_priv, void *cmd_args)
 	return rc;
 }
 
-int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
-	int *iommu_hdl)
+int cam_jpeg_hw_mgr_init(struct platform_device *pdev, u64 *hw_mgr_hdl,
+			 int *iommu_hdl)
 {
+	struct device_node *of_node = pdev->dev.of_node;
 	int i, rc;
 	uint32_t num_dev;
 	uint32_t num_dma_dev;
@@ -1689,7 +1690,7 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		goto smmu_get_failed;
 	}
 
-	rc = cam_smmu_get_handle("jpeg", &g_jpeg_hw_mgr.iommu_hdl);
+	rc = cam_smmu_create_handle(pdev, "jpeg", &g_jpeg_hw_mgr.iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "jpeg get iommu handle failed %d", rc);
 		goto smmu_get_failed;

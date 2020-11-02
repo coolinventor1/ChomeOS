@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753bbeda_b8b04c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-02T17:59:48Z",
+      "side": 1,
+      "message": "I found v2 of this series (but not the final version) at: https://lkml.org/lkml/2020/10/23/527\n\nThere were a few patches that landed around the same time:\n\ne0be38ed4ab41 cpufreq: intel_pstate: Avoid missing HWP max updates in passive mode\n1c534352f47fd cpufreq: Introduce CPUFREQ_NEED_UPDATE_LIMITS driver flag\ndb865272d9c46 cpufreq: Avoid configuring old governors as default with intel_pstate\n6e9643a864aa4 cpufreq: e_powersaver: remove unreachable break\n\nI think we at least need the patch that introduces the flag, since we\u0027re referencing it in this patch. Let me put a stack together.\n\n\n",
+      "revId": "e7b4dfdaff639d170485d0336944bff68109f82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

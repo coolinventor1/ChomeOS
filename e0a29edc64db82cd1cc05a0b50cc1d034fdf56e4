@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39a7787_6d58f994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-02T19:07:47Z",
+      "side": 1,
+      "message": "Here\u0027s an updated stack, based on looking at the authorship of those cpufreq patches that landed together. \n\nI have no idea how important these fixes are, or if they need to get into 87. Edward, do you have any idea?",
+      "revId": "e0a29edc64db82cd1cc05a0b50cc1d034fdf56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

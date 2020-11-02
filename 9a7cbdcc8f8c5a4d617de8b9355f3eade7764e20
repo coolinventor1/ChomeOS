@@ -45,6 +45,30 @@
       },
       "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2232da7c_73af5201",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1348612
+      },
+      "writtenOn": "2020-11-02T18:27:27Z",
+      "side": 1,
+      "message": "some context from the discussion in the weekly sync up meeting: it is difficult to know the FW version on the filesystem, a couple of alternatives were explored but none leads to an acceptable solution, please see: https://buganizer.corp.google.com/issues/171497595#comment2",
+      "parentUuid": "4482efce_ecd2727a",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

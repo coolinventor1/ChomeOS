@@ -152,7 +152,7 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 	devm_of_platform_populate(&pdev->dev);
 
 	memset(&hw_mgr_intf, 0, sizeof(hw_mgr_intf));
-	rc = cam_isp_hw_mgr_init(pdev->dev.of_node, &hw_mgr_intf, &iommu_hdl);
+	rc = cam_isp_hw_mgr_init(pdev, &hw_mgr_intf, &iommu_hdl);
 	if (rc != 0) {
 		CAM_ERR(CAM_ISP, "Can not initialized ISP HW manager!");
 		goto unregister;

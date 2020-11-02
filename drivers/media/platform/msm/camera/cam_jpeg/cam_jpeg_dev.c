@@ -150,8 +150,7 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 	}
 	node = (struct cam_node *)g_jpeg_dev.sd.token;
 
-	rc = cam_jpeg_hw_mgr_init(pdev->dev.of_node,
-		(uint64_t *)&hw_mgr_intf, &iommu_hdl);
+	rc = cam_jpeg_hw_mgr_init(pdev, (uint64_t *)&hw_mgr_intf, &iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "Can not initialize JPEG HWmanager %d", rc);
 		goto unregister;

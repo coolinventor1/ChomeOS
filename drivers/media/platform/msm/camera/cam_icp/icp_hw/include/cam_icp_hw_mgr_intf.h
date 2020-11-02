@@ -32,8 +32,8 @@
 
 #define CAM_ICP_DUMP_TAG_MAX_LEN 32
 
-int cam_icp_hw_mgr_init(struct device_node *of_node,
-	uint64_t *hw_mgr_hdl, int *iommu_hdl);
+int cam_icp_hw_mgr_init(struct platform_device *pdev,
+			u64 *hw_mgr_hdl, int *iommu_hdl);
 
 /**
  * struct cam_icp_cpas_vote

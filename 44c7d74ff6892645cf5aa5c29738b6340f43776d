@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20397d7f_f78c419d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 227
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-02T08:40:09Z",
+      "side": 1,
+      "message": "Drop CL:2383371 (HACK: mmc: enable necessary clock) and pick CL:2513060 (FROMGIT: mmc: mediatek: Add subsys clock control for MT8192 msdc)",
+      "revId": "44c7d74ff6892645cf5aa5c29738b6340f43776d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

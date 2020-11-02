@@ -326,6 +326,7 @@ mtk8250_set_termios(struct uart_port *port, struct ktermios *termios,
 	 */
 	baud = tty_termios_baud_rate(termios);
 
+<<<<<<< HEAD   (200574 CHROMIUM: config: Built-in PowerVR driver 1.10 and 1.13 as m)
 	/*
 	 * Store the requested baud rate before calling the generic 8250
 	 * set_termios method. Standard 8250 port expects bauds to be
@@ -338,6 +339,9 @@ mtk8250_set_termios(struct uart_port *port, struct ktermios *termios,
 	baud = tty_termios_baud_rate(termios);
 
 	serial8250_do_set_termios(port, termios, old);
+=======
+	serial8250_do_set_termios(port, termios, NULL);
+>>>>>>> CHANGE (5a5a27 UPSTREAM: serial: 8250_mtk: Fix uart_get_baud_rate warning)
 
 	tty_termios_encode_baud_rate(termios, baud, baud);
 

@@ -33,6 +33,24 @@
       "message": "Hi CK, please help pull CL:2509229 thanks",
       "revId": "6ca38ea2576ada4e83d1ed5302ee1a7c158b283d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41348c4d_d9fd75ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 223
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-02T06:35:20Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "42c90830_a6994c5f",
+      "revId": "6ca38ea2576ada4e83d1ed5302ee1a7c158b283d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

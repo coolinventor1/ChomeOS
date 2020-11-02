@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f538e279_020011a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 225
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-02T07:07:35Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master, drop CL:2276356 (HACK: MALI: Hack GPU ID to G-57), and pick CL:2503538 (WIP: CHROMIUM: MALI: Defer WA FW request to device open)",
+      "revId": "6be1a013d1707525c2ca9e4ddad0e7c9872bab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

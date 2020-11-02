@@ -46,6 +46,30 @@
       },
       "revId": "3b3fc9a84505ad752e3c48566b5723f9623d4f3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45528f6b_b2f332f1",
+        "filename": "drivers/gpu/arm/valhall/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-02T10:56:06Z",
+      "side": 1,
+      "message": "No wait that will disappear too, so I\u0027ll just stick to what I have here.",
+      "parentUuid": "283af609_87e4e728",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "3b3fc9a84505ad752e3c48566b5723f9623d4f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

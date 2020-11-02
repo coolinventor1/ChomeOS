@@ -17,8 +17,9 @@
 #include <uapi/media/cam_jpeg.h>
 #include <uapi/media/cam_defs.h>
 #include <linux/of.h>
+#include <linux/platform_device.h>
 
-int cam_jpeg_hw_mgr_init(struct device_node *of_node,
-	uint64_t *hw_mgr_hdl, int *iommu_hdl);
+int cam_jpeg_hw_mgr_init(struct platform_device *pdev,
+			 u64 *hw_mgr_hdl, int *iommu_hdl);
 
 #endif /* CAM_JPEG_HW_MGR_INTF_H */

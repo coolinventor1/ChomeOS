@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1a22a0_d0f6ed43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-11-02T16:31:07Z",
+      "side": 1,
+      "message": "Presuming we can do this if the FW version is different than the version on the file system, I believe this should be done generically and not have a dependency on the platform doing a complete power off reboot at anytime.  This should likely also be done upstream rather than as a Chromium patch.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4482efce_ecd2727a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-11-02T16:31:07Z",
+      "side": 1,
+      "message": "Do we need to do this unconditionally?  I mean should we only drop to the bootloader if the current FW is !\u003d the firmware on the filesystem?\n\nThe alternative will add delays in the boot process unconditionally.",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -161,9 +161,6 @@ static int cam_smmu_check_handle_unique(int hdl);
 
 static int cam_smmu_create_iommu_handle(int idx);
 
-static int cam_smmu_create_add_handle_in_table(char *name,
-	int *hdl);
-
 static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ion_index(int idx,
 	int dma_fd);
 
@@ -593,8 +590,8 @@ static int cam_smmu_attach_device(int idx)
 	return iommu_attach_device(cb->domain, cb->dev);
 }
 
-static int cam_smmu_create_add_handle_in_table(char *name,
-	int *hdl)
+int cam_smmu_create_handle(struct platform_device *pdev, const char *name,
+			   int *hdl)
 {
 	int i;
 	int handle;
@@ -1562,29 +1559,6 @@ static enum cam_smmu_buf_state cam_smmu_check_dma_buf_in_list(int idx,
 
 	return CAM_SMMU_BUFF_NOT_EXIST;
 }
-
-int cam_smmu_get_handle(char *identifier, int *handle_ptr)
-{
-	int ret = 0;
-
-	if (!identifier) {
-		CAM_ERR(CAM_SMMU, "Error: iommu hardware name is NULL");
-		return -EINVAL;
-	}
-
-	if (!handle_ptr) {
-		CAM_ERR(CAM_SMMU, "Error: handle pointer is NULL");
-		return -EINVAL;
-	}
-
-	/* create and put handle in the table */
-	ret = cam_smmu_create_add_handle_in_table(identifier, handle_ptr);
-	if (ret < 0)
-		CAM_ERR(CAM_SMMU, "Error: %s get handle fail", identifier);
-
-	return ret;
-}
-EXPORT_SYMBOL(cam_smmu_get_handle);
 
 int cam_smmu_ops(int handle, enum cam_smmu_ops_param ops)
 {

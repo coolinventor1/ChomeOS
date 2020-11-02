@@ -17,6 +17,8 @@
 #include <linux/of.h>
 #include <linux/time.h>
 #include <linux/list.h>
+#include <linux/platform_device.h>
+
 #include <uapi/media/cam_isp.h>
 #include "cam_hw_mgr_intf.h"
 
@@ -266,12 +268,12 @@ struct cam_isp_hw_cmd_args {
  *
  * @brief:              Initialization function for the ISP hardware manager
  *
- * @of_node:            Device node input
+ * @pdev:               Platform device context
  * @hw_mgr:             Input/output structure for the ISP hardware manager
  *                          initialization
  * @iommu_hdl:          Iommu handle to be returned
  */
-int cam_isp_hw_mgr_init(struct device_node *of_node,
-	struct cam_hw_mgr_intf *hw_mgr, int *iommu_hdl);
+int cam_isp_hw_mgr_init(struct platform_device *pdev,
+			struct cam_hw_mgr_intf *hw_mgr, int *iommu_hdl);
 
 #endif /* __CAM_ISP_HW_MGR_INTF_H__ */

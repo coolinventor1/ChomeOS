@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b24ae5_ce39dfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 226
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-02T08:20:47Z",
+      "side": 1,
+      "message": "Pick CL:2513057 (WIP: PCI: mediatek: Fixup PCIe host driver suspend), CL:2513054 (WIP: arm64: dts: mt8192: PCI: Fixup reset ID), CL:2513056 (CHROMIUM: arm64: dts: mt8192: asurada: PCI: Add Vaux), CL:2513058 (CHROMIUM: config: PCI: Add hardware low power)",
+      "revId": "68e24662566c86febf3eb7c3b46ad9e693a399fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

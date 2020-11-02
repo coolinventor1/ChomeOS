@@ -9,6 +9,7 @@
 
 #include <linux/clk.h>
 #include <linux/delay.h>
+#include <linux/gpio/consumer.h>
 #include <linux/iopoll.h>
 #include <linux/irq.h>
 #include <linux/irqchip/chained_irq.h>
@@ -20,6 +21,7 @@
 #include <linux/of_address.h>
 #include <linux/of_pci.h>
 #include <linux/of_platform.h>
+#include <linux/of_gpio.h>
 #include <linux/pci.h>
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
@@ -327,7 +329,8 @@ struct mtk_pcie_port {
 	void __iomem *base;
 	struct list_head list;
 	struct mtk_pcie *pcie;
-	struct reset_control *reset;
+	struct reset_control *phy_reset;
+	struct reset_control *top_reset;
 	struct clk *sys_ck;
 	struct clk *ahb_ck;
 	struct clk *axi_ck;
@@ -335,6 +338,7 @@ struct mtk_pcie_port {
 	struct clk *obff_ck;
 	struct clk *pipe_ck;
 	struct phy *phy;
+	struct gpio_desc *vaux;
 	u32 lane;
 	u32 slot;
 	int irq;
@@ -1155,11 +1159,19 @@ static int mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		goto err_pipe_clk;
 	}
 
-	if (port->reset) {
-		err = reset_control_deassert(port->reset);
+	if (port->phy_reset) {
+		err = reset_control_deassert(port->phy_reset);
 		if (err) {
-			dev_err(dev, "Failed to apply reset\n", port->slot);
+			dev_err(dev, "Failed to apply phy reset\n", port->slot);
 			goto err_phy_rst;
+		}
+	}
+
+	if (port->top_reset) {
+		err = reset_control_deassert(port->top_reset);
+		if (err) {
+			dev_err(dev, "Failed to apply mac reset\n", port->slot);
+			goto err_top_rst;
 		}
 	}
 
@@ -1190,8 +1202,10 @@ err_phy_on:
 	phy_power_off(port->phy);
 err_phy_init:
 	phy_exit(port->phy);
+err_top_rst:
+	reset_control_assert(port->top_reset);
 err_phy_rst:
-	reset_control_assert(port->reset);
+	reset_control_assert(port->phy_reset);
 err_pipe_clk:
 	clk_disable_unprepare(port->pipe_ck);
 err_obff_clk:
@@ -1206,6 +1220,7 @@ err_sys_clk:
 	clk_disable_unprepare(port->sys_ck);
 
 	mtk_pcie_port_free(port);
+	gpiod_set_value(port->vaux, 0);
 
 	return -EINVAL;
 }
@@ -1294,14 +1309,32 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 		port->pipe_ck = NULL;
 	}
 
-	port->reset = devm_reset_control_get_optional(dev, "phy_rst");
-	if (IS_ERR(port->reset)) {
-		if (PTR_ERR(port->reset) == -EPROBE_DEFER) {
+	port->phy_reset = devm_reset_control_get_optional(dev, "phy_rst");
+	if (IS_ERR(port->phy_reset)) {
+		if (PTR_ERR(port->phy_reset) == -EPROBE_DEFER) {
 			dev_info(dev, "cannot get phy_rst reset\n");
 			return -EPROBE_DEFER;
 		}
 
-		port->reset = NULL;
+		port->phy_reset = NULL;
+	}
+
+	port->top_reset = devm_reset_control_get_optional(dev, "top_rst");
+	if (IS_ERR(port->top_reset)) {
+		if (PTR_ERR(port->top_reset) == -EPROBE_DEFER) {
+			dev_info(dev, "cannot get top_rst reset\n");
+			return -EPROBE_DEFER;
+		}
+
+		port->top_reset = NULL;
+	}
+
+	port->vaux = devm_gpiod_get(dev, "enable", GPIOD_OUT_HIGH);
+	if (IS_ERR(port->vaux)) {
+		if (PTR_ERR(port->vaux) == -EPROBE_DEFER) {
+			dev_info(dev, "cannot get vaux\n");
+			return -EPROBE_DEFER;
+		}
 	}
 
 	/* some platforms may use default PHY setting */
@@ -1377,14 +1410,12 @@ static int mtk_pcie_device_link_add(struct device *dev)
 	unsigned int dl_flags = 0;
 
 	supplier_node = of_find_compatible_node(NULL, NULL, "ti,syscon-reset");
-	if (!supplier_node) {
+	if (!supplier_node)
 		pr_err("find node failed!\n");
-	}
 
 	supplier_pdev = of_find_device_by_node(supplier_node);
-	if (!supplier_pdev) {
+	if (!supplier_pdev)
 		pr_err("find parent node failed!\n");
-	}
 
 	dl_flags = DL_FLAG_AUTOPROBE_CONSUMER;
 	link = device_link_add(dev, &supplier_pdev->dev, dl_flags);
@@ -1392,9 +1423,8 @@ static int mtk_pcie_device_link_add(struct device *dev)
 		pr_err("device link add fail.probe fail\n");
 		return -1;
 	}
-	if (link->status == DL_STATE_DORMANT) {
+	if (link->status == DL_STATE_DORMANT)
 		return -EPROBE_DEFER;
-	}
 
 	return 0;
 }
@@ -1612,12 +1642,17 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
-static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port)
+static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port,
+							 bool enable)
 {
 	int val;
 
 	val = readl(port->base + PCIE_ICMD_PM);
-	val |= Turn_Off_Link;
+	if (enable)
+		val |= Turn_Off_Link;
+	else
+		val &= ~Turn_Off_Link;
+
 	writel(val, port->base + PCIE_ICMD_PM);
 
 	/* Check the link is L2 */
@@ -1639,7 +1674,7 @@ static int mtk_pcie_suspend_noirq(struct device *dev)
 
 	/* Trigger link to L2 state */
 	list_for_each_entry(port, &pcie->ports, list) {
-		err = mtk_pcie_turn_off_link(port);
+		err = mtk_pcie_turn_off_link(port, 1);
 		if (err) {
 			dev_info(dev, "can not enter L2 state\n");
 			goto power_off;
@@ -1649,24 +1684,22 @@ static int mtk_pcie_suspend_noirq(struct device *dev)
 		val = readl(port->base + PCIE_RST_CTRL_V3);
 		val |= PCIE_PE_RSTB_V3;
 		writel(val, port->base + PCIE_RST_CTRL_V3);
-
-		dev_info(dev, "enter L2 state success");
 	}
 
 power_off:
 	list_for_each_entry(port, &pcie->ports, list) {
+		reset_control_assert(port->top_reset);
+		reset_control_assert(port->phy_reset);
+		phy_power_off(port->phy);
+		clk_disable_unprepare(port->axi_ck);
 		clk_disable_unprepare(port->pipe_ck);
 		clk_disable_unprepare(port->obff_ck);
-		clk_disable_unprepare(port->axi_ck);
 		clk_disable_unprepare(port->aux_ck);
 		clk_disable_unprepare(port->ahb_ck);
 		clk_disable_unprepare(port->sys_ck);
-		phy_power_off(port->phy);
-		reset_control_assert(port->reset);
-		phy_exit(port->phy);
+		gpiod_set_value(port->vaux, 0);
+		dev_info(dev, "enter L3 state success close Vaux");
 	}
-
-	clk_disable_unprepare(pcie->free_ck);
 
 	return 0;
 }
@@ -1682,15 +1715,18 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 		return 0;
 
 	list_for_each_entry(port, &pcie->ports, list) {
-		reset_control_deassert(port->reset);
-		phy_power_on(port->phy);
+		gpiod_set_value(port->vaux, 1);
 		clk_prepare_enable(port->sys_ck);
 		clk_prepare_enable(port->ahb_ck);
-		clk_prepare_enable(port->pipe_ck);
-		clk_prepare_enable(port->obff_ck);
-		clk_prepare_enable(port->axi_ck);
 		clk_prepare_enable(port->aux_ck);
+		clk_prepare_enable(port->obff_ck);
+		clk_prepare_enable(port->pipe_ck);
+		clk_prepare_enable(port->axi_ck);
+		phy_power_on(port->phy);
+		reset_control_deassert(port->phy_reset);
+		reset_control_deassert(port->top_reset);
 
+		mtk_pcie_turn_off_link(port, 0);
 		ret = soc->startup(port);
 		if (ret) {
 			pr_notice("Port%d link down\n", port->slot);
@@ -1704,9 +1740,6 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 
 			return ret;
 		}
-
-		if (IS_ENABLED(CONFIG_PCI_MSI))
-			mtk_pcie_enable_msi(port);
 	}
 
 	return 0;

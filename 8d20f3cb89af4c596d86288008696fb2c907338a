@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b6fa4b_c20a01a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-02T19:26:38Z",
+      "side": 1,
+      "message": "Presumably graphics guys want to +2, so +1 from me.",
+      "revId": "8d20f3cb89af4c596d86288008696fb2c907338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -71,6 +71,7 @@ struct cam_smmu_region_info {
 /**
  * @brief           : Gets an smmu handle
  *
+ * @param pdev      : Platform device context
  * @param identifier: Unique identifier to be used by clients which they
  *                    should get from device tree. CAM SMMU driver will
  *                    not enforce how this string is obtained and will
@@ -80,7 +81,8 @@ struct cam_smmu_region_info {
  *                    fill the handle pointed by handle_ptr
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_get_handle(char *identifier, int *handle_ptr);
+int cam_smmu_create_handle(struct platform_device *pdev, const char *name,
+			   int *hdl);
 
 /**
  * @brief       : Performs IOMMU operations

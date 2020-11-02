@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c38dc2_517ee04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 224
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-02T06:32:17Z",
+      "side": 1,
+      "message": "Pick CL:2509229 (FROMLIST: soc: mediatek: cmdq: fixup possible timeout issue)",
+      "revId": "623e39f231e0847888de83992662e125a8828a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

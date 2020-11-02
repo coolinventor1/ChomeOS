@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c22e2a_01f7a67f",
+        "filename": "drivers/gpu/arm/valhall/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-02T09:01:09Z",
+      "side": 1,
+      "message": "Should this be under MALI_VALHALL_DEVFREQ?\n\n(we\u0027re unlikely to forget about DEVFREQ _completely_)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "3b3fc9a84505ad752e3c48566b5723f9623d4f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

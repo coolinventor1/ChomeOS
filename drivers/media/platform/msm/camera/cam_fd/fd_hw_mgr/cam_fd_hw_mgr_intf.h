@@ -19,8 +19,8 @@
 #include "cam_debug_util.h"
 #include "cam_hw_mgr_intf.h"
 
-int cam_fd_hw_mgr_init(struct device_node *of_node,
-	struct cam_hw_mgr_intf *hw_mgr_intf);
+int cam_fd_hw_mgr_init(struct platform_device *pdev,
+		       struct cam_hw_mgr_intf *hw_mgr_intf);
 int cam_fd_hw_mgr_deinit(struct device_node *of_node);
 
 #endif /* _CAM_FD_HW_MGR_INTF_H_ */

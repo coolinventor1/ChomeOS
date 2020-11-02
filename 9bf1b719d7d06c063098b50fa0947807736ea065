@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af745b2_dac33851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-02T13:59:51Z",
+      "side": 1,
+      "message": "I think I\u0027m ok with this (maybe ARM has use cases where they would not want these option to be selected, but I\u0027m okay if we carry this as a local patch).",
+      "revId": "9bf1b719d7d06c063098b50fa0947807736ea065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -113,7 +113,7 @@ static int cam_fd_dev_probe(struct platform_device *pdev)
 	}
 	node = (struct cam_node *) g_fd_dev.sd.token;
 
-	rc = cam_fd_hw_mgr_init(pdev->dev.of_node, &hw_mgr_intf);
+	rc = cam_fd_hw_mgr_init(pdev, &hw_mgr_intf);
 	if (rc) {
 		CAM_ERR(CAM_FD, "Failed in initializing FD HW manager, rc=%d",
 			rc);

@@ -209,6 +209,24 @@
       "message": "Please help to check whether WMI command/WMI events works fine when issue reproduced.",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57560a64_8e2950cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-11-02T20:51:19Z",
+      "side": 1,
+      "message": "we can not ssh in to the device or do anything with the device. All we can do get logs from the device. so what ever we need to do is to add additional logs or printfs in the code.",
+      "parentUuid": "9d7dfb6f_24819dd4",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

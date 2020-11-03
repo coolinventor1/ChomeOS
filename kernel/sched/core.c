@@ -24,7 +24,11 @@
 
 DEFINE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
 
+<<<<<<< HEAD   (2dae55 FROMLIST: ASoC: intel: sof_rt5682: Add quirk for Dooly)
 #if defined(CONFIG_SCHED_DEBUG) && defined(HAVE_JUMP_LABEL)
+=======
+#ifdef CONFIG_SCHED_DEBUG
+>>>>>>> BRANCH (f5d8ee Linux 4.19.154)
 /*
  * Debugging: various feature bits
  *

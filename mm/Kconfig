@@ -907,6 +907,9 @@ config ARCH_HAS_HUGEPD
 config MAPPING_DIRTY_HELPERS
         bool
 
+config KMAP_LOCAL
+	bool
+
 # the multigenerational lru {
 config LRU_GEN
 	bool "Multigenerational LRU"

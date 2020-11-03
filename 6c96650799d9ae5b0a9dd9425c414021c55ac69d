@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a712d_76b819e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 228
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-03T03:40:17Z",
+      "side": 1,
+      "message": "Pick CL:2516042 (BACKPORT: FROMLIST: arm64: dts: Add Mediatek SoC MT8192 and evaluation board dts and Makefile)",
+      "revId": "6c96650799d9ae5b0a9dd9425c414021c55ac69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

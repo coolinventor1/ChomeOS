@@ -227,6 +227,41 @@
       "parentUuid": "9d7dfb6f_24819dd4",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8ef07a_f6eac21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345568
+      },
+      "writtenOn": "2020-11-03T04:57:05Z",
+      "side": 1,
+      "message": "I can\u0027t push it for review now. I don\u0027t know why. And the key issue \"commit e55e3b9: \" is not authored by me.  So I attached this patch directly.\n\nzhonglin@zhonglin-HP-Z230:~/.../kernel/v4.14-gw$ git push https://chromium.googlesource.com/chromiumos/third_party/kernel HEAD:refs/for/chromeos-4.14-gw\nCounting objects: 7638, done.\nDelta compression using up to 8 threads.\nCompressing objects: 100% (1855/1855), done.\nWriting objects: 100% (7638/7638), 2.21 MiB | 0 bytes/s, done.\nTotal 7638 (delta 6388), reused 7023 (delta 5782)\nremote: Resolving deltas: 100% (6388/6388)\nremote: Counting objects: 18436, done\nremote: Processing changes: refs: 1, done    \nremote: ERROR: commit e55e3b9: email address agsumit@codeaurora.org is not registered in your account, and you lack \u0027forge committer\u0027 permission.\nremote: The following addresses are currently registered:\nremote:    quic_zhonglin@quicinc.com\nremote:    zhonglin@qti.qualcomm.com\nremote:    zhonglin@qti.qualcomm.com.test-google-a.com\nremote: To register an email address, visit:\nremote: https://chromium-review.googlesource.com/settings#EmailAddresses\nremote: \nremote: \nTo https://chromium.googlesource.com/chromiumos/third_party/kernel\n ! [remote rejected] HEAD -\u003e refs/for/chromeos-4.14-gw (commit e55e3b9: invalid committer)\nerror: failed to push some refs to \u0027https://chromium.googlesource.com/chromiumos/third_party/kernel\u0027",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a6a388_6845441f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345568
+      },
+      "writtenOn": "2020-11-03T04:57:05Z",
+      "side": 1,
+      "message": "zhonglin@zhonglin-HP-Z230:~/.../kernel/v4.14-gw$ git show 309d2a44bd0e427f378b306dbdb3db9948835db5\ncommit 309d2a44bd0e427f378b306dbdb3db9948835db5\nAuthor: Zhonglin Zhang \u003czhonglin@qualcomm.corp-partner.google.com\u003e\nDate:   Tue Nov 3 12:33:34 2020 +0800\n\n    [PATCH] CHROMIUM: driver: ath10k: Debug code for wmi mgmt frame drop\n    \n    Dump num_tx_work to check whether wmi_mgmt_tx_work get stuck or not\n    scheduled when issue reproduced.\n    \n    Change-Id: Id56e34fecafc97a2737896fa5edcc56754dabc02\n\ndiff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c\nindex 6780a20..729229e 100644\n--- a/drivers/net/wireless/ath/ath10k/mac.c\n+++ b/drivers/net/wireless/ath/ath10k/mac.c\n@@ -3715,7 +3715,8 @@ static int ath10k_mac_tx_wmi_mgmt(struct ath10k *ar, struct sk_buff *skb)\n        spin_lock_bh(\u0026ar-\u003edata_lock);\n \n        if (skb_queue_len(q) \u003d\u003d ATH10K_MAX_NUM_MGMT_PENDING) {\n-               ath10k_warn(ar, \"wmi mgmt tx queue is full\\n\");\n+               ath10k_warn(ar, \"wmi mgmt tx queue is full, num_tx_work: %lld\\n\",\n+                           ar-\u003edebug.num_tx_work);\n                ret \u003d -ENOSPC;\n                goto unlock;\n        }",
+      "parentUuid": "57560a64_8e2950cc",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

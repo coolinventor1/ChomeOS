@@ -127,6 +127,24 @@
       "message": "Unconditional reset is probably not preferable either.\n\na) Eve (which powers off USB on suspend) will have increased resume latency and reload FW frequently\n\nb) If we encounter any USB issues (i.e. fail to read endpoint information), we may not recover (we should change reset to bootloader to use the reset gpio where available).\n\nWith a global static variable, we can enforce a fresh load on every module load which occurs either a) during reboot or b) manually by a developer. I believe this matches current and desired behavior better.",
       "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5257780c_c884949f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2020-11-03T09:19:43Z",
+      "side": 1,
+      "message": "Of course need to enhance this patch  further to rule out any side effects. This code flow shall never be invoked in case of Chrome kernels as per my understanding. Further to answer on the above points\n\na. For EVE devices this function shall never be called and the code flow falls through \"btusb_setup_intel\" function.\n\nb. Currently the reset GPIO is supported only Chrome devices as the Coreboot/BIOS support this feature. To have a generic solution \"btintel_reset_to_bootloader\" shall be more generic and also if the code execution has reached till this point then the transport is intact. Also we are doing Intel Hardreset where even the transport also gets re-initialize causing the similar behavior of GPIO reset.",
+      "parentUuid": "87928b24_aeb78d87",
+      "revId": "9a7cbdcc8f8c5a4d617de8b9355f3eade7764e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

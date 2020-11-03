@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5d38f9_cbcd8c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-11-03T04:09:26Z",
+      "side": 1,
+      "message": "You don\u0027t need to create a new yaml.\nYou just need to change the original one and add compatible string and its documentation.",
+      "revId": "762235cd3434fd844eac38be2237f8abd88d4f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

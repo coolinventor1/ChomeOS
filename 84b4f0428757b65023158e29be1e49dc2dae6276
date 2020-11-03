@@ -34,6 +34,24 @@
       "parentUuid": "e060be81_d5bd7668",
       "revId": "84b4f0428757b65023158e29be1e49dc2dae6276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de73b15_8c613996",
+        "filename": "drivers/net/wireless/intel/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-11-03T19:27:09Z",
+      "side": 1,
+      "message": "I re-ran 2500 suspend/resume cycles with a local build. I\u0027ll re-run with a tryjob build over the next few days to be perfectly sure, but I think at that point we have enough tests to land that to ToT. If something comes up we can always revert.",
+      "parentUuid": "75111b68_ef322ae5",
+      "revId": "84b4f0428757b65023158e29be1e49dc2dae6276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

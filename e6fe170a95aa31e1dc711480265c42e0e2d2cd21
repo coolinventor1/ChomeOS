@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd79836_b6616638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-11-03T08:14:12Z",
+      "side": 1,
+      "message": "I have verified the patch on both zork/ezkinil and zork/morphius with kernel 5.9. WBS tests passed successfully.",
+      "revId": "e6fe170a95aa31e1dc711480265c42e0e2d2cd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

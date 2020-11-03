@@ -16,6 +16,24 @@
       "message": "do these need to land together? If so please add a cq depend to the bottom cl to link to the top",
       "revId": "9d9bffe2f9731e63c3a2a4b323d901b0f5d69fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6896f13_7ab80d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2020-11-03T06:41:22Z",
+      "side": 1,
+      "message": "Do you mean add a \"Cq-Depend: chromium:2507198\" to the CL 2489360?",
+      "parentUuid": "450f86c1_df4dd029",
+      "revId": "9d9bffe2f9731e63c3a2a4b323d901b0f5d69fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

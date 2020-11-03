@@ -34,6 +34,24 @@
       "parentUuid": "f39a7787_6d58f994",
       "revId": "e0a29edc64db82cd1cc05a0b50cc1d034fdf56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bfbac0_5d60f03b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-03T16:59:38Z",
+      "side": 1,
+      "message": "Hi Edward,\nThat makes sense. The linux-patches-robot pulled in this change automatically because it has a Fixes tag for a change we already have at [1], part of your series for 87. \n\nIf I can rephrase what you\u0027re saying, it sounds like this fix isn\u0027t critical to security or functionality for our boards, and so doesn\u0027t need to be pulled into 87 to follow the other patch. Thank you for the clarification on that.\n\nStill fine to have this in ToT/88 though I assume.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2444973",
+      "parentUuid": "0aab75b3_8813b0f4",
+      "revId": "e0a29edc64db82cd1cc05a0b50cc1d034fdf56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

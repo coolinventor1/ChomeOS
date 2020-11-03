@@ -606,6 +606,8 @@ struct ath10k_vif {
 	/* For setting VHT peer fixed rate, protected by conf_mutex */
 	int vht_num_rates;
 	u8 vht_pfr;
+	bool rsnie_present;
+	bool wpaie_present;
 };
 
 struct ath10k_vif_iter {

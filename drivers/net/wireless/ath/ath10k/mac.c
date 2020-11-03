@@ -2171,11 +2171,13 @@ static void ath10k_peer_assoc_h_crypto(struct ath10k *ar,
 				       struct wmi_peer_assoc_complete_arg *arg)
 {
 	struct ieee80211_bss_conf *info = &vif->bss_conf;
+	struct ath10k_vif *arvif = (struct ath10k_vif *)vif->drv_priv;
 	struct cfg80211_chan_def def;
 	struct cfg80211_bss *bss;
 	const u8 *rsnie = NULL;
 	const u8 *wpaie = NULL;
-
+	bool has_rsnie = false;
+	bool has_wpaie = false;
 	lockdep_assert_held(&ar->conf_mutex);
 
 	if (WARN_ON(ath10k_mac_vif_chan(vif, &def)))
@@ -2183,29 +2185,34 @@ static void ath10k_peer_assoc_h_crypto(struct ath10k *ar,
 
 	bss = cfg80211_get_bss(ar->hw->wiphy, def.chan, info->bssid, NULL, 0,
 			       IEEE80211_BSS_TYPE_ANY, IEEE80211_PRIVACY_ANY);
-	if (bss) {
+
+	if (vif->type == NL80211_IFTYPE_STATION) {
+		has_rsnie = arvif->rsnie_present;
+		has_wpaie = arvif->wpaie_present;
+	} else if (bss) {
 		const struct cfg80211_bss_ies *ies;
 
 		rcu_read_lock();
 		rsnie = ieee80211_bss_get_ie(bss, WLAN_EID_RSN);
-
+		has_rsnie = rsnie != NULL;
 		ies = rcu_dereference(bss->ies);
 
 		wpaie = cfg80211_find_vendor_ie(WLAN_OUI_MICROSOFT,
 						WLAN_OUI_TYPE_MICROSOFT_WPA,
 						ies->data,
 						ies->len);
+		has_wpaie = wpaie != NULL;
 		rcu_read_unlock();
 		cfg80211_put_bss(ar->hw->wiphy, bss);
 	}
 
 	/* FIXME: base on RSN IE/WPA IE is a correct idea? */
-	if (rsnie || wpaie) {
+	if (has_rsnie || has_wpaie) {
 		ath10k_dbg(ar, ATH10K_DBG_WMI, "%s: rsn ie found\n", __func__);
 		arg->peer_flags |= ar->wmi.peer_flags->need_ptk_4_way;
 	}
 
-	if (wpaie) {
+	if (has_wpaie) {
 		ath10k_dbg(ar, ATH10K_DBG_WMI, "%s: wpa ie found\n", __func__);
 		arg->peer_flags |= ar->wmi.peer_flags->need_gtk_2_way;
 	}
@@ -3722,10 +3729,34 @@ ath10k_mac_tx_h_get_txpath(struct ath10k *ar,
 static int ath10k_mac_tx_submit(struct ath10k *ar,
 				enum ath10k_hw_txrx_mode txmode,
 				enum ath10k_mac_tx_path txpath,
-				struct sk_buff *skb)
+				struct sk_buff *skb,
+				struct ieee80211_vif *vif)
 {
 	struct ath10k_htt *htt = &ar->htt;
 	int ret = -EINVAL;
+	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+	struct ath10k_vif *arvif = (void *)vif->drv_priv;
+	struct ieee80211_mgmt mgmt;
+	u8 *ies;
+
+	if (ieee80211_is_assoc_req(hdr->frame_control)) {
+		ies = skb->data + ieee80211_get_hdrlen_from_skb(skb);
+		ies += sizeof(mgmt.u.assoc_req);
+		arvif->rsnie_present = false;
+		arvif->wpaie_present = false;
+
+		if (cfg80211_find_ie(WLAN_EID_RSN, ies, (skb->data + skb->len - ies)))
+			arvif->rsnie_present = true;
+
+		if (cfg80211_find_vendor_ie(WLAN_OUI_MICROSOFT,
+					    WLAN_OUI_TYPE_MICROSOFT_WPA,
+					    ies, (skb->data + skb->len - ies)))
+			arvif->wpaie_present = true;
+
+		ath10k_dbg(ar, ATH10K_DBG_MAC, "assoc request rsnie %s wpaie %s\n",
+			   arvif->rsnie_present ? "present" : "not present",
+			   arvif->wpaie_present ? "present" : "not present");
+	}
 
 	switch (txpath) {
 	case ATH10K_MAC_TX_HTT:
@@ -3798,7 +3829,7 @@ static int ath10k_mac_tx(struct ath10k *ar,
 		}
 	}
 
-	ret = ath10k_mac_tx_submit(ar, txmode, txpath, skb);
+	ret = ath10k_mac_tx_submit(ar, txmode, txpath, skb, vif);
 	if (ret) {
 		ath10k_warn(ar, "failed to submit frame: %d\n", ret);
 		return ret;

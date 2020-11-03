@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4938c4_47fda4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-11-03T09:51:13Z",
+      "side": 1,
+      "message": "No more \"Failed to get BT_SNDMTU\" were seen.\n\nWBS/NBS tests passed on hatch with kernel 4.19.\n",
+      "revId": "bb962b9f52a504f43772e7cd7326289a45820c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

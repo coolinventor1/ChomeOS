@@ -16,6 +16,24 @@
       "message": "Here\u0027s an updated stack, based on looking at the authorship of those cpufreq patches that landed together. \n\nI have no idea how important these fixes are, or if they need to get into 87. Edward, do you have any idea?",
       "revId": "e0a29edc64db82cd1cc05a0b50cc1d034fdf56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aab75b3_8813b0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-11-03T16:20:37Z",
+      "side": 1,
+      "message": "Hey Evan, I don\u0027t think we are running in passive mode. I checked a few items on a delbin which map to this documentation section https://www.kernel.org/doc/html/v5.4/admin-guide/pm/intel_pstate.html#hwp-powersave .\nlocalhost ~ # cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor\npowersave\n\u003csnip\u003e\nlocalhost ~ # dmesg | grep -i pstate\n[    0.535499] intel_pstate: Intel P-state driver initializing\n[    0.535798] intel_pstate: HWP enabled\n\nAt a higher level, for cherry-picking back to 87 I\u0027d prefer to be able to succinctly point at a bug fix, or an improvement in a usecase/benchmark important to Chrome OS.",
+      "parentUuid": "f39a7787_6d58f994",
+      "revId": "e0a29edc64db82cd1cc05a0b50cc1d034fdf56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

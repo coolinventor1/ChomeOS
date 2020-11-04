@@ -16,6 +16,24 @@
       "message": "Sukumar, Abhishek,\n\nShould we cherry pick the other kernel versions to 87 as well?",
       "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88135edc_50298b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-11-04T21:02:13Z",
+      "side": 1,
+      "message": "Is there an urgent need for this on M-87 specifically? btintel_set_event_mask seems to enable Intel Bootup event, Fatal Exception Event and System Exception event, which gets logged to btmon but it doesn\u0027t get printed to dmesg (that was a CHROMIUM patch only on 4.4 as far as I know).\n\nI would prefer just waiting for M88",
+      "parentUuid": "1c7eac46_ca297997",
+      "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

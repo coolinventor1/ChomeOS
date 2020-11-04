@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90dc49d_adba6b12",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2020-11-04T04:03:56Z",
+      "side": 1,
+      "message": "Should be 0xe4 according to MT8192 datasheet.",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "35d8a25cb650554702e5c4a20bf6c75d66c47264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

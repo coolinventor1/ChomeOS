@@ -52,6 +52,24 @@
       "parentUuid": "88135edc_50298b67",
       "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651b2366_2ba9f322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2020-11-04T21:20:37Z",
+      "side": 1,
+      "message": "Following issue observed frequently in coldboot \u0026 warmboot cycle using R87:\nERR kernel: [ 37.392096] Bluetooth: btintel_hw_error() hci0: Hardware error 0x0c\nHence BT initialization failed.\n\nAnd Bluetooth team suggest to pick this patch in R87.",
+      "parentUuid": "0363c50a_2f79983f",
+      "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

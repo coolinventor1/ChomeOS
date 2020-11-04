@@ -70,6 +70,24 @@
       "parentUuid": "0363c50a_2f79983f",
       "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb138cf5_735fe4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-11-04T21:23:33Z",
+      "side": 1,
+      "message": "Could you please link this bug specifically? I\u0027m not aware of this problem on R87.",
+      "parentUuid": "651b2366_2ba9f322",
+      "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

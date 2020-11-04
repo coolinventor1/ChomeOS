@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5faa6398_ce6b9ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-11-04T20:42:41Z",
+      "side": 1,
+      "message": "Sorry Alex, looks like I don\u0027t have CQ+1 or CQ+2 rights to a release branch. I\u0027ve verified locally but will need help submitting. Thanks.",
+      "revId": "4397f0adb11be98d1437798d21c9a4554cc5c240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

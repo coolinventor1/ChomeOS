@@ -34,6 +34,24 @@
       "parentUuid": "1c7eac46_ca297997",
       "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0363c50a_2f79983f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-11-04T21:04:20Z",
+      "side": 1,
+      "message": "Delbin is FSI on 87. Do you think we don\u0027t need this for Delbin?\n\nif we do - having this for one device family (two actually as Dedede is also 87) will be confusing to users. what do you think?",
+      "parentUuid": "88135edc_50298b67",
+      "revId": "354baaaddb83013efd33742c0f63b2913068e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

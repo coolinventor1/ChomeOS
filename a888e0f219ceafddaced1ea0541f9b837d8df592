@@ -16,6 +16,29 @@
       "message": "kinaba@, lepton@: Please take a look. Thank you.",
       "revId": "a888e0f219ceafddaced1ea0541f9b837d8df592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa01cb3b_7b298a61",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-11-04T17:51:57Z",
+      "side": 1,
+      "message": "We don\u0027t need this since YAMA should be disabled by default.\nYou can always use \"make savedefconfig\" to clean up the config file",
+      "range": {
+        "startLine": 558,
+        "startChar": 30,
+        "endLine": 558,
+        "endChar": 33
+      },
+      "revId": "a888e0f219ceafddaced1ea0541f9b837d8df592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

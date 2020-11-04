@@ -110,6 +110,30 @@
       },
       "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cdbf3d_af7b9dbc",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-04T18:16:08Z",
+      "side": 1,
+      "message": "We\u0027d need to share our design with upstream and get an approval before sending this patch.",
+      "parentUuid": "a061e300_f7f4e3f9",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 11
+      },
+      "revId": "2d5f385675b9752a50ff9274cb2f1e71da94d7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

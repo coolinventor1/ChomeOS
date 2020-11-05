@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8b3bcd_4ef94980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-11-05T04:17:12Z",
+      "side": 1,
+      "message": "Let\u0027s wait a couple of days to give upstream a chance to look at it. ",
+      "revId": "d08ef367404dd4a470c47280e9275d0f5c77c2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

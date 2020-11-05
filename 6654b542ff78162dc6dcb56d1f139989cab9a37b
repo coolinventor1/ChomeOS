@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b16853_d301f674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-11-05T21:34:06Z",
+      "side": 1,
+      "message": "This should not have been done in kernel, but it is form upstream, so whatever...",
+      "revId": "6654b542ff78162dc6dcb56d1f139989cab9a37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b095720c_3b43d9c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-05T16:28:47Z",
+      "side": 1,
+      "message": "update commit text",
+      "revId": "de6e6beed5ca0b4f1237676779ed0a90db48ac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4076b2_43eb8bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-05T16:28:47Z",
+      "side": 1,
+      "message": "Looks good to me. with nminot",
+      "revId": "de6e6beed5ca0b4f1237676779ed0a90db48ac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825b529c_f305d47a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-05T16:28:47Z",
+      "side": 1,
+      "message": "use warning instead of info.",
+      "range": {
+        "startLine": 547,
+        "startChar": 1,
+        "endLine": 547,
+        "endChar": 12
+      },
+      "revId": "de6e6beed5ca0b4f1237676779ed0a90db48ac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003b42f7_62a4722e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-05T16:28:47Z",
+      "side": 1,
+      "message": "nit : space bw two varaibles.",
+      "range": {
+        "startLine": 738,
+        "startChar": 21,
+        "endLine": 738,
+        "endChar": 33
+      },
+      "revId": "de6e6beed5ca0b4f1237676779ed0a90db48ac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

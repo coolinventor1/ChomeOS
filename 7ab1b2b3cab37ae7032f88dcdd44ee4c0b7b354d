@@ -16,6 +16,23 @@
       "message": "Pick CL:2492001 (HACK: clkchk: add clkchk support for MT8192)",
       "revId": "7ab1b2b3cab37ae7032f88dcdd44ee4c0b7b354d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e50ae5a_1c01d235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 230
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-11-05T08:17:42Z",
+      "side": 1,
+      "message": "Hi CK,\n\nCan you update Asurada codec ToT at crrev.com/c/2282451? I have added a few important kernel changes.",
+      "revId": "7ab1b2b3cab37ae7032f88dcdd44ee4c0b7b354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -39,6 +39,30 @@
       },
       "revId": "a888e0f219ceafddaced1ea0541f9b837d8df592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be92c00_8e4cf3cc",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1195459
+      },
+      "writtenOn": "2020-11-05T02:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa01cb3b_7b298a61",
+      "range": {
+        "startLine": 558,
+        "startChar": 30,
+        "endLine": 558,
+        "endChar": 33
+      },
+      "revId": "a888e0f219ceafddaced1ea0541f9b837d8df592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

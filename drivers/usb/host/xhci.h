@@ -1873,7 +1873,11 @@ struct xhci_hcd {
 #define XHCI_DEFAULT_PM_RUNTIME_ALLOW	BIT_ULL(33)
 #define XHCI_RESET_PLL_ON_DISCONNECT	BIT_ULL(34)
 #define XHCI_SNPS_BROKEN_SUSPEND    BIT_ULL(35)
+<<<<<<< HEAD   (15f14a CHROMIUM: config: enable CONFIG_SC_CAMCC_7180 on Qualcomm de)
 #define XHCI_SKIP_PHY_INIT	BIT_ULL(37)
+=======
+#define XHCI_DISABLE_SPARSE	BIT_ULL(38)
+>>>>>>> BRANCH (6e97ed Linux 5.4.75)
 
 	unsigned int		num_active_eps;
 	unsigned int		limit_active_eps;

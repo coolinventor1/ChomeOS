@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf1aed1_95ce5b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-11-05T20:12:18Z",
+      "side": 1,
+      "message": "drinkcat@ for conflict resolution in mtk_jpeg_core.c (upstream patch 5095a6413a0 already applied, plus additional patches).\n",
+      "revId": "74105d2bb65a380a0c39c5ed3bc249815d856a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

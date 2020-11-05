@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81f11e2_be578be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-11-05T03:45:33Z",
+      "side": 1,
+      "message": "I\u0027ve verified on my elm device that this change fixes the rotation issues in http://b/170426372",
+      "revId": "e2fabe55accd6c6dd484293f846babb8c159203f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

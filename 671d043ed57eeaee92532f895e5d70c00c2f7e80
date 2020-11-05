@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008580dc_94857c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-11-05T20:04:59Z",
+      "side": 1,
+      "message": "dbehr@, marcheu@ for context conflicts in amdgpu_gem.c (patches in chromeos-4.14 which are not in v4.14.y). Conflict resolution: Pick both sets of changes, ie match upstream code.\n",
+      "revId": "671d043ed57eeaee92532f895e5d70c00c2f7e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

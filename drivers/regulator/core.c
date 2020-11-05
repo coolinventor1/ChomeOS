@@ -5728,7 +5728,7 @@ static int regulator_late_cleanup(struct device *dev, void *data)
 	else
 		enabled = 1;
 
-	if (!enabled)
+	if (enabled <= 0)
 		goto unlock;
 
 	if (have_full_constraints()) {

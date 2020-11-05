@@ -16,6 +16,23 @@
       "message": "Should this be ported to other kernel versions too?",
       "revId": "5b1397f662397d87f2cd5e73de03b087c84ea887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58996c72_8bb826f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-05T12:18:54Z",
+      "side": 1,
+      "message": "OK. Actually, this was easy to use on my 64-bit setup (where both kernel and user-space are 64-bits). But cros is 32-bit, while we want perf to be built for ARCH\u003darm64. This is a bit tricky. Probably we need to abandon this change and rework the upstream patch.",
+      "revId": "5b1397f662397d87f2cd5e73de03b087c84ea887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

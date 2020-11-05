@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baa47da_f50fe42c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 229
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-05T02:01:16Z",
+      "side": 1,
+      "message": "Pick CL:2519344 (UPSTREAM: soc: mediatek: cmdq: add address shift in jump)",
+      "revId": "e6fe404f05a3a09d8342e2281b8470600185b653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

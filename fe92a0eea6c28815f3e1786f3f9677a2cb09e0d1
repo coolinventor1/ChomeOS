@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2013640_d478d53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-11-05T20:31:11Z",
+      "side": 1,
+      "message": "I verified with simple boot and browse checks on a delbin. ILK didn\u0027t initially ring a bell. 2010 era graphics hardware :) https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units.",
+      "revId": "fe92a0eea6c28815f3e1786f3f9677a2cb09e0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

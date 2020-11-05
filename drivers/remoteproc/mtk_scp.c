@@ -21,7 +21,7 @@
 #include "remoteproc_internal.h"
 
 #define MAX_CODE_SIZE 0x500000
-#define SCP_FW_END 0x7C000
+#define SCP_FW_END 0x100000
 
 /**
  * scp_get() - get a reference to SCP.
@@ -644,6 +644,7 @@ static int scp_probe(struct platform_device *pdev)
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
+	scp->rproc->auto_boot = false;
 	scp->dev = dev;
 	scp->data = of_device_get_match_data(dev);
 	platform_set_drvdata(pdev, scp);

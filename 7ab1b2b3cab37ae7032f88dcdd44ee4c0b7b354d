@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fb0452_9806e680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 230
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-05T07:11:35Z",
+      "side": 1,
+      "message": "Pick CL:2492001 (HACK: clkchk: add clkchk support for MT8192)",
+      "revId": "7ab1b2b3cab37ae7032f88dcdd44ee4c0b7b354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

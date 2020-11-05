@@ -33,6 +33,24 @@
       "message": "OK. Actually, this was easy to use on my 64-bit setup (where both kernel and user-space are 64-bits). But cros is 32-bit, while we want perf to be built for ARCH\u003darm64. This is a bit tricky. Probably we need to abandon this change and rework the upstream patch.",
       "revId": "5b1397f662397d87f2cd5e73de03b087c84ea887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff051434_6d65ace7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-05T12:25:39Z",
+      "side": 1,
+      "message": "I think that we use src/third_party/chromiumos-overlay/dev-util/perf to build perf for our images. So maybe we should not patch the kernel, but patch the dev-util/perf instead.\n\nAnother problem is - the events in question are for ARCH\u003darm64. perf normally expects to be built with the same ARCH\u003dfoo as the kernel it will be used with. But dev-util passes in ARCH\u003darm, while the kernel is ARCH\u003darm64. Since kvm-stat is implemented for arm64 only (that was a reasonable expectation on my side, I think) we end up not getting get the kvm-stat functionality in question in dev-util/perf.\n\nI guess I need to re-think and re-implement the perf patch in question. I can post a WIP CL for dev-util/perf, so that you can take a look. A very quick-and-dirty WIP CL.",
+      "parentUuid": "3f90af2c_9d759f6b",
+      "revId": "5b1397f662397d87f2cd5e73de03b087c84ea887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -8,6 +8,7 @@
 
 #include "fuse_i.h"
 
+#include <linux/fuse.h>
 #include <linux/pagemap.h>
 #include <linux/file.h>
 #include <linux/sched.h>
@@ -719,6 +720,27 @@ static int fuse_mkdir(struct inode *dir, struct dentry *entry, umode_t mode)
 	args.in_args[1].value = entry->d_name.name;
 
 	return create_new_entry(fc, &args, dir, entry, S_IFDIR,
+				fc->init_security);
+}
+
+static int fuse_tmpfile(struct inode *dir, struct dentry *entry, umode_t mode)
+{
+	struct fuse_tmpfile_in inarg;
+	struct fuse_conn *fc = get_fuse_conn(dir);
+	FUSE_ARGS(args);
+
+	if (!fc->dont_mask)
+		mode &= ~current_umask();
+
+	memset(&inarg, 0, sizeof(inarg));
+	inarg.mode = mode;
+	inarg.umask = current_umask();
+	args.opcode = FUSE_TMPFILE;
+	args.in_numargs = 1;
+	args.in_args[0].size = sizeof(inarg);
+	args.in_args[0].value = &inarg;
+
+	return create_new_entry(fc, &args, dir, entry, S_IFREG,
 				fc->init_security);
 }
 
@@ -1762,6 +1784,7 @@ static const struct inode_operations fuse_dir_inode_operations = {
 	.listxattr	= fuse_listxattr,
 	.get_acl	= fuse_get_acl,
 	.set_acl	= fuse_set_acl,
+	.tmpfile	= fuse_tmpfile,
 };
 
 static const struct file_operations fuse_dir_operations = {

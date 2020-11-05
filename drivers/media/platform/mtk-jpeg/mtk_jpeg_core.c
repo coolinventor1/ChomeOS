@@ -661,7 +661,11 @@ static int mtk_jpeg_queue_setup(struct vb2_queue *q,
 
 	if (*num_planes) {
 		for (i = 0; i < *num_planes; i++)
+<<<<<<< HEAD   (e1a9f9 Merge "CHROMIUM: Merge 'v4.19.154' into chromeos-4.19" into )
 			if (sizes[i] < q_data->pix_mp.plane_fmt[i].sizeimage)
+=======
+			if (sizes[i] < q_data->sizeimage[i])
+>>>>>>> BRANCH (b94de4 Linux 4.19.155)
 				return -EINVAL;
 		return 0;
 	}

@@ -280,6 +280,24 @@
       "parentUuid": "2d8ef07a_f6eac21b",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b345d6_413f8d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-11-05T18:37:46Z",
+      "side": 1,
+      "message": "please upload a new CL if you can not upload on top of the CL.",
+      "parentUuid": "f9fc1042_f6280605",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

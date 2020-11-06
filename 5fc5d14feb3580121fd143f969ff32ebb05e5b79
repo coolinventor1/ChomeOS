@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b927777_00ea8164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 233
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-06T03:57:47Z",
+      "side": 1,
+      "message": "Update CL:2417796 (WIP: mailbox: mediatek: add controy_by_sw private data), CL:2428501 (WIP: mailbox: cmdq: add mt8192 support)",
+      "revId": "5fc5d14feb3580121fd143f969ff32ebb05e5b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

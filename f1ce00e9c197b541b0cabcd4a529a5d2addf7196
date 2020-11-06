@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d757b8_fa56e886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 95
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-06T03:21:38Z",
+      "side": 1,
+      "message": "And pinging on this too, there\u0027s one new comment.",
+      "revId": "f1ce00e9c197b541b0cabcd4a529a5d2addf7196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

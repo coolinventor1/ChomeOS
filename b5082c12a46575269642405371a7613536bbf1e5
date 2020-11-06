@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dccc9f_7ec16284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-11-06T22:56:48Z",
+      "side": 1,
+      "message": "Please use the same Change-ID when applying fix to different kernels (even if CLs differ a little): this way looking at Gerrit one can see right away where the change went.\n\nSo pick one out of the 4 you have, and re-upload (you\u0027ll have to abandon 3 cls as gerrit can\u0027t update changed id of a CL).",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8de3abc6_481bbd4b",
@@ -14,6 +31,23 @@
       "writtenOn": "2020-11-06T22:21:21Z",
       "side": 1,
       "message": "Same comments as on https://crrev.com/c/2523563 (patchset 2).",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a35eae2_7df09ceb",
+        "filename": "drivers/hid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-11-06T22:56:48Z",
+      "side": 1,
+      "message": "I thought you were extending hid_quirk_lookup to differentiate between H640P and Kamvas devices that have the same VID/PID?",
       "revId": "b5082c12a46575269642405371a7613536bbf1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

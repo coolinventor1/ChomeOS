@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c726902b_4c11cfc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-11-06T03:42:51Z",
+      "side": 1,
+      "message": "We don\u0027t need to mention Asurada here, this is for all MT8182 devices.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "5a6e808dd18eec4354956ff7e5a9092c915570fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d770b7_96a59a6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-11-06T03:42:51Z",
+      "side": 1,
+      "message": "This is a copy/paste of the commit title and does not add any information.",
+      "revId": "5a6e808dd18eec4354956ff7e5a9092c915570fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

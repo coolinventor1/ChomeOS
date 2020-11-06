@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59a69e5_22c8b241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 231
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-06T01:33:33Z",
+      "side": 1,
+      "message": "Pick CL:2519145 (WIP: soc: mediatek: cmdq: add address shift in jump), CL:2516331 (Revert \"UPSTREAM: mailbox: mediatek: remove implementation related to atomic_exec\"), CL:2516332 (Revert \"UPSTREAM: drm/mediatek: Make sure previous message done or be aborted before send\")",
+      "revId": "c04363b7e0e9c76204b07911284554b96c1b1e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

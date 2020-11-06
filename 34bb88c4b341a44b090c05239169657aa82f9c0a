@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8565e529_8a6302e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-06T00:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524a783a_f0411a0f",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "34bb88c4b341a44b090c05239169657aa82f9c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438b2ae6_cdd21e35",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-06T00:42:24Z",
       "side": 1,
       "message": "Move this one line above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "34bb88c4b341a44b090c05239169657aa82f9c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07381261_faafdd6b",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-06T00:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438b2ae6_cdd21e35",
       "range": {
         "startLine": 66,
         "startChar": 1,

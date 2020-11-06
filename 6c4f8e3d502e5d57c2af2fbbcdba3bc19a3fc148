@@ -16,6 +16,23 @@
       "message": "Pick CL:2286184 (DO-NOT-SUBMIT: Snapshot of Asurada codec ToT)",
       "revId": "6c4f8e3d502e5d57c2af2fbbcdba3bc19a3fc148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117ed7eb_669ee353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 235
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-06T08:01:02Z",
+      "side": 1,
+      "message": "Pick CL:2505858 (TEST-ONLY: pinctrl: add pinctrl debug command)",
+      "revId": "6c4f8e3d502e5d57c2af2fbbcdba3bc19a3fc148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

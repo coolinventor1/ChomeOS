@@ -33,6 +33,24 @@
       "message": "Is the ruc_read_lock() here necessary?",
       "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78af4f2a_a59ff22c",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-11-06T06:28:28Z",
+      "side": 1,
+      "message": "Yes, We need rcu_read_lock here as we are directly accessing the sta related info while dumping the stats.",
+      "parentUuid": "b9a5e33f_ea31f3c7",
+      "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

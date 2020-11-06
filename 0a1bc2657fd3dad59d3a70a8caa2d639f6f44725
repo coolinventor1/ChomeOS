@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6a21ef_89d3d49c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 234
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-06T05:20:54Z",
+      "side": 1,
+      "message": "Update CL:2449616 (UPSTREAM: mailbox: cmdq: variablize address shift in platform), CL:2519344 (UPSTREAM: soc: mediatek: cmdq: add address shift in jump)",
+      "revId": "0a1bc2657fd3dad59d3a70a8caa2d639f6f44725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad77e58a_b0c399fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 232
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-06T03:27:56Z",
+      "side": 1,
+      "message": "Move CL:2513060 (FROMGIT: mmc: mediatek: Add subsys clock control for MT8192 msdc) to bottom of ToT.",
+      "revId": "53a4cd6b9e5c9d55281de4e5f588f0de2dd92d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

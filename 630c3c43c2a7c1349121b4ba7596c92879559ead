@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa88a96_a0f7365e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Ah, __ indicating a lock is held does make sense here, at least in the instances I\u0027ve noticed. Thanks!",
+      "parentUuid": "a1d9f5ae_cf4592ef",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c94a0a86_f25835e5",
@@ -49,6 +67,24 @@
       "writtenOn": "2020-11-05T22:54:04Z",
       "side": 1,
       "message": "Should we hci_dev_test_flag(hdev, HCI_LE_ADV)?",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f95aaa7_8f3667ab",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Good suggestion. Since the flag is cleared when the \u0027disable\u0027 was called, we can check if there are registered advertisements, which will do what we want.",
+      "parentUuid": "c94a0a86_f25835e5",
       "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48590ff7_3c24fecd",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Good suggestion. HCI_LE_ADV is cleared by the \u0027disable\u0027 request when the connection process is started, but we can check if we have registered advertisements to make this decision to resume them.\n\nAlso, I instead expanded the comment when advertising is disabled to clarify that clients\u0027 advertisements will be resumed after the connection attempt is complete. I think this is more clear to the reader.",
+      "parentUuid": "a65d629d_05ed871b",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08b7cda_4c893eb9",
@@ -83,6 +137,24 @@
       "writtenOn": "2020-11-05T22:54:04Z",
       "side": 1,
       "message": "Are you holding dev lock here? I noticed this function has a comment stating it must hold the dev lock.",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfa7203_9b4046a2",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Yes, hci_connect_le is only called with the lock held, either in l2cap_core or process_adv_report.",
+      "parentUuid": "b08b7cda_4c893eb9",
       "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131c4fd0_efedbeff",
+        "filename": "net/bluetooth/hci_request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90642d82_93fc1fd1",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2596b8d4_0e8e0c6a",
@@ -117,6 +207,24 @@
       "writtenOn": "2020-11-05T22:54:04Z",
       "side": 1,
       "message": "May want to rename `hci_req_resume_adv_instances(...)`.",
+      "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bf7ea1_4ba245c5",
+        "filename": "net/bluetooth/hci_request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-06T00:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2596b8d4_0e8e0c6a",
       "revId": "630c3c43c2a7c1349121b4ba7596c92879559ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

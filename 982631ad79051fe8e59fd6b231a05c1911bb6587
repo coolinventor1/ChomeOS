@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed134777_901fac7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-11-06T18:31:58Z",
+      "side": 1,
+      "message": "LGTM\n\nReviewed-by: Abhishek Pandit-Subedi \u003cabhishekpandit@chromium.org\u003e",
+      "revId": "982631ad79051fe8e59fd6b231a05c1911bb6587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

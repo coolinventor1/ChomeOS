@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cfaa68_6dacd515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-11-06T22:18:22Z",
+      "side": 1,
+      "message": "Same comments as on https://crrev.com/c/2522557 (patchset 2), plus one more.",
+      "revId": "ec77deae878dc149b152cb749290cdd26c6a5cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4488c949_fb93fe81",
+        "filename": "drivers/hid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-11-06T22:18:22Z",
+      "side": 1,
+      "message": "This line does make more sense here, but I\u0027d suggest not making the change in this CL to keep the diff clean and avoid the minor deviation from upstream.",
+      "revId": "ec77deae878dc149b152cb749290cdd26c6a5cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

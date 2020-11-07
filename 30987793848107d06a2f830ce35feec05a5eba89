@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ac2edf_6569cfe6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-07T00:09:20Z",
+      "side": 1,
+      "message": "Not right for downstream.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "30987793848107d06a2f830ce35feec05a5eba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

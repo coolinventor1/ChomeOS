@@ -1665,12 +1665,17 @@ static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port,
 static int mtk_pcie_suspend_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
 	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
+	struct pci_dev *pci_dev;
 	int err, val;
 
 	if (!soc->pm_support)
 		return 0;
+
+	pci_dev = pci_get_slot(host->bus, 0);
+	pci_save_state(pci_dev);
 
 	/* Trigger link to L2 state */
 	list_for_each_entry(port, &pcie->ports, list) {
@@ -1707,8 +1712,10 @@ power_off:
 static int mtk_pcie_resume_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
 	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
+	struct pci_dev *pci_dev;
 	int ret;
 
 	if (!soc->pm_support)
@@ -1741,6 +1748,9 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 			return ret;
 		}
 	}
+
+	pci_dev = pci_get_slot(host->bus, 0);
+	pci_restore_state(pci_dev);
 
 	return 0;
 }

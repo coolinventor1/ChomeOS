@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e21f93_75311bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-07T01:18:19Z",
+      "side": 1,
+      "message": "~12K is getting a bit large for a guaranteed-contiguous allocation, at least in the presence of prior allocations and fragmentation. Normally, you\u0027re only guaranteed about 1 or 2 pages (4-8K). Fortunately this is allocated once at startup, so there\u0027s a good change it doesn\u0027t fail, but usually you should have some fallback (e.g., degraded feature-set, or scatter/gather DMA) if you can\u0027t.",
+      "revId": "bd1431c04b1ea7e46b0e143db181d5a9615a6a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

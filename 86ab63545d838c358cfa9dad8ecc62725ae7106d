@@ -298,6 +298,41 @@
       "parentUuid": "f9fc1042_f6280605",
       "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902c3d1e_093a7cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345568
+      },
+      "writtenOn": "2020-11-09T10:58:48Z",
+      "side": 1,
+      "message": "Create another CL",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23038e1_5ee53658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345568
+      },
+      "writtenOn": "2020-11-09T10:58:48Z",
+      "side": 1,
+      "message": "I have asked Brandon to help me to create a new CL.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2378729",
+      "parentUuid": "f9fc1042_f6280605",
+      "revId": "86ab63545d838c358cfa9dad8ecc62725ae7106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

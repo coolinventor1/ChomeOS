@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770ec26a_4adaaf4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-11-09T10:48:45Z",
+      "side": 1,
+      "message": "You will need to pick this series as well FROMGIT\n\na0822e3eeaab3c8d99569bd4af1b5b0aab9b7ce3\n\n    Srinivas Kandagatla (8):\n      ASoC: q6dsp: q6afe: add support to Codec DMA ports\n      ASoC: q6dsp: q6routing: add support to Codec DMA ports\n      ASoC: q6dsp: q6afe: prepare afe_apr_send_pkt to take response opcode\n      ASoC: q6dsp: q6afe: add global q6afe waitqueue\n      ASoC: q6dsp: q6afe: add lpass hw voting support\n      ASoC: q6dsp: q6afe: update q6afe_set_param to support global clocks\n      ASoC: q6dsp: q6afe: add codec lpass clocks\n      ASoC: q6dsp: q6afe-dai: add support to Codec DMA port\n\nAnd also the fixup of this patch\n(query from git log sound/soc/qcom/sm8250.c)\nbbc4e1bb5fd6 ASoC: qcom: sm8250: update compatible with new bindings\n7c91d02068c3 ASoC: qcom: sm8250: Fix array out of bounds access\naa2e2785545a ASoC: qcom: sm8250: add sound card qrb5165-rb5 support\n",
+      "revId": "eb2f25eff120fbadbf43bff4412eb5d4e240d6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

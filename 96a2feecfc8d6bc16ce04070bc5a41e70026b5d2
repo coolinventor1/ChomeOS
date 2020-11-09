@@ -22,6 +22,30 @@
       },
       "revId": "96a2feecfc8d6bc16ce04070bc5a41e70026b5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1964c8f_ad506f1b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-09T23:24:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44cb6a1b_ca9b295f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "96a2feecfc8d6bc16ce04070bc5a41e70026b5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

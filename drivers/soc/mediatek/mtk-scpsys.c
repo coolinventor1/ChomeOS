@@ -353,6 +353,105 @@ static int scpsys_bus_protect_disable(struct scp_domain *scpd)
 	return ret;
 }
 
+#include <linux/clk-provider.h>
+
+const char *mfg_clk_names[] = {
+	"mfg_sel",
+	"mem_mfg_in_sel",
+	"axi_mfg_in_sel",
+};
+
+static void enable_mfg_clks(void)
+{
+	size_t i;
+
+	for (i = 0; i < ARRAY_SIZE(mfg_clk_names); i++) {
+		struct clk *clk = __clk_lookup(mfg_clk_names[i]);
+
+		if (!IS_ERR_OR_NULL(clk))
+			clk_prepare_enable(clk);
+	}
+}
+
+static void disable_mfg_clks(void)
+{
+	size_t i;
+
+	for (i = ARRAY_SIZE(mfg_clk_names); i > 0 ; i--) {
+		struct clk *clk = __clk_lookup(mfg_clk_names[i - 1]);
+
+		if (!IS_ERR_OR_NULL(clk))
+			clk_disable_unprepare(clk);
+	}
+}
+
+static void __iomem *addr_from_reg(unsigned long v)
+{
+	static phys_addr_t phys;
+	static void __iomem *virt;
+
+	if (virt != NULL && v > phys && v < phys + PAGE_SIZE)
+		return virt + v - phys;
+
+	if (virt != NULL)
+		iounmap(virt);
+
+	phys = v & ~(PAGE_SIZE - 1U);
+	virt = ioremap(phys, PAGE_SIZE);
+
+	return virt + v - phys;
+}
+
+static void dump_range(unsigned long reg, size_t len)
+{
+	void __iomem *addr = addr_from_reg(reg);
+	u32 pa;
+	size_t i;
+
+	/* prevent size over PAGE_SIZE */
+	pa = (u32)reg;
+	len = min(len, PAGE_SIZE - (pa - (pa & ~(PAGE_SIZE - 1U))));
+
+	/* 1st line of non-16-byte aligned address */
+
+	reg &= ~3U;			/* aligned to 4-byte */
+	pa = (u32)reg & ~0xf;		/* aligned to 16-byte */
+
+	pr_info("%s: 0x%08x +0x%x\n", __func__, reg, len);
+
+	if (pa < reg)
+		pr_cont("%08x:", pa);
+
+	for (i = 0; (pa + i) < reg; i += 4)
+		pr_cont(" ????????");
+
+	/* other lines */
+
+	for (i = 0; i < len; i += 4) {
+		pa = (u32)reg + i;
+
+		if ((pa & 0xf) == 0) {
+			if (i > 0)
+				pr_cont("\n");
+
+			pr_cont("%08x:", pa);
+		}
+
+		pr_cont(" %08x", readl(addr + i));
+	}
+
+	pr_cont("\n");
+}
+
+/*
+ * 0: disable dump
+ * 1: dump on power on/off and error
+ * 2: dump on error
+ */
+u32 mfg_test_flags = 2;
+
+struct scp_domain *scpd_mfg;
+
 static int scpsys_power_on(struct generic_pm_domain *genpd)
 {
 	struct scp_domain *scpd = container_of(genpd, struct scp_domain, genpd);
@@ -360,6 +459,9 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	void __iomem *ctl_addr = scp->base + scpd->data->ctl_offs;
 	u32 val;
 	int ret, tmp;
+
+	if (mfg_test_flags && strcmp(genpd->name, "mfg") == 0)
+		scpd_mfg = scpd;
 
 	ret = scpsys_regulator_enable(scpd);
 	if (ret < 0)
@@ -391,6 +493,15 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	val |= PWR_RST_B_BIT;
 	writel(val, ctl_addr);
 
+	if ((mfg_test_flags & BIT(0)) && scpd_mfg && strncmp(genpd->name, "mfg", 3) == 0) {
+		pr_info("%s():%d: %s\n", __func__, __LINE__, genpd->name);
+		enable_mfg_clks();
+		scpsys_bus_protect_disable(scpd_mfg);
+		dump_range(0x13fff000, 0xf0);
+		scpsys_bus_protect_enable(scpd_mfg);
+		disable_mfg_clks();
+	}
+
 	ret = scpsys_clk_enable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
 	if (ret < 0)
 		goto err_pwr_ack;
@@ -414,6 +525,15 @@ err_clk:
 
 	dev_err(scp->dev, "Failed to power on domain %s\n", genpd->name);
 
+	if (mfg_test_flags && scpd_mfg && strncmp(genpd->name, "mfg", 3) == 0) {
+		pr_info("%s():%d: %s\n", __func__, __LINE__, genpd->name);
+		enable_mfg_clks();
+		scpsys_bus_protect_disable(scpd_mfg);
+		dump_range(0x13fff000, 0xf0);
+		scpsys_bus_protect_enable(scpd_mfg);
+		disable_mfg_clks();
+	}
+
 	return ret;
 }
 
@@ -425,11 +545,23 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	u32 val;
 	int ret, tmp;
 
+	if (mfg_test_flags && strcmp(genpd->name, "mfg") == 0)
+		scpd_mfg = scpd;
+
 	ret = scpsys_bus_protect_enable(scpd);
 	if (ret < 0) {
 		dev_err(scp->dev, "scpsys_bus_protect_enable() failed for domain %s: %d\n",
 			genpd->name, ret);
 		goto out;
+	}
+
+	if ((mfg_test_flags & BIT(0)) && scpd_mfg && strncmp(genpd->name, "mfg", 3) == 0) {
+		pr_info("%s():%d: %s\n", __func__, __LINE__, genpd->name);
+		enable_mfg_clks();
+		scpsys_bus_protect_disable(scpd_mfg);
+		dump_range(0x13fff000, 0xf0);
+		scpsys_bus_protect_enable(scpd_mfg);
+		disable_mfg_clks();
 	}
 
 	ret = scpsys_sram_disable(scpd, ctl_addr);
@@ -475,6 +607,15 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 
 out:
 	dev_err(scp->dev, "Failed to power off domain %s\n", genpd->name);
+
+	if (mfg_test_flags && scpd_mfg && strncmp(genpd->name, "mfg", 3) == 0) {
+		pr_info("%s():%d: %s\n", __func__, __LINE__, genpd->name);
+		enable_mfg_clks();
+		scpsys_bus_protect_disable(scpd_mfg);
+		dump_range(0x13fff000, 0xf0);
+		scpsys_bus_protect_enable(scpd_mfg);
+		disable_mfg_clks();
+	}
 
 	return ret;
 }

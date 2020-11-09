@@ -80,7 +80,15 @@ struct msft_data {
 	__u8  evt_prefix_len;
 	__u8  *evt_prefix;
 	struct list_head handles;
+	__u16 pending_add_handle;
+
+	struct {
+		u8 ready:1;
+	} flags;
 };
+
+static int __msft_add_monitor_pattern(struct hci_dev *hdev,
+				      struct adv_monitor *monitor);
 
 bool msft_monitor_supported(struct hci_dev *hdev)
 {
@@ -132,6 +140,34 @@ failed:
 	return false;
 }
 
+/* This function requires the caller holds hdev->lock */
+static void reregister_monitor_on_restart(struct hci_dev *hdev, int handle)
+{
+	struct adv_monitor *monitor;
+	struct msft_data *msft = hdev->msft_data;
+	int err;
+
+	while (1) {
+		monitor = idr_get_next(&hdev->adv_monitors_idr, &handle);
+		if (!monitor) {
+			/* All monitors have been reregistered */
+			msft->flags.ready = true;
+			hci_update_background_scan(hdev);
+			return;
+		}
+
+		msft->pending_add_handle = (u16)handle;
+		err = __msft_add_monitor_pattern(hdev, monitor);
+
+		if (err)
+			hci_free_adv_monitor(hdev, monitor);
+		else
+			return;
+
+		handle++;
+	}
+}
+
 void msft_do_open(struct hci_dev *hdev)
 {
 	struct msft_data *msft;
@@ -152,12 +188,17 @@ void msft_do_open(struct hci_dev *hdev)
 
 	INIT_LIST_HEAD(&msft->handles);
 	hdev->msft_data = msft;
+	msft->flags.ready = false;
+
+	if (msft_monitor_supported(hdev))
+		reregister_monitor_on_restart(hdev, 0);
 }
 
 void msft_do_close(struct hci_dev *hdev)
 {
 	struct msft_data *msft = hdev->msft_data;
 	struct msft_monitor_advertisement_handle_data *handle_data, *tmp;
+	struct adv_monitor *monitor;
 
 	if (!msft)
 		return;
@@ -167,6 +208,12 @@ void msft_do_close(struct hci_dev *hdev)
 	hdev->msft_data = NULL;
 
 	list_for_each_entry_safe(handle_data, tmp, &msft->handles, list) {
+		monitor = idr_find(&hdev->adv_monitors_idr,
+				   handle_data->mgmt_handle);
+
+		if (monitor && monitor->active)
+			monitor->active = false;
+
 		list_del(&handle_data->list);
 		kfree(handle_data);
 	}
@@ -262,17 +309,24 @@ static void msft_le_monitor_advertisement_cb(struct hci_dev *hdev,
 	struct msft_monitor_advertisement_handle_data *handle_data;
 	struct msft_data *msft = hdev->msft_data;
 
-	rp = (struct msft_rp_le_monitor_advertisement *)skb->data;
-	if (skb->len < sizeof(*rp))
-		return;
-
 	hci_dev_lock(hdev);
 
-	cmd = find_pending_cmd(hdev, MGMT_OP_ADD_ADV_PATTERNS_MONITOR);
-	if (!cmd)
+	rp = (struct msft_rp_le_monitor_advertisement *)skb->data;
+	if (skb->len < sizeof(*rp))
 		goto done;
 
-	monitor = cmd->user_data;
+	if (msft->flags.ready) {
+		cmd = find_pending_cmd(hdev, MGMT_OP_ADD_ADV_PATTERNS_MONITOR);
+		if (!cmd)
+			goto done;
+
+		monitor = cmd->user_data;
+	} else {
+		monitor = idr_find(&hdev->adv_monitors_idr,
+				   msft->pending_add_handle);
+		if (!monitor)
+			goto done;
+	}
 
 	if (status) {
 		hci_free_adv_monitor(hdev, monitor);
@@ -286,9 +340,15 @@ static void msft_le_monitor_advertisement_cb(struct hci_dev *hdev,
 	list_add(&handle_data->list, &msft->handles);
 
 	monitor->active = true;
-	hci_update_background_scan(hdev);
+	if (msft->flags.ready)
+		hci_update_background_scan(hdev);
 
 done:
+	/* If in restart/reregister sequence, keep registering. */
+	if (!msft->flags.ready)
+		reregister_monitor_on_restart(hdev,
+					      msft->pending_add_handle + 1);
+
 	hci_dev_unlock(hdev);
 
 	if (cmd) {
@@ -388,7 +448,8 @@ static bool msft_monitor_pattern_supported(struct adv_monitor *monitor)
 }
 
 /* This function requires the caller holds hdev->lock */
-int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
+static int __msft_add_monitor_pattern(struct hci_dev *hdev,
+				      struct adv_monitor *monitor)
 {
 	struct msft_cp_le_monitor_advertisement *cp;
 	struct msft_le_monitor_advertisement_pattern_data *pattern_data;
@@ -399,12 +460,6 @@ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
 	ptrdiff_t offset = 0;
 	u8 pattern_count = 0;
 	int err = 0;
-
-	if (!hdev->msft_data)
-		return -EOPNOTSUPP;
-
-	if (!msft_monitor_pattern_supported(monitor))
-		return -EINVAL;
 
 	list_for_each_entry(entry, &monitor->patterns, list) {
 		pattern_count++;
@@ -445,14 +500,35 @@ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
 }
 
 /* This function requires the caller holds hdev->lock */
+int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
+{
+	struct msft_data *msft = hdev->msft_data;
+
+	if (!msft)
+		return -EOPNOTSUPP;
+
+	if (!msft->flags.ready)
+		return -EBUSY;
+
+	if (!msft_monitor_pattern_supported(monitor))
+		return -EINVAL;
+
+	return __msft_add_monitor_pattern(hdev, monitor);
+}
+
+/* This function requires the caller holds hdev->lock */
 int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
 {
 	struct msft_cp_le_cancel_monitor_advertisement cp;
 	struct msft_monitor_advertisement_handle_data *handle_data;
 	struct hci_request req;
+	struct msft_data *msft = hdev->msft_data;
 
-	if (!hdev->msft_data)
+	if (!msft)
 		return -EOPNOTSUPP;
+
+	if (!msft->flags.ready)
+		return -EBUSY;
 
 	handle_data = find_handle_data_mgmt(hdev, monitor->handle);
 

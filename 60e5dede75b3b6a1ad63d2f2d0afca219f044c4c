@@ -69,6 +69,24 @@
       "parentUuid": "f34d1bb9_973c3478",
       "revId": "60e5dede75b3b6a1ad63d2f2d0afca219f044c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48df11cb_455112d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 237
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-09T04:47:49Z",
+      "side": 1,
+      "message": "Spotted 2 more: https://crrev.com/c/2473957/18",
+      "parentUuid": "5942d218_77bb0872",
+      "revId": "60e5dede75b3b6a1ad63d2f2d0afca219f044c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

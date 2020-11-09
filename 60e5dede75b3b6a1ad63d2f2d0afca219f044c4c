@@ -16,6 +16,23 @@
       "message": "Pick Audio fromgit patches.",
       "revId": "60e5dede75b3b6a1ad63d2f2d0afca219f044c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176930e4_5b99eb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 237
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-09T03:30:30Z",
+      "side": 1,
+      "message": "CK: Just FYI, I\u0027m going to try to pick a few patches from the series (config change, maybe some dts), and move them to the bottom. I\u0027ll let you know (I don\u0027t expect conflicts so you can still push a new ToT if needed).",
+      "revId": "60e5dede75b3b6a1ad63d2f2d0afca219f044c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

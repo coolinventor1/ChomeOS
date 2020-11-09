@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c380a31c_de97219b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-11-09T17:08:05Z",
+      "side": 1,
+      "message": "I\u0027m not super happy about picking bits and pieces out like this, it tends to cause problems in the long run and should be a last resort. As such, could you please provide a bit more context in the commit message on the conflicts you encountered, and why you\u0027re going this route?",
+      "revId": "dcb3e4f0ffb8bab47895c51a8f02e86b34c0e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

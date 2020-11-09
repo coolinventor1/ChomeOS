@@ -22,6 +22,30 @@
       },
       "revId": "901db03708a21b9b6355a4f935f013ce33a4f8a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be61de8c_0d5105ce",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-09T23:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc29309_6a3653eb",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1652,
+        "endChar": 18
+      },
+      "revId": "901db03708a21b9b6355a4f935f013ce33a4f8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

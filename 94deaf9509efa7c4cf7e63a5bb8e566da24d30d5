@@ -16,6 +16,47 @@
       "message": "Hi Google, do you know why the error occurred?",
       "revId": "94deaf9509efa7c4cf7e63a5bb8e566da24d30d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ca16c4_6cd56415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-09T17:13:57Z",
+      "side": 1,
+      "message": "It sometimes just takes a few tries to get things through the Commit Queue.  Just gotta retry.",
+      "parentUuid": "5ad76eb6_5d7dac33",
+      "revId": "94deaf9509efa7c4cf7e63a5bb8e566da24d30d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8956aa47_79e711f6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-09T17:13:57Z",
+      "side": 1,
+      "message": "This bit of the device tree is already upstream.  Should we post a patch for this to match?  ...or at least file a bug?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 39
+      },
+      "revId": "94deaf9509efa7c4cf7e63a5bb8e566da24d30d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

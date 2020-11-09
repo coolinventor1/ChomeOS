@@ -2297,9 +2297,25 @@ static int gpio_set_config_with_argument(struct gpio_desc *desc,
 
 static int gpio_set_config(struct gpio_desc *desc, enum pin_config_param mode)
 {
+	return gpio_set_config_with_argument(desc, mode, 0);
+}
+
+static int gpio_set_bias(struct gpio_desc *desc)
+{
+	int bias = 0;
+	int ret = 0;
 	unsigned int arg;
 
-	switch (mode) {
+	if (test_bit(FLAG_BIAS_DISABLE, &desc->flags))
+		bias = PIN_CONFIG_BIAS_DISABLE;
+	else if (test_bit(FLAG_PULL_UP, &desc->flags))
+		bias = PIN_CONFIG_BIAS_PULL_UP;
+	else if (test_bit(FLAG_PULL_DOWN, &desc->flags))
+		bias = PIN_CONFIG_BIAS_PULL_DOWN;
+	else
+		return 0;
+
+	switch (bias) {
 	case PIN_CONFIG_BIAS_PULL_DOWN:
 	case PIN_CONFIG_BIAS_PULL_UP:
 		arg = 1;
@@ -2310,20 +2326,9 @@ static int gpio_set_config(struct gpio_desc *desc, enum pin_config_param mode)
 		break;
 	}
 
-	return gpio_set_config_with_argument(desc, mode, arg);
-}
-
-static int gpio_set_bias(struct gpio_desc *desc)
-{
-	int bias = 0;
-	int ret = 0;
-
-	if (test_bit(FLAG_BIAS_DISABLE, &desc->flags))
-		bias = PIN_CONFIG_BIAS_DISABLE;
-	else if (test_bit(FLAG_PULL_UP, &desc->flags))
-		bias = PIN_CONFIG_BIAS_PULL_UP;
-	else if (test_bit(FLAG_PULL_DOWN, &desc->flags))
-		bias = PIN_CONFIG_BIAS_PULL_DOWN;
+	ret = gpio_set_config_with_argument(desc, bias, arg);
+	if (ret != -ENOTSUPP)
+		return ret;
 
 	if (bias) {
 		ret = gpio_set_config(desc, bias);

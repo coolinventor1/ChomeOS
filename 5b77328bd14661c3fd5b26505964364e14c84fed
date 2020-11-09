@@ -34,6 +34,24 @@
       "parentUuid": "296fb185_8f820c31",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717d341f_b515f5bc",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-09T11:13:03Z",
+      "side": 0,
+      "message": "Actually you are correct, upon recheck I should not free anything here, since it has been freed inside msft.c\n\nTherefore the whole removal could be done in the previous patch.",
+      "parentUuid": "3dd9ab3f_d18afd27",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c85c749_e3604e96",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-09T11:13:03Z",
+      "side": 1,
+      "message": "In the latest patchset, I supply an output parameter \"pending_report\" to detect whether we should wait for controller\u0027s response or whether we can just return.",
+      "parentUuid": "c6e55522_f860c4aa",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07d36c0f_04db416a",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 4
@@ -273,6 +291,24 @@
         "endLine": 4231,
         "endChar": 3
       },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6190277_d6302bf6",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-09T11:13:03Z",
+      "side": 1,
+      "message": "In the latest CL, We will only return EOPNOTSUPP if we both have hdev-\u003emsft_data on one check but doesnt have hdev-\u003emsft_data on some other check right after it. In such a sense, this ought not happen unless something really wrong happened. \n\nI would not worry about freeing the monitor, as if this happened then we are doomed already.",
+      "parentUuid": "e469e54d_fd381553",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

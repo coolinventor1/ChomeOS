@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a1866a_e7ae6ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1405306
+      },
+      "writtenOn": "2020-11-09T19:38:35Z",
+      "side": 1,
+      "message": "Sounds good. I have some suggested edits from Harry for the commit message as well, so I\u0027ll get both changes implemented today.",
+      "parentUuid": "40dccc9f_7ec16284",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8de3abc6_481bbd4b",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-06T22:56:48Z",
       "side": 1,
       "message": "I thought you were extending hid_quirk_lookup to differentiate between H640P and Kamvas devices that have the same VID/PID?",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57e1c9d_d47384bf",
+        "filename": "drivers/hid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1405306
+      },
+      "writtenOn": "2020-11-09T19:38:35Z",
+      "side": 1,
+      "message": "I\u0027m concerned about our ability to do this, as the descriptors are also identical. The Kamvas 16 does report \"Tablet Monitor\" as its iProduct, but the Huion digitizers we\u0027ve looked at vary amongst each other, so I\u0027m not 100% confident in that solution, even though it\u0027s likely the best option.\n\nThe Kamvas 16 is the lowest cost option among the integrated monitors, but still runs $300, or ~10x the cost of the digitizers. Having a cursor appear when it is unwanted is annoying, but does not prevent anyone from using their device. I would propose we move forward with these changes for M88, and once I receive the Tigerlake (kernel v5.4) I\u0027ve requested, I can work to expand the driver to implement a more robust solution for all devices.",
+      "parentUuid": "9a35eae2_7df09ceb",
       "revId": "b5082c12a46575269642405371a7613536bbf1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

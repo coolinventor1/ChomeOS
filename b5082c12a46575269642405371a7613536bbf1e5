@@ -86,6 +86,24 @@
       "parentUuid": "9a35eae2_7df09ceb",
       "revId": "b5082c12a46575269642405371a7613536bbf1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b62777d_b83fd688",
+        "filename": "drivers/hid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-11-09T21:08:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a57e1c9d_d47384bf",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

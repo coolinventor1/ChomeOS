@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "2ad1ceb4_e91d2432",
         "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
@@ -20,8 +21,31 @@
         "endChar": 32
       },
       "revId": "587bc2427a442c0b1ff5ceb2aec0f421b357b088",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11e60de_1bef9705",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 3535,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-09T05:14:45Z",
+      "side": 1,
+      "message": "Sorry for my late reply.\nSince the size of BASE_MAX_NR_CLOCKS_REGULATORS is determined by this condition in mali_kbase_defs.h.\nAre you suggest that we don\u0027t need to check for the condition here?\n\nThanks",
+      "parentUuid": "2ad1ceb4_e91d2432",
+      "range": {
+        "startLine": 3534,
+        "startChar": 0,
+        "endLine": 3535,
+        "endChar": 32
+      },
+      "revId": "587bc2427a442c0b1ff5ceb2aec0f421b357b088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

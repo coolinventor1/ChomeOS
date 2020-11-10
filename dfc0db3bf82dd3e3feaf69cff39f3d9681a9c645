@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef15dc4_ce830cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-11-10T10:48:01Z",
+      "side": 1,
+      "message": "Hi Curtis, this patch has landed upstream, so can we land it?",
+      "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

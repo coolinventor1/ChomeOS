@@ -117,16 +117,16 @@ static void check_bus_idle(struct kbase_device *kbdev)
 	u32 val;
 
 	/* MFG_QCHANNEL_CON (0x13fb_f0b4) bit [1:0] = 0x1 */
-	writel(0x00000001, mfg->g_mfg_base + 0xb4);
+	writel(0x00000001, mfg->g_mfg_base + MFG_QCHANNEL_CON);
 
 	/* set register MFG_DEBUG_SEL (0x13fb_f170) bit [7:0] = 0x03 */
-	writel(0x00000003, mfg->g_mfg_base + 0x170);
+	writel(0x00000003, mfg->g_mfg_base + MFG_DEBUG_SEL);
 
 	/* polling register MFG_DEBUG_TOP (0x13fb_f178) bit 2 = 0x1 */
 	/* => 1 for bus idle, 0 for bus non-idle */
 	do {
-		val = readl(mfg->g_mfg_base + 0x178);
-	} while ((val & 0x4) != 0x4);
+		val = readl(mfg->g_mfg_base + MFG_DEBUG_TOP);
+	} while ((val & BUS_IDLE_BIT) != BUS_IDLE_BIT);
 }
 
 static void *get_mfg_base(const char *node_name)

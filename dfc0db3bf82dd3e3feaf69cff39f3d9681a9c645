@@ -33,6 +33,24 @@
       "message": "Looks OK to me.\nBut Hanlin Chen mentioned some problems during verification. ",
       "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2103454d_f44ad2a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1253080
+      },
+      "writtenOn": "2020-11-10T15:55:52Z",
+      "side": 1,
+      "message": "Thanks Radoslaw. I had an offline discussion with Tomasz earlier and it\u0027s suspected that the problem is due to my device with older firmware. I think Tomasz verified this on PVT today. Let\u0027s based on his verification instead.",
+      "parentUuid": "b549e833_14e9e44b",
+      "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

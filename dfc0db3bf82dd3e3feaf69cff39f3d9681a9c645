@@ -51,6 +51,41 @@
       "parentUuid": "b549e833_14e9e44b",
       "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad59b20_115afa88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-11-10T16:06:48Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "2103454d_f44ad2a7",
+      "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c239671_11b0473a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-11-10T16:06:48Z",
+      "side": 1,
+      "message": "You will need someone with +2 to review as I cannot do it.",
+      "revId": "dfc0db3bf82dd3e3feaf69cff39f3d9681a9c645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

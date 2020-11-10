@@ -122,6 +122,24 @@
       "parentUuid": "a57e1c9d_d47384bf",
       "revId": "b5082c12a46575269642405371a7613536bbf1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5dc166_4100c95f",
+        "filename": "drivers/hid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1405306
+      },
+      "writtenOn": "2020-11-10T00:59:43Z",
+      "side": 1,
+      "message": "I\u0027ve opened this ticket, assigned to myself, to follow up with a fix for Kamvas devices:\nhttps://buganizer.corp.google.com/issues/172869949",
+      "parentUuid": "4b62777d_b83fd688",
+      "revId": "b5082c12a46575269642405371a7613536bbf1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

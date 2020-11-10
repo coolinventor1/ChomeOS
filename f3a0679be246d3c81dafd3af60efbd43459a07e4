@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d52334_8d4da878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 241
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-10T07:48:10Z",
+      "side": 1,
+      "message": "Update CL:2184671 (FROMLIST: usb: xhci-mtk: add support runtime pm)",
+      "revId": "f3a0679be246d3c81dafd3af60efbd43459a07e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

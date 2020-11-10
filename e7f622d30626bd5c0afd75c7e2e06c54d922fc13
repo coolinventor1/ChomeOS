@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e4e3c2_18a5d91f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-10T20:57:01Z",
+      "side": 1,
+      "message": "Dunno what gerrit was smokin",
+      "revId": "e7f622d30626bd5c0afd75c7e2e06c54d922fc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

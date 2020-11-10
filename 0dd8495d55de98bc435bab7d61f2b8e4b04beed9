@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a475ec51_fb462387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-10T17:44:37Z",
+      "side": 1,
+      "message": "FROMLIST patches are supposed to actually be posted to a mailing list and should have a link to the mailing list post.  I don\u0027t think either of those things happened here?\n\nSee:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/factory-grunt-11164.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you\n\nThere\u0027s a tool to help you get the right format when picking it back:\n\nhttps://chromium.googlesource.com/chromiumos/platform/dev-util/+/master/contrib/fromupstream.py",
+      "revId": "0dd8495d55de98bc435bab7d61f2b8e4b04beed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

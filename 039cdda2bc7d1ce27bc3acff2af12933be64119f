@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fe0ec2_672d9589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-10T22:36:29Z",
+      "side": 1,
+      "message": "Hi all, PTAL again to land from upstream, thanks!",
+      "revId": "039cdda2bc7d1ce27bc3acff2af12933be64119f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

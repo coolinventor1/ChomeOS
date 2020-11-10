@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a845a8e_25258ebe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-10T21:39:50Z",
+      "side": 1,
+      "message": "b:170601392",
+      "revId": "ff396d1789e096315293eba67ec1f6abe13a4c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

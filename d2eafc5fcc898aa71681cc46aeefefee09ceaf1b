@@ -34,6 +34,23 @@
       "parentUuid": "e272f83c_68110182",
       "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caebab4_2b791576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T02:35:09Z",
+      "side": 1,
+      "message": "Didn\u0027t file anything for upstream. Assuming it will roll into upstream of this dts file.",
+      "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

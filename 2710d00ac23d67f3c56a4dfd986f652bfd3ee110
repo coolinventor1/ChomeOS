@@ -16,6 +16,24 @@
       "message": "Don\u0027t we still want the camera clk driver to at least disable the unused clocks?",
       "revId": "2710d00ac23d67f3c56a4dfd986f652bfd3ee110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c9edf7_c9c50182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-11T15:50:57Z",
+      "side": 1,
+      "message": "Hard to notice comments in gerrit with all the spam.  Filed b:173011482 to track this question.",
+      "parentUuid": "19211841_e50e3161",
+      "revId": "2710d00ac23d67f3c56a4dfd986f652bfd3ee110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

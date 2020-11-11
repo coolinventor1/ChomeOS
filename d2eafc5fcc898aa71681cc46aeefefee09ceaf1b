@@ -16,6 +16,24 @@
       "message": "Seems fine.  I\u0027m almost tempted to suggest that this could be in sc7180.dtsi (and posted upstream), but I guess this is OK too...",
       "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dbddd9_63889427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T02:31:39Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not sure how many other board files will use the SoC, but I figured the SoC file rule is to enable all the clk drivers and only disable the ones that we know we don\u0027t use in the board files.",
+      "parentUuid": "e272f83c_68110182",
+      "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

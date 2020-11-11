@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33141a6_1d452101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 243
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-11T03:21:11Z",
+      "side": 1,
+      "message": "Pick CL:2531435 (FROMGIT: mmc: mediatek: add HS400 enhanced strobe support) and drop CL:2474033 (WIP: mmc: mediatek: add HS400 enhanced strobe support)",
+      "revId": "d9c5f0c47298b8b60d2eadd1f49e780e90403874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

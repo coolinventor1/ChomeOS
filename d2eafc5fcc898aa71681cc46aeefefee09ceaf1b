@@ -51,6 +51,23 @@
       "message": "Didn\u0027t file anything for upstream. Assuming it will roll into upstream of this dts file.",
       "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47170029_aea0b567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T02:47:45Z",
+      "side": 1,
+      "message": "\u003e Applied patch to \u0027arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi\u0027 cleanly.\n\nIt worked, but then it didn\u0027t work?",
+      "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

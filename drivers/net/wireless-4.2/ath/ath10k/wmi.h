@@ -6632,6 +6632,10 @@ enum wmi_peer_sta_kickout_reason {
 	WMI_PEER_STA_KICKOUT_REASON_SA_QUERY_TIMEOUT,
 };
 
+struct wmi_pdev_ani_event {
+	__le32 ani_level;
+} __packed;
+
 /* WOW structures */
 enum wmi_wow_wakeup_event {
 	WOW_BMISS_EVENT = 0,

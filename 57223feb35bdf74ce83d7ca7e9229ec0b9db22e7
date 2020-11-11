@@ -16,6 +16,23 @@
       "message": "Hi all, PTAL again to land from upstream, thanks!",
       "revId": "57223feb35bdf74ce83d7ca7e9229ec0b9db22e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa4a1c0_d5635ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-11T21:33:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "57223feb35bdf74ce83d7ca7e9229ec0b9db22e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

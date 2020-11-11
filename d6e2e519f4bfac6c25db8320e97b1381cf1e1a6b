@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c2f166_fdf362f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272113
+      },
+      "writtenOn": "2020-11-11T08:44:05Z",
+      "side": 1,
+      "message": "This behavior is for pompom only, so we modify it in sc7180-trogdor-pompom.dtsi",
+      "revId": "d6e2e519f4bfac6c25db8320e97b1381cf1e1a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

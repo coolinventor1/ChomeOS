@@ -68,6 +68,24 @@
       "message": "\u003e Applied patch to \u0027arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi\u0027 cleanly.\n\nIt worked, but then it didn\u0027t work?",
       "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798a2654_d963039e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T03:00:58Z",
+      "side": 1,
+      "message": "Ah I see that the dts file became a dtsi file and the failure was for the first path not the trogdor.dtsi file.",
+      "parentUuid": "47170029_aea0b567",
+      "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

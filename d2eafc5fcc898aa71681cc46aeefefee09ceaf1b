@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e272f83c_68110182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-11T02:06:55Z",
+      "side": 1,
+      "message": "Seems fine.  I\u0027m almost tempted to suggest that this could be in sc7180.dtsi (and posted upstream), but I guess this is OK too...",
+      "revId": "d2eafc5fcc898aa71681cc46aeefefee09ceaf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

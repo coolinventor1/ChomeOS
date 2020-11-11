@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c524a0d_7e17a656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-11T23:29:25Z",
+      "side": 1,
+      "message": "I want to re-land this to reconcile with upstream (since the real fix is a hw fix), but not pick into M87 so as not to disturb older hw revs. ",
+      "revId": "9738918b09d0fb272af3b89f0e249a3eb8f62190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fe8562_dd99dcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405306
+      },
+      "writtenOn": "2020-11-11T17:16:29Z",
+      "side": 1,
+      "message": "I loaded v5.4 on samus, and while I couldn\u0027t get the computer to entirely boot, I was able to get to a command prompt and run evtest, and observed that the Huion device had, under Properties, INPUT_PROP_POINTER, after which the computer entirely froze.",
+      "revId": "553311556e2538b3b889c829a05ca7ef1d865f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

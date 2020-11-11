@@ -2824,6 +2824,7 @@ static int nvme_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		goto unmap;
 
 	quirks |= check_vendor_combination_bug(pdev);
+        quirks |= NVME_QUIRK_DISABLE_WRITE_ZEROES;
 
 	/*
 	 * Double check that our mempool alloc size will cover the biggest

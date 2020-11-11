@@ -60,6 +60,16 @@ ap_ts_pen_1v8: &i2c4 {
 
 &gpio_keys {
 	status = "okay";
+	pen-insert {
+		label = "Pen Insert";
+
+		/* Insert = high, eject = low */
+		gpios = <&tlmm 52 GPIO_ACTIVE_HIGH>;
+		linux,code = <SW_PEN_INSERTED>;
+		linux,input-type = <EV_SW>;
+		wakeup-event-action = <EV_ACT_DEASSERTED>;
+		wakeup-source;
+	};
 };
 
 &panel {

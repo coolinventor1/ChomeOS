@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88b56c0_7f23e8bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-11-11T05:17:28Z",
+      "side": 1,
+      "message": "Adding TRANSCODER_D and PIPE_D without the corresponding power well enumerators caused issues (it looks like it ends up using the wrong power domain for TRANSCODER_EDP), resulting in test failures on hatch. Backporting the relevant changes seems a bit messy so I\u0027m taking the easy way out of dropping this CL and its parent, and changing TRANSCODER_D to TRANSCODER_C in https://crrev.com/c/2454818.",
+      "revId": "6bd88c536312d30f52ba263c3df4c9089f22799d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

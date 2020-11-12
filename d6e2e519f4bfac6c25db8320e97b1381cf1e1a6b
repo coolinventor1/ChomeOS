@@ -16,6 +16,29 @@
       "message": "This behavior is for pompom only, so we modify it in sc7180-trogdor-pompom.dtsi",
       "revId": "d6e2e519f4bfac6c25db8320e97b1381cf1e1a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a72653_ebcc7cdd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-12T01:37:40Z",
+      "side": 1,
+      "message": "You should:\n* Send a patch upstream that adds a label to the \"pen-insert\" node in sc7180-trogdor.dtsi\n* Here, reference that label and override just the thing you need.  AKA:\n\n \u0026pen_insert {\n   gpios \u003d \u003c\u0026tlmm 52 GPIO_ACTIVE_LOW\u003e;\n };",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "d6e2e519f4bfac6c25db8320e97b1381cf1e1a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

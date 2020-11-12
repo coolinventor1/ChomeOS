@@ -558,11 +558,10 @@ static struct pci_ops mtk_pcie_ops_v2 = {
 static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
 {
 	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(data);
-	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 	phys_addr_t addr;
 
 	/* MT2712/MT7622 only support 32-bit MSI addresses */
-	addr = readl(port->base + irq_info->msi_addr);
+	addr = virt_to_phys(port->base + MSI_VECTOR);
 	msg->address_hi = 0;
 	msg->address_lo = lower_32_bits(addr);
 
@@ -699,8 +698,8 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
 	phys_addr_t msg_addr;
 	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 
-	msg_addr = virt_to_phys(port->base);
-	val = lower_32_bits(msg_addr) & MSI_VECTOR_MASK;
+	msg_addr = virt_to_phys(port->base + MSI_VECTOR);
+	val = lower_32_bits(msg_addr);
 	writel(val, port->base + irq_info->msi_addr);
 
 	if (irq_info->enable_msi_group) {
@@ -1665,12 +1664,17 @@ static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port,
 static int mtk_pcie_suspend_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
 	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
+	struct pci_dev *pci_dev;
 	int err, val;
 
 	if (!soc->pm_support)
 		return 0;
+
+	pci_dev = pci_get_slot(host->bus, 0);
+	pci_save_state(pci_dev);
 
 	/* Trigger link to L2 state */
 	list_for_each_entry(port, &pcie->ports, list) {
@@ -1707,8 +1711,10 @@ power_off:
 static int mtk_pcie_resume_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
 	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
+	struct pci_dev *pci_dev;
 	int ret;
 
 	if (!soc->pm_support)
@@ -1741,6 +1747,9 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 			return ret;
 		}
 	}
+
+	pci_dev = pci_get_slot(host->bus, 0);
+	pci_restore_state(pci_dev);
 
 	return 0;
 }

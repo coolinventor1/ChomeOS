@@ -5,6 +5,7 @@
  */
 /dts-v1/;
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/regulator/mtk,mt6315.h>
 #include "mt8192.dtsi"
 #include "mt6359.dtsi"
 
@@ -279,28 +280,33 @@
 	interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
 };
 
-&spmi_bus {
+&spmi {
 	grpid = <11>;
 	mt6315_6: mt6315@6 {
 		compatible = "mediatek,mt6315_6-regulator";
 		reg = <0x6 0 0xb 1>;
 
-		mt6315_6_vbuck1: 6_vbuck1 {
-			regulator-name = "6_vbuck1";
-			regulator-min-microvolt = <300000>;
-			regulator-max-microvolt = <1193750>;
-			regulator-enable-ramp-delay = <256>;
-			regulator-allowed-modes = <0 1 2 4>;
-			regulator-always-on;
-		};
+		regulators {
+			mt6315_6_vbuck1: vbuck1 {
+				regulator-compatible = "vbuck1";
+				regulator-name = "Vbcpu";
+				regulator-min-microvolt = <300000>;
+				regulator-max-microvolt = <1193750>;
+				regulator-enable-ramp-delay = <256>;
+				regulator-allowed-modes = <0 1 2 4>;
+				regulator-always-on;
+				mtk,combined-regulator = <MT6315_VBUCK2 MT6315_VBUCK4>;
+			};
 
-		mt6315_6_vbuck3: 6_vbuck3 {
-			regulator-name = "6_vbuck3";
-			regulator-min-microvolt = <300000>;
-			regulator-max-microvolt = <1193750>;
-			regulator-enable-ramp-delay = <256>;
-			regulator-allowed-modes = <0 1 2 4>;
-			regulator-always-on;
+			mt6315_6_vbuck3: vbuck3 {
+				regulator-compatible = "vbuck3";
+				regulator-name = "Vlcpu";
+				regulator-min-microvolt = <300000>;
+				regulator-max-microvolt = <1193750>;
+				regulator-enable-ramp-delay = <256>;
+				regulator-allowed-modes = <0 1 2 4>;
+				regulator-always-on;
+			};
 		};
 	};
 
@@ -308,20 +314,17 @@
 		compatible = "mediatek,mt6315_7-regulator";
 		reg = <0x7 0 0xb 1>;
 
-		mt6315_7_vbuck1: 7_vbuck1 {
-			regulator-name = "7_vbuck1";
-			regulator-min-microvolt = <300000>;
-			regulator-max-microvolt = <1193750>;
-			regulator-enable-ramp-delay = <256>;
-			regulator-allowed-modes = <0 1 2 4>;
-			regulator-always-on;
-		};
-
-		mt6315_7_vbuck3: 7_vbuck3 {
-			regulator-name = "7_vbuck3";
-			regulator-min-microvolt = <300000>;
-			regulator-max-microvolt = <1193750>;
-			regulator-enable-ramp-delay = <256>;
+		regulators {
+			mt6315_7_vbuck1: vbuck1 {
+				regulator-compatible = "vbuck1";
+				regulator-name = "Vgpu";
+				regulator-min-microvolt = <300000>;
+				regulator-max-microvolt = <1193750>;
+				regulator-enable-ramp-delay = <256>;
+				regulator-allowed-modes = <0 1 2 4>;
+				regulator-always-on;
+				mtk,combined-regulator = <MT6315_VBUCK2>;
+			};
 		};
 	};
 };

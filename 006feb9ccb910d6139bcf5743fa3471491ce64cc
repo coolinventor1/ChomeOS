@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fa5a9e_55b5668e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-11-12T01:35:53Z",
+      "side": 1,
+      "message": "Wrong bug number?",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e801f733_0939934f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-11-12T01:35:53Z",
+      "side": 1,
+      "message": "It\u0027s nice to point to the CL itself",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9c1662_2856a66c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-11-12T01:35:53Z",
+      "side": 1,
+      "message": "You don\u0027t need this. Gerrit understands the dependency between stacks of CLs in the same repo (see the \"Relation chain\" section of this page). You only need Cq-Depend to depend on CLs in other repos, or CLs of the same repo that are ancestors.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

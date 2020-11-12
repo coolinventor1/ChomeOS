@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31f01a2_a8d1aa58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2020-11-12T01:44:37Z",
+      "side": 1,
+      "message": "I just swapped it with the cl. I guess I have the actual bug number in this cl\u0027s description too.",
+      "parentUuid": "05fa5a9e_55b5668e",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc272e5_a5f63e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2020-11-12T01:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e801f733_0939934f",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9c1662_2856a66c",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-12T01:35:53Z",
       "side": 1,
       "message": "You don\u0027t need this. Gerrit understands the dependency between stacks of CLs in the same repo (see the \"Relation chain\" section of this page). You only need Cq-Depend to depend on CLs in other repos, or CLs of the same repo that are ancestors.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "006feb9ccb910d6139bcf5743fa3471491ce64cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb54b6be_49a8099c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2020-11-12T01:44:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3a9c1662_2856a66c",
       "range": {
         "startLine": 26,
         "startChar": 0,

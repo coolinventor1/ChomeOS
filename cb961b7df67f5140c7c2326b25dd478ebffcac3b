@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50f4a77_00845473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T17:28:57Z",
+      "side": 1,
+      "message": "Kindly do two things:\n- Rebase this series on top of https://chromium-review.googlesource.com/q/topic:%22tbt_uaccess_fixes_and_more%22+(status:open%20OR%20status:merged) which I think includes some of these patches.\n- Update this series with the new version from Mika\u0027s \"next\" branch, which includes the versions GregKH approved.",
+      "revId": "cb961b7df67f5140c7c2326b25dd478ebffcac3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

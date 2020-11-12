@@ -23,6 +23,8 @@ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor,
 			     msft_generic_callback callback);
 int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor,
 			u16 handle, msft_generic_callback callback);
+int msft_set_filter_enable(struct hci_dev *hdev, bool enable,
+			   msft_generic_callback callback);
 
 #else
 
@@ -46,6 +48,12 @@ static inline bool msft_remove_monitor(struct hci_dev *hdev,
 				       struct adv_monitor *monitor,
 				       u16 handle,
 				       msft_generic_callback callback)
+{
+	return -EOPNOTSUPP;
+}
+
+static inline int msft_set_filter_enable(struct hci_dev *hdev, bool enable,
+					 msft_generic_callback callback)
 {
 	return -EOPNOTSUPP;
 }

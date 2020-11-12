@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fdc2fd_2bd699ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-12T02:30:04Z",
+      "side": 1,
+      "message": "Jiaxin, this CL can rebase to CrOS kernel 5.4.  And we can merge this CL solely.",
+      "revId": "1fbafb32205e87b3ff121ae981237c90ae91999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

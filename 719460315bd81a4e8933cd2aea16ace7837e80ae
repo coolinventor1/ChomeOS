@@ -33,6 +33,24 @@
       "message": "Did you run \n$ make ${ARCH}_arcvm_defconfig\n$ make savedefconfig\n$ mv defconfig arch/${ARCH}_arcvm_defconfig\n?\n\nAlso, do we need this on ARM?",
       "revId": "719460315bd81a4e8933cd2aea16ace7837e80ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4945c8_4b8f1035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299948
+      },
+      "writtenOn": "2020-11-12T05:46:49Z",
+      "side": 1,
+      "message": "Done now. For some reason, those steps also remove `CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND\u003dy` from the config, I just readded it manually.\n\nWe do need it, but crosvm needs more changes to enable this device on ARM.",
+      "parentUuid": "72999aa0_31a6380c",
+      "revId": "719460315bd81a4e8933cd2aea16ace7837e80ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0202b5fd_ea12a066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-11-12T05:55:18Z",
+      "side": 1,
+      "message": "This seems to fix the issue, but I\u0027m not sure why. I\u0027m guessing that not resetting the pointers was taking up space? WDYT?",
+      "revId": "6cccaae611b50eefbc7a7b2ceaf6185fbe68f58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

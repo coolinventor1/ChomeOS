@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1c5637_8a944391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-11-12T19:52:09Z",
+      "side": 1,
+      "message": "No immediate plan to submit (I\u0027ll want to get upstream feedback first), but I want to get some CQ feedback now.",
+      "revId": "0cf12ddb8a85ff865461ba3ec42253f3655a8546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

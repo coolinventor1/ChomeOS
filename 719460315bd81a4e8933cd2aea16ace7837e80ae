@@ -16,6 +16,23 @@
       "message": "Hi Suleiman, can you take a look?",
       "revId": "719460315bd81a4e8933cd2aea16ace7837e80ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72999aa0_31a6380c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-11-12T05:29:17Z",
+      "side": 1,
+      "message": "Did you run \n$ make ${ARCH}_arcvm_defconfig\n$ make savedefconfig\n$ mv defconfig arch/${ARCH}_arcvm_defconfig\n?\n\nAlso, do we need this on ARM?",
+      "revId": "719460315bd81a4e8933cd2aea16ace7837e80ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

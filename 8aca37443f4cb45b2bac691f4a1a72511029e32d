@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a3e9d6_9bac5bb3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T08:38:41Z",
+      "side": 1,
+      "message": "There aren\u0027t any official Device Tree bindings for any of the switches (usb-role, mode or orientation) in usb-c-connector.yaml.\n\nPlease don\u0027t rely on the code \"happening to work\" because cros-ec-typec currently takes local handles for those switches. Those just happen to be what the Type C Connector class framework expects from ACPI firmware nodes.\n\nI\u0027ve probably alluded to this earlier, but in case I haven\u0027t: DT will not be using the bindings which ACPI expects (even the ACPI bindings might change since it\u0027s under a bit of churn).\n\nAdditionally, our aim is to eventually move to alternate mode drivers, so mux control would be done by the alternate mode drivers themselves.\n\nIn summary: please add/create DT bindings for the switches you plan to use, as well as changes to Type C connector class framework in order to leverage them properly, otherwise there is a high chance the DT definitions you have may not work with the framework when the DT bindings do get finalized. Since cros-ec-typec uses usb-c-connector bindings, cros-ec-typec cannot be responsible for breakages in functionality on this platform should the bindings change later.",
+      "range": {
+        "startLine": 1353,
+        "startChar": 5,
+        "endLine": 1359,
+        "endChar": 7
+      },
+      "revId": "8aca37443f4cb45b2bac691f4a1a72511029e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Jiaxin, this CL can rebase to CrOS kernel 5.4.  And we can merge this CL solely.",
       "revId": "1fbafb32205e87b3ff121ae981237c90ae91999d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d85f84_a5f302ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-12T02:30:59Z",
+      "side": 1,
+      "message": "Forget it, I guess Asurada ToT has some DTS depends on this CL.  Move to the bottom of Asurada ToT is the same.",
+      "parentUuid": "a2fdc2fd_2bd699ca",
+      "revId": "1fbafb32205e87b3ff121ae981237c90ae91999d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

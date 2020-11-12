@@ -16,6 +16,24 @@
       "message": "Hi Xin Ji, can you help review this patch? If ok, I can upstream this. Thanks",
       "revId": "5293768bbeb2907820297b9ac60b0fbf5856f1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae211342_ec531c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-11-12T08:13:48Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, it is OK",
+      "parentUuid": "6fa8c52b_6ea284e5",
+      "revId": "5293768bbeb2907820297b9ac60b0fbf5856f1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -12,17 +12,14 @@
  * GNU General Public License for more details.
  */
 
-&soc {
+#include "sc7180-camera-cci.dtsi"
+
+&cam_cci0 {
+
 	ir_led: camera-ir-led@0 {
 		cell-index = <0>;
 		cpas_intf = <&cpas>;
 		compatible = "qcom,camera-ir-led";
-	};
-};
-
-&cam_cci0 {
-	qcom,cam-res-mgr {
-		compatible = "qcom,cam-res-mgr";
 	};
 
 	qcom,cam-sensor@0 {
@@ -32,8 +29,70 @@
 		sensor-position-roll = <90>;
 		sensor-position-pitch = <0>;
 		sensor-position-yaw = <180>;
-		ir-led-src = <&ir_led>;
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "standby0",
+				"cam_default",
+				"cam_suspend";
+		pinctrl-0 = <&cam_sensor_standby0_active
+				&cam_sensor_mclk0_active
+				&cam_sensor_rear_active>;
+		pinctrl-1 = <&cam_sensor_standby0_suspend
+				&cam_sensor_mclk0_suspend
+				&cam_sensor_rear_suspend>;
+		gpios = <&tlmm 101 0>,
+			<&tlmm 13 0>,
+			<&tlmm 30 0>;
+		gpio-standby = <0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1 2>;
+		gpio-req-tbl-flags = <0 1 0>;
+		gpio-req-tbl-label =	"CAM_STANDBY0",
+					"CAMIF_MCLK0",
+					"CAM_RESET0";
 		sensor-mode = <0>;
+		cci-device = <0>;
 		cci-master = <0>;
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "turbo";
+		clock-rates = <24000000>;
+	};
+
+	qcom,cam-sensor@1 {
+		cell-index = <1>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <1>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		power-domains = <&camcc TITAN_TOP_GDSC>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "standby1",
+				"cam_default",
+				"cam_suspend";
+		pinctrl-0 = <&cam_sensor_standby1_active
+				&cam_sensor_mclk1_active
+				&cam_sensor_front_active>;
+		pinctrl-1 = <&cam_sensor_standby1_suspend
+				&cam_sensor_mclk1_suspend
+				&cam_sensor_front_suspend>;
+		gpios = <&tlmm 102 0>,
+			<&tlmm 14 0>,
+			<&tlmm 29 0>;
+		gpio-standby = <0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1 2>;
+		gpio-req-tbl-flags = <0 1 0>;
+		gpio-req-tbl-label = "CAM_STANDBY1",
+					"CAMIF_MCLK1",
+					"CAM_RESET1";
+		sensor-mode = <0>;
+		cci-device = <0>;
+		cci-master = <1>;
+		clocks = <&camcc CAM_CC_MCLK1_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "turbo";
+		clock-rates = <24000000>;
 	};
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11185b34_694d9cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-11-12T07:29:44Z",
+      "side": 1,
+      "message": "Please note these two on the issue of upstreaming audio driver in case we forgot them.\nThanks!",
+      "revId": "e11a030a6cdfdfae50e7fb0320753d3286072857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

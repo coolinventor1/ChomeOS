@@ -22,6 +22,30 @@
       },
       "revId": "8aca37443f4cb45b2bac691f4a1a72511029e32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdff227_bc0a7c49",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-11-12T09:22:54Z",
+      "side": 1,
+      "message": "Got it. I\u0027ll add the DT bindings needed.\n\nFor the Type C connector class framework change part, IIUC the current typec_register_port does get the mode and orientation switches (https://elixir.bootlin.com/linux/latest/source/drivers/usb/typec/class.c#L1690), so that part should already be working even if we\u0027re not using cros-ec-typec driver?\n\nAs you said, the interface might be just happen to work, so DT binding is still needed, but I want to make sure that what framework changes do you mean here? Or would it be pure DT binding changes?",
+      "parentUuid": "39a3e9d6_9bac5bb3",
+      "range": {
+        "startLine": 1353,
+        "startChar": 5,
+        "endLine": 1359,
+        "endChar": 7
+      },
+      "revId": "8aca37443f4cb45b2bac691f4a1a72511029e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

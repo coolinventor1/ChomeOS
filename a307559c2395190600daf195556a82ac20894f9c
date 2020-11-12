@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ff6a423_b43ac6dc",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-11-12T10:36:35Z",
+      "side": 1,
+      "message": "I can go ahead and simply the protocol if that\u0027s preferable. The design doc is here: go/arcvm-acquire-fences. Feel free to leave more comments or suggestions.\n\nOne thing that would make combining this with virtio_wl_ctrl_vfd_send_vfd a little more difficult is that it would change the wire format of these messages. What sort of compatibility considerations are there between the guest kernel and crosvm?",
+      "parentUuid": "75a7cc1f_02853bc7",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a054f59_513c98b5",
         "filename": "include/uapi/linux/virtio_wl.h",
         "patchSetId": 2

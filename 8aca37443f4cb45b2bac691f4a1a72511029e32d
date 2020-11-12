@@ -46,6 +46,30 @@
       },
       "revId": "8aca37443f4cb45b2bac691f4a1a72511029e32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c913a915_dbdaa63d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T09:44:19Z",
+      "side": 1,
+      "message": "\u003e As you said, the interface might be just happen to work, so DT binding is still needed, but I want to make sure that what framework changes do you mean here? Or would it be pure DT binding changes?\n\nFWICU, the functions which are being used (e.g fwnode_typec_switch_get()) were not created keeping any DT bindings in mind. So, they might work today for DT with just endpoints on the ports (and I haven\u0027t gone too into detail about why they work because I don\u0027t have an ARM system with chromeos-5.4 to experiment on).\n\nBut, if someone were to actually add schemas and bindings that define the connections between usb-c-connector and these switches (for example, to look for a specific compatible property) and update the Type C connector framework to parse those explicitly, then the DT nodes here would no longer be recognized by the registration calls (even cros-ec-typec would then use whatever bindings get added). And judging by [1] folks are already working on adding such bindings, so it\u0027ll likely be sooner than later.\n\nOne way to avoid this can be to add the bindings ourselves (and update the Type C connector class switch registration code to handle these), or comply with any already sent upstream.\n\n[1]:\nhttps://lore.kernel.org/linux-usb/1604403610-16577-1-git-send-email-jun.li@nxp.com/",
+      "parentUuid": "bcdff227_bc0a7c49",
+      "range": {
+        "startLine": 1353,
+        "startChar": 5,
+        "endLine": 1359,
+        "endChar": 7
+      },
+      "revId": "8aca37443f4cb45b2bac691f4a1a72511029e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

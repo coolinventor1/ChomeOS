@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa8c52b_6ea284e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-11-12T07:48:45Z",
+      "side": 1,
+      "message": "Hi Xin Ji, can you help review this patch? If ok, I can upstream this. Thanks",
+      "revId": "5293768bbeb2907820297b9ac60b0fbf5856f1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

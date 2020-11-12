@@ -16,6 +16,24 @@
       "message": "I see https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git/commit/?h\u003dci-next\u0026id\u003dead9f7d7ea9e20843e29e688b53859cea20044ee",
       "revId": "2e87c420f983863e37b447e9ca4bb29e6146496e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37a4ebb_16670bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-12T17:13:03Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t sure if \u0027ci-next\u0027 meant that the git hash was stable.  From the name I assumed that was more of a testing branch.  I was sorta hoping to see it show up in \u0027for-next\u0027 or (even better) one of the things that feeds into it.  I think the git hash is likely stable, though.  Should I just take it?",
+      "parentUuid": "d285e50f_14f99de1",
+      "revId": "2e87c420f983863e37b447e9ca4bb29e6146496e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

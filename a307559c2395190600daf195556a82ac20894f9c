@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18c488b4_30ecda87",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2020-11-13T02:57:27Z",
+      "side": 1,
+      "message": "That\u0027s a good question.  I would say for virtio-wl, the main concern is \"getting the job\" done.  If you can get explicit synchronization in a simpler fashion as Zach suggested, but without support for possible future features (i.e, multiple timelines), it would make sense to do it.\n\nIn terms of compatibility, it just has to work with the latest Termina and ARCVM images.  Long term, Collabora is probably going help out with up-streaming similar functionality.",
+      "parentUuid": "3ff6a423_b43ac6dc",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a054f59_513c98b5",
         "filename": "include/uapi/linux/virtio_wl.h",
         "patchSetId": 2

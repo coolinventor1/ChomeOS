@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3aeb16fc_3252b1b6",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-11-13T04:09:05Z",
+      "side": 1,
+      "message": "nit: one empty line after this",
+      "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb53a44_d08b737c",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-11-13T04:09:05Z",
+      "side": 1,
+      "message": "nit: zx",
+      "range": {
+        "startLine": 135,
+        "startChar": 39,
+        "endLine": 135,
+        "endChar": 40
+      },
+      "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81087277_afc08106",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 2

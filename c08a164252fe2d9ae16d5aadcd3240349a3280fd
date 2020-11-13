@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42359b2_cd79c393",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-13T05:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aeb16fc_3252b1b6",
+      "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfb53a44_d08b737c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e123dd_7e058a87",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-13T05:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb53a44_d08b737c",
+      "range": {
+        "startLine": 135,
+        "startChar": 39,
+        "endLine": 135,
+        "endChar": 40
+      },
+      "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81087277_afc08106",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-11-13T03:29:52Z",
       "side": 1,
       "message": "We can also just repack a new FW and ask MTK to upstream to linux-firmware. (I don\u0027t think we\u0027ll care too much about backwards compat).",
+      "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa28f72f_293bde7b",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-13T05:23:04Z",
+      "side": 1,
+      "message": "MT8183 SCP FW can have the embedded IPI buffer address if we cherry-pick https://crrev.com/c/2534230 to firmware-kukui-12573.B.\n\nFor now, we won\u0027t cherry-pick the drivers/remoteproc/mtk_scp.c patches back to 4.19 so that MT8183 can stick to legacy code.  I guess I can remove this.",
+      "parentUuid": "81087277_afc08106",
       "revId": "c08a164252fe2d9ae16d5aadcd3240349a3280fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed922fa4_263e48a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-13T15:55:40Z",
+      "side": 1,
+      "message": "Yeah, I found and fixed this myself before sending the latest version to the list.  We can take this in the short term to get rid of the zero day warning, though once things land upstream and I revert/pick back it\u0027ll be fixed then too.",
+      "revId": "37d4ac302b8447bca45334dc6f597ea589d95aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

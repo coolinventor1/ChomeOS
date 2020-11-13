@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f39282_a037cac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 245
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-13T03:29:42Z",
+      "side": 1,
+      "message": "Update CL:2230082 (DO-NOT-SUBMIT: Snapshot of PMIC MT6315 patches), CL:2228108 (WIP: arm64: dts: mt8192: add spmi device node for mt8192), CL:2230081 (CHROMIUM: arm64: dts: mt8192: asurada: add PMIC MT6315 related nodes)",
+      "revId": "5862cbae184764e162fc4a1666cbb17f1ae4482b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

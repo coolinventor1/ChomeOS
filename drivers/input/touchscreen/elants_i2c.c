@@ -873,10 +873,11 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 	struct elants_data *ts = _dev;
 	struct i2c_client *client = ts->client;
 	int report_count, report_len;
+	u8 packet_length;
 	int i;
 	int len;
 
-	len = i2c_master_recv(client, ts->buf, sizeof(ts->buf));
+	len = i2c_master_recv(client, ts->buf, HEADER_SIZE);
 	if (len < 0) {
 		dev_err(&client->dev, "%s: failed to read data: %d\n",
 			__func__, len);
@@ -904,6 +905,8 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 
 	case ELAN_STATE_NORMAL:
 
+		packet_length = ts->buf[FW_HDR_LENGTH];
+
 		switch (ts->buf[FW_HDR_TYPE]) {
 		case CMD_HEADER_HELLO:
 		case CMD_HEADER_RESP:
@@ -922,10 +925,29 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 			break;
 
 		case QUEUE_HEADER_SINGLE:
+			len = i2c_master_recv(client, &ts->buf[HEADER_SIZE],
+					      packet_length);
+			if (len < 0) {
+				dev_err(&client->dev,
+					"%s: failed to read data: %d\n",
+					__func__, len);
+				goto out;
+			}
+
 			elants_i2c_event(ts, &ts->buf[HEADER_SIZE]);
 			break;
 
 		case QUEUE_HEADER_NORMAL:
+			len = i2c_master_recv(client, &ts->buf[HEADER_SIZE],
+					      packet_length);
+			if (len < 0) {
+				dev_err(&client->dev,
+					"%s: failed to read data: %d\n",
+					__func__, len);
+				goto out;
+			}
+
+
 			report_count = ts->buf[FW_HDR_COUNT];
 			if (report_count == 0 || report_count > 3) {
 				dev_err(&client->dev,
@@ -950,8 +972,15 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 			break;
 
 		default:
-			dev_err(&client->dev, "unknown packet %*ph\n",
-				HEADER_SIZE, ts->buf);
+			if (ts->buf[FW_HDR_TYPE] == 0xff) {
+				dev_err(&client->dev,
+					"probably spurious IRQ, packet %*ph\n",
+					HEADER_SIZE, ts->buf);
+			} else {
+				dev_err(&client->dev, "unknown packet %*ph\n",
+					HEADER_SIZE, ts->buf);
+			}
+
 			break;
 		}
 		break;

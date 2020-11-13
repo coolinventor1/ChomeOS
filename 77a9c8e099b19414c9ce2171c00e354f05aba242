@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7f16b9_f4f656ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-13T00:57:22Z",
+      "side": 1,
+      "message": "I\u0027m still very much not familiar with this, but\n(a) I\u0027m happy we found others\u0027 reports (and testing) upstream and\n(b) comparing the diff between the 5.4.x / 4.19.x backports and the upstream commit, it looks like they were porting around this, which only landed in 5.8:\n  70f50965338a net_sched: avoid resetting active qdisc for multiple times\nAnd now it makes a bit more sense to see what was missing in the port, just from a code structure perspective.\n\nSo, I\u0027m happy enough.",
+      "revId": "77a9c8e099b19414c9ce2171c00e354f05aba242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

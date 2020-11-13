@@ -867,16 +867,20 @@ static void elants_i2c_event(struct elants_data *ts, u8 *buf)
 		elants_i2c_mt_event(ts, buf);
 }
 
+#define BYTES_TO_FLUSH 16
+
 static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 {
 	const u8 wait_packet[] = { 0x64, 0x64, 0x64, 0x64 };
 	struct elants_data *ts = _dev;
 	struct i2c_client *client = ts->client;
-	int report_count, report_len;
+	u8 report_count, packet_length, bytes_to_flush;
 	int i;
 	int len;
+	int ret = IRQ_HANDLED;
 
-	len = i2c_master_recv(client, ts->buf, sizeof(ts->buf));
+	/* This function returns either <0 or HEADER_SIZE. */
+	len = i2c_master_recv(client, ts->buf, HEADER_SIZE);
 	if (len < 0) {
 		dev_err(&client->dev, "%s: failed to read data: %d\n",
 			__func__, len);
@@ -922,6 +926,20 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 			break;
 
 		case QUEUE_HEADER_SINGLE:
+			packet_length = ts->buf[FW_HDR_LENGTH];
+			if (packet_length != PACKET_SIZE) {
+				dev_warn(&client->dev,
+					"%s: invalid length in header: %u\n",
+					__func__, packet_length);
+			}
+			len = i2c_master_recv(client, &ts->buf[HEADER_SIZE],
+					      PACKET_SIZE);
+			if (len < 0) {
+				dev_err(&client->dev,
+					"%s: failed to read data: %d\n",
+					__func__, len);
+				goto out;
+			}
 			elants_i2c_event(ts, &ts->buf[HEADER_SIZE]);
 			break;
 
@@ -931,17 +949,24 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 				dev_err(&client->dev,
 					"bad report count: %*ph\n",
 					HEADER_SIZE, ts->buf);
-				break;
+				goto buffer_flush;
 			}
-
-			report_len = ts->buf[FW_HDR_LENGTH] / report_count;
-			if (report_len != PACKET_SIZE) {
+			packet_length = ts->buf[FW_HDR_LENGTH];
+			if (packet_length > (MAX_PACKET_SIZE - HEADER_SIZE) ||
+			    packet_length != report_count * PACKET_SIZE) {
 				dev_err(&client->dev,
-					"mismatching report length: %*ph\n",
-					HEADER_SIZE, ts->buf);
-				break;
+					"%s: invalid length in header: %u, report count: %d\n",
+					__func__, packet_length, report_count);
+				goto buffer_flush;
 			}
-
+			len = i2c_master_recv(client, &ts->buf[HEADER_SIZE],
+					      packet_length);
+			if (len < 0) {
+				dev_err(&client->dev,
+					"%s: failed to read data: %d\n",
+					__func__, len);
+				goto out;
+			}
 			for (i = 0; i < report_count; i++) {
 				u8 *buf = ts->buf + HEADER_SIZE +
 							i * PACKET_SIZE;
@@ -950,15 +975,43 @@ static irqreturn_t elants_i2c_irq(int irq, void *_dev)
 			break;
 
 		default:
+			if (ts->buf[FW_HDR_TYPE] == 0xff) {
+				ret = IRQ_NONE;
+				dev_err(&client->dev,
+					"probably spurious IRQ, packet %*ph\n",
+					HEADER_SIZE, ts->buf);
+				goto out;
+			}
 			dev_err(&client->dev, "unknown packet %*ph\n",
 				HEADER_SIZE, ts->buf);
+buffer_flush:
+			/* Drain the buffer.
+			 * Assume that the buffer is drained if we read
+			 * all high bytes at one go.
+			 */
+			do {
+				bytes_to_flush = BYTES_TO_FLUSH;
+				len = i2c_master_recv(client, ts->buf,
+						      bytes_to_flush);
+				if (len < 0) {
+					dev_err(&client->dev,
+						"%s: failed to read data: %d\n",
+						__func__, len);
+					goto out;
+				}
+				for (i = 0; i < BYTES_TO_FLUSH; i++) {
+					if (ts->buf[i] == 0xff)
+						bytes_to_flush--;
+				}
+			} while (bytes_to_flush > 0);
+
 			break;
 		}
 		break;
 	}
 
 out:
-	return IRQ_HANDLED;
+	return ret;
 }
 
 /*

@@ -986,4 +986,12 @@
 			src-clock-name = "lrme_clk_src";
 		};
 	};
+
+	qcom,cam-res-mgr {
+		compatible = "qcom,cam-res-mgr";
+	};
+};
+
+&camcc {
+	status = "okay";
 };

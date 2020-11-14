@@ -12,6 +12,8 @@
  * GNU General Public License for more details.
  */
 
+#include "sc7180-camera-cci.dtsi"
+
 &soc {
 	ir_led: camera-ir-led@0 {
 		cell-index = <0>;

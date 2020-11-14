@@ -14,7 +14,6 @@
 /* PMICs depend on spmi_bus label and so must come after SoC */
 #include "pm6150.dtsi"
 #include "pm6150l.dtsi"
-#include "sc7180-camera.dtsi"
 
 / {
 	thermal-zones {
@@ -1608,3 +1607,5 @@ ap_spi_fp: &spi10 {
 		};
 	};
 };
+
+#include "sc7180-camera.dtsi"

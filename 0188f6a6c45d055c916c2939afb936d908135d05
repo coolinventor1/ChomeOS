@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d421ef41_cbd573bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 248
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-16T09:41:38Z",
+      "side": 1,
+      "message": "Pick CL:2487180 (UPSTREAM: thermal: cpu_cooling: Make the power-related code depend on IPA), CL:2487181 (UPSTREAM: thermal: cpu_cooling: Migrate to using the EM framework), CL:2413459 (WIP: arm64: dts: mt8192: add thermal throttle), CL:2486425 (CHROMIUM: config: enable thermal config), CL:2531808 (WIP: cpufreq: mediatek-cpufreq-hw with EM and SVS), update CL:2539790 (FROMLIST: cpufreq: mediatek-hw: Add support for CPUFREQ HW), CL:2397920 (WIP: arm64: dts: mt8192: DTS for cpufreq)",
+      "revId": "0188f6a6c45d055c916c2939afb936d908135d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

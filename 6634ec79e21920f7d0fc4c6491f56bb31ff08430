@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f982b05c_536b4678",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "nit: We can probably optimize these to \"goto free_monitor\";",
+      "range": {
+        "startLine": 3115,
+        "startChar": 0,
+        "endLine": 3116,
+        "endChar": 15
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a410646_8b915787",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "nit: Can we also add the comment about the return value?",
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6df2c45_bcee2602",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "should this be pending?",
+      "range": {
+        "startLine": 3159,
+        "startChar": 31,
+        "endLine": 3159,
+        "endChar": 42
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ee7c00_47e2991a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "!pending",
+      "range": {
+        "startLine": 3160,
+        "startChar": 14,
+        "endLine": 3160,
+        "endChar": 21
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43df2bc7_97cd3539",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "I\u0027m not very confident but from my understanding MGMT_STATUS_* are values exported to userspace, mixing status and error number doesn\u0027t look like a good idea.\nPerhaps we should put -ENOMEM here?",
+      "range": {
+        "startLine": 4202,
+        "startChar": 8,
+        "endLine": 4202,
+        "endChar": 24
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33fd245_dba7ddfd",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4208,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4208,
+        "startChar": 8,
+        "endLine": 4208,
+        "endChar": 32
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066ab95c_ed650b67",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4221,
+        "startChar": 9,
+        "endLine": 4221,
+        "endChar": 34
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f60d942_f74f2201",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4223,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4223,
+        "startChar": 9,
+        "endLine": 4223,
+        "endChar": 27
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1296f52_c031112d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:12:58Z",
+      "side": 1,
+      "message": "Are these still necessary? hci_remove_all_adv_monitor already covers the logic of removing all monitors.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

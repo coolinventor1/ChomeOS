@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5475185_7b25f8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-11-16T09:03:00Z",
+      "side": 1,
+      "message": "Let this revert patch Cq-Depend on the board.ini patches and the Realtek new fw patch.",
+      "revId": "034cc728b78e0309eab55f5c94d0826981377dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

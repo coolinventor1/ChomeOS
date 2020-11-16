@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "024866bd_ef5348a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 247
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-16T08:13:17Z",
+      "side": 1,
+      "message": "Pick CL:2531884 (FROMGIT: ASoC: mediatek: mt8192: skip first time data at the beginning of DMIC recording)",
+      "revId": "357f9f37ed35464ff2da8ec7cbba4aee84b299e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

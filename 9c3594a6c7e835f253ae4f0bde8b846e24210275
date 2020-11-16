@@ -33,6 +33,24 @@
       "message": "random question from somebody who just saw this bug and got scared ^__^: is this an upstream 5.4 reclaim bug, or is this a bug introduced by some downstream change in CrOS kernels?",
       "revId": "9c3594a6c7e835f253ae4f0bde8b846e24210275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a870b462_5838760b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-11-16T21:27:55Z",
+      "side": 1,
+      "message": "This feature came out of the android kernel but due to differences between 4.19 and 5.4 and x86 and arm this issue only affected 5.4 arm kernels, Android hasn\u0027t upreved this to 5.4 yet, so it\u0027s not upstream and only CrOS. This feature though is being upstreamed as a new system call called process_madvise(2).",
+      "parentUuid": "6b5b4644_8ed0f3fb",
+      "revId": "9c3594a6c7e835f253ae4f0bde8b846e24210275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

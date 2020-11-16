@@ -80,6 +80,30 @@
       },
       "revId": "d740dc97c579be5e0ad53e60fbc6e9166771d3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15549ccd_8a804678",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-11-16T06:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8783686d_eaa59c47",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 6
+      },
+      "revId": "d740dc97c579be5e0ad53e60fbc6e9166771d3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

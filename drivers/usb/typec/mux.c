@@ -202,7 +202,8 @@ static void *typec_mux_match(struct device_connection *con, int ep, void *data)
 
 	/* Accessory Mode muxes */
 	if (!desc) {
-		match = fwnode_property_present(con->fwnode, "accessory");
+		match = fwnode_property_present(con->fwnode, "accessory") ||
+			fwnode_is_compatible(con->fwnode, con->id);
 		if (match)
 			goto find_mux;
 		return NULL;

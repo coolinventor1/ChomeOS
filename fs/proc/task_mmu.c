@@ -1982,10 +1982,6 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 		if (isolate_lru_page(page))
 			goto huge_unlock;
 
-		/* Clear all the references to make sure it gets reclaimed */
-		pmdp_test_and_clear_young(vma, addr, pmd);
-		ClearPageReferenced(page);
-		test_and_clear_page_young(page);
 		list_add(&page->lru, &page_list);
 huge_unlock:
 		spin_unlock(ptl);
@@ -2044,10 +2040,6 @@ regular_page:
 
 		isolated++;
 		list_add(&page->lru, &page_list);
-		/* Clear all the references to make sure it gets reclaimed */
-		ptep_test_and_clear_young(vma, addr, pte);
-		ClearPageReferenced(page);
-		test_and_clear_page_young(page);
 		if (isolated >= SWAP_CLUSTER_MAX) {
 			pte_unmap_unlock(orig_pte, ptl);
 			reclaim_pages(&page_list);

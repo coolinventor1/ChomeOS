@@ -51,9 +51,9 @@ static const u16 cpufreq_mtk_offsets[REG_ARRAY_SIZE] = {
 static struct cpufreq_mtk *mtk_freq_domain_map[NR_CPUS];
 
 static int mtk_cpufreq_get_cpu_power(unsigned long *mW,
-				     unsigned long *KHz, struct device *cpu_dev)
+				     unsigned long *KHz, int cpu)
 {
-	struct cpufreq_mtk *c = mtk_freq_domain_map[cpu_dev->id];
+	struct cpufreq_mtk *c = mtk_freq_domain_map[cpu];
 	int i;
 
 	for (i = 0; i < c->nr_opp; i++) {
@@ -139,7 +139,7 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		pr_info("SVS of CPU%d is not enabled\n", policy->cpu);
 	}
 
-	em_dev_register_perf_domain(cpu_dev, c->nr_opp, &em_cb, policy->cpus);
+	em_register_perf_domain(policy->cpus, c->nr_opp, &em_cb);
 
 	cpu_latency_qos_remove_request(qos_request);
 	kfree(qos_request);
@@ -246,6 +246,7 @@ static int mtk_cpu_resources_init(struct platform_device *pdev,
 	struct device *dev = &pdev->dev;
 	int ret, i;
 	void __iomem *base;
+	struct resource *res;
 
 	if (mtk_freq_domain_map[cpu])
 		return 0;
@@ -254,7 +255,8 @@ static int mtk_cpu_resources_init(struct platform_device *pdev,
 	if (!c)
 		return -ENOMEM;
 
-	base = devm_platform_ioremap_resource(pdev, index);
+	res = platform_get_resource(pdev, IORESOURCE_MEM, index);
+	base = devm_ioremap(dev, res->start, resource_size(res));
 	if (IS_ERR(base))
 		return PTR_ERR(base);
 

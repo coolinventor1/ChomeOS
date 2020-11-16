@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b72e4e_049bb981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-16T08:41:05Z",
+      "side": 1,
+      "message": "I\u0027m ok with this but please tag b:173333179 and b:126008314 (for upstream tracking).",
+      "revId": "7433fe269dfd6ce54511ef128cac06c75be1217c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

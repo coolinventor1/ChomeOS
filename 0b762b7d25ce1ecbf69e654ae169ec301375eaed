@@ -16,6 +16,24 @@
       "message": "Hi，Tzung-Bi,\nplease help to review ",
       "revId": "0b762b7d25ce1ecbf69e654ae169ec301375eaed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adb4cae_1bb4bf11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-11-16T09:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec98d213_e47c1e70",
+      "revId": "0b762b7d25ce1ecbf69e654ae169ec301375eaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

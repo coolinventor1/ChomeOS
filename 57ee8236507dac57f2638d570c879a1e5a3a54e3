@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d57129_f9b23227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 246
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-16T06:31:31Z",
+      "side": 1,
+      "message": "Pick CL:2534440 (WIP: PCI: mediatek: Fix PCIe resume)",
+      "revId": "57ee8236507dac57f2638d570c879a1e5a3a54e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

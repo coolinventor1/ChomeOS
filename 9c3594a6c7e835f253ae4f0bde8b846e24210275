@@ -16,6 +16,23 @@
       "message": "I don\u0027t know this code at all, so for Sonny to +2.  ...but it most definitely fixes things for me.",
       "revId": "9c3594a6c7e835f253ae4f0bde8b846e24210275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5b4644_8ed0f3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2020-11-16T21:19:27Z",
+      "side": 1,
+      "message": "random question from somebody who just saw this bug and got scared ^__^: is this an upstream 5.4 reclaim bug, or is this a bug introduced by some downstream change in CrOS kernels?",
+      "revId": "9c3594a6c7e835f253ae4f0bde8b846e24210275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

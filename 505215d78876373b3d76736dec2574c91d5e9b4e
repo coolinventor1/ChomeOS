@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c1188c_69b1b9db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-11-17T17:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "495fa05e_330ab3f3",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "505215d78876373b3d76736dec2574c91d5e9b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d268df4c_056271f1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9f0449_69409728",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-11-17T17:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d268df4c_056271f1",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "505215d78876373b3d76736dec2574c91d5e9b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48412396_91c80aaa",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-17T14:27:41Z",
       "side": 1,
       "message": "get version info for WCN3991 only as currently we can\u0027t test with QCA6390",
+      "range": {
+        "startLine": 573,
+        "startChar": 17,
+        "endLine": 573,
+        "endChar": 28
+      },
+      "revId": "505215d78876373b3d76736dec2574c91d5e9b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c3ceb0_f7e4fbc1",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-11-17T17:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48412396_91c80aaa",
       "range": {
         "startLine": 573,
         "startChar": 17,

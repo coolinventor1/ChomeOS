@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aefda8_20a0c9c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-17T18:24:03Z",
+      "side": 1,
+      "message": "Please split the FROMLIST part of the patch from the pompom part of the patch. Pick the trogdor.dtsi file as FROMLIST and then stack another CL on top of it that is CHROMIUM and does the pompom part of the diff.",
+      "revId": "ec2ec5b398f3532a8ede1fd94eaccf1e41a49e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "No sad tabs with the test command.",
       "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae765969_c4f7d370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-11-17T21:22:50Z",
+      "side": 1,
+      "message": "Thanks. I think it\u0027s an optimization to reduce TBL flushes, so far only exists arm/arm64. Should we loop in willdeacon@ to confirm?",
+      "parentUuid": "bd82fccf_6a4c76c3",
+      "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fec067_1e149e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-11-17T02:16:10Z",
+      "side": 1,
+      "message": "Test Result Update:\nWithout patch: coreboot and kernel, 10 Units, 100 times, failure rate is ~1/20.\nWith patch: coreboot and kernel, 10 Units, 100 times, pass.",
+      "revId": "70225ee0745b25e94b21205c0576b414eeb23449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

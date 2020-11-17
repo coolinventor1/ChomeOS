@@ -299,9 +299,80 @@ static void __sched_core_disable(void)
 	static_branch_disable(&__sched_core_enabled);
 }
 
+<<<<<<< HEAD   (976150 FROMGIT: ASoC: codecs: wcd938x: remove unused port-map refer)
 void sched_core_get(void)
+=======
+DEFINE_STATIC_KEY_TRUE(sched_coresched_supported);
+
+static void sched_core_get(void)
+>>>>>>> CHANGE (da3432 FROMLIST: sched: Add a coresched command line option)
 {
+<<<<<<< HEAD   (976150 FROMGIT: ASoC: codecs: wcd938x: remove unused port-map refer)
 	if (atomic_inc_not_zero(&sched_core_count))
+=======
+	if (!static_branch_likely(&sched_coresched_supported))
+		return;
+	mutex_lock(&sched_core_mutex);
+	if (!sched_core_count++)
+		__sched_core_enable();
+	mutex_unlock(&sched_core_mutex);
+}
+
+static void sched_core_put(void)
+{
+	if (!static_branch_likely(&sched_coresched_supported))
+		return;
+	mutex_lock(&sched_core_mutex);
+	if (!--sched_core_count)
+		__sched_core_disable();
+	mutex_unlock(&sched_core_mutex);
+}
+
+static int __activate_cpu_core_sched(void *data);
+static int __deactivate_cpu_core_sched(void *data);
+static void core_sched_cpu_update(unsigned int cpu, enum cpu_action action);
+
+static int activate_cpu_core_sched(struct core_sched_cpu_work *work)
+{
+	if (static_branch_unlikely(&__sched_core_enabled))
+		stop_machine(__activate_cpu_core_sched, (void *) work, NULL);
+
+	return 0;
+}
+
+static int deactivate_cpu_core_sched(struct core_sched_cpu_work *work)
+{
+	if (static_branch_unlikely(&__sched_core_enabled))
+		stop_machine(__deactivate_cpu_core_sched, (void *) work, NULL);
+
+	return 0;
+}
+
+static void core_sched_cpu_activate_fn(struct work_struct *work)
+{
+	struct core_sched_cpu_work *cpu_work;
+
+	cpu_work = container_of(work, struct core_sched_cpu_work, work);
+	activate_cpu_core_sched(cpu_work);
+	kfree(cpu_work);
+}
+
+static void core_sched_cpu_deactivate_fn(struct work_struct *work)
+{
+	struct core_sched_cpu_work *cpu_work;
+
+	cpu_work = container_of(work, struct core_sched_cpu_work, work);
+	deactivate_cpu_core_sched(cpu_work);
+	kfree(cpu_work);
+}
+
+static void core_sched_cpu_update(unsigned int cpu, enum cpu_action action)
+{
+	struct core_sched_cpu_work *work;
+
+	work = kmalloc(sizeof(struct core_sched_cpu_work), GFP_ATOMIC);
+	if (!work)
+>>>>>>> CHANGE (da3432 FROMLIST: sched: Add a coresched command line option)
 		return;
 
 	mutex_lock(&sched_core_mutex);

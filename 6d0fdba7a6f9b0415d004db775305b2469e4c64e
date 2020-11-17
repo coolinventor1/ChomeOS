@@ -51,6 +51,24 @@
       "parentUuid": "bd82fccf_6a4c76c3",
       "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22f42c2_b539353b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2020-11-17T21:29:41Z",
+      "side": 1,
+      "message": "Yub, let\u0027s clarify once because it\u0027s rather weird to me that pte_accessible doesn\u0027t consider pte_present all the time even though the API name says \"accessible\".\n\nMaybe, ARM might have something special.\nCcing willdeacon@",
+      "parentUuid": "ae765969_c4f7d370",
+      "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

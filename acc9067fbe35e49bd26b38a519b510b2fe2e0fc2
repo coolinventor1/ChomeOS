@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b17fa27_9b59c7f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 249
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-17T06:40:06Z",
+      "side": 1,
+      "message": "Update CL:2409856 (CHROMIUM: arm64: dts: mt8192: asurada: Changes gpio required for P1)",
+      "revId": "acc9067fbe35e49bd26b38a519b510b2fe2e0fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

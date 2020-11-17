@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2291c533_4f8fed19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-17T18:15:17Z",
+      "side": 1,
+      "message": "(I haven\u0027t fully followed the problems in CL:2527171. This change seems reasonable I guess.)",
+      "revId": "1e85254fbfd15b536011e8d824e6dbc3aeb3183c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749f73b9_f1fb01bf",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-17T18:15:17Z",
+      "side": 1,
+      "message": "sp: too",
+      "range": {
+        "startLine": 257,
+        "startChar": 20,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "1e85254fbfd15b536011e8d824e6dbc3aeb3183c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

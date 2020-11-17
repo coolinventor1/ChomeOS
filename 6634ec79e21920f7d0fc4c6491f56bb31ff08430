@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2d95eb_b81033af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f982b05c_536b4678",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-11-16T09:12:58Z",
       "side": 1,
       "message": "nit: We can probably optimize these to \"goto free_monitor\";",
+      "range": {
+        "startLine": 3115,
+        "startChar": 0,
+        "endLine": 3116,
+        "endChar": 15
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facf1a77_de3626a4",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f982b05c_536b4678",
       "range": {
         "startLine": 3115,
         "startChar": 0,
@@ -41,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afcd769_7ea6c1d9",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a410646_8b915787",
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6df2c45_bcee2602",
@@ -54,6 +113,30 @@
       "writtenOn": "2020-11-16T09:12:58Z",
       "side": 1,
       "message": "should this be pending?",
+      "range": {
+        "startLine": 3159,
+        "startChar": 31,
+        "endLine": 3159,
+        "endChar": 42
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b770121_2a0da2d1",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "not pending is correct. \nwhat I mean by \"continue\" is don\u0027t return. Perhaps the comment isn\u0027t very clear, let me try to update that.",
+      "parentUuid": "c6df2c45_bcee2602",
       "range": {
         "startLine": 3159,
         "startChar": 31,
@@ -87,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f989f546_57ab5137",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "pending is correct, because we should not process more monitors if we are pending.",
+      "parentUuid": "48ee7c00_47e2991a",
+      "range": {
+        "startLine": 3160,
+        "startChar": 14,
+        "endLine": 3160,
+        "endChar": 21
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43df2bc7_97cd3539",
@@ -100,6 +207,30 @@
       "writtenOn": "2020-11-16T09:12:58Z",
       "side": 1,
       "message": "I\u0027m not very confident but from my understanding MGMT_STATUS_* are values exported to userspace, mixing status and error number doesn\u0027t look like a good idea.\nPerhaps we should put -ENOMEM here?",
+      "range": {
+        "startLine": 4202,
+        "startChar": 8,
+        "endLine": 4202,
+        "endChar": 24
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c185c0e2_e5dd8333",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "but this is exported to user space as mgmt_cmd_status().\nIf the variable is renamed to status instead of err, would this convey the message better?",
+      "parentUuid": "43df2bc7_97cd3539",
       "range": {
         "startLine": 4202,
         "startChar": 8,
@@ -192,6 +323,30 @@
       "writtenOn": "2020-11-16T09:12:58Z",
       "side": 1,
       "message": "Are these still necessary? hci_remove_all_adv_monitor already covers the logic of removing all monitors.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93bc453_00615019",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-17T02:03:04Z",
+      "side": 1,
+      "message": "hci_remove_all_adv_monitor() will not continue removing if we are pending. Pending means, we send a removal command to the controller and need to wait for the result.\n\nTherefore, here we need to start \"remove all\" procedure again.",
+      "parentUuid": "d1296f52_c031112d",
       "range": {
         "startLine": 337,
         "startChar": 0,

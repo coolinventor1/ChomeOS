@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c049cc6_d019df78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-11-17T12:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c726902b_4c11cfc5",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "5a6e808dd18eec4354956ff7e5a9092c915570fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d770b7_96a59a6a",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-06T03:42:51Z",
       "side": 1,
       "message": "This is a copy/paste of the commit title and does not add any information.",
+      "revId": "5a6e808dd18eec4354956ff7e5a9092c915570fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648d6a3d_4ae0559d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-11-17T12:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d770b7_96a59a6a",
       "revId": "5a6e808dd18eec4354956ff7e5a9092c915570fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

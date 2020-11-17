@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e670d1_82db4256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-11-17T08:54:30Z",
+      "side": 1,
+      "message": "There\u0027s no need to revert this, it fixes a real bug in the kernel and is upstream now.",
+      "revId": "4813238b9e3896c39f7a87a62d435c1a64bd18ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

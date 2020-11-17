@@ -69,6 +69,23 @@
       "parentUuid": "ae765969_c4f7d370",
       "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b520855_8e2ca546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-11-17T22:42:24Z",
+      "side": 1,
+      "message": "So for us on 5.4 all it takes is userspace trying to modify a page that\u0027s being reclaimed and we\u0027ll likely see data corruption -- because we\u0027re clearing the accessed bit.   On older kernels it would required another reclaim to happen at the same time and clear the accessed bit.",
+      "revId": "6d0fdba7a6f9b0415d004db775305b2469e4c64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

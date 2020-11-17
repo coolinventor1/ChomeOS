@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t affect *normal* non-test usage of the XDomain protocol stack, right?",
       "revId": "22e2ff07196bfc8d1311e345520ba68b4aabf6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c9f6a1_57029eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2020-11-17T05:38:09Z",
+      "side": 1,
+      "message": "No, it won\u0027t affect the normal usage of XDomain.",
+      "parentUuid": "947e2ce2_4bdb649e",
+      "revId": "22e2ff07196bfc8d1311e345520ba68b4aabf6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

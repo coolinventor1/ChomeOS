@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8b9961_b014b284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T03:40:12Z",
+      "side": 1,
+      "message": "Can you upload the pompom one as CHROMIUM on top of this CL?",
+      "revId": "f1dfa3d6eea66c08e44f1a747f5bce92de57d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

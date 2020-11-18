@@ -51,6 +51,24 @@
       "parentUuid": "7532f764_9c94a099",
       "revId": "70225ee0745b25e94b21205c0576b414eeb23449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc3b452_c9c36fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-18T05:52:55Z",
+      "side": 1,
+      "message": "800ms is a _long_ delay. I think I\u0027d be ok if the value was a _lot_ shorter (like, \u003c100ms).\n\nI also haven\u0027t seen a clear explanation of the root cause of this issue (but let me double-check the latest FA report on the bug and reply there).",
+      "parentUuid": "cb768bda_0a780971",
+      "revId": "70225ee0745b25e94b21205c0576b414eeb23449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

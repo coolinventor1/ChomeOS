@@ -347,8 +347,8 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 		sta->mesh->fail_cnt++;
 	} else if (sta->mesh->fail_cnt) {
 		if (sta->mesh->fail_cnt >= MAX_TX_FAIL_CNT)
-			sdata_info(sta->sdata, " MESH MPL HIGHER fail cnt %u\n",
-				   sta->mesh->fail_cnt);
+			sdata_info(sta->sdata, " MESH MPL HIGHER fail cnt %u for peer %pM\n",
+				   sta->mesh->fail_cnt, sta->sta.addr);
 		else
 			sta->mesh->tx_fail_cnt[sta->mesh->fail_cnt]++;
 		sta->mesh->fail_cnt = 0;
@@ -477,9 +477,13 @@ void mesh_continuous_tx_fail_cnt(struct sta_info *sta,
 					 event, GFP_ATOMIC);
 
 	sdata_info(sta->sdata, "MESH MPL continuous fail cnt :\n");
-	for (i = 0; i < MAX_TX_FAIL_CNT; i++)
+	for (i = 0; i < MAX_TX_FAIL_CNT; i++) {
+		if (!sta->mesh->tx_fail_cnt[i])
+			continue;
+
 		sdata_info(sta->sdata, "%d : %u", i,
 			   sta->mesh->tx_fail_cnt[i]);
+	}
 
 	sdata_info(sta->sdata, "Current continuos tx fail count %u\n",
 		   sta->mesh->fail_cnt);

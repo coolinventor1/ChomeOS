@@ -22,6 +22,30 @@
       },
       "revId": "694851c854b7836ffd9c561ae548fe4dc33d1218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7602c0a_a22a6c15",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1270831
+      },
+      "writtenOn": "2020-11-18T15:51:16Z",
+      "side": 1,
+      "message": "Will, This patch is not related to reclaim_pages but deactivate_pte_range.\nThing is it remove access bit in the page table.\nIf it happens happens while others(e.g., kswapd) reclaims the memory at the same time, it could corrupt in arm/arm64 due to their pte_accessible implementation in pte_clear_flush in reclaim context.\n\n#define pte_accessible(mm, pte) \\\n        (mm_tlb_flush_pending(mm) ? pte_present(pte) : pte_valid_young(pte))\n\nIf TLB batch is not under progress, it just checks pte_valid_young.\nYu\u0027s patch will increase tlb_flush_pending count so the pte_accessible will check pte_present this time so pte_clear_flush works. So I believe this patch fixes the problem but I am wondering it\u0027s best way to fix the problem due to following concerns.\n\n1.  TLB batching is just optimization scheme so I\u0027d like to avoid relying on it for integrity *if possible*\n2. page table access bit is merely hints from the OS so it shouldn\u0027t depend on the integrity unlike dirty bit.\n\nSo I am asking to Will why pte_accessible in ARM/ARM64 doesn\u0027t check pte_present first unconditionally like x86. \nhttps://lore.kernel.org/patchwork/patch/341234/\n\npte_accessible aims for detecting \"pte points to an actually accessible page\" and pte_present page is really \"accessible page\".\nIf we could make it, we could solve the problem without concerns above.",
+      "parentUuid": "2abe0e06_ee5589f5",
+      "range": {
+        "startLine": 2135,
+        "startChar": 2,
+        "endLine": 2135,
+        "endChar": 30
+      },
+      "revId": "694851c854b7836ffd9c561ae548fe4dc33d1218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

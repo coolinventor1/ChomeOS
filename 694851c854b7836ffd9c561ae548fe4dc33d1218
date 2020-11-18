@@ -94,6 +94,30 @@
       },
       "revId": "694851c854b7836ffd9c561ae548fe4dc33d1218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c766338_40af7320",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-11-18T21:34:57Z",
+      "side": 1,
+      "message": "Thanks for looking into the details.\n\n\u003e I understand the problem being solved, but even with this patch the code looks suspicious for other reasons to me because the TLB invalidation is both deferred until after the reclaim/deactivation (maybe this is ok; I\u0027m really looking for confirmation from somebody who knows that code better than me.\n\nRegarding deferring: yes when deactivation; no when reclaim or writeback.\n\nWhen deactivating, we only clear the accessed bit but don\u0027t downgrade the permission (i.e., don\u0027t unmap or remap to ro). But concurrent (or interleaving) reclaim and writeback by default rely on the accessed to decide whether to flush tlb (i.e., pte_accessible() and its only caller ptep_clear_flush()). So in this case, deferring is desirable so we can batch individual flushes, as long as any concurrent reclaim or writeback does its own individual flush. How do we make sure they do it reliably after we clear the accessed bit? We need to make mm_tlb_flush_pending() return true, and when pte_accessible() sees this it will flush regardless of the accessed bit (only applies to arm/arm64). tlb_gather_mmu() increments the counter whose value is returned by mm_tlb_flush_pending(). Page table lock, which serves as the memory barrier, guarantees that any concurrent writeback or reclaim either sees the incremented value or blocks. Needless to say, checking mm_tlb_flush_pending() outside of page table lock is most likely a bug, unless explicit memory barrier accompanies the check. Lastly, tlb_finish_mmu() is supposed to take care of deferred flush -- but as you pointed out, it doesn\u0027t flush on when fullmm is true, which is another caveat on arm/arm64. So we got a problem here and I\u0027ll address this at the end of my reply.\n\nWhen writing back or reclaiming, we remap to ro or unmap before we proceed to accessing user data. Deferring tlb flush in this case is most likely a bug -- this is what patch fixes. As explained previously, with this patch, rather than looking at the accessed bit, they will unconditionally do their individual flushes when any concurrent page table walk that clears the accessed is going on. So yes, the worst case scenario is we flush twice when there are a per-process reclaim (page table walker) and a writeback/reclaim thread (rmap walker). Aagain, what we do here is unnecessary for other architectures and therefore a constant overhead to them. But we only do it to cold processes.\n\n\u003e It looks like it can end up freeing the page, which would be bad) and then elided because it\u0027s a fullmm invalidation. So now I don\u0027t think that the TLB is invalidated at all on the reclaim_write() path, which is a change in behaviour from the old code.\n\nI hope I\u0027ve clarified this. But in case of tldr: reclaim_write() -\u003e try_to_unmap() -\u003e ptep_clear_flush() -\u003e pte_accessible() -\u003e flush_tlb_page().\n\n\u003e \n\u003e There is a comment directly above pte_accessible() that explains how it works:\n\u003e \n\u003e /*\n\u003e  * Could the pte be present in the TLB? We must check mm_tlb_flush_pending\n\u003e  * so that we don\u0027t erroneously return false for pages that have been\n\u003e  * remapped as PROT_NONE but are yet to be flushed from the TLB.\n\u003e  */\n\nThis basically is correct but incomplete. mm_tlb_flush_pending() covers two addition cases relavent to this patch: unmapping and remapping to ro.\n \n\u003e Young (AF\u003d1), valid PTEs are the only types of entry that can be cached in a TLB per the architecture. If we looked at \u0027present\u0027 unconditionally we would over-invalidate for PROT_NONE mappings.\n\nCorrect. A (very limited) necessary evil as I explained earlier.\n\n\u003e If you don\u0027t want to use the gather API, then you can manipulate the pending flag manually, like we do for mprotect() but I wouldn\u0027t really recommend that. I would expect a per-VMA gather where we batch the invalidation using something like tlb_remove_tlb_entry(), just like we do on the madvise() path. The gather API isn\u0027t just about performance; it\u0027s also about correctness wrt things like concurrent mprotect() and munmap().\n\nGiven how tlb_flush() works on arm/arm64, which apparently I have overlooked, we need to pass highest_vm_end rather than -1. Per-vma tlb_gather/finish_mm() definitely works, but it seems to me it would further increase the overhead on other architectures.",
+      "parentUuid": "6880836e_467a0d07",
+      "range": {
+        "startLine": 2135,
+        "startChar": 2,
+        "endLine": 2135,
+        "endChar": 30
+      },
+      "revId": "694851c854b7836ffd9c561ae548fe4dc33d1218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

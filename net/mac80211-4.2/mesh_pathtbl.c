@@ -870,7 +870,7 @@ void mesh_plink_broken(struct sta_info *sta)
 			   sta->addr, paths_deactivated,
 			   sta->last_signal,
 			   signal_avg, sta->local->hw.medium_busy);
-		mesh_continuous_tx_fail_cnt(sta);
+		mesh_continuous_tx_fail_cnt(sta, NL80211_MPATH_BROKEN_NOTIFY);
 	}
 }
 

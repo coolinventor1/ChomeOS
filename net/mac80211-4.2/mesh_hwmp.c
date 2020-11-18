@@ -465,12 +465,16 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 	return (u32)result;
 }
 
-void mesh_continuous_tx_fail_cnt(struct sta_info *sta)
+void mesh_continuous_tx_fail_cnt(struct sta_info *sta,
+				 enum nl80211_mpath_change_notify event)
 {
 	int i;
 
 	if (sta->mesh->tx_fail_log != MESH_ENABLE_TX_FAIL_COUNT_LOG)
 		return;
+
+	cfg80211_cqm_mpath_change_notify(sta->sdata->dev, sta->sta.addr,
+					 event, GFP_ATOMIC);
 
 	sdata_info(sta->sdata, "MESH MPL continuous fail cnt :\n");
 	for (i = 0; i < MAX_TX_FAIL_CNT; i++)
@@ -513,6 +517,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 	int signal_avg;
 	bool process = true;
 	bool mpath_table_updated = 0;
+	bool mpath_metric_change = 0;
 	u8 hopcount;
 	u8 dest[ETH_ALEN];
 
@@ -629,7 +634,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 					  new_metric, action,
 					  sta->last_signal,
 					  signal_avg, sta->local->hw.medium_busy);
-				mesh_continuous_tx_fail_cnt(sta);
+				mpath_metric_change = 1;
 			}
 			mesh_path_assign_nexthop(mpath, sta);
 			mpath->flags |= MESH_PATH_SN_VALID;
@@ -693,7 +698,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 					  last_hop_metric, action,
 					  sta->last_signal,
 					  signal_avg, sta->local->hw.medium_busy);
-				mesh_continuous_tx_fail_cnt(sta);
+				mpath_metric_change = 1;
 			}
 			mesh_path_assign_nexthop(mpath, sta);
 			mpath->metric = last_hop_metric;
@@ -709,6 +714,9 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 		} else
 			spin_unlock_bh(&mpath->state_lock);
 	}
+
+	if (mpath_metric_change)
+		mesh_continuous_tx_fail_cnt(sta, NL80211_MPATH_METRIC_CHANGE);
 
 	rcu_read_unlock();
 	if (mpath_table_updated) {

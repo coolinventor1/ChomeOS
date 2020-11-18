@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f3118a7_ddef977c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T03:53:27Z",
+      "side": 1,
+      "message": "Yeah. I think it\u0027s better to have a separate variable like status and returns err in this function.",
+      "parentUuid": "c185c0e2_e5dd8333",
+      "range": {
+        "startLine": 4202,
+        "startChar": 8,
+        "endLine": 4202,
+        "endChar": 24
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f33fd245_dba7ddfd",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 7
@@ -347,6 +371,30 @@
       "side": 1,
       "message": "hci_remove_all_adv_monitor() will not continue removing if we are pending. Pending means, we send a removal command to the controller and need to wait for the result.\n\nTherefore, here we need to start \"remove all\" procedure again.",
       "parentUuid": "d1296f52_c031112d",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aeedea_4a9c08c1",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T03:53:27Z",
+      "side": 1,
+      "message": "Now I understand. Thanks for the clarifications.",
+      "parentUuid": "e93bc453_00615019",
       "range": {
         "startLine": 337,
         "startChar": 0,

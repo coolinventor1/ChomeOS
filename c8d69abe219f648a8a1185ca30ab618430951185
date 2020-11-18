@@ -22,6 +22,30 @@
       },
       "revId": "c8d69abe219f648a8a1185ca30ab618430951185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d9be0e_2839151f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1272113
+      },
+      "writtenOn": "2020-11-18T03:21:28Z",
+      "side": 1,
+      "message": "It was no conflict. Is \"BACKPORT\" label necessary here?",
+      "parentUuid": "7ff76fbe_277b8925",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "c8d69abe219f648a8a1185ca30ab618430951185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

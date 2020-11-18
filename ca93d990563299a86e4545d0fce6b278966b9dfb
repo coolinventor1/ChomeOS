@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a3670b_c8ec642c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 254
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-18T08:52:41Z",
+      "side": 1,
+      "message": "Update CL:2531808 (WIP: cpufreq: mediatek-cpufreq-hw with EM and SVS) for suspend/resume problem.",
+      "revId": "ca93d990563299a86e4545d0fce6b278966b9dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

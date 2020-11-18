@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ff1e1e_be359f44",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T07:33:57Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "4e6efaa0_df242a16",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e4cc01_237b62b8",
@@ -97,6 +121,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c680a3_be7d1b61",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T07:33:57Z",
+      "side": 1,
+      "message": "Will it be clearer to put this into previous if(err) block?",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ea880e2_09cfcbbe",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -137,6 +184,53 @@
         "startChar": 0,
         "endLine": 317,
         "endChar": 0
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb8c44b_2ac3cecc",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T07:33:57Z",
+      "side": 1,
+      "message": "Understood. Thanks.",
+      "parentUuid": "2b2b9d16_f78d9cbc",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc648ed_ef04cd82",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T07:33:57Z",
+      "side": 1,
+      "message": "Q: Are the handles always consecutive numbers? What if we remove some of them before controller powered off?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 40
       },
       "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

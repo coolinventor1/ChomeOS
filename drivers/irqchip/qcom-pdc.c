@@ -159,6 +159,7 @@ static int qcom_pdc_gic_set_type(struct irq_data *d, unsigned int type)
 {
 	int pin_out = d->hwirq;
 	enum pdc_irq_config_bits pdc_type;
+	int ret;
 
 	if (pin_out == GPIO_NO_WAKE_IRQ)
 		return 0;
@@ -189,7 +190,23 @@ static int qcom_pdc_gic_set_type(struct irq_data *d, unsigned int type)
 
 	pdc_reg_write(IRQ_i_CFG, pin_out, pdc_type);
 
-	return irq_chip_set_type_parent(d, type);
+	ret = irq_chip_set_type_parent(d, type);
+
+	/*
+	 * When we change types PDC can give a phantom interrupt.  Clear it.
+	 * Specifically it is seen that if a line is already high and we
+	 * change from detecting falling edges to detecting rising edges
+	 * (which means that the client wants to see when the line goes low
+	 * and then rises again) we get a phantom.
+	 *
+	 * Level interrupts should simply re-trigger immediately if they are
+	 * still pending.  For edge interrupts the client needs to be careful
+	 * anyway since it's undefined behavior for what happens if edges
+	 * show up as this function is executing.
+	 */
+	irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
+
+	return ret;
 }
 
 static struct irq_chip qcom_pdc_gic_chip = {

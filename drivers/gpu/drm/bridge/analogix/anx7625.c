@@ -1925,145 +1925,152 @@ static void anx7625_unregister_i2c_dummy_clients(struct anx7625_data *ctx)
 	i2c_unregister_device(ctx->i2c.tcpc_client);
 }
 
-int anx7625_hdmi_hw_params(struct device *dev, void *data,
+int anx7625_audio_hw_params(struct device *dev, void *data,
 			   struct hdmi_codec_daifmt *fmt,
 			   struct hdmi_codec_params *params)
 {
 	struct anx7625_data *ctx = dev_get_drvdata(dev);
+	int wl, ch, rate;
+	int ret = 0;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "setting %d Hz, %d bit, %d channels\n",
 			     params->sample_rate, params->sample_width,
 			     params->cea.channels);
 
+	if (fmt->fmt != HDMI_DSP_A) {
+		DRM_DEV_ERROR(dev, "only supports DSP_A\n");
+		return -EINVAL;
+	}
+	ret |= anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
+			AUDIO_CHANNEL_STATUS_6,
+			TDM_SLAVE_MODE);
+	ret |= anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
+			AUDIO_CONTROL_REGISTER,
+			TDM_TIMING_MODE);
+
+	/* Word length */
 	switch (params->sample_width) {
 	case 16:
-		ctx->aap.audio_word_length = AUDIO_W_LEN_16_20MAX;
+		wl = AUDIO_W_LEN_16_20MAX;
 		break;
 	case 18:
-		ctx->aap.audio_word_length = AUDIO_W_LEN_18_20MAX;
+		wl = AUDIO_W_LEN_18_20MAX;
 		break;
 	case 20:
-		ctx->aap.audio_word_length = AUDIO_W_LEN_20_20MAX;
+		wl = AUDIO_W_LEN_20_20MAX;
 		break;
 	case 24:
-		ctx->aap.audio_word_length = AUDIO_W_LEN_24_24MAX;
+		wl = AUDIO_W_LEN_24_24MAX;
 		break;
 	default:
 		DRM_DEV_DEBUG_DRIVER(dev, "wordlength: %d bit not support",
 				     params->sample_width);
 		return -EINVAL;
 	}
+	ret |= anx7625_write_and_or(ctx, ctx->i2c.tx_p2_client,
+				    AUDIO_CHANNEL_STATUS_5,
+				    0xf0, wl);
 
+	/* Channel num */
 	switch (params->cea.channels) {
 	case 2:
-		ctx->aap.audio_ch = I2S_CH_2;
+		ch = I2S_CH_2;
 		break;
 	case 4:
-		ctx->aap.audio_ch = TDM_CH_4;
+		ch = TDM_CH_4;
 		break;
 	case 6:
-		ctx->aap.audio_ch = TDM_CH_6;
+		ch = TDM_CH_6;
 		break;
 	case 8:
-		ctx->aap.audio_ch = TDM_CH_8;
+		ch = TDM_CH_8;
 		break;
 	default:
 		DRM_DEV_DEBUG_DRIVER(dev, "channel number: %d not support",
 				     params->cea.channels);
 		return -EINVAL;
 	}
+	ret = anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
+				AUDIO_CHANNEL_STATUS_6, ch << 5);
 
+	/* FS */
 	switch (params->sample_rate) {
 	case 32000:
-		ctx->aap.audio_rate = AUDIO_FS_32K;
+		rate = AUDIO_FS_32K;
 		break;
 	case 44100:
-		ctx->aap.audio_rate = AUDIO_FS_441K;
+		rate = AUDIO_FS_441K;
 		break;
 	case 48000:
-		ctx->aap.audio_rate = AUDIO_FS_48K;
+		rate = AUDIO_FS_48K;
 		break;
 	case 88200:
-		ctx->aap.audio_rate = AUDIO_FS_882K;
+		rate = AUDIO_FS_882K;
 		break;
 	case 96000:
-		ctx->aap.audio_rate = AUDIO_FS_96K;
+		rate = AUDIO_FS_96K;
 		break;
 	case 176400:
-		ctx->aap.audio_rate = AUDIO_FS_1764K;
+		rate = AUDIO_FS_1764K;
 		break;
 	case 192000:
-		ctx->aap.audio_rate = AUDIO_FS_192K;
+		rate = AUDIO_FS_192K;
 		break;
 	default:
 		DRM_DEV_DEBUG_DRIVER(dev, "sample rate: %d not support",
 				     params->sample_rate);
 		return -EINVAL;
 	}
-
-
-	ctx->aap.audio_start = 1;
+	ret |= anx7625_write_and_or(ctx, ctx->i2c.tx_p2_client,
+				    AUDIO_CHANNEL_STATUS_4,
+				    0xf0, rate);
 
 	return 0;
 }
 
-static int audio_startup(struct device *dev, void *data)
+static int anx7625_audio_startup(struct device *dev, void *data)
 {
-	int ret;
-	struct anx7625_data *ctx = dev_get_drvdata(dev);
-
-	if (!ctx->aap.audio_start) {
-		DRM_DEV_DEBUG_DRIVER(dev, "audio_start didn't raise up.\n");
-		return 0;
-	}
-
-	/* Channel num */
-	ret = anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
-				AUDIO_CHANNEL_STATUS_6, ctx->aap.audio_ch << 5);
-
-	/* FS */
-	ret |= anx7625_write_and_or(ctx, ctx->i2c.tx_p2_client,
-				    AUDIO_CHANNEL_STATUS_4,
-				    0xf0, ctx->aap.audio_rate);
-	/* Word length */
-	ret |= anx7625_write_and_or(ctx, ctx->i2c.tx_p2_client,
-				    AUDIO_CHANNEL_STATUS_5,
-				    0xf0, ctx->aap.audio_word_length);
-	/* I2S */
-	if (ctx->aap.audio_ch == I2S_CH_2) {
-		ret |= anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
-					AUDIO_CHANNEL_STATUS_6,
-					I2S_SLAVE_MODE);
-		ret |= anx7625_write_and(ctx, ctx->i2c.tx_p2_client,
-					 AUDIO_CONTROL_REGISTER,
-					 ~TDM_TIMING_MODE);
-	} else {
-		ret |= anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
-					AUDIO_CHANNEL_STATUS_6,
-					TDM_SLAVE_MODE);
-		ret |= anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
-					 AUDIO_CONTROL_REGISTER,
-					 TDM_TIMING_MODE);
-	}
-
-	/* Audio change flag */
-	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p0_client,
-				AP_AV_STATUS, AP_AUDIO_CHG);
-
-	if (ret < 0)
-		DRM_DEV_ERROR(dev, "fail to config audio.\n");
-
-	DRM_DEV_DEBUG_DRIVER(dev, "audio start\n");
-
-	return ret;
+	DRM_DEV_DEBUG_DRIVER(dev, "%s\n", __func__);
+	return 0;
 }
 
-static void audio_shutdown(struct device *dev, void *data)
+static void anx7625_audio_shutdown(struct device *dev, void *data)
+{
+	DRM_DEV_DEBUG_DRIVER(dev, "%s\n", __func__);
+}
+
+static void anx7625_audio_work(struct work_struct *work)
+{
+	struct anx7625_data *ctx = container_of(work, struct anx7625_data,
+						audio_dwork.work);
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+
+	anx7625_write_or(ctx, ctx->i2c.rx_p0_client,
+			AP_AV_STATUS, AP_AUDIO_CHG);
+}
+
+static int anx7625_audio_trigger(struct device *dev, int event)
 {
 	struct anx7625_data *ctx = dev_get_drvdata(dev);
 
-	ctx->aap.audio_start = 0;
-	DRM_DEV_DEBUG_DRIVER(dev, "audio shutdown\n");
+	/* NOTE: it is atomic context */
+
+	DRM_DEV_DEBUG_DRIVER(dev, "event: %d", event);
+	switch (event) {
+	case HDMI_CODEC_TRIGGER_EVENT_START:
+	case HDMI_CODEC_TRIGGER_EVENT_RESUME:
+		queue_delayed_work(system_wq, &ctx->audio_dwork,
+				   msecs_to_jiffies(10));
+		break;
+	case HDMI_CODEC_TRIGGER_EVENT_STOP:
+	case HDMI_CODEC_TRIGGER_EVENT_SUSPEND:
+		cancel_delayed_work(&ctx->audio_dwork);
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
 }
 
 static int anx7625_hdmi_i2s_get_dai_id(struct snd_soc_component *component,
@@ -2085,10 +2092,11 @@ static int anx7625_hdmi_i2s_get_dai_id(struct snd_soc_component *component,
 }
 
 static const struct hdmi_codec_ops anx7625_codec_ops = {
-	.hw_params	= anx7625_hdmi_hw_params,
-	.audio_shutdown = audio_shutdown,
-	.audio_startup	= audio_startup,
+	.hw_params	= anx7625_audio_hw_params,
+	.audio_shutdown = anx7625_audio_shutdown,
+	.audio_startup	= anx7625_audio_startup,
 	.get_dai_id	= anx7625_hdmi_i2s_get_dai_id,
+	.trigger	= anx7625_audio_trigger,
 };
 
 static const struct hdmi_codec_pdata codec_data = {
@@ -2119,6 +2127,8 @@ static int anx7625_register_audio(struct device *dev, struct anx7625_data *ctx)
 
 	if (IS_ERR(ctx->audio_pdev))
 		return IS_ERR(ctx->audio_pdev);
+
+	INIT_DELAYED_WORK(&ctx->audio_dwork, anx7625_audio_work);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "bound to %s", HDMI_CODEC_DRV_NAME);
 

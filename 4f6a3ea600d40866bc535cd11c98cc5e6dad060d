@@ -16,6 +16,23 @@
       "message": "This should improve things a bit, but feel free to suggest something simpler.",
       "revId": "4f6a3ea600d40866bc535cd11c98cc5e6dad060d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd55a96_8812dc33",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1269265
+      },
+      "writtenOn": "2020-11-18T09:50:06Z",
+      "side": 1,
+      "message": "Lets give back the CAPTURE buffers if there are any\ncase VENUS_DEC_STATE_SEEK:\nvdec_cancel_dst_buffers(inst);\nbreak:",
+      "revId": "4f6a3ea600d40866bc535cd11c98cc5e6dad060d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

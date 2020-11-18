@@ -39,6 +39,30 @@
       },
       "revId": "d6e2e519f4bfac6c25db8320e97b1381cf1e1a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a32cad_d95a9566",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T03:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a72653_ebcc7cdd",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "d6e2e519f4bfac6c25db8320e97b1381cf1e1a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

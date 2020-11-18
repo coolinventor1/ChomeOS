@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac2f7c8_016afe24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T05:00:27Z",
+      "side": 1,
+      "message": "Thanks for review, would still modify this CL with Miao\u0027s comment on the previous CL which also have impact on this CL.",
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f982b05c_536b4678",
@@ -255,6 +272,30 @@
       "side": 1,
       "message": "Yeah. I think it\u0027s better to have a separate variable like status and returns err in this function.",
       "parentUuid": "c185c0e2_e5dd8333",
+      "range": {
+        "startLine": 4202,
+        "startChar": 8,
+        "endLine": 4202,
+        "endChar": 24
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df02270e_4dcdc6ef",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4202,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T05:00:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f3118a7_ddef977c",
       "range": {
         "startLine": 4202,
         "startChar": 8,

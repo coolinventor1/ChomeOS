@@ -33,6 +33,24 @@
       "message": "This looks like dirty hack, see bug, and I think there is an email thread too...",
       "revId": "70225ee0745b25e94b21205c0576b414eeb23449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb768bda_0a780971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351360
+      },
+      "writtenOn": "2020-11-18T05:36:56Z",
+      "side": 1,
+      "message": "from the FA done by Analogix, there is no other mechanism to detect this failure mode (from the chipset), is there a better way to make this not look like a hack?",
+      "parentUuid": "7532f764_9c94a099",
+      "revId": "70225ee0745b25e94b21205c0576b414eeb23449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

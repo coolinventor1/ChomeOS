@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329cdb80_90df6e28",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T04:22:00Z",
+      "side": 1,
+      "message": "We already update background scan in msft_le_monitor_advertisement_cb, is this also needed?",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e4cc01_237b62b8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T04:22:00Z",
+      "side": 1,
+      "message": "Why should we return here?",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea880e2_09cfcbbe",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-18T04:22:00Z",
+      "side": 1,
+      "message": "Are these change supposed to be in this patch?",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf97a33_33403337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2020-11-18T13:05:28Z",
+      "side": 1,
+      "message": "This merge is to bring recent updates from Android Common Kernel after the branch (chromeos-5.4-arcvm) has been created.",
+      "revId": "a2ed23cca71c174464eb262e76edb32fdecca6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

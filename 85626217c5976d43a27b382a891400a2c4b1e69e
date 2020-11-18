@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "529f4e7e_11cbc00b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T07:43:27Z",
+      "side": 1,
+      "message": "Agreed. Will do this instead:\n  \nif (!err)\n  return;\n  \nhci_free_adv_monitor(hdev, monitor);\nhandle++;",
+      "parentUuid": "09c680a3_be7d1b61",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ea880e2_09cfcbbe",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -226,6 +250,30 @@
       "writtenOn": "2020-11-18T07:33:57Z",
       "side": 1,
       "message": "Q: Are the handles always consecutive numbers? What if we remove some of them before controller powered off?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 40
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706eed95_0e8241d0",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T07:43:27Z",
+      "side": 1,
+      "message": "The handles are not guaranteed to be consecutive.\nThe function idr_get_next() inside reregister_monitor_on_restart() will find the monitor with the smallest handle which is equal or greater than the handle we provide, which should be good enough to iterate all monitors.",
+      "parentUuid": "fbc648ed_ef04cd82",
       "range": {
         "startLine": 349,
         "startChar": 0,

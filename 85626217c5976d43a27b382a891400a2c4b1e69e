@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e6efaa0_df242a16",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T04:58:37Z",
+      "side": 1,
+      "message": "for controller restart sequence, we don\u0027t call hci_update_background_scan() on msft_le_monitor_advertisement_cb since msft-\u003eflags.ready is false. Therefore, we need it here.\n\nAnother way to do it is don\u0027t check for msft-\u003eflags.ready in msft_le_monitor_advertisement_cb when updating hci_update_background_scan(), but this would call hci_update_background_scan() many times even though only the final call would be necessary. Therefore I added the check.",
+      "parentUuid": "329cdb80_90df6e28",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e4cc01_237b62b8",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15e8cf31_db9f717b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T04:58:37Z",
+      "side": 1,
+      "message": "It means the add_monitor request is being sent to the controller, so we should wait for the callback before continuing.\nWill add comment to clarify.",
+      "parentUuid": "a7e4cc01_237b62b8",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ea880e2_09cfcbbe",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-18T04:22:00Z",
       "side": 1,
       "message": "Are these change supposed to be in this patch?",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2b9d16_f78d9cbc",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-18T04:58:37Z",
+      "side": 1,
+      "message": "Yes, this is line 265-267 from the base commit.\nBasically I wanted to reregister all monitors on controller start, therefore we should not just return like what we initially do.",
+      "parentUuid": "9ea880e2_09cfcbbe",
       "range": {
         "startLine": 313,
         "startChar": 0,

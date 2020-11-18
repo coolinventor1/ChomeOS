@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156b1066_8ef8d391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 250
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-18T05:25:18Z",
+      "side": 1,
+      "message": "Roll back to patch set 247.",
+      "revId": "2d98f07e89f6266241039dded8b488a7d446e286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

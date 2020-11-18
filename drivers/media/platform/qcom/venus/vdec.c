@@ -995,7 +995,10 @@ static int vdec_start_output(struct venus_inst *inst)
 
 	if (inst->codec_state == VENUS_DEC_STATE_SEEK) {
 		ret = venus_helper_process_initial_out_bufs(inst);
-		inst->codec_state = VENUS_DEC_STATE_DECODING;
+		if (inst->next_buf_last)
+			inst->codec_state = VENUS_DEC_STATE_DRC;
+		else
+			inst->codec_state = VENUS_DEC_STATE_DECODING;
 		goto done;
 	}
 
@@ -1124,6 +1127,7 @@ static int vdec_stop_output(struct venus_inst *inst)
 	case VENUS_DEC_STATE_DECODING:
 	case VENUS_DEC_STATE_DRAIN:
 	case VENUS_DEC_STATE_STOPPED:
+	case VENUS_DEC_STATE_DRC:
 		ret = hfi_session_flush(inst, HFI_FLUSH_ALL, true);
 		inst->codec_state = VENUS_DEC_STATE_SEEK;
 		break;
@@ -1391,8 +1395,6 @@ static void vdec_event_change(struct venus_inst *inst,
 		struct vb2_v4l2_buffer *last;
 		int ret;
 
-		inst->next_buf_last = true;
-
 		last = v4l2_m2m_last_dst_buf(inst->m2m_ctx);
 		if (last) {
 			ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
@@ -1401,6 +1403,7 @@ static void vdec_event_change(struct venus_inst *inst,
 		}
 	}
 
+	inst->next_buf_last = true;
 	inst->reconfig = true;
 	v4l2_event_queue_fh(&inst->fh, &ev);
 	wake_up(&inst->reconf_wait);

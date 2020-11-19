@@ -655,7 +655,7 @@
 				reg = <MT8192_POWER_DOMAIN_CONN>;
 			};
 
-			mfg@MT8192_POWER_DOMAIN_MFG0 {
+			mfg0: mfg@MT8192_POWER_DOMAIN_MFG0 {
 				reg = <MT8192_POWER_DOMAIN_MFG0>;
 				#address-cells = <1>;
 				#size-cells = <0>;

@@ -3990,7 +3990,13 @@ int regulator_get_voltage_rdev(struct regulator_dev *rdev)
 	} else if (rdev->desc->fixed_uV && (rdev->desc->n_voltages == 1)) {
 		ret = rdev->desc->fixed_uV;
 	} else if (rdev->supply) {
+<<<<<<< HEAD   (aabf84 CHROMIUM: ASoC: intel: sof_rt5682: Fix PCM id of HDMI device)
 		ret = regulator_get_voltage_rdev(rdev->supply->rdev);
+=======
+		ret = _regulator_get_voltage(rdev->supply->rdev);
+	} else if (rdev->supply_name) {
+		return -EPROBE_DEFER;
+>>>>>>> BRANCH (2c7461 Linux 4.19.158)
 	} else {
 		return -EINVAL;
 	}

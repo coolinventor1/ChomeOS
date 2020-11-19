@@ -201,8 +201,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	clk_bulk_disable_unprepare(mfg->num_clks, mfg->clks);
 
 	for (i = kbdev->num_pm_domains - 1; i >= 0; i--) {
-		pm_runtime_mark_last_busy(kbdev->pm_domain_devs[i]);
-		error = pm_runtime_put_autosuspend(kbdev->pm_domain_devs[i]);
+		error = pm_runtime_put_sync(kbdev->pm_domain_devs[i]);
 		if (error < 0)
 			dev_err(kbdev->dev,
 				"Power off core %d failed (err: %d)\n",
@@ -368,7 +367,7 @@ static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 
 static int platform_init(struct kbase_device *kbdev)
 {
-	int err, i;
+	int err;
 	struct mfg_base *mfg;
 
 	mfg = devm_kzalloc(kbdev->dev, sizeof(*mfg), GFP_KERNEL);
@@ -380,10 +379,6 @@ static int platform_init(struct kbase_device *kbdev)
 		return err;
 
 	kbdev->platform_context = mfg;
-	for (i = 0; i < kbdev->num_pm_domains; i++) {
-		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i], 50);
-		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
-	}
 
 	err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[sub].clk);
 	if (err) {

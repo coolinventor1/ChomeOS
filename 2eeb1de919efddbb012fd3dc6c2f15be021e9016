@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc70b1f_86b1b5bd",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4029,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-19T23:49:50Z",
+      "side": 1,
+      "message": "Should we validate these parameters before storing.",
+      "range": {
+        "startLine": 4029,
+        "startChar": 5,
+        "endLine": 4029,
+        "endChar": 22
+      },
+      "revId": "2eeb1de919efddbb012fd3dc6c2f15be021e9016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

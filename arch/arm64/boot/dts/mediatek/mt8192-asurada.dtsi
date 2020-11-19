@@ -280,6 +280,12 @@
 	interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
 };
 
+&scpsys {
+	mfg@MT8192_POWER_DOMAIN_MFG0 {
+		mfg-supply = <&mt6315_7_vbuck1>;
+	};
+};
+
 &spmi {
 	grpid = <11>;
 	mt6315_6: mt6315@6 {

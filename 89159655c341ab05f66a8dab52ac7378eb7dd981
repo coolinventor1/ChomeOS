@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4839e69_f6e21880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 255
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-19T03:01:34Z",
+      "side": 1,
+      "message": "Pick CL:2546673 (WIP: clk: mediatek: Remove MT8192 unused clock)",
+      "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

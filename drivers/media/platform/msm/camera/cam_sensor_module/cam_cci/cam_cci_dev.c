@@ -350,7 +350,7 @@ static long cam_cci_subdev_do_ioctl(
 	struct video_device *vdev = video_devdata(file);
 	struct v4l2_subdev *sd = vdev_to_v4l2_subdev(vdev);
 
-	return cam_cci_subdev_ioctl(sd, cmd, NULL);
+	return cam_cci_subdev_ioctl(sd, cmd, arg);
 }
 
 static long cam_cci_subdev_fops_ioctl(struct file *file, unsigned int cmd,
@@ -363,10 +363,8 @@ static long cam_cci_subdev_fops_ioctl(struct file *file, unsigned int cmd,
 static long cam_cci_subdev_fops_compat_ioctl(struct file *file,
 	unsigned int cmd, unsigned long arg)
 {
-	struct video_device *vdev = video_devdata(file);
-	struct v4l2_subdev *sd = vdev_to_v4l2_subdev(vdev);
-
-	return v4l2_subdev_call(sd, core, ioctl, cmd, NULL);
+	return cam_cci_subdev_fops_ioctl(file, cmd,
+					 (unsigned long)compat_ptr(arg));
 }
 #endif
 

@@ -16,6 +16,24 @@
       "message": "1. tlb batching in clear_refs_write had done flush_tlb_mm, not batching.\n2. ARM\u0027s pte_accessible implementation broke it like the other bug Yu found\n3. Below commit fixed the other bug in the description but fixed 2\u0027s regression by chance but introduced non TLB flush bug\n4. This patch fixes the non TLB flushing bug.\n\ncommit b3a81d0841a9\nAuthor: Minchan Kim \u003cminchan@kernel.org\u003e\nDate:   Thu Aug 10 15:24:15 2017 -0700\n\n    mm: fix KSM data corruption\n\n\nSeems like to be complicated.\nYu, Do you mind upstreaming this patch?",
       "revId": "82d99acc59fff20d822f1e0773d75a9ecf54b275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4f0bbe_d9a5647a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-11-19T19:34:58Z",
+      "side": 1,
+      "message": "\u003e 1. tlb batching in clear_refs_write had done flush_tlb_mm, not batching.\n\nI think you meant reclaim_write :)\n\n\u003e 2. ARM\u0027s pte_accessible implementation broke it like the other bug Yu found\n\nRight.\n\n\u003e 3. Below commit fixed the other bug in the description but fixed 2\u0027s regression by chance but introduced non TLB flush bug\n\nUnfortunately yes.\n\n\u003e 4. This patch fixes the non TLB flushing bug.\n\u003e \n\u003e commit b3a81d0841a9\n\u003e Author: Minchan Kim \u003cminchan@kernel.org\u003e\n\u003e Date:   Thu Aug 10 15:24:15 2017 -0700\n\u003e \n\u003e     mm: fix KSM data corruption\n\nYou got it.\n\n\u003e Seems like to be complicated.\n\u003e Yu, Do you mind upstreaming this patch?\n\nWe are discussing an upstream solution and other concerns in the bug.\n\nThanks for reviewing!",
+      "parentUuid": "d574f776_1aab0fdc",
+      "revId": "82d99acc59fff20d822f1e0773d75a9ecf54b275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

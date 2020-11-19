@@ -105,6 +105,23 @@
       "parentUuid": "de8b9961_b014b284",
       "revId": "f1dfa3d6eea66c08e44f1a747f5bce92de57d020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc8ac94_12fa520b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T07:44:31Z",
+      "side": 1,
+      "message": "Need to set verified too.",
+      "revId": "f1dfa3d6eea66c08e44f1a747f5bce92de57d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

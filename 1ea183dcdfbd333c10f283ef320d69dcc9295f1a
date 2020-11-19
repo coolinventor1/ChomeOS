@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "949677da_1ee0bd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270030
+      },
+      "writtenOn": "2020-11-19T11:34:31Z",
+      "side": 1,
+      "message": "Sorry! I just helped cherry pick for factory branch but I don\u0027t know how to modify the code of kernel.",
+      "revId": "1ea183dcdfbd333c10f283ef320d69dcc9295f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d432abc_4362061b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-willow.dts",
         "patchSetId": 2

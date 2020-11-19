@@ -329,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac06b29_9fe97a15",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4208,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-19T04:48:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f33fd245_dba7ddfd",
+      "range": {
+        "startLine": 4208,
+        "startChar": 8,
+        "endLine": 4208,
+        "endChar": 32
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "066ab95c_ed650b67",
@@ -352,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998084c5_fcd2da13",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-19T04:48:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "066ab95c_ed650b67",
+      "range": {
+        "startLine": 4221,
+        "startChar": 9,
+        "endLine": 4221,
+        "endChar": 34
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f60d942_f74f2201",
@@ -365,6 +413,30 @@
       "writtenOn": "2020-11-16T09:12:58Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 4223,
+        "startChar": 9,
+        "endLine": 4223,
+        "endChar": 27
+      },
+      "revId": "6634ec79e21920f7d0fc4c6491f56bb31ff08430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f642fa2e_699444db",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4223,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-19T04:48:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f60d942_f74f2201",
       "range": {
         "startLine": 4223,
         "startChar": 9,

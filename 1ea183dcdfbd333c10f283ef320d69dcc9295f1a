@@ -16,6 +16,46 @@
       "message": "please fix the conflict",
       "revId": "1ea183dcdfbd333c10f283ef320d69dcc9295f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cdfa7a_91420730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-19T08:39:40Z",
+      "side": 1,
+      "message": "Hi Peter,\nCan you please revert this, cherry-pick again, and fix the conflict?\nThanks.",
+      "revId": "1ea183dcdfbd333c10f283ef320d69dcc9295f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d432abc_4362061b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-willow.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-19T08:39:40Z",
+      "side": 1,
+      "message": "Please fix the conflict.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 84
+      },
+      "revId": "1ea183dcdfbd333c10f283ef320d69dcc9295f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

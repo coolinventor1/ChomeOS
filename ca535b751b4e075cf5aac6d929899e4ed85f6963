@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b4092e_28b141e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270030
+      },
+      "writtenOn": "2020-11-19T08:30:55Z",
+      "side": 1,
+      "message": "Cherry pick to Factory branch",
+      "revId": "ca535b751b4e075cf5aac6d929899e4ed85f6963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

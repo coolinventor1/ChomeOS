@@ -1416,6 +1416,9 @@ static int dwc3_probe(struct platform_device *pdev)
 
 	void __iomem		*regs;
 
+	if (!strcmp(dev_name(&pdev->dev), "a600000.dwc3"))
+		return -ENOMEM;
+
 	dwc = devm_kzalloc(dev, sizeof(*dwc), GFP_KERNEL);
 	if (!dwc)
 		return -ENOMEM;

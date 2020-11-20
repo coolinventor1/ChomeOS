@@ -152,11 +152,14 @@ drivers_allowlist_lockdown_store(struct bus_type *bus, const char *buf,
 	/* Unlock the drivers */
 	drivers_allowlist_lockdown = false;
 
+	up_write(&lockdown_sem);
+
 	/* Attach any devices blocked earlier, subject to allowlist */
 	for_each_pci_dev(dev) {
 		if (dev->untrusted && !device_attach(&dev->dev))
 			pci_dbg(dev, "No driver\n");
 	}
+	return ret;
 out:
 	up_write(&lockdown_sem);
 	return ret;

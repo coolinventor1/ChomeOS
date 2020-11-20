@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab4a24_f4eee5d0",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:52:36Z",
+      "side": 1,
+      "message": "Yes ,-)",
+      "parentUuid": "ce6faabc_c7593c29",
+      "range": {
+        "startLine": 1449,
+        "startChar": 20,
+        "endLine": 1449,
+        "endChar": 21
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b51a9db_2192e734",

@@ -69,6 +69,24 @@
       "parentUuid": "2c9e8ece_9a28ece9",
       "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92efb91b_b1ee70aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 255
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-11-20T07:52:28Z",
+      "side": 1,
+      "message": "Hi CK,\n\nI try to update kernel with patch#256, the right USB-c external display works. But unfortunately, the left USB-c external display becomes broken.",
+      "parentUuid": "2ab491a2_bf9729b0",
+      "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

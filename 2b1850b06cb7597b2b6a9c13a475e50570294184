@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d42e2e_572b9578",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "A small comment about the meaning of the return value would be nice.",
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a52802d_2697f42e",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "Maybe simpler?\n\n\tu8 old_val \u003d unit-\u003egpio.gpio_privacy_value;\n\n\tunit-\u003egpio.gpio_privacy_value \u003d gpiod_get_value(unit-\u003egpio.gpio_privacy);\n\n\treturn unit-\u003egpio.gpio_privacy_value !\u003d old_val;",
+      "range": {
+        "startLine": 1428,
+        "startChar": 0,
+        "endLine": 1435,
+        "endChar": 12
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6462b0d2_c01080e0",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "nit: double space",
+      "range": {
+        "startLine": 1449,
+        "startChar": 20,
+        "endLine": 1449,
+        "endChar": 21
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b51a9db_2192e734",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "err, you\u0027re doing this just below again.",
+      "range": {
+        "startLine": 1478,
+        "startChar": 24,
+        "endLine": 1478,
+        "endChar": 54
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071ecb91_d681771e",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "nit/style: You can put the WARN_ONCE inside the if:\n\nif (WARN_ONCE(!unit, ....)",
+      "range": {
+        "startLine": 1482,
+        "startChar": 0,
+        "endLine": 1483,
+        "endChar": 11
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0f7345_2dabf632",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T13:22:42Z",
+      "side": 1,
+      "message": "nit: 2 space to align with bControlSize",
+      "range": {
+        "startLine": 359,
+        "startChar": 5,
+        "endLine": 359,
+        "endChar": 6
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -30,6 +30,11 @@
 		sensor-position-pitch = <0>;
 		sensor-position-yaw = <180>;
 		power-domains = <&camcc TITAN_TOP_GDSC>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000>;
+		rgltr-max-voltage = <1800000>;
+		rgltr-load-current = <0>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_standby1_active

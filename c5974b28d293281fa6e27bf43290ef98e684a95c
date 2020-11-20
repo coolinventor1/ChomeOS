@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc70bde_3da6c710",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T08:32:51Z",
+      "side": 1,
+      "message": "nit: The naming is quite generic, can we add a comment here or rename?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1a4f73_0414208a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T08:32:51Z",
+      "side": 1,
+      "message": "We remove the validity check from __msft_add_monitor_pattern(), how do we capture the invalid pattern where the monitors are added while the controller is off and later on the controller is powered on?",
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

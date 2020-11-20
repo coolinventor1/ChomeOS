@@ -16,6 +16,23 @@
       "message": "Pick CL:2546673 (WIP: clk: mediatek: Remove MT8192 unused clock)",
       "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc8b067_7a9cf17a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 255
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-11-20T05:19:29Z",
+      "side": 1,
+      "message": "Hi CK,\nPlease help include CL:2507199 and related (total 8 CLs) into Asurada ToT, thanks.",
+      "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df912b8_ca40f95f",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-11-20T13:44:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98d42e2e_572b9578",
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a52802d_2697f42e",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-20T13:22:42Z",
       "side": 1,
       "message": "Maybe simpler?\n\n\tu8 old_val \u003d unit-\u003egpio.gpio_privacy_value;\n\n\tunit-\u003egpio.gpio_privacy_value \u003d gpiod_get_value(unit-\u003egpio.gpio_privacy);\n\n\treturn unit-\u003egpio.gpio_privacy_value !\u003d old_val;",
+      "range": {
+        "startLine": 1428,
+        "startChar": 0,
+        "endLine": 1435,
+        "endChar": 12
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5530eb_a83337e0",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1435,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-11-20T13:44:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a52802d_2697f42e",
       "range": {
         "startLine": 1428,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6faabc_c7593c29",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-11-20T13:44:01Z",
+      "side": 1,
+      "message": "Do you catch this manually?",
+      "parentUuid": "6462b0d2_c01080e0",
+      "range": {
+        "startLine": 1449,
+        "startChar": 20,
+        "endLine": 1449,
+        "endChar": 21
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b51a9db_2192e734",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74abdee2_aa6575d5",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-11-20T13:44:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b51a9db_2192e734",
+      "range": {
+        "startLine": 1478,
+        "startChar": 24,
+        "endLine": 1478,
+        "endChar": 54
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071ecb91_d681771e",
@@ -100,6 +190,30 @@
       "writtenOn": "2020-11-20T13:22:42Z",
       "side": 1,
       "message": "nit/style: You can put the WARN_ONCE inside the if:\n\nif (WARN_ONCE(!unit, ....)",
+      "range": {
+        "startLine": 1482,
+        "startChar": 0,
+        "endLine": 1483,
+        "endChar": 11
+      },
+      "revId": "2b1850b06cb7597b2b6a9c13a475e50570294184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39da43d_99395650",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-11-20T13:44:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "071ecb91_d681771e",
       "range": {
         "startLine": 1482,
         "startChar": 0,

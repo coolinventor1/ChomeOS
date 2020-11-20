@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c34655_7c4df1b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364981
+      },
+      "writtenOn": "2020-11-20T10:17:20Z",
+      "side": 1,
+      "message": "Quanta verified this CL through test plan in b/171376073#comment35.",
+      "revId": "7348b333de9e9539e1df4c690cc3798106c5cf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "2eeb1de919efddbb012fd3dc6c2f15be021e9016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb65f09_c8253ab4",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4029,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:30:19Z",
+      "side": 1,
+      "message": "It is going to be validated in the add monitor part.",
+      "parentUuid": "adc70b1f_86b1b5bd",
+      "range": {
+        "startLine": 4029,
+        "startChar": 5,
+        "endLine": 4029,
+        "endChar": 22
+      },
+      "revId": "2eeb1de919efddbb012fd3dc6c2f15be021e9016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Hi CK,\nPlease help include CL:2507199 and related (total 8 CLs) into Asurada ToT, thanks.",
       "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9e8ece_9a28ece9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 255
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-11-20T05:21:38Z",
+      "side": 1,
+      "message": "It would be better to make a squash of those CLs and include as \"DO-NOT-SUBMIT: Snapshot of anx7625 port switching patches\", so it\u0027s easier to be updated later.",
+      "parentUuid": "3bc8b067_7a9cf17a",
+      "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

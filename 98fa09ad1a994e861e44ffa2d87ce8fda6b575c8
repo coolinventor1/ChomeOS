@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116b4edc_d2c59ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 257
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-20T07:28:52Z",
+      "side": 1,
+      "message": "Pick CL:2543870 (FROMGIT: ASoC: Fix vaud18 power leakage of mt6359), CL:2543871 (FROMGIT: ASoC: Remove mt6359_platform_driver_remove), CL:2551864 (FROMLIST: ASoC: mediatek: mt6359: Fix regulator_dev_lookup() fails for id \"LDO_VAUD18\"), CL:2537213 (CHROMIUM: arm64: dts: mt8192: asurada: remove regulator-always-on property)",
+      "revId": "98fa09ad1a994e861e44ffa2d87ce8fda6b575c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

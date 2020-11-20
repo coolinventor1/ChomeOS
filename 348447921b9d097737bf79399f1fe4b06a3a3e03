@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b66791d_ecebbecf",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "981960a9_527aa3f6",
+      "range": {
+        "startLine": 3124,
+        "startChar": 0,
+        "endLine": 3126,
+        "endChar": 15
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baf187e8_818b85b4",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c80b69_203a9d7c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baf187e8_818b85b4",
+      "range": {
+        "startLine": 3142,
+        "startChar": 5,
+        "endLine": 3142,
+        "endChar": 34
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0689471f_390c207e",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-20T07:34:52Z",
       "side": 1,
       "message": "We also need to check MGMT_OP_SET_LE.",
+      "range": {
+        "startLine": 4208,
+        "startChar": 5,
+        "endLine": 4208,
+        "endChar": 57
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90b0541_d1c2d9a1",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4208,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0689471f_390c207e",
       "range": {
         "startLine": 4208,
         "startChar": 5,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7fdb843_76d3cfbe",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Then I will change to __u16 pending_remove_handle",
+      "parentUuid": "bf2cc954_d4248657",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c71cef3d_5a4f7005",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 8
@@ -123,6 +219,30 @@
       "writtenOn": "2020-11-20T07:34:52Z",
       "side": 1,
       "message": "Consider using function names such as *_get_*_by_* or *_find_*_by_*. These two are widely used in net/bluetooth for look-up like this. \n\nThis looks similar to the one below, perhaps we can combine these two by adding a field \"bool is_msft\".",
+      "range": {
+        "startLine": 221,
+        "startChar": 54,
+        "endLine": 221,
+        "endChar": 75
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a552379_64387fca",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c71cef3d_5a4f7005",
       "range": {
         "startLine": 221,
         "startChar": 54,
@@ -146,6 +266,24 @@
       "writtenOn": "2020-11-20T07:34:52Z",
       "side": 1,
       "message": "nit: It can be handy to add few bt_dev_dbg to the entry of each component along the call path, such as mgmt, hci_core and msft.",
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b938658_b1fc539b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c16f1660_3e362fec",
       "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4be468a_c184d4f3",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "hci_remove_all_adv_monitor() stops removing the monitors when a request needs to be forwarded to the controller (i.e. pending). Therefore we need to restart the \"remove all\" procedure here.",
+      "parentUuid": "2595504d_129ef569",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 38
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83bde5ea_eb4e3524",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 8
@@ -186,6 +348,30 @@
       "writtenOn": "2020-11-20T07:34:52Z",
       "side": 1,
       "message": "We should avoid direct call from msft to mgmt, msft should interact with hci_core instead.",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 33
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4910546b_5bad2494",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83bde5ea_eb4e3524",
       "range": {
         "startLine": 351,
         "startChar": 1,

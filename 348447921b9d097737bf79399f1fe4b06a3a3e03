@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2c6a26_6b43ec03",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T08:15:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7fdb843_76d3cfbe",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c71cef3d_5a4f7005",
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "hci_remove_all_adv_monitor() stops removing the monitors when a request needs to be forwarded to the controller (i.e. pending). Therefore we need to restart the \"remove all\" procedure here.",
       "parentUuid": "2595504d_129ef569",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 38
+      },
+      "revId": "348447921b9d097737bf79399f1fe4b06a3a3e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289e918f_f073ded8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T08:15:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4be468a_c184d4f3",
       "range": {
         "startLine": 336,
         "startChar": 12,

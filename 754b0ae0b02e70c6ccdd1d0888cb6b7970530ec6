@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b29d9c_09f68263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 256
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-20T06:50:41Z",
+      "side": 1,
+      "message": "Pick CL:2551861 (DO-NOT-SUBMIT: Snapshot of anx7625 port switching patches), CL:2507199 (CHROMIUM: arm64: dts: mt8192: asurada: Add device tree for anx7625 DP port switch), CL:2531889 (CHROMIUM: config: mediatek: enable typeC config)",
+      "revId": "754b0ae0b02e70c6ccdd1d0888cb6b7970530ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

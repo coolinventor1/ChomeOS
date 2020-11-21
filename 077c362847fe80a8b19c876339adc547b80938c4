@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc470b02_f7e321a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-21T02:25:14Z",
+      "side": 1,
+      "message": "I\u0027m removing myself from this CL because it is obsolete. Please feel free to abandon it. Thanks!",
+      "revId": "077c362847fe80a8b19c876339adc547b80938c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "7b37c276_541129e5",
         "filename": "drivers/thunderbolt/tb.c",
@@ -20,10 +38,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "97f2d052_08bec7eb",
         "filename": "drivers/thunderbolt/tb.c",
@@ -44,10 +62,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d185f478_299b4998",
         "filename": "drivers/thunderbolt/tb.c",
@@ -68,10 +86,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c6a6e544_6efe0e03",
         "filename": "drivers/thunderbolt/tb.c",
@@ -92,10 +110,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "83adef9a_6338cefe",
         "filename": "drivers/thunderbolt/tb.c",
@@ -116,10 +134,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cf0f89ce_7da95e7d",
         "filename": "drivers/thunderbolt/tb.c",
@@ -140,10 +158,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "55024135_0552cc37",
         "filename": "drivers/thunderbolt/tb.c",
@@ -164,10 +182,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "762fad60_b166f1b6",
         "filename": "drivers/thunderbolt/tb.c",
@@ -188,10 +206,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "676afd1b_160523b7",
         "filename": "drivers/thunderbolt/tb.c",
@@ -212,10 +230,10 @@
         "endChar": 32
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4fe57a5d_a238b5e6",
         "filename": "drivers/thunderbolt/tb.c",
@@ -235,10 +253,10 @@
         "endChar": 15
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dbea4cba_d51428af",
         "filename": "drivers/thunderbolt/tb.c",
@@ -259,10 +277,10 @@
         "endChar": 15
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "028421ec_417fb457",
         "filename": "drivers/thunderbolt/tb.c",
@@ -282,10 +300,10 @@
         "endChar": 0
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9cd03474_6cc04fb8",
         "filename": "drivers/thunderbolt/tb.c",
@@ -306,8 +324,7 @@
         "endChar": 0
       },
       "revId": "077c362847fe80a8b19c876339adc547b80938c4",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

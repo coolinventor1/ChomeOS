@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6928145b_4b8d25d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-21T15:55:26Z",
+      "side": 1,
+      "message": "Disallow recycled builds and add SoB to keep the bot happy.",
+      "revId": "5da38b452f88789dd8a9cf60eb2e2b9a3cc40ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

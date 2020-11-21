@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc3129b_14051700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-21T02:24:26Z",
+      "side": 1,
+      "message": "I\u0027m removing myself from this CL because it is obsolete. Please feel free to abandon it. Thanks!",
+      "revId": "e317eaa4996363f48db7b28f97282062e1cfb0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

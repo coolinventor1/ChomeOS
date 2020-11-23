@@ -123,6 +123,24 @@
       "parentUuid": "90218064_49edaf51",
       "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e418ceb6_be28b459",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T07:36:19Z",
+      "side": 1,
+      "message": "Hang on, I just noticed that we would have no way of knowing whether MSFT is supported when the power is off. Still need some fixing to do here",
+      "parentUuid": "100f1297_85ad0d27",
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

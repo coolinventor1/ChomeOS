@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d399be4e_e75f2c7a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T07:29:16Z",
+      "side": 1,
+      "message": "Done by renaming to reregistering",
+      "parentUuid": "11be2eb3_40ccf5b1",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 9
+      },
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1a4f73_0414208a",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Well caught! I failed to add check in this scenario.",
       "parentUuid": "cf1a4f73_0414208a",
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100f1297_85ad0d27",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T07:29:16Z",
+      "side": 1,
+      "message": "Fixed by checking the pattern even when the controller is off.",
+      "parentUuid": "90218064_49edaf51",
       "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

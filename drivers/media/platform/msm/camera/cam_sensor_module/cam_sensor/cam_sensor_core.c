@@ -20,6 +20,14 @@
 #include "cam_common_util.h"
 #include "cam_packet_util.h"
 
+#if defined(CONFIG_QTI_VIRT_IO)
+u16 fsensor_addr = CONFIG_QTI_FSENSOR_ADDR;
+u32 fsensor_data = CONFIG_QTI_FSENSOR_DATA;
+u8  fsensor_id   = CONFIG_QTI_FSENSOR_ID;
+u16 rsensor_addr = CONFIG_QTI_RSENSOR_ADDR;
+u32 rsensor_data = CONFIG_QTI_RSENSOR_DATA;
+u8  rsensor_id	 = CONFIG_QTI_RSENSOR_ID;
+#endif
 
 static void cam_sensor_update_req_mgr(
 	struct cam_sensor_ctrl_t *s_ctrl,
@@ -630,12 +638,27 @@ int cam_sensor_match_id(struct cam_sensor_ctrl_t *s_ctrl)
 			 slave_info);
 		return -EINVAL;
 	}
-
+#if defined(CONFIG_QTI_PHY_IO)
 	rc = camera_io_dev_read(
 		&(s_ctrl->io_master_info),
 		slave_info->sensor_id_reg_addr,
 		&chipid, CAMERA_SENSOR_I2C_TYPE_WORD,
 		CAMERA_SENSOR_I2C_TYPE_WORD);
+#else
+	if (fsensor_addr && fsensor_addr == slave_info->sensor_id_reg_addr &&
+	    fsensor_id == slave_info->sensor_slave_addr) {
+		chipid = fsensor_data;
+		CAM_DBG(CAM_SENSOR, "Setup front dummy sensor ID: 0x%x",
+			chipid);
+	}
+
+	if (rsensor_addr && rsensor_addr == slave_info->sensor_id_reg_addr &&
+	    rsensor_id == slave_info->sensor_slave_addr) {
+		chipid = rsensor_data;
+		CAM_DBG(CAM_SENSOR, "Setup rear dummy sensor ID: 0x%x",
+			chipid);
+	}
+#endif
 
 	CAM_INFO(CAM_SENSOR, "read id: 0x%x expected id 0x%x", chipid,
 		 slave_info->sensor_id);
@@ -668,6 +691,9 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 			return -EINVAL;
 		}
 	}
+
+	CAM_DBG(CAM_SENSOR, "%s[%d] op_code:0x%x", __func__, __LINE__,
+		cmd->op_code);
 
 	mutex_lock(&(s_ctrl->cam_sensor_mutex));
 	switch (cmd->op_code) {
@@ -731,7 +757,7 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 		}
 
 		CAM_INFO(CAM_SENSOR,
-			"Probe success,slot:%d,slave_addr:0x%x,sensor_id:0x%x",
+			"Probe done, slot:%d, slave_addr:0x%x, sensor_id:0x%x",
 			s_ctrl->soc_info.index,
 			s_ctrl->sensordata->slave_info.sensor_slave_addr,
 			s_ctrl->sensordata->slave_info.sensor_id);
@@ -804,8 +830,8 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 
 		s_ctrl->sensor_state = CAM_SENSOR_ACQUIRE;
 		s_ctrl->last_flush_req = 0;
-		CAM_INFO(CAM_SENSOR,
-			"CAM_ACQUIRE_DEV Success, sensor_id:0x%x,sensor_slave_addr:0x%x",
+		CAM_DBG(CAM_SENSOR,
+			"Success, sensor_id:0x%x,sensor_slave_addr:0x%x",
 			s_ctrl->sensordata->slave_info.sensor_id,
 			s_ctrl->sensordata->slave_info.sensor_slave_addr);
 	}
@@ -854,8 +880,8 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 		s_ctrl->bridge_intf.session_hdl = -1;
 
 		s_ctrl->sensor_state = CAM_SENSOR_INIT;
-		CAM_INFO(CAM_SENSOR,
-			"CAM_RELEASE_DEV Success, sensor_id:0x%x,sensor_slave_addr:0x%x",
+		CAM_DBG(CAM_SENSOR,
+			"Success, sensor_id:0x%x,sensor_slave_addr:0x%x",
 			s_ctrl->sensordata->slave_info.sensor_id,
 			s_ctrl->sensordata->slave_info.sensor_slave_addr);
 		s_ctrl->streamon_count = 0;
@@ -865,8 +891,13 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 		break;
 	case CAM_QUERY_CAP: {
 		struct  cam_sensor_query_cap sensor_cap;
-
+		memset(&sensor_cap, 0, sizeof(sensor_cap));
+		sensor_cap.slot_info = s_ctrl->soc_info.index;
+		sensor_cap.csiphy_slot_id = s_ctrl->soc_info.index;
 		cam_sensor_query_cap(s_ctrl, &sensor_cap);
+		CAM_DBG(CAM_SENSOR, "slot:%d, csiphy_id:%d, index:%d",
+			sensor_cap.slot_info, sensor_cap.csiphy_slot_id,
+			s_ctrl->soc_info.index);
 		if (copy_to_user(u64_to_user_ptr(cmd->handle),
 			&sensor_cap, sizeof(struct  cam_sensor_query_cap))) {
 			CAM_ERR(CAM_SENSOR, "Failed Copy to User");

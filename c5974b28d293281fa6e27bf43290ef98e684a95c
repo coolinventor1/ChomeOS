@@ -159,6 +159,24 @@
       "parentUuid": "e418ceb6_be28b459",
       "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554c50fb_99f186f5",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T08:40:59Z",
+      "side": 1,
+      "message": "Forgot to mark as resolved.",
+      "parentUuid": "c99e63ba_b8e7f614",
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

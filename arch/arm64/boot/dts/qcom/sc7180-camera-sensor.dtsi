@@ -58,6 +58,42 @@
 		clock-rates = <24000000>;
 	};
 
+	eeprom_front: qcom,eeprom@1 {
+		cell-index = <0>;
+		compatible = "qcom,eeprom";
+		regulator-names = "cam_dummy_vio_s1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000>;
+		rgltr-max-voltage = <1800000>;
+		rgltr-load-current = <0>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_standby0_active
+			&cam_sensor_front_active
+			&cam_sensor_mclk0_active>;
+		pinctrl-1 = <&cam_sensor_standby0_suspend
+			&cam_sensor_front_suspend
+			&cam_sensor_mclk0_suspend>;
+		gpios = <&tlmm 6 0>,
+			<&tlmm 30 0>,
+			<&tlmm 13 0>;
+		gpio-standby = <0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1 2>;
+		gpio-req-tbl-flags = <0 0 1>;
+		gpio-req-tbl-label = "CAM_STANDBY0",
+					"CAM_RESET0",
+					"CAMIF_MCLK0";
+		sensor-mode = <0>;
+		cci-device = <0>;
+		cci-master = <0>;
+		status = "ok";
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "turbo";
+		clock-rates = <24000000>;
+	};
+
 	qcom,cam-sensor@0 {
 		cell-index = <1>;
 		compatible = "qcom,cam-sensor";

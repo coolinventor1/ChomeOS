@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6fa13f_f17e6d4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2020-11-23T22:08:41Z",
+      "side": 1,
+      "message": "I plan to add test connecting BREDR while inquiry in progress to our autotest. Any idea where the suitable place to have this? e.g. maybe there is already a test which tries to pair to a Classic device, so we can just add a variation which enables discovery first before trying pairing.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "f61c964b85f4408a3e879d6204650e409e9cfff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

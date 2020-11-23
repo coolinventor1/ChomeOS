@@ -444,10 +444,15 @@ static void *scp_da_to_va(struct rproc *rproc, u64 da, size_t len)
 	struct mtk_scp *scp = (struct mtk_scp *)rproc->priv;
 	int offset;
 
-	if (da < scp->sram_size) {
-		offset = da;
-		if (offset >= 0 && (offset + len) <= scp->sram_size)
-			return (void __force *)scp->sram_base + offset;
+	if (da >= scp->sram_phys &&
+	    (da + len) <= scp->sram_phys + scp->sram_size) {
+		offset = da - scp->sram_phys;
+		return (void __force *)scp->sram_base + offset;
+	} else if (scp->l1tcm_size &&
+		   da >= scp->l1tcm_phys &&
+		   (da + len) <= scp->l1tcm_phys + scp->l1tcm_size) {
+		offset = da - scp->l1tcm_phys;
+		return (void __force *)scp->l1tcm_base + offset;
 	} else if (scp->dram_size) {
 		offset = da - scp->dma_addr;
 		if (offset >= 0 && (offset + len) <= scp->dram_size)
@@ -695,6 +700,14 @@ static int scp_probe(struct platform_device *pdev)
 		goto free_rproc;
 	}
 	scp->sram_size = resource_size(res);
+	scp->sram_phys = res->start;
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "l1tcm");
+	scp->l1tcm_base = devm_ioremap_resource(dev, res);
+	if (!IS_ERR((__force void *)scp->l1tcm_base)) {
+		scp->l1tcm_size = resource_size(res);
+		scp->l1tcm_phys = res->start;
+	}
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)

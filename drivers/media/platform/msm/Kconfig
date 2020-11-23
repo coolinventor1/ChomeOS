@@ -65,6 +65,7 @@ if QTI_ISP
 
 	config QTI_PPI
 		bool "Qualcomm PPI driver"
+		default y
 		depends on (QTI_ISP)
 		help
 		Support for the PPI interfaces
@@ -231,7 +232,7 @@ config QTI_SENSORS
 				  Use real devices attached on I2C/CCI or SPI physical interface.
 
 			config QTI_VIRT_IO
-				bool "Virtual interface for dummy"
+				bool "Virtual interface"
 				  help
 				  Use Virtual interface for dummy devices.
 
@@ -239,6 +240,49 @@ config QTI_SENSORS
 				  It used only for testing purposes.
 
 		endchoice
+
+		if (QTI_VIRT_IO)
+			config QTI_FSENSOR_ADDR
+				hex "Front Sensor ID register"
+				range 0x0 0xFFFF
+				default "0x300b"
+				help
+				  The address of register contains the sensor id
+			config QTI_FSENSOR_DATA
+				hex "Front Sensor ID"
+				range 0x0 0xFFFF
+				default "0x5675"
+				help
+				  The value in ID register
+			if (QTI_FSENSOR_ADDR != 0)
+				config QTI_FSENSOR_ID
+					hex "Sensor Slave address"
+					range 0x0 0xFF
+					default "0x6c"
+					help
+					  The Sensor address on CCI/I2C bus
+			endif
+			config QTI_RSENSOR_ADDR
+				hex "Rear Sensor ID register"
+				range 0x0 0xFFFF
+				default "0x300b"
+				help
+				  The address of register contains the sensor id
+			config QTI_RSENSOR_DATA
+				hex "Rear Sensor ID"
+				range 0x0 0xFFFF
+				default "0x885a"
+				help
+				  The value in ID register
+			if (QTI_RSENSOR_ADDR != 0)
+				config QTI_RSENSOR_ID
+					hex "Sensor Slave address"
+					range 0x0 0xFF
+					default "0x20"
+					help
+					  The Sensor address on CCI/I2C bus
+			endif
+		endif
 
 		if (QTI_PHY_IO || QTI_VIRT_IO)
 			config QTI_CCI

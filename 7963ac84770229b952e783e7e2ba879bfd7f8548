@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006bce1c_e365ff63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 259
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-23T06:28:23Z",
+      "side": 1,
+      "message": "Pick CL:2550475 (FROMLIST: i2c: mediatek: Move suspend and resume handling to NOIRQ phase), CL:2550876 (WIP: i2c: mediatek: Fix apdma and i2c hand-shake timeout)",
+      "revId": "7963ac84770229b952e783e7e2ba879bfd7f8548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

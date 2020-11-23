@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3dd6c2_5cc39926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-23T08:06:54Z",
+      "side": 1,
+      "message": "Pick CL:2549260 (CHROMIUM: arm64: dts: mt8192: MALI: Add correct regulator dependency for scpsys), CL:2551902 (CHROMIUM: arm64: dts: mt8192: asurada: MALI: Add correct regulator dependency for scpsys), squash CL:2550154 (FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: add PMIC MT6315 related nodes) into CL:2230081 (CHROMIUM: arm64: dts: mt8192: asurada: add PMIC MT6315 related nodes)",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

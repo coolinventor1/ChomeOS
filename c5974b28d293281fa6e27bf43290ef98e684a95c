@@ -141,6 +141,24 @@
       "parentUuid": "100f1297_85ad0d27",
       "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99e63ba_b8e7f614",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T08:40:30Z",
+      "side": 1,
+      "message": "Done. moving the validity check inside __msft_add_monitor_pattern",
+      "parentUuid": "e418ceb6_be28b459",
+      "revId": "c5974b28d293281fa6e27bf43290ef98e684a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

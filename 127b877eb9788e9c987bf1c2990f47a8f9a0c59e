@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0076587_84d25567",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-24T10:08:47Z",
+      "side": 1,
+      "message": "Urgh sorry that\u0027s a bit too ugly now ,-)\n\nint count;\n\ncount \u003d cmdq_pkt_check_task();\nWARN(count, ....)",
+      "revId": "127b877eb9788e9c987bf1c2990f47a8f9a0c59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8290211d_8dd36756",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-24T10:08:47Z",
+      "side": 1,
+      "message": "? What is this?",
+      "revId": "127b877eb9788e9c987bf1c2990f47a8f9a0c59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0f3b4b_0af54aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-11-24T00:07:59Z",
+      "side": 1,
+      "message": "buddy is happy and this is a reland",
+      "revId": "19621c8b08f596a7cf5b9ff076bc3e6d5c25b065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

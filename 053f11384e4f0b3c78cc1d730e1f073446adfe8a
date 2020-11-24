@@ -39,6 +39,46 @@
       "message": "Add \n\nBUG\u003db:173563610 \nTEST\u003dnone",
       "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2f1ba1_4367bf2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-24T06:34:31Z",
+      "side": 1,
+      "message": "I\u0027d be ok to merge this as CHROMIUM, since we\u0027re having a hard time reproducing outside of the field.",
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cef960e_22df6fa5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-24T06:34:31Z",
+      "side": 1,
+      "message": "Might be simpler to just WARN(cmdq_pkt_check_task(), \"mdp task still running\\n\")",
+      "range": {
+        "startLine": 1065,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 2
+      },
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

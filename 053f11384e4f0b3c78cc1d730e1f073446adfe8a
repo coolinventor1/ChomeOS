@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b475bafc_ac706c2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-11-24T09:13:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "2bb29f2a_4a672ea4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65031b1c_dffa8032",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-24T06:31:09Z",
       "side": 1,
       "message": "Add \n\nBUG\u003db:173563610 \nTEST\u003dnone",
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "651949c7_3cbf2416",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-11-24T09:13:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "65031b1c_dffa8032",
       "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefad22b_edf80ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-11-24T09:13:00Z",
+      "side": 1,
+      "message": "\u003e I\u0027d be ok to merge this as CHROMIUM, since we\u0027re having a hard time reproducing outside of the field.\n\ndone",
+      "parentUuid": "eb2f1ba1_4367bf2b",
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cef960e_22df6fa5",
@@ -71,6 +131,30 @@
       "writtenOn": "2020-11-24T06:34:31Z",
       "side": 1,
       "message": "Might be simpler to just WARN(cmdq_pkt_check_task(), \"mdp task still running\\n\")",
+      "range": {
+        "startLine": 1065,
+        "startChar": 0,
+        "endLine": 1068,
+        "endChar": 2
+      },
+      "revId": "053f11384e4f0b3c78cc1d730e1f073446adfe8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea8d2b8_b3b6323a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-11-24T09:13:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "2cef960e_22df6fa5",
       "range": {
         "startLine": 1065,
         "startChar": 0,

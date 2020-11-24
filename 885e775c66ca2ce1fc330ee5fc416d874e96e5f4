@@ -33,6 +33,24 @@
       "message": "Hi CK,\n\nAfter patch #257, we hit this issue: http://b/174109011. (Reboot fail. We always need a EC reboot to resolve it)\nDo you hit the same problem in your side?",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610f1d94_c0fda853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-24T05:53:35Z",
+      "side": 1,
+      "message": "@Yilin, I could not see issue 174109011, maybe need to cc that issue to me.",
+      "parentUuid": "4df1c2b4_73a2f96b",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

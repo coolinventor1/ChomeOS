@@ -105,6 +105,24 @@
       "parentUuid": "92efb91b_b1ee70aa",
       "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65c1999_ce64febd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 255
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-11-24T05:37:05Z",
+      "side": 1,
+      "message": "After I discussed this with pi-hsun, pi-hsun suggest me to change a device to avoid HW problems. And everything is fine. Thanks!",
+      "parentUuid": "0a212911_d2c96375",
+      "revId": "89159655c341ab05f66a8dab52ac7378eb7dd981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

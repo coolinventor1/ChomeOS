@@ -16,6 +16,23 @@
       "message": "Pick CL:2549260 (CHROMIUM: arm64: dts: mt8192: MALI: Add correct regulator dependency for scpsys), CL:2551902 (CHROMIUM: arm64: dts: mt8192: asurada: MALI: Add correct regulator dependency for scpsys), squash CL:2550154 (FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: add PMIC MT6315 related nodes) into CL:2230081 (CHROMIUM: arm64: dts: mt8192: asurada: add PMIC MT6315 related nodes)",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df1c2b4_73a2f96b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-11-24T05:37:05Z",
+      "side": 1,
+      "message": "Hi CK,\n\nAfter patch #257, we hit this issue: http://b/174109011. (Reboot fail. We always need a EC reboot to resolve it)\nDo you hit the same problem in your side?",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

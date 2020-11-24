@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efba3819_b1746f33",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-24T00:56:28Z",
+      "side": 1,
+      "message": "This will be the empty string if \"with_variant\" is false or if\"with_variant\" is true but \"ar-\u003eid.bdf_ext\" is the empty string.  In both of those cases we should be fine.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 6,
+        "endLine": 1458,
+        "endChar": 13
+      },
+      "revId": "3437ef273a1981dcb73089e631aa8acd2d84311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

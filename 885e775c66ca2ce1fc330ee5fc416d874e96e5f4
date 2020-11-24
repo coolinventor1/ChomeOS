@@ -69,6 +69,24 @@
       "parentUuid": "4df1c2b4_73a2f96b",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfb4836_6b93bd8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-24T07:19:44Z",
+      "side": 1,
+      "message": "I\u0027ve added asurada-soc-external@google.com to the issue, CK could you try again?",
+      "parentUuid": "1b6612ba_46c101cd",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "parentUuid": "4df1c2b4_73a2f96b",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6612ba_46c101cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-11-24T06:02:44Z",
+      "side": 1,
+      "message": "hmmm, the issue disallows me to add you in...\nI tried to revert this CL https://crrev.com/c/2537213 with tot#261, and then it\u0027s normal. Do you have any idea on this CL ?",
+      "parentUuid": "4df1c2b4_73a2f96b",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -87,6 +87,24 @@
       "parentUuid": "1b6612ba_46c101cd",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3f03b2_2cf4ecf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2020-11-24T07:34:51Z",
+      "side": 1,
+      "message": "Based on the comment in https://crrev.com/c/2537213, it seems that there is a solution but maybe need some discussion.\nIs it fine to remove this CL from tot, and then we can repack kernel to unblock the factory process?",
+      "parentUuid": "9dfb4836_6b93bd8b",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

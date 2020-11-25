@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e26f184_b987cd3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 264
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-25T06:42:47Z",
+      "side": 1,
+      "message": "Pick CL:2558125 (WIP: dt-bindings: soc: mediatek: add mtk svs dt-bindings), CL:2558126 (WIP: soc: mediatek: SVS: introduce MTK SVS engine), CL:2558127 (WIP: soc: mediatek: SVS: add debug commands), CL:2558128 (WIP: dt-bindings: soc: mediatek: add mt8192 svs dt-bindings), CL:2558130 (WIP: soc: mediatek: SVS: add mt8192 SVS GPU driver), CL:2558129 (WIP: arm64: dts: mt8192: add svs device information).",
+      "revId": "738f1f910f2d1eadb12fbe6f644b3a37f541fbe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

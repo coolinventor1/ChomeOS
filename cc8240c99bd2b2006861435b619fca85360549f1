@@ -22,6 +22,30 @@
       },
       "revId": "cc8240c99bd2b2006861435b619fca85360549f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b60c5d4_b4c41656",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-25T07:10:25Z",
+      "side": 1,
+      "message": "I removed +2 given this comment. yongqiang can you try to address?",
+      "parentUuid": "7b6ce411_d8ef0fe2",
+      "range": {
+        "startLine": 1067,
+        "startChar": 1,
+        "endLine": 1067,
+        "endChar": 51
+      },
+      "revId": "cc8240c99bd2b2006861435b619fca85360549f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

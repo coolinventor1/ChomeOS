@@ -46,6 +46,30 @@
       },
       "revId": "cc8240c99bd2b2006861435b619fca85360549f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b332682d_79e6e182",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-11-25T07:16:35Z",
+      "side": 1,
+      "message": "remove this warning, this patch only handle cmdq wait complete crash issue.\ndaoyuan will upload other patch to check mdp timeout issue",
+      "parentUuid": "5b60c5d4_b4c41656",
+      "range": {
+        "startLine": 1067,
+        "startChar": 1,
+        "endLine": 1067,
+        "endChar": 51
+      },
+      "revId": "cc8240c99bd2b2006861435b619fca85360549f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

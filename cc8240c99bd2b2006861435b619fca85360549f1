@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6ce411_d8ef0fe2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1303686
+      },
+      "writtenOn": "2020-11-25T06:54:41Z",
+      "side": 1,
+      "message": "This WARN might have chance occur false alarm in calling cmdq_pkt_flush/cmdq_pkt_flush_async alternately condition(camera capture), due to MDP3 do clock on/off in every frame(task) processing.",
+      "range": {
+        "startLine": 1067,
+        "startChar": 1,
+        "endLine": 1067,
+        "endChar": 51
+      },
+      "revId": "cc8240c99bd2b2006861435b619fca85360549f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

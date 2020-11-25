@@ -122,6 +122,24 @@
       "message": "Drop CL:2537213 (CHROMIUM: arm64: dts: mt8192: asurada: remove regulator-always-on property) because of issue 174109011.",
       "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77475a0e_1e4e5d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-25T02:17:50Z",
+      "side": 1,
+      "message": "Drop CL:2537213 in #262.",
+      "parentUuid": "4d3f03b2_2cf4ecf9",
+      "revId": "885e775c66ca2ce1fc330ee5fc416d874e96e5f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

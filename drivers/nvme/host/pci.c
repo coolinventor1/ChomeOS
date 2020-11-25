@@ -3238,6 +3238,7 @@ static void nvme_dev_unmap(struct nvme_dev *dev)
 
 static void nvme_pci_disable(struct nvme_dev *dev)
 {
+#if 0
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 
 	if (pdev->msi_enabled)
@@ -3247,6 +3248,9 @@ static void nvme_pci_disable(struct nvme_dev *dev)
 
 	if (pci_is_enabled(pdev))
 		pci_disable_device(pdev);
+#else
+		dev_warn(dev->dev, "skip pci_disable()\n");
+#endif
 }
 
 struct nvme_delq_ctx {

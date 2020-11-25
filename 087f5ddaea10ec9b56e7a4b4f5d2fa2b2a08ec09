@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ec9258_4337072f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 265
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-25T08:45:45Z",
+      "side": 1,
+      "message": "Pick CL:2558142 (TEST-ONLY: restricted DMA squash).",
+      "revId": "087f5ddaea10ec9b56e7a4b4f5d2fa2b2a08ec09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

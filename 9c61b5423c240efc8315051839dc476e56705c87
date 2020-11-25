@@ -33,6 +33,24 @@
       "message": "This patch could be abandoned.",
       "revId": "9c61b5423c240efc8315051839dc476e56705c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d3c2e_919c4d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-25T08:50:55Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "c0a428f9_a42dd496",
+      "revId": "9c61b5423c240efc8315051839dc476e56705c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

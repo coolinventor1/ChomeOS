@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70df7f4a_f319908a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 263
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-25T05:26:55Z",
+      "side": 1,
+      "message": "Pick CL:2557001 (TEST-ONLY: EINT: eint wakeup debug log)",
+      "revId": "9b3732150b464cf8792d4dd0e3e34d690183393b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

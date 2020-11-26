@@ -591,6 +591,8 @@ static int cros_usbpd_charger_probe(struct platform_device *pd)
 	int ret = -EINVAL;
 	int i;
 
+	dev_info(dev, "%s\n", __func__);
+
 	charger = devm_kzalloc(dev, sizeof(struct charger_data),
 			       GFP_KERNEL);
 	if (!charger)

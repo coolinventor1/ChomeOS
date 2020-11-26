@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eefa0fe_40785e1d",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-26T00:39:52Z",
+      "side": 1,
+      "message": "Just to confirm, it\u0027s ok if res is NULL?\n\nBut if res is not NULL, do we want to print an error here and fail?",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d76a171_9e258e3a",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-26T00:39:52Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL ?",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

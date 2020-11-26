@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaaa00e_6fb87ba8",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-26T05:50:27Z",
+      "side": 1,
+      "message": "i would sugges to move this function to btqca as we do every fw in the same file",
+      "range": {
+        "startLine": 647,
+        "startChar": 11,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "0ca10c44710bfc2ec5dfbcbb6d1e4f5ba06b09c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d01f391_ea5d9ec1",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-26T05:50:27Z",
+      "side": 1,
+      "message": "create a file only for QCA_WCN3991",
+      "revId": "0ca10c44710bfc2ec5dfbcbb6d1e4f5ba06b09c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

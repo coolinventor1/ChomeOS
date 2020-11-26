@@ -23,10 +23,6 @@
 	};
 };
 
-&bluetooth {
-	enable-gpios = <&pio 131 GPIO_ACTIVE_HIGH>;
-};
-
 &bt_kill {
 	pinmux = <PINMUX_GPIO131__FUNC_GPIO131>; /* BT_KILL_L */
 	output-low;

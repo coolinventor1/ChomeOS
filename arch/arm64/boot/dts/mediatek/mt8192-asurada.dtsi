@@ -441,6 +441,17 @@
 };
 
 &pio{
+	uart1_pin: uart1_pin {
+                pins_rx {
+                        pinmux = <PINMUX_GPIO94__FUNC_URXD1>;
+                        input-enable;
+                        bias-pull-up;
+                };
+                pins_tx {
+                        pinmux = <PINMUX_GPIO95__FUNC_UTXD1>;
+                };
+	};
+
 	aud_clk_mosi_off: aud_clk_mosi_off {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO214__FUNC_GPIO214>,
@@ -1443,13 +1454,7 @@
 &uart1 {
 	status = "okay";
 	pinctrl-names = "default";
-	pinctrl-0 = <&bt_pins>;
-
-	bluetooth: bluetooth {
-                compatible = "realtek,rtl8822cs-bt";
-
-		enable-gpios = <&pio 144 GPIO_ACTIVE_HIGH>;
-	};
+	pinctrl-0 = <&uart1_pin>;
 };
 
 &afe {

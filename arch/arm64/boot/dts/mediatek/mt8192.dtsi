@@ -2133,6 +2133,16 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_VENC>;
 		};
 
+		iommu_apu: m4u@19010000 {
+			compatible = "mediatek,mt8192-iommu-apu";
+			reg = <0 0x19010000 0 0x1000>;
+			interrupts = <GIC_SPI 394 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&apu_conn CLK_APU_CONN_IOMMU_0>;
+			clock-names = "bclk";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
+			#iommu-cells = <1>;
+		};
+
 		camsys: syscon@1a000000 {
 			compatible = "mediatek,mt8192-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;

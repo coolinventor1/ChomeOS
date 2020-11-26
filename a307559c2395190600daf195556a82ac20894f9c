@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5478b67c_38b554e6",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-11-26T02:53:00Z",
+      "side": 1,
+      "message": "What exactly do you mean by \u0027latest Termina and ARCVM images\u0027? I interpreted \u0027latest\u0027 to mean ToT, but that doesn\u0027t seem to be the case. Where are the images being used by the failing tests coming from?",
+      "parentUuid": "9507b7ee_76457163",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "a307559c2395190600daf195556a82ac20894f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a054f59_513c98b5",

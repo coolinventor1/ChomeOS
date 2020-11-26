@@ -533,6 +533,9 @@ struct ath10k_vif {
 	struct cfg80211_bitrate_mask bitrate_mask;
 	u64 tbttoffset_list[WMI_MAX_AP_VDEV];
 	u32 pkt_status[HTT_TX_COMPL_STATES_MAX];
+
+	struct timer_list swba_event_check_timer;
+	u32 swba_evnt_miss_cnt;
 };
 
 struct ath10k_vif_iter {

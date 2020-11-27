@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a717d030_f9f7ccd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-27T07:06:46Z",
+      "side": 1,
+      "message": "I\u0027ll take care of resolving the conflict with our local patches",
+      "revId": "b214d01d950b6baf561472114376aeb19b2219da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d3bd76_0214a730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 269
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-27T07:12:11Z",
+      "side": 1,
+      "message": "Rebase ToT onto latest master and drop CL:2558142 (TEST-ONLY: restricted DMA squash) because of conflict.",
+      "revId": "f269c5ada762bc9d9f663c5154f90183bd2d8aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "7d76a171_9e258e3a",
       "revId": "de470eee547165e3538b1e22f99584156d341566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759345c6_63cc8391",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-27T12:01:33Z",
+      "side": 1,
+      "message": "Huh, yes... but... it can return NULL.... https://elixir.bootlin.com/linux/latest/source/lib/devres.c#L33\n\nAnyway, you can leave as is, since it\u0027s what most people do. I\u0027m still not 100% sure why.",
+      "parentUuid": "437da105_2d69f90e",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

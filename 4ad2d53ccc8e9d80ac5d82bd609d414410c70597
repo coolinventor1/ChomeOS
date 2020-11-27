@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579a6f34_8aa522f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 267
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-27T05:31:41Z",
+      "side": 1,
+      "message": "Update CL:2558130 (WIP: soc: mediatek: SVS: add mt8192 SVS GPU driver)",
+      "revId": "4ad2d53ccc8e9d80ac5d82bd609d414410c70597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

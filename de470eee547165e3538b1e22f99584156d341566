@@ -87,6 +87,24 @@
       "parentUuid": "437da105_2d69f90e",
       "revId": "de470eee547165e3538b1e22f99584156d341566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3cb93a_702d42dd",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-27T12:11:18Z",
+      "side": 1,
+      "message": "And that matches the example: https://elixir.bootlin.com/linux/latest/source/lib/devres.c#L171\n\nStill a bit confused...",
+      "parentUuid": "759345c6_63cc8391",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

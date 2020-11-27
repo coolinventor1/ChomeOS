@@ -76,7 +76,7 @@ struct mtk_smi_larb_gen {
 struct mtk_smi {
 	struct device			*dev;
 	struct clk			*clk_apb, *clk_smi;
-	struct clk			*clk_gals0, *clk_gals1;
+	struct clk			*clk_gals0, *clk_gals1, *clk_gals2;
 	struct clk			*clk_async; /*only needed by mt2701*/
 	union {
 		void __iomem		*smi_ao_base; /* only for gen1 */
@@ -115,8 +115,14 @@ static int mtk_smi_clk_enable(const struct mtk_smi *smi)
 	if (ret)
 		goto err_disable_gals0;
 
+	ret = clk_prepare_enable(smi->clk_gals2);
+	if (ret)
+		goto err_disable_gals1;
+
 	return 0;
 
+err_disable_gals1:
+	clk_disable_unprepare(smi->clk_gals1);
 err_disable_gals0:
 	clk_disable_unprepare(smi->clk_gals0);
 err_disable_smi:
@@ -128,6 +134,7 @@ err_disable_apb:
 
 static void mtk_smi_clk_disable(const struct mtk_smi *smi)
 {
+	clk_disable_unprepare(smi->clk_gals2);
 	clk_disable_unprepare(smi->clk_gals1);
 	clk_disable_unprepare(smi->clk_gals0);
 	clk_disable_unprepare(smi->clk_smi);
@@ -280,6 +287,12 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt8192 = {
 	.config_port                = mtk_smi_larb_config_port_gen2_general,
 };
 
+static const struct mtk_smi_larb_gen mtk_smi_larb_mt8195 = {
+	.has_gals                   = true,
+	.config_port                = mtk_smi_larb_config_port_gen2_general,
+	.larb_direct_to_common_mask = BIT(29) | BIT(30),
+};
+
 static const struct of_device_id mtk_smi_larb_of_ids[] = {
 	{
 		.compatible = "mediatek,mt8167-smi-larb",
@@ -309,6 +322,10 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
 		.compatible = "mediatek,mt8192-smi-larb",
 		.data = &mtk_smi_larb_mt8192
 	},
+	{
+		.compatible = "mediatek,mt8195-smi-larb",
+		.data = &mtk_smi_larb_mt8195
+	},
 	{}
 };
 
@@ -319,6 +336,7 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *smi_node;
 	struct platform_device *smi_pdev;
+	struct device_link *link;
 
 	larb = devm_kzalloc(dev, sizeof(*larb), GFP_KERNEL);
 	if (!larb)
@@ -345,6 +363,18 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 			larb->smi.clk_gals0 = NULL;
 		else if (IS_ERR(larb->smi.clk_gals0))
 			return PTR_ERR(larb->smi.clk_gals0);
+
+		larb->smi.clk_gals1 = devm_clk_get(dev, "gals1");
+		if (PTR_ERR(larb->smi.clk_gals1) == -ENOENT)
+			larb->smi.clk_gals1 = NULL;
+		else if (IS_ERR(larb->smi.clk_gals1))
+			return PTR_ERR(larb->smi.clk_gals1);
+
+		larb->smi.clk_gals2 = devm_clk_get(dev, "gals2");
+		if (PTR_ERR(larb->smi.clk_gals2) == -ENOENT)
+			larb->smi.clk_gals2 = NULL;
+		else if (IS_ERR(larb->smi.clk_gals2))
+			return PTR_ERR(larb->smi.clk_gals2);
 	}
 	larb->smi.dev = dev;
 
@@ -358,6 +388,12 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 		if (!platform_get_drvdata(smi_pdev))
 			return -EPROBE_DEFER;
 		larb->smi_common_dev = &smi_pdev->dev;
+		link = device_link_add(dev, larb->smi_common_dev,
+				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		if (!link) {
+			dev_err(dev, "Unable to link smi-common dev\n");
+			return -ENODEV;
+		}
 	} else {
 		dev_err(dev, "Failed to get the smi_common device\n");
 		return -EINVAL;
@@ -370,6 +406,9 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 
 static int mtk_smi_larb_remove(struct platform_device *pdev)
 {
+	struct mtk_smi_larb *larb = platform_get_drvdata(pdev);
+
+	device_link_remove(&pdev->dev, larb->smi_common_dev);
 	pm_runtime_disable(&pdev->dev);
 	component_del(&pdev->dev, &mtk_smi_larb_component_ops);
 	return 0;
@@ -391,7 +430,6 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 	ret = mtk_smi_clk_enable(&larb->smi);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable clock(%d).\n", ret);
-		pm_runtime_put_sync(larb->smi_common_dev);
 		return ret;
 	}
 
@@ -406,7 +444,6 @@ static int __maybe_unused mtk_smi_larb_suspend(struct device *dev)
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 
 	mtk_smi_clk_disable(&larb->smi);
-	pm_runtime_put_sync(larb->smi_common_dev);
 	return 0;
 }
 
@@ -455,6 +492,13 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8192 = {
 		    F_MMU1_LARB(6),
 };
 
+static const struct mtk_smi_common_plat mtk_smi_common_mt8195 = {
+	.gen      = MTK_SMI_GEN2,
+	.has_gals = true,
+	.bus_sel  = F_MMU1_LARB(2) | F_MMU1_LARB(3) | F_MMU1_LARB(4) |
+		    F_MMU1_LARB(5),
+};
+
 static const struct of_device_id mtk_smi_common_of_ids[] = {
 	{
 		.compatible = "mediatek,mt8173-smi-common",
@@ -483,6 +527,10 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
 	{
 		.compatible = "mediatek,mt8192-smi-common",
 		.data = &mtk_smi_common_mt8192,
+	},
+	{
+		.compatible = "mediatek,mt8195-smi-common",
+		.data = &mtk_smi_common_mt8195,
 	},
 	{}
 };

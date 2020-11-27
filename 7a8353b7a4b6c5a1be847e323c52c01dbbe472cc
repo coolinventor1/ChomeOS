@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4864e81_a7aaf7ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 266
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-27T03:05:52Z",
+      "side": 1,
+      "message": "Drop CL:2501542 (WIP: mmc: reinit mmc cqe register after resume), CL:2501541 (CHROMIUM: arm64: dts: mt8192: asurada: add power-off-in-suspend), pick CL:2560709 (mmc: mediatek: Fix system suspend/resume support for CQHCI)",
+      "revId": "7a8353b7a4b6c5a1be847e323c52c01dbbe472cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

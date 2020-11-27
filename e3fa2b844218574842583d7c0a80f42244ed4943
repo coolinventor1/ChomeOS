@@ -16,6 +16,23 @@
       "message": "Sam,\n\nWould you mind CQ\u0027ing this.\n\nThanks.",
       "revId": "e3fa2b844218574842583d7c0a80f42244ed4943",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa5b2c7_bfa562f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-11-27T17:40:46Z",
+      "side": 1,
+      "message": "According to CrosOncall chat, 9 hours ago:\n\nTest -\u003e Some tests known to be flaky are flaking. tast.arc.BuildProperties.vm (b/161182929) and tast.arc.PhysicalKeyboard.vm (b/168184423)\n\nResubmitting.\n",
+      "revId": "e3fa2b844218574842583d7c0a80f42244ed4943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

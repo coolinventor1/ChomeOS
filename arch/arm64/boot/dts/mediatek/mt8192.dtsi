@@ -1663,6 +1663,7 @@
                                 "clk_sub_parent",
                                 "subsys_mfg_cg";
 
+			ipa-model = "mali-simple-power-model";
 			power-domains =
 				<&scpsys MT8192_POWER_DOMAIN_MFG2>,
 				<&scpsys MT8192_POWER_DOMAIN_MFG3>,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a191a0_ae918e78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454622
+      },
+      "writtenOn": "2020-11-27T09:22:06Z",
+      "side": 1,
+      "message": "In my side, we use 5 pieces of DUT include defect DUTs, each DUT run this test over 20 times. ",
+      "revId": "5980432fd82486e2815f9f3a0ef0672ac9683c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

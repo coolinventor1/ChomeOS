@@ -29,7 +29,7 @@ static bool cam_vfe_cpas_cb(uint32_t client_handle, void *userdata,
 	case CAM_CAMNOC_IRQ_IFE13_UBWC_ENCODE_ERROR:
 	case CAM_CAMNOC_IRQ_IFE0_UBWC_ENCODE_ERROR:
 	case CAM_CAMNOC_IRQ_IFE1_WRITE_UBWC_ENCODE_ERROR:
-		CAM_ERR_RATE_LIMIT(CAM_ISP,
+		CAM_ERR_RATE_LIMIT(CAM_VFE,
 			"IFE UBWC Encode error type=%d status=%x",
 			irq_data->irq_type,
 			irq_data->u.enc_err.encerr_status.value);
@@ -48,7 +48,7 @@ static int cam_vfe_get_dt_properties(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error! get DT properties failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! get DT properties failed rc=%d", rc);
 		return rc;
 	}
 
@@ -64,7 +64,7 @@ static int cam_vfe_request_platform_resource(
 	rc = cam_soc_util_request_platform_resource(soc_info, vfe_irq_handler,
 		irq_data);
 	if (rc)
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error! Request platform resource failed rc=%d", rc);
 
 	return rc;
@@ -76,7 +76,7 @@ static int cam_vfe_release_platform_resource(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_release_platform_resource(soc_info);
 	if (rc)
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error! Release platform resource failed rc=%d", rc);
 
 	return rc;
@@ -92,14 +92,14 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	soc_private = kzalloc(sizeof(struct cam_vfe_soc_private),
 		GFP_KERNEL);
 	if (!soc_private) {
-		CAM_DBG(CAM_ISP, "Error! soc_private Alloc Failed");
+		CAM_DBG(CAM_VFE, "Error! soc_private Alloc Failed");
 		return -ENOMEM;
 	}
 	soc_info->soc_private = soc_private;
 
 	rc = cam_vfe_get_dt_properties(soc_info);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP, "Error! Get DT properties failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! Get DT properties failed rc=%d", rc);
 		goto free_soc_private;
 	}
 
@@ -107,12 +107,12 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 		CAM_VFE_DSP_CLK_NAME, &soc_private->dsp_clk,
 		&soc_private->dsp_clk_index, &soc_private->dsp_clk_rate);
 	if (rc)
-		CAM_WARN(CAM_ISP, "Option clk get failed with rc %d", rc);
+		CAM_WARN(CAM_VFE, "Option clk get failed with rc %d", rc);
 
 	rc = cam_vfe_request_platform_resource(soc_info, vfe_irq_handler,
 		irq_data);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error! Request platform resources failed rc=%d", rc);
 		goto free_soc_private;
 	}
@@ -126,7 +126,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_get_cpas_hw_version(&soc_private->cpas_version);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error! Invalid cpas version rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! Invalid cpas version rc=%d", rc);
 		goto free_soc_private;
 	}
 
@@ -136,7 +136,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 			CAM_HW_IDENTIFIER_LENGTH);
 		rc = cam_cpas_register_client(&cpas_register_param);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "rdi CPAS registration failed rc=%d",
+			CAM_ERR(CAM_VFE, "rdi CPAS registration failed rc=%d",
 				rc);
 			goto release_soc;
 		} else {
@@ -148,7 +148,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 			CAM_HW_IDENTIFIER_LENGTH);
 		rc = cam_cpas_register_client(&cpas_register_param);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "nrdi CPAS registration failed rc=%d",
+			CAM_ERR(CAM_VFE, "nrdi CPAS registration failed rc=%d",
 				rc);
 			goto release_soc;
 		} else {
@@ -161,7 +161,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 			CAM_HW_IDENTIFIER_LENGTH);
 		rc = cam_cpas_register_client(&cpas_register_param);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "CPAS registration failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "CPAS registration failed rc=%d", rc);
 			goto release_soc;
 		} else {
 			soc_private->cpas_handle[0] =
@@ -184,34 +184,34 @@ int cam_vfe_deinit_soc_resources(struct cam_hw_soc_info *soc_info)
 	struct cam_vfe_soc_private       *soc_private;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error! soc_info NULL");
+		CAM_ERR(CAM_VFE, "Error! soc_info NULL");
 		return -ENODEV;
 	}
 
 	soc_private = soc_info->soc_private;
 	if (!soc_private) {
-		CAM_ERR(CAM_ISP, "Error! soc_private NULL");
+		CAM_ERR(CAM_VFE, "Error! soc_private NULL");
 		return -ENODEV;
 	}
 	rc = cam_cpas_unregister_client(soc_private->cpas_handle[0]);
 	if (rc)
-		CAM_ERR(CAM_ISP, "CPAS0 unregistration failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "CPAS0 unregistration failed rc=%d", rc);
 
 	if (!rc && (soc_private->cpas_version == CAM_CPAS_TITAN_175_V120)) {
 		rc = cam_cpas_unregister_client(soc_private->cpas_handle[1]);
 		if (rc)
-			CAM_ERR(CAM_ISP, "CPAS1 unregistration failed rc=%d",
+			CAM_ERR(CAM_VFE, "CPAS1 unregistration failed rc=%d",
 				rc);
 	}
 
 	rc = cam_vfe_release_platform_resource(soc_info);
 	if (rc < 0)
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error! Release platform resources failed rc=%d", rc);
 
 	rc = cam_soc_util_clk_put(&soc_private->dsp_clk);
 	if (rc < 0)
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error Put dsp clk failed rc=%d", rc);
 
 	kfree(soc_private);
@@ -227,7 +227,7 @@ int cam_vfe_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 	struct cam_axi_vote               axi_vote;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error! Invalid params");
+		CAM_ERR(CAM_VFE, "Error! Invalid params");
 		rc = -EINVAL;
 		goto end;
 	}
@@ -242,7 +242,7 @@ int cam_vfe_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_cpas_start(soc_private->cpas_handle[0], &ahb_vote, &axi_vote);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error! CPAS0 start failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! CPAS0 start failed rc=%d", rc);
 		rc = -EFAULT;
 		goto end;
 	}
@@ -251,7 +251,7 @@ int cam_vfe_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 		rc = cam_cpas_start(soc_private->cpas_handle[1], &ahb_vote,
 			&axi_vote);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "Error! CPAS1 start failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Error! CPAS1 start failed rc=%d", rc);
 			rc = -EFAULT;
 			goto end;
 		}
@@ -260,7 +260,7 @@ int cam_vfe_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 	rc = cam_soc_util_enable_platform_resource(soc_info, true,
 		CAM_TURBO_VOTE, true);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error! enable platform failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! enable platform failed rc=%d", rc);
 		goto stop_cpas;
 	}
 
@@ -281,7 +281,7 @@ int cam_vfe_soc_enable_clk(struct cam_hw_soc_info *soc_info,
 	struct cam_vfe_soc_private       *soc_private;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error Invalid params");
+		CAM_ERR(CAM_VFE, "Error Invalid params");
 		rc = -EINVAL;
 		return rc;
 	}
@@ -291,7 +291,7 @@ int cam_vfe_soc_enable_clk(struct cam_hw_soc_info *soc_info,
 		rc = cam_soc_util_clk_enable(soc_private->dsp_clk,
 			CAM_VFE_DSP_CLK_NAME, soc_private->dsp_clk_rate);
 		if (rc)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 			"Error enable dsp clk failed rc=%d", rc);
 	}
 
@@ -305,7 +305,7 @@ int cam_vfe_soc_disable_clk(struct cam_hw_soc_info *soc_info,
 	struct cam_vfe_soc_private       *soc_private;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error Invalid params");
+		CAM_ERR(CAM_VFE, "Error Invalid params");
 		rc = -EINVAL;
 		return rc;
 	}
@@ -315,7 +315,7 @@ int cam_vfe_soc_disable_clk(struct cam_hw_soc_info *soc_info,
 		rc = cam_soc_util_clk_disable(soc_private->dsp_clk,
 			CAM_VFE_DSP_CLK_NAME);
 		if (rc)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 			"Error enable dsp clk failed rc=%d", rc);
 	}
 
@@ -329,7 +329,7 @@ int cam_vfe_disable_soc_resources(struct cam_hw_soc_info *soc_info)
 	struct cam_vfe_soc_private       *soc_private;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error! Invalid params");
+		CAM_ERR(CAM_VFE, "Error! Invalid params");
 		rc = -EINVAL;
 		return rc;
 	}
@@ -337,20 +337,20 @@ int cam_vfe_disable_soc_resources(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_disable_platform_resource(soc_info, true, true);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Disable platform failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Disable platform failed rc=%d", rc);
 		return rc;
 	}
 
 	rc = cam_cpas_stop(soc_private->cpas_handle[0]);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error! CPAS stop failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Error! CPAS stop failed rc=%d", rc);
 		return rc;
 	}
 
 	if (!rc && (soc_private->cpas_version == CAM_CPAS_TITAN_175_V120)) {
 		rc = cam_cpas_stop(soc_private->cpas_handle[1]);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "Error! CPAS stop failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Error! CPAS stop failed rc=%d", rc);
 			return rc;
 		}
 	}

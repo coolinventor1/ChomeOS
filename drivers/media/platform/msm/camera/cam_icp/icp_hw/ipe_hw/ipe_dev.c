@@ -59,7 +59,7 @@ int cam_ipe_register_cpas(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_register_client(&cpas_register_params);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed: %d", rc);
+		CAM_ERR(CAM_IPE, "failed: %d", rc);
 		return rc;
 	}
 	core_info->cpas_handle = cpas_register_params.client_handle;
@@ -85,7 +85,7 @@ int cam_ipe_probe(struct platform_device *pdev)
 	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
 	cpas_pdev = of_find_device_by_node(cpas_intf);
 	if (!cpas_pdev || !cpas_pdev->dev.driver) {
-		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
+		CAM_DBG(CAM_IPE, "Probe deferred, until CDM Intf become ready");
 		return -EPROBE_DEFER;
 	}
 	put_device(&cpas_pdev->dev);
@@ -96,7 +96,7 @@ int cam_ipe_probe(struct platform_device *pdev)
 	cam_cpas_get_hw_info(&query.camera_family,
 		&query.camera_version, &query.cpas_version, &cam_caps);
 	if ((!(cam_caps & CPAS_IPE1_BIT)) && (hw_idx)) {
-		CAM_ERR(CAM_ICP, "IPE1 hw idx = %d\n", hw_idx);
+		CAM_ERR(CAM_IPE, "IPE1 hw idx = %d\n", hw_idx);
 		return -EINVAL;
 	}
 
@@ -124,7 +124,7 @@ int cam_ipe_probe(struct platform_device *pdev)
 	ipe_dev_intf->hw_ops.process_cmd = cam_ipe_process_cmd;
 	ipe_dev_intf->hw_type = CAM_ICP_DEV_IPE;
 
-	CAM_DBG(CAM_ICP, "type %d index %d",
+	CAM_DBG(CAM_IPE, "type %d index %d",
 		ipe_dev_intf->hw_type,
 		ipe_dev_intf->hw_idx);
 
@@ -142,7 +142,7 @@ int cam_ipe_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_DBG(CAM_ICP, "No ipe hardware info");
+		CAM_DBG(CAM_IPE, "No ipe hardware info");
 		kfree(ipe_dev->core_info);
 		kfree(ipe_dev);
 		kfree(ipe_dev_intf);
@@ -155,14 +155,14 @@ int cam_ipe_probe(struct platform_device *pdev)
 	rc = cam_ipe_init_soc_resources(&ipe_dev->soc_info, cam_ipe_irq,
 		ipe_dev);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed to init_soc");
+		CAM_ERR(CAM_IPE, "failed to init_soc");
 		kfree(ipe_dev->core_info);
 		kfree(ipe_dev);
 		kfree(ipe_dev_intf);
 		return rc;
 	}
 
-	CAM_DBG(CAM_ICP, "cam_ipe_init_soc_resources : %pK",
+	CAM_DBG(CAM_IPE, "cam_ipe_init_soc_resources : %pK",
 		(void *)&ipe_dev->soc_info);
 	rc = cam_ipe_register_cpas(&ipe_dev->soc_info,
 		core_info, ipe_dev_intf->hw_idx);

@@ -715,7 +715,7 @@ static int __cam_isp_ctx_handle_buf_done_in_activated_state(
 		atomic_set(&ctx_isp->process_bubble, 0);
 		ctx_isp->bubble_frame_cnt = 0;
 
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_ISP,
 			"Move active request %lld to pending list(cnt = %d) [bubble recovery], ctx %u",
 			 req->request_id, ctx_isp->active_req_cnt, ctx->ctx_id);
 		__cam_isp_ctx_update_state_monitor_array(ctx_isp,
@@ -739,7 +739,7 @@ static int __cam_isp_ctx_handle_buf_done_in_activated_state(
 		list_add_tail(&req->list, &ctx->free_req_list);
 		req_isp->reapply = false;
 
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_ISP,
 			"Move active request %lld to free list(cnt = %d) [all fences done], ctx %u",
 			 req->request_id, ctx_isp->active_req_cnt, ctx->ctx_id);
 		ctx_isp->req_info.last_bufdone_req_id = req->request_id;
@@ -909,7 +909,7 @@ static int __cam_isp_ctx_reg_upd_in_activated_state(
 	if (req_isp->num_fence_map_out != 0) {
 		list_add_tail(&req->list, &ctx->active_req_list);
 		ctx_isp->active_req_cnt++;
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_ISP,
 			"move request %lld to active list(cnt = %d), ctx %u",
 			req->request_id, ctx_isp->active_req_cnt, ctx->ctx_id);
 
@@ -991,7 +991,7 @@ static int __cam_isp_ctx_notify_sof_in_activated_state(
 			list_add(&req->list, &ctx->pending_req_list);
 			atomic_set(&ctx_isp->process_bubble, 0);
 			ctx_isp->active_req_cnt--;
-			CAM_DBG(CAM_REQ,
+			CAM_DBG(CAM_ISP,
 				"Move active req: %lld to pending list(cnt = %d) [bubble re-apply], ctx %u",
 				req->request_id,
 				ctx_isp->active_req_cnt, ctx->ctx_id);
@@ -1058,7 +1058,7 @@ static int __cam_isp_ctx_notify_sof_in_activated_state(
 	}
 
 	if ((req_isp) && (req_isp->num_acked == req_isp->num_fence_map_out)) {
-		CAM_INFO_RATE_LIMIT(CAM_REQ,
+		CAM_INFO_RATE_LIMIT(CAM_ISP,
 			"Move active req %lld to free [all fences done] ctx %u",
 			req->request_id, ctx->ctx_id);
 		list_del_init(&req->list);
@@ -1250,7 +1250,7 @@ static int __cam_isp_ctx_epoch_in_applied(struct cam_isp_context *ctx_isp,
 	 * Always move the request to active list. Let buf done
 	 * function handles the rest.
 	 */
-	CAM_DBG(CAM_REQ, "move request %lld to active list(cnt = %d), ctx %u",
+	CAM_DBG(CAM_ISP, "move request %lld to active list(cnt = %d), ctx %u",
 		req->request_id, ctx_isp->active_req_cnt, ctx->ctx_id);
 	ctx_isp->active_req_cnt++;
 	list_del_init(&req->list);
@@ -1413,7 +1413,7 @@ static int __cam_isp_ctx_epoch_in_bubble_applied(
 		notify.error = CRM_KMD_ERR_BUBBLE;
 		ctx->ctx_crm_intf->notify_err(&notify);
 		atomic_set(&ctx_isp->process_bubble, 1);
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_ISP,
 			"Notify CRM about Bubble req_id %llu frame %lld, ctx %u",
 			req->request_id, ctx_isp->frame_id, ctx->ctx_id);
 	} else {
@@ -1889,7 +1889,7 @@ static int __cam_isp_ctx_fs2_reg_upd_in_applied_state(
 	if (req_isp->num_fence_map_out != 0) {
 		list_add_tail(&req->list, &ctx->active_req_list);
 		ctx_isp->active_req_cnt++;
-		CAM_DBG(CAM_REQ, "move request %lld to active list(cnt = %d)",
+		CAM_DBG(CAM_ISP, "move request %lld to active list(cnt = %d)",
 			 req->request_id, ctx_isp->active_req_cnt);
 	} else {
 		/* no io config, so the request is completed. */
@@ -2144,7 +2144,7 @@ static int __cam_isp_ctx_apply_req_in_activated_state(
 		goto end;
 	}
 
-	CAM_DBG(CAM_REQ, "Apply request %lld in substate %d ctx %u",
+	CAM_DBG(CAM_ISP, "Apply request %lld in substate %d ctx %u",
 		req->request_id, ctx_isp->substate_activated, ctx->ctx_id);
 	req_isp = (struct cam_isp_ctx_req *) req->req_priv;
 
@@ -2430,7 +2430,7 @@ static int __cam_isp_ctx_flush_req(struct cam_context *ctx,
 			return 0;
 	}
 
-	CAM_DBG(CAM_REQ, "Flush [%u] in progress for req_id %llu",
+	CAM_DBG(CAM_ISP, "Flush [%u] in progress for req_id %llu",
 		flush_req->type, flush_req->req_id);
 	list_for_each_entry_safe(req, req_temp, req_list, list) {
 		if (flush_req->type == CAM_REQ_MGR_FLUSH_TYPE_CANCEL_REQ) {
@@ -3454,7 +3454,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 		CAM_WARN(CAM_ISP, "Can not put packet address : 0x%llx",
 			cmd->packet_handle);
 
-	CAM_DBG(CAM_REQ,
+	CAM_DBG(CAM_ISP,
 		"Preprocessing Config req_id %lld successful on ctx %u",
 		req->request_id, ctx->ctx_id);
 
@@ -3463,7 +3463,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 put_ref:
 	for (--i; i >= 0; i--) {
 		if (cam_sync_put_obj_ref(req_isp->fence_map_out[i].sync_id))
-			CAM_ERR(CAM_CTXT, "Failed to put ref of fence %d",
+			CAM_ERR(CAM_ISP, "Failed to put ref of fence %d",
 				req_isp->fence_map_out[i].sync_id);
 	}
 free_cpu_buf:

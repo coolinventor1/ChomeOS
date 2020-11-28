@@ -35,7 +35,7 @@ int cam_jpeg_dma_init_soc_resources(struct cam_hw_soc_info *soc_info,
 		jpeg_dma_irq_handler,
 		irq_data);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "init soc failed %d", rc);
+		CAM_ERR(CAM_JDMA, "init soc failed %d", rc);
 
 	return rc;
 }
@@ -47,7 +47,7 @@ int cam_jpeg_dma_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 	rc = cam_soc_util_enable_platform_resource(soc_info, true,
 		CAM_SVS_VOTE, true);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "enable platform failed %d", rc);
+		CAM_ERR(CAM_JDMA, "enable platform failed %d", rc);
 
 	return rc;
 }
@@ -58,7 +58,7 @@ int cam_jpeg_dma_disable_soc_resources(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_disable_platform_resource(soc_info, true, true);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "disable platform failed %d", rc);
+		CAM_ERR(CAM_JDMA, "disable platform failed %d", rc);
 
 	return rc;
 }

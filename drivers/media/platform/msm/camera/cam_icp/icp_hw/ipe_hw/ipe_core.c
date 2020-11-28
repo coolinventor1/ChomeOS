@@ -48,7 +48,7 @@ static int cam_ipe_caps_vote(struct cam_ipe_device_core_info *core_info,
 			&cpas_vote->axi_vote);
 
 	if (rc)
-		CAM_ERR(CAM_ICP, "cpas vote is failed: %d", rc);
+		CAM_ERR(CAM_IPE, "cpas vote is failed: %d", rc);
 
 	return rc;
 }
@@ -63,7 +63,7 @@ int cam_ipe_init_hw(void *device_priv,
 	int rc = 0;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_ICP, "Invalid cam_dev_info");
+		CAM_ERR(CAM_IPE, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
@@ -71,7 +71,7 @@ int cam_ipe_init_hw(void *device_priv,
 	core_info = (struct cam_ipe_device_core_info *)ipe_dev->core_info;
 
 	if ((!soc_info) || (!core_info)) {
-		CAM_ERR(CAM_ICP, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_IPE, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
@@ -85,16 +85,16 @@ int cam_ipe_init_hw(void *device_priv,
 	rc = cam_cpas_start(core_info->cpas_handle,
 		&cpas_vote.ahb_vote, &cpas_vote.axi_vote);
 	if (rc) {
-		CAM_ERR(CAM_ICP, "cpass start failed: %d", rc);
+		CAM_ERR(CAM_IPE, "cpass start failed: %d", rc);
 		return rc;
 	}
 	core_info->cpas_start = true;
 
 	rc = cam_ipe_enable_soc_resources(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_ICP, "soc enable is failed : %d", rc);
+		CAM_ERR(CAM_IPE, "soc enable is failed : %d", rc);
 		if (cam_cpas_stop(core_info->cpas_handle))
-			CAM_ERR(CAM_ICP, "cpas stop is failed");
+			CAM_ERR(CAM_IPE, "cpas stop is failed");
 		else
 			core_info->cpas_start = false;
 	} else {
@@ -113,26 +113,26 @@ int cam_ipe_deinit_hw(void *device_priv,
 	int rc = 0;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_ICP, "Invalid cam_dev_info");
+		CAM_ERR(CAM_IPE, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
 	soc_info = &ipe_dev->soc_info;
 	core_info = (struct cam_ipe_device_core_info *)ipe_dev->core_info;
 	if ((!soc_info) || (!core_info)) {
-		CAM_ERR(CAM_ICP, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_IPE, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
 
 	rc = cam_ipe_disable_soc_resources(soc_info, core_info->clk_enable);
 	if (rc)
-		CAM_ERR(CAM_ICP, "soc disable is failed : %d", rc);
+		CAM_ERR(CAM_IPE, "soc disable is failed : %d", rc);
 	core_info->clk_enable = false;
 
 	if (core_info->cpas_start) {
 		if (cam_cpas_stop(core_info->cpas_handle))
-			CAM_ERR(CAM_ICP, "cpas stop is failed");
+			CAM_ERR(CAM_IPE, "cpas stop is failed");
 		else
 			core_info->cpas_start = false;
 	}
@@ -164,7 +164,7 @@ static int cam_ipe_handle_pc(struct cam_hw_info *ipe_dev)
 			hw_info->pwr_ctrl, true, 0x1);
 
 		if (pwr_status >> IPE_PWR_ON_MASK)
-			CAM_WARN(CAM_ICP, "BPS: pwr_status(%x):pwr_ctrl(%x)",
+			CAM_WARN(CAM_IPE, "BPS: pwr_status(%x):pwr_ctrl(%x)",
 				pwr_status, pwr_ctrl);
 
 	}
@@ -175,7 +175,7 @@ static int cam_ipe_handle_pc(struct cam_hw_info *ipe_dev)
 	cam_cpas_reg_read(core_info->cpas_handle,
 		CAM_CPAS_REG_CPASTOP, hw_info->pwr_status,
 		true, &pwr_status);
-	CAM_DBG(CAM_ICP, "pwr_ctrl = %x pwr_status = %x",
+	CAM_DBG(CAM_IPE, "pwr_ctrl = %x pwr_status = %x",
 		pwr_ctrl, pwr_status);
 
 	return 0;
@@ -198,7 +198,7 @@ static int cam_ipe_handle_resume(struct cam_hw_info *ipe_dev)
 		CAM_CPAS_REG_CPASTOP, hw_info->pwr_ctrl,
 		true, &pwr_ctrl);
 	if (pwr_ctrl & IPE_COLLAPSE_MASK) {
-		CAM_DBG(CAM_ICP, "IPE pwr_ctrl set(%x)", pwr_ctrl);
+		CAM_DBG(CAM_IPE, "IPE pwr_ctrl set(%x)", pwr_ctrl);
 		cam_cpas_reg_write(core_info->cpas_handle,
 			CAM_CPAS_REG_CPASTOP,
 			hw_info->pwr_ctrl, true, 0);
@@ -210,7 +210,7 @@ static int cam_ipe_handle_resume(struct cam_hw_info *ipe_dev)
 	cam_cpas_reg_read(core_info->cpas_handle,
 		CAM_CPAS_REG_CPASTOP, hw_info->pwr_status,
 		true, &pwr_status);
-	CAM_DBG(CAM_ICP, "pwr_ctrl = %x pwr_status = %x",
+	CAM_DBG(CAM_IPE, "pwr_ctrl = %x pwr_status = %x",
 		pwr_ctrl, pwr_status);
 
 	return rc;
@@ -224,9 +224,9 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 	bool reset_ipe_cdm_fail = false;
 	bool reset_ipe_top_fail = false;
 
-	CAM_DBG(CAM_ICP, "CAM_ICP_IPE_CMD_RESET");
+	CAM_DBG(CAM_IPE, "CAM_ICP_IPE_CMD_RESET");
 	if (!core_info->clk_enable || !core_info->cpas_start) {
-		CAM_ERR(CAM_HFI, "IPE reset failed. clk_en %d cpas_start %d",
+		CAM_ERR(CAM_IPE, "IPE reset failed. clk_en %d cpas_start %d",
 				core_info->clk_enable, core_info->cpas_start);
 		return -EINVAL;
 	}
@@ -240,7 +240,7 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 			status, ((status & IPE_RST_DONE_IRQ_STATUS_BIT) == 0x1),
 			100, 10000);
 
-		CAM_DBG(CAM_HFI, "ipe_cdm_irq_status = %u", status);
+		CAM_DBG(CAM_IPE, "ipe_cdm_irq_status = %u", status);
 
 		if ((status & IPE_RST_DONE_IRQ_STATUS_BIT) == 0x1)
 			break;
@@ -249,7 +249,7 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 	status = cam_io_r_mb(soc_info->reg_map[0].mem_base +
 		IPE_CDM_IRQ_STATUS);
 	if ((status & IPE_RST_DONE_IRQ_STATUS_BIT) != 0x1) {
-		CAM_ERR(CAM_ICP, "IPE CDM rst failed status 0x%x", status);
+		CAM_ERR(CAM_IPE, "IPE CDM rst failed status 0x%x", status);
 		reset_ipe_cdm_fail = true;
 	}
 
@@ -263,7 +263,7 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 			status, ((status & IPE_RST_DONE_IRQ_STATUS_BIT) == 0x1),
 			100, 10000);
 
-		CAM_DBG(CAM_HFI, "ipe_top_irq_status = %u", status);
+		CAM_DBG(CAM_IPE, "ipe_top_irq_status = %u", status);
 
 
 		if ((status & IPE_RST_DONE_IRQ_STATUS_BIT) == 0x1)
@@ -273,7 +273,7 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 	status = cam_io_r_mb(soc_info->reg_map[0].mem_base +
 		IPE_TOP_IRQ_STATUS);
 	if ((status & IPE_RST_DONE_IRQ_STATUS_BIT) != 0x1) {
-		CAM_ERR(CAM_ICP, "IPE top rst failed status 0x%x", status);
+		CAM_ERR(CAM_IPE, "IPE top rst failed status 0x%x", status);
 		reset_ipe_top_fail = true;
 	}
 
@@ -284,7 +284,7 @@ static int cam_ipe_cmd_reset(struct cam_hw_soc_info *soc_info,
 	cam_cpas_reg_read(core_info->cpas_handle,
 		CAM_CPAS_REG_CPASTOP, core_info->ipe_hw_info->pwr_status,
 		true, &pwr_status);
-	CAM_DBG(CAM_ICP, "(After)pwr_ctrl = %x pwr_status = %x",
+	CAM_DBG(CAM_IPE, "(After)pwr_ctrl = %x pwr_status = %x",
 		pwr_ctrl, pwr_status);
 
 	if (reset_ipe_cdm_fail || reset_ipe_top_fail)
@@ -303,12 +303,12 @@ int cam_ipe_process_cmd(void *device_priv, uint32_t cmd_type,
 	int rc = 0;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_ICP, "Invalid arguments");
+		CAM_ERR(CAM_IPE, "Invalid arguments");
 		return -EINVAL;
 	}
 
 	if (cmd_type >= CAM_ICP_IPE_CMD_MAX) {
-		CAM_ERR(CAM_ICP, "Invalid command : %x", cmd_type);
+		CAM_ERR(CAM_IPE, "Invalid command : %x", cmd_type);
 		return -EINVAL;
 	}
 
@@ -345,7 +345,7 @@ int cam_ipe_process_cmd(void *device_priv, uint32_t cmd_type,
 		if (core_info->cpas_start) {
 			rc = cam_cpas_stop(core_info->cpas_handle);
 			if (rc) {
-				CAM_ERR(CAM_ICP, "CPAS stop failed %d", rc);
+				CAM_ERR(CAM_IPE, "CPAS stop failed %d", rc);
 				return rc;
 			}
 			core_info->cpas_start = false;
@@ -362,7 +362,7 @@ int cam_ipe_process_cmd(void *device_priv, uint32_t cmd_type,
 			(struct cam_a5_clk_update_cmd *)cmd_args;
 		uint32_t clk_rate = clk_upd_cmd->curr_clk_rate;
 
-		CAM_DBG(CAM_ICP, "ipe_src_clk rate = %d", (int)clk_rate);
+		CAM_DBG(CAM_IPE, "ipe_src_clk rate = %d", (int)clk_rate);
 		if (!core_info->clk_enable) {
 			if (clk_upd_cmd->ipe_bps_pc_enable) {
 				cam_ipe_handle_pc(ipe_dev);
@@ -372,20 +372,20 @@ int cam_ipe_process_cmd(void *device_priv, uint32_t cmd_type,
 			}
 			rc = cam_ipe_toggle_clk(soc_info, true);
 			if (rc)
-				CAM_ERR(CAM_ICP, "Enable failed");
+				CAM_ERR(CAM_IPE, "Enable failed");
 			else
 				core_info->clk_enable = true;
 			if (clk_upd_cmd->ipe_bps_pc_enable) {
 				rc = cam_ipe_handle_resume(ipe_dev);
 				if (rc)
-					CAM_ERR(CAM_ICP, "bps resume failed");
+					CAM_ERR(CAM_IPE, "bps resume failed");
 			}
 		}
-		CAM_DBG(CAM_ICP, "clock rate %d", clk_rate);
+		CAM_DBG(CAM_IPE, "clock rate %d", clk_rate);
 
 		rc = cam_ipe_update_clk_rate(soc_info, clk_rate);
 		if (rc)
-			CAM_ERR(CAM_ICP, "Failed to update clk");
+			CAM_ERR(CAM_IPE, "Failed to update clk");
 		}
 		break;
 	case CAM_ICP_IPE_CMD_DISABLE_CLK:
@@ -401,7 +401,7 @@ int cam_ipe_process_cmd(void *device_priv, uint32_t cmd_type,
 		mutex_unlock(&ipe_dev->hw_mutex);
 		break;
 	default:
-		CAM_ERR(CAM_ICP, "Invalid Cmd Type:%u", cmd_type);
+		CAM_ERR(CAM_IPE, "Invalid Cmd Type:%u", cmd_type);
 		rc = -EINVAL;
 		break;
 	}

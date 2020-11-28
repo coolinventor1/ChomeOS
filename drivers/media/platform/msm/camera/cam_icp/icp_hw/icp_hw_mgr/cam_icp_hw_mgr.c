@@ -1559,7 +1559,7 @@ static int cam_icp_mgr_handle_frame_process(uint32_t *msg_ptr, int flag)
 		return 0;
 	}
 
-	CAM_DBG(CAM_REQ,
+	CAM_DBG(CAM_ICP,
 		"ctx_id : %u, request_id :%lld dev_type: %d",
 		ctx_data->ctx_id, request_id,
 		ctx_data->icp_dev_acquire_info->dev_type);
@@ -3466,7 +3466,7 @@ static int cam_icp_mgr_config_hw(void *hw_mgr_priv, void *config_hw_args)
 	rc = cam_icp_mgr_enqueue_config(hw_mgr, config_args);
 	if (rc)
 		goto config_err;
-	CAM_DBG(CAM_REQ,
+	CAM_DBG(CAM_ICP,
 		"req_id = %lld on ctx_id %u for dev %d queued to FW",
 		req_id, ctx_data->ctx_id,
 		ctx_data->icp_dev_acquire_info->dev_type);
@@ -3773,7 +3773,7 @@ static int cam_icp_mgr_process_io_cfg(struct cam_icp_hw_mgr *hw_mgr,
 				io_cfg_ptr[i].fence;
 			prepare_args->num_out_map_entries++;
 		}
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_ICP,
 			"ctx_id: %u req_id: %llu dir[%d]: %u, fence: %u resource_type = %u memh %x",
 			ctx_data->ctx_id, packet->header.request_id, i,
 			io_cfg_ptr[i].direction, io_cfg_ptr[i].fence,
@@ -3799,7 +3799,7 @@ static int cam_icp_mgr_process_io_cfg(struct cam_icp_hw_mgr *hw_mgr,
 			merged_sync_in_obj;
 		prepare_args->in_map_entries[0].sync_id = merged_sync_in_obj;
 		prepare_args->num_in_map_entries = 1;
-		CAM_DBG(CAM_REQ, "ctx_id: %u req_id: %llu Merged Sync obj: %d",
+		CAM_DBG(CAM_ICP, "ctx_id: %u req_id: %llu Merged Sync obj: %d",
 			ctx_data->ctx_id, packet->header.request_id,
 			merged_sync_in_obj);
 	} else if (prepare_args->num_in_map_entries == 1) {
@@ -4164,7 +4164,7 @@ static void cam_icp_mgr_print_io_bufs(struct cam_packet *packet,
 			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
-				CAM_ERR(CAM_UTIL, "get src buf address fail");
+				CAM_ERR(CAM_ICP, "get src buf address fail");
 				continue;
 			}
 			if (iova_addr >> 32) {
@@ -4293,7 +4293,7 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 
 	prepare_args->pf_data->packet = packet;
 
-	CAM_DBG(CAM_REQ, "req id = %lld for ctx = %u",
+	CAM_DBG(CAM_ICP, "req id = %lld for ctx = %u",
 		packet->header.request_id, ctx_data->ctx_id);
 	/* Update Buffer Address from handles and patch information */
 	rc = cam_packet_util_process_patches(packet, hw_mgr->iommu_hdl,
@@ -4645,7 +4645,7 @@ static int cam_icp_mgr_hw_flush(void *hw_priv, void *hw_flush_args)
 	}
 
 	ctx_data->last_flush_req = flush_args->last_flush_req;
-	CAM_DBG(CAM_REQ, "ctx_id %d Flush type %d last_flush_req %u",
+	CAM_DBG(CAM_ICP, "ctx_id %d Flush type %d last_flush_req %u",
 		ctx_data->ctx_id, flush_args->flush_type,
 		ctx_data->last_flush_req);
 

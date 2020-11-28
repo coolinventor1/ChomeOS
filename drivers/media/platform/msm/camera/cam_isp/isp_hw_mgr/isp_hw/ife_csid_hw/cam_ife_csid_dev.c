@@ -35,7 +35,7 @@ int cam_ife_csid_probe(struct platform_device *pdev)
 	uint32_t                        csid_dev_idx;
 	int                             rc = 0;
 
-	CAM_DBG(CAM_ISP, "probe called");
+	CAM_DBG(CAM_CSID, "probe called");
 
 	csid_hw_intf = kzalloc(sizeof(*csid_hw_intf), GFP_KERNEL);
 	if (!csid_hw_intf) {
@@ -61,7 +61,7 @@ int cam_ife_csid_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_ISP, "No matching table for the IFE CSID HW!");
+		CAM_ERR(CAM_CSID, "No matching table for the IFE CSID HW!");
 		rc = -EINVAL;
 		goto free_dev;
 	}
@@ -120,7 +120,7 @@ int cam_ife_csid_remove(struct platform_device *pdev)
 	csid_hw_intf = csid_dev->hw_intf;
 	csid_hw_info = csid_dev->hw_info;
 
-	CAM_DBG(CAM_ISP, "CSID:%d remove",
+	CAM_DBG(CAM_CSID, "CSID:%d remove",
 		csid_dev->hw_intf->hw_idx);
 
 	cam_ife_csid_hw_deinit(csid_dev);

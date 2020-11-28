@@ -36,7 +36,7 @@ int cam_camsstop_get_hw_info(struct cam_hw_info *cpas_hw,
 	hw_caps->camera_version.incr =
 		CAM_BITS_MASK_SHIFT(reg_value, 0xffff, 0x0);
 
-	CAM_DBG(CAM_FD, "Family %d, version %d.%d.%d",
+	CAM_DBG(CAM_CPAS, "Family %d, version %d.%d.%d",
 		hw_caps->camera_family, hw_caps->camera_version.major,
 		hw_caps->camera_version.minor, hw_caps->camera_version.incr);
 

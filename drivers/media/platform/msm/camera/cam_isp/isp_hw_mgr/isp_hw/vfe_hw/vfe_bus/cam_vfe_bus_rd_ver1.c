@@ -194,7 +194,7 @@ static int cam_vfe_bus_get_num_rm(
 		break;
 	}
 
-	CAM_ERR(CAM_ISP, "Unsupported resource_type %u",
+	CAM_ERR(CAM_VFE, "Unsupported resource_type %u",
 		res_type);
 	return -EINVAL;
 }
@@ -244,14 +244,14 @@ static int cam_vfe_bus_acquire_rm(
 	/* No need to allocate for BUS VER2. VFE OUT to RM is fixed. */
 	rm_idx = cam_vfe_bus_get_rm_idx(vfe_bus_rd_res_id, plane);
 	if (rm_idx < 0 || rm_idx >= ver1_bus_rd_priv->num_client) {
-		CAM_ERR(CAM_ISP, "Unsupported VFE out %d plane %d",
+		CAM_ERR(CAM_VFE, "Unsupported VFE out %d plane %d",
 			vfe_bus_rd_res_id, plane);
 		return -EINVAL;
 	}
 
 	rm_res_local = &ver1_bus_rd_priv->bus_client[rm_idx];
 	if (rm_res_local->res_state != CAM_ISP_RESOURCE_STATE_AVAILABLE) {
-		CAM_ERR(CAM_ISP, "RM res not available state:%d",
+		CAM_ERR(CAM_VFE, "RM res not available state:%d",
 			rm_res_local->res_state);
 		return -EALREADY;
 	}
@@ -268,7 +268,7 @@ static int cam_vfe_bus_acquire_rm(
 	*client_done_mask = (1 << rm_idx);
 	*rm_res = rm_res_local;
 
-	CAM_DBG(CAM_ISP, "RM %d: Acquired");
+	CAM_DBG(CAM_VFE, "RM %d: Acquired");
 	return 0;
 }
 
@@ -306,42 +306,42 @@ static int cam_vfe_bus_start_rm(struct cam_isp_resource_node *rm_res)
 	uint32_t val;
 	uint32_t offset;
 
-	CAM_DBG(CAM_ISP, "w: 0x%x", rm_data->width);
-	CAM_DBG(CAM_ISP, "h: 0x%x", rm_data->height);
-	CAM_DBG(CAM_ISP, "format: 0x%x", rm_data->format);
-	CAM_DBG(CAM_ISP, "unpacker_cfg: 0x%x", rm_data->unpacker_cfg);
-	CAM_DBG(CAM_ISP, "latency_buf_allocation: 0x%x",
+	CAM_DBG(CAM_VFE, "w: 0x%x", rm_data->width);
+	CAM_DBG(CAM_VFE, "h: 0x%x", rm_data->height);
+	CAM_DBG(CAM_VFE, "format: 0x%x", rm_data->format);
+	CAM_DBG(CAM_VFE, "unpacker_cfg: 0x%x", rm_data->unpacker_cfg);
+	CAM_DBG(CAM_VFE, "latency_buf_allocation: 0x%x",
 		rm_data->latency_buf_allocation);
-	CAM_DBG(CAM_ISP, "stride: 0x%x", rm_data->stride);
-	CAM_DBG(CAM_ISP, "go_cmd_sel: 0x%x", rm_data->go_cmd_sel);
-	CAM_DBG(CAM_ISP, "fs_sync_enable: 0x%x", rm_data->fs_sync_enable);
-	CAM_DBG(CAM_ISP, "hbi_count: 0x%x", rm_data->hbi_count);
-	CAM_DBG(CAM_ISP, "fs_line_sync_en: 0x%x", rm_data->fs_line_sync_en);
-	CAM_DBG(CAM_ISP, "fs_mode: 0x%x", rm_data->fs_mode);
-	CAM_DBG(CAM_ISP, "min_vbi: 0x%x", rm_data->min_vbi);
+	CAM_DBG(CAM_VFE, "stride: 0x%x", rm_data->stride);
+	CAM_DBG(CAM_VFE, "go_cmd_sel: 0x%x", rm_data->go_cmd_sel);
+	CAM_DBG(CAM_VFE, "fs_sync_enable: 0x%x", rm_data->fs_sync_enable);
+	CAM_DBG(CAM_VFE, "hbi_count: 0x%x", rm_data->hbi_count);
+	CAM_DBG(CAM_VFE, "fs_line_sync_en: 0x%x", rm_data->fs_line_sync_en);
+	CAM_DBG(CAM_VFE, "fs_mode: 0x%x", rm_data->fs_mode);
+	CAM_DBG(CAM_VFE, "min_vbi: 0x%x", rm_data->min_vbi);
 
 	/* Write All the values*/
 	offset = rm_data->hw_regs->buffer_width_cfg;
 	buf_size = ((rm_data->width)&(0x0000FFFF)) |
 		((rm_data->height<<16)&(0xFFFF0000));
 	cam_io_w_mb(buf_size, common_data->mem_base + offset);
-	CAM_DBG(CAM_ISP, "buf_size: 0x%x", buf_size);
+	CAM_DBG(CAM_VFE, "buf_size: 0x%x", buf_size);
 
 	val = rm_data->width;
 	offset = rm_data->hw_regs->stride;
-	CAM_DBG(CAM_ISP, "offset:0x%x, value:0x%x", offset, val);
+	CAM_DBG(CAM_VFE, "offset:0x%x, value:0x%x", offset, val);
 	cam_io_w_mb(val, common_data->mem_base + offset);
 
-	CAM_DBG(CAM_ISP, "rm_data->unpacker_cfg:0x%x", rm_data->unpacker_cfg);
+	CAM_DBG(CAM_VFE, "rm_data->unpacker_cfg:0x%x", rm_data->unpacker_cfg);
 	val = cam_vfe_bus_get_unpacker_fmt(rm_data->unpacker_cfg);
-	CAM_DBG(CAM_ISP, " value:0x%x", val);
+	CAM_DBG(CAM_VFE, " value:0x%x", val);
 	offset = rm_data->hw_regs->unpacker_cfg;
-	CAM_DBG(CAM_ISP, "offset:0x%x, value:0x%x", offset, val);
+	CAM_DBG(CAM_VFE, "offset:0x%x, value:0x%x", offset, val);
 	cam_io_w_mb(val, common_data->mem_base + offset);
 
 	val = rm_data->latency_buf_allocation;
 	offset = rm_data->hw_regs->latency_buf_allocation;
-	CAM_DBG(CAM_ISP, "offset:0x%x, value:0x%x", offset, val);
+	CAM_DBG(CAM_VFE, "offset:0x%x, value:0x%x", offset, val);
 	cam_io_w_mb(val, common_data->mem_base + offset);
 
 	cam_io_w_mb(0x1, common_data->mem_base +
@@ -376,7 +376,7 @@ static int cam_vfe_bus_init_rm_resource(uint32_t index,
 	rsrc_data = kzalloc(sizeof(struct cam_vfe_bus_rd_ver1_rm_resource_data),
 		GFP_KERNEL);
 	if (!rsrc_data) {
-		CAM_DBG(CAM_ISP, "Failed to alloc for RM res priv");
+		CAM_DBG(CAM_VFE, "Failed to alloc for RM res priv");
 		return -ENOMEM;
 	}
 	rm_res->res_priv = rsrc_data;
@@ -443,13 +443,13 @@ static int cam_vfe_bus_acquire_vfe_bus_rd(void *bus_priv, void *acquire_args,
 	uint32_t                                      secure_caps = 0, mode;
 
 	if (!bus_priv || !acquire_args) {
-		CAM_ERR(CAM_ISP, "Invalid Param");
+		CAM_ERR(CAM_VFE, "Invalid Param");
 		return -EINVAL;
 	}
 
 	bus_rd_acquire_args = &acq_args->vfe_bus_rd;
 
-	CAM_DBG(CAM_ISP, "Acquiring resource type 0x%x",
+	CAM_DBG(CAM_VFE, "Acquiring resource type 0x%x",
 		acq_args->rsrc_type);
 
 	bus_rd_res_id = cam_vfe_bus_get_bus_rd_res_id(
@@ -463,7 +463,7 @@ static int cam_vfe_bus_acquire_vfe_bus_rd(void *bus_priv, void *acquire_args,
 
 	rsrc_node = &ver1_bus_rd_priv->vfe_bus_rd[bus_rd_res_id];
 	if (rsrc_node->res_state != CAM_ISP_RESOURCE_STATE_AVAILABLE) {
-		CAM_ERR(CAM_ISP, "Resource not available: Res_id %d state:%d",
+		CAM_ERR(CAM_VFE, "Resource not available: Res_id %d state:%d",
 			bus_rd_res_id, rsrc_node->res_state);
 		return -EBUSY;
 	}
@@ -484,7 +484,7 @@ static int cam_vfe_bus_acquire_vfe_bus_rd(void *bus_priv, void *acquire_args,
 					rsrc_data->common_data->secure_mode;
 			} else {
 				rc = -EINVAL;
-				CAM_ERR_RATE_LIMIT(CAM_ISP,
+				CAM_ERR_RATE_LIMIT(CAM_VFE,
 					"Mismatch: Acquire mode[%d], drvr mode[%d]",
 					rsrc_data->common_data->secure_mode,
 					mode);
@@ -516,7 +516,7 @@ static int cam_vfe_bus_acquire_vfe_bus_rd(void *bus_priv, void *acquire_args,
 			&client_done_mask,
 			bus_rd_acquire_args->is_dual);
 		if (rc) {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"VFE%d RM acquire failed for Out %d rc=%d",
 				rsrc_data->common_data->core_index,
 				bus_rd_res_id, rc);
@@ -527,7 +527,7 @@ static int cam_vfe_bus_acquire_vfe_bus_rd(void *bus_priv, void *acquire_args,
 	rsrc_node->res_state = CAM_ISP_RESOURCE_STATE_RESERVED;
 	bus_rd_acquire_args->rsrc_node = rsrc_node;
 
-	CAM_DBG(CAM_ISP, "Acquire successful");
+	CAM_DBG(CAM_VFE, "Acquire successful");
 	return rc;
 
 release_rm:
@@ -545,7 +545,7 @@ static int cam_vfe_bus_release_vfe_bus_rd(void *bus_priv, void *release_args,
 	uint32_t                               secure_caps = 0;
 
 	if (!bus_priv || !release_args) {
-		CAM_ERR(CAM_ISP, "Invalid input bus_priv %pK release_args %pK",
+		CAM_ERR(CAM_VFE, "Invalid input bus_priv %pK release_args %pK",
 			bus_priv, release_args);
 		return -EINVAL;
 	}
@@ -554,7 +554,7 @@ static int cam_vfe_bus_release_vfe_bus_rd(void *bus_priv, void *release_args,
 	rsrc_data = vfe_bus_rd->res_priv;
 
 	if (vfe_bus_rd->res_state != CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_ERR(CAM_ISP, "Invalid resource state:%d",
+		CAM_ERR(CAM_VFE, "Invalid resource state:%d",
 			vfe_bus_rd->res_state);
 	}
 
@@ -581,7 +581,7 @@ static int cam_vfe_bus_release_vfe_bus_rd(void *bus_priv, void *release_args,
 			 * not expected to reach here, unless there is
 			 * some corruption.
 			 */
-			CAM_ERR(CAM_ISP, "driver[%d],resource[%d] mismatch",
+			CAM_ERR(CAM_VFE, "driver[%d],resource[%d] mismatch",
 				rsrc_data->common_data->secure_mode,
 				rsrc_data->secure_mode);
 		}
@@ -606,17 +606,17 @@ static int cam_vfe_bus_start_vfe_bus_rd(
 	struct cam_vfe_bus_rd_ver1_common_data   *common_data = NULL;
 
 	if (!vfe_out) {
-		CAM_ERR(CAM_ISP, "Invalid input");
+		CAM_ERR(CAM_VFE, "Invalid input");
 		return -EINVAL;
 	}
 
 	rsrc_data = vfe_out->res_priv;
 	common_data = rsrc_data->common_data;
 
-	CAM_DBG(CAM_ISP, "Start resource type: %x", rsrc_data->bus_rd_type);
+	CAM_DBG(CAM_VFE, "Start resource type: %x", rsrc_data->bus_rd_type);
 
 	if (vfe_out->res_state != CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_ERR(CAM_ISP, "Invalid resource state:%d",
+		CAM_ERR(CAM_VFE, "Invalid resource state:%d",
 			vfe_out->res_state);
 		return -EACCES;
 	}
@@ -633,9 +633,9 @@ static int cam_vfe_bus_stop_vfe_bus_rd(
 	int rc = 0, i;
 	struct cam_vfe_bus_rd_ver1_vfe_bus_rd_data  *rsrc_data = NULL;
 
-	CAM_DBG(CAM_ISP, "E:Stop rd Res");
+	CAM_DBG(CAM_VFE, "E:Stop rd Res");
 	if (!vfe_bus_rd) {
-		CAM_ERR(CAM_ISP, "Invalid input");
+		CAM_ERR(CAM_VFE, "Invalid input");
 		return -EINVAL;
 	}
 
@@ -643,7 +643,7 @@ static int cam_vfe_bus_stop_vfe_bus_rd(
 
 	if (vfe_bus_rd->res_state == CAM_ISP_RESOURCE_STATE_AVAILABLE ||
 		vfe_bus_rd->res_state == CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_DBG(CAM_ISP, "vfe_out res_state is %d",
+		CAM_DBG(CAM_VFE, "vfe_out res_state is %d",
 			vfe_bus_rd->res_state);
 		return rc;
 	}
@@ -666,7 +666,7 @@ static int cam_vfe_bus_init_vfe_bus_read_resource(uint32_t  index,
 
 	if (vfe_bus_rd_resc_type < 0 ||
 		vfe_bus_rd_resc_type > CAM_VFE_BUS_RD_VER1_VFE_BUSRD_RDI0) {
-		CAM_ERR(CAM_ISP, "Init VFE Out failed, Invalid type=%d",
+		CAM_ERR(CAM_VFE, "Init VFE Out failed, Invalid type=%d",
 			vfe_bus_rd_resc_type);
 		return -EINVAL;
 	}
@@ -674,7 +674,7 @@ static int cam_vfe_bus_init_vfe_bus_read_resource(uint32_t  index,
 	vfe_bus_rd = &bus_rd_priv->vfe_bus_rd[vfe_bus_rd_resc_type];
 	if (vfe_bus_rd->res_state != CAM_ISP_RESOURCE_STATE_UNAVAILABLE ||
 		vfe_bus_rd->res_priv) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error. Looks like same resource is init again");
 		return -EFAULT;
 	}
@@ -720,7 +720,7 @@ static int cam_vfe_bus_deinit_vfe_bus_rd_resource(
 		 * This is not error. It can happen if the resource is
 		 * never supported in the HW.
 		 */
-		CAM_DBG(CAM_ISP, "HW%d Res %d already deinitialized");
+		CAM_DBG(CAM_VFE, "HW%d Res %d already deinitialized");
 		return 0;
 	}
 
@@ -747,7 +747,7 @@ static int cam_vfe_bus_rd_ver1_handle_irq(uint32_t    evt_id,
 	struct cam_vfe_bus_rd_ver1_priv          *bus_priv;
 
 	bus_priv     = th_payload->handler_priv;
-	CAM_DBG(CAM_ISP, "BUS READ IRQ Received");
+	CAM_DBG(CAM_VFE, "BUS READ IRQ Received");
 	return 0;
 }
 
@@ -771,13 +771,13 @@ static int cam_vfe_bus_rd_update_rm(void *priv, void *cmd_args,
 		update_buf->res->res_priv;
 
 	if (!vfe_bus_rd_data || !vfe_bus_rd_data->cdm_util_ops) {
-		CAM_ERR(CAM_ISP, "Failed! Invalid data");
+		CAM_ERR(CAM_VFE, "Failed! Invalid data");
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_ISP, "#of RM: %d",  vfe_bus_rd_data->num_rm);
+	CAM_DBG(CAM_VFE, "#of RM: %d",  vfe_bus_rd_data->num_rm);
 	if (update_buf->rm_update->num_buf != vfe_bus_rd_data->num_rm) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Failed! Invalid number buffers:%d required:%d",
 			update_buf->rm_update->num_buf,
 			vfe_bus_rd_data->num_rm);
@@ -789,7 +789,7 @@ static int cam_vfe_bus_rd_update_rm(void *priv, void *cmd_args,
 
 	for (i = 0, j = 0; i < vfe_bus_rd_data->num_rm; i++) {
 		if (j >= (MAX_REG_VAL_PAIR_SIZE - MAX_BUF_UPDATE_REG_NUM * 2)) {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"reg_val_pair %d exceeds the array limit %lu",
 				j, MAX_REG_VAL_PAIR_SIZE);
 			return -ENOMEM;
@@ -800,38 +800,38 @@ static int cam_vfe_bus_rd_update_rm(void *priv, void *cmd_args,
 		/* update size register */
 		rm_data->width = io_cfg->planes[i].width;
 		rm_data->height = io_cfg->planes[i].height;
-		CAM_DBG(CAM_ISP, "RM %d image w 0x%x h 0x%x image size 0x%x",
+		CAM_DBG(CAM_VFE, "RM %d image w 0x%x h 0x%x image size 0x%x",
 			rm_data->index, rm_data->width, rm_data->height,
 			buf_size);
 
 		buf_size = ((rm_data->width)&(0x0000FFFF)) |
 			((rm_data->height<<16)&(0xFFFF0000));
 
-		CAM_DBG(CAM_ISP, "size offset 0x%x buf_size 0x%x",
+		CAM_DBG(CAM_VFE, "size offset 0x%x buf_size 0x%x",
 			rm_data->hw_regs->buf_size, buf_size);
 		CAM_VFE_ADD_REG_VAL_PAIR(reg_val_pair, j,
 			rm_data->hw_regs->buffer_width_cfg,
 			buf_size);
-		CAM_DBG(CAM_ISP, "RM %d image size 0x%x",
+		CAM_DBG(CAM_VFE, "RM %d image size 0x%x",
 			rm_data->index, reg_val_pair[j-1]);
 
 		val = rm_data->width;
-		CAM_DBG(CAM_ISP, "io_cfg stride 0x%x", val);
+		CAM_DBG(CAM_VFE, "io_cfg stride 0x%x", val);
 		CAM_VFE_ADD_REG_VAL_PAIR(reg_val_pair, j,
 			rm_data->hw_regs->stride,
 			val);
 		rm_data->stride = val;
-		CAM_DBG(CAM_ISP, "RM %d image stride 0x%x",
+		CAM_DBG(CAM_VFE, "RM %d image stride 0x%x",
 			rm_data->index, reg_val_pair[j-1]);
 
 		/* RM Image address */
-		CAM_DBG(CAM_ISP, "image_addr offset %x",
+		CAM_DBG(CAM_VFE, "image_addr offset %x",
 			rm_data->hw_regs->image_addr);
 		CAM_VFE_ADD_REG_VAL_PAIR(reg_val_pair, j,
 			rm_data->hw_regs->image_addr,
 			update_buf->rm_update->image_buf[i] +
 				rm_data->offset);
-		CAM_DBG(CAM_ISP, "RM %d image address 0x%x",
+		CAM_DBG(CAM_VFE, "RM %d image address 0x%x",
 			rm_data->index, reg_val_pair[j-1]);
 		rm_data->img_addr = reg_val_pair[j-1];
 
@@ -841,7 +841,7 @@ static int cam_vfe_bus_rd_update_rm(void *priv, void *cmd_args,
 
 	/* cdm util returns dwords, need to convert to bytes */
 	if ((size * 4) > update_buf->cmd.size) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Failed! Buf size:%d insufficient, expected size:%d",
 			update_buf->cmd.size, size);
 		return -ENOMEM;
@@ -880,7 +880,7 @@ static int cam_vfe_bus_rd_update_fs_cfg(void *priv, void *cmd_args,
 		fe_upd_args->node_res->res_priv;
 
 	if (!vfe_bus_rd_data || !vfe_bus_rd_data->cdm_util_ops) {
-		CAM_ERR(CAM_ISP, "Failed! Invalid data");
+		CAM_ERR(CAM_VFE, "Failed! Invalid data");
 		return -EINVAL;
 	}
 
@@ -892,37 +892,37 @@ static int cam_vfe_bus_rd_update_fs_cfg(void *priv, void *cmd_args,
 		common_data = rm_data->common_data;
 
 		rm_data->format = fe_cfg->format;
-		CAM_DBG(CAM_ISP, "format: 0x%x", rm_data->format);
+		CAM_DBG(CAM_VFE, "format: 0x%x", rm_data->format);
 
 		rm_data->unpacker_cfg = fe_cfg->unpacker_cfg;
-		CAM_DBG(CAM_ISP, "unpacker_cfg: 0x%x", rm_data->unpacker_cfg);
+		CAM_DBG(CAM_VFE, "unpacker_cfg: 0x%x", rm_data->unpacker_cfg);
 
 		rm_data->latency_buf_allocation = fe_cfg->latency_buf_size;
-		CAM_DBG(CAM_ISP, "latency_buf_allocation: 0x%x",
+		CAM_DBG(CAM_VFE, "latency_buf_allocation: 0x%x",
 			rm_data->latency_buf_allocation);
 
 		rm_data->stride = fe_cfg->stride;
-		CAM_DBG(CAM_ISP, "stride: 0x%x", rm_data->stride);
+		CAM_DBG(CAM_VFE, "stride: 0x%x", rm_data->stride);
 
 		rm_data->go_cmd_sel = fe_cfg->go_cmd_sel;
-		CAM_DBG(CAM_ISP, "go_cmd_sel: 0x%x", rm_data->go_cmd_sel);
+		CAM_DBG(CAM_VFE, "go_cmd_sel: 0x%x", rm_data->go_cmd_sel);
 
 		rm_data->fs_sync_enable = fe_cfg->fs_sync_enable;
-		CAM_DBG(CAM_ISP, "fs_sync_enable: 0x%x",
+		CAM_DBG(CAM_VFE, "fs_sync_enable: 0x%x",
 			rm_data->fs_sync_enable);
 
 		rm_data->hbi_count = fe_cfg->hbi_count;
-		CAM_DBG(CAM_ISP, "hbi_count: 0x%x", rm_data->hbi_count);
+		CAM_DBG(CAM_VFE, "hbi_count: 0x%x", rm_data->hbi_count);
 
 		rm_data->fs_line_sync_en = fe_cfg->fs_line_sync_en;
-		CAM_DBG(CAM_ISP, "fs_line_sync_en: 0x%x",
+		CAM_DBG(CAM_VFE, "fs_line_sync_en: 0x%x",
 			rm_data->fs_line_sync_en);
 
 		rm_data->fs_mode = fe_cfg->fs_mode;
-		CAM_DBG(CAM_ISP, "fs_mode: 0x%x", rm_data->fs_mode);
+		CAM_DBG(CAM_VFE, "fs_mode: 0x%x", rm_data->fs_mode);
 
 		rm_data->min_vbi = fe_cfg->min_vbi;
-		CAM_DBG(CAM_ISP, "min_vbi: 0x%x", rm_data->min_vbi);
+		CAM_DBG(CAM_VFE, "min_vbi: 0x%x", rm_data->min_vbi);
 	}
 	bus_priv->common_data.fs_sync_enable = fe_cfg->fs_sync_enable;
 	bus_priv->common_data.go_cmd_sel = fe_cfg->go_cmd_sel;
@@ -950,7 +950,7 @@ static int cam_vfe_bus_init_hw(void *hw_priv,
 	struct cam_vfe_bus_rd_ver1_reg_offset_common  *common_reg;
 
 	if (!bus_priv) {
-		CAM_ERR(CAM_ISP, "Invalid args");
+		CAM_ERR(CAM_VFE, "Invalid args");
 		return -EINVAL;
 	}
 	common_reg = bus_priv->common_data.common_reg;
@@ -967,7 +967,7 @@ static int cam_vfe_bus_init_hw(void *hw_priv,
 		NULL);
 
 	if (bus_priv->irq_handle <= 0) {
-		CAM_ERR(CAM_ISP, "Failed to subscribe BUS IRQ");
+		CAM_ERR(CAM_VFE, "Failed to subscribe BUS IRQ");
 		return -EFAULT;
 	}
 	/* no clock gating at bus input */
@@ -997,7 +997,7 @@ static int cam_vfe_bus_deinit_hw(void *hw_priv,
 	int                              rc = 0;
 
 	if (!bus_priv) {
-		CAM_ERR(CAM_ISP, "Error: Invalid args");
+		CAM_ERR(CAM_VFE, "Error: Invalid args");
 		return -EINVAL;
 	}
 
@@ -1006,7 +1006,7 @@ static int cam_vfe_bus_deinit_hw(void *hw_priv,
 			bus_priv->common_data.bus_irq_controller,
 			bus_priv->error_irq_handle);
 		if (rc)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Failed to unsubscribe error irq rc=%d", rc);
 
 		bus_priv->error_irq_handle = 0;
@@ -1017,7 +1017,7 @@ static int cam_vfe_bus_deinit_hw(void *hw_priv,
 			bus_priv->common_data.vfe_irq_controller,
 			bus_priv->irq_handle);
 		if (rc)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Failed to unsubscribe irq rc=%d", rc);
 
 		bus_priv->irq_handle = 0;
@@ -1039,7 +1039,7 @@ static int cam_vfe_bus_process_cmd(
 	int rc = -EINVAL;
 
 	if (!priv || !cmd_args) {
-		CAM_ERR_RATE_LIMIT(CAM_ISP, "Invalid input arguments");
+		CAM_ERR_RATE_LIMIT(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -1057,7 +1057,7 @@ static int cam_vfe_bus_process_cmd(
 		rc = cam_vfe_bus_rd_update_fs_cfg(priv, cmd_args, arg_size);
 		break;
 	default:
-		CAM_ERR_RATE_LIMIT(CAM_ISP, "Invalid camif process command:%d",
+		CAM_ERR_RATE_LIMIT(CAM_VFE, "Invalid camif process command:%d",
 			cmd_type);
 		break;
 	}
@@ -1078,17 +1078,17 @@ int cam_vfe_bus_rd_ver1_init(
 	struct cam_vfe_bus_rd_ver1_hw_info *bus_rd_hw_info = bus_hw_info;
 
 	if (!soc_info || !hw_intf || !bus_hw_info || !vfe_irq_controller) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Inval_prms soc_info:%pK hw_intf:%pK hw_info%pK",
 			soc_info, hw_intf, bus_rd_hw_info);
-		CAM_ERR(CAM_ISP, "controller: %pK", vfe_irq_controller);
+		CAM_ERR(CAM_VFE, "controller: %pK", vfe_irq_controller);
 		rc = -EINVAL;
 		goto end;
 	}
 
 	vfe_bus_local = kzalloc(sizeof(struct cam_vfe_bus), GFP_KERNEL);
 	if (!vfe_bus_local) {
-		CAM_DBG(CAM_ISP, "Failed to alloc for vfe_bus");
+		CAM_DBG(CAM_VFE, "Failed to alloc for vfe_bus");
 		rc = -ENOMEM;
 		goto end;
 	}
@@ -1096,7 +1096,7 @@ int cam_vfe_bus_rd_ver1_init(
 	bus_priv = kzalloc(sizeof(struct cam_vfe_bus_rd_ver1_priv),
 		GFP_KERNEL);
 	if (!bus_priv) {
-		CAM_DBG(CAM_ISP, "Failed to alloc for vfe_bus_priv");
+		CAM_DBG(CAM_VFE, "Failed to alloc for vfe_bus_priv");
 		rc = -ENOMEM;
 		goto free_bus_local;
 	}
@@ -1121,7 +1121,7 @@ int cam_vfe_bus_rd_ver1_init(
 		&bus_rd_hw_info->common_reg.irq_reg_info,
 		&bus_priv->common_data.bus_irq_controller);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "cam_irq_controller_init failed");
+		CAM_ERR(CAM_VFE, "cam_irq_controller_init failed");
 		goto free_bus_priv;
 	}
 
@@ -1129,7 +1129,7 @@ int cam_vfe_bus_rd_ver1_init(
 		rc = cam_vfe_bus_init_rm_resource(i, bus_priv, bus_hw_info,
 			&bus_priv->bus_client[i]);
 		if (rc < 0) {
-			CAM_ERR(CAM_ISP, "Init RM failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Init RM failed rc=%d", rc);
 			goto deinit_rm;
 		}
 	}
@@ -1138,7 +1138,7 @@ int cam_vfe_bus_rd_ver1_init(
 		rc = cam_vfe_bus_init_vfe_bus_read_resource(i, bus_priv,
 			bus_rd_hw_info);
 		if (rc < 0) {
-			CAM_ERR(CAM_ISP, "Init VFE Out failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Init VFE Out failed rc=%d", rc);
 			goto deinit_vfe_bus_rd;
 		}
 	}
@@ -1189,14 +1189,14 @@ int cam_vfe_bus_rd_bus_ver1_deinit(
 	struct cam_vfe_bus                 *vfe_bus_local;
 
 	if (!vfe_bus || !*vfe_bus) {
-		CAM_ERR(CAM_ISP, "Invalid input");
+		CAM_ERR(CAM_VFE, "Invalid input");
 		return -EINVAL;
 	}
 	vfe_bus_local = *vfe_bus;
 
 	bus_priv = vfe_bus_local->bus_priv;
 	if (!bus_priv) {
-		CAM_ERR(CAM_ISP, "bus_priv is NULL");
+		CAM_ERR(CAM_VFE, "bus_priv is NULL");
 		rc = -ENODEV;
 		goto free_bus_local;
 	}
@@ -1204,21 +1204,21 @@ int cam_vfe_bus_rd_bus_ver1_deinit(
 	for (i = 0; i < bus_priv->num_client; i++) {
 		rc = cam_vfe_bus_deinit_rm_resource(&bus_priv->bus_client[i]);
 		if (rc < 0)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Deinit RM failed rc=%d", rc);
 	}
 	for (i = 0; i < CAM_VFE_BUS_RD_VER1_VFE_BUSRD_MAX; i++) {
 		rc = cam_vfe_bus_deinit_vfe_bus_rd_resource(
 			&bus_priv->vfe_bus_rd[i]);
 		if (rc < 0)
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Deinit VFE Out failed rc=%d", rc);
 	}
 
 	rc = cam_irq_controller_deinit(
 		&bus_priv->common_data.bus_irq_controller);
 	if (rc)
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Deinit IRQ Controller failed rc=%d", rc);
 
 	mutex_destroy(&bus_priv->common_data.bus_mutex);

@@ -54,7 +54,7 @@ int cam_jpeg_enc_init_hw(void *device_priv,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid cam_dev_info");
+		CAM_ERR(CAM_JENC, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
@@ -63,7 +63,7 @@ int cam_jpeg_enc_init_hw(void *device_priv,
 		jpeg_enc_dev->core_info;
 
 	if (!soc_info || !core_info) {
-		CAM_ERR(CAM_JPEG, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_JENC, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
@@ -83,13 +83,13 @@ int cam_jpeg_enc_init_hw(void *device_priv,
 	rc = cam_cpas_start(core_info->cpas_handle,
 		&ahb_vote, &axi_vote);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "cpass start failed: %d", rc);
+		CAM_ERR(CAM_JENC, "cpass start failed: %d", rc);
 		goto cpas_failed;
 	}
 
 	rc = cam_jpeg_enc_enable_soc_resources(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "soc enable is failed %d", rc);
+		CAM_ERR(CAM_JENC, "soc enable is failed %d", rc);
 		goto soc_failed;
 	}
 	spin_lock(&jpeg_enc_dev->hw_lock);
@@ -118,7 +118,7 @@ int cam_jpeg_enc_deinit_hw(void *device_priv,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid cam_dev_info");
+		CAM_ERR(CAM_JENC, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
@@ -126,7 +126,7 @@ int cam_jpeg_enc_deinit_hw(void *device_priv,
 	core_info = (struct cam_jpeg_enc_device_core_info *)
 		jpeg_enc_dev->core_info;
 	if (!soc_info || !core_info) {
-		CAM_ERR(CAM_JPEG, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_JENC, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
@@ -138,7 +138,7 @@ int cam_jpeg_enc_deinit_hw(void *device_priv,
 	}
 
 	if (core_info->ref_count < 0) {
-		CAM_ERR(CAM_JPEG, "ref cnt %d", core_info->ref_count);
+		CAM_ERR(CAM_JENC, "ref cnt %d", core_info->ref_count);
 		core_info->ref_count = 0;
 		mutex_unlock(&core_info->core_mutex);
 		return -EFAULT;
@@ -149,11 +149,11 @@ int cam_jpeg_enc_deinit_hw(void *device_priv,
 	spin_unlock(&jpeg_enc_dev->hw_lock);
 	rc = cam_jpeg_enc_disable_soc_resources(soc_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "soc disable failed %d", rc);
+		CAM_ERR(CAM_JENC, "soc disable failed %d", rc);
 
 	rc = cam_cpas_stop(core_info->cpas_handle);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "cpas stop failed: %d", rc);
+		CAM_ERR(CAM_JENC, "cpas stop failed: %d", rc);
 
 	mutex_unlock(&core_info->core_mutex);
 
@@ -171,7 +171,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 	void __iomem *mem_base;
 
 	if (!jpeg_enc_dev) {
-		CAM_ERR(CAM_JPEG, "Invalid args");
+		CAM_ERR(CAM_JENC, "Invalid args");
 		return IRQ_HANDLED;
 	}
 	soc_info = &jpeg_enc_dev->soc_info;
@@ -182,7 +182,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 
 	spin_lock(&jpeg_enc_dev->hw_lock);
 	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
-		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		CAM_ERR(CAM_JENC, "JPEG HW is in off state");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		return -EINVAL;
 	}
@@ -194,7 +194,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 		core_info->jpeg_enc_hw_info->reg_offset.int_clr);
 	spin_unlock(&jpeg_enc_dev->hw_lock);
 
-	CAM_DBG(CAM_JPEG, "irq_num %d  irq_status = %x , core_state %d",
+	CAM_DBG(CAM_JENC, "irq_num %d  irq_status = %x , core_state %d",
 		irq_num, irq_status, core_info->core_state);
 
 	if (CAM_JPEG_HW_IRQ_IS_FRAME_DONE(irq_status, hw_info)) {
@@ -207,10 +207,10 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 					encoded_size,
 					core_info->irq_cb.data);
 			} else {
-				CAM_ERR(CAM_JPEG, "unexpected done, no cb");
+				CAM_ERR(CAM_JENC, "unexpected done, no cb");
 			}
 		} else {
-			CAM_ERR(CAM_JPEG, "unexpected done irq");
+			CAM_ERR(CAM_JENC, "unexpected done irq");
 		}
 		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
 		spin_unlock(&jpeg_enc_dev->hw_lock);
@@ -221,7 +221,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 			core_info->core_state = CAM_JPEG_ENC_CORE_READY;
 			complete(&jpeg_enc_dev->hw_complete);
 		} else {
-			CAM_ERR(CAM_JPEG, "unexpected reset irq");
+			CAM_ERR(CAM_JENC, "unexpected reset irq");
 		}
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 	}
@@ -236,7 +236,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 					core_info->irq_cb.data);
 			}
 		} else {
-			CAM_ERR(CAM_JPEG, "unexpected abort irq");
+			CAM_ERR(CAM_JENC, "unexpected abort irq");
 		}
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 	}
@@ -244,7 +244,7 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 	if (CAM_JPEG_HW_IRQ_IS_ERR(irq_status, hw_info)) {
 		spin_lock(&jpeg_enc_dev->hw_lock);
 		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
-		CAM_ERR_RATE_LIMIT(CAM_JPEG,
+		CAM_ERR_RATE_LIMIT(CAM_JENC,
 			"error irq_num %d  irq_status = %x , core_state %d",
 			irq_num, irq_status, core_info->core_state);
 
@@ -270,7 +270,7 @@ int cam_jpeg_enc_reset_hw(void *data,
 	unsigned long rem_jiffies;
 
 	if (!jpeg_enc_dev) {
-		CAM_ERR(CAM_JPEG, "Invalid args");
+		CAM_ERR(CAM_JENC, "Invalid args");
 		return -EINVAL;
 	}
 	/* maskdisable.clrirq.maskenable.resetcmd */
@@ -283,13 +283,13 @@ int cam_jpeg_enc_reset_hw(void *data,
 	mutex_lock(&core_info->core_mutex);
 	spin_lock(&jpeg_enc_dev->hw_lock);
 	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
-		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		CAM_ERR(CAM_JENC, "JPEG HW is in off state");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		mutex_unlock(&core_info->core_mutex);
 		return -EINVAL;
 	}
 	if (core_info->core_state == CAM_JPEG_ENC_CORE_RESETTING) {
-		CAM_ERR(CAM_JPEG, "alrady resetting");
+		CAM_ERR(CAM_JENC, "alrady resetting");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		mutex_unlock(&core_info->core_mutex);
 		return 0;
@@ -311,7 +311,7 @@ int cam_jpeg_enc_reset_hw(void *data,
 	rem_jiffies = wait_for_completion_timeout(&jpeg_enc_dev->hw_complete,
 		CAM_JPEG_ENC_RESET_TIMEOUT);
 	if (!rem_jiffies) {
-		CAM_ERR(CAM_JPEG, "error Reset Timeout");
+		CAM_ERR(CAM_JENC, "error Reset Timeout");
 		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
 	}
 
@@ -329,7 +329,7 @@ int cam_jpeg_enc_start_hw(void *data,
 	void __iomem *mem_base;
 
 	if (!jpeg_enc_dev) {
-		CAM_ERR(CAM_JPEG, "Invalid args");
+		CAM_ERR(CAM_JENC, "Invalid args");
 		return -EINVAL;
 	}
 
@@ -341,12 +341,12 @@ int cam_jpeg_enc_start_hw(void *data,
 
 	spin_lock(&jpeg_enc_dev->hw_lock);
 	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
-		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		CAM_ERR(CAM_JENC, "JPEG HW is in off state");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		return -EINVAL;
 	}
 	if (core_info->core_state != CAM_JPEG_ENC_CORE_READY) {
-		CAM_ERR(CAM_JPEG, "Error not ready");
+		CAM_ERR(CAM_JENC, "Error not ready");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		return -EINVAL;
 	}
@@ -369,7 +369,7 @@ int cam_jpeg_enc_stop_hw(void *data,
 	unsigned long rem_jiffies;
 
 	if (!jpeg_enc_dev) {
-		CAM_ERR(CAM_JPEG, "Invalid args");
+		CAM_ERR(CAM_JENC, "Invalid args");
 		return -EINVAL;
 	}
 	soc_info = &jpeg_enc_dev->soc_info;
@@ -381,13 +381,13 @@ int cam_jpeg_enc_stop_hw(void *data,
 	mutex_lock(&core_info->core_mutex);
 	spin_lock(&jpeg_enc_dev->hw_lock);
 	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
-		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		CAM_ERR(CAM_JENC, "JPEG HW is in off state");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		mutex_unlock(&core_info->core_mutex);
 		return -EINVAL;
 	}
 	if (core_info->core_state == CAM_JPEG_ENC_CORE_ABORTING) {
-		CAM_ERR(CAM_JPEG, "alrady stopping");
+		CAM_ERR(CAM_JENC, "alrady stopping");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		mutex_unlock(&core_info->core_mutex);
 		return 0;
@@ -403,7 +403,7 @@ int cam_jpeg_enc_stop_hw(void *data,
 	rem_jiffies = wait_for_completion_timeout(&jpeg_enc_dev->hw_complete,
 		CAM_JPEG_ENC_RESET_TIMEOUT);
 	if (!rem_jiffies) {
-		CAM_ERR(CAM_JPEG, "error Reset Timeout");
+		CAM_ERR(CAM_JENC, "error Reset Timeout");
 		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
 	}
 
@@ -431,7 +431,7 @@ int cam_jpeg_enc_hw_dump(
 	hw_info = core_info->jpeg_enc_hw_info;
 	spin_lock(&jpeg_enc_dev->hw_lock);
 	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
-		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		CAM_ERR(CAM_JENC, "JPEG HW is in off state");
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 		return -EINVAL;
 	}
@@ -441,7 +441,7 @@ int cam_jpeg_enc_hw_dump(
 		    CAM_JPEG_HW_DUMP_TAG_MAX_LEN) +
 		    soc_info->reg_map[0].size;
 	if (remain_len < min_len) {
-		CAM_ERR(CAM_JPEG, "dump buffer exhaust %d %d",
+		CAM_ERR(CAM_JENC, "dump buffer exhaust %d %d",
 			remain_len, min_len);
 		return 0;
 	}
@@ -464,7 +464,7 @@ int cam_jpeg_enc_hw_dump(
 	hdr->size = hdr->word_size * (addr - start);
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_jpeg_hw_dump_header);
-	CAM_DBG(CAM_JPEG, "offset %d", dump_args->offset);
+	CAM_DBG(CAM_JENC, "offset %d", dump_args->offset);
 
 	return 0;
 }
@@ -477,12 +477,12 @@ int cam_jpeg_enc_process_cmd(void *device_priv, uint32_t cmd_type,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid arguments");
+		CAM_ERR(CAM_JENC, "Invalid arguments");
 		return -EINVAL;
 	}
 
 	if (cmd_type >= CAM_JPEG_CMD_MAX) {
-		CAM_ERR(CAM_JPEG, "Invalid command : %x", cmd_type);
+		CAM_ERR(CAM_JENC, "Invalid command : %x", cmd_type);
 		return -EINVAL;
 	}
 
@@ -495,7 +495,7 @@ int cam_jpeg_enc_process_cmd(void *device_priv, uint32_t cmd_type,
 		struct cam_jpeg_set_irq_cb *irq_cb = cmd_args;
 
 		if (!cmd_args) {
-			CAM_ERR(CAM_JPEG, "cmd args NULL");
+			CAM_ERR(CAM_JENC, "cmd args NULL");
 			return -EINVAL;
 		}
 		if (irq_cb->b_set_cb) {
@@ -520,6 +520,6 @@ int cam_jpeg_enc_process_cmd(void *device_priv, uint32_t cmd_type,
 		break;
 	}
 	if (rc)
-		CAM_ERR(CAM_JPEG, "error cmdtype %d rc = %d", cmd_type, rc);
+		CAM_ERR(CAM_JENC, "error cmdtype %d rc = %d", cmd_type, rc);
 	return rc;
 }

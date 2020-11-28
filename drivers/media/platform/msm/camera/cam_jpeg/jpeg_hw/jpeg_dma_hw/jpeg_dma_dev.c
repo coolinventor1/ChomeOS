@@ -48,7 +48,7 @@ static int cam_jpeg_dma_register_cpas(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_register_client(&cpas_register_params);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "cpas_register failed: %d", rc);
+		CAM_ERR(CAM_JDMA, "cpas_register failed: %d", rc);
 		return rc;
 	}
 	core_info->cpas_handle = cpas_register_params.client_handle;
@@ -63,7 +63,7 @@ static int cam_jpeg_dma_unregister_cpas(
 
 	rc = cam_cpas_unregister_client(core_info->cpas_handle);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "cpas unregister failed: %d", rc);
+		CAM_ERR(CAM_JDMA, "cpas unregister failed: %d", rc);
 	core_info->cpas_handle = 0;
 
 	return rc;
@@ -78,13 +78,13 @@ static int cam_jpeg_dma_remove(struct platform_device *pdev)
 
 	jpeg_dma_dev_intf = platform_get_drvdata(pdev);
 	if (!jpeg_dma_dev_intf) {
-		CAM_ERR(CAM_JPEG, "error No data in pdev");
+		CAM_ERR(CAM_JDMA, "error No data in pdev");
 		return -EINVAL;
 	}
 
 	jpeg_dma_dev = jpeg_dma_dev_intf->hw_priv;
 	if (!jpeg_dma_dev) {
-		CAM_ERR(CAM_JPEG, "error HW data is NULL");
+		CAM_ERR(CAM_JDMA, "error HW data is NULL");
 		rc = -ENODEV;
 		goto free_jpeg_hw_intf;
 	}
@@ -92,13 +92,13 @@ static int cam_jpeg_dma_remove(struct platform_device *pdev)
 	core_info = (struct cam_jpeg_dma_device_core_info *)
 		jpeg_dma_dev->core_info;
 	if (!core_info) {
-		CAM_ERR(CAM_JPEG, "error core data NULL");
+		CAM_ERR(CAM_JDMA, "error core data NULL");
 		goto deinit_soc;
 	}
 
 	rc = cam_jpeg_dma_unregister_cpas(core_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, " unreg failed to reg cpas %d", rc);
+		CAM_ERR(CAM_JDMA, " unreg failed to reg cpas %d", rc);
 
 	mutex_destroy(&core_info->core_mutex);
 	kfree(core_info);
@@ -106,7 +106,7 @@ static int cam_jpeg_dma_remove(struct platform_device *pdev)
 deinit_soc:
 	rc = cam_soc_util_release_platform_resource(&jpeg_dma_dev->soc_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "Failed to deinit soc rc=%d", rc);
+		CAM_ERR(CAM_JDMA, "Failed to deinit soc rc=%d", rc);
 
 	mutex_destroy(&jpeg_dma_dev->hw_mutex);
 	kfree(jpeg_dma_dev);
@@ -160,7 +160,7 @@ static int cam_jpeg_dma_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_JPEG, " No jpeg_dma hardware info");
+		CAM_ERR(CAM_JDMA, " No jpeg_dma hardware info");
 		rc = -EINVAL;
 		goto error_match_dev;
 	}
@@ -173,14 +173,14 @@ static int cam_jpeg_dma_probe(struct platform_device *pdev)
 		cam_jpeg_dma_irq,
 		jpeg_dma_dev);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "failed to init_soc %d", rc);
+		CAM_ERR(CAM_JDMA, "failed to init_soc %d", rc);
 		goto error_init_soc;
 	}
 
 	rc = cam_jpeg_dma_register_cpas(&jpeg_dma_dev->soc_info,
 		core_info, jpeg_dma_dev_intf->hw_idx);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, " failed to reg cpas %d", rc);
+		CAM_ERR(CAM_JDMA, " failed to reg cpas %d", rc);
 		goto error_reg_cpas;
 	}
 	jpeg_dma_dev->hw_state = CAM_HW_STATE_POWER_DOWN;
@@ -188,7 +188,7 @@ static int cam_jpeg_dma_probe(struct platform_device *pdev)
 	spin_lock_init(&jpeg_dma_dev->hw_lock);
 	init_completion(&jpeg_dma_dev->hw_complete);
 
-	CAM_DBG(CAM_JPEG, " hwidx %d", jpeg_dma_dev_intf->hw_idx);
+	CAM_DBG(CAM_JDMA, " hwidx %d", jpeg_dma_dev_intf->hw_idx);
 
 	return rc;
 

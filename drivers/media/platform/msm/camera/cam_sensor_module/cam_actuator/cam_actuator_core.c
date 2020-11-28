@@ -900,7 +900,7 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			if (i2c_set->is_settings_valid == 1) {
 				rc = delete_request(i2c_set);
 				if (rc < 0)
-					CAM_ERR(CAM_SENSOR,
+					CAM_ERR(CAM_ACTUATOR,
 						"delete request: %lld rc: %d",
 						i2c_set->request_id, rc);
 			}

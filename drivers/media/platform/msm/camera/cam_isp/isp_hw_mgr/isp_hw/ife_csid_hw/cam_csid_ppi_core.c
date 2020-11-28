@@ -30,7 +30,7 @@ static int cam_csid_ppi_reset(struct cam_csid_ppi_hw *ppi_hw)
 	soc_info = &ppi_hw->hw_info->soc_info;
 	ppi_reg  = ppi_hw->ppi_info->ppi_reg;
 
-	CAM_DBG(CAM_ISP, "PPI:%d reset", ppi_hw->hw_intf->hw_idx);
+	CAM_DBG(CAM_PPI, "PPI:%d reset", ppi_hw->hw_intf->hw_idx);
 
 	/* Mask all interrupts */
 	cam_io_w_mb(0, soc_info->reg_map[0].mem_base +
@@ -45,10 +45,10 @@ static int cam_csid_ppi_reset(struct cam_csid_ppi_hw *ppi_hw)
 	rc = readl_poll_timeout(soc_info->reg_map[0].mem_base +
 		ppi_reg->ppi_irq_status_addr, status,
 		(status & 0x1) == 0x1, 1000, 500000);
-	CAM_DBG(CAM_ISP, "PPI:%d reset status %d", ppi_hw->hw_intf->hw_idx,
+	CAM_DBG(CAM_PPI, "PPI:%d reset status %d", ppi_hw->hw_intf->hw_idx,
 		status);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP, "PPI:%d ppi_reset fail rc = %d status = %d",
+		CAM_ERR(CAM_PPI, "PPI:%d ppi_reset fail rc = %d status = %d",
 			ppi_hw->hw_intf->hw_idx, rc, status);
 		return rc;
 	}
@@ -72,7 +72,7 @@ static int cam_csid_ppi_enable_hw(struct cam_csid_ppi_hw  *ppi_hw)
 	ppi_reg  = ppi_hw->ppi_info->ppi_reg;
 	soc_info = &ppi_hw->hw_info->soc_info;
 
-	CAM_DBG(CAM_ISP, "PPI:%d init PPI HW", ppi_hw->hw_intf->hw_idx);
+	CAM_DBG(CAM_PPI, "PPI:%d init PPI HW", ppi_hw->hw_intf->hw_idx);
 
 	for (i = 0; i < soc_info->num_clk; i++) {
 	/* Passing zero in clk_rate results in setting no clk_rate */
@@ -101,7 +101,7 @@ static int cam_csid_ppi_enable_hw(struct cam_csid_ppi_hw  *ppi_hw)
 		ppi_reg->ppi_irq_cmd_addr);
 	val = cam_io_r_mb(soc_info->reg_map[0].mem_base +
 		ppi_reg->ppi_hw_version_addr);
-	CAM_DBG(CAM_ISP, "PPI:%d PPI HW version: 0x%x",
+	CAM_DBG(CAM_PPI, "PPI:%d PPI HW version: 0x%x",
 		ppi_hw->hw_intf->hw_idx, val);
 	ppi_hw->device_enabled = 1;
 
@@ -121,15 +121,15 @@ static int cam_csid_ppi_disable_hw(struct cam_csid_ppi_hw *ppi_hw)
 	const struct cam_csid_ppi_reg_offset *ppi_reg;
 	uint64_t ppi_cfg_val = 0;
 
-	CAM_DBG(CAM_ISP, "PPI:%d De-init PPI HW",
+	CAM_DBG(CAM_PPI, "PPI:%d De-init PPI HW",
 		ppi_hw->hw_intf->hw_idx);
 
 	soc_info = &ppi_hw->hw_info->soc_info;
 	ppi_reg = ppi_hw->ppi_info->ppi_reg;
 
-	CAM_DBG(CAM_ISP, "%s:Calling PPI Reset\n", __func__);
+	CAM_DBG(CAM_PPI, "%s:Calling PPI Reset\n", __func__);
 	cam_csid_ppi_reset(ppi_hw);
-	CAM_DBG(CAM_ISP, "%s:PPI Reset Done\n", __func__);
+	CAM_DBG(CAM_PPI, "%s:PPI Reset Done\n", __func__);
 
 	/* disable the clocks */
 	for (i = 0; i < soc_info->num_clk; i++)
@@ -170,7 +170,7 @@ static int cam_csid_ppi_init_hw(void *hw_priv, void *init_args,
 
 	if (!hw_priv || !init_args ||
 		(arg_size != sizeof(struct cam_csid_ppi_cfg))) {
-		CAM_ERR(CAM_ISP, "PPI: Invalid args");
+		CAM_ERR(CAM_PPI, "PPI: Invalid args");
 		rc = -EINVAL;
 		goto end;
 	}
@@ -190,13 +190,13 @@ static int cam_csid_ppi_init_hw(void *hw_priv, void *init_args,
 	num_lanes = ppi_cfg.lane_num;
 	/* lane_type = 1 refers to cphy */
 	cphy = ppi_cfg.lane_type;
-	CAM_DBG(CAM_ISP, "lane_cfg  0x%x | num_lanes  0x%x | lane_type 0x%x",
+	CAM_DBG(CAM_PPI, "lane_cfg  0x%x | num_lanes  0x%x | lane_type 0x%x",
 		ppi_cfg.lane_cfg, num_lanes, cphy);
 
 	for (i = 0; i < num_lanes; i++) {
 		lanes[i] = (ppi_cfg.lane_cfg & (0x3 << (4 * i))) >> (4*i);
 		(lanes[i] < 2) ? (dl0 = true) : (dl1 = true);
-		CAM_DBG(CAM_ISP, "lanes[%d] %d", i, lanes[i]);
+		CAM_DBG(CAM_PPI, "lanes[%d] %d", i, lanes[i]);
 	}
 
 	if (num_lanes) {
@@ -216,18 +216,18 @@ static int cam_csid_ppi_init_hw(void *hw_priv, void *init_args,
 				ppi_cfg_val |= PPI_CFG_CPHY_DLX_EN(1);
 		}
 	} else {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_PPI,
 			"Number of lanes to enable is cannot be zero");
 		rc = -1;
 		goto end;
 	}
 
-	CAM_DBG(CAM_ISP, "ppi_cfg_val 0x%x", ppi_cfg_val);
+	CAM_DBG(CAM_PPI, "ppi_cfg_val 0x%x", ppi_cfg_val);
 	soc_info = &ppi_hw->hw_info->soc_info;
 	cam_io_w_mb(ppi_cfg_val, soc_info->reg_map[0].mem_base +
 		ppi_reg->ppi_module_cfg_addr);
 
-	CAM_DBG(CAM_ISP, "ppi cfg 0x%x",
+	CAM_DBG(CAM_PPI, "ppi cfg 0x%x",
 		cam_io_r_mb(soc_info->reg_map[0].mem_base +
 		ppi_reg->ppi_module_cfg_addr));
 end:
@@ -241,10 +241,10 @@ static int cam_csid_ppi_deinit_hw(void *hw_priv, void *deinit_args,
 	struct cam_csid_ppi_hw  *ppi_hw;
 	struct cam_hw_info      *ppi_hw_info;
 
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_DBG(CAM_PPI, "Enter");
 
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "PPI:Invalid arguments");
+		CAM_ERR(CAM_PPI, "PPI:Invalid arguments");
 		rc = -EINVAL;
 		goto end;
 	}
@@ -252,10 +252,10 @@ static int cam_csid_ppi_deinit_hw(void *hw_priv, void *deinit_args,
 	ppi_hw_info = (struct cam_hw_info  *)hw_priv;
 	ppi_hw      = (struct cam_csid_ppi_hw *)ppi_hw_info->core_info;
 
-	CAM_DBG(CAM_ISP, "Disabling PPI Hw\n");
+	CAM_DBG(CAM_PPI, "Disabling PPI Hw\n");
 	rc = cam_csid_ppi_disable_hw(ppi_hw);
 	if (rc < 0)
-		CAM_DBG(CAM_ISP, "%s: Exit with %d\n", __func__, rc);
+		CAM_DBG(CAM_PPI, "%s: Exit with %d\n", __func__, rc);
 end:
 	return rc;
 }
@@ -268,7 +268,7 @@ int cam_csid_ppi_hw_probe_init(struct cam_hw_intf  *ppi_hw_intf,
 	struct cam_csid_ppi_hw    *csid_ppi_hw = NULL;
 
 	if (ppi_idx >= CAM_CSID_PPI_HW_MAX) {
-		CAM_ERR(CAM_ISP, "Invalid ppi index:%d", ppi_idx);
+		CAM_ERR(CAM_PPI, "Invalid ppi index:%d", ppi_idx);
 		goto err;
 	}
 
@@ -278,13 +278,13 @@ int cam_csid_ppi_hw_probe_init(struct cam_hw_intf  *ppi_hw_intf,
 	csid_ppi_hw->hw_intf = ppi_hw_intf;
 	csid_ppi_hw->hw_info = ppi_hw_info;
 
-	CAM_DBG(CAM_ISP, "type %d index %d",
+	CAM_DBG(CAM_PPI, "type %d index %d",
 		csid_ppi_hw->hw_intf->hw_type, ppi_idx);
 
 	rc = cam_csid_ppi_init_soc_resources(&csid_ppi_hw->hw_info->soc_info,
 		cam_csid_ppi_irq, csid_ppi_hw);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP, "PPI:%d Failed to init_soc", ppi_idx);
+		CAM_ERR(CAM_PPI, "PPI:%d Failed to init_soc", ppi_idx);
 		goto err;
 	}
 
@@ -302,14 +302,14 @@ int cam_csid_ppi_init_soc_resources(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "PPI: Failed to get dt properties");
+		CAM_ERR(CAM_PPI, "PPI: Failed to get dt properties");
 		goto end;
 	}
 
 	rc = cam_soc_util_request_platform_resource(soc_info, ppi_irq_handler,
 		irq_data);
 	if (rc) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_PPI,
 			"PPI: Error Request platform resources failed rc=%d",
 			rc);
 		goto err;
@@ -331,7 +331,7 @@ irqreturn_t cam_csid_ppi_irq(int irq_num, void *data)
 	const struct cam_csid_ppi_reg_offset  *ppi_reg;
 
 	if (!data) {
-		CAM_ERR(CAM_ISP, "PPI: Invalid arguments");
+		CAM_ERR(CAM_PPI, "PPI: Invalid arguments");
 		return IRQ_HANDLED;
 	}
 
@@ -350,12 +350,12 @@ irqreturn_t cam_csid_ppi_irq(int irq_num, void *data)
 	cam_io_w_mb(PPI_IRQ_CMD_CLEAR, soc_info->reg_map[0].mem_base +
 		ppi_reg->ppi_irq_cmd_addr);
 
-	CAM_DBG(CAM_ISP, "PPI %d irq status 0x%x", ppi_hw->hw_intf->hw_idx,
+	CAM_DBG(CAM_PPI, "PPI %d irq status 0x%x", ppi_hw->hw_intf->hw_idx,
 			irq_status);
 
 	if (ppi_hw->device_enabled == 1) {
 		if (irq_status & PPI_IRQ_RST_DONE) {
-			CAM_DBG(CAM_ISP, "PPI Reset Done");
+			CAM_DBG(CAM_PPI, "PPI Reset Done");
 			goto ret;
 		}
 		if ((irq_status & PPI_IRQ_FIFO0_OVERFLOW) ||
@@ -368,7 +368,7 @@ irqreturn_t cam_csid_ppi_irq(int irq_num, void *data)
 
 handle_fatal_error:
 	if (fatal_err_detected) {
-		CAM_ERR(CAM_ISP, "PPI: %d irq_status:0x%x",
+		CAM_ERR(CAM_PPI, "PPI: %d irq_status:0x%x",
 			ppi_hw->hw_intf->hw_idx, irq_status);
 
 		/* disable the interrupt */
@@ -380,14 +380,14 @@ handle_fatal_error:
 			ppi_reg->ppi_module_cfg_addr);
 	}
 ret:
-	CAM_DBG(CAM_ISP, "IRQ Handling exit");
+	CAM_DBG(CAM_PPI, "IRQ Handling exit");
 	return IRQ_HANDLED;
 }
 
 int cam_csid_ppi_hw_deinit(struct cam_csid_ppi_hw *csid_ppi_hw)
 {
 	if (!csid_ppi_hw) {
-		CAM_ERR(CAM_ISP, "Invalid param");
+		CAM_ERR(CAM_PPI, "Invalid param");
 		return -EINVAL;
 	}
 	/* release the privdate data memory from resources */

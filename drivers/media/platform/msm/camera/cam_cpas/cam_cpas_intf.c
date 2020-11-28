@@ -305,10 +305,10 @@ static int cam_cpas_querycap(struct v4l2_subdev *sd, void *arg)
 {
 	struct v4l2_capability *cap = (struct v4l2_capability *)arg;
 
-	CAM_DBG(CAM_CCI, "Query device capabilities '%s'", sd->name);
+	CAM_DBG(CAM_CPAS, "Query device capabilities '%s'", sd->name);
 
 	if (!cap) {
-		CAM_ERR(CAM_CCI, "Invalid argument(s)");
+		CAM_ERR(CAM_CPAS, "Invalid argument(s)");
 		return -EINVAL;
 	}
 
@@ -364,7 +364,7 @@ static int cam_cpas_subdev_cmd(struct v4l2_subdev *sd, unsigned int cmd,
 		if (cmd == VIDIOC_QUERYCAP) {
 			rc = cam_cpas_querycap(sd, arg);
 			if (rc)
-				CAM_ERR(CAM_CORE, "V4L2 Query capability fail");
+				CAM_ERR(CAM_CPAS, "V4L2 Query capability fail");
 		} else {
 			CAM_ERR(CAM_CPAS, "Unknown op code %d for CPAS",
 				ctrl->op_code);

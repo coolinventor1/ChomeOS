@@ -112,7 +112,7 @@ static int32_t cam_flash_driver_cmd(struct cam_flash_ctrl *fctrl,
 		}
 
 		if (fctrl->bridge_intf.link_hdl != -1) {
-			CAM_ERR(CAM_SENSOR,
+			CAM_ERR(CAM_FLASH,
 				"Device [%d] still active on link 0x%x",
 				fctrl->flash_state,
 				fctrl->bridge_intf.link_hdl);

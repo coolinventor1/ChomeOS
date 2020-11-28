@@ -27,7 +27,7 @@ int cam_vfe_top_init(uint32_t top_version, struct cam_hw_soc_info *soc_info,
 			vfe_top);
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Unsupported vfe top version %x", top_version);
+		CAM_ERR(CAM_VFE, "Unsupported vfe top version %x", top_version);
 		break;
 	}
 
@@ -43,7 +43,7 @@ int cam_vfe_top_deinit(uint32_t top_version, struct cam_vfe_top **vfe_top)
 		rc = cam_vfe_top_ver2_deinit(vfe_top);
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Unsupported vfe top version %x", top_version);
+		CAM_ERR(CAM_VFE, "Unsupported vfe top version %x", top_version);
 		break;
 	}
 

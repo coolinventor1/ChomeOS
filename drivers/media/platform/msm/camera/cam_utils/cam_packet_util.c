@@ -414,7 +414,7 @@ int32_t cam_packet_validate_plane_size(
 	}
 
 	if (!(plane_stride && slice_height)) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_UTIL,
 			"Invalid values from UMD stride %d, slice height %d",
 			plane_stride,
 			slice_height);
@@ -494,7 +494,7 @@ int32_t cam_packet_validate_plane_size(
 	}
 	if (!kmd_plane_size ||
 		kmd_plane_size > (size - io_cfg->offsets[plane_index])) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_UTIL,
 			"kmd size: %d umd size: %ld width: %d height: %d stride: %d sliceheight: %d ",
 			kmd_plane_size,
 			size,

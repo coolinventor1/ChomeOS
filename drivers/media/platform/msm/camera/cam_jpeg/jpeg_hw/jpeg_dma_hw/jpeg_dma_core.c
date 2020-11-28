@@ -43,7 +43,7 @@ int cam_jpeg_dma_init_hw(void *device_priv,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid cam_dev_info");
+		CAM_ERR(CAM_JDMA, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
@@ -52,7 +52,7 @@ int cam_jpeg_dma_init_hw(void *device_priv,
 		jpeg_dma_dev->core_info;
 
 	if (!soc_info || !core_info) {
-		CAM_ERR(CAM_JPEG, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_JDMA, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
@@ -72,13 +72,13 @@ int cam_jpeg_dma_init_hw(void *device_priv,
 	rc = cam_cpas_start(core_info->cpas_handle,
 		&ahb_vote, &axi_vote);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "cpass start failed: %d", rc);
+		CAM_ERR(CAM_JDMA, "cpass start failed: %d", rc);
 		goto cpas_failed;
 	}
 
 	rc = cam_jpeg_dma_enable_soc_resources(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "soc enable is failed %d", rc);
+		CAM_ERR(CAM_JDMA, "soc enable is failed %d", rc);
 		goto soc_failed;
 	}
 
@@ -104,7 +104,7 @@ int cam_jpeg_dma_deinit_hw(void *device_priv,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid cam_dev_info");
+		CAM_ERR(CAM_JDMA, "Invalid cam_dev_info");
 		return -EINVAL;
 	}
 
@@ -112,7 +112,7 @@ int cam_jpeg_dma_deinit_hw(void *device_priv,
 	core_info = (struct cam_jpeg_dma_device_core_info *)
 		jpeg_dma_dev->core_info;
 	if (!soc_info || !core_info) {
-		CAM_ERR(CAM_JPEG, "soc_info = %pK core_info = %pK",
+		CAM_ERR(CAM_JDMA, "soc_info = %pK core_info = %pK",
 			soc_info, core_info);
 		return -EINVAL;
 	}
@@ -124,7 +124,7 @@ int cam_jpeg_dma_deinit_hw(void *device_priv,
 	}
 
 	if (core_info->ref_count < 0) {
-		CAM_ERR(CAM_JPEG, "ref cnt %d", core_info->ref_count);
+		CAM_ERR(CAM_JDMA, "ref cnt %d", core_info->ref_count);
 		core_info->ref_count = 0;
 		mutex_unlock(&core_info->core_mutex);
 		return -EFAULT;
@@ -132,11 +132,11 @@ int cam_jpeg_dma_deinit_hw(void *device_priv,
 
 	rc = cam_jpeg_dma_disable_soc_resources(soc_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "soc enable failed %d", rc);
+		CAM_ERR(CAM_JDMA, "soc enable failed %d", rc);
 
 	rc = cam_cpas_stop(core_info->cpas_handle);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "cpas stop failed: %d", rc);
+		CAM_ERR(CAM_JDMA, "cpas stop failed: %d", rc);
 
 	mutex_unlock(&core_info->core_mutex);
 
@@ -151,12 +151,12 @@ int cam_jpeg_dma_process_cmd(void *device_priv, uint32_t cmd_type,
 	int rc;
 
 	if (!device_priv) {
-		CAM_ERR(CAM_JPEG, "Invalid arguments");
+		CAM_ERR(CAM_JDMA, "Invalid arguments");
 		return -EINVAL;
 	}
 
 	if (cmd_type >= CAM_JPEG_CMD_MAX) {
-		CAM_ERR(CAM_JPEG, "Invalid command : %x", cmd_type);
+		CAM_ERR(CAM_JDMA, "Invalid command : %x", cmd_type);
 		return -EINVAL;
 	}
 
@@ -169,7 +169,7 @@ int cam_jpeg_dma_process_cmd(void *device_priv, uint32_t cmd_type,
 		struct cam_jpeg_set_irq_cb *irq_cb = cmd_args;
 
 		if (!cmd_args) {
-			CAM_ERR(CAM_JPEG, "cmd args NULL");
+			CAM_ERR(CAM_JDMA, "cmd args NULL");
 			return -EINVAL;
 		}
 		if (irq_cb->b_set_cb) {

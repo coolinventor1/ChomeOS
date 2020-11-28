@@ -19,99 +19,71 @@
 static uint debug_mdl;
 module_param(debug_mdl, uint, 0644);
 
-const char *cam_get_module_name(unsigned int module_id)
-{
-	const char *name = NULL;
+struct cam_modules_dbg_t {
+	u8 index;
+	const char *ascii;
+};
 
-	switch (module_id) {
-	case CAM_CDM:
-		name = "CAM-CDM";
-		break;
-	case CAM_CORE:
-		name = "CAM-CORE";
-		break;
-	case CAM_CRM:
-		name = "CAM-CRM";
-		break;
-	case CAM_CPAS:
-		name = "CAM-CPAS";
-		break;
-	case CAM_ISP:
-		name = "CAM-ISP";
-		break;
-	case CAM_SENSOR:
-		name = "CAM-SENSOR";
-		break;
-	case CAM_SMMU:
-		name = "CAM-SMMU";
-		break;
-	case CAM_SYNC:
-		name = "CAM-SYNC";
-		break;
-	case CAM_ICP:
-		name = "CAM-ICP";
-		break;
-	case CAM_JPEG:
-		name = "CAM-JPEG";
-		break;
-	case CAM_FD:
-		name = "CAM-FD";
-		break;
-	case CAM_LRME:
-		name = "CAM-LRME";
-		break;
-	case CAM_FLASH:
-		name = "CAM-FLASH";
-		break;
-	case CAM_ACTUATOR:
-		name = "CAM-ACTUATOR";
-		break;
-	case CAM_CCI:
-		name = "CAM-CCI";
-		break;
-	case CAM_CSIPHY:
-		name = "CAM-CSIPHY";
-		break;
-	case CAM_EEPROM:
-		name = "CAM-EEPROM";
-		break;
-	case CAM_UTIL:
-		name = "CAM-UTIL";
-		break;
-	case CAM_CTXT:
-		name = "CAM-CTXT";
-		break;
-	case CAM_HFI:
-		name = "CAM-HFI";
-		break;
-	case CAM_OIS:
-		name = "CAM-OIS";
-		break;
-	case CAM_IRQ_CTRL:
-		name = "CAM-IRQ-CTRL";
-		break;
-	case CAM_MEM:
-		name = "CAM-MEM";
-		break;
-	case CAM_PERF:
-		name = "CAM-PERF";
-		break;
-	case CAM_REQ:
-		name = "CAM-REQ";
-		break;
-	case CAM_IR_LED:
-		name = "CAM-IR-LED";
-		break;
-	default:
-		name = "CAM";
-		break;
+static const struct cam_modules_dbg_t cam_mod_dbg[] = {
+	{ .index = 0,			.ascii = "CAMERA"	},
+	{ .index = CAM_SYNC_ID,		.ascii = "SYNC"		},
+	{ .index = CAM_CORE_ID,		.ascii = "CORE"		},
+	{ .index = CAM_CRM_ID,		.ascii = "REQ"		},
+	{ .index = CAM_CMM_ID,		.ascii = "MEM"		},
+	{ .index = CAM_SMMU_ID,		.ascii = "SMMU"		},
+	{ .index = CAM_UTIL_ID,		.ascii = "UTIL"		},
+	{ .index = CAM_ISP_IF_ID,	.ascii = "ISP_IF"	},
+	{ .index = CAM_CSIPHY_ID,	.ascii = "CSIPHY"	},
+	{ .index = CAM_CSID_ID,		.ascii = "CSID"		},
+	{ .index = CAM_PPI_ID,		.ascii = "PPI"		},
+	{ .index = CAM_IFE_ID,		.ascii = "IFE"		},
+	{ .index = CAM_VFE_ID,		.ascii = "VFE"		},
+	{ .index = CAM_ICP_ID,		.ascii = "ICP"		},
+	{ .index = CAM_A5_ID,		.ascii = "A5"		},
+	{ .index = CAM_BPS_ID,		.ascii = "BPS"		},
+	{ .index = CAM_IPE_ID,		.ascii = "IPE"		},
+	{ .index = CAM_HFI_ID,		.ascii = "HFI"		},
+	{ .index = CAM_CPAS_ID,		.ascii = "CPAS"		},
+	{ .index = CAM_CDM_ID,		.ascii = "CDM"		},
+	{ .index = CAM_JPEG_IF_ID,	.ascii = "JPEG_IF"	},
+	{ .index = CAM_JDMA_ID,		.ascii = "JENC"		},
+	{ .index = CAM_JENC_ID,		.ascii = "JDEC"		},
+	{ .index = CAM_LRME_ID,		.ascii = "LRME"		},
+	{ .index = CAM_FD_ID,		.ascii = "FD"		},
+	{ .index = CAM_SIO_ID,		.ascii = "SIO"		},
+	{ .index = CAM_CCI_ID,		.ascii = "CCI"		},
+	{ .index = CAM_I2C_ID,		.ascii = "I2C"		},
+	{ .index = CAM_SPI_ID,		.ascii = "SPI"		},
+	{ .index = CAM_RES_ID,		.ascii = "RES"		},
+	{ .index = CAM_SENSOR_ID,	.ascii = "SENSOR"	},
+	{ .index = CAM_EEPROM_ID,	.ascii = "EEPROM"	},
+	{ .index = CAM_ACTUATOR_ID,	.ascii = "ACTUATOR"	},
+	{ .index = CAM_FLASH_ID,	.ascii = "FLASH"	},
+	{ .index = CAM_IR_LED_ID,	.ascii = "IR_LED"	},
+	{ .index = CAM_OIS_ID,		.ascii = "OIS"		},
+	{ .index = CAM_IRQ_CTRL_ID,	.ascii = "IRQ_CTRL"	},
+	{ .index = CAM_PERF_ID,		.ascii = "PERF"		},
+	{ .index = CAM_HYP_ID,		.ascii = "HYP"		},
+	{ .index = CAM_CTXT_ID,		.ascii = "CTXT"		},
+};
+
+const char *cam_get_module_name(u64 module_id)
+{
+	u8 offs = 0;
+
+	while (module_id) {
+		module_id >>= 1;
+		offs++;
 	}
 
-	return name;
+	if (offs < ARRAY_SIZE(cam_mod_dbg))
+		return cam_mod_dbg[offs].ascii;
+
+	return cam_mod_dbg[0].ascii;
 }
 
-void cam_debug_log(unsigned int module_id, const char *func, const int line,
-	const char *fmt, ...)
+void cam_debug_log(u64 module_id, const char *func, const int line,
+		   const char *fmt, ...)
 {
 	char str_buffer[STR_BUFFER_MAX_LENGTH];
 	va_list args;

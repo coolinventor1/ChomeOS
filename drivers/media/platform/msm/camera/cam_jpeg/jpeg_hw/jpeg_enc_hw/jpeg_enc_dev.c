@@ -44,7 +44,7 @@ static int cam_jpeg_enc_register_cpas(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_register_client(&cpas_register_params);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, "cpas_register failed: %d", rc);
+		CAM_ERR(CAM_JENC, "cpas_register failed: %d", rc);
 		return rc;
 	}
 	core_info->cpas_handle = cpas_register_params.client_handle;
@@ -59,7 +59,7 @@ static int cam_jpeg_enc_unregister_cpas(
 
 	rc = cam_cpas_unregister_client(core_info->cpas_handle);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "cpas unregister failed: %d", rc);
+		CAM_ERR(CAM_JENC, "cpas unregister failed: %d", rc);
 	core_info->cpas_handle = 0;
 
 	return rc;
@@ -74,13 +74,13 @@ static int cam_jpeg_enc_remove(struct platform_device *pdev)
 
 	jpeg_enc_dev_intf = platform_get_drvdata(pdev);
 	if (!jpeg_enc_dev_intf) {
-		CAM_ERR(CAM_JPEG, "error No data in pdev");
+		CAM_ERR(CAM_JENC, "error No data in pdev");
 		return -EINVAL;
 	}
 
 	jpeg_enc_dev = jpeg_enc_dev_intf->hw_priv;
 	if (!jpeg_enc_dev) {
-		CAM_ERR(CAM_JPEG, "error HW data is NULL");
+		CAM_ERR(CAM_JENC, "error HW data is NULL");
 		rc = -ENODEV;
 		goto free_jpeg_hw_intf;
 	}
@@ -88,13 +88,13 @@ static int cam_jpeg_enc_remove(struct platform_device *pdev)
 	core_info = (struct cam_jpeg_enc_device_core_info *)
 		jpeg_enc_dev->core_info;
 	if (!core_info) {
-		CAM_ERR(CAM_JPEG, "error core data NULL");
+		CAM_ERR(CAM_JENC, "error core data NULL");
 		goto deinit_soc;
 	}
 
 	rc = cam_jpeg_enc_unregister_cpas(core_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, " unreg failed to reg cpas %d", rc);
+		CAM_ERR(CAM_JENC, " unreg failed to reg cpas %d", rc);
 
 	mutex_destroy(&core_info->core_mutex);
 	kfree(core_info);
@@ -102,7 +102,7 @@ static int cam_jpeg_enc_remove(struct platform_device *pdev)
 deinit_soc:
 	rc = cam_soc_util_release_platform_resource(&jpeg_enc_dev->soc_info);
 	if (rc)
-		CAM_ERR(CAM_JPEG, "Failed to deinit soc rc=%d", rc);
+		CAM_ERR(CAM_JENC, "Failed to deinit soc rc=%d", rc);
 
 	mutex_destroy(&jpeg_enc_dev->hw_mutex);
 	kfree(jpeg_enc_dev);
@@ -159,7 +159,7 @@ static int cam_jpeg_enc_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_JPEG, " No jpeg_enc hardware info");
+		CAM_ERR(CAM_JENC, " No jpeg_enc hardware info");
 		rc = -EINVAL;
 		goto error_match_dev;
 	}
@@ -172,14 +172,14 @@ static int cam_jpeg_enc_probe(struct platform_device *pdev)
 		cam_jpeg_enc_irq,
 		jpeg_enc_dev);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, " failed to init_soc %d", rc);
+		CAM_ERR(CAM_JENC, " failed to init_soc %d", rc);
 		goto error_init_soc;
 	}
 
 	rc = cam_jpeg_enc_register_cpas(&jpeg_enc_dev->soc_info,
 		core_info, jpeg_enc_dev_intf->hw_idx);
 	if (rc) {
-		CAM_ERR(CAM_JPEG, " failed to reg cpas %d", rc);
+		CAM_ERR(CAM_JENC, " failed to reg cpas %d", rc);
 		goto error_reg_cpas;
 	}
 	jpeg_enc_dev->hw_state = CAM_HW_STATE_POWER_DOWN;

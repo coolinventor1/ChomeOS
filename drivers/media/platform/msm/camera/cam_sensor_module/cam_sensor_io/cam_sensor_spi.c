@@ -123,14 +123,14 @@ static int32_t cam_spi_tx_helper(struct camera_io_master *client,
 	dev = &(spi->dev);
 
 	if (!dev) {
-		CAM_ERR(CAM_SENSOR, "Invalid arguments");
+		CAM_ERR(CAM_SPI, "Invalid arguments");
 		return -EINVAL;
 	}
 
 	if (tx) {
 		ctx = tx;
 	} else {
-		CAM_ERR(CAM_SENSOR, "CMA allocation not supported");
+		CAM_ERR(CAM_SPI, "CMA allocation not supported");
 		return -ENOMEM;
 	}
 
@@ -138,7 +138,7 @@ static int32_t cam_spi_tx_helper(struct camera_io_master *client,
 		if (rx) {
 			crx = rx;
 		} else {
-			CAM_ERR(CAM_SENSOR, "CMA allocation not supported");
+			CAM_ERR(CAM_SPI, "CMA allocation not supported");
 			return -ENOMEM;
 		}
 	} else {
@@ -206,7 +206,7 @@ static int32_t cam_spi_tx_read(struct camera_io_master *client,
 		msleep(client->spi_client->retry_delay);
 	}
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed %d", rc);
+		CAM_ERR(CAM_SPI, "failed %d", rc);
 		goto out;
 	}
 	if (data && num_byte && !rx)
@@ -231,7 +231,7 @@ int cam_spi_read(struct camera_io_master *client,
 		|| addr_type >= CAMERA_SENSOR_I2C_TYPE_MAX
 		|| data_type <= CAMERA_SENSOR_I2C_TYPE_INVALID
 		|| data_type >= CAMERA_SENSOR_I2C_TYPE_MAX) {
-		CAM_ERR(CAM_SENSOR, "Failed with addr/data_type verification");
+		CAM_ERR(CAM_SPI, "Failed with addr/data_type verification");
 		return rc;
 	}
 
@@ -239,7 +239,7 @@ int cam_spi_read(struct camera_io_master *client,
 		&client->spi_client->cmd_tbl.read, addr, &temp[0],
 		addr_type, data_type, NULL, NULL);
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed %d", rc);
+		CAM_ERR(CAM_SPI, "failed %d", rc);
 		return rc;
 	}
 
@@ -253,7 +253,7 @@ int cam_spi_read(struct camera_io_master *client,
 		*data = (temp[0] << 24 | temp[1] << 16 | temp[2] << 8 |
 			temp[3]);
 
-	CAM_DBG(CAM_SENSOR, "addr 0x%x, data %u", addr, *data);
+	CAM_DBG(CAM_SPI, "addr 0x%x, data %u", addr, *data);
 	return rc;
 }
 
@@ -263,12 +263,12 @@ int32_t cam_spi_read_seq(struct camera_io_master *client,
 {
 	if ((addr_type <= CAMERA_SENSOR_I2C_TYPE_INVALID)
 		|| (addr_type >= CAMERA_SENSOR_I2C_TYPE_MAX)) {
-		CAM_ERR(CAM_SENSOR, "Failed with addr_type verification");
+		CAM_ERR(CAM_SPI, "Failed with addr_type verification");
 		return -EINVAL;
 	}
 
 	if (num_bytes == 0) {
-		CAM_ERR(CAM_SENSOR, "num_byte: 0x%x", num_bytes);
+		CAM_ERR(CAM_SPI, "num_byte: 0x%x", num_bytes);
 		return -EINVAL;
 	}
 
@@ -294,7 +294,7 @@ static int32_t cam_spi_read_status_reg(
 		&client->spi_client->cmd_tbl.read_status;
 
 	if (rs->addr_len != 0) {
-		CAM_ERR(CAM_SENSOR, "not implemented yet");
+		CAM_ERR(CAM_SPI, "not implemented yet");
 		return -ENXIO;
 	}
 	return cam_spi_tx_helper(client, rs, 0, status,
@@ -309,7 +309,7 @@ static int32_t cam_spi_device_busy(struct camera_io_master *client,
 
 	rc = cam_spi_read_status_reg(client, &st, addr_type);
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed to read status reg");
+		CAM_ERR(CAM_SPI, "failed to read status reg");
 		return rc;
 	}
 	*busy = st & client->spi_client->busy_mask;
@@ -323,7 +323,7 @@ static int32_t cam_spi_wait(struct camera_io_master *client,
 	uint8_t busy;
 	int i, rc;
 
-	CAM_DBG(CAM_SENSOR, "op 0x%x wait start", inst->opcode);
+	CAM_DBG(CAM_SPI, "op 0x%x wait start", inst->opcode);
 	for (i = 0; i < inst->delay_count; i++) {
 		rc = cam_spi_device_busy(client, &busy, addr_type);
 		if (rc < 0)
@@ -331,13 +331,13 @@ static int32_t cam_spi_wait(struct camera_io_master *client,
 		if (!busy)
 			break;
 		msleep(inst->delay_intv);
-		CAM_DBG(CAM_SENSOR, "op 0x%x wait", inst->opcode);
+		CAM_DBG(CAM_SPI, "op 0x%x wait", inst->opcode);
 	}
 	if (i > inst->delay_count) {
-		CAM_ERR(CAM_SENSOR, "op %x timed out", inst->opcode);
+		CAM_ERR(CAM_SPI, "op %x timed out", inst->opcode);
 		return -ETIMEDOUT;
 	}
-	CAM_DBG(CAM_SENSOR, "op %x finished", inst->opcode);
+	CAM_DBG(CAM_SPI, "op %x finished", inst->opcode);
 	return 0;
 }
 
@@ -351,13 +351,13 @@ static int32_t cam_spi_write_enable(struct camera_io_master *client,
 	if (we->opcode == 0)
 		return 0;
 	if (we->addr_len != 0) {
-		CAM_ERR(CAM_SENSOR, "not implemented yet");
+		CAM_ERR(CAM_SPI, "not implemented yet");
 		return -EINVAL;
 	}
 	rc = cam_spi_tx_helper(client, we, 0, NULL, addr_type,
 		0, NULL, NULL);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "write enable failed");
+		CAM_ERR(CAM_SPI, "write enable failed");
 	return rc;
 }
 
@@ -386,7 +386,7 @@ static int32_t cam_spi_page_program(struct camera_io_master *client,
 	uint8_t retries = client->spi_client->retries;
 	uint8_t header_len = sizeof(pg->opcode) + pg->addr_len + pg->dummy_len;
 
-	CAM_DBG(CAM_SENSOR, "addr 0x%x, size 0x%x", addr, len);
+	CAM_DBG(CAM_SPI, "addr 0x%x, size 0x%x", addr, len);
 	rc = cam_spi_write_enable(client, addr_type);
 	if (rc < 0)
 		return rc;
@@ -394,7 +394,7 @@ static int32_t cam_spi_page_program(struct camera_io_master *client,
 	tx[0] = pg->opcode;
 	cam_set_addr(addr, pg->addr_len, addr_type, tx + 1);
 	memcpy(tx + header_len, data, len);
-	CAM_DBG(CAM_SENSOR, "tx(%u): %02x %02x %02x %02x",
+	CAM_DBG(CAM_SPI, "tx(%u): %02x %02x %02x %02x",
 		len, tx[0], tx[1], tx[2], tx[3]);
 	while ((rc = spi_write(spi, tx, len + header_len)) && retries) {
 		rc = cam_spi_wait(client, pg, addr_type);
@@ -402,7 +402,7 @@ static int32_t cam_spi_page_program(struct camera_io_master *client,
 		retries--;
 	}
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed %d", rc);
+		CAM_ERR(CAM_SPI, "failed %d", rc);
 		return rc;
 	}
 	rc = cam_spi_wait(client, pg, addr_type);
@@ -457,10 +457,10 @@ int cam_spi_write(struct camera_io_master *client,
 		goto ERROR;
 	goto OUT;
 NOMEM:
-	CAM_ERR(CAM_SENSOR, "memory allocation failed");
+	CAM_ERR(CAM_SPI, "memory allocation failed");
 	return -ENOMEM;
 ERROR:
-	CAM_ERR(CAM_SENSOR, "error write");
+	CAM_ERR(CAM_SPI, "error write");
 OUT:
 	kfree(tx);
 	return rc;
@@ -502,7 +502,7 @@ int32_t cam_spi_write_seq(struct camera_io_master *client,
 	while (num_byte) {
 		end = min(page_size, (addr % page_size) + num_byte);
 		cur_len = end - (addr % page_size);
-		CAM_ERR(CAM_SENSOR, "Addr: 0x%x curr_len: 0x%x pgSize: %d",
+		CAM_ERR(CAM_SPI, "Addr: 0x%x curr_len: 0x%x pgSize: %d",
 			addr, cur_len, page_size);
 		rc = cam_spi_page_program(client, addr, pdata, addr_type,
 			cur_len, tx);
@@ -545,7 +545,7 @@ int cam_spi_write_table(struct camera_io_master *client,
 	client_addr_type = write_setting->addr_type;
 	addr_type = write_setting->addr_type;
 	for (i = 0; i < write_setting->size; i++) {
-		CAM_DBG(CAM_SENSOR, "addr %x data %x",
+		CAM_DBG(CAM_SPI, "addr %x data %x",
 			reg_setting->reg_addr, reg_setting->reg_data);
 		rc = cam_spi_write(client,
 			reg_setting->reg_addr, reg_setting->reg_data,
@@ -575,7 +575,7 @@ int cam_spi_erase(struct camera_io_master *client, uint32_t addr,
 
 	end = addr + size;
 	for (cur = rounddown(addr, erase_size); cur < end; cur += erase_size) {
-		CAM_ERR(CAM_SENSOR, "%s: erasing 0x%x size: %d\n",
+		CAM_ERR(CAM_SPI, "%s: erasing 0x%x size: %d\n",
 			__func__, cur, erase_size);
 		rc = cam_spi_write_enable(client, addr_type);
 		if (rc < 0)
@@ -583,12 +583,12 @@ int cam_spi_erase(struct camera_io_master *client, uint32_t addr,
 		rc = cam_spi_tx_helper(client, se, cur, NULL, addr_type, 0,
 			NULL, NULL);
 		if (rc < 0) {
-			CAM_ERR(CAM_SENSOR, "%s: erase failed\n", __func__);
+			CAM_ERR(CAM_SPI, "%s: erase failed\n", __func__);
 			return rc;
 		}
 		rc = cam_spi_wait(client, se, addr_type);
 		if (rc < 0) {
-			CAM_ERR(CAM_SENSOR, "%s: erase timedout\n", __func__);
+			CAM_ERR(CAM_SPI, "%s: erase timedout\n", __func__);
 			return rc;
 		}
 	}

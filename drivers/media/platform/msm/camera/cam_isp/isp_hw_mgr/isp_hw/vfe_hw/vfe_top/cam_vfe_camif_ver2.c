@@ -64,7 +64,7 @@ static int cam_vfe_camif_validate_pix_pattern(uint32_t pattern)
 		rc = 0;
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Error! Invalid pix pattern:%d", pattern);
+		CAM_ERR(CAM_VFE, "Error! Invalid pix pattern:%d", pattern);
 		rc = -EINVAL;
 		break;
 	}
@@ -82,26 +82,26 @@ static int cam_vfe_camif_get_reg_update(
 	struct cam_vfe_mux_camif_data    *rsrc_data = NULL;
 
 	if (arg_size != sizeof(struct cam_isp_hw_get_cmd_update)) {
-		CAM_ERR(CAM_ISP, "Invalid cmd size");
+		CAM_ERR(CAM_VFE, "Invalid cmd size");
 		return -EINVAL;
 	}
 
 	if (!cdm_args || !cdm_args->res) {
-		CAM_ERR(CAM_ISP, "Invalid args");
+		CAM_ERR(CAM_VFE, "Invalid args");
 		return -EINVAL;
 	}
 
 	cdm_util_ops = (struct cam_cdm_utils_ops *)cdm_args->res->cdm_ops;
 
 	if (!cdm_util_ops) {
-		CAM_ERR(CAM_ISP, "Invalid CDM ops");
+		CAM_ERR(CAM_VFE, "Invalid CDM ops");
 		return -EINVAL;
 	}
 
 	size = cdm_util_ops->cdm_required_size_reg_random(1);
 	/* since cdm returns dwords, we need to convert it into bytes */
 	if ((size * 4) > cdm_args->cmd.size) {
-		CAM_ERR(CAM_ISP, "buf size:%d is not sufficient, expected: %d",
+		CAM_ERR(CAM_VFE, "buf size:%d is not sufficient, expected: %d",
 			cdm_args->cmd.size, size);
 		return -EINVAL;
 	}
@@ -109,7 +109,7 @@ static int cam_vfe_camif_get_reg_update(
 	rsrc_data = camif_res->res_priv;
 	reg_val_pair[0] = rsrc_data->camif_reg->reg_update_cmd;
 	reg_val_pair[1] = rsrc_data->reg_data->reg_update_cmd_data;
-	CAM_DBG(CAM_ISP, "CAMIF reg_update_cmd %x offset %x",
+	CAM_DBG(CAM_VFE, "CAMIF reg_update_cmd %x offset %x",
 		reg_val_pair[1], reg_val_pair[0]);
 
 	cdm_util_ops->cdm_write_regrandom(cdm_args->cmd.cmd_buf_addr,
@@ -145,7 +145,7 @@ int cam_vfe_camif_ver2_acquire_resource(
 	camif_data->first_line  = acquire_data->vfe_in.in_port->line_start;
 	camif_data->last_line   = acquire_data->vfe_in.in_port->line_stop;
 
-	CAM_DBG(CAM_ISP, "hw id:%d pix_pattern:%d dsp_mode=%d",
+	CAM_DBG(CAM_VFE, "hw id:%d pix_pattern:%d dsp_mode=%d",
 		camif_res->hw_intf->hw_idx,
 		camif_data->pix_pattern, camif_data->dsp_mode);
 	return rc;
@@ -160,7 +160,7 @@ static int cam_vfe_camif_resource_init(
 	int rc = 0;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -172,7 +172,7 @@ static int cam_vfe_camif_resource_init(
 		(camif_data->dsp_mode <= CAM_ISP_DSP_MODE_ROUND)) {
 		rc = cam_vfe_soc_enable_clk(soc_info, CAM_VFE_DSP_CLK_NAME);
 		if (rc)
-			CAM_ERR(CAM_ISP, "failed to enable dsp clk");
+			CAM_ERR(CAM_VFE, "failed to enable dsp clk");
 	}
 
 	return rc;
@@ -187,7 +187,7 @@ static int cam_vfe_camif_resource_deinit(
 	int rc = 0;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -199,7 +199,7 @@ static int cam_vfe_camif_resource_deinit(
 		(camif_data->dsp_mode <= CAM_ISP_DSP_MODE_ROUND)) {
 		rc = cam_vfe_soc_disable_clk(soc_info, CAM_VFE_DSP_CLK_NAME);
 		if (rc)
-			CAM_ERR(CAM_ISP, "failed to disable dsp clk");
+			CAM_ERR(CAM_VFE, "failed to disable dsp clk");
 	}
 
 	return rc;
@@ -217,12 +217,12 @@ static int cam_vfe_camif_resource_start(
 	struct cam_vfe_soc_private          *soc_private;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
 	if (camif_res->res_state != CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_ERR(CAM_ISP, "Error! Invalid camif res res_state:%d",
+		CAM_ERR(CAM_VFE, "Error! Invalid camif res res_state:%d",
 			camif_res->res_state);
 		return -EINVAL;
 	}
@@ -232,7 +232,7 @@ static int cam_vfe_camif_resource_start(
 	soc_private = rsrc_data->soc_info->soc_private;
 
 	if (!soc_private) {
-		CAM_ERR(CAM_ISP, "Error! soc_private NULL");
+		CAM_ERR(CAM_VFE, "Error! soc_private NULL");
 		return -ENODEV;
 	}
 
@@ -253,7 +253,7 @@ static int cam_vfe_camif_resource_start(
 
 	cam_io_w_mb(val, rsrc_data->mem_base + rsrc_data->common_reg->core_cfg);
 
-	CAM_DBG(CAM_ISP, "hw id:%d core_cfg val:%d", camif_res->hw_intf->hw_idx,
+	CAM_DBG(CAM_VFE, "hw id:%d core_cfg val:%d", camif_res->hw_intf->hw_idx,
 		val);
 
 	/* disable the CGC for stats */
@@ -287,7 +287,7 @@ static int cam_vfe_camif_resource_start(
 		cam_io_w_mb(computed_epoch_line_cfg,
 				rsrc_data->mem_base +
 				rsrc_data->camif_reg->epoch_irq);
-		CAM_DBG(CAM_ISP, "first_line: %u\n"
+		CAM_DBG(CAM_VFE, "first_line: %u\n"
 				"last_line: %u\n"
 				"epoch_line_cfg: 0x%x",
 				rsrc_data->first_line,
@@ -301,7 +301,7 @@ static int cam_vfe_camif_resource_start(
 	/* Reg Update */
 	cam_io_w_mb(rsrc_data->reg_data->reg_update_cmd_data,
 		rsrc_data->mem_base + rsrc_data->camif_reg->reg_update_cmd);
-	CAM_DBG(CAM_ISP, "hw id:%d RUP val:%d", camif_res->hw_intf->hw_idx,
+	CAM_DBG(CAM_VFE, "hw id:%d RUP val:%d", camif_res->hw_intf->hw_idx,
 		rsrc_data->reg_data->reg_update_cmd_data);
 
 	/* disable sof irq debug flag */
@@ -317,7 +317,7 @@ static int cam_vfe_camif_resource_start(
 			rsrc_data->camif_reg->vfe_diag_config);
 	}
 
-	CAM_DBG(CAM_ISP, "Start Camif IFE %d Done", camif_res->hw_intf->hw_idx);
+	CAM_DBG(CAM_VFE, "Start Camif IFE %d Done", camif_res->hw_intf->hw_idx);
 	return 0;
 }
 
@@ -328,7 +328,7 @@ static int cam_vfe_camif_reg_dump(
 	int i = 0;
 
 	for (i = 0xA3C; i <= 0xA90; i += 8) {
-		CAM_INFO(CAM_ISP,
+		CAM_INFO(CAM_VFE,
 			"SCALING offset 0x%x val 0x%x offset 0x%x val 0x%x",
 			i, cam_io_r_mb(camif_priv->mem_base + i), i + 4,
 			cam_io_r_mb(camif_priv->mem_base + i + 4));
@@ -336,12 +336,12 @@ static int cam_vfe_camif_reg_dump(
 
 	for (i = 0xE0C; i <= 0xE3C; i += 4) {
 		val = cam_io_r_mb(camif_priv->mem_base + i);
-		CAM_INFO(CAM_ISP, "offset 0x%x val 0x%x", i, val);
+		CAM_INFO(CAM_VFE, "offset 0x%x val 0x%x", i, val);
 	}
 
 	for (wm_idx = 0; wm_idx <= 23; wm_idx++) {
 		offset = 0x2214 + 0x100 * wm_idx;
-		CAM_INFO(CAM_ISP,
+		CAM_INFO(CAM_VFE,
 			"BUS_WM%u offset 0x%x val 0x%x offset 0x%x val 0x%x",
 			wm_idx, offset,
 			cam_io_r_mb(camif_priv->mem_base + offset),
@@ -354,12 +354,12 @@ static int cam_vfe_camif_reg_dump(
 
 	offset = 0x420;
 	val = cam_soc_util_r(camif_priv->soc_info, 1, offset);
-	CAM_INFO(CAM_ISP, "CAMNOC IFE02 MaxWR_LOW offset 0x%x value 0x%x",
+	CAM_INFO(CAM_VFE, "CAMNOC IFE02 MaxWR_LOW offset 0x%x value 0x%x",
 		offset, val);
 
 	offset = 0x820;
 	val = cam_soc_util_r(camif_priv->soc_info, 1, offset);
-	CAM_INFO(CAM_ISP, "CAMNOC IFE13 MaxWR_LOW offset 0x%x value 0x%x",
+	CAM_INFO(CAM_VFE, "CAMNOC IFE13 MaxWR_LOW offset 0x%x value 0x%x",
 		offset, val);
 
 	return 0;
@@ -373,7 +373,7 @@ static int cam_vfe_camif_reg_dump_bh(
 	uint32_t offset, val, wm_idx;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -384,19 +384,19 @@ static int cam_vfe_camif_reg_dump_bh(
 	camif_priv = (struct cam_vfe_mux_camif_data *)camif_res->res_priv;
 	for (offset = 0x0; offset < 0x1000; offset += 0x4) {
 		val = cam_soc_util_r(camif_priv->soc_info, 0, offset);
-		CAM_DBG(CAM_ISP, "offset 0x%x value 0x%x", offset, val);
+		CAM_DBG(CAM_VFE, "offset 0x%x value 0x%x", offset, val);
 	}
 
 	for (offset = 0x2000; offset <= 0x20B8; offset += 0x4) {
 		val = cam_soc_util_r(camif_priv->soc_info, 0, offset);
-		CAM_DBG(CAM_ISP, "offset 0x%x value 0x%x", offset, val);
+		CAM_DBG(CAM_VFE, "offset 0x%x value 0x%x", offset, val);
 	}
 
 	for (wm_idx = 0; wm_idx <= 23; wm_idx++) {
 		for (offset = 0x2200 + 0x100 * wm_idx;
 			offset < 0x2278 + 0x100 * wm_idx; offset += 0x4) {
 			val = cam_soc_util_r(camif_priv->soc_info, 0, offset);
-			CAM_DBG(CAM_ISP,
+			CAM_DBG(CAM_VFE,
 				"offset 0x%x value 0x%x", offset, val);
 		}
 	}
@@ -405,26 +405,26 @@ static int cam_vfe_camif_reg_dump_bh(
 	if (soc_private->cpas_version == CAM_CPAS_TITAN_175_V120) {
 		cam_cpas_reg_read(soc_private->cpas_handle[0],
 			CAM_CPAS_REG_CAMNOC, 0x3A20, true, &val);
-		CAM_DBG(CAM_ISP, "IFE0_nRDI_MAXWR_LOW offset 0x3A20 val 0x%x",
+		CAM_DBG(CAM_VFE, "IFE0_nRDI_MAXWR_LOW offset 0x3A20 val 0x%x",
 			val);
 
 		cam_cpas_reg_read(soc_private->cpas_handle[0],
 			CAM_CPAS_REG_CAMNOC, 0x5420, true, &val);
-		CAM_DBG(CAM_ISP, "IFE1_nRDI_MAXWR_LOW offset 0x5420 val 0x%x",
+		CAM_DBG(CAM_VFE, "IFE1_nRDI_MAXWR_LOW offset 0x5420 val 0x%x",
 			val);
 
 		cam_cpas_reg_read(soc_private->cpas_handle[1],
 			CAM_CPAS_REG_CAMNOC, 0x3620, true, &val);
-		CAM_DBG(CAM_ISP,
+		CAM_DBG(CAM_VFE,
 			"IFE0123_RDI_WR_MAXWR_LOW offset 0x3620 val 0x%x", val);
 	} else {
 		cam_cpas_reg_read(soc_private->cpas_handle[0],
 			CAM_CPAS_REG_CAMNOC, 0x420, true, &val);
-		CAM_DBG(CAM_ISP, "IFE02_MAXWR_LOW offset 0x420 val 0x%x", val);
+		CAM_DBG(CAM_VFE, "IFE02_MAXWR_LOW offset 0x420 val 0x%x", val);
 
 		cam_cpas_reg_read(soc_private->cpas_handle[0],
 			CAM_CPAS_REG_CAMNOC, 0x820, true, &val);
-		CAM_DBG(CAM_ISP, "IFE13_MAXWR_LOW offset 0x820 val 0x%x", val);
+		CAM_DBG(CAM_VFE, "IFE13_MAXWR_LOW offset 0x820 val 0x%x", val);
 	}
 
 	return 0;
@@ -438,25 +438,25 @@ static int cam_vfe_camif_irq_reg_dump(
 	int rc = 0;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments\n");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments\n");
 		return -EINVAL;
 	}
 
 	if ((camif_res->res_state == CAM_ISP_RESOURCE_STATE_RESERVED) ||
 		(camif_res->res_state == CAM_ISP_RESOURCE_STATE_AVAILABLE)) {
-		CAM_ERR(CAM_ISP, "Error! Invalid state\n");
+		CAM_ERR(CAM_VFE, "Error! Invalid state\n");
 		return 0;
 	}
 
 	camif_priv = (struct cam_vfe_mux_camif_data *)camif_res->res_priv;
 	soc_private = camif_priv->soc_info->soc_private;
 
-	CAM_INFO(CAM_ISP,
+	CAM_INFO(CAM_VFE,
 		"Core Id =%d Mask reg: offset 0x%x val 0x%x offset 0x%x val 0x%x",
 		camif_priv->hw_intf->hw_idx,
 		0x5c, cam_io_r_mb(camif_priv->mem_base + 0x5c),
 		0x60, cam_io_r_mb(camif_priv->mem_base + 0x60));
-	CAM_INFO(CAM_ISP,
+	CAM_INFO(CAM_VFE,
 		"Core Id =%d Status reg: offset 0x%x val 0x%x offset 0x%x val 0x%x",
 		camif_priv->hw_intf->hw_idx,
 		0x6c, cam_io_r_mb(camif_priv->mem_base + 0x6c),
@@ -473,7 +473,7 @@ static int cam_vfe_camif_resource_stop(
 	uint32_t val = 0;
 
 	if (!camif_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -545,7 +545,7 @@ static int cam_vfe_camif_process_cmd(struct cam_isp_resource_node *rsrc_node,
 	struct cam_vfe_mux_camif_data *camif_priv = NULL;
 
 	if (!rsrc_node || !cmd_args) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -572,7 +572,7 @@ static int cam_vfe_camif_process_cmd(struct cam_isp_resource_node *rsrc_node,
 		rc = cam_vfe_camif_set_fps_config(rsrc_node, cmd_args);
 		break;
 	default:
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"unsupported process command:%d", cmd_type);
 		break;
 	}
@@ -598,7 +598,7 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 	uint32_t                              val;
 
 	if (!handler_priv || !evt_payload_priv) {
-		CAM_ERR(CAM_ISP, "Invalid params");
+		CAM_ERR(CAM_VFE, "Invalid params");
 		return ret;
 	}
 
@@ -608,8 +608,8 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 	irq_status0 = payload->irq_reg_val[CAM_IFE_IRQ_CAMIF_REG_STATUS0];
 	irq_status1 = payload->irq_reg_val[CAM_IFE_IRQ_CAMIF_REG_STATUS1];
 
-	CAM_DBG(CAM_ISP, "event ID:%d", payload->evt_id);
-	CAM_DBG(CAM_ISP, "irq_status_0 = %x", irq_status0);
+	CAM_DBG(CAM_VFE, "event ID:%d", payload->evt_id);
+	CAM_DBG(CAM_VFE, "irq_status_0 = %x", irq_status0);
 
 	switch (payload->evt_id) {
 	case CAM_ISP_HW_EVENT_SOF:
@@ -617,7 +617,7 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 			if ((camif_priv->enable_sof_irq_debug) &&
 				(camif_priv->irq_debug_cnt <=
 				CAM_VFE_CAMIF_IRQ_SOF_DEBUG_CNT_MAX)) {
-				CAM_INFO_RATE_LIMIT(CAM_ISP, "Received SOF");
+				CAM_INFO_RATE_LIMIT(CAM_VFE, "Received SOF");
 
 				camif_priv->irq_debug_cnt++;
 				if (camif_priv->irq_debug_cnt ==
@@ -627,33 +627,33 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 					camif_priv->irq_debug_cnt = 0;
 				}
 			} else {
-				CAM_DBG(CAM_ISP, "Received SOF");
+				CAM_DBG(CAM_VFE, "Received SOF");
 			}
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
 	case CAM_ISP_HW_EVENT_EPOCH:
 		if (irq_status0 & camif_priv->reg_data->epoch0_irq_mask) {
-			CAM_DBG(CAM_ISP, "Received EPOCH");
+			CAM_DBG(CAM_VFE, "Received EPOCH");
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
 	case CAM_ISP_HW_EVENT_REG_UPDATE:
 		if (irq_status0 & camif_priv->reg_data->reg_update_irq_mask) {
-			CAM_DBG(CAM_ISP, "Received REG_UPDATE_ACK");
+			CAM_DBG(CAM_VFE, "Received REG_UPDATE_ACK");
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
 	case CAM_ISP_HW_EVENT_EOF:
 		if (irq_status0 & camif_priv->reg_data->eof_irq_mask) {
-			CAM_DBG(CAM_ISP, "Received EOF\n");
+			CAM_DBG(CAM_VFE, "Received EOF\n");
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
 	case CAM_ISP_HW_EVENT_ERROR:
 		if (irq_status1 & camif_priv->reg_data->error_irq_mask1 &&
 			payload->enable_reg_dump) {
-			CAM_DBG(CAM_ISP, "Received ERROR\n");
+			CAM_DBG(CAM_VFE, "Received ERROR\n");
 			ret = CAM_ISP_HW_ERROR_OVERFLOW;
 			cam_vfe_camif_reg_dump(camif_node->res_priv);
 		} else {
@@ -664,7 +664,7 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 			CAMIF_DEBUG_ENABLE_SENSOR_DIAG_STATUS) {
 			val = cam_io_r(camif_priv->mem_base +
 				camif_priv->camif_reg->vfe_diag_sensor_status);
-			CAM_DBG(CAM_ISP, "VFE_DIAG_SENSOR_STATUS: 0x%x",
+			CAM_DBG(CAM_VFE, "VFE_DIAG_SENSOR_STATUS: 0x%x",
 				camif_priv->mem_base, val);
 		}
 		break;
@@ -672,7 +672,7 @@ static int cam_vfe_camif_handle_irq_bottom_half(void *handler_priv,
 		break;
 	}
 
-	CAM_DBG(CAM_ISP, "returing status = %d", ret);
+	CAM_DBG(CAM_VFE, "returing status = %d", ret);
 	return ret;
 }
 
@@ -688,7 +688,7 @@ int cam_vfe_camif_ver2_init(
 	camif_priv = kzalloc(sizeof(struct cam_vfe_mux_camif_data),
 		GFP_KERNEL);
 	if (!camif_priv) {
-		CAM_DBG(CAM_ISP, "Error! Failed to alloc for camif_priv");
+		CAM_DBG(CAM_VFE, "Error! Failed to alloc for camif_priv");
 		return -ENOMEM;
 	}
 
@@ -726,7 +726,7 @@ int cam_vfe_camif_ver2_deinit(
 	camif_node->res_priv = NULL;
 
 	if (!camif_priv) {
-		CAM_ERR(CAM_ISP, "Error! camif_priv is NULL");
+		CAM_ERR(CAM_VFE, "Error! camif_priv is NULL");
 		return -ENODEV;
 	}
 

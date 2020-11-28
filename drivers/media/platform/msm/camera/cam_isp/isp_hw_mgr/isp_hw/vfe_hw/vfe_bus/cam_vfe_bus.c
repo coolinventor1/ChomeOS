@@ -29,7 +29,7 @@ int cam_vfe_bus_init(uint32_t bus_version, struct cam_hw_soc_info *soc_info,
 					   vfe_irq_controller, vfe_bus);
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Unsupported Bus Version %x", bus_version);
+		CAM_ERR(CAM_VFE, "Unsupported Bus Version %x", bus_version);
 		break;
 	}
 
@@ -45,7 +45,7 @@ int cam_vfe_bus_deinit(uint32_t bus_version, struct cam_vfe_bus **vfe_bus)
 		rc = cam_vfe_bus_ver2_deinit(vfe_bus);
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Unsupported Bus Version %x", bus_version);
+		CAM_ERR(CAM_VFE, "Unsupported Bus Version %x", bus_version);
 		break;
 	}
 

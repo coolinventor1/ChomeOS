@@ -69,7 +69,7 @@ int cam_vfe_probe(struct platform_device *pdev)
 	vfe_hw_intf->hw_ops.process_cmd = cam_vfe_process_cmd;
 	vfe_hw_intf->hw_type = CAM_ISP_HW_TYPE_VFE;
 
-	CAM_DBG(CAM_ISP, "type %d index %d",
+	CAM_DBG(CAM_VFE, "type %d index %d",
 		vfe_hw_intf->hw_type, vfe_hw_intf->hw_idx);
 
 	platform_set_drvdata(pdev, vfe_hw_intf);
@@ -77,7 +77,7 @@ int cam_vfe_probe(struct platform_device *pdev)
 	vfe_hw->core_info = kzalloc(sizeof(struct cam_vfe_hw_core_info),
 		GFP_KERNEL);
 	if (!vfe_hw->core_info) {
-		CAM_DBG(CAM_ISP, "Failed to alloc for core");
+		CAM_DBG(CAM_VFE, "Failed to alloc for core");
 		rc = -ENOMEM;
 		goto free_vfe_hw;
 	}
@@ -86,7 +86,7 @@ int cam_vfe_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_ISP, "Of_match Failed");
+		CAM_ERR(CAM_VFE, "Of_match Failed");
 		rc = -EINVAL;
 		goto free_core_info;
 	}
@@ -96,14 +96,14 @@ int cam_vfe_probe(struct platform_device *pdev)
 	rc = cam_vfe_init_soc_resources(&vfe_hw->soc_info, cam_vfe_irq,
 		vfe_hw);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP, "Failed to init soc rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Failed to init soc rc=%d", rc);
 		goto free_core_info;
 	}
 
 	rc = cam_vfe_core_init(core_info, &vfe_hw->soc_info,
 		vfe_hw_intf, hw_info);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP, "Failed to init core rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Failed to init core rc=%d", rc);
 		goto deinit_soc;
 	}
 
@@ -118,13 +118,13 @@ int cam_vfe_probe(struct platform_device *pdev)
 	cam_vfe_init_hw(vfe_hw, NULL, 0);
 	cam_vfe_deinit_hw(vfe_hw, NULL, 0);
 
-	CAM_DBG(CAM_ISP, "VFE%d probe successful", vfe_hw_intf->hw_idx);
+	CAM_DBG(CAM_VFE, "VFE%d probe successful", vfe_hw_intf->hw_idx);
 
 	return rc;
 
 deinit_soc:
 	if (cam_vfe_deinit_soc_resources(&vfe_hw->soc_info))
-		CAM_ERR(CAM_ISP, "Failed to deinit soc");
+		CAM_ERR(CAM_VFE, "Failed to deinit soc");
 free_core_info:
 	kfree(vfe_hw->core_info);
 free_vfe_hw:
@@ -144,11 +144,11 @@ int cam_vfe_remove(struct platform_device *pdev)
 
 	vfe_hw_intf = platform_get_drvdata(pdev);
 	if (!vfe_hw_intf) {
-		CAM_ERR(CAM_ISP, "Error! No data in pdev");
+		CAM_ERR(CAM_VFE, "Error! No data in pdev");
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_ISP, "type %d index %d",
+	CAM_DBG(CAM_VFE, "type %d index %d",
 		vfe_hw_intf->hw_type, vfe_hw_intf->hw_idx);
 
 	if (vfe_hw_intf->hw_idx < CAM_VFE_HW_NUM_MAX)
@@ -156,33 +156,33 @@ int cam_vfe_remove(struct platform_device *pdev)
 
 	vfe_hw = vfe_hw_intf->hw_priv;
 	if (!vfe_hw) {
-		CAM_ERR(CAM_ISP, "Error! HW data is NULL");
+		CAM_ERR(CAM_VFE, "Error! HW data is NULL");
 		rc = -ENODEV;
 		goto free_vfe_hw_intf;
 	}
 
 	core_info = (struct cam_vfe_hw_core_info *)vfe_hw->core_info;
 	if (!core_info) {
-		CAM_ERR(CAM_ISP, "Error! core data NULL");
+		CAM_ERR(CAM_VFE, "Error! core data NULL");
 		rc = -EINVAL;
 		goto deinit_soc;
 	}
 
 	rc = cam_vfe_core_deinit(core_info, core_info->vfe_hw_info);
 	if (rc < 0)
-		CAM_ERR(CAM_ISP, "Failed to deinit core rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Failed to deinit core rc=%d", rc);
 
 	kfree(vfe_hw->core_info);
 
 deinit_soc:
 	rc = cam_vfe_deinit_soc_resources(&vfe_hw->soc_info);
 	if (rc < 0)
-		CAM_ERR(CAM_ISP, "Failed to deinit soc rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Failed to deinit soc rc=%d", rc);
 
 	mutex_destroy(&vfe_hw->hw_mutex);
 	kfree(vfe_hw);
 
-	CAM_DBG(CAM_ISP, "VFE%d remove successful", vfe_hw_intf->hw_idx);
+	CAM_DBG(CAM_VFE, "VFE%d remove successful", vfe_hw_intf->hw_idx);
 
 free_vfe_hw_intf:
 	kfree(vfe_hw_intf);

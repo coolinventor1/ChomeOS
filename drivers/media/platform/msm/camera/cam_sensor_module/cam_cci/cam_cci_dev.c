@@ -85,7 +85,7 @@ static long cam_cci_subdev_compat_ioctl(struct v4l2_subdev *sd,
 
 	if (copy_from_user(&cmd_data, (void __user *)arg,
 		sizeof(cmd_data))) {
-		CAM_ERR(CAM_SENSOR, "Failed to copy from user_ptr=%pK size=%zu",
+		CAM_ERR(CAM_CCI, "Failed to copy from user_ptr=%pK size=%zu",
 			(void __user *)arg, sizeof(cmd_data));
 		return -EFAULT;
 	}
@@ -94,7 +94,7 @@ static long cam_cci_subdev_compat_ioctl(struct v4l2_subdev *sd,
 	if (!rc) {
 		if (copy_to_user((void __user *)arg, &cmd_data,
 			sizeof(cmd_data))) {
-			CAM_ERR(CAM_SENSOR,
+			CAM_ERR(CAM_CCI,
 				"Failed to copy to user_ptr=%pK size=%zu",
 				(void __user *)arg, sizeof(cmd_data));
 			rc = -EFAULT;

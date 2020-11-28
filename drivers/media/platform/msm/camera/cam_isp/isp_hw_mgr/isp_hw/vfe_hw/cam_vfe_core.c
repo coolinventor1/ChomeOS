@@ -59,7 +59,7 @@ static int cam_vfe_get_evt_payload(struct cam_vfe_hw_core_info *core_info,
 	if (list_empty(&core_info->free_payload_list)) {
 		*evt_payload = NULL;
 		spin_unlock(&core_info->spin_lock);
-		CAM_ERR_RATE_LIMIT(CAM_ISP, "No free payload, core info 0x%x\n",
+		CAM_ERR_RATE_LIMIT(CAM_VFE, "No free payload, core info 0x%x\n",
 			core_info->cpas_handle);
 		return -ENODEV;
 	}
@@ -79,11 +79,11 @@ int cam_vfe_put_evt_payload(void             *core_info,
 	unsigned long                       flags;
 
 	if (!core_info) {
-		CAM_ERR(CAM_ISP, "Invalid param core_info NULL");
+		CAM_ERR(CAM_VFE, "Invalid param core_info NULL");
 		return -EINVAL;
 	}
 	if (*evt_payload == NULL) {
-		CAM_ERR(CAM_ISP, "No payload to put");
+		CAM_ERR(CAM_VFE, "No payload to put");
 		return -EINVAL;
 	}
 
@@ -103,9 +103,9 @@ int cam_vfe_get_hw_caps(void *hw_priv, void *get_hw_cap_args, uint32_t arg_size)
 	struct cam_vfe_hw_core_info       *core_info = NULL;
 	int rc = 0;
 
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_DBG(CAM_VFE, "Enter");
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid arguments");
+		CAM_ERR(CAM_VFE, "Invalid arguments");
 		return -EINVAL;
 	}
 
@@ -116,7 +116,7 @@ int cam_vfe_get_hw_caps(void *hw_priv, void *get_hw_cap_args, uint32_t arg_size)
 			core_info->vfe_top->top_priv,
 			get_hw_cap_args, arg_size);
 
-	CAM_DBG(CAM_ISP, "Exit");
+	CAM_DBG(CAM_VFE, "Exit");
 	return rc;
 }
 
@@ -128,8 +128,8 @@ int cam_vfe_reset_irq_top_half(uint32_t    evt_id,
 
 	handler_priv = th_payload->handler_priv;
 
-	CAM_DBG(CAM_ISP, "Enter");
-	CAM_DBG(CAM_ISP, "IRQ status_0 = 0x%x", th_payload->evt_status_arr[0]);
+	CAM_DBG(CAM_VFE, "Enter");
+	CAM_DBG(CAM_VFE, "IRQ status_0 = 0x%x", th_payload->evt_status_arr[0]);
 
 	if (th_payload->evt_status_arr[0] & (1<<31)) {
 		/*
@@ -139,14 +139,14 @@ int cam_vfe_reset_irq_top_half(uint32_t    evt_id,
 		cam_io_w(0xFFFFFFFF, handler_priv->mem_base + 0x64);
 		cam_io_w(0xFFFFFFFF, handler_priv->mem_base + 0x68);
 		cam_io_w(0x1, handler_priv->mem_base + 0x58);
-		CAM_DBG(CAM_ISP, "Calling Complete for RESET CMD");
+		CAM_DBG(CAM_VFE, "Calling Complete for RESET CMD");
 		complete(handler_priv->reset_complete);
 
 
 		rc = 0;
 	}
 
-	CAM_DBG(CAM_ISP, "Exit");
+	CAM_DBG(CAM_VFE, "Exit");
 	return rc;
 }
 
@@ -160,7 +160,7 @@ static int cam_vfe_irq_err_top_half(uint32_t    evt_id,
 	struct cam_vfe_hw_core_info         *core_info;
 	bool                                 error_flag = false;
 
-	CAM_DBG(CAM_ISP, "IRQ status_0 = %x, IRQ status_1 = %x",
+	CAM_DBG(CAM_VFE, "IRQ status_0 = %x, IRQ status_1 = %x",
 		th_payload->evt_status_arr[0], th_payload->evt_status_arr[1]);
 
 	handler_priv = th_payload->handler_priv;
@@ -171,11 +171,11 @@ static int cam_vfe_irq_err_top_half(uint32_t    evt_id,
 	 */
 	if (th_payload->evt_status_arr[1] ||
 		(th_payload->evt_status_arr[0] & camif_irq_err_reg_mask[0])) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Encountered Error: vfe:%d:  Irq_status0=0x%x Status1=0x%x",
 			handler_priv->core_index, th_payload->evt_status_arr[0],
 			th_payload->evt_status_arr[1]);
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Stopping further IRQ processing from this HW index=%d",
 			handler_priv->core_index);
 		cam_irq_controller_disable_irq(core_info->vfe_irq_controller,
@@ -187,9 +187,9 @@ static int cam_vfe_irq_err_top_half(uint32_t    evt_id,
 
 	rc  = cam_vfe_get_evt_payload(handler_priv->core_info, &evt_payload);
 	if (rc) {
-		CAM_ERR_RATE_LIMIT(CAM_ISP,
+		CAM_ERR_RATE_LIMIT(CAM_VFE,
 			"No tasklet_cmd is free in queue");
-		CAM_ERR_RATE_LIMIT(CAM_ISP, "IRQ status0=0x%x status1=0x%x",
+		CAM_ERR_RATE_LIMIT(CAM_VFE, "IRQ status0=0x%x status1=0x%x",
 			th_payload->evt_status_arr[0],
 			th_payload->evt_status_arr[1]);
 		return rc;
@@ -210,7 +210,7 @@ static int cam_vfe_irq_err_top_half(uint32_t    evt_id,
 	}
 
 	if (error_flag)
-		CAM_INFO(CAM_ISP, "Violation status = %x",
+		CAM_INFO(CAM_VFE, "Violation status = %x",
 			evt_payload->irq_reg_val[2]);
 
 	th_payload->evt_payload_priv = evt_payload;
@@ -228,9 +228,9 @@ int cam_vfe_init_hw(void *hw_priv, void *init_hw_args, uint32_t arg_size)
 	uint32_t                           reset_core_args =
 					CAM_VFE_HW_RESET_HW_AND_REG;
 
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_DBG(CAM_VFE, "Enter");
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid arguments");
+		CAM_ERR(CAM_VFE, "Invalid arguments");
 		return -EINVAL;
 	}
 
@@ -238,7 +238,7 @@ int cam_vfe_init_hw(void *hw_priv, void *init_hw_args, uint32_t arg_size)
 	vfe_hw->open_count++;
 	if (vfe_hw->open_count > 1) {
 		mutex_unlock(&vfe_hw->hw_mutex);
-		CAM_DBG(CAM_ISP, "VFE has already been initialized cnt %d",
+		CAM_DBG(CAM_VFE, "VFE has already been initialized cnt %d",
 			vfe_hw->open_count);
 		return 0;
 	}
@@ -250,7 +250,7 @@ int cam_vfe_init_hw(void *hw_priv, void *init_hw_args, uint32_t arg_size)
 	/* Turn ON Regulators, Clocks and other SOC resources */
 	rc = cam_vfe_enable_soc_resources(soc_info);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Enable SOC failed");
+		CAM_ERR(CAM_VFE, "Enable SOC failed");
 		rc = -EFAULT;
 		goto decrement_open_cnt;
 	}
@@ -259,31 +259,31 @@ int cam_vfe_init_hw(void *hw_priv, void *init_hw_args, uint32_t arg_size)
 	if (isp_res && isp_res->init) {
 		rc = isp_res->init(isp_res, NULL, 0);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "init Failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "init Failed rc=%d", rc);
 			goto disable_soc;
 		}
 	}
 
-	CAM_DBG(CAM_ISP, "Enable soc done");
+	CAM_DBG(CAM_VFE, "Enable soc done");
 
 	/* Do HW Reset */
 	rc = cam_vfe_reset(hw_priv, &reset_core_args, sizeof(uint32_t));
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Reset Failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Reset Failed rc=%d", rc);
 		goto deinint_vfe_res;
 	}
 
 	rc = core_info->vfe_bus->hw_ops.init(core_info->vfe_bus->bus_priv,
 		NULL, 0);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Bus HW init Failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Bus HW init Failed rc=%d", rc);
 		goto deinint_vfe_res;
 	}
 
 	rc = core_info->vfe_top->hw_ops.init(core_info->vfe_top->top_priv,
 		NULL, 0);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Top HW init Failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Top HW init Failed rc=%d", rc);
 		goto deinint_vfe_res;
 	}
 
@@ -292,7 +292,7 @@ int cam_vfe_init_hw(void *hw_priv, void *init_hw_args, uint32_t arg_size)
 			core_info->vfe_rd_bus->bus_priv,
 			NULL, 0);
 		if (rc) {
-			CAM_ERR(CAM_ISP, "Bus RD HW init Failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Bus RD HW init Failed rc=%d", rc);
 			goto deinint_vfe_res;
 		}
 	}
@@ -322,22 +322,22 @@ int cam_vfe_deinit_hw(void *hw_priv, void *deinit_hw_args, uint32_t arg_size)
 	uint32_t                           reset_core_args =
 					CAM_VFE_HW_RESET_HW_AND_REG;
 
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_DBG(CAM_VFE, "Enter");
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid arguments");
+		CAM_ERR(CAM_VFE, "Invalid arguments");
 		return -EINVAL;
 	}
 
 	mutex_lock(&vfe_hw->hw_mutex);
 	if (!vfe_hw->open_count) {
 		mutex_unlock(&vfe_hw->hw_mutex);
-		CAM_ERR(CAM_ISP, "Error! Unbalanced deinit");
+		CAM_ERR(CAM_VFE, "Error! Unbalanced deinit");
 		return -EFAULT;
 	}
 	vfe_hw->open_count--;
 	if (vfe_hw->open_count) {
 		mutex_unlock(&vfe_hw->hw_mutex);
-		CAM_DBG(CAM_ISP, "open_cnt non-zero =%d", vfe_hw->open_count);
+		CAM_DBG(CAM_VFE, "open_cnt non-zero =%d", vfe_hw->open_count);
 		return 0;
 	}
 	mutex_unlock(&vfe_hw->hw_mutex);
@@ -348,34 +348,34 @@ int cam_vfe_deinit_hw(void *hw_priv, void *deinit_hw_args, uint32_t arg_size)
 	rc = core_info->vfe_bus->hw_ops.deinit(core_info->vfe_bus->bus_priv,
 		NULL, 0);
 	if (rc)
-		CAM_ERR(CAM_ISP, "Bus HW deinit Failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Bus HW deinit Failed rc=%d", rc);
 
 	if (core_info->vfe_rd_bus) {
 		rc = core_info->vfe_rd_bus->hw_ops.deinit(
 			core_info->vfe_rd_bus->bus_priv,
 			NULL, 0);
 		if (rc)
-			CAM_ERR(CAM_ISP, "Bus HW deinit Failed rc=%d", rc);
+			CAM_ERR(CAM_VFE, "Bus HW deinit Failed rc=%d", rc);
 	}
 
 	isp_res   = (struct cam_isp_resource_node *)deinit_hw_args;
 	if (isp_res && isp_res->deinit) {
 		rc = isp_res->deinit(isp_res, NULL, 0);
 		if (rc)
-			CAM_ERR(CAM_ISP, "deinit failed");
+			CAM_ERR(CAM_VFE, "deinit failed");
 	}
 
 	rc = cam_vfe_reset(hw_priv, &reset_core_args, sizeof(uint32_t));
 
 	/* Turn OFF Regulators, Clocks and other SOC resources */
-	CAM_DBG(CAM_ISP, "Disable SOC resource");
+	CAM_DBG(CAM_VFE, "Disable SOC resource");
 	rc = cam_vfe_disable_soc_resources(soc_info);
 	if (rc)
-		CAM_ERR(CAM_ISP, "Disable SOC failed");
+		CAM_ERR(CAM_VFE, "Disable SOC failed");
 
 	vfe_hw->hw_state = CAM_HW_STATE_POWER_DOWN;
 
-	CAM_DBG(CAM_ISP, "Exit");
+	CAM_DBG(CAM_VFE, "Exit");
 	return rc;
 }
 
@@ -386,10 +386,10 @@ int cam_vfe_reset(void *hw_priv, void *reset_core_args, uint32_t arg_size)
 	struct cam_vfe_hw_core_info       *core_info = NULL;
 	int rc;
 
-	CAM_DBG(CAM_ISP, "Enter");
+	CAM_DBG(CAM_VFE, "Enter");
 
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -407,29 +407,29 @@ int cam_vfe_reset(void *hw_priv, void *reset_core_args, uint32_t arg_size)
 		top_reset_irq_reg_mask, &core_info->irq_payload,
 		cam_vfe_reset_irq_top_half, NULL, NULL, NULL);
 	if (core_info->irq_handle < 0) {
-		CAM_ERR(CAM_ISP, "subscribe irq controller failed");
+		CAM_ERR(CAM_VFE, "subscribe irq controller failed");
 		return -EFAULT;
 	}
 
 	reinit_completion(&vfe_hw->hw_complete);
 
-	CAM_DBG(CAM_ISP, "calling RESET on vfe %d", soc_info->index);
+	CAM_DBG(CAM_VFE, "calling RESET on vfe %d", soc_info->index);
 	core_info->vfe_top->hw_ops.reset(core_info->vfe_top->top_priv,
 		reset_core_args, arg_size);
-	CAM_DBG(CAM_ISP, "waiting for vfe reset complete");
+	CAM_DBG(CAM_VFE, "waiting for vfe reset complete");
 	/* Wait for Completion or Timeout of 500ms */
 	rc = wait_for_completion_timeout(&vfe_hw->hw_complete, 500);
 	if (!rc)
-		CAM_ERR(CAM_ISP, "Error! Reset Timeout");
+		CAM_ERR(CAM_VFE, "Error! Reset Timeout");
 
-	CAM_DBG(CAM_ISP, "reset complete done (%d)", rc);
+	CAM_DBG(CAM_VFE, "reset complete done (%d)", rc);
 
 	rc = cam_irq_controller_unsubscribe_irq(
 		core_info->vfe_irq_controller, core_info->irq_handle);
 	if (rc)
-		CAM_ERR(CAM_ISP, "Error! Unsubscribe failed");
+		CAM_ERR(CAM_VFE, "Error! Unsubscribe failed");
 
-	CAM_DBG(CAM_ISP, "Exit");
+	CAM_DBG(CAM_VFE, "Exit");
 	return rc;
 }
 
@@ -455,14 +455,14 @@ static int cam_vfe_irq_top_half(uint32_t    evt_id,
 
 	handler_priv = th_payload->handler_priv;
 
-	CAM_DBG(CAM_ISP, "IRQ status_0 = %x", th_payload->evt_status_arr[0]);
-	CAM_DBG(CAM_ISP, "IRQ status_1 = %x", th_payload->evt_status_arr[1]);
+	CAM_DBG(CAM_VFE, "IRQ status_0 = %x", th_payload->evt_status_arr[0]);
+	CAM_DBG(CAM_VFE, "IRQ status_1 = %x", th_payload->evt_status_arr[1]);
 
 	rc  = cam_vfe_get_evt_payload(handler_priv->core_info, &evt_payload);
 	if (rc) {
-		CAM_ERR_RATE_LIMIT(CAM_ISP,
+		CAM_ERR_RATE_LIMIT(CAM_VFE,
 			"No tasklet_cmd is free in queue");
-		CAM_ERR_RATE_LIMIT(CAM_ISP, "IRQ status0=0x%x status1=0x%x",
+		CAM_ERR_RATE_LIMIT(CAM_VFE, "IRQ status0=0x%x status1=0x%x",
 			th_payload->evt_status_arr[0],
 			th_payload->evt_status_arr[1]);
 		return rc;
@@ -482,11 +482,11 @@ static int cam_vfe_irq_top_half(uint32_t    evt_id,
 		evt_payload->irq_reg_val[i] = cam_io_r(handler_priv->mem_base +
 			irq_reg_offset[i]);
 	}
-	CAM_DBG(CAM_ISP, "Violation status = %x", evt_payload->irq_reg_val[2]);
+	CAM_DBG(CAM_VFE, "Violation status = %x", evt_payload->irq_reg_val[2]);
 
 	th_payload->evt_payload_priv = evt_payload;
 
-	CAM_DBG(CAM_ISP, "Exit");
+	CAM_DBG(CAM_VFE, "Exit");
 	return rc;
 }
 
@@ -500,13 +500,13 @@ int cam_vfe_reserve(void *hw_priv, void *reserve_args, uint32_t arg_size)
 
 	if (!hw_priv || !reserve_args || (arg_size !=
 		sizeof(struct cam_vfe_acquire_args))) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 	core_info = (struct cam_vfe_hw_core_info *)vfe_hw->core_info;
 	acquire = (struct cam_vfe_acquire_args   *)reserve_args;
 
-	CAM_DBG(CAM_ISP, "acq res type: %d", acquire->rsrc_type);
+	CAM_DBG(CAM_VFE, "acq res type: %d", acquire->rsrc_type);
 	mutex_lock(&vfe_hw->hw_mutex);
 	if (acquire->rsrc_type == CAM_ISP_RESOURCE_VFE_IN) {
 		rc = core_info->vfe_top->hw_ops.reserve(
@@ -523,7 +523,7 @@ int cam_vfe_reserve(void *hw_priv, void *reserve_args, uint32_t arg_size)
 				core_info->vfe_rd_bus->bus_priv, acquire,
 				sizeof(*acquire));
 	} else {
-		CAM_ERR(CAM_ISP, "Invalid res type:%d", acquire->rsrc_type);
+		CAM_ERR(CAM_VFE, "Invalid res type:%d", acquire->rsrc_type);
 	}
 
 	mutex_unlock(&vfe_hw->hw_mutex);
@@ -541,7 +541,7 @@ int cam_vfe_release(void *hw_priv, void *release_args, uint32_t arg_size)
 
 	if (!hw_priv || !release_args ||
 		(arg_size != sizeof(struct cam_isp_resource_node))) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -563,7 +563,7 @@ int cam_vfe_release(void *hw_priv, void *release_args, uint32_t arg_size)
 				core_info->vfe_rd_bus->bus_priv, isp_res,
 				sizeof(*isp_res));
 	} else {
-		CAM_ERR(CAM_ISP, "Invalid res type:%d", isp_res->res_type);
+		CAM_ERR(CAM_VFE, "Invalid res type:%d", isp_res->res_type);
 	}
 
 	mutex_unlock(&vfe_hw->hw_mutex);
@@ -583,7 +583,7 @@ int cam_vfe_start(void *hw_priv, void *start_args, uint32_t arg_size)
 
 	if (!hw_priv || !start_args ||
 		(arg_size != sizeof(struct cam_isp_resource_node))) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -650,10 +650,10 @@ int cam_vfe_start(void *hw_priv, void *start_args, uint32_t arg_size)
 				core_info->vfe_top->top_priv, isp_res,
 				sizeof(struct cam_isp_resource_node));
 			if (rc)
-				CAM_ERR(CAM_ISP, "Start failed. type:%d",
+				CAM_ERR(CAM_VFE, "Start failed. type:%d",
 					isp_res->res_type);
 		} else {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Error! subscribe irq controller failed");
 		}
 	} else if (isp_res->res_type == CAM_ISP_RESOURCE_VFE_OUT) {
@@ -663,7 +663,7 @@ int cam_vfe_start(void *hw_priv, void *start_args, uint32_t arg_size)
 			rc = core_info->vfe_rd_bus->hw_ops.start(isp_res,
 				NULL, 0);
 	} else {
-		CAM_ERR(CAM_ISP, "Invalid res type:%d", isp_res->res_type);
+		CAM_ERR(CAM_VFE, "Invalid res type:%d", isp_res->res_type);
 		rc = -EFAULT;
 	}
 
@@ -679,7 +679,7 @@ int cam_vfe_start(void *hw_priv, void *start_args, uint32_t arg_size)
 				core_info->tasklet_info,
 				&tasklet_bh_api);
 		if (core_info->irq_err_handle < 1) {
-			CAM_ERR(CAM_ISP, "Error handle subscribe failure");
+			CAM_ERR(CAM_VFE, "Error handle subscribe failure");
 			rc = -ENOMEM;
 			core_info->irq_err_handle = 0;
 		}
@@ -699,7 +699,7 @@ int cam_vfe_stop(void *hw_priv, void *stop_args, uint32_t arg_size)
 
 	if (!hw_priv || !stop_args ||
 		(arg_size != sizeof(struct cam_isp_resource_node))) {
-		CAM_ERR(CAM_ISP, "Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -722,7 +722,7 @@ int cam_vfe_stop(void *hw_priv, void *stop_args, uint32_t arg_size)
 			rc = core_info->vfe_rd_bus->hw_ops.stop(isp_res,
 				NULL, 0);
 	} else {
-		CAM_ERR(CAM_ISP, "Invalid res type:%d", isp_res->res_type);
+		CAM_ERR(CAM_VFE, "Invalid res type:%d", isp_res->res_type);
 	}
 
 	if (core_info->irq_err_handle) {
@@ -757,7 +757,7 @@ int cam_vfe_process_cmd(void *hw_priv, uint32_t cmd_type,
 	int rc = 0;
 
 	if (!hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid arguments");
+		CAM_ERR(CAM_VFE, "Invalid arguments");
 		return -EINVAL;
 	}
 
@@ -810,7 +810,7 @@ int cam_vfe_process_cmd(void *hw_priv, uint32_t cmd_type,
 		}
 		break;
 	default:
-		CAM_ERR(CAM_ISP, "Invalid cmd type:%d", cmd_type);
+		CAM_ERR(CAM_VFE, "Invalid cmd type:%d", cmd_type);
 		rc = -EINVAL;
 		break;
 	}
@@ -846,14 +846,14 @@ int cam_vfe_core_init(struct cam_vfe_hw_core_info *core_info,
 				     vfe_hw_info->irq_reg_info,
 				     &core_info->vfe_irq_controller);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "IRQ controller init failed");
+		CAM_ERR(CAM_VFE, "IRQ controller init failed");
 		return rc;
 	}
 
 	rc = cam_vfe_top_init(vfe_hw_info->top_version, soc_info, hw_intf,
 			      vfe_hw_info->top_hw_info, &core_info->vfe_top);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "VFE top init failed");
+		CAM_ERR(CAM_VFE, "VFE top init failed");
 		goto deinit_controller;
 	}
 
@@ -862,7 +862,7 @@ int cam_vfe_core_init(struct cam_vfe_hw_core_info *core_info,
 			      core_info->vfe_irq_controller,
 			      &core_info->vfe_bus);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "VFE bus init failed");
+		CAM_ERR(CAM_VFE, "VFE bus init failed");
 		goto deinit_top;
 	}
 
@@ -901,15 +901,15 @@ int cam_vfe_core_deinit(struct cam_vfe_hw_core_info *core_info,
 
 	rc = cam_vfe_bus_deinit(vfe_hw_info->bus_version, &core_info->vfe_bus);
 	if (rc)
-		CAM_ERR(CAM_ISP, "VFE bus deinit failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "VFE bus deinit failed rc=%d", rc);
 
 	rc = cam_vfe_top_deinit(vfe_hw_info->top_version, &core_info->vfe_top);
 	if (rc)
-		CAM_ERR(CAM_ISP, "VFE top deinit failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "VFE top deinit failed rc=%d", rc);
 
 	rc = cam_irq_controller_deinit(&core_info->vfe_irq_controller);
 	if (rc)
-		CAM_ERR(CAM_ISP, "IRQ controller deinit failed rc=%d", rc);
+		CAM_ERR(CAM_VFE, "IRQ controller deinit failed rc=%d", rc);
 
 	spin_unlock_irqrestore(&core_info->spin_lock, flags);
 

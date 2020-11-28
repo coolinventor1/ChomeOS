@@ -11,8 +11,6 @@
  * GNU General Public License for more details.
  */
 
-#define pr_fmt(fmt) "CAM-REQ-MGR_UTIL %s:%d " fmt, __func__, __LINE__
-
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/slab.h>

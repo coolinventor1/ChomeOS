@@ -24,7 +24,7 @@ int32_t camera_io_dev_poll(struct camera_io_master *io_master_info,
 	int16_t mask = data_mask & 0xFF;
 #endif
 	if (!io_master_info) {
-		CAM_ERR(CAM_SENSOR, "Invalid Args");
+		CAM_ERR(CAM_SIO, "Invalid Args");
 		return -EINVAL;
 	}
 #if defined(CONFIG_QTI_PHY_IO)
@@ -36,7 +36,7 @@ int32_t camera_io_dev_poll(struct camera_io_master *io_master_info,
 			addr, data, data_mask, addr_type, data_type,
 			delay_ms);
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Comm. Master:%d",
+		CAM_ERR(CAM_SIO, "Invalid Comm. Master:%d",
 			io_master_info->master_type);
 		return -EINVAL;
 	}
@@ -50,7 +50,7 @@ int32_t camera_io_dev_read(struct camera_io_master *io_master_info,
 	enum camera_sensor_i2c_type data_type)
 {
 	if (!io_master_info) {
-		CAM_ERR(CAM_SENSOR, "Invalid Args");
+		CAM_ERR(CAM_SIO, "Invalid Args");
 		return -EINVAL;
 	}
 #if defined(CONFIG_QTI_PHY_IO)
@@ -64,7 +64,7 @@ int32_t camera_io_dev_read(struct camera_io_master *io_master_info,
 		return cam_spi_read(io_master_info,
 			addr, data, addr_type, data_type);
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Comm. Master:%d",
+		CAM_ERR(CAM_SIO, "Invalid Comm. Master:%d",
 			io_master_info->master_type);
 		return -EINVAL;
 	}
@@ -88,7 +88,7 @@ int32_t camera_io_dev_read_seq(struct camera_io_master *io_master_info,
 		return cam_spi_read_seq(io_master_info,
 			addr, data, addr_type, num_bytes);
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Comm. Master:%d",
+		CAM_ERR(CAM_SIO, "Invalid Comm. Master:%d",
 			io_master_info->master_type);
 		return -EINVAL;
 	}
@@ -100,14 +100,14 @@ int32_t camera_io_dev_write(struct camera_io_master *io_master_info,
 	struct cam_sensor_i2c_reg_setting *write_setting)
 {
 	if (!write_setting || !io_master_info) {
-		CAM_ERR(CAM_SENSOR,
+		CAM_ERR(CAM_SIO,
 			"Input parameters not valid ws: %pK ioinfo: %pK",
 			write_setting, io_master_info);
 		return -EINVAL;
 	}
 
 	if (!write_setting->reg_setting) {
-		CAM_ERR(CAM_SENSOR, "Invalid Register Settings");
+		CAM_ERR(CAM_SIO, "Invalid Register Settings");
 		return -EINVAL;
 	}
 #if defined(CONFIG_QTI_PHY_IO)
@@ -121,7 +121,7 @@ int32_t camera_io_dev_write(struct camera_io_master *io_master_info,
 		return cam_spi_write_table(io_master_info,
 			write_setting);
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Comm. Master:%d",
+		CAM_ERR(CAM_SIO, "Invalid Comm. Master:%d",
 			io_master_info->master_type);
 		return -EINVAL;
 	}
@@ -134,14 +134,14 @@ int32_t camera_io_dev_write_continuous(struct camera_io_master *io_master_info,
 	uint8_t cam_sensor_i2c_write_flag)
 {
 	if (!write_setting || !io_master_info) {
-		CAM_ERR(CAM_SENSOR,
+		CAM_ERR(CAM_SIO,
 			"Input parameters not valid ws: %pK ioinfo: %pK",
 			write_setting, io_master_info);
 		return -EINVAL;
 	}
 
 	if (!write_setting->reg_setting) {
-		CAM_ERR(CAM_SENSOR, "Invalid Register Settings");
+		CAM_ERR(CAM_SIO, "Invalid Register Settings");
 		return -EINVAL;
 	}
 #if defined(CONFIG_QTI_PHY_IO)
@@ -155,7 +155,7 @@ int32_t camera_io_dev_write_continuous(struct camera_io_master *io_master_info,
 		return cam_spi_write_table(io_master_info,
 			write_setting);
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Comm. Master:%d",
+		CAM_ERR(CAM_SIO, "Invalid Comm. Master:%d",
 			io_master_info->master_type);
 		return -EINVAL;
 	}
@@ -166,7 +166,7 @@ int32_t camera_io_dev_write_continuous(struct camera_io_master *io_master_info,
 int32_t camera_io_init(struct camera_io_master *io_master_info)
 {
 	if (!io_master_info) {
-		CAM_ERR(CAM_SENSOR, "Invalid Args");
+		CAM_ERR(CAM_SIO, "Invalid Args");
 		return -EINVAL;
 	}
 
@@ -186,7 +186,7 @@ int32_t camera_io_init(struct camera_io_master *io_master_info)
 int32_t camera_io_release(struct camera_io_master *io_master_info)
 {
 	if (!io_master_info) {
-		CAM_ERR(CAM_SENSOR, "Invalid Args");
+		CAM_ERR(CAM_SIO, "Invalid Args");
 		return -EINVAL;
 	}
 

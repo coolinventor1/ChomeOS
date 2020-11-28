@@ -35,7 +35,7 @@ int cam_csid_ppi_probe(struct platform_device *pdev)
 	uint32_t                       ppi_dev_idx;
 	int                            rc = 0;
 
-	CAM_DBG(CAM_ISP, "PPI probe called");
+	CAM_DBG(CAM_PPI, "PPI probe called");
 
 	ppi_hw_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!ppi_hw_intf) {
@@ -62,7 +62,7 @@ int cam_csid_ppi_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_ISP, "No matching table for the CSID PPI HW!");
+		CAM_ERR(CAM_PPI, "No matching table for the CSID PPI HW!");
 		rc = -EINVAL;
 		goto free_dev;
 	}
@@ -85,12 +85,12 @@ int cam_csid_ppi_probe(struct platform_device *pdev)
 
 	rc = cam_csid_ppi_hw_probe_init(ppi_hw_intf, ppi_dev_idx);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "PPI: Probe init failed!");
+		CAM_ERR(CAM_PPI, "PPI: Probe init failed!");
 		goto free_dev;
 	}
 
 	platform_set_drvdata(pdev, ppi_dev);
-	CAM_DBG(CAM_ISP, "PPI:%d probe successful",
+	CAM_DBG(CAM_PPI, "PPI:%d probe successful",
 		ppi_hw_intf->hw_idx);
 
 	if (ppi_hw_intf->hw_idx < CAM_CSID_PPI_HW_MAX)
@@ -119,7 +119,7 @@ int cam_csid_ppi_remove(struct platform_device *pdev)
 	ppi_hw_intf = ppi_dev->hw_intf;
 	ppi_hw_info = ppi_dev->hw_info;
 
-	CAM_DBG(CAM_ISP, "PPI:%d remove", ppi_dev->hw_intf->hw_idx);
+	CAM_DBG(CAM_PPI, "PPI:%d remove", ppi_dev->hw_intf->hw_idx);
 
 	cam_csid_ppi_hw_deinit(ppi_dev);
 

@@ -41,25 +41,25 @@ static int cam_vfe_rdi_get_reg_update(
 	struct cam_vfe_mux_rdi_data      *rsrc_data = NULL;
 
 	if (arg_size != sizeof(struct cam_isp_hw_get_cmd_update)) {
-		CAM_ERR(CAM_ISP, "Error - Invalid cmd size");
+		CAM_ERR(CAM_VFE, "Error - Invalid cmd size");
 		return -EINVAL;
 	}
 
 	if (!cdm_args || !cdm_args->res) {
-		CAM_ERR(CAM_ISP, "Error - Invalid args");
+		CAM_ERR(CAM_VFE, "Error - Invalid args");
 		return -EINVAL;
 	}
 
 	cdm_util_ops = (struct cam_cdm_utils_ops *)cdm_args->res->cdm_ops;
 	if (!cdm_util_ops) {
-		CAM_ERR(CAM_ISP, "Error - Invalid CDM ops");
+		CAM_ERR(CAM_VFE, "Error - Invalid CDM ops");
 		return -EINVAL;
 	}
 
 	size = cdm_util_ops->cdm_required_size_reg_random(1);
 	/* since cdm returns dwords, we need to convert it into bytes */
 	if ((size * 4) > cdm_args->cmd.size) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"Error - buf size:%d is not sufficient, expected: %d",
 			cdm_args->cmd.size, size * 4);
 		return -EINVAL;
@@ -69,14 +69,14 @@ static int cam_vfe_rdi_get_reg_update(
 		(cdm_args->rup_data->res_bitmap &
 			(1 << CAM_IFE_REG_UPD_CMD_PIX_BIT))) {
 		cdm_args->cmd.used_bytes = 0;
-		CAM_DBG(CAM_ISP, "Avoiding reg_upd for fe for rdi");
+		CAM_DBG(CAM_VFE, "Avoiding reg_upd for fe for rdi");
 		return 0;
 	}
 
 	rsrc_data = rdi_res->res_priv;
 	reg_val_pair[0] = rsrc_data->rdi_reg->reg_update_cmd;
 	reg_val_pair[1] = rsrc_data->reg_data->reg_update_cmd_data;
-	CAM_DBG(CAM_ISP, "RDI%d reg_update_cmd %x",
+	CAM_DBG(CAM_VFE, "RDI%d reg_update_cmd %x",
 		rdi_res->res_id - CAM_ISP_HW_VFE_IN_RDI0, reg_val_pair[1]);
 
 	cdm_util_ops->cdm_write_regrandom(cdm_args->cmd.cmd_buf_addr,
@@ -100,7 +100,7 @@ static void cam_vfe_rdi_get_irq(struct cam_isp_resource_node  *rdi_res,
 		(rsrc_data->reg_data->reg_update_irq_mask |
 			rsrc_data->reg_data->sof_irq_mask);
 
-	CAM_DBG(CAM_ISP, "RDI%d irq_mask 0x%x",
+	CAM_DBG(CAM_VFE, "RDI%d irq_mask 0x%x",
 		rdi_res->res_id - CAM_ISP_HW_VFE_IN_RDI0,
 		*(uint32_t *)irq_reg->data);
 }
@@ -128,12 +128,12 @@ static int cam_vfe_rdi_resource_start(
 	int                            rc = 0;
 
 	if (!rdi_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
 	if (rdi_res->res_state != CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_ERR(CAM_ISP, "Error! Invalid rdi res res_state:%d",
+		CAM_ERR(CAM_VFE, "Error! Invalid rdi res res_state:%d",
 			rdi_res->res_state);
 		return -EINVAL;
 	}
@@ -145,7 +145,7 @@ static int cam_vfe_rdi_resource_start(
 	cam_io_w_mb(rsrc_data->reg_data->reg_update_cmd_data,
 		rsrc_data->mem_base + rsrc_data->rdi_reg->reg_update_cmd);
 
-	CAM_DBG(CAM_ISP, "Start RDI %d",
+	CAM_DBG(CAM_VFE, "Start RDI %d",
 		rdi_res->res_id - CAM_ISP_HW_VFE_IN_RDI0);
 
 	return rc;
@@ -159,7 +159,7 @@ static int cam_vfe_rdi_resource_stop(
 	int rc = 0;
 
 	if (!rdi_res) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -182,7 +182,7 @@ static int cam_vfe_rdi_process_cmd(struct cam_isp_resource_node *rsrc_node,
 	int rc = -EINVAL;
 
 	if (!rsrc_node || !cmd_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -196,7 +196,7 @@ static int cam_vfe_rdi_process_cmd(struct cam_isp_resource_node *rsrc_node,
 			arg_size);
 		break;
 	default:
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 			"unsupported RDI process command:%d", cmd_type);
 		break;
 	}
@@ -220,7 +220,7 @@ static int cam_vfe_rdi_handle_irq_bottom_half(void *handler_priv,
 	uint32_t                             irq_status0;
 
 	if (!handler_priv || !evt_payload_priv) {
-		CAM_ERR(CAM_ISP, "Invalid params");
+		CAM_ERR(CAM_VFE, "Invalid params");
 		return ret;
 	}
 
@@ -229,19 +229,19 @@ static int cam_vfe_rdi_handle_irq_bottom_half(void *handler_priv,
 	payload = evt_payload_priv;
 	irq_status0 = payload->irq_reg_val[CAM_IFE_IRQ_CAMIF_REG_STATUS0];
 
-	CAM_DBG(CAM_ISP, "event ID:%d", payload->evt_id);
-	CAM_DBG(CAM_ISP, "irq_status_0 = %x", irq_status0);
+	CAM_DBG(CAM_VFE, "event ID:%d", payload->evt_id);
+	CAM_DBG(CAM_VFE, "irq_status_0 = %x", irq_status0);
 
 	switch (payload->evt_id) {
 	case CAM_ISP_HW_EVENT_SOF:
 		if (irq_status0 & rdi_priv->reg_data->sof_irq_mask) {
-			CAM_DBG(CAM_ISP, "Received SOF");
+			CAM_DBG(CAM_VFE, "Received SOF");
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
 	case CAM_ISP_HW_EVENT_REG_UPDATE:
 		if (irq_status0 & rdi_priv->reg_data->reg_update_irq_mask) {
-			CAM_DBG(CAM_ISP, "Received REG UPDATE");
+			CAM_DBG(CAM_VFE, "Received REG UPDATE");
 			ret = CAM_VFE_IRQ_STATUS_SUCCESS;
 		}
 		break;
@@ -249,7 +249,7 @@ static int cam_vfe_rdi_handle_irq_bottom_half(void *handler_priv,
 		break;
 	}
 
-	CAM_DBG(CAM_ISP, "returing status = %d", ret);
+	CAM_DBG(CAM_VFE, "returing status = %d", ret);
 	return ret;
 }
 
@@ -265,7 +265,7 @@ int cam_vfe_rdi_ver2_init(
 	rdi_priv = kzalloc(sizeof(struct cam_vfe_mux_rdi_data),
 			GFP_KERNEL);
 	if (!rdi_priv) {
-		CAM_DBG(CAM_ISP, "Error! Failed to alloc for rdi_priv");
+		CAM_DBG(CAM_VFE, "Error! Failed to alloc for rdi_priv");
 		return -ENOMEM;
 	}
 
@@ -290,12 +290,12 @@ int cam_vfe_rdi_ver2_init(
 		if (rdi_info->reg_data[3]) {
 			rdi_priv->reg_data = rdi_info->reg_data[3];
 		} else {
-			CAM_ERR(CAM_ISP, "Error! RDI3 is not supported");
+			CAM_ERR(CAM_VFE, "Error! RDI3 is not supported");
 			goto err_init;
 		}
 		break;
 	default:
-		CAM_DBG(CAM_ISP, "invalid Resource id:%d", rdi_node->res_id);
+		CAM_DBG(CAM_VFE, "invalid Resource id:%d", rdi_node->res_id);
 		goto err_init;
 	}
 
@@ -325,7 +325,7 @@ int cam_vfe_rdi_ver2_deinit(
 	rdi_node->res_priv = NULL;
 
 	if (!rdi_priv) {
-		CAM_ERR(CAM_ISP, "Error! rdi_priv NULL");
+		CAM_ERR(CAM_VFE, "Error! rdi_priv NULL");
 		return -ENODEV;
 	}
 	kfree(rdi_priv);

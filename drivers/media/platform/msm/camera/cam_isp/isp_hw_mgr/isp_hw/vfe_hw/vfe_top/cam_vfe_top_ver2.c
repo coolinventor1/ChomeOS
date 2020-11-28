@@ -57,13 +57,13 @@ static int cam_vfe_top_mux_get_base(struct cam_vfe_top_ver2_priv *top_priv,
 	struct cam_cdm_utils_ops         *cdm_util_ops = NULL;
 
 	if (arg_size != sizeof(struct cam_isp_hw_get_cmd_update)) {
-		CAM_ERR(CAM_ISP, "Error! Invalid cmd size");
+		CAM_ERR(CAM_VFE, "Error! Invalid cmd size");
 		return -EINVAL;
 	}
 
 	if (!cdm_args || !cdm_args->res || !top_priv ||
 		!top_priv->common_data.soc_info) {
-		CAM_ERR(CAM_ISP, "Error! Invalid args");
+		CAM_ERR(CAM_VFE, "Error! Invalid args");
 		return -EINVAL;
 	}
 
@@ -71,21 +71,21 @@ static int cam_vfe_top_mux_get_base(struct cam_vfe_top_ver2_priv *top_priv,
 		(struct cam_cdm_utils_ops *)cdm_args->res->cdm_ops;
 
 	if (!cdm_util_ops) {
-		CAM_ERR(CAM_ISP, "Invalid CDM ops");
+		CAM_ERR(CAM_VFE, "Invalid CDM ops");
 		return -EINVAL;
 	}
 
 	size = cdm_util_ops->cdm_required_size_changebase();
 	/* since cdm returns dwords, we need to convert it into bytes */
 	if ((size * 4) > cdm_args->cmd.size) {
-		CAM_ERR(CAM_ISP, "buf size:%d is not sufficient, expected: %d",
+		CAM_ERR(CAM_VFE, "buf size:%d is not sufficient, expected: %d",
 			cdm_args->cmd.size, size);
 		return -EINVAL;
 	}
 
 	mem_base = CAM_SOC_GET_REG_MAP_CAM_BASE(
 		top_priv->common_data.soc_info, VFE_CORE_BASE_IDX);
-	CAM_DBG(CAM_ISP, "core %d mem_base 0x%x",
+	CAM_DBG(CAM_VFE, "core %d mem_base 0x%x",
 		top_priv->common_data.soc_info->index, mem_base);
 
 	cdm_util_ops->cdm_write_changebase(
@@ -111,7 +111,7 @@ static int cam_vfe_top_set_hw_clk_rate(
 	if (max_clk_rate == top_priv->hw_clk_rate)
 		return 0;
 
-	CAM_DBG(CAM_ISP, "VFE: Clock name=%s idx=%d clk=%llu",
+	CAM_DBG(CAM_VFE, "VFE: Clock name=%s idx=%d clk=%llu",
 		soc_info->clk_name[soc_info->src_clk_idx],
 		soc_info->src_clk_idx, max_clk_rate);
 
@@ -120,7 +120,7 @@ static int cam_vfe_top_set_hw_clk_rate(
 	if (!rc)
 		top_priv->hw_clk_rate = max_clk_rate;
 	else
-		CAM_ERR(CAM_ISP, "Set Clock rate failed, rc=%d", rc);
+		CAM_ERR(CAM_VFE, "Set Clock rate failed, rc=%d", rc);
 
 	return rc;
 }
@@ -142,7 +142,7 @@ static int cam_vfe_top_set_axi_bw_vote(
 	struct cam_axi_vote *applied_axi_vote = NULL;
 
 	if (!soc_private) {
-		CAM_ERR(CAM_ISP, "Error soc_private NULL");
+		CAM_ERR(CAM_VFE, "Error soc_private NULL");
 		return -EINVAL;
 	}
 
@@ -175,7 +175,7 @@ static int cam_vfe_top_set_axi_bw_vote(
 		}
 		applied_axi_vote = &top_priv->applied_axi_vote;
 
-		CAM_DBG(CAM_ISP,
+		CAM_DBG(CAM_VFE,
 			"Updating BW (ib, ib, ab) from (%llu %llu %llu) to (%llu %llu %llu)",
 			applied_axi_vote->uncompressed_bw,
 			applied_axi_vote->compressed_bw,
@@ -198,7 +198,7 @@ static int cam_vfe_top_set_axi_bw_vote(
 			sum.compressed_bw) &&
 			(applied_axi_vote->compressed_bw_ab ==
 			sum.compressed_bw_ab)) {
-			CAM_DBG(CAM_ISP, "BW config unchanged %llu %llu %llu",
+			CAM_DBG(CAM_VFE, "BW config unchanged %llu %llu %llu",
 				applied_axi_vote->uncompressed_bw,
 				applied_axi_vote->compressed_bw,
 				applied_axi_vote->compressed_bw_ab);
@@ -250,7 +250,7 @@ static int cam_vfe_top_set_axi_bw_vote(
 			applied_axi_vote->compressed_bw_ab))
 			apply_bw_update = true;
 
-		CAM_DBG(CAM_ISP, "apply_bw_update=%d", apply_bw_update);
+		CAM_DBG(CAM_VFE, "apply_bw_update=%d", apply_bw_update);
 
 		if (apply_bw_update == true) {
 			rc = cam_cpas_update_axi_vote(
@@ -264,7 +264,7 @@ static int cam_vfe_top_set_axi_bw_vote(
 				applied_axi_vote->compressed_bw_ab =
 					to_be_applied_axi_vote.compressed_bw_ab;
 			} else {
-				CAM_ERR(CAM_ISP, "BW request failed, rc=%d",
+				CAM_ERR(CAM_VFE, "BW request failed, rc=%d",
 					rc);
 			}
 		}
@@ -315,7 +315,7 @@ static int cam_vfe_top_clock_update(
 	res = clk_update->node_res;
 
 	if (!res || !res->hw_intf->hw_priv) {
-		CAM_ERR(CAM_ISP, "Invalid input res %pK", res);
+		CAM_ERR(CAM_VFE, "Invalid input res %pK", res);
 		return -EINVAL;
 	}
 
@@ -323,7 +323,7 @@ static int cam_vfe_top_clock_update(
 
 	if (res->res_type != CAM_ISP_RESOURCE_VFE_IN ||
 		res->res_id >= CAM_ISP_HW_VFE_IN_MAX) {
-		CAM_ERR(CAM_ISP, "VFE:%d Invalid res_type:%d res id%d",
+		CAM_ERR(CAM_VFE, "VFE:%d Invalid res_type:%d res id%d",
 			res->hw_intf->hw_idx, res->res_type,
 			res->res_id);
 		return -EINVAL;
@@ -337,7 +337,7 @@ static int cam_vfe_top_clock_update(
 	}
 
 	if (hw_info->hw_state != CAM_HW_STATE_POWER_UP) {
-		CAM_DBG(CAM_ISP,
+		CAM_DBG(CAM_VFE,
 			"VFE:%d Not ready to set clocks yet :%d",
 			res->hw_intf->hw_idx,
 			hw_info->hw_state);
@@ -367,7 +367,7 @@ static int cam_vfe_top_bw_update(
 
 	if (res->res_type != CAM_ISP_RESOURCE_VFE_IN ||
 		res->res_id >= CAM_ISP_HW_VFE_IN_MAX) {
-		CAM_ERR(CAM_ISP, "VFE:%d Invalid res_type:%d res id%d",
+		CAM_ERR(CAM_VFE, "VFE:%d Invalid res_type:%d res id%d",
 			res->hw_intf->hw_idx, res->res_type,
 			res->res_id);
 		return -EINVAL;
@@ -388,7 +388,7 @@ static int cam_vfe_top_bw_update(
 	}
 
 	if (hw_info->hw_state != CAM_HW_STATE_POWER_UP) {
-		CAM_ERR_RATE_LIMIT(CAM_ISP,
+		CAM_ERR_RATE_LIMIT(CAM_VFE,
 			"VFE:%d Not ready to set BW yet :%d",
 			res->hw_intf->hw_idx,
 			hw_info->hw_state);
@@ -418,7 +418,7 @@ static int cam_vfe_top_bw_control(
 
 	if (res->res_type != CAM_ISP_RESOURCE_VFE_IN ||
 		res->res_id >= CAM_ISP_HW_VFE_IN_MAX) {
-		CAM_ERR(CAM_ISP, "VFE:%d Invalid res_type:%d res id%d",
+		CAM_ERR(CAM_VFE, "VFE:%d Invalid res_type:%d res id%d",
 			res->hw_intf->hw_idx, res->res_type,
 			res->res_id);
 		return -EINVAL;
@@ -432,7 +432,7 @@ static int cam_vfe_top_bw_control(
 	}
 
 	if (hw_info->hw_state != CAM_HW_STATE_POWER_UP) {
-		CAM_ERR_RATE_LIMIT(CAM_ISP,
+		CAM_ERR_RATE_LIMIT(CAM_VFE,
 			"VFE:%d Not ready to set BW yet :%d",
 			res->hw_intf->hw_idx,
 			hw_info->hw_state);
@@ -502,7 +502,7 @@ static int cam_vfe_hw_dump(
 	uint8_t *dst;
 
 	if (!dump_args->cpu_addr || !dump_args->buf_len) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_VFE,
 		    "lnvalid addr len %zu", dump_args->buf_len);
 		return -EINVAL;
 	}
@@ -525,7 +525,7 @@ static int cam_vfe_hw_dump(
 	if ((dump_args->buf_len - dump_args->offset) <
 		(lut_dump_size + reg_dump_size +
 		sizeof(struct cam_isp_hw_dump_header))) {
-		CAM_ERR(CAM_ISP, "Dump buffer exhaust");
+		CAM_ERR(CAM_VFE, "Dump buffer exhaust");
 		return 0;
 	}
 	dst = (char *)dump_args->cpu_addr + dump_args->offset;
@@ -589,7 +589,7 @@ static int cam_vfe_hw_dump(
 		dump_args->offset +=  hdr->size +
 			sizeof(struct cam_isp_hw_dump_header);
 	}
-	CAM_DBG(CAM_ISP, "offset %d", dump_args->offset);
+	CAM_DBG(CAM_VFE, "offset %d", dump_args->offset);
 	return 0;
 }
 
@@ -619,7 +619,7 @@ int cam_vfe_top_reset(void *device_priv,
 	uint32_t reset_reg_val;
 
 	if (!top_priv || !reset_reg_args) {
-		CAM_ERR(CAM_ISP, "Invalid arguments");
+		CAM_ERR(CAM_VFE, "Invalid arguments");
 		return -EINVAL;
 	}
 
@@ -632,7 +632,7 @@ int cam_vfe_top_reset(void *device_priv,
 		break;
 	}
 
-	CAM_DBG(CAM_ISP, "reset reg value: %x", reset_reg_val);
+	CAM_DBG(CAM_VFE, "reset reg value: %x", reset_reg_val);
 	soc_info = top_priv->common_data.soc_info;
 	reg_common = top_priv->common_data.common_reg;
 
@@ -645,7 +645,7 @@ int cam_vfe_top_reset(void *device_priv,
 		CAM_SOC_GET_REG_MAP_START(soc_info, VFE_CORE_BASE_IDX) +
 		reg_common->global_reset_cmd);
 
-	CAM_DBG(CAM_ISP, "Reset HW exit");
+	CAM_DBG(CAM_VFE, "Reset HW exit");
 	return 0;
 }
 
@@ -659,7 +659,7 @@ int cam_vfe_top_reserve(void *device_priv,
 	int rc = -EINVAL;
 
 	if (!device_priv || !reserve_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -721,16 +721,16 @@ int cam_vfe_top_release(void *device_priv,
 	struct cam_isp_resource_node            *mux_res;
 
 	if (!device_priv || !release_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
 	top_priv = (struct cam_vfe_top_ver2_priv   *)device_priv;
 	mux_res = (struct cam_isp_resource_node *)release_args;
 
-	CAM_DBG(CAM_ISP, "Resource in state %d", mux_res->res_state);
+	CAM_DBG(CAM_VFE, "Resource in state %d", mux_res->res_state);
 	if (mux_res->res_state < CAM_ISP_RESOURCE_STATE_RESERVED) {
-		CAM_ERR(CAM_ISP, "Error! Resource in Invalid res_state :%d",
+		CAM_ERR(CAM_VFE, "Error! Resource in Invalid res_state :%d",
 			mux_res->res_state);
 		return -EINVAL;
 	}
@@ -748,7 +748,7 @@ int cam_vfe_top_start(void *device_priv,
 	int rc = 0;
 
 	if (!device_priv || !start_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -759,14 +759,14 @@ int cam_vfe_top_start(void *device_priv,
 	if (hw_info->hw_state == CAM_HW_STATE_POWER_UP) {
 		rc = cam_vfe_top_set_hw_clk_rate(top_priv);
 		if (rc) {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"set_hw_clk_rate failed, rc=%d", rc);
 			return rc;
 		}
 
 		rc = cam_vfe_top_set_axi_bw_vote(top_priv, true);
 		if (rc) {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"set_axi_bw_vote failed, rc=%d", rc);
 			return rc;
 		}
@@ -774,12 +774,12 @@ int cam_vfe_top_start(void *device_priv,
 		if (mux_res->start) {
 			rc = mux_res->start(mux_res);
 		} else {
-			CAM_ERR(CAM_ISP,
+			CAM_ERR(CAM_VFE,
 				"Invalid res id:%d", mux_res->res_id);
 			rc = -EINVAL;
 		}
 	} else {
-		CAM_ERR(CAM_ISP, "VFE HW not powered up");
+		CAM_ERR(CAM_VFE, "VFE HW not powered up");
 		rc = -EPERM;
 	}
 
@@ -795,7 +795,7 @@ int cam_vfe_top_stop(void *device_priv,
 	int i, rc = 0;
 
 	if (!device_priv || !stop_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid input arguments");
 		return -EINVAL;
 	}
 
@@ -810,7 +810,7 @@ int cam_vfe_top_stop(void *device_priv,
 		(mux_res->res_id <= CAM_ISP_HW_VFE_IN_RDI3))) {
 		rc = mux_res->stop(mux_res);
 	} else {
-		CAM_ERR(CAM_ISP, "Invalid res id:%d", mux_res->res_id);
+		CAM_ERR(CAM_VFE, "Invalid res id:%d", mux_res->res_id);
 		return -EINVAL;
 	}
 
@@ -850,7 +850,7 @@ int cam_vfe_top_process_cmd(void *device_priv, uint32_t cmd_type,
 	struct cam_vfe_top_ver2_priv            *top_priv;
 
 	if (!device_priv || !cmd_args) {
-		CAM_ERR(CAM_ISP, "Error! Invalid arguments");
+		CAM_ERR(CAM_VFE, "Error! Invalid arguments");
 		return -EINVAL;
 	}
 	top_priv = (struct cam_vfe_top_ver2_priv *)device_priv;
@@ -896,7 +896,7 @@ int cam_vfe_top_process_cmd(void *device_priv, uint32_t cmd_type,
 		break;
 	default:
 		rc = -EINVAL;
-		CAM_ERR(CAM_ISP, "Error! Invalid cmd:%d", cmd_type);
+		CAM_ERR(CAM_VFE, "Error! Invalid cmd:%d", cmd_type);
 		break;
 	}
 
@@ -917,7 +917,7 @@ int cam_vfe_top_ver2_init(
 
 	vfe_top = kzalloc(sizeof(struct cam_vfe_top), GFP_KERNEL);
 	if (!vfe_top) {
-		CAM_DBG(CAM_ISP, "Error! Failed to alloc for vfe_top");
+		CAM_DBG(CAM_VFE, "Error! Failed to alloc for vfe_top");
 		rc = -ENOMEM;
 		goto end;
 	}
@@ -925,14 +925,14 @@ int cam_vfe_top_ver2_init(
 	top_priv = kzalloc(sizeof(struct cam_vfe_top_ver2_priv),
 		GFP_KERNEL);
 	if (!top_priv) {
-		CAM_DBG(CAM_ISP, "Error! Failed to alloc for vfe_top_priv");
+		CAM_DBG(CAM_VFE, "Error! Failed to alloc for vfe_top_priv");
 		rc = -ENOMEM;
 		goto free_vfe_top;
 	}
 
 	soc_private = soc_info->soc_private;
 	if (!soc_private) {
-		CAM_ERR(CAM_ISP, "Error! soc_private NULL");
+		CAM_ERR(CAM_VFE, "Error! soc_private NULL");
 		rc = -ENODEV;
 		goto free_vfe_top_priv;
 	}
@@ -1048,21 +1048,21 @@ deinit_resources:
 	for (--i; i >= 0; i--) {
 		if (ver2_hw_info->mux_type[i] == CAM_VFE_CAMIF_VER_2_0) {
 			if (cam_vfe_camif_ver2_deinit(&top_priv->mux_rsrc[i]))
-				CAM_ERR(CAM_ISP, "Camif Deinit failed");
+				CAM_ERR(CAM_VFE, "Camif Deinit failed");
 		} else if (ver2_hw_info->mux_type[i] ==
 			CAM_VFE_CAMIF_LITE_VER_2_0) {
 			if (cam_vfe_camif_lite_ver2_deinit(
 				&top_priv->mux_rsrc[i]))
-				CAM_ERR(CAM_ISP, "Camif lite deinit failed");
+				CAM_ERR(CAM_VFE, "Camif lite deinit failed");
 		} else if (ver2_hw_info->mux_type[i] ==
 			CAM_ISP_HW_VFE_IN_RDI0) {
 			if (cam_vfe_rdi_ver2_init(hw_intf, soc_info,
 				&ver2_hw_info->rdi_hw_info,
 				&top_priv->mux_rsrc[i]))
-				CAM_ERR(CAM_ISP, "RDI deinit failed");
+				CAM_ERR(CAM_VFE, "RDI deinit failed");
 		} else {
 			if (cam_vfe_rdi_ver2_deinit(&top_priv->mux_rsrc[i]))
-				CAM_ERR(CAM_ISP, "RDI Deinit failed");
+				CAM_ERR(CAM_VFE, "RDI Deinit failed");
 		}
 		top_priv->mux_rsrc[i].res_state =
 			CAM_ISP_RESOURCE_STATE_UNAVAILABLE;
@@ -1082,19 +1082,19 @@ int cam_vfe_top_ver2_deinit(struct cam_vfe_top  **vfe_top_ptr)
 	struct cam_vfe_top                     *vfe_top;
 
 	if (!vfe_top_ptr) {
-		CAM_ERR(CAM_ISP, "Error! Invalid input");
+		CAM_ERR(CAM_VFE, "Error! Invalid input");
 		return -EINVAL;
 	}
 
 	vfe_top = *vfe_top_ptr;
 	if (!vfe_top) {
-		CAM_ERR(CAM_ISP, "Error! vfe_top NULL");
+		CAM_ERR(CAM_VFE, "Error! vfe_top NULL");
 		return -ENODEV;
 	}
 
 	top_priv = vfe_top->top_priv;
 	if (!top_priv) {
-		CAM_ERR(CAM_ISP, "Error! vfe_top_priv NULL");
+		CAM_ERR(CAM_VFE, "Error! vfe_top_priv NULL");
 		rc = -ENODEV;
 		goto free_vfe_top;
 	}
@@ -1106,25 +1106,25 @@ int cam_vfe_top_ver2_deinit(struct cam_vfe_top  **vfe_top_ptr)
 			CAM_VFE_CAMIF_VER_2_0) {
 			rc = cam_vfe_camif_ver2_deinit(&top_priv->mux_rsrc[i]);
 			if (rc)
-				CAM_ERR(CAM_ISP, "Camif deinit failed rc=%d",
+				CAM_ERR(CAM_VFE, "Camif deinit failed rc=%d",
 					rc);
 		} else if (top_priv->mux_rsrc[i].res_type ==
 			CAM_VFE_CAMIF_LITE_VER_2_0) {
 			rc = cam_vfe_camif_lite_ver2_deinit(
 				&top_priv->mux_rsrc[i]);
 			if (rc)
-				CAM_ERR(CAM_ISP,
+				CAM_ERR(CAM_VFE,
 					"Camif lite deinit failed rc=%d", rc);
 		} else if (top_priv->mux_rsrc[i].res_type ==
 			CAM_VFE_RDI_VER_1_0) {
 			rc = cam_vfe_rdi_ver2_deinit(&top_priv->mux_rsrc[i]);
 			if (rc)
-				CAM_ERR(CAM_ISP, "RDI deinit failed rc=%d", rc);
+				CAM_ERR(CAM_VFE, "RDI deinit failed rc=%d", rc);
 		} else if (top_priv->mux_rsrc[i].res_type ==
 			CAM_VFE_IN_RD_VER_1_0) {
 			rc = cam_vfe_fe_ver1_deinit(&top_priv->mux_rsrc[i]);
 			if (rc)
-				CAM_ERR(CAM_ISP, "Camif deinit failed rc=%d",
+				CAM_ERR(CAM_VFE, "Camif deinit failed rc=%d",
 					rc);
 		}
 	}

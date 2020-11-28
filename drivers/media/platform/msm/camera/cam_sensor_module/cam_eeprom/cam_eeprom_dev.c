@@ -151,7 +151,7 @@ static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 
 	rc = cam_register_subdev(&(e_ctrl->v4l2_dev_str));
 	if (rc)
-		CAM_ERR(CAM_SENSOR, "Fail with cam_register_subdev");
+		CAM_ERR(CAM_EEPROM, "Fail with cam_register_subdev");
 
 	return rc;
 }

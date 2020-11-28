@@ -99,7 +99,7 @@ static int __cam_jpeg_ctx_dump_dev_in_acquired(struct cam_context *ctx,
 
 	rc = cam_context_dump_dev_to_hw(ctx, cmd);
 	if (rc)
-		CAM_ERR(CAM_ICP, "Failed to dump device, rc=%d", rc);
+		CAM_ERR(CAM_JPEG, "Failed to dump device, rc=%d", rc);
 
 	return rc;
 }
@@ -111,7 +111,7 @@ static int __cam_jpeg_ctx_flush_dev_in_acquired(struct cam_context *ctx,
 
 	rc = cam_context_flush_dev_to_hw(ctx, cmd);
 	if (rc)
-		CAM_ERR(CAM_ICP, "Failed to flush device");
+		CAM_ERR(CAM_JPEG, "Failed to flush device");
 
 	return rc;
 }

@@ -1152,7 +1152,7 @@ int cam_lrme_hw_reset(void *hw_priv, void *reset_core_args, uint32_t arg_size)
 	rc = cam_lrme_hw_util_reset(lrme_hw, lrme_reset_args->reset_type);
 	if (rc) {
 		mutex_unlock(&lrme_hw->hw_mutex);
-		CAM_ERR(CAM_FD, "Failed to reset");
+		CAM_ERR(CAM_LRME, "Failed to reset");
 		return rc;
 	}
 

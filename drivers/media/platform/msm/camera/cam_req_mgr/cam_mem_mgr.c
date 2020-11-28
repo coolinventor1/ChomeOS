@@ -61,7 +61,7 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	for (i = 0; i < PAGE_ALIGN(dmabuf->size) / PAGE_SIZE; i++) {
 		addr = dma_buf_kmap(dmabuf, i);
 		if (IS_ERR_OR_NULL(addr)) {
-			CAM_ERR(CAM_MEM, "kernel map fail");
+			CAM_ERR(CAM_CMM, "kernel map fail");
 			for (j = 0; j < i; j++)
 				dma_buf_kunmap(dmabuf,
 					j,
@@ -82,7 +82,7 @@ static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 	int i, page_num;
 
 	if (!dmabuf || !vaddr) {
-		CAM_ERR(CAM_MEM, "Invalid input args %pK %llX", dmabuf, vaddr);
+		CAM_ERR(CAM_CMM, "Invalid input args %pK %llX", dmabuf, vaddr);
 		return -EINVAL;
 	}
 
@@ -105,7 +105,7 @@ static int32_t cam_mem_get_slot(struct cam_mem_table *table)
 	mutex_lock(&table->m_lock);
 	idx = find_first_zero_bit(table->bitmap, table->bits);
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		CAM_ERR(CAM_MEM, "Cannot get zero bit, idx:%d", idx);
+		CAM_ERR(CAM_CMM, "Cannot get zero bit, idx:%d", idx);
 		idx = -ENOMEM;
 		goto err_tbl_unlock;
 	}
@@ -158,13 +158,13 @@ int cam_mem_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
 		iova_ptr,
 		len_ptr);
 	if (rc) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"fail to map buf_hdl:0x%x, mmu_hdl: 0x%x for fd:%d",
 			buf_handle, mmu_handle, tbl.bufq[idx].fd);
 		goto handle_mismatch;
 	}
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"handle:0x%x fd:%d iova_ptr:%pK len_ptr:%llu",
 		mmu_handle, tbl.bufq[idx].fd, iova_ptr, *len_ptr);
 handle_mismatch:
@@ -187,20 +187,20 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 
 	mutex_lock(&tbl.bufq[idx].q_lock);
 	if (!tbl.bufq[idx].active) {
-		CAM_ERR(CAM_MEM, "idx: %d not active", idx);
+		CAM_ERR(CAM_CMM, "idx: %d not active", idx);
 		rc = -EPERM;
 		goto end;
 	}
 
 	if (buf_handle != tbl.bufq[idx].buf_handle) {
-		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d",
+		CAM_ERR(CAM_CMM, "idx: %d Invalid buf handle %d",
 				idx, buf_handle);
 		rc = -EINVAL;
 		goto end;
 	}
 
 	if (!(tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
-		CAM_ERR(CAM_MEM, "idx: %d Invalid flag 0x%x",
+		CAM_ERR(CAM_CMM, "idx: %d Invalid flag 0x%x",
 					idx, tbl.bufq[idx].flags);
 		rc = -EINVAL;
 		goto end;
@@ -229,13 +229,13 @@ int cam_mem_put_cpu_buf(int32_t buf_handle)
 
 	mutex_lock(&tbl.bufq[idx].q_lock);
 	if (!tbl.bufq[idx].active) {
-		CAM_ERR(CAM_MEM, "idx: %d not active", idx);
+		CAM_ERR(CAM_CMM, "idx: %d not active", idx);
 		rc = -EPERM;
 		goto end;
 	}
 
 	if (buf_handle != tbl.bufq[idx].buf_handle) {
-		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d",
+		CAM_ERR(CAM_CMM, "idx: %d Invalid buf handle %d",
 				idx, buf_handle);
 		rc = -EINVAL;
 		goto end;
@@ -274,7 +274,7 @@ int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd)
 
 	rc = dma_buf_get_flags(tbl.bufq[idx].dma_buf, &dmabuf_flag);
 	if (rc) {
-		CAM_ERR(CAM_MEM, "cache get flags failed %d", rc);
+		CAM_ERR(CAM_CMM, "cache get flags failed %d", rc);
 		goto end;
 	}
 
@@ -290,13 +290,13 @@ int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd)
 			cache_dir = DMA_BIDIRECTIONAL;
 			break;
 		default:
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"invalid cache ops :%d", cmd->mem_cache_ops);
 			rc = -EINVAL;
 			goto end;
 		}
 	} else {
-		CAM_DBG(CAM_MEM, "BUF is not cached");
+		CAM_DBG(CAM_CMM, "BUF is not cached");
 		goto end;
 	}
 
@@ -316,7 +316,7 @@ static int cam_mem_util_get_dma_buf_fd(size_t len,
 	int rc = 0;
 
 	if (!buf || !fd) {
-		CAM_ERR(CAM_MEM, "Invalid params, buf=%pK, fd=%pK", buf, fd);
+		CAM_ERR(CAM_CMM, "Invalid params, buf=%pK, fd=%pK", buf, fd);
 		return -EINVAL;
 	}
 
@@ -326,7 +326,7 @@ static int cam_mem_util_get_dma_buf_fd(size_t len,
 
 	*fd = dma_buf_fd(*buf, O_CLOEXEC);
 	if (*fd < 0) {
-		CAM_ERR(CAM_MEM, "get fd fail, *fd=%d", *fd);
+		CAM_ERR(CAM_CMM, "get fd fail, *fd=%d", *fd);
 		rc = -EINVAL;
 		goto get_fd_fail;
 	}
@@ -338,7 +338,7 @@ static int cam_mem_util_get_dma_buf_fd(size_t len,
 	 */
 	dmabuf = dma_buf_get(*fd);
 	if (IS_ERR_OR_NULL(dmabuf)) {
-		CAM_ERR(CAM_MEM, "dma_buf_get failed, *fd=%d", *fd);
+		CAM_ERR(CAM_CMM, "dma_buf_get failed, *fd=%d", *fd);
 		rc = -EINVAL;
 	}
 
@@ -352,13 +352,13 @@ get_fd_fail:
 static int cam_mem_util_check_alloc_flags(struct cam_mem_mgr_alloc_cmd *cmd)
 {
 	if (cmd->num_hdl > CAM_MEM_MMU_MAX_HANDLE) {
-		CAM_ERR(CAM_MEM, "Num of mmu hdl exceeded maximum(%d)",
+		CAM_ERR(CAM_CMM, "Num of mmu hdl exceeded maximum(%d)",
 			CAM_MEM_MMU_MAX_HANDLE);
 		return -EINVAL;
 	}
 
 	if (cmd->flags & CAM_MEM_FLAG_PROTECTED_MODE) {
-		CAM_ERR(CAM_MEM, "Mapping in secure mode not allowed");
+		CAM_ERR(CAM_CMM, "Mapping in secure mode not allowed");
 		return -EINVAL;
 	}
 
@@ -368,25 +368,25 @@ static int cam_mem_util_check_alloc_flags(struct cam_mem_mgr_alloc_cmd *cmd)
 static int cam_mem_util_check_map_flags(struct cam_mem_mgr_map_cmd *cmd)
 {
 	if (!cmd->flags) {
-		CAM_ERR(CAM_MEM, "Invalid flags");
+		CAM_ERR(CAM_CMM, "Invalid flags");
 		return -EINVAL;
 	}
 
 	if (cmd->num_hdl > CAM_MEM_MMU_MAX_HANDLE) {
-		CAM_ERR(CAM_MEM, "Num of mmu hdl %d exceeded maximum(%d)",
+		CAM_ERR(CAM_CMM, "Num of mmu hdl %d exceeded maximum(%d)",
 			cmd->num_hdl, CAM_MEM_MMU_MAX_HANDLE);
 		return -EINVAL;
 	}
 
 	if (cmd->flags & CAM_MEM_FLAG_PROTECTED_MODE) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"Mapping in secure mode not allowed, flags=0x%x",
 			cmd->flags);
 		return -EINVAL;
 	}
 
 	if (cmd->flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"Shared memory buffers are not allowed to be mapped");
 		return -EINVAL;
 	}
@@ -407,11 +407,11 @@ static int cam_mem_util_map_hw_va(uint32_t flags,
 	int dir = cam_mem_util_get_dma_dir(flags);
 
 	if (dir < 0) {
-		CAM_ERR(CAM_MEM, "fail to map DMA direction, dir=%d", dir);
+		CAM_ERR(CAM_CMM, "fail to map DMA direction, dir=%d", dir);
 		return dir;
 	}
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"map_hw_va : fd = %d,  flags = 0x%x, dir=%d, num_hdls=%d",
 		fd, flags, dir, num_hdls);
 
@@ -424,7 +424,7 @@ static int cam_mem_util_map_hw_va(uint32_t flags,
 			region);
 
 		if (rc < 0) {
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"Failed to map to smmu, i=%d, fd=%d, dir=%d, mmu_hdl=%d, region=%d, rc=%d",
 				i, fd, dir, mmu_hdls[i], region, rc);
 			goto multi_map_fail;
@@ -453,14 +453,14 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	size_t klen;
 
 	if (!cmd) {
-		CAM_ERR(CAM_MEM, " Invalid argument");
+		CAM_ERR(CAM_CMM, " Invalid argument");
 		return -EINVAL;
 	}
 	len = cmd->len;
 
 	rc = cam_mem_util_check_alloc_flags(cmd);
 	if (rc) {
-		CAM_ERR(CAM_MEM, "Invalid flags: flags = 0x%X, rc=%d",
+		CAM_ERR(CAM_CMM, "Invalid flags: flags = 0x%X, rc=%d",
 			cmd->flags, rc);
 		return rc;
 	}
@@ -468,7 +468,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	rc = cam_mem_util_get_dma_buf_fd(cmd->len, cmd->align, cmd->flags,
 					 &dmabuf, &fd);
 	if (rc) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"Alloc failed, len=%llu, align=%llu, flags=0x%x, num_hdl=%d",
 			cmd->len, cmd->align, cmd->flags, cmd->num_hdl);
 		return rc;
@@ -476,7 +476,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 
 	idx = cam_mem_get_slot(&tbl);
 	if (idx < 0) {
-		CAM_ERR(CAM_MEM, "Failed in getting mem slot, idx=%d", idx);
+		CAM_ERR(CAM_CMM, "Failed in getting mem slot, idx=%d", idx);
 		rc = -ENOMEM;
 		goto slot_fail;
 	}
@@ -506,7 +506,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 			region);
 
 		if (rc) {
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"Failed in map_hw_va, flags=0x%x, fd=%d, region=%d, num_hdl=%d, rc=%d",
 				cmd->flags, fd, region, cmd->num_hdl, rc);
 			goto map_hw_fail;
@@ -522,7 +522,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	if (cmd->flags & CAM_MEM_FLAG_KMD_ACCESS) {
 		rc = cam_mem_util_map_cpu_va(dmabuf, &kvaddr, &klen);
 		if (rc) {
-			CAM_ERR(CAM_MEM, "dmabuf: %pK mapping failed: %d",
+			CAM_ERR(CAM_CMM, "dmabuf: %pK mapping failed: %d",
 				dmabuf, rc);
 			goto map_kernel_fail;
 		}
@@ -542,7 +542,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	cmd->out.fd = tbl.bufq[idx].fd;
 	cmd->out.vaddr = 0;
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"fd=%d, flags=0x%x, num_hdl=%d, idx=%d, buf handle=%x, len=%zu",
 		cmd->out.fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
 		tbl.bufq[idx].len);
@@ -567,25 +567,25 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd)
 	size_t len = 0;
 
 	if (!cmd || (cmd->fd < 0)) {
-		CAM_ERR(CAM_MEM, "Invalid argument");
+		CAM_ERR(CAM_CMM, "Invalid argument");
 		return -EINVAL;
 	}
 
 	if (cmd->num_hdl > CAM_MEM_MMU_MAX_HANDLE) {
-		CAM_ERR(CAM_MEM, "Num of mmu hdl %d exceeded maximum(%d)",
+		CAM_ERR(CAM_CMM, "Num of mmu hdl %d exceeded maximum(%d)",
 			cmd->num_hdl, CAM_MEM_MMU_MAX_HANDLE);
 		return -EINVAL;
 	}
 
 	rc = cam_mem_util_check_map_flags(cmd);
 	if (rc) {
-		CAM_ERR(CAM_MEM, "Invalid flags: flags = %X", cmd->flags);
+		CAM_ERR(CAM_CMM, "Invalid flags: flags = %X", cmd->flags);
 		return rc;
 	}
 
 	dmabuf = dma_buf_get(cmd->fd);
 	if (IS_ERR_OR_NULL((void *)(dmabuf))) {
-		CAM_ERR(CAM_MEM, "Failed to import dma_buf fd %d, rc %ld",
+		CAM_ERR(CAM_CMM, "Failed to import dma_buf fd %d, rc %ld",
 			cmd->fd, (IS_ERR(dmabuf) ? PTR_ERR(dmabuf) : 0));
 		return -EINVAL;
 	}
@@ -600,7 +600,7 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd)
 			&len,
 			CAM_SMMU_REGION_IO);
 		if (rc) {
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"Failed in map_hw_va, flags=0x%x, fd=%d, region=%d, num_hdl=%d, rc=%d",
 				cmd->flags, cmd->fd, CAM_SMMU_REGION_IO,
 				cmd->num_hdl, rc);
@@ -637,7 +637,7 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd)
 	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
 	cmd->out.vaddr = 0;
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"fd=%d, flags=0x%x, num_hdl=%d, idx=%d, buf handle=%x, len=%zu",
 		cmd->fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
 		tbl.bufq[idx].len);
@@ -661,7 +661,7 @@ static int cam_mem_util_unmap_hw_va(int32_t idx,
 	int rc = 0;
 
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		CAM_ERR(CAM_MEM, "Incorrect index");
+		CAM_ERR(CAM_CMM, "Incorrect index");
 		return -EINVAL;
 	}
 
@@ -670,7 +670,7 @@ static int cam_mem_util_unmap_hw_va(int32_t idx,
 	num_hdls = tbl.bufq[idx].num_hdl;
 	fd = tbl.bufq[idx].fd;
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"unmap_hw_va : idx=%d, fd=%x, flags=0x%x, num_hdls=%d, client=%d",
 		idx, fd, flags, num_hdls, client);
 
@@ -682,13 +682,13 @@ static int cam_mem_util_unmap_hw_va(int32_t idx,
 			rc = cam_smmu_unmap_kernel_iova(mmu_hdls[i],
 				tbl.bufq[idx].dma_buf, region);
 		} else {
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"invalid caller for unmapping : %d",
 				client);
 			rc = -EINVAL;
 		}
 		if (rc < 0) {
-			CAM_ERR(CAM_MEM,
+			CAM_ERR(CAM_CMM,
 				"Failed in unmap, i=%d, fd=%d, mmu_hdl=%d, region=%d, rc=%d",
 				i, fd, mmu_hdls[i], region, rc);
 			goto unmap_end;
@@ -698,7 +698,7 @@ static int cam_mem_util_unmap_hw_va(int32_t idx,
 	return rc;
 
 unmap_end:
-	CAM_ERR(CAM_MEM, "unmapping failed");
+	CAM_ERR(CAM_CMM, "unmapping failed");
 	return rc;
 }
 
@@ -709,16 +709,16 @@ static int cam_mem_util_unmap(int32_t idx,
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
 
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		CAM_ERR(CAM_MEM, "Incorrect index");
+		CAM_ERR(CAM_CMM, "Incorrect index");
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_MEM, "Flags = %X idx %d", tbl.bufq[idx].flags, idx);
+	CAM_DBG(CAM_CMM, "Flags = %X idx %d", tbl.bufq[idx].flags, idx);
 
 	mutex_lock(&tbl.m_lock);
 	if ((!tbl.bufq[idx].active) &&
 		(tbl.bufq[idx].vaddr) == 0) {
-		CAM_WARN(CAM_MEM, "Buffer at idx=%d is already unmapped,",
+		CAM_WARN(CAM_CMM, "Buffer at idx=%d is already unmapped,",
 			idx);
 		mutex_unlock(&tbl.m_lock);
 		return 0;
@@ -729,7 +729,7 @@ static int cam_mem_util_unmap(int32_t idx,
 			rc = cam_mem_util_unmap_cpu_va(tbl.bufq[idx].dma_buf,
 				tbl.bufq[idx].kmdvaddr);
 			if (rc)
-				CAM_ERR(CAM_MEM,
+				CAM_ERR(CAM_CMM,
 					"Failed, dmabuf=%pK, kmdvaddr=%lxK",
 					tbl.bufq[idx].dma_buf,
 					tbl.bufq[idx].kmdvaddr);
@@ -748,7 +748,7 @@ static int cam_mem_util_unmap(int32_t idx,
 		(tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) ||
 		(tbl.bufq[idx].flags & CAM_MEM_FLAG_PROTECTED_MODE)) {
 		if (cam_mem_util_unmap_hw_va(idx, region, client))
-			CAM_ERR(CAM_MEM, "Failed, dmabuf=%pK",
+			CAM_ERR(CAM_CMM, "Failed, dmabuf=%pK",
 				tbl.bufq[idx].dma_buf);
 		if (client == CAM_SMMU_MAPPING_KERNEL)
 			tbl.bufq[idx].dma_buf = NULL;
@@ -761,7 +761,7 @@ static int cam_mem_util_unmap(int32_t idx,
 	memset(tbl.bufq[idx].hdls, 0,
 		sizeof(int32_t) * CAM_MEM_MMU_MAX_HANDLE);
 
-	CAM_DBG(CAM_MEM,
+	CAM_DBG(CAM_CMM,
 		"buf at idx = %d freeing fd = %d, imported %d, dma_buf %pK",
 		idx, tbl.bufq[idx].fd,
 		tbl.bufq[idx].is_imported,
@@ -792,30 +792,30 @@ int cam_mem_mgr_release(struct cam_mem_mgr_release_cmd *cmd)
 	int rc;
 
 	if (!cmd) {
-		CAM_ERR(CAM_MEM, "Invalid argument");
+		CAM_ERR(CAM_CMM, "Invalid argument");
 		return -EINVAL;
 	}
 
 	idx = CAM_MEM_MGR_GET_HDL_IDX(cmd->buf_handle);
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		CAM_ERR(CAM_MEM, "Incorrect index %d extracted from mem handle",
+		CAM_ERR(CAM_CMM, "Incorrect index %d extracted from mem handle",
 			idx);
 		return -EINVAL;
 	}
 
 	if (!tbl.bufq[idx].active) {
-		CAM_ERR(CAM_MEM, "Released buffer state should be active");
+		CAM_ERR(CAM_CMM, "Released buffer state should be active");
 		return -EINVAL;
 	}
 
 	if (tbl.bufq[idx].buf_handle != cmd->buf_handle) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"Released buf handle %d not matching within table %d, idx=%d",
 			cmd->buf_handle, tbl.bufq[idx].buf_handle, idx);
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_MEM, "Releasing hdl = %x, idx = %d", cmd->buf_handle, idx);
+	CAM_DBG(CAM_CMM, "Releasing hdl = %x, idx = %d", cmd->buf_handle, idx);
 	rc = cam_mem_util_unmap(idx, CAM_SMMU_MAPPING_USER);
 
 	return rc;
@@ -838,23 +838,23 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
 
 	if (!inp || !out) {
-		CAM_ERR(CAM_MEM, "Invalid params");
+		CAM_ERR(CAM_CMM, "Invalid params");
 		return -EINVAL;
 	}
 
 	if (!(inp->flags & CAM_MEM_FLAG_HW_READ_WRITE ||
 		inp->flags & CAM_MEM_FLAG_HW_SHARED_ACCESS ||
 		inp->flags & CAM_MEM_FLAG_CACHE)) {
-		CAM_ERR(CAM_MEM, "Invalid flags for request mem");
+		CAM_ERR(CAM_CMM, "Invalid flags for request mem");
 		return -EINVAL;
 	}
 
 	buf = cbm_alloc_buffer(inp->size, inp->flags);
 	if (!buf) {
-		CAM_ERR(CAM_MEM, "Alloc failed for shared buffer");
+		CAM_ERR(CAM_CMM, "Alloc failed for shared buffer");
 		goto get_dma_buf_fail;
 	} else {
-		CAM_DBG(CAM_MEM, "Got dma_buf = %pK", buf);
+		CAM_DBG(CAM_CMM, "Got dma_buf = %pK", buf);
 	}
 
 	/*
@@ -864,12 +864,12 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	inp->flags |= CAM_MEM_FLAG_KMD_ACCESS;
 	rc = cam_mem_util_map_cpu_va(buf, &kvaddr, &request_len);
 	if (rc) {
-		CAM_ERR(CAM_MEM, "Failed to get kernel vaddr");
+		CAM_ERR(CAM_CMM, "Failed to get kernel vaddr");
 		goto map_fail;
 	}
 
 	if (!inp->smmu_hdl) {
-		CAM_ERR(CAM_MEM, "Invalid SMMU handle");
+		CAM_ERR(CAM_CMM, "Invalid SMMU handle");
 		rc = -EINVAL;
 		goto smmu_fail;
 	}
@@ -890,7 +890,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 		region);
 
 	if (rc < 0) {
-		CAM_ERR(CAM_MEM, "SMMU mapping failed");
+		CAM_ERR(CAM_CMM, "SMMU mapping failed");
 		goto smmu_fail;
 	}
 
@@ -899,7 +899,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 
 	idx = cam_mem_get_slot(&tbl);
 	if (idx < 0) {
-		CAM_ERR(CAM_MEM, "Get slot failed");
+		CAM_ERR(CAM_CMM, "Get slot failed");
 		rc = -ENOMEM;
 		goto slot_fail;
 	}
@@ -947,32 +947,32 @@ int cam_mem_mgr_release_mem(struct cam_mem_mgr_memory_desc *inp)
 	int rc;
 
 	if (!inp) {
-		CAM_ERR(CAM_MEM, "Invalid argument");
+		CAM_ERR(CAM_CMM, "Invalid argument");
 		return -EINVAL;
 	}
 
 	idx = CAM_MEM_MGR_GET_HDL_IDX(inp->mem_handle);
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		CAM_ERR(CAM_MEM, "Incorrect index extracted from mem handle");
+		CAM_ERR(CAM_CMM, "Incorrect index extracted from mem handle");
 		return -EINVAL;
 	}
 
 	if (!tbl.bufq[idx].active) {
 		if (tbl.bufq[idx].vaddr == 0) {
-			CAM_ERR(CAM_MEM, "buffer is released already");
+			CAM_ERR(CAM_CMM, "buffer is released already");
 			return 0;
 		}
-		CAM_ERR(CAM_MEM, "Released buffer state should be active");
+		CAM_ERR(CAM_CMM, "Released buffer state should be active");
 		return -EINVAL;
 	}
 
 	if (tbl.bufq[idx].buf_handle != inp->mem_handle) {
-		CAM_ERR(CAM_MEM,
+		CAM_ERR(CAM_CMM,
 			"Released buf handle not matching within table");
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_MEM, "Releasing hdl = %X", inp->mem_handle);
+	CAM_DBG(CAM_CMM, "Releasing hdl = %X", inp->mem_handle);
 	rc = cam_mem_util_unmap(idx, CAM_SMMU_MAPPING_KERNEL);
 
 	return rc;
@@ -988,7 +988,7 @@ static int cmm_slot_table_create(struct cam_mem_table *table)
 	table->bitmap = kzalloc(bitmap_size, GFP_KERNEL);
 	if (IS_ERR_OR_NULL(table->bitmap)) {
 		rc = PTR_ERR(table->bitmap);
-		CAM_ERR(CAM_MEM, "Cannot allocate bitmap, rc:%d", rc);
+		CAM_ERR(CAM_CMM, "Cannot allocate bitmap, rc:%d", rc);
 		return rc;
 	}
 
@@ -1028,7 +1028,7 @@ int cam_mem_mgr_init(struct platform_device *pdev)
 
 	rc = cam_buf_mgr_init(pdev);
 	if (rc) {
-		CAM_ERR(CAM_MEM, "Cannot initialize buffer manager, rc:%d", rc);
+		CAM_ERR(CAM_CMM, "Cannot initialize buffer manager, rc:%d", rc);
 		return rc;
 	}
 

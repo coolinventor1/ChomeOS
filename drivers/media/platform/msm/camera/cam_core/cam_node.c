@@ -669,10 +669,10 @@ static int cam_node_querycap(struct v4l2_subdev *sd, void *arg)
 {
 	struct v4l2_capability *cap = (struct v4l2_capability *)arg;
 
-	CAM_DBG(CAM_CCI, "Query device capabilities '%s'", sd->name);
+	CAM_DBG(CAM_CORE, "Query device capabilities '%s'", sd->name);
 
 	if (!cap) {
-		CAM_ERR(CAM_CCI, "Invalid argument(s)");
+		CAM_ERR(CAM_CORE, "Invalid argument(s)");
 		return -EINVAL;
 	}
 

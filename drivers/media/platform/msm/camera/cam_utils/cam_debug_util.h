@@ -14,41 +14,113 @@
 #ifndef _CAM_DEBUG_UTIL_H_
 #define _CAM_DEBUG_UTIL_H_
 
-#define CAM_CDM        (1 << 0)
-#define CAM_CORE       (1 << 1)
-#define CAM_CPAS       (1 << 2)
-#define CAM_ISP        (1 << 3)
-#define CAM_CRM        (1 << 4)
-#define CAM_SENSOR     (1 << 5)
-#define CAM_SMMU       (1 << 6)
-#define CAM_SYNC       (1 << 7)
-#define CAM_ICP        (1 << 8)
-#define CAM_JPEG       (1 << 9)
-#define CAM_FD         (1 << 10)
-#define CAM_LRME       (1 << 11)
-#define CAM_FLASH      (1 << 12)
-#define CAM_ACTUATOR   (1 << 13)
-#define CAM_CCI        (1 << 14)
-#define CAM_CSIPHY     (1 << 15)
-#define CAM_EEPROM     (1 << 16)
-#define CAM_UTIL       (1 << 17)
-#define CAM_HFI        (1 << 18)
-#define CAM_CTXT       (1 << 19)
-#define CAM_OIS        (1 << 20)
-#define CAM_RES        (1 << 21)
-#define CAM_MEM        (1 << 22)
+#define CAM_GROUPS_ID_BASE	(0)
+/* Camera(SW) Core Group, Debug mask (0x3F, 6 bits << 0) */
+#define CAM_SYNC_ID	(CAM_GROUPS_ID_BASE + 0)
+#define CAM_CORE_ID	(CAM_SYNC_ID + 1)
+#define CAM_CRM_ID	(CAM_SYNC_ID + 2)
+#define CAM_CMM_ID	(CAM_SYNC_ID + 3)
+#define CAM_SMMU_ID	(CAM_SYNC_ID + 4)
+#define CAM_UTIL_ID	(CAM_SYNC_ID + 5)
 
-/* CAM_IRQ_CTRL: For events in irq controller */
-#define CAM_IRQ_CTRL   (1 << 23)
+/* ISP Group, Debug mask (0xFC0, 6 bits << 6) */
+#define CAM_ISP_IF_ID	(CAM_UTIL_ID + 1)
+#define CAM_CSIPHY_ID	(CAM_ISP_IF_ID + 1)
+#define CAM_CSID_ID	(CAM_ISP_IF_ID + 2)
+#define CAM_PPI_ID	(CAM_ISP_IF_ID + 3)
+#define CAM_IFE_ID	(CAM_ISP_IF_ID + 4)
+#define CAM_VFE_ID	(CAM_ISP_IF_ID + 5)
 
-/* CAM_REQ: Tracks a request submitted to KMD */
-#define CAM_REQ        (1 << 24)
+/* ICP Group, Debug mask (0x1F000, 5 bits << 12) */
+#define CAM_ICP_ID	(CAM_VFE_ID + 1)
+#define CAM_A5_ID	(CAM_ICP_ID + 1)
+#define CAM_BPS_ID	(CAM_ICP_ID + 2)
+#define CAM_IPE_ID	(CAM_ICP_ID + 3)
+#define CAM_HFI_ID	(CAM_ICP_ID + 3)
 
-/* CAM_PERF: Used for performance (clock, BW etc) logs */
-#define CAM_PERF       (1 << 25)
+/* CPAS Group, Debug mask (0x60000, 2 bits << 17) */
+#define CAM_CPAS_ID	(CAM_HFI_ID + 1)
+#define CAM_CDM_ID	(CAM_CPAS_ID + 1)
 
-#define CAM_HYP        (1 << 26)
-#define CAM_IR_LED     (1 << 27)
+/* JPEG Group, Debug mask (0x1C0000, 3 bit << 18) */
+#define CAM_JPEG_IF_ID	(CAM_CDM_ID + 1)
+#define CAM_JDMA_ID	(CAM_JPEG_IF_ID + 2)
+#define CAM_JENC_ID	(CAM_JPEG_IF_ID + 3)
+
+/* LRME Group, Debug mask (0x100000, 1 bit << 21) */
+#define CAM_LRME_ID	(CAM_JENC_ID + 1)
+
+/* FD Group, Debug mask (0x200000, 1 bit << 22) */
+#define CAM_FD_ID	(CAM_LRME_ID + 1)
+
+/* Serial bus Group, Debug mask (0x7800000, 4 bits << 23) */
+#define CAM_SIO_ID	(CAM_FD_ID + 1)
+#define CAM_CCI_ID	(CAM_SIO_ID + 1)
+#define CAM_I2C_ID	(CAM_SIO_ID + 2)
+#define CAM_SPI_ID	(CAM_SIO_ID + 3)
+
+/* Sensor Group, Debug mask (0x3F8000000, 7 bits << 27) */
+#define CAM_RES_ID	(CAM_SPI_ID + 1)
+#define CAM_SENSOR_ID	(CAM_RES_ID + 1)
+#define CAM_EEPROM_ID	(CAM_RES_ID + 2)
+#define CAM_ACTUATOR_ID	(CAM_RES_ID + 3)
+#define CAM_FLASH_ID	(CAM_RES_ID + 4)
+#define CAM_IR_LED_ID	(CAM_RES_ID + 5)
+#define CAM_OIS_ID	(CAM_RES_ID + 6)
+
+/* Interrupt Group, Debug mask (0x400000000, 1 bits << 34 ) */
+#define CAM_IRQ_CTRL_ID	(CAM_OIS_ID + 1)
+
+/* Performance Group, Debug mask (0x800000000, 1 bit << 35) */
+#define CAM_PERF_ID	(CAM_IRQ_CTRL_ID + 1)
+
+/* Hypervisor Group, Debug mask (0x1000000000, 1 bit << 36) */
+#define CAM_HYP_ID	(CAM_PERF_ID + 1)
+
+/* Context Group, Debug mask (0x2000000000, 1 bit << 37) */
+#define CAM_CTXT_ID	(CAM_HYP_ID + 1)
+
+/* Debug ID masks */
+#define CAM_SYNC	BIT(CAM_SYNC_ID)
+#define CAM_CORE	BIT(CAM_CORE_ID)
+#define CAM_CRM		BIT(CAM_CRM_ID)
+#define CAM_CMM		BIT(CAM_CMM_ID)
+#define CAM_SMMU	BIT(CAM_SMMU_ID)
+#define CAM_UTIL	BIT(CAM_UTIL_ID)
+#define CAM_ISP		BIT(CAM_ISP_IF_ID)
+#define CAM_CSIPHY	BIT(CAM_CSIPHY_ID)
+#define CAM_CSID	BIT(CAM_CSID_ID)
+#define CAM_PPI		BIT(CAM_PPI_ID)
+#define CAM_IFE		BIT(CAM_IFE_ID)
+#define CAM_VFE		BIT(CAM_VFE_ID)
+#define CAM_ICP		BIT(CAM_ICP_ID)
+#define CAM_A5		BIT(CAM_A5_ID)
+#define CAM_BPS		BIT(CAM_BPS_ID)
+#define CAM_IPE		BIT(CAM_IPE_ID)
+#define CAM_HFI		BIT(CAM_HFI_ID)
+#define CAM_CPAS	BIT(CAM_CPAS_ID)
+#define CAM_CDM		BIT(CAM_CDM_ID)
+#define CAM_JPEG	BIT(CAM_JPEG_IF_ID)
+#define CAM_JDMA	BIT(CAM_JDMA_ID)
+#define CAM_JENC	BIT(CAM_JENC_ID)
+#define CAM_LRME	BIT(CAM_LRME_ID)
+#define CAM_FD		BIT(CAM_FD_ID)
+#define CAM_SIO		BIT(CAM_SIO_ID)
+#define CAM_CCI		BIT(CAM_CCI_ID)
+#define CAM_I2C		BIT(CAM_I2C_ID)
+#define CAM_SPI		BIT(CAM_SPI_ID)
+#define CAM_RES		BIT(CAM_RES_ID)
+#define CAM_SENSOR	BIT(CAM_SENSOR_ID)
+#define CAM_EEPROM	BIT(CAM_EEPROM_ID)
+#define CAM_ACTUATOR	BIT(CAM_ACTUATOR_ID)
+#define CAM_FLASH	BIT(CAM_FLASH_ID)
+#define CAM_IR_LED	BIT(CAM_IR_LED_ID)
+#define CAM_OIS		BIT(CAM_OIS_ID)
+#define CAM_IRQ_CTRL	BIT(CAM_IRQ_CTRL_ID)
+#define CAM_PERF	BIT(CAM_PERF_ID)
+#define CAM_HYP		BIT(CAM_HYP_ID)
+#define CAM_CTXT	BIT(CAM_CTXT_ID)
+
 #define STR_BUFFER_MAX_LENGTH  1024
 
 /*
@@ -64,8 +136,8 @@
  * @fmt       :  Formatted string which needs to be print in the log
  *
  */
-void cam_debug_log(unsigned int module_id, const char *func, const int line,
-	const char *fmt, ...);
+void cam_debug_log(u64 module_id, const char *func, const int line,
+		   const char *fmt, ...);
 
 /*
  * cam_get_module_name()
@@ -74,7 +146,7 @@ void cam_debug_log(unsigned int module_id, const char *func, const int line,
  *
  * @module_id :  Module ID which is using this function
  */
-const char *cam_get_module_name(unsigned int module_id);
+const char *cam_get_module_name(u64 module_id);
 
 /*
  * CAM_ERR

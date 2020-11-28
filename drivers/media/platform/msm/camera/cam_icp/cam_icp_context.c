@@ -158,7 +158,7 @@ static int __cam_icp_config_dev_in_ready(struct cam_context *ctx,
 
 	if ((len < sizeof(struct cam_packet)) ||
 		(cmd->offset >= (len - sizeof(struct cam_packet)))) {
-		CAM_ERR(CAM_CTXT, "Not enough buf");
+		CAM_ERR(CAM_ICP, "Not enough buf");
 		return -EINVAL;
 	}
 

@@ -41,7 +41,7 @@ static int32_t cam_qup_i2c_rxdata(
 	};
 	rc = i2c_transfer(dev_client->adapter, msgs, 2);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "failed 0x%x", saddr);
+		CAM_ERR(CAM_I2C, "failed 0x%x", saddr);
 	return rc;
 }
 
@@ -62,7 +62,7 @@ static int32_t cam_qup_i2c_txdata(
 	};
 	rc = i2c_transfer(dev_client->client->adapter, msg, 1);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "failed 0x%x", saddr);
+		CAM_ERR(CAM_I2C, "failed 0x%x", saddr);
 	return rc;
 }
 
@@ -78,7 +78,7 @@ int32_t cam_qup_i2c_read(struct i2c_client *client,
 		|| addr_type >= CAMERA_SENSOR_I2C_TYPE_MAX
 		|| data_type <= CAMERA_SENSOR_I2C_TYPE_INVALID
 		|| data_type >= CAMERA_SENSOR_I2C_TYPE_MAX) {
-		CAM_ERR(CAM_SENSOR, "Failed with addr/data_type verfication");
+		CAM_ERR(CAM_I2C, "Failed with addr/data_type verfication");
 		return rc;
 	}
 
@@ -105,7 +105,7 @@ int32_t cam_qup_i2c_read(struct i2c_client *client,
 
 	rc = cam_qup_i2c_rxdata(client, buf, addr_type, data_type);
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed rc: %d", rc);
+		CAM_ERR(CAM_I2C, "failed rc: %d", rc);
 		goto read_fail;
 	}
 
@@ -119,7 +119,7 @@ int32_t cam_qup_i2c_read(struct i2c_client *client,
 		*data = buf[0] << 24 | buf[1] << 16 |
 			buf[2] << 8 | buf[3];
 
-	CAM_DBG(CAM_SENSOR, "addr = 0x%x data: 0x%x", addr, *data);
+	CAM_DBG(CAM_I2C, "addr = 0x%x data: 0x%x", addr, *data);
 read_fail:
 	kfree(buf);
 	buf = NULL;
@@ -137,12 +137,12 @@ int32_t cam_qup_i2c_read_seq(struct i2c_client *client,
 
 	if (addr_type <= CAMERA_SENSOR_I2C_TYPE_INVALID
 		|| addr_type >= CAMERA_SENSOR_I2C_TYPE_MAX) {
-		CAM_ERR(CAM_SENSOR, "Failed with addr_type verification");
+		CAM_ERR(CAM_I2C, "Failed with addr_type verification");
 		return rc;
 	}
 
 	if ((num_byte == 0) || (num_byte > I2C_REG_DATA_MAX)) {
-		CAM_ERR(CAM_SENSOR, "num_byte:0x%x max supported:0x%x",
+		CAM_ERR(CAM_I2C, "num_byte:0x%x max supported:0x%x",
 			num_byte, I2C_REG_DATA_MAX);
 		return rc;
 	}
@@ -169,7 +169,7 @@ int32_t cam_qup_i2c_read_seq(struct i2c_client *client,
 
 	rc = cam_qup_i2c_rxdata(client, buf, addr_type, num_byte);
 	if (rc < 0) {
-		CAM_ERR(CAM_SENSOR, "failed rc: %d", rc);
+		CAM_ERR(CAM_I2C, "failed rc: %d", rc);
 		goto read_seq_fail;
 	}
 
@@ -212,7 +212,7 @@ int32_t cam_qup_i2c_poll(struct i2c_client *client,
 	int i = 0;
 
 	if ((delay_ms > MAX_POLL_DELAY_MS) || (delay_ms == 0)) {
-		CAM_ERR(CAM_SENSOR, "invalid delay = %d max_delay = %d",
+		CAM_ERR(CAM_I2C, "invalid delay = %d max_delay = %d",
 			delay_ms, MAX_POLL_DELAY_MS);
 		return -EINVAL;
 	}
@@ -233,9 +233,9 @@ int32_t cam_qup_i2c_poll(struct i2c_client *client,
 	}
 	/* If rc is MISMATCH then read is successful but poll is failure */
 	if (rc == I2C_COMPARE_MISMATCH)
-		CAM_ERR(CAM_SENSOR, "poll failed rc=%d(non-fatal)", rc);
+		CAM_ERR(CAM_I2C, "poll failed rc=%d(non-fatal)", rc);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "poll failed rc=%d", rc);
+		CAM_ERR(CAM_I2C, "poll failed rc=%d", rc);
 
 	return rc;
 }
@@ -251,21 +251,21 @@ static int32_t cam_qup_i2c_write(struct camera_io_master *client,
 
 	buf = kzalloc(I2C_REG_MAX_BUF_SIZE, GFP_KERNEL | GFP_DMA);
 	if (!buf) {
-		CAM_ERR(CAM_SENSOR, "Buffer memory allocation failed");
+		CAM_ERR(CAM_I2C, "Buffer memory allocation failed");
 		return -ENOMEM;
 	}
 
-	CAM_DBG(CAM_SENSOR, "reg addr = 0x%x data type: %d",
+	CAM_DBG(CAM_I2C, "reg addr = 0x%x data type: %d",
 			reg_setting->reg_addr, data_type);
 	if (addr_type == CAMERA_SENSOR_I2C_TYPE_BYTE) {
 		buf[0] = reg_setting->reg_addr;
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len, buf[len]);
 		len = 1;
 	} else if (addr_type == CAMERA_SENSOR_I2C_TYPE_WORD) {
 		buf[0] = reg_setting->reg_addr >> 8;
 		buf[1] = reg_setting->reg_addr;
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len, buf[len]);
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len+1, buf[len+1]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len+1, buf[len+1]);
 		len = 2;
 	} else if (addr_type == CAMERA_SENSOR_I2C_TYPE_3B) {
 		buf[0] = reg_setting->reg_addr >> 16;
@@ -279,49 +279,49 @@ static int32_t cam_qup_i2c_write(struct camera_io_master *client,
 		buf[3] = reg_setting->reg_addr;
 		len = 4;
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid I2C addr type");
+		CAM_ERR(CAM_I2C, "Invalid I2C addr type");
 		rc = -EINVAL;
 		goto deallocate_buffer;
 	}
 
-	CAM_DBG(CAM_SENSOR, "Data: 0x%x", reg_setting->reg_data);
+	CAM_DBG(CAM_I2C, "Data: 0x%x", reg_setting->reg_data);
 	if (data_type == CAMERA_SENSOR_I2C_TYPE_BYTE) {
 		buf[len] = reg_setting->reg_data;
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len, buf[len]);
 		len += 1;
 	} else if (data_type == CAMERA_SENSOR_I2C_TYPE_WORD) {
 		buf[len] = reg_setting->reg_data >> 8;
 		buf[len+1] = reg_setting->reg_data;
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len, buf[len]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+1, buf[len+1]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+1, buf[len+1]);
 		len += 2;
 	} else if (data_type == CAMERA_SENSOR_I2C_TYPE_3B) {
 		buf[len] = reg_setting->reg_data >> 16;
 		buf[len + 1] = reg_setting->reg_data >> 8;
 		buf[len + 2] = reg_setting->reg_data;
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len, buf[len]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+1, buf[len+1]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+2, buf[len+2]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+1, buf[len+1]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+2, buf[len+2]);
 		len += 3;
 	} else if (data_type == CAMERA_SENSOR_I2C_TYPE_DWORD) {
 		buf[len] = reg_setting->reg_data >> 24;
 		buf[len + 1] = reg_setting->reg_data >> 16;
 		buf[len + 2] = reg_setting->reg_data >> 8;
 		buf[len + 3] = reg_setting->reg_data;
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len, buf[len]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+1, buf[len+1]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+2, buf[len+2]);
-		CAM_DBG(CAM_SENSOR, "Byte %d: 0x%x", len+3, buf[len+3]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+1, buf[len+1]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+2, buf[len+2]);
+		CAM_DBG(CAM_I2C, "Byte %d: 0x%x", len+3, buf[len+3]);
 		len += 4;
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid Data Type");
+		CAM_ERR(CAM_I2C, "Invalid Data Type");
 		rc = -EINVAL;
 		goto deallocate_buffer;
 	}
 
 	rc = cam_qup_i2c_txdata(client, buf, len);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "failed rc: %d", rc);
+		CAM_ERR(CAM_I2C, "failed rc: %d", rc);
 
 deallocate_buffer:
 	kfree(buf);
@@ -347,7 +347,7 @@ int32_t cam_qup_i2c_write_table(struct camera_io_master *client,
 	reg_setting = write_setting->reg_setting;
 
 	for (i = 0; i < write_setting->size; i++) {
-		CAM_DBG(CAM_SENSOR, "addr 0x%x data 0x%x",
+		CAM_DBG(CAM_I2C, "addr 0x%x data 0x%x",
 			reg_setting->reg_addr, reg_setting->reg_data);
 
 		rc = cam_qup_i2c_write(client, reg_setting,
@@ -380,7 +380,7 @@ static int32_t cam_qup_i2c_write_seq(struct camera_io_master *client,
 		rc = cam_qup_i2c_write(client, reg_setting,
 			write_setting->addr_type, write_setting->data_type);
 		if (rc < 0) {
-			CAM_ERR(CAM_SENSOR,
+			CAM_ERR(CAM_I2C,
 				"Sequential i2c write failed: rc: %d", rc);
 			break;
 		}
@@ -412,7 +412,7 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 			GFP_KERNEL);
 
 	if (!buf) {
-		CAM_ERR(CAM_SENSOR, "BUF is NULL");
+		CAM_ERR(CAM_I2C, "BUF is NULL");
 		return -ENOMEM;
 	}
 
@@ -420,17 +420,17 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 	addr_type = write_setting->addr_type;
 	data_type = write_setting->data_type;
 
-	CAM_DBG(CAM_SENSOR, "reg addr = 0x%x data type: %d",
+	CAM_DBG(CAM_I2C, "reg addr = 0x%x data type: %d",
 			reg_setting->reg_addr, data_type);
 	if (addr_type == CAMERA_SENSOR_I2C_TYPE_BYTE) {
 		buf[0] = reg_setting->reg_addr;
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len, buf[len]);
 		len = 1;
 	} else if (addr_type == CAMERA_SENSOR_I2C_TYPE_WORD) {
 		buf[0] = reg_setting->reg_addr >> 8;
 		buf[1] = reg_setting->reg_addr;
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len, buf[len]);
-		CAM_DBG(CAM_SENSOR, "byte %d: 0x%x", len+1, buf[len+1]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len, buf[len]);
+		CAM_DBG(CAM_I2C, "byte %d: 0x%x", len+1, buf[len+1]);
 		len = 2;
 	} else if (addr_type == CAMERA_SENSOR_I2C_TYPE_3B) {
 		buf[0] = reg_setting->reg_addr >> 16;
@@ -444,7 +444,7 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 		buf[3] = reg_setting->reg_addr;
 		len = 4;
 	} else {
-		CAM_ERR(CAM_SENSOR, "Invalid I2C addr type");
+		CAM_ERR(CAM_I2C, "Invalid I2C addr type");
 		rc = -EINVAL;
 		goto free_res;
 	}
@@ -452,26 +452,26 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 	for (i = 0; i < write_setting->size; i++) {
 		if (data_type == CAMERA_SENSOR_I2C_TYPE_BYTE) {
 			buf[len] = reg_setting->reg_data;
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len, buf[len]);
 			len += 1;
 		} else if (data_type == CAMERA_SENSOR_I2C_TYPE_WORD) {
 			buf[len] = reg_setting->reg_data >> 8;
 			buf[len+1] = reg_setting->reg_data;
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len, buf[len]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+1, buf[len+1]);
 			len += 2;
 		} else if (data_type == CAMERA_SENSOR_I2C_TYPE_3B) {
 			buf[len] = reg_setting->reg_data >> 16;
 			buf[len + 1] = reg_setting->reg_data >> 8;
 			buf[len + 2] = reg_setting->reg_data;
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len, buf[len]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+1, buf[len+1]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+2, buf[len+2]);
 			len += 3;
 		} else if (data_type == CAMERA_SENSOR_I2C_TYPE_DWORD) {
@@ -479,17 +479,17 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 			buf[len + 1] = reg_setting->reg_data >> 16;
 			buf[len + 2] = reg_setting->reg_data >> 8;
 			buf[len + 3] = reg_setting->reg_data;
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len, buf[len]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+1, buf[len+1]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+2, buf[len+2]);
-			CAM_DBG(CAM_SENSOR,
+			CAM_DBG(CAM_I2C,
 				"Byte %d: 0x%x", len+3, buf[len+3]);
 			len += 4;
 		} else {
-			CAM_ERR(CAM_SENSOR, "Invalid Data Type");
+			CAM_ERR(CAM_I2C, "Invalid Data Type");
 			rc = -EINVAL;
 			goto free_res;
 		}
@@ -498,7 +498,7 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 
 	if (len > (write_setting->addr_type +
 		(write_setting->size * write_setting->data_type))) {
-		CAM_ERR(CAM_SENSOR, "Invalid Length: %u | Expected length: %u",
+		CAM_ERR(CAM_I2C, "Invalid Length: %u | Expected length: %u",
 			len, (write_setting->addr_type +
 			(write_setting->size * write_setting->data_type)));
 		rc = -EINVAL;
@@ -507,7 +507,7 @@ static int32_t cam_qup_i2c_write_burst(struct camera_io_master *client,
 
 	rc = cam_qup_i2c_txdata(client, buf, len);
 	if (rc < 0)
-		CAM_ERR(CAM_SENSOR, "failed rc: %d", rc);
+		CAM_ERR(CAM_I2C, "failed rc: %d", rc);
 
 free_res:
 	kfree(buf);

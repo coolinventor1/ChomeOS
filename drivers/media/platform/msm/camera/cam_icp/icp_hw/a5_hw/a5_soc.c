@@ -35,7 +35,7 @@ static int cam_a5_get_dt_properties(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "get a5 dt prop is failed");
+		CAM_ERR(CAM_A5, "get a5 dt prop is failed");
 		return rc;
 	}
 
@@ -44,13 +44,13 @@ static int cam_a5_get_dt_properties(struct cam_hw_soc_info *soc_info)
 
 	rc = of_property_read_string(of_node, "fw_name", &fw_name);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "fw_name read failed");
+		CAM_ERR(CAM_A5, "fw_name read failed");
 		goto end;
 	}
 
 	num_ubwc_cfg = of_property_count_u32_elems(of_node, "ubwc-cfg");
 	if ((num_ubwc_cfg < 0) || (num_ubwc_cfg > ICP_UBWC_MAX)) {
-		CAM_ERR(CAM_ICP, "wrong ubwc_cfg: %d", num_ubwc_cfg);
+		CAM_ERR(CAM_A5, "wrong ubwc_cfg: %d", num_ubwc_cfg);
 		rc = num_ubwc_cfg;
 		goto end;
 	}
@@ -59,7 +59,7 @@ static int cam_a5_get_dt_properties(struct cam_hw_soc_info *soc_info)
 		rc = of_property_read_u32_index(of_node, "ubwc-cfg",
 			i, &camp_a5_soc_info->ubwc_cfg[i]);
 		if (rc < 0) {
-			CAM_ERR(CAM_ICP, "unable to read ubwc cfg values");
+			CAM_ERR(CAM_A5, "unable to read ubwc cfg values");
 			break;
 		}
 	}
@@ -104,7 +104,7 @@ int cam_a5_enable_soc_resources(struct cam_hw_soc_info *soc_info)
 	rc = cam_soc_util_enable_platform_resource(soc_info, true,
 		CAM_SVS_VOTE, true);
 	if (rc)
-		CAM_ERR(CAM_ICP, "enable platform failed");
+		CAM_ERR(CAM_A5, "enable platform failed");
 
 	return rc;
 }
@@ -115,7 +115,7 @@ int cam_a5_disable_soc_resources(struct cam_hw_soc_info *soc_info)
 
 	rc = cam_soc_util_disable_platform_resource(soc_info, true, true);
 	if (rc)
-		CAM_ERR(CAM_ICP, "disable platform failed");
+		CAM_ERR(CAM_A5, "disable platform failed");
 
 	return rc;
 }

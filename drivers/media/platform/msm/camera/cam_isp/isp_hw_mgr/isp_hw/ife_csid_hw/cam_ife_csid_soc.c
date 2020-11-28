@@ -68,7 +68,7 @@ int cam_ife_csid_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	rc = cam_ife_csid_request_platform_resource(soc_info, csid_irq_handler,
 		irq_data);
 	if (rc < 0) {
-		CAM_ERR(CAM_ISP,
+		CAM_ERR(CAM_CSID,
 			"Error Request platform resources failed rc=%d", rc);
 		goto free_soc_private;
 	}
@@ -80,7 +80,7 @@ int cam_ife_csid_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	cpas_register_param.dev = soc_info->dev;
 	rc = cam_cpas_register_client(&cpas_register_param);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "CPAS registration failed rc=%d", rc);
+		CAM_ERR(CAM_CSID, "CPAS registration failed rc=%d", rc);
 		goto release_soc;
 	} else {
 		soc_private->cpas_handle = cpas_register_param.client_handle;
@@ -104,13 +104,13 @@ int cam_ife_csid_deinit_soc_resources(
 
 	soc_private = soc_info->soc_private;
 	if (!soc_private) {
-		CAM_ERR(CAM_ISP, "Error soc_private NULL");
+		CAM_ERR(CAM_CSID, "Error soc_private NULL");
 		return -ENODEV;
 	}
 
 	rc = cam_cpas_unregister_client(soc_private->cpas_handle);
 	if (rc)
-		CAM_ERR(CAM_ISP, "CPAS unregistration failed rc=%d", rc);
+		CAM_ERR(CAM_CSID, "CPAS unregistration failed rc=%d", rc);
 
 	rc = cam_soc_util_release_platform_resource(soc_info);
 
@@ -133,12 +133,12 @@ int cam_ife_csid_enable_soc_resources(
 	axi_vote.compressed_bw_ab = CAM_CPAS_DEFAULT_AXI_BW;
 	axi_vote.uncompressed_bw = CAM_CPAS_DEFAULT_AXI_BW;
 
-	CAM_DBG(CAM_ISP, "csid vote compressed_bw:%lld uncompressed_bw:%lld",
+	CAM_DBG(CAM_CSID, "csid vote compressed_bw:%lld uncompressed_bw:%lld",
 		axi_vote.compressed_bw, axi_vote.uncompressed_bw);
 
 	rc = cam_cpas_start(soc_private->cpas_handle, &ahb_vote, &axi_vote);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error CPAS start failed");
+		CAM_ERR(CAM_CSID, "Error CPAS start failed");
 		rc = -EFAULT;
 		goto end;
 	}
@@ -146,7 +146,7 @@ int cam_ife_csid_enable_soc_resources(
 	rc = cam_soc_util_enable_platform_resource(soc_info, true,
 		clk_level, true);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "enable platform failed");
+		CAM_ERR(CAM_CSID, "enable platform failed");
 		goto stop_cpas;
 	}
 
@@ -164,18 +164,18 @@ int cam_ife_csid_disable_soc_resources(struct cam_hw_soc_info *soc_info)
 	struct cam_csid_soc_private       *soc_private;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error Invalid params");
+		CAM_ERR(CAM_CSID, "Error Invalid params");
 		return -EINVAL;
 	}
 	soc_private = soc_info->soc_private;
 
 	rc = cam_soc_util_disable_platform_resource(soc_info, true, true);
 	if (rc)
-		CAM_ERR(CAM_ISP, "Disable platform failed");
+		CAM_ERR(CAM_CSID, "Disable platform failed");
 
 	rc = cam_cpas_stop(soc_private->cpas_handle);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Error CPAS stop failed rc=%d", rc);
+		CAM_ERR(CAM_CSID, "Error CPAS stop failed rc=%d", rc);
 		return rc;
 	}
 
@@ -190,7 +190,7 @@ int cam_ife_csid_enable_ife_force_clock_on(struct cam_hw_soc_info  *soc_info,
 	uint32_t                           cpass_ife_force_clk_offset;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error Invalid params");
+		CAM_ERR(CAM_CSID, "Error Invalid params");
 		return -EINVAL;
 	}
 
@@ -201,10 +201,10 @@ int cam_ife_csid_enable_ife_force_clock_on(struct cam_hw_soc_info  *soc_info,
 		cpass_ife_force_clk_offset, 1, 1);
 
 	if (rc)
-		CAM_ERR(CAM_ISP, "CPASS set IFE:%d Force clock On failed",
+		CAM_ERR(CAM_CSID, "CPASS set IFE:%d Force clock On failed",
 			soc_info->index);
 	else
-		CAM_DBG(CAM_ISP, "CPASS set IFE:%d Force clock On",
+		CAM_DBG(CAM_CSID, "CPASS set IFE:%d Force clock On",
 		soc_info->index);
 
 	return rc;
@@ -218,7 +218,7 @@ int cam_ife_csid_disable_ife_force_clock_on(struct cam_hw_soc_info *soc_info,
 	uint32_t                           cpass_ife_force_clk_offset;
 
 	if (!soc_info) {
-		CAM_ERR(CAM_ISP, "Error Invalid params");
+		CAM_ERR(CAM_CSID, "Error Invalid params");
 		return -EINVAL;
 	}
 
@@ -229,10 +229,10 @@ int cam_ife_csid_disable_ife_force_clock_on(struct cam_hw_soc_info *soc_info,
 		cpass_ife_force_clk_offset,  1, 0);
 
 	if (rc)
-		CAM_ERR(CAM_ISP, "CPASS set IFE:%d Force clock Off failed",
+		CAM_ERR(CAM_CSID, "CPASS set IFE:%d Force clock Off failed",
 			soc_info->index);
 	else
-		CAM_DBG(CAM_ISP, "CPASS set IFE:%d Force clock off",
+		CAM_DBG(CAM_CSID, "CPASS set IFE:%d Force clock off",
 		soc_info->index);
 
 	return rc;

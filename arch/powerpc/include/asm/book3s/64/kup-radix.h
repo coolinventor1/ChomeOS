@@ -3,6 +3,8 @@
 #define _ASM_POWERPC_BOOK3S_64_KUP_RADIX_H
 #include <linux/jump_label.h>
 
+#include <linux/jump_label.h>
+
 DECLARE_STATIC_KEY_FALSE(uaccess_flush_key);
 
 /* Prototype for function defined in exceptions-64s.S */

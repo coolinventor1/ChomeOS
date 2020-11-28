@@ -61,7 +61,7 @@ static bool cam_a5_cpas_cb(uint32_t client_handle, void *userdata,
 
 	switch (irq_data->irq_type) {
 	case CAM_CAMNOC_IRQ_IPE_BPS_UBWC_DECODE_ERROR:
-		CAM_ERR_RATE_LIMIT(CAM_ICP,
+		CAM_ERR_RATE_LIMIT(CAM_A5,
 			"IPE/BPS UBWC Decode error type=%d status=%x thr_err=%d, fcl_err=%d, len_md_err=%d, format_err=%d",
 			irq_data->irq_type,
 			irq_data->u.dec_err.decerr_status.value,
@@ -72,7 +72,7 @@ static bool cam_a5_cpas_cb(uint32_t client_handle, void *userdata,
 		error_handled = true;
 		break;
 	case CAM_CAMNOC_IRQ_IPE_BPS_UBWC_ENCODE_ERROR:
-		CAM_ERR_RATE_LIMIT(CAM_ICP,
+		CAM_ERR_RATE_LIMIT(CAM_A5,
 			"IPE/BPS UBWC Encode error type=%d status=%x",
 			irq_data->irq_type,
 			irq_data->u.enc_err.encerr_status.value);
@@ -100,7 +100,7 @@ int cam_a5_register_cpas(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_register_client(&cpas_register_params);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed: %d", rc);
+		CAM_ERR(CAM_A5, "failed: %d", rc);
 		return rc;
 	}
 
@@ -123,7 +123,7 @@ int cam_a5_probe(struct platform_device *pdev)
 	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
 	cpas_pdev = of_find_device_by_node(cpas_intf);
 	if (!cpas_pdev) {
-		CAM_DBG(CAM_ICP, "Probe deferred, until CPAS become ready");
+		CAM_DBG(CAM_A5, "Probe deferred, until CPAS become ready");
 		return -EPROBE_DEFER;
 	}
 	put_device(&cpas_pdev->dev);
@@ -150,7 +150,7 @@ int cam_a5_probe(struct platform_device *pdev)
 	a5_dev_intf->hw_ops.process_cmd = cam_a5_process_cmd;
 	a5_dev_intf->hw_type = CAM_ICP_DEV_A5;
 
-	CAM_DBG(CAM_ICP, "type %d index %d",
+	CAM_DBG(CAM_A5, "type %d index %d",
 		a5_dev_intf->hw_type,
 		a5_dev_intf->hw_idx);
 
@@ -167,7 +167,7 @@ int cam_a5_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_ICP, "No a5 hardware info");
+		CAM_ERR(CAM_A5, "No a5 hardware info");
 		rc = -EINVAL;
 		goto match_err;
 	}
@@ -179,16 +179,16 @@ int cam_a5_probe(struct platform_device *pdev)
 	rc = cam_a5_init_soc_resources(&a5_dev->soc_info, cam_a5_irq,
 		a5_dev);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed to init_soc");
+		CAM_ERR(CAM_A5, "failed to init_soc");
 		goto init_soc_failure;
 	}
 
-	CAM_DBG(CAM_ICP, "soc info : %pK",
+	CAM_DBG(CAM_A5, "soc info : %pK",
 				(void *)&a5_dev->soc_info);
 	rc = cam_a5_register_cpas(&a5_dev->soc_info,
 			core_info, a5_dev_intf->hw_idx);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "a5 cpas registration failed");
+		CAM_ERR(CAM_A5, "a5 cpas registration failed");
 		goto cpas_reg_failed;
 	}
 	a5_dev->hw_state = CAM_HW_STATE_POWER_DOWN;

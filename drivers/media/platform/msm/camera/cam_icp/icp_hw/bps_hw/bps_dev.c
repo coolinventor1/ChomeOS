@@ -46,7 +46,7 @@ static bool cam_bps_cpas_cb(uint32_t client_handle, void *userdata,
 
 	switch (irq_data->irq_type) {
 	case CAM_CAMNOC_IRQ_IPE_BPS_UBWC_DECODE_ERROR:
-		CAM_ERR_RATE_LIMIT(CAM_ICP,
+		CAM_ERR_RATE_LIMIT(CAM_BPS,
 			"IPE/BPS UBWC Decode error type=%d status=%x thr_err=%d, fcl_err=%d, len_md_err=%d, format_err=%d",
 			irq_data->irq_type,
 			irq_data->u.dec_err.decerr_status.value,
@@ -57,7 +57,7 @@ static bool cam_bps_cpas_cb(uint32_t client_handle, void *userdata,
 		error_handled = true;
 		break;
 	case CAM_CAMNOC_IRQ_IPE_BPS_UBWC_ENCODE_ERROR:
-		CAM_ERR_RATE_LIMIT(CAM_ICP,
+		CAM_ERR_RATE_LIMIT(CAM_BPS,
 			"IPE/BPS UBWC Encode error type=%d status=%x",
 			irq_data->irq_type,
 			irq_data->u.enc_err.encerr_status.value);
@@ -85,7 +85,7 @@ int cam_bps_register_cpas(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_cpas_register_client(&cpas_register_params);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed: %d", rc);
+		CAM_ERR(CAM_BPS, "failed: %d", rc);
 		return rc;
 	}
 	core_info->cpas_handle = cpas_register_params.client_handle;
@@ -108,7 +108,7 @@ int cam_bps_probe(struct platform_device *pdev)
 	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
 	cpas_pdev = of_find_device_by_node(cpas_intf);
 	if (!cpas_pdev || !cpas_pdev->dev.driver) {
-		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
+		CAM_DBG(CAM_BPS, "Probe deferred, until CDM Intf become ready");
 		return -EPROBE_DEFER;
 	}
 	put_device(&cpas_pdev->dev);
@@ -151,7 +151,7 @@ int cam_bps_probe(struct platform_device *pdev)
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
-		CAM_ERR(CAM_ICP, "No bps hardware info");
+		CAM_ERR(CAM_BPS, "No bps hardware info");
 		kfree(bps_dev->core_info);
 		kfree(bps_dev);
 		kfree(bps_dev_intf);
@@ -164,13 +164,13 @@ int cam_bps_probe(struct platform_device *pdev)
 	rc = cam_bps_init_soc_resources(&bps_dev->soc_info, cam_bps_irq,
 		bps_dev);
 	if (rc < 0) {
-		CAM_ERR(CAM_ICP, "failed to init_soc");
+		CAM_ERR(CAM_BPS, "failed to init_soc");
 		kfree(bps_dev->core_info);
 		kfree(bps_dev);
 		kfree(bps_dev_intf);
 		return rc;
 	}
-	CAM_DBG(CAM_ICP, "soc info : %pK",
+	CAM_DBG(CAM_BPS, "soc info : %pK",
 		(void *)&bps_dev->soc_info);
 
 	rc = cam_bps_register_cpas(&bps_dev->soc_info,

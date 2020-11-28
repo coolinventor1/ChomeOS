@@ -95,12 +95,12 @@ int cam_context_buf_done_from_hw(struct cam_context *ctx,
 	if (!bubble_state) {
 		result = CAM_SYNC_STATE_SIGNALED_SUCCESS;
 	} else {
-		CAM_DBG(CAM_REQ,
+		CAM_DBG(CAM_CTXT,
 			"[%s][ctx_id %d] : req[%llu] is done with error",
 			ctx->dev_name, ctx->ctx_id, req->request_id);
 
 		for (j = 0; j < req->num_out_map_entries; j++)
-			CAM_DBG(CAM_REQ, "fence %d signaled with error",
+			CAM_DBG(CAM_CTXT, "fence %d signaled with error",
 				req->out_map_entries[j].sync_id);
 
 		result = CAM_SYNC_STATE_SIGNALED_ERROR;
@@ -400,7 +400,7 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 		(uint32_t)cmd->offset);
 
 	if (packet->header.request_id <= ctx->last_flush_req) {
-		CAM_ERR(CAM_CORE,
+		CAM_ERR(CAM_CTXT,
 			"request %lld has been flushed, reject packet",
 			packet->header.request_id);
 		rc = -EINVAL;
@@ -921,7 +921,7 @@ int32_t cam_context_flush_dev_to_hw(struct cam_context *ctx,
 		rc = cam_context_flush_req_to_hw(ctx, cmd);
 	else {
 		rc = -EINVAL;
-		CAM_ERR(CAM_CORE, "[%s][%d] Invalid flush type %d",
+		CAM_ERR(CAM_CTXT, "[%s][%d] Invalid flush type %d",
 			ctx->dev_name, ctx->ctx_id, cmd->flush_type);
 	}
 

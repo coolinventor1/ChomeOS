@@ -1490,6 +1490,8 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 			       struct typec_mux_state *state)
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
+	bool prev_has_dp = data->has_dp;
+
 
 	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 	    state->alt->mode == USB_TYPEC_DP_MODE)
@@ -1498,6 +1500,18 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 		data->has_dp = false;
 
 	anx7625_usb_two_ports_update(data->ctx);
+
+	if (prev_has_dp != data->has_dp) {
+		// dp on, power on first
+		if (data->has_dp)
+			anx7625_chip_control(data->ctx, data->has_dp);
+		if (data->ctx->bridge_attached)
+			drm_helper_hpd_irq_event(data->ctx->bridge.dev);
+		// dp off, power off last
+		if (!data->has_dp)
+			anx7625_chip_control(data->ctx, data->has_dp);
+	}
+
 	return 0;
 }
 
@@ -2127,19 +2141,6 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		ret = -ENOMEM;
 		DRM_DEV_ERROR(dev, "fail to reserve I2C bus.\n");
 		goto free_wq;
-	}
-
-	/* hook for low power mode inconsistence */
-	if (platform->pdata.is_dpi && platform->pdata.low_power_mode) {
-		anx7625_power_on_init(platform);
-		DRM_DEV_ERROR(dev, "power on anx7625 at none low power mode.\n");
-		platform->pdata.low_power_mode = 0;
-	}
-
-	if (platform->pdata.low_power_mode == 0) {
-		anx7625_disable_pd_protocol(platform);
-		check_hdcp_support(platform);
-		atomic_set(&platform->power_status, 1);
 	}
 
 	/* Add work function */

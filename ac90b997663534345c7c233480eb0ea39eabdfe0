@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24d14b7_4de7bfea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 271
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-11-30T04:21:22Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2558142 TEST-ONLY: restricted DMA squash\n\nUpdate:\n  CL:2564314 BACKPORT: arm64: dts: Add Mediatek SoC MT8192 and evaluation board dts and Makefile\n  (original CL:2516042)",
+      "revId": "ac90b997663534345c7c233480eb0ea39eabdfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Please review IPA patch series below",
       "revId": "b0393d43313e8b47a5d2ef6f230cb8778ddd3293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e71219_e709d48e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T22:22:29Z",
+      "side": 1,
+      "message": "Got all 6 patches in this series: https://lore.kernel.org/lkml/20201119224929.23819-7-elder@linaro.org/T/#md89bad53e336e05b48a35c995f5efb79ffa43048\n\nThanks Sujit for pulling all these patches. If folks are feeling like this is too much volume we can discuss.",
+      "revId": "b0393d43313e8b47a5d2ef6f230cb8778ddd3293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

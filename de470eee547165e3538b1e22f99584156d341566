@@ -141,6 +141,24 @@
       "parentUuid": "233f20d8_a95977f2",
       "revId": "de470eee547165e3538b1e22f99584156d341566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81de5c4_fe796810",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-30T05:16:50Z",
+      "side": 1,
+      "message": "Two ways:\n\nA. Change the core to not return NULL anymore and all relevant occurrences.\n  - Mixed error codes and NULL doesn\u0027t make sense (obvious: if the functions want to return NULL to indicate errors, it can just return a better fit error code)\n\nB. Change the comment example and all relevant occurrences.\n\nBoth of the changes are probably a way too much.",
+      "parentUuid": "50ba05eb_af33eff5",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

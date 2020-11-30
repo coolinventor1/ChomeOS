@@ -166,7 +166,15 @@
 #define CLK_TOP_APLL12_DIV9		154
 #define CLK_TOP_SSUSB_TOP_REF		155
 #define CLK_TOP_SSUSB_PHY_REF		156
-#define CLK_TOP_NR_CLK			157
+#define CLK_TOP_DSP_SEL			157
+#define CLK_TOP_DSP1_SEL		158
+#define CLK_TOP_DSP1_NPUPLL_SEL		159
+#define CLK_TOP_DSP2_SEL		160
+#define CLK_TOP_DSP2_NPUPLL_SEL		161
+#define CLK_TOP_DSP5_SEL		162
+#define CLK_TOP_DSP5_APUPLL_SEL		163
+#define CLK_TOP_IPU_IF_SEL		164
+#define CLK_TOP_NR_CLK			165
 
 /* INFRACFG */
 
@@ -316,7 +324,9 @@
 #define CLK_APMIXED_APLL1		8
 #define CLK_APMIXED_APLL2		9
 #define CLK_APMIXED_MIPID26M		10
-#define CLK_APMIXED_NR_CLK		11
+#define CLK_APMIXED_APUPLL		11
+#define CLK_APMIXED_NPUPLL		12
+#define CLK_APMIXED_NR_CLK		13
 
 /* SCP_ADSP */
 
@@ -509,6 +519,69 @@
 #define CLK_VENC_SET2_JPGENC		2
 #define CLK_VENC_SET5_GALS		3
 #define CLK_VENC_NR_CLK			4
+
+/* APU_CONN */
+
+#define CLK_APU_CONN_APU		0
+#define CLK_APU_CONN_AHB		1
+#define CLK_APU_CONN_AXI		2
+#define CLK_APU_CONN_ISP		3
+#define CLK_APU_CONN_CAM_ADL		4
+#define CLK_APU_CONN_IMG_ADL		5
+#define CLK_APU_CONN_EMI_26M		6
+#define CLK_APU_CONN_VPU_UDI		7
+#define CLK_APU_CONN_EDMA_0		8
+#define CLK_APU_CONN_EDMA_1		9
+#define CLK_APU_CONN_EDMAL_0		10
+#define CLK_APU_CONN_EDMAL_1		11
+#define CLK_APU_CONN_MNOC		12
+#define CLK_APU_CONN_TCM		13
+#define CLK_APU_CONN_MD32		14
+#define CLK_APU_CONN_IOMMU_0		15
+#define CLK_APU_CONN_IOMMU_1		16
+#define CLK_APU_CONN_MD32_32K		17
+#define CLK_APU_CONN_NR_CLK		18
+
+/* APU_VCORE */
+
+#define CLK_APU_VCORE_AHB		0
+#define CLK_APU_VCORE_AXI		1
+#define CLK_APU_VCORE_ADL		2
+#define CLK_APU_VCORE_QOS		3
+#define CLK_APU_VCORE_NR_CLK		4
+
+/* APU0 */
+
+#define CLK_APU0_APU			0
+#define CLK_APU0_AXI_M			1
+#define CLK_APU0_JTAG			2
+#define CLK_APU0_NR_CLK			3
+
+/* APU1 */
+
+#define CLK_APU1_APU			0
+#define CLK_APU1_AXI_M			1
+#define CLK_APU1_JTAG			2
+#define CLK_APU1_NR_CLK			3
+
+/* APU_MDLA0 */
+
+#define CLK_APU_MDLA0_CG0		0
+#define CLK_APU_MDLA0_CG1		1
+#define CLK_APU_MDLA0_CG2		2
+#define CLK_APU_MDLA0_CG3		3
+#define CLK_APU_MDLA0_CG4		4
+#define CLK_APU_MDLA0_CG5		5
+#define CLK_APU_MDLA0_CG6		6
+#define CLK_APU_MDLA0_CG7		7
+#define CLK_APU_MDLA0_CG8		8
+#define CLK_APU_MDLA0_CG9		9
+#define CLK_APU_MDLA0_CG10		10
+#define CLK_APU_MDLA0_CG11		11
+#define CLK_APU_MDLA0_CG12		12
+#define CLK_APU_MDLA0_APB		13
+#define CLK_APU_MDLA0_AXI_M		14
+#define CLK_APU_MDLA0_NR_CLK		15
 
 /* CAMSYS */
 

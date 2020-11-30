@@ -50,6 +50,29 @@
       "message": "Mika says that since this is just a single patch, he can likely submit this either today or tomorrow to be added into v5.11 if there are no upstream objections.\n\nHe was also curious if anyone else had tested this patch?\n\nI noted I\u0027ve tried with single devices, but not very many combinations.\n\nRajat \u0026 Prashant, have you used this patch at all with the allowlist patches?",
       "revId": "a6a4ba0e68431f29798ca6a45ab7906fd2634a52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c14625d_b074b409",
+        "filename": "drivers/thunderbolt/domain.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-30T20:29:17Z",
+      "side": 1,
+      "message": "We\u0027d prefer to have all the child devices deauthorize, when a parent is deauthorized.",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 16
+      },
+      "revId": "a6a4ba0e68431f29798ca6a45ab7906fd2634a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

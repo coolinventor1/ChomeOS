@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17c57a6_bcee5ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2020-11-30T16:49:42Z",
+      "side": 1,
+      "message": "This patch modifies the fallback IRQ trigger type for the touchscreen.\nI haven\u0027t reproduced the issues with the touchscreen not working yet, so I cannot say it fixes anything.\nThe messages about spurious IRQs still can be found in dmesg.",
+      "revId": "4490d2b5f039027c9819782857d15aee5dc51935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

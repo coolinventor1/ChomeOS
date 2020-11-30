@@ -797,6 +797,25 @@ unlock:
 	mutex_unlock(&dev_priv->psr.lock);
 }
 
+static void intel_psr_wait_idle(struct drm_i915_private *dev_priv)
+{
+	i915_reg_t psr_status;
+	u32 psr_status_mask;
+
+	if (dev_priv->psr.psr2_enabled) {
+		psr_status = EDP_PSR2_STATUS;
+		psr_status_mask = EDP_PSR2_STATUS_STATE_MASK;
+	} else {
+		psr_status = EDP_PSR_STATUS;
+		psr_status_mask = EDP_PSR_STATUS_STATE_MASK;
+	}
+
+	/* Wait till PSR is idle */
+	if (intel_wait_for_register(dev_priv, psr_status, psr_status_mask, 0,
+				    2000))
+		DRM_ERROR("Timed out waiting PSR idle state\n");
+}
+
 static void intel_psr_exit(struct drm_i915_private *dev_priv)
 {
 	u32 val;
@@ -823,8 +842,6 @@ static void intel_psr_exit(struct drm_i915_private *dev_priv)
 static void intel_psr_disable_locked(struct intel_dp *intel_dp)
 {
 	struct drm_i915_private *dev_priv = dp_to_i915(intel_dp);
-	i915_reg_t psr_status;
-	u32 psr_status_mask;
 
 	lockdep_assert_held(&dev_priv->psr.lock);
 
@@ -835,19 +852,7 @@ static void intel_psr_disable_locked(struct intel_dp *intel_dp)
 		      dev_priv->psr.psr2_enabled ? "2" : "1");
 
 	intel_psr_exit(dev_priv);
-
-	if (dev_priv->psr.psr2_enabled) {
-		psr_status = EDP_PSR2_STATUS;
-		psr_status_mask = EDP_PSR2_STATUS_STATE_MASK;
-	} else {
-		psr_status = EDP_PSR_STATUS;
-		psr_status_mask = EDP_PSR_STATUS_STATE_MASK;
-	}
-
-	/* Wait till PSR is idle */
-	if (intel_wait_for_register(dev_priv, psr_status, psr_status_mask, 0,
-				    2000))
-		DRM_ERROR("Timed out waiting PSR idle state\n");
+	intel_psr_wait_idle(dev_priv);
 
 	/* Disable PSR on Sink */
 	drm_dp_dpcd_writeb(&intel_dp->aux, DP_PSR_EN_CFG, 0);
@@ -1157,8 +1162,10 @@ void intel_psr_invalidate(struct drm_i915_private *dev_priv,
 	frontbuffer_bits &= INTEL_FRONTBUFFER_ALL_MASK(dev_priv->psr.pipe);
 	dev_priv->psr.busy_frontbuffer_bits |= frontbuffer_bits;
 
-	if (frontbuffer_bits)
+	if (frontbuffer_bits) {
 		intel_psr_exit(dev_priv);
+		intel_psr_wait_idle(dev_priv);
+	}
 
 	mutex_unlock(&dev_priv->psr.lock);
 }

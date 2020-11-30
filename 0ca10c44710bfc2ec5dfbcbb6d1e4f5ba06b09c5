@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24010eca_2594c840",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-30T05:09:12Z",
+      "side": 1,
+      "message": "let the function return array of char[], here it will store it.",
+      "parentUuid": "7c28eada_a1993c62",
+      "range": {
+        "startLine": 647,
+        "startChar": 11,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "0ca10c44710bfc2ec5dfbcbb6d1e4f5ba06b09c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d01f391_ea5d9ec1",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 3

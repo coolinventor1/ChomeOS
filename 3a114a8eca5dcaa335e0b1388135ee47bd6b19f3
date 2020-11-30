@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0912036_94a589bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-30T23:54:56Z",
+      "side": 1,
+      "message": "Seems OK to me.  I\u0027d rather that the WiFi team own +2 for this change.",
+      "revId": "3a114a8eca5dcaa335e0b1388135ee47bd6b19f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbc2472_e4badba1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-30T23:54:56Z",
+      "side": 1,
+      "message": "These nodes are sorted.  You\u0027re putting a \"w\" in the middle of some \"p\" nodes.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "3a114a8eca5dcaa335e0b1388135ee47bd6b19f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a51d46_c38cb00a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-30T23:54:56Z",
+      "side": 1,
+      "message": "w should go here.",
+      "revId": "3a114a8eca5dcaa335e0b1388135ee47bd6b19f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

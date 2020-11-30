@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b20b9f_868991b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223749
+      },
+      "writtenOn": "2020-11-30T06:22:26Z",
+      "side": 1,
+      "message": "Hi Philip,\n\nPlease help review this CL since we want R88",
+      "revId": "cf240d7c5e9344b71e5b7470d7a4b1691de095b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

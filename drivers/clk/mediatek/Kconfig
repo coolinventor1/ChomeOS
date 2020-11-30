@@ -449,6 +449,51 @@ config COMMON_CLK_MT8192
 	help
 	  This driver supports MediaTek MT8192 basic clocks.
 
+config COMMON_CLK_MT8192_APU0
+	tristate "Clock driver for MediaTek MT8192 apu0"
+	depends on COMMON_CLK_MT8192
+	help
+	  This driver supports MediaTek MT8192 apu0 clocks.
+          required on MediaTek MT8192 SoC.
+          If you wish to use clock resources from the MT8192 SOC,
+          say Y. Otherwise, say N.
+
+config COMMON_CLK_MT8192_APU1
+	tristate "Clock driver for MediaTek MT8192 apu1"
+	depends on COMMON_CLK_MT8192
+	help
+	  This driver supports MediaTek MT8192 apu1 clocks.
+          required on MediaTek MT8192 SoC.
+          If you wish to use clock resources from the MT8192 SOC,
+          say Y. Otherwise, say N.
+
+config COMMON_CLK_MT8192_APU_VCORE
+	tristate "Clock driver for MediaTek MT8192 apu_vcore"
+	depends on COMMON_CLK_MT8192
+	help
+	  This driver supports MediaTek MT8192 apu_vcore clocks.
+          required on MediaTek MT8192 SoC.
+          If you wish to use clock resources from the MT8192 SOC,
+          say Y. Otherwise, say N.
+
+config COMMON_CLK_MT8192_APU_CONN
+	tristate "Clock driver for MediaTek MT8192 apu_conn"
+	depends on COMMON_CLK_MT8192
+	help
+	  This driver supports MediaTek MT8192 apu_conn clocks.
+          required on MediaTek MT8192 SoC.
+          If you wish to use clock resources from the MT8192 SOC,
+          say Y. Otherwise, say N.
+
+config COMMON_CLK_MT8192_APU_MDLA0
+	tristate "Clock driver for MediaTek MT8192 apu_mdla0"
+	depends on COMMON_CLK_MT8192
+	help
+	  This driver supports MediaTek MT8192 apu_mdla0 clocks.
+          required on MediaTek MT8192 SoC.
+          If you wish to use clock resources from the MT8192 SOC,
+          say Y. Otherwise, say N.
+
 config COMMON_CLK_MT8192_AUDSYS
 	bool "Clock driver for MediaTek MT8192 audsys"
 	depends on COMMON_CLK_MT8192

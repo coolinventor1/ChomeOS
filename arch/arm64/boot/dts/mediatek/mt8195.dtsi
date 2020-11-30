@@ -236,13 +236,13 @@
 		};
 
 		topckgen: syscon@10000000 {
-			compatible = "mediatek,mt8192-topckgen", "syscon";
+			compatible = "mediatek,mt8195-topckgen", "syscon";
 			reg = <0 0x10000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		infracfg: syscon@10001000 {
-			compatible = "mediatek,mt8192-infracfg", "syscon", "simple-mfd";;
+			compatible = "mediatek,mt8195-infracfg", "syscon", "simple-mfd";
 			reg = <0 0x10001000 0 0x1000>;
 			#clock-cells = <1>;
 
@@ -256,13 +256,13 @@
 		};
 
 		pericfg: syscon@10003000 {
-			compatible = "mediatek,mt8192-pericfg", "syscon";
+			compatible = "mediatek,mt8195-pericfg", "syscon";
 			reg = <0 0x10003000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		pio: pinctrl@10005000 {
-			compatible = "mediatek,mt8192-pinctrl";
+			compatible = "mediatek,mt8195-pinctrl";
 			reg = <0 0x10005000 0 0x1000>,
 			      <0 0x11c20000 0 0x1000>,
 			      <0 0x11d10000 0 0x1000>,
@@ -287,13 +287,13 @@
 		};
 
 		apmixedsys: syscon@1000c000 {
-			compatible = "mediatek,mt8192-apmixedsys", "syscon";
+			compatible = "mediatek,mt8195-apmixedsys", "syscon";
 			reg = <0 0x1000c000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		systimer: timer@10017000 {
-			compatible = "mediatek,mt8192-timer",
+			compatible = "mediatek,mt8195-timer",
 				     "mediatek,mt6765-timer";
 			reg = <0 0x10017000 0 0x1000>;
 			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -302,13 +302,13 @@
 		};
 
 		scp_adsp: syscon@10720000 {
-			compatible = "mediatek,mt8192-scp_adsp", "syscon";
+			compatible = "mediatek,mt8195-scp_adsp", "syscon";
 			reg = <0 0x10720000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		uart0: serial@11002000 {
-			compatible = "mediatek,mt8192-uart",
+			compatible = "mediatek,mt8195-uart",
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11002000 0 0x1000>;
 			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -318,7 +318,7 @@
 		};
 
 		uart1: serial@11003000 {
-			compatible = "mediatek,mt8192-uart",
+			compatible = "mediatek,mt8195-uart",
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11003000 0 0x1000>;
 			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -328,13 +328,13 @@
 		};
 
 		imp_iic_wrap_c: syscon@11007000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_c", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_c", "syscon";
 			reg = <0 0x11007000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		spi0: spi@1100a000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -348,7 +348,7 @@
 		};
 
 		spi1: spi@11010000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -362,7 +362,7 @@
 		};
 
 		spi2: spi@11012000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -376,7 +376,7 @@
 		};
 
 		spi3: spi@11013000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -390,7 +390,7 @@
 		};
 
 		spi4: spi@11018000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -404,7 +404,7 @@
 		};
 
 		spi5: spi@11019000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -418,7 +418,7 @@
 		};
 
 		spi6: spi@1101d000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -432,7 +432,7 @@
 		};
 
 		spi7: spi@1101e000 {
-			compatible = "mediatek,mt8192-spi",
+			compatible = "mediatek,mt8195-spi",
 				     "mediatek,mt6765-spi";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -446,13 +446,13 @@
 		};
 
 		audsys: syscon@11210000 {
-			compatible = "mediatek,mt8192-audsys", "syscon";
+			compatible = "mediatek,mt8195-audsys", "syscon";
 			reg = <0 0x11210000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		i2c3: i2c3@11cb0000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11cb0000 0 0x1000>,
 			      <0 0x10217300 0 0x80>;
 			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -465,13 +465,13 @@
 		};
 
 		imp_iic_wrap_e: syscon@11cb1000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_e", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_e", "syscon";
 			reg = <0 0x11cb1000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		i2c7: i2c7@11d00000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d00000 0 0x1000>,
 			      <0 0x10217600 0 0x180>;
 			interrupts = <GIC_SPI 119 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -484,7 +484,7 @@
 		};
 
 		i2c8: i2c8@11d01000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d01000 0 0x1000>,
 			      <0 0x10217780 0 0x180>;
 			interrupts = <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -497,7 +497,7 @@
 		};
 
 		i2c9: i2c9@11d02000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d02000 0 0x1000>,
 			      <0 0x10217900 0 0x180>;
 			interrupts = <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -510,13 +510,13 @@
 		};
 
 		imp_iic_wrap_s: syscon@11d03000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_s", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_s", "syscon";
 			reg = <0 0x11d03000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		i2c1: i2c1@11d20000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d20000 0 0x1000>,
 			      <0 0x10217100 0 0x80>;
 			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -529,7 +529,7 @@
 		};
 
 		i2c2: i2c2@11d21000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d21000 0 0x1000>,
 			      <0 0x10217180 0 0x180>;
 			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -542,7 +542,7 @@
 		};
 
 		i2c4: i2c4@11d22000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11d22000 0 0x1000>,
 			      <0 0x10217380 0 0x180>;
 			interrupts = <GIC_SPI 116 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -555,13 +555,13 @@
 		};
 
 		imp_iic_wrap_ws: syscon@11d23000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_ws", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_ws", "syscon";
 			reg = <0 0x11d23000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		i2c5: i2c5@11e00000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11e00000 0 0x1000>,
 			      <0 0x10217500 0 0x80>;
 			interrupts = <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -574,13 +574,13 @@
 		};
 
 		imp_iic_wrap_w: syscon@11e01000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_w", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_w", "syscon";
 			reg = <0 0x11e01000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		i2c0: i2c0@11f00000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11f00000 0 0x1000>,
 			      <0 0x10217080 0 0x80>;
 			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -593,7 +593,7 @@
 		};
 
 		i2c6: i2c6@11f01000 {
-			compatible = "mediatek,mt8192-i2c";
+			compatible = "mediatek,mt8195-i2c";
 			reg = <0 0x11f01000 0 0x1000>,
 			      <0 0x10217580 0 0x80>;
 			interrupts = <GIC_SPI 118 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -606,97 +606,97 @@
 		};
 
 		imp_iic_wrap_n: syscon@11f02000 {
-			compatible = "mediatek,mt8192-imp_iic_wrap_n", "syscon";
+			compatible = "mediatek,mt8195-imp_iic_wrap_n", "syscon";
 			reg = <0 0x11f02000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		msdc_top: syscon@11f10000 {
-			compatible = "mediatek,mt8192-msdc_top", "syscon";
+			compatible = "mediatek,mt8195-msdc_top", "syscon";
 			reg = <0 0x11f10000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		msdc: syscon@11f60000 {
-			compatible = "mediatek,mt8192-msdc", "syscon";
+			compatible = "mediatek,mt8195-msdc", "syscon";
 			reg = <0 0x11f60000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		mfgcfg: syscon@13fbf000 {
-			compatible = "mediatek,mt8192-mfgcfg", "syscon";
+			compatible = "mediatek,mt8195-mfgcfg", "syscon";
 			reg = <0 0x13fbf000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		mmsys: syscon@14000000 {
-			compatible = "mediatek,mt8192-mmsys", "syscon";
+			compatible = "mediatek,mt8195-mmsys", "syscon";
 			reg = <0 0x14000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		imgsys: syscon@15020000 {
-			compatible = "mediatek,mt8192-imgsys", "syscon";
+			compatible = "mediatek,mt8195-imgsys", "syscon";
 			reg = <0 0x15020000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		imgsys2: syscon@15820000 {
-			compatible = "mediatek,mt8192-imgsys2", "syscon";
+			compatible = "mediatek,mt8195-imgsys2", "syscon";
 			reg = <0 0x15820000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		vdecsys_soc: syscon@1600f000 {
-			compatible = "mediatek,mt8192-vdecsys_soc", "syscon";
+			compatible = "mediatek,mt8195-vdecsys_soc", "syscon";
 			reg = <0 0x1600f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		vdecsys: syscon@1602f000 {
-			compatible = "mediatek,mt8192-vdecsys", "syscon";
+			compatible = "mediatek,mt8195-vdecsys", "syscon";
 			reg = <0 0x1602f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		vencsys: syscon@17000000 {
-			compatible = "mediatek,mt8192-vencsys", "syscon";
+			compatible = "mediatek,mt8195-vencsys", "syscon";
 			reg = <0 0x17000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		camsys: syscon@1a000000 {
-			compatible = "mediatek,mt8192-camsys", "syscon";
+			compatible = "mediatek,mt8195-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		camsys_rawa: syscon@1a04f000 {
-			compatible = "mediatek,mt8192-camsys_rawa", "syscon";
+			compatible = "mediatek,mt8195-camsys_rawa", "syscon";
 			reg = <0 0x1a04f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		camsys_rawb: syscon@1a06f000 {
-			compatible = "mediatek,mt8192-camsys_rawb", "syscon";
+			compatible = "mediatek,mt8195-camsys_rawb", "syscon";
 			reg = <0 0x1a06f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		camsys_rawc: syscon@1a08f000 {
-			compatible = "mediatek,mt8192-camsys_rawc", "syscon";
+			compatible = "mediatek,mt8195-camsys_rawc", "syscon";
 			reg = <0 0x1a08f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		ipesys: syscon@1b000000 {
-			compatible = "mediatek,mt8192-ipesys", "syscon";
+			compatible = "mediatek,mt8195-ipesys", "syscon";
 			reg = <0 0x1b000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
 		mdpsys: syscon@1f000000 {
-			compatible = "mediatek,mt8192-mdpsys", "syscon";
+			compatible = "mediatek,mt8195-mdpsys", "syscon";
 			reg = <0 0x1f000000 0 0x1000>;
 			#clock-cells = <1>;
 		};

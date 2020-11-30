@@ -4,11 +4,11 @@
  * Author: Seiya Wang <seiya.wang@mediatek.com>
  */
 /dts-v1/;
-#include "mt8192.dtsi"
+#include "mt8195.dtsi"
 
 / {
-	model = "MediaTek MT8192 evaluation board";
-	compatible = "mediatek,mt8192-evb", "mediatek,mt8192";
+	model = "MediaTek MT8195 evaluation board";
+	compatible = "mediatek,mt8195-evb", "mediatek,mt8195";
 
 	aliases {
 		serial0 = &uart0;

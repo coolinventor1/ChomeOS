@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c63c98_322f0f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T22:12:16Z",
+      "side": 1,
+      "message": "Got both patches of the series at: https://lore.kernel.org/lkml/20201112121157.19784-1-elder@linaro.org/",
+      "revId": "92bf7ef444082c7f237c135e521030511082c3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

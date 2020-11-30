@@ -174,7 +174,9 @@ static int raydium_i2c_xfer(struct i2c_client *client,
 	 * sent first. Else, skip the header i.e. xfer[0].
 	 */
 	int xfer_start_idx = (addr > 0xff) ? 0 : 1;
-	size_t xfer_count = ARRAY_SIZE(xfer) - xfer_start_idx;
+	/* If data len is zero, then skip the last message in xfer array. */
+	int xfer_end_idx = (len > 0) ? ARRAY_SIZE(xfer) : ARRAY_SIZE(xfer) - 1;
+	size_t xfer_count = xfer_end_idx - xfer_start_idx;
 	int ret;
 
 	ret = i2c_transfer(client->adapter, &xfer[xfer_start_idx], xfer_count);

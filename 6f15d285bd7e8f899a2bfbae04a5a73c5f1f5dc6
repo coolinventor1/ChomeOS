@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8a7d38_74a199f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T22:17:44Z",
+      "side": 1,
+      "message": "Got all 3 patches: https://lkml.org/lkml/2020/11/19/1292",
+      "revId": "6f15d285bd7e8f899a2bfbae04a5a73c5f1f5dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

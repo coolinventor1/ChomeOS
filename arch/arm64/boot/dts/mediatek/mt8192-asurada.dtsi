@@ -272,6 +272,18 @@
 	regulator-always-on;
 };
 
+&apu_top {
+	vvpu-supply = <&mt6359_vproc1_buck_reg>;
+	vsram_apu-supply = <&mt6359_vsram_md_ldo_reg>;
+};
+
+&apusys_power {
+	vvpu-supply = <&mt6359_vproc1_buck_reg>;
+	vmdla-supply = <&mt6359_vproc2_buck_reg>;
+	vsram_apu-supply = <&mt6359_vsram_md_ldo_reg>;
+	vcore-supply = <&dvfsrc_vcore>;
+};
+
 /* for EMMC */
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;

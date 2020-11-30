@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4ed916_d0d744ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-30T17:20:53Z",
+      "side": 1,
+      "message": "Add support to read FW build version from debugfs node.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "449ebcd6574077ff639723c1d9056ad022a56b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a16c80a_c8b934a2",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-11-30T17:20:53Z",
+      "side": 1,
+      "message": "are u receiving fw build along with command complete or command status.\nif receiving fw build along with command complete instead of command status.\nreplace HCI_EV_VENDOR with 0",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "449ebcd6574077ff639723c1d9056ad022a56b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

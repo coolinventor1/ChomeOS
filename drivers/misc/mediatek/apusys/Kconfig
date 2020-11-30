@@ -1,0 +1,18 @@
+config MTK_APUSYS_SUPPORT
+	tristate "APUSYS driver"
+	help
+	  Enable Mediatek APUSYS feature for centralize control.
+	  Middleware and APU scheduler will control memory,
+	  QoS, and normal/deadline command queue in central layer.
+	  Support multiple, multicore APU command scheduling and
+	  execution in low level driver.
+
+config MTK_APUSYS_POWER_MT6873
+	bool "MTK APUSYS_POWER for MT6873"
+	help
+	  This kernel config can be used to enable APUSYS_POWER MT6873.
+	  When enable this option, power ctl & opp level will be changed
+	  depending on power resources & power table.
+	  Disable, if you don't need them.
+
+source "drivers/misc/mediatek/apusys/apu_top/Kconfig"

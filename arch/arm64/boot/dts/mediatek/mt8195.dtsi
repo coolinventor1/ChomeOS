@@ -358,7 +358,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x1100a000 0 0x1000>;
-			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -372,7 +372,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11010000 0 0x1000>;
-			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -386,7 +386,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11012000 0 0x1000>;
-			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -400,7 +400,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11013000 0 0x1000>;
-			interrupts = <GIC_SPI 162 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -414,7 +414,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11018000 0 0x1000>;
-			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 227 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -428,7 +428,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11019000 0 0x1000>;
-			interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 228 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -442,7 +442,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x1101d000 0 0x1000>;
-			interrupts = <GIC_SPI 165 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 229 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
@@ -456,7 +456,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x1101e000 0 0x1000>;
-			interrupts = <GIC_SPI 166 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 230 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;

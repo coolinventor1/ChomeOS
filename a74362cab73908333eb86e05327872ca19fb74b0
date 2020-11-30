@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdbe53c_e4350273",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-11-30T21:53:17Z",
+      "side": 1,
+      "message": "Can we add details as to when and in what context this CHROMIUM patch will be replaced?  It may also help to reference the task that will track the work to revert and replace when the original work lands upstream.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "a74362cab73908333eb86e05327872ca19fb74b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

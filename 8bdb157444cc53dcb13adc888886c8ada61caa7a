@@ -16,6 +16,24 @@
       "message": "Please indicate the repo and the branch.\n\n(cherry picked from commit \u003ccommit SHA\u003e\n     \u003cremote git url\u003e \u003cremote git branch\u003e)",
       "revId": "8bdb157444cc53dcb13adc888886c8ada61caa7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ce568e_969f1fbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-11-30T13:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68f2765_10212685",
+      "revId": "8bdb157444cc53dcb13adc888886c8ada61caa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

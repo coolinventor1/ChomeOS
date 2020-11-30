@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97e2856_efa87f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-11-30T06:01:18Z",
+      "side": 1,
+      "message": "PTAL. I updated the patchset to make the protocol change no longer a breaking change.",
+      "revId": "db5aa7890768da02d013062c8089f652a9b04eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

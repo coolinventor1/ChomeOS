@@ -33,6 +33,7 @@
 #define MTK_SCPD_FWAIT_SRAM		BIT(1)
 #define MTK_SCPD_SRAM_ISO		BIT(2)
 #define MTK_SCPD_KEEP_DEFAULT_OFF	BIT(3)
+#define MTK_SCPD_APU_OPS		BIT(4)
 #define MTK_SCPD_CAPS(_scpd, _x)	((_scpd)->data->caps & (_x))
 
 #define SPM_VDE_PWR_CON			0x0210
@@ -287,6 +288,13 @@ int unregister_scpsys_notifier(struct notifier_block *nb)
 {
 	return blocking_notifier_chain_unregister(&scpsys_notifier_list, nb);
 }
+
+static struct apu_callbacks *g_apucb;
+void register_apu_callback(struct apu_callbacks *apucb)
+{
+	g_apucb = apucb;
+}
+EXPORT_SYMBOL_GPL(register_apu_callback);
 
 static int scpsys_domain_is_on(struct scp_domain *scpd)
 {
@@ -612,6 +620,39 @@ out:
 	return ret;
 }
 
+static int scpsys_apu_power_on(struct generic_pm_domain *genpd)
+{
+	struct scp_domain *scpd = container_of(genpd, struct scp_domain, genpd);
+	struct scp *scp = scpd->scp;
+	int ret = 0;
+
+	if (g_apucb && g_apucb->apu_power_on) {
+		ret = g_apucb->apu_power_on();
+		if (ret) {
+			dev_notice(scp->dev,
+				"Failed to power on domain %s\n", genpd->name);
+		}
+	}
+
+	return ret;
+}
+
+static int scpsys_apu_power_off(struct generic_pm_domain *genpd)
+{
+	struct scp_domain *scpd = container_of(genpd, struct scp_domain, genpd);
+	struct scp *scp = scpd->scp;
+	int ret = 0;
+ 
+	if (g_apucb && g_apucb->apu_power_off) {
+		ret = g_apucb->apu_power_off();
+		if (ret) {
+			dev_notice(scp->dev,
+				"Failed to power off domain %s\n", genpd->name);
+		}
+	}
+	return ret;
+}
+
 static int init_subsys_clks(struct device_node *np,
 		struct clk **clk)
 {
@@ -847,8 +888,14 @@ static struct scp *init_scp(struct platform_device *pdev,
 			return ERR_PTR(ret);
 
 		genpd->name = data->name;
-		genpd->power_off = scpsys_power_off;
-		genpd->power_on = scpsys_power_on;
+		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_APU_OPS)) {
+			genpd->power_on = scpsys_apu_power_on;
+			genpd->power_off = scpsys_apu_power_off;
+			dev_err(&pdev->dev, "Flora genpd name MTK_SCPD_APU_OPS %s\n", genpd->name);
+		} else {
+			genpd->power_off = scpsys_power_off;
+			genpd->power_on = scpsys_power_on;
+		}
 		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_ACTIVE_WAKEUP))
 			genpd->flags |= GENPD_FLAG_ACTIVE_WAKEUP;
 
@@ -1815,6 +1862,10 @@ static const struct scp_domain_data scp_domain_data_mt8192[] = {
 		.ctl_offs = 0x0368,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+	},
+	[MT8192_POWER_DOMAIN_APU] = {
+		.name = "apu",
+		.caps = MTK_SCPD_APU_OPS,
 	},
 };
 

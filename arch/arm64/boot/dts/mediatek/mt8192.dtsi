@@ -1364,9 +1364,22 @@
 			compatible = "mediatek,efuse";
 			reg = <0 0x11c10000 0 0x1000>;
 
+			efuse_segment: segment@78 {
+				reg = <0x78 0x4>;
+			};
+
+			apu_pod19: apu_efuse2 {
+				reg = <0x114 0x4>;
+			};
+
 			lvts_e_data1: data1 {
 				reg = <0x1C0 0x58>;
 			};
+
+			apu_pod26: apu_efuse3 {
+				reg = <0x344 0x4>;
+			};
+
 			svs_calibration: calib@580 {
 				reg = <0x580 0x68>;
 			};
@@ -2124,6 +2137,197 @@
 			compatible = "mediatek,mt8192-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;
 			#clock-cells = <1>;
+		};
+
+		apu_conn: apu_conn@19020000 {
+			compatible = "mediatek,mt8192-apu_conn", "syscon";
+			reg = <0 0x19020000 0 0x1000>;
+			#clock-cells = <1>;
+		};
+
+		apu_vcore: apu_vcore@19029000 {
+			compatible = "mediatek,mt8192-apu_vcore", "syscon";
+			reg = <0 0x19029000 0 0x1000>;
+			#clock-cells = <1>;
+		};
+
+		apu0: apu0@19030000 {
+			compatible = "mediatek,mt8192-apu0", "syscon";
+			reg = <0 0x19030000 0 0x1000>;
+			#clock-cells = <1>;
+		};
+
+		apu1: apu1@19031000 {
+			compatible = "mediatek,mt8192-apu1", "syscon";
+			reg = <0 0x19031000 0 0x1000>;
+			#clock-cells = <1>;
+		};
+
+		apu_mdla0: apu_mdla0@19034000 {
+			compatible = "mediatek,mt8192-apu_mdla0", "syscon";
+			reg = <0 0x19034000 0 0x1000>;
+			#clock-cells = <1>;
+		};
+
+		apu_top: apu_top@0x190f0000 {
+			compatible = "mediatek,apu_top";
+			reg = <0 0x190f0000 0 0x1000>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
+			clocks = <&topckgen CLK_TOP_DSP_SEL>,	    /* CONN */
+				<&topckgen CLK_TOP_IPU_IF_SEL>;	        /* VCORE */
+			clock-names = "clk_top_dsp_sel",
+				"clk_top_ipu_if_sel";
+		};
+
+		apusys_power: apusys_power@0x190f1000 {
+			compatible = "mediatek,apusys_power";
+			reg = <0 0x190f1000 0 0x1000>,
+				  <0 0x190f0000 0 0x1000>,
+				  <0 0x19029000 0 0x1000>;
+			reg-names = "apusys_pcu",
+					"apusys_rpc",
+					"apusys_vcore";
+			nvmem-cells = <&efuse_segment &apu_pod19 &apu_pod26>;
+			nvmem-cell-names = "efuse_segment", "efuse_pod19", "efuse_pod26";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
+			clocks = <&topckgen CLK_TOP_DSP_SEL>,	    /* CONN */
+				<&topckgen CLK_TOP_DSP1_SEL>,	        /* VPU_CORE0 */
+				<&topckgen CLK_TOP_DSP1_NPUPLL_SEL>,	/* VPU_CORE0 */
+				<&topckgen CLK_TOP_DSP2_SEL>,	        /* VPU_CORE1 */
+				<&topckgen CLK_TOP_DSP2_NPUPLL_SEL>,	/* VPU_CORE1 */
+				<&topckgen CLK_TOP_DSP5_SEL>,	        /* MDLA0 */
+				<&topckgen CLK_TOP_DSP5_APUPLL_SEL>,	/* MDLA0 */
+				<&topckgen CLK_TOP_IPU_IF_SEL>,	        /* VCORE */
+				<&apu0 CLK_APU0_JTAG>,
+				<&apu0 CLK_APU0_AXI_M>,
+				<&apu0 CLK_APU0_APU>,
+				<&apu1 CLK_APU1_JTAG>,
+				<&apu1 CLK_APU1_AXI_M>,
+				<&apu1 CLK_APU1_APU>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG0>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG1>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG2>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG3>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG4>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG5>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG6>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG7>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG8>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG9>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG10>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG11>,
+				<&apu_mdla0 CLK_APU_MDLA0_CG12>,
+				<&apu_mdla0 CLK_APU_MDLA0_APB>,
+				<&apu_mdla0 CLK_APU_MDLA0_AXI_M>,
+				<&apu_conn CLK_APU_CONN_APU>,				
+				<&apu_conn CLK_APU_CONN_AHB>,
+				<&apu_conn CLK_APU_CONN_AXI>,
+				<&apu_conn CLK_APU_CONN_ISP>,
+				<&apu_conn CLK_APU_CONN_CAM_ADL>,
+				<&apu_conn CLK_APU_CONN_IMG_ADL>,
+				<&apu_conn CLK_APU_CONN_EMI_26M>,
+				<&apu_conn CLK_APU_CONN_VPU_UDI>,
+				<&apu_conn CLK_APU_CONN_EDMA_0>,
+				<&apu_conn CLK_APU_CONN_EDMA_1>,
+				<&apu_conn CLK_APU_CONN_EDMAL_0>,
+				<&apu_conn CLK_APU_CONN_EDMAL_1>,
+				<&apu_conn CLK_APU_CONN_MNOC>,
+				<&apu_conn CLK_APU_CONN_TCM>,
+				<&apu_conn CLK_APU_CONN_MD32>,
+				<&apu_conn CLK_APU_CONN_IOMMU_0>,
+				<&apu_conn CLK_APU_CONN_IOMMU_1>,				
+				<&apu_conn CLK_APU_CONN_MD32_32K>,
+				<&apu_vcore CLK_APU_VCORE_AHB>,
+				<&apu_vcore CLK_APU_VCORE_AXI>,
+				<&apu_vcore CLK_APU_VCORE_ADL>,
+				<&apu_vcore CLK_APU_VCORE_QOS>,
+				<&clk26m>,
+				<&topckgen CLK_TOP_MAINPLL_D4_D2>,
+				<&topckgen CLK_TOP_UNIVPLL_D4_D2>,
+				<&topckgen CLK_TOP_UNIVPLL_D6_D2>,
+				<&topckgen CLK_TOP_MMPLL_D6>,
+				<&topckgen CLK_TOP_MMPLL_D5>,
+				<&topckgen CLK_TOP_MMPLL_D4>,
+				<&topckgen CLK_TOP_UNIVPLL_D5>,
+				<&topckgen CLK_TOP_UNIVPLL_D4>,
+				<&topckgen CLK_TOP_UNIVPLL_D3>,
+				<&topckgen CLK_TOP_MAINPLL_D6>,
+				<&topckgen CLK_TOP_MAINPLL_D4>,
+				<&topckgen CLK_TOP_MAINPLL_D3>,
+				<&topckgen CLK_TOP_TVDPLL>,
+				<&topckgen CLK_TOP_APUPLL>,
+				<&topckgen CLK_TOP_NPUPLL>,
+				<&apmixedsys CLK_APMIXED_APUPLL>,
+				<&apmixedsys CLK_APMIXED_NPUPLL>;
+			clock-names = "clk_top_dsp_sel",
+				"clk_top_dsp1_sel",
+				"clk_top_dsp1_npupll_sel",
+				"clk_top_dsp2_sel",
+				"clk_top_dsp2_npupll_sel",
+				"clk_top_dsp5_sel",
+				"clk_top_dsp5_apupll_sel",
+				"clk_top_ipu_if_sel",
+				"clk_apu_core0_jtag_cg",
+				"clk_apu_core0_axi_m_cg",
+				"clk_apu_core0_apu_cg",
+				"clk_apu_core1_jtag_cg",
+				"clk_apu_core1_axi_m_cg",
+				"clk_apu_core1_apu_cg",
+				"clk_apu_mdla0_cg_b0",
+				"clk_apu_mdla0_cg_b1",
+				"clk_apu_mdla0_cg_b2",
+				"clk_apu_mdla0_cg_b3",
+				"clk_apu_mdla0_cg_b4",
+				"clk_apu_mdla0_cg_b5",
+				"clk_apu_mdla0_cg_b6",
+				"clk_apu_mdla0_cg_b7",
+				"clk_apu_mdla0_cg_b8",
+				"clk_apu_mdla0_cg_b9",
+				"clk_apu_mdla0_cg_b10",
+				"clk_apu_mdla0_cg_b11",
+				"clk_apu_mdla0_cg_b12",
+				"clk_apu_mdla0_apb_cg",
+				"clk_apu_mdla0_axi_m_cg",
+				"clk_apu_conn_apu_cg",
+				"clk_apu_conn_ahb_cg",
+				"clk_apu_conn_axi_cg",
+				"clk_apu_conn_isp_cg",
+				"clk_apu_conn_cam_adl_cg",
+				"clk_apu_conn_img_adl_cg",
+				"clk_apu_conn_emi_26m_cg",
+				"clk_apu_conn_vpu_udi_cg",
+				"clk_apu_conn_edma_0_cg",
+				"clk_apu_conn_edma_1_cg",
+				"clk_apu_conn_edmal_0_cg",
+				"clk_apu_conn_edmal_1_cg",
+				"clk_apu_conn_mnoc_cg",
+				"clk_apu_conn_tcm_cg",
+				"clk_apu_conn_md32_cg",
+				"clk_apu_conn_iommu_0_cg",
+				"clk_apu_conn_iommu_1_cg",				
+				"clk_apu_conn_md32_32k_cg",
+				"clk_apusys_vcore_ahb_cg",
+				"clk_apusys_vcore_axi_cg",
+				"clk_apusys_vcore_adl_cg",
+				"clk_apusys_vcore_qos_cg",
+				"clk_top_clk26m",
+				"clk_top_mainpll_d4_d2",
+				"clk_top_univpll_d4_d2",
+				"clk_top_univpll_d6_d2",
+				"clk_top_mmpll_d6",
+				"clk_top_mmpll_d5",
+				"clk_top_mmpll_d4",
+				"clk_top_univpll_d5",
+				"clk_top_univpll_d4",
+				"clk_top_univpll_d3",
+				"clk_top_mainpll_d6",
+				"clk_top_mainpll_d4",
+				"clk_top_mainpll_d3",
+				"clk_top_tvdpll_ck",
+				"clk_top_apupll_ck",
+				"clk_top_npupll_ck",
+				"clk_apmixed_apupll_rate",
+				"clk_apmixed_npupll_rate";
 		};
 
 		larb13: larb@1a001000 {

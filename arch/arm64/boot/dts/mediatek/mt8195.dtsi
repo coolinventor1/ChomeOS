@@ -319,21 +319,21 @@
 			#clock-cells = <1>;
 		};
 
-		uart0: serial@11002000 {
+		uart0: serial@11001100 {
 			compatible = "mediatek,mt8195-uart",
 				     "mediatek,mt6577-uart";
-			reg = <0 0x11002000 0 0x1000>;
-			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;
+			reg = <0 0x11001100 0 0x1000>;
+			interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg CLK_INFRA_UART0>;
 			clock-names = "baud", "bus";
 			status = "disabled";
 		};
 
-		uart1: serial@11003000 {
+		uart1: serial@11001200 {
 			compatible = "mediatek,mt8195-uart",
 				     "mediatek,mt6577-uart";
-			reg = <0 0x11003000 0 0x1000>;
-			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>;
+			reg = <0 0x11001200 0 0x1000>;
+			interrupts = <GIC_SPI 142 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "baud", "bus";
 			status = "disabled";

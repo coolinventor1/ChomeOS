@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1194c0c7_1c6abe1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-11-30T04:22:23Z",
+      "side": 1,
+      "message": "replaced with CL:2564314.\nMaybe we can abandon this one.",
+      "revId": "09374ef9ece281eb84b81a7d0715226161fe964f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

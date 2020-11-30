@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a378b2d_f027d9cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-11-30T21:52:32Z",
+      "side": 1,
+      "message": "Ha I agree, good bot. I was wondering how moving SHAs would work here. Resubmitting as a FROMLIST. ",
+      "revId": "060334b09911ec812794ef69095424c2f526a9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

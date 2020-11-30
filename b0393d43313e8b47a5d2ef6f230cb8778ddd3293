@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ce7a09_5286d994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-11-30T20:52:33Z",
+      "side": 1,
+      "message": "Please review IPA patch series below",
+      "revId": "b0393d43313e8b47a5d2ef6f230cb8778ddd3293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0679b7f3_c6bf3c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T21:57:38Z",
+      "side": 1,
+      "message": "One-off patch at https://www.mail-archive.com/netdev@vger.kernel.org/msg366377.html",
+      "revId": "e79d43c487720a1a8cdd296f71618684463b13af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

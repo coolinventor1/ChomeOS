@@ -16,6 +16,24 @@
       "message": "My only question now is about backwards compatibility, if we need to maintain that.",
       "revId": "fc27e7746be727b9add8aa49e5991a7128192b52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813867ba_2955be9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-01T07:07:24Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of that.  What kind of compatibilities?\n\nold FW + old kernel \u003d\u003e ok\nold FW + new kernel \u003d\u003e ok, l1tcm is optional if FW doesn\u0027t request\nnew FW + old kernel \u003d\u003e probably not ok, if FW requests to use l1tcm (which is totally out of SRAM range)\nnew FW + new kernel \u003d\u003e ok, as long as l1tcm memory region has provided in DTS correctly",
+      "parentUuid": "d0e830a7_213a7842",
+      "revId": "fc27e7746be727b9add8aa49e5991a7128192b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

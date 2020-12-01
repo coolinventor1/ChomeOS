@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "febe623b_12c74ebf",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "The vdec in mt8192 has two HW unit(vdec and vdec_lt), they have independent hw_register/irq/clock/power-domain/different larb it connect with.\nwe don\u0027t expect merge the two hw_unit into one node.\n\n\nCould you help split this into two node? like this:\n\nvdec {\ninterrupts \u003d \u003cGIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0\u003e;\niommus \u003d \u003c\u0026iommu0 M4U_PORT_L4_VDEC_MC_EXT\u003e;\npower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC\u003e;\nmediatek, vdec_lt \u003d \u003c\u0026vdec_lt\u003e; /* Refer to vdec_lt */\n}\n\nvdec_lt {\ninterrupts \u003d \u003cGIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0\u003e;\niommus \u003d \u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT\u003e;\npower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC2\u003e;\n}\n\nFrom your description, the two HW unit should work together for a image(vdec_lt input is the output of vdec). the two HW unit work one by one...\n\n\"vdec_lt\" driver only control the vdec_lt\u0027s power and clocks. and all the vdec control flow you could put in the driver \"vdec\".\n\nis this ok for you?",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5811ea05_510f1d32",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -32,10 +33,10 @@
       "message": "What is the functionality provided by vdec and vdec_lt? Is it like MT8173 venc, where one venc is responsible for H.264 and the other for VP8?",
       "parentUuid": "febe623b_12c74ebf",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "454f43be_92154847",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -50,10 +51,10 @@
       "message": "Hi Tomasz,\nFor mt8192, vdec need two hardware to decode one picture, lat and core. Lat get input buffer and temp buffer, the decode result will be put in temp buffer. Core get lat`s temp buffer and output buffer, the decode result will be put int output buffer(capture queue). Core need lat`s result to decode.",
       "parentUuid": "5811ea05_510f1d32",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "77420658_94cef979",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -68,10 +69,10 @@
       "message": "In this case it looks like Lat and Core could be defined as sub-nodes of the decoder node, since it would not make sense for user-space to use one without the other. But let\u0027s hear what Tomasz thinks.",
       "parentUuid": "454f43be_92154847",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6220c0c1_21cd1029",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -86,10 +87,10 @@
       "message": "Right, from the userspace it should look like a single device. As for DT, there is some flexibility for the implementation. There can be either a primary video decoder node with two sub-nodes or just two separate nodes. Both cases can be handled by the kernel component framework. My personal choice is just two separate nodes, because it doesn\u0027t require representing the artificial container device. But both approaches are quite common.",
       "parentUuid": "77420658_94cef979",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2a4a5c39_4fa989ac",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -104,10 +105,10 @@
       "message": "If using sub-nodes, it\u0027s not the standard platform device, then iommu can not get its iommu information(iommu use bus_set_iommu to get this).",
       "parentUuid": "6220c0c1_21cd1029",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "857ba5e2_b1ff693e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -122,10 +123,10 @@
       "message": "In that case I think we can have two nodes (one for Lat, one for Core) that define one iommu entry each, and which the actual vcodec node will refer to. If we specify that the mediatek,mt8192-vcodec-dec node requires these extra references, then things should be clear on the DT side.\n\nSomething like:\n\nvcodec_lat: vcodec-lat@XXXX {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_core: vcodec-core@YYYY {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_dec: vcodec@16000000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    ...\n    mediatek,lat \u003d \u003c\u0026vcodec_lat\u003e;\n    mediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n    ...\n};",
       "parentUuid": "2a4a5c39_4fa989ac",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "bacd1741_7177ec7f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -140,10 +141,10 @@
       "message": "Note that the vcodec@ node doesn\u0027t add any information. The two nodes for the real devices are the only thing the kernel needs.",
       "parentUuid": "857ba5e2_b1ff693e",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "937964b3_491b1cfe",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -158,10 +159,10 @@
       "message": "After discuss with yunfei, this dtsi could be something like this:\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    iommu \u003d ...\n    ...\n};\nvcodec_core: vcodec-core@0x16025000 {\n    iommu \u003d ...\n    ...\n};\n\nvcodec_dec: vcodec@0x16000000{\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    ...\n    mediatek,lat \u003d \u003c\u0026vcodec_lat\u003e;\n    mediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n    ...\n};\n\nthe vcodec is something like \"vcodec top\" hw, it is also a real HW.\nIt will access the register of vcodec_lat and vcodec_core and control the whole flow.\n\nTwo little questions:\na) For vcodec-core/vcodec-lat, Both also has their owner probe which only control power/clocks,\n   right?\nb) vcodec-core/vcodec-lat driver don\u0027t access its owner register, Only vcodec access their register.\n   In this case, vcodec only allow to use \"regmap\" to access vcodec-core/vcodec-lat register, right?",
       "parentUuid": "bacd1741_7177ec7f",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e9422a00_0591c11a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -176,10 +177,10 @@
       "message": "As I said, the \"vcodec@\" node doesn\u0027t add any information and in fact it doesn\u0027t represent any physical hardware block, which is in principle a requirement for DT. Please describe the real hardware IP blocks, together with their register addresses in vcodec-lat and vcodec-core nodes and have the driver bind to both using the kernel component framework.",
       "parentUuid": "937964b3_491b1cfe",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4b0e0a6a_17d7534b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -194,10 +195,10 @@
       "message": "To make sure we\u0027re on the same page, according to your earlier explanation of the hardware, the following nodes should be enough:\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-lat\";\n    reg \u003d \u003c0\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\n\nvcodec_core: vcodec-core@0x16025000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-core\";\n    reg \u003d \u003c...\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\n\nIf there are more independent hardware blocks in the SoC, they should be listed similarly.",
       "parentUuid": "e9422a00_0591c11a",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "567872ea_7d854080",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -212,10 +213,10 @@
       "message": "There is also another HW register region 0x16000000. the question is that if we should create a new node for it.\n\nAfter confirmed with yunfei, 0x16000000 only is accessed in the lat irq(for reading the hw status). thus putting it in the lat node may be proper.\n\nthen the nodes meets your expectation: (add a ref for mediatek,vcodec_core)\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-lat\";    \n    reg \u003d \u003c0 0x16000000 0 0x1000\u003e;  /* vdec_sys */\n          \u003c0 0x16010000 0 0x800\u003e;   /* lat */\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n    mediatek,vcodec_core \u003d \u003c\u0026vcodec_core\u003e; /* Add a refer. */\n};\n\nvcodec_core: vcodec-core@0x16025000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-core\";\n    reg \u003d \u003c0 0x16025000 0 0x1000\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};",
       "parentUuid": "4b0e0a6a_17d7534b",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1cd5df71_86669ab4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -230,10 +231,10 @@
       "message": "Two notes:\n\n1) What is the \"mediatek,vcodec_core\" property needed for? The driver can just match according to the compatible strings.\n\n2) The original CL mentions more register banks:\n\nreg \u003d \u003c0 0x16000000 0 0x1000\u003e,\t\t/* VDEC_SYS */\n\t \u003c0 0x16010000 0 0x800\u003e,\t\t/* VDEC_MISC */\n\t \u003c0 0x16020000 0 0x800\u003e,\t\t/* VDEC_VLD */\n\t \u003c0 0x16020800 0 0x800\u003e,\t\t/* VDEC_TOP */\n\t \u003c0 0x16021000 0 0x1000\u003e,\t\t/* VDEC_MC */\n\t \u003c0 0x16022000 0 0x1000\u003e,\t\t/* VDEC_AVCVLD */\n\t \u003c0 0x16023000 0 0x1000\u003e,\t\t/* VDEC_AVCMV */\n\t \u003c0 0x16024000 0 0x1000\u003e,\t\t/* VDEC_PP */\n\t \u003c0 0x16027800 0 0x800\u003e,\t\t/* VP8_VD */\n\t \u003c0 0x16026000 0 0x800\u003e,\t\t/* VP6_VD */\n\t \u003c0 0x16026800 0 0x800\u003e,\t\t/* VP8_VL */\n\t \u003c0 0x16028400 0 0x400\u003e,\t\t/* VP9_VD */\n\t \u003c0 0x16025000 0 0x1000\u003e;\t\t/* VDEC_LAT_MISC */\n\nShouldn\u0027t all of them be defined?",
       "parentUuid": "567872ea_7d854080",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "593f8f70_5bfa0d10",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -248,10 +249,10 @@
       "message": "1) What is the \"mediatek,vcodec_core\" property needed for? The driver can just match according to the compatible strings.\napply: There are two hw, one is lat ,another is core. \"mediatek,vcodec_core\" is used for core hw. The control flow is handled by lat, using \"mediatek,core \u003d \u003c\u0026vcodec_core\u003e\" to get core`s node when need to open core`s clk and power.\n2) The original CL mentions more register banks:\napply: will remove useless register define.\n\nwill like this:\n\t\tvcodec_lat: vcodec_lat@16000000 {\n\t\t\tcompatible \u003d \"mediatek,mt8192-vcodec-lat\";\n\t\t\treg \u003d \u003c0 0x16000000 0 0x1000\u003e,\t\t/* VDEC_SYS */\n\t\t\t\t \u003c0 0x16010000 0 0x800\u003e;\t\t/* VDEC_MISC */\n\t\t\tinterrupts \u003d \u003cGIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n\t\t\tiommus \u003d \u003c\u0026iommu0 M4U_PORT_L4_VDEC_MC_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_UFO_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PP_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_TILE_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_VLD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_VLD2_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT\u003e;\n\t\t\tmediatek,scp \u003d \u003c\u0026scp\u003e;\n\t\t\tmediatek,hw_id \u003d \u003c0\u003e;\n\t\t\tmediatek,larbs \u003d \u003c\u0026larb4\u003e;\n\t\t\tdma-ranges \u003d \u003c0x1 0x0 0x1 0x0 0x1 0x0\u003e;\n\t\t\tclocks \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_VDEC\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LAT\u003e,\n\t\t\t\t \u003c\u0026vdecsys CLK_VDEC_VDEC\u003e,\n\t\t\t\t \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tclock-names \u003d \"vdec-sel\", \"vdec-soc-vdec\", \"vdec-soc-lat\", \"vdec-vdec\", \"vdec-top\";\n\t\t\tassign-clock \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e;\n\t\t\tassign-clock-parent \u003d \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tpower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC2\u003e;\n\t\t\tmediatek,core \u003d \u003c\u0026vcodec_core\u003e;\n\t\t};\n\n\t\tvcodec_core: vcodec_core@0x16025000 {\n\t\t\tcompatible \u003d \"mediatek,mt8192-vcodec-core\";\n\t\t\treg \u003d \u003c0 0x16025000 0 0x1000\u003e;\t\t/* VDEC_CORE_MISC */\n\t\t\tinterrupts \u003d \u003cGIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n\t\t\tiommus \u003d \u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT\u003e,\n\t\t\t\t\u003c\u0026iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT\u003e;\n\t\t\tmediatek,hw_id \u003d \u003c2\u003e;\n\t\t\tmediatek,larbs \u003d \u003c\u0026larb5\u003e;\n\t\t\tdma-ranges \u003d \u003c0x1 0x0 0x1 0x0 0x1 0x0\u003e;\n\t\t\tclocks \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_VDEC\u003e,\n\t\t\t\t \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LAT\u003e,\n\t\t\t\t \u003c\u0026vdecsys CLK_VDEC_VDEC\u003e,\n\t\t\t\t \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tclock-names \u003d \"vdec-sel\", \"vdec-soc-vdec\", \"vdec-soc-lat\", \"vdec-vdec\", \"vdec-top\";\n\t\t\tassign-clock \u003d \u003c\u0026topckgen CLK_TOP_VDEC_SEL\u003e;\n\t\t\tassign-clock-parent \u003d \u003c\u0026topckgen CLK_TOP_UNIVPLL_D4_D2\u003e;\n\t\t\tpower-domains \u003d \u003c\u0026scpsys MT8192_POWER_DOMAIN_VDEC\u003e;\n\t\t};",
       "parentUuid": "1cd5df71_86669ab4",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a0917651_bb75b1fe",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -266,10 +267,10 @@
       "message": "1) The driver doesn\u0027t need the extra link. It already knows that it needs two devices, one with compatible \u003d \"mediatek,mt8192-vcodec-core\" and one with compatible \u003d \"mediatek,mt8192-vcodec-lat\". Based on that, it can wait until both are probed, using the kernel component framework and it can obtain the struct device of both.\n\n2) Why are they useless? DT needs to define the real physical hardware, not just what the current Linux driver needs.",
       "parentUuid": "593f8f70_5bfa0d10",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "99200838_33513d50",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -284,10 +285,10 @@
       "message": "1) If use component, then we need a master and use lat and core as component, the nodes will be \n like this:\n\nvcodec_dec: vcodec@0x16000000{ /* master node */\n    compatible \u003d \"mediatek,mt8192-vcodec-dec\";\n    reg \u003d \u003c0 0x16000000 0 0x800\u003e; /* sys */\n    ...\n};\n\nvcodec_lat: vcodec-lat@0x16010000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-lat\";    \n    reg \u003d \u003c0 0x16010000 0 0x800\u003e;   /* lat */\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\nvcodec_core: vcodec-core@0x16025000 {\n    compatible \u003d \"mediatek,mt8192-vcodec-core\";\n    reg \u003d \u003c0 0x16025000 0 0x1000\u003e;\n    iommu \u003d \u003c...\u003e;\n    clocks \u003d \u003c...\u003e;\n    power-domains \u003d \u003c...\u003e;\n    ...\n};\n\n  All the control flow will be in master node driver. lat/core only control their clock /power/interrupt.\n\n   is this OK?\n\n2) From the HW, all the register base exist, But we don\u0027t use them in kernel because their register only be controlled in SCP. kernel never control their register.\nonly the three register regions above are used in kernel and they only are used to get the HW status in irq.",
       "parentUuid": "a0917651_bb75b1fe",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2d9f2fbe_e2f06789",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -302,10 +303,10 @@
       "message": "1) There is no difference from the hardware and DT point of view between primary (let\u0027s use it instead of master) and component nodes. The primary and component concepts are internal Linux implementation details. The DT only needs to represent the real hardware devices.\n\n2) DT must not rely on any Linux implementation details. It\u0027s a universal firmware interface that must be compatible with different Linux kernel versions or even different (non-Linux) kernels. Imagine having an implementation that doesn\u0027t rely on SCP in the future. Please define the binding in a way that such implementation would work.",
       "parentUuid": "99200838_33513d50",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7946c25e_aa9c613f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
@@ -320,8 +321,25 @@
       "message": "Hi Tomasz,\nI already update the patch with component framework. Could you please help to check whether it is ok?\nAnd dtsi in another patch : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2425547/1",
       "parentUuid": "2d9f2fbe_e2f06789",
       "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692993f7_ba425980",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "Thanks. The high level design looks good to me +/- some drive-by comments. Leaving the detailed review to the video owners.",
+      "parentUuid": "7946c25e_aa9c613f",
+      "revId": "bffe19a96093d8fc376655cb4e9d7fa0a139e22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

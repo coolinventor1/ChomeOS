@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547560e4_b3de4ab4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "Why are the type casts necessary?",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df681e5c_6bb2c175",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "The driver should know how many resources it needs. With the code as is now, it can\u0027t detect DT mistakes.",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d60527_2a615e7c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "Why i+1? What goes to dev-\u003ereg_base[0]?",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67dfb8fb_d81a9ffe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "Type casting is most often a sign that something is wrong in the code. Why do you need the cast here?",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad2e44b_c1e52101",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "This function will instantly expose the /dev/video node to the userspace. What happens if a userspace process now tries to open it, before this function completes?",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50199174_99fa23b8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-01T11:11:42Z",
+      "side": 1,
+      "message": "Some stray whitespace here.",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

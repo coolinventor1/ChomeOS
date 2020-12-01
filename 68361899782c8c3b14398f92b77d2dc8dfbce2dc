@@ -34,6 +34,23 @@
       "parentUuid": "35aee0ae_4eb756e8",
       "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a84085_cc8708c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-01T03:36:37Z",
+      "side": 1,
+      "message": "If samsung confirms there is a bug in the WriteZero implementation for this device, it should be straight forward (using that confirmation) to post this upstream.\n\nAlso, please tag this as \"CHROMIUM:\". If it proves effective we can just run with it AND post the same patch upstream with confirmation from Samsung the quirk is necessary.",
+      "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

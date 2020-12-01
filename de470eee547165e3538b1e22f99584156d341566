@@ -159,6 +159,24 @@
       "parentUuid": "50ba05eb_af33eff5",
       "revId": "de470eee547165e3538b1e22f99584156d341566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f985af_8285e743",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-01T06:48:36Z",
+      "side": 1,
+      "message": "Ok, I\u0027m wrong and I\u0027m not sure how I missed that.\n\ndevm_ioremap_resource cannot return NULL, it\u0027s pretty clear when you inspect the code: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2563180/3/lib/devres.c#137\n\nIS_ERR is good.\n\n(I think I jumped from devm_ioremap_resource to devm_ioremap without realizing those are different functions...)",
+      "parentUuid": "f81de5c4_fe796810",
+      "revId": "de470eee547165e3538b1e22f99584156d341566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

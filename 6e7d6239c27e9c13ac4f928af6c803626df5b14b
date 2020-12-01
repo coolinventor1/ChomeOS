@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69e2523_748b53b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-01T05:38:49Z",
+      "side": 1,
+      "message": "It seems that I lost some upstream backport patches from this series. Give me some time to fix it.\n\nI\u0027ll drop the Verified tag for now and re-run the tests.",
+      "revId": "6e7d6239c27e9c13ac4f928af6c803626df5b14b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

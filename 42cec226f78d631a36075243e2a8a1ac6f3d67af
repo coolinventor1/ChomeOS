@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a7f683_7dd3c571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-01T14:22:06Z",
+      "side": 1,
+      "message": "Looks good to me.\n\nAlso verified that max and min are multiple of 4",
+      "revId": "42cec226f78d631a36075243e2a8a1ac6f3d67af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

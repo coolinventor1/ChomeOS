@@ -16,6 +16,23 @@
       "message": "The dedede build failure seems to be dedede specific, especially since the eve-kernelnext-cq is green. Re-spinning to be sure, hopefully it\u0027s been fixed in the past 15-ish hours.",
       "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bae246c_6918111c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2020-12-01T22:10:05Z",
+      "side": 1,
+      "message": "This seems fine to me, but Gwendal has been working more directly on this so I will defer to his approval.",
+      "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

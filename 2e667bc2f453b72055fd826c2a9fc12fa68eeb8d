@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b44d16e_9f0ea7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-01T08:44:55Z",
+      "side": 1,
+      "message": "This change should go along with updated Board-2.bin file which has the BDF with variant GO_POMPOM. Did you get board file from Qualcomm with GO_POMPOM variant ? Without that this will pick default BDF. Giving a temp -1 for getting the info on updated BDF.",
+      "revId": "2e667bc2f453b72055fd826c2a9fc12fa68eeb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

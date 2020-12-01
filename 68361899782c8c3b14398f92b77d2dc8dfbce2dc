@@ -69,6 +69,24 @@
       "parentUuid": "b7a84085_cc8708c1",
       "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1088df52_3c9d2f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2020-12-01T07:06:27Z",
+      "side": 1,
+      "message": "No timeline from Samsung yet, but I\u0027ve opened P0 https://b.corp.google.com/issues/174537277 against them to help us get the timeline and all else we\u0027ll need from them for this.\n\nRE: patch prefixes, refer to https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/master/kernel_development.md#upstream_backport_fromlist_and-you",
+      "parentUuid": "648cdc7a_f73fd031",
+      "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

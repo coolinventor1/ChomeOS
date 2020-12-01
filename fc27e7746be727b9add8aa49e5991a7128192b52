@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e830a7_213a7842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-01T06:51:16Z",
+      "side": 1,
+      "message": "My only question now is about backwards compatibility, if we need to maintain that.",
+      "revId": "fc27e7746be727b9add8aa49e5991a7128192b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

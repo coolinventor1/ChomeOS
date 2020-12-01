@@ -46,6 +46,30 @@
       },
       "revId": "ad73117415846f78218337df471c06ada9694095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48300e7f_05f972f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-01T11:08:30Z",
+      "side": 1,
+      "message": "Oh, I see. By rt1015_rt5682-specific you mean specific as in specific vs rt1015p_rt5682.\n\nI wonder if there\u0027s a better way to word this, but... that\u0027s fine.",
+      "parentUuid": "108c6319_5a53b592",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "ad73117415846f78218337df471c06ada9694095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

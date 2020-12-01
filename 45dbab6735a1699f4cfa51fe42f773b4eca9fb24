@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23aba6c_01274381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-12-01T01:03:20Z",
+      "side": 1,
+      "message": "Part of a patch series from www.spinics.net/lists/devicetree/msg378117.html\n\nDo we need below patches from above series as well?\n20a2269c1983a dt-bindings: remoteproc: qcom,wcnss: Deprecate regulators for PDs\n858bce9c4cddd remoteproc: qcom_wcnss: Allow replacing regulators with power domains",
+      "revId": "45dbab6735a1699f4cfa51fe42f773b4eca9fb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

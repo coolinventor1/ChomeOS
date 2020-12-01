@@ -51,6 +51,24 @@
       "message": "If samsung confirms there is a bug in the WriteZero implementation for this device, it should be straight forward (using that confirmation) to post this upstream.\n\nAlso, please tag this as \"CHROMIUM:\". If it proves effective we can just run with it AND post the same patch upstream with confirmation from Samsung the quirk is necessary.",
       "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648cdc7a_f73fd031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-12-01T04:04:28Z",
+      "side": 1,
+      "message": "Do we have any timeline from Samsung? It\u0027s unclear to me whether they could even provide a timeline, that probably depends on what exactly went wrong. My fear is mostly around possibly long lag time in hearing back definitively, with the workaround being that if we submit this quirk (and can test it in the lab) we can at least try in parallel to gather more data.\n\nI almost did CHROMIUM, but wasn\u0027t sure; done! Thanks for the info, it makes sense that since we hopefully will just post upstream later CHROMIUM is a better prefix. By the way, is there some doc that talks about these prefixes that we use? I searched but couldn\u0027t find one, and I\u0027m sure there are other nuances I\u0027m missing.",
+      "parentUuid": "b7a84085_cc8708c1",
+      "revId": "68361899782c8c3b14398f92b77d2dc8dfbce2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

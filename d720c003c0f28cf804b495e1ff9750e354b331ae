@@ -16,6 +16,23 @@
       "message": "Verified by building before and after this patch. I\u0027m not sure I am observing the correct warning this addresses. In any case, the kernel builds OK.\n\n```\nexport USE\u003d\"${USE} nowerror kernel_warning_level_3\"\nemerge-volteer chromeos-kernel-5_4 \u003e /tmp/kernel-build.out\n```\n\n```\ned@ebaker-desk:/mnt/data/chromiumos/chroot/tmp$ grep intel_lrc kernel-before.out | grep -v included  | cut -d\u0027/\u0027 -f14 | head -n 25\nintel_lrc.c:203:9: warning: padding size of \u0027struct ve_node\u0027 with 4 bytes to alignment boundary [-Wpadded]\nintel_lrc.c:228:9: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:261:2: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:261:2: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:287:51: warning: implicit conversion changes signedness: \u0027int\u0027 to \u0027u32\u0027 (aka \u0027unsigned int\u0027) [-Wsign-conversion]\nintel_lrc.c:294:9: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:345:66: warning: implicit conversion loses integer precision: \u0027unsigned long\u0027 to \u0027int\u0027 [-Wshorten-64-to-32]\nintel_lrc.c:375:14: warning: invalid application of \u0027sizeof\u0027 to a void type [-Wpointer-arith]\nintel_lrc.c:384:14: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:389:4: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:966:2: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:966:2: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:966:2: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:1023:3: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:1105:28: warning: implicit conversion changes signedness: \u0027int\u0027 to \u0027unsigned int\u0027 [-Wsign-conversion]\nintel_lrc.c:1119:18: warning: implicit conversion changes signedness: \u0027int\u0027 to \u0027unsigned int\u0027 [-Wsign-conversion]\nintel_lrc.c:1134:39: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:1200:24: warning: implicit conversion changes signedness: \u0027unsigned int\u0027 to \u0027s32\u0027 (aka \u0027int\u0027) [-Wsign-conversion]\nintel_lrc.c:1211:37: warning: implicit conversion changes signedness: \u0027s32\u0027 (aka \u0027int\u0027) to \u0027unsigned long\u0027 [-Wsign-conversion]\nintel_lrc.c:1212:23: warning: implicit conversion changes signedness: \u0027s32\u0027 (aka \u0027int\u0027) to \u0027unsigned long long\u0027 [-Wsign-conversion]\nintel_lrc.c:1255:28: warning: implicit conversion changes signedness: \u0027int\u0027 to \u0027unsigned int\u0027 [-Wsign-conversion]\nintel_lrc.c:1271:30: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:1399:3: warning: cast from \u0027const struct intel_engine_execlists *\u0027 to \u0027void *\u0027 drops const qualifier [-Wcast-qual]\nintel_lrc.c:1399:3: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\nintel_lrc.c:1641:3: warning: arithmetic on a pointer to void is a GNU extension [-Wpointer-arith]\n```",
       "revId": "d720c003c0f28cf804b495e1ff9750e354b331ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f08899_08ab09f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000221
+      },
+      "writtenOn": "2020-12-01T22:25:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d720c003c0f28cf804b495e1ff9750e354b331ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

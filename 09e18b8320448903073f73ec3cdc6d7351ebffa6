@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952d14a4_a02d5888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-12-01T09:20:26Z",
+      "side": 1,
+      "message": "For testStagefright_bug_33818508, either this change or the change suggested in b/174445948#comment3 is sufficient. Actually, because the codec framework doesn\u0027t properly propagate errors to the client [1], this fix is a little flaky. The malicious video does end up causing a failure that can be propagated after 5 or 6 frames, but sometimes decoding freezes before that if too many buffers are queued before the failure happens. The other fix doesn\u0027t have this problem.\n\nThat being said, I think this might still be a better solution than returning errors on the input/output buffers, since the driver\u0027s current handling of VIRTIO_VIDEO_EVENT_ERROR doesn\u0027t really make sense.",
+      "revId": "09e18b8320448903073f73ec3cdc6d7351ebffa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

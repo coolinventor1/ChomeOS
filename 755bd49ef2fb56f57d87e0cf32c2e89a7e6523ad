@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ec4a4e_23d811b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "We\u0027d like to merge this patch as CHROMIUM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32d1c5d_7a53274b",
+        "filename": "drivers/gpu/drm/img-rogue/1.13/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "Why remove the register write here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 38
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4ecb82_c2dfa555",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "Can we add a error log is clk is error or null?",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 27
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1b04ae_cfac105d",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 383,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 30
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5aff44_921b5dcb",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "virt forgot to initialize?",
+      "range": {
+        "startLine": 391,
+        "startChar": 22,
+        "endLine": 393,
+        "endChar": 17
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3d60f5_71ad5895",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "mfg_test_flags is not changed, can we use define?",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 23
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cd1e48_ccd56444",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-01T06:33:44Z",
+      "side": 1,
+      "message": "Duplicate with below debug codes. Can we add another function that does these steps?",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 21
+      },
+      "revId": "755bd49ef2fb56f57d87e0cf32c2e89a7e6523ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

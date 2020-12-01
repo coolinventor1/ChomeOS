@@ -16,6 +16,24 @@
       "message": "tryjob - https://ci.chromium.org/p/chromeos/builders/general/Try/b8862186794654338480?",
       "revId": "36f0724dff2264ac7757cbf624be760b3df87eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb92eec_0befd0b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-01T01:26:29Z",
+      "side": 1,
+      "message": "Failed on a mundane error:\nFailed to apply: chromium:2565265 depends on chromium:2562675, which is not marked Code-Review\u003d+2.",
+      "parentUuid": "57e5d6f6_54600289",
+      "revId": "36f0724dff2264ac7757cbf624be760b3df87eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

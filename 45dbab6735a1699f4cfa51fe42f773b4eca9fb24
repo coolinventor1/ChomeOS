@@ -16,6 +16,24 @@
       "message": "Part of a patch series from www.spinics.net/lists/devicetree/msg378117.html\n\nDo we need below patches from above series as well?\n20a2269c1983a dt-bindings: remoteproc: qcom,wcnss: Deprecate regulators for PDs\n858bce9c4cddd remoteproc: qcom_wcnss: Allow replacing regulators with power domains",
       "revId": "45dbab6735a1699f4cfa51fe42f773b4eca9fb24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de30c87a_3043afd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-01T18:59:27Z",
+      "side": 1,
+      "message": "I think we\u0027re ok without those. qcom_wcnss.c has the following match table:\n\nstatic const struct of_device_id wcnss_of_match[] \u003d {\n\t{ .compatible \u003d \"qcom,riva-pil\", \u0026riva_data },\n\t{ .compatible \u003d \"qcom,pronto-v1-pil\", \u0026pronto_v1_data },\n\t{ .compatible \u003d \"qcom,pronto-v2-pil\", \u0026pronto_v2_data },\n\nThese don\u0027t seem to apply to sc7180.",
+      "parentUuid": "a23aba6c_01274381",
+      "revId": "45dbab6735a1699f4cfa51fe42f773b4eca9fb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

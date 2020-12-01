@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37d4eee_c9c64946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2020-12-01T21:21:22Z",
+      "side": 1,
+      "message": "Confirmed correct w/ the unifying receiver. For some reason BT is not working at all, but likely unrelated to this CL. I will debug further",
+      "revId": "6cf268f75c17fbaf93e3b30eb90205ee85dc29fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

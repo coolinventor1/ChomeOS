@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513e4d6c_3230ec49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-01T00:28:25Z",
+      "side": 1,
+      "message": "NOTE: the end result here is slightly different DDR freqs for lite SKUs, presumably a power savings.",
+      "revId": "c7e0b73906e832c1d11c314b9a98807e3fa7dde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

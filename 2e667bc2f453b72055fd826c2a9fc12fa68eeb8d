@@ -34,6 +34,24 @@
       "parentUuid": "2b44d16e_9f0ea7a7",
       "revId": "2e667bc2f453b72055fd826c2a9fc12fa68eeb8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b556c1_8ccadc8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-01T17:19:24Z",
+      "side": 1,
+      "message": "Yes, it won\u0027t harm and the change can go independently. I would have preffered both of them go together to avoid missing the BDF patch, but I don\u0027t have any strong objection and we can push this now and add BDF in another patch.",
+      "parentUuid": "ac38f7a5_dc538511",
+      "revId": "2e667bc2f453b72055fd826c2a9fc12fa68eeb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

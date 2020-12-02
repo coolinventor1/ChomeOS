@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2422223a_3b9ef33c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-12-02T14:44:45Z",
+      "side": 1,
+      "message": "sure will correct it next patch",
+      "parentUuid": "1e4ed916_d0d744ed",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "449ebcd6574077ff639723c1d9056ad022a56b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a16c80a_c8b934a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-30T17:20:53Z",
       "side": 1,
       "message": "are u receiving fw build along with command complete or command status.\nif receiving fw build along with command complete instead of command status.\nreplace HCI_EV_VENDOR with 0",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "449ebcd6574077ff639723c1d9056ad022a56b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e35550_eefd0481",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-12-02T14:44:45Z",
+      "side": 1,
+      "message": "I am receiving fw_build info along with command complete.I will replace HCI_EV_VENDOR with 0",
+      "parentUuid": "2a16c80a_c8b934a2",
       "range": {
         "startLine": 116,
         "startChar": 10,

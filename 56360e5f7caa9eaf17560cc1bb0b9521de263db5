@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0939d136_a9f5b899",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T08:09:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7100830b_1f342c0d",
+      "range": {
+        "startLine": 3118,
+        "startChar": 8,
+        "endLine": 3118,
+        "endChar": 40
+      },
+      "revId": "56360e5f7caa9eaf17560cc1bb0b9521de263db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499fd688_3545c4b1",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72b9ee4a_9a77348c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T08:09:09Z",
+      "side": 1,
+      "message": "Should be doable as long as we are careful about locking.",
+      "parentUuid": "499fd688_3545c4b1",
+      "range": {
+        "startLine": 345,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 27
+      },
+      "revId": "56360e5f7caa9eaf17560cc1bb0b9521de263db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e820902e_49cfdb3b",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 10
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-02T07:25:57Z",
       "side": 1,
       "message": "If we choose to keep callback, where do we reset it?",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 46
+      },
+      "revId": "56360e5f7caa9eaf17560cc1bb0b9521de263db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee9ff47_1653e346",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T08:09:09Z",
+      "side": 1,
+      "message": "Reset is not needed as the caller to msft_remove_monitor must specify the callback (can be NULL)",
+      "parentUuid": "e820902e_49cfdb3b",
       "range": {
         "startLine": 351,
         "startChar": 2,

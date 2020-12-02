@@ -39,6 +39,30 @@
       },
       "revId": "09e18b8320448903073f73ec3cdc6d7351ebffa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6652b9_877aecb4",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-12-02T01:32:27Z",
+      "side": 1,
+      "message": "Oh, whoops. That should definitely be event_type.",
+      "parentUuid": "6170ef11_ce5bd15e",
+      "range": {
+        "startLine": 381,
+        "startChar": 4,
+        "endLine": 381,
+        "endChar": 48
+      },
+      "revId": "09e18b8320448903073f73ec3cdc6d7351ebffa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "The dedede cq failure is b/174504493.",
       "revId": "1a03f0b561e2ea5b1b92fe15d804f4ecfa016d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2629abd4_e185735f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-12-02T03:08:22Z",
+      "side": 1,
+      "message": "scratch that, it seems to have been marked non-critical (https://crrev.com/i/3440283), and that happened 11 hours ago; I wonder why my CQ+1 from 8 hours ago failed. I guess I\u0027ll retry.",
+      "parentUuid": "574da4d8_8479704d",
+      "revId": "1a03f0b561e2ea5b1b92fe15d804f4ecfa016d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

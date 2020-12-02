@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96efc63_4b1e7aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-12-02T18:17:43Z",
+      "side": 1,
+      "message": "Failure doesn\u0027t look related, retrying",
+      "revId": "5e47d0a9332335ee4fa17bbfa58228ced0d1a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

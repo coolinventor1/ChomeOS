@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574da4d8_8479704d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-12-02T03:03:55Z",
+      "side": 1,
+      "message": "The dedede cq failure is b/174504493.",
+      "revId": "1a03f0b561e2ea5b1b92fe15d804f4ecfa016d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

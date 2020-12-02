@@ -84,6 +84,24 @@
       "message": "Replace 0x144d with PCI_VENDOR_ID_SAMSUNG.",
       "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110c7749_79b0b15e",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-12-02T03:03:55Z",
+      "side": 1,
+      "message": "Done.\n\nI had seen that in some other places, but I noticed the other samsung devices in the quirk list were not so I figured there was a reason. Maybe there wasn\u0027t a good reason 😊",
+      "parentUuid": "afcfd00b_03bf045f",
+      "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

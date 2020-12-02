@@ -1301,7 +1301,6 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_pinmux>;
-	enable-gpios = <&pio 143 GPIO_ACTIVE_HIGH>;
 };
 
 &pcie0 {

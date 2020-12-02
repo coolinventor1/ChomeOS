@@ -16,6 +16,23 @@
       "message": "Worked on nightfury(hatch).",
       "revId": "60fe03fd4172fccc7adba54275e86c7c73c74358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc4cf29_b4dc6bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2020-12-02T08:10:20Z",
+      "side": 1,
+      "message": "TODO: support double (instead of only int) in sampling_frequency.",
+      "revId": "60fe03fd4172fccc7adba54275e86c7c73c74358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Hi Stephane/Alex, Please help to do CR+2. Thank You!",
       "revId": "7888398c9bd945106fd634c762a0d0102f5b8906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5064a5_290caee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2020-12-02T22:00:20Z",
+      "side": 1,
+      "message": "LGTM! Thanks!",
+      "revId": "7888398c9bd945106fd634c762a0d0102f5b8906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

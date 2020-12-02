@@ -16,6 +16,24 @@
       "message": "This CL is not needed in firmware branch -- we are not building kernel there.",
       "revId": "9cedcc997737704220290a4bb9b2b07c90efcac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd5de3d_a1467aa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1422826
+      },
+      "writtenOn": "2020-12-02T04:09:06Z",
+      "side": 1,
+      "message": "OK, I have abandoned it, thanks.",
+      "parentUuid": "edf6573a_1af11759",
+      "revId": "9cedcc997737704220290a4bb9b2b07c90efcac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

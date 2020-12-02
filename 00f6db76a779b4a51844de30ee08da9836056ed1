@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ff1870_93899aba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-02T16:34:00Z",
+      "side": 1,
+      "message": "Something in here should mention pompom.",
+      "revId": "00f6db76a779b4a51844de30ee08da9836056ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fabdf5_f33b4788",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-02T16:34:00Z",
+      "side": 1,
+      "message": "alc5682 node belongs here.  See below note about sort order being wrong.",
+      "revId": "00f6db76a779b4a51844de30ee08da9836056ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa500dcb_244b1296",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-02T16:34:00Z",
+      "side": 1,
+      "message": "nit: space before \"\u003d\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "00f6db76a779b4a51844de30ee08da9836056ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69eb6a60_8200cfff",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-02T16:34:00Z",
+      "side": 1,
+      "message": "Sort order is wron.g  \"a\" sorts before \"s\", not after.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "00f6db76a779b4a51844de30ee08da9836056ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

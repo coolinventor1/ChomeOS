@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58d1d46_d418ca12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 274
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-02T15:53:37Z",
+      "side": 1,
+      "message": "Pick:\nCL:2556998 CHROMIUM: MALI: Add GPU SVS feature support\nCL:2563100 CHROMIUM: arm64: dts: Force configure to mali simple power model\nCL:2554757 CHROMIUM: arm64: dts: mt8192: Update GPU IPA power model\n\nCL:2567833 CHROMIUM: arm64: dts: mt8192: add rt1015p specific dtsi\nCL:2567832 CHROMIUM: arm64: dts: mt8192: move rt1015 specific to standalone dtsi\nCL:2568929 DO-NOT-SUBMIT: rt1015p related squash\nCL:2566545 UPSTREAM: ASoC: rt1015p: add codec driver\n\nCL:2569193 WIP: PCI: mediatek: PCIe doesn\u0027t control Vaux\n\nDrop:\nCL:2407940 HACK: clk: mediatek: Make infra_mcupm critical\nCL:2513056 CHROMIUM: arm64: dts: mt8192: asurada: PCI: Add Vaux\n",
+      "revId": "9ac76e7cc63bba1d91b8be4322bc3a7603208033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

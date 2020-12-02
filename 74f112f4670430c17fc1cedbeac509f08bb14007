@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f17e08_242f0026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-02T08:07:32Z",
+      "side": 1,
+      "message": "Same as for 5.4 - it does differ from the source commit, because we need only one define; the rest (pv-time) is not needed as of now.",
+      "revId": "74f112f4670430c17fc1cedbeac509f08bb14007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

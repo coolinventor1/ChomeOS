@@ -33,6 +33,40 @@
       "message": "This seems fine to me, but Gwendal has been working more directly on this so I will defer to his approval.",
       "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928d3b52_5b72ba1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-02T00:05:41Z",
+      "side": 1,
+      "message": "nit in comment.",
+      "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcfd00b_03bf045f",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-02T00:05:41Z",
+      "side": 1,
+      "message": "Replace 0x144d with PCI_VENDOR_ID_SAMSUNG.",
+      "revId": "1ce09b9dd90c34e82e7992b15a1bcd2effec7d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

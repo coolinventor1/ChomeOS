@@ -51,6 +51,24 @@
       "message": "CK/Yidi,\nCould you help to pick:\n\nCL:2566545\nCL:2568929\nCL:2567832\nCL:2567833\n\nunder \"Asurada ToT\".",
       "revId": "024d87b043a5acec26e35fdeefdc26139a24bacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19aede3e_ddd05f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 273
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-12-02T09:37:35Z",
+      "side": 1,
+      "message": "@Yidi, please help on this.",
+      "parentUuid": "c92e20e5_16ea5589",
+      "revId": "024d87b043a5acec26e35fdeefdc26139a24bacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

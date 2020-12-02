@@ -17,8 +17,14 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-fennel-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-fennel-sku6.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-fennel14-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-jacuzzi-rev0.dtb
+<<<<<<< HEAD   (003bac CHROMIUM: drm/mediatek: enlarge pkt buf size for gamma set w)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-juniper.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-kakadu.dtb
+=======
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-juniper-sku16.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-kakadu-rev1.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-kakadu-rev2.dtb
+>>>>>>> CHANGE (10a09b CHROMIUM: arm64: dts: add rt1015p for kakadu)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-kappa.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-burnet.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-kodama-rev1-sku16.dtb

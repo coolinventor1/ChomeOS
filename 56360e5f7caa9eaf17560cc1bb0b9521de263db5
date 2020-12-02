@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7100830b_1f342c0d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T07:09:14Z",
+      "side": 1,
+      "message": "We can avoid passing and storing callback by making mgmt_remove_adv_monitor_complete() a non-static function and making direct call to it in msft_le_cancel_monitor_advertisement_cb().",
+      "range": {
+        "startLine": 3118,
+        "startChar": 8,
+        "endLine": 3118,
+        "endChar": 40
+      },
+      "revId": "56360e5f7caa9eaf17560cc1bb0b9521de263db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499fd688_3545c4b1",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T07:09:14Z",
+      "side": 1,
+      "message": "Q: Can this be done as a part of hci_core complete function(I was referring to the callback here)?",
+      "range": {
+        "startLine": 345,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 27
+      },
+      "revId": "56360e5f7caa9eaf17560cc1bb0b9521de263db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

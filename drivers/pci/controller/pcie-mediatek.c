@@ -9,7 +9,6 @@
 
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include <linux/gpio/consumer.h>
 #include <linux/iopoll.h>
 #include <linux/irq.h>
 #include <linux/irqchip/chained_irq.h>
@@ -21,7 +20,6 @@
 #include <linux/of_address.h>
 #include <linux/of_pci.h>
 #include <linux/of_platform.h>
-#include <linux/of_gpio.h>
 #include <linux/pci.h>
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
@@ -338,7 +336,6 @@ struct mtk_pcie_port {
 	struct clk *obff_ck;
 	struct clk *pipe_ck;
 	struct phy *phy;
-	struct gpio_desc *vaux;
 	u32 lane;
 	u32 slot;
 	int irq;
@@ -1219,7 +1216,6 @@ err_sys_clk:
 	clk_disable_unprepare(port->sys_ck);
 
 	mtk_pcie_port_free(port);
-	gpiod_set_value(port->vaux, 0);
 
 	return -EINVAL;
 }
@@ -1326,14 +1322,6 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 		}
 
 		port->top_reset = NULL;
-	}
-
-	port->vaux = devm_gpiod_get(dev, "enable", GPIOD_OUT_HIGH);
-	if (IS_ERR(port->vaux)) {
-		if (PTR_ERR(port->vaux) == -EPROBE_DEFER) {
-			dev_info(dev, "cannot get vaux\n");
-			return -EPROBE_DEFER;
-		}
 	}
 
 	/* some platforms may use default PHY setting */
@@ -1701,8 +1689,6 @@ power_off:
 		clk_disable_unprepare(port->aux_ck);
 		clk_disable_unprepare(port->ahb_ck);
 		clk_disable_unprepare(port->sys_ck);
-		gpiod_set_value(port->vaux, 0);
-		dev_info(dev, "enter L3 state success close Vaux");
 	}
 
 	return 0;
@@ -1721,7 +1707,6 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 		return 0;
 
 	list_for_each_entry(port, &pcie->ports, list) {
-		gpiod_set_value(port->vaux, 1);
 		clk_prepare_enable(port->sys_ck);
 		clk_prepare_enable(port->ahb_ck);
 		clk_prepare_enable(port->aux_ck);

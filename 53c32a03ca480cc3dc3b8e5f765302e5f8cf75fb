@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cdb7fc_6cca770b",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-12-02T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d76ccf_eb833a52",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 32
+      },
+      "revId": "53c32a03ca480cc3dc3b8e5f765302e5f8cf75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d59ce3_c8a2c28e",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-02T01:41:47Z",
       "side": 1,
       "message": "I think we should only call this when VIRTIO_VIDEO_EVENT_ERROR, right?\nIf so, maybe remove \"default:\"?",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 26
+      },
+      "revId": "53c32a03ca480cc3dc3b8e5f765302e5f8cf75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e92bc7_6cef36c0",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-12-02T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d59ce3_c8a2c28e",
       "range": {
         "startLine": 388,
         "startChar": 2,

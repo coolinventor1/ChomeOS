@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dfb2ac_eec4adae",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-02T18:25:07Z",
+      "side": 0,
+      "message": "Do not remove double tap, it is still supported as a host gesture.",
+      "revId": "46067806384d9b3f085a0fdfd94062aa51d2aaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

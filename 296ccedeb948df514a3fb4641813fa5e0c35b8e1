@@ -34,6 +34,24 @@
       "parentUuid": "fa177406_a41a194b",
       "revId": "296ccedeb948df514a3fb4641813fa5e0c35b8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177552ca_b6fad99a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-12-02T07:30:43Z",
+      "side": 1,
+      "message": "They definitely need some kind of tag.",
+      "parentUuid": "687232d1_1e2bdf93",
+      "revId": "296ccedeb948df514a3fb4641813fa5e0c35b8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

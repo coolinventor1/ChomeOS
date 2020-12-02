@@ -52,6 +52,23 @@
       "parentUuid": "2629abd4_e185735f",
       "revId": "1a03f0b561e2ea5b1b92fe15d804f4ecfa016d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c36061a_ff2cb4fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-12-02T23:03:50Z",
+      "side": 1,
+      "message": "Friendly ping :)",
+      "revId": "1a03f0b561e2ea5b1b92fe15d804f4ecfa016d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

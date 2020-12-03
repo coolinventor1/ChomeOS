@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2314d00a_d3efaae1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-12-03T07:57:05Z",
+      "side": 1,
+      "message": "Hi, Doglas\n\nThank you, I will follow it.",
+      "parentUuid": "40fabdf5_f33b4788",
+      "revId": "00f6db76a779b4a51844de30ee08da9836056ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa500dcb_244b1296",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi",
         "patchSetId": 1

@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "5c1347f2_580023bd",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Generally - I\u0027m fine with this. adding -1 to make sure it doesn\u0027t land until the Coreboot CL lands and added as a cq-depend to this CL.",
       "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7a5f917d_047d84c0",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,10 @@
       "message": "This patch does not have any side effect, as D3Cold get enabled runtime only if corresponding DST entry exposed by coreboot.\n\nThe corresponding device UUID used as follows and used in kernel \u0026 coreboot:\nToUUID(\"5025030F-842F-4AB4-A561-99A5189762D0\"), //Enable D3 Support for NVMe Storage\nThis allow flexibility to enable/disable the feature. Also kernel patch already in maintainer\u0027s kernel 5.9.\n\nhence both coreboot and kernel changes can go independently.",
       "parentUuid": "5c1347f2_580023bd",
       "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dc3f62a5_3a3e5b29",
         "filename": "/PATCHSET_LEVEL",
@@ -50,8 +51,24 @@
       "message": "\u003eThis patch does not have any side effect, as D3Cold get enabled runtime only if corresponding DST entry exposed by coreboot.\n\nI understand. This is a practice that \"binds\" kernel and respective BIOS changes together.\n\n\u003eAlso kernel patch already in maintainer\u0027s kernel 5.9\nRight. That by itself is not a reason to land it into ChromeOS 5.4\n\n\nSukumar, how long will it take to land the CB CL?",
       "parentUuid": "7a5f917d_047d84c0",
       "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423d33b3_0fd6a778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2020-12-03T05:15:06Z",
+      "side": 1,
+      "message": "Hi Alex, \nCorresponding coreboot patches are merged. pls add +2 and merge this patch. ",
+      "revId": "9cde2c40cd38aba91ee3682cd3024dee4ad08fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

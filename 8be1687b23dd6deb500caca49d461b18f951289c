@@ -16,6 +16,24 @@
       "message": "It is not super important, but as Seanbot suggested, it is better to refresh the CL to \"UPSTREAM\".",
       "revId": "8be1687b23dd6deb500caca49d461b18f951289c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be988aa_6dbe3005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-12-03T08:04:34Z",
+      "side": 1,
+      "message": "Yes, I saw this had existed upstream, I changed the subject to UPSTREAM instead of FROMGIT, thank you.",
+      "parentUuid": "c4dbf4b3_2515109b",
+      "revId": "8be1687b23dd6deb500caca49d461b18f951289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c6a3b3_2fec0b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-12-03T20:09:45Z",
+      "side": 1,
+      "message": "IPA still works on trogdor.\n\nThe conflicting cpu_power_to_freq() matches upstream.\n\n",
+      "revId": "3248fd5a453857b8ced56c5b797dbfb2bc7c1371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

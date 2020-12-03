@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a99499_9562d5a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 275
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-03T02:19:29Z",
+      "side": 1,
+      "message": "Drop CL:2568929\n\nMove following patch to the head of the chain.\nCL:2566545\nCL:2566546\nCL:2566547\nCL:2566548\nCL:2566549\nCL:2567830\nCL:2567831",
+      "revId": "6dd09a5f7ba8977d9b5271b4bd10aec443d91af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

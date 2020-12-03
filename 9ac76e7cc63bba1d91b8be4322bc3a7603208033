@@ -33,6 +33,24 @@
       "message": "CK/Yidi, could you help to\n\nDrop CL:2568929\n\nMove CL:2566545 to the bottom of stack (for merging).\n\nMove under \"Asurada ToT\" and to the bottom of stack (for merging):\n- CL:2566546\n- CL:2566547\n- CL:2566548\n- CL:2566549\n- CL:2567830\n- CL:2567831",
       "revId": "9ac76e7cc63bba1d91b8be4322bc3a7603208033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ab1a90_e644ade0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 274
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-03T02:19:29Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f56fa06b_278ab27b",
+      "revId": "9ac76e7cc63bba1d91b8be4322bc3a7603208033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

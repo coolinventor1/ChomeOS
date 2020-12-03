@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95fb877_32971b97",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e8cf31_db9f717b",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 9
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c680a3_be7d1b61",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "Agreed. Will do this instead:\n  \nif (!err)\n  return;\n  \nhci_free_adv_monitor(hdev, monitor);\nhandle++;",
       "parentUuid": "09c680a3_be7d1b61",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 8
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eefa33b_7dfcb82a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529f4e7e_11cbc00b",
       "range": {
         "startLine": 167,
         "startChar": 2,
@@ -274,6 +322,30 @@
       "side": 1,
       "message": "The handles are not guaranteed to be consecutive.\nThe function idr_get_next() inside reregister_monitor_on_restart() will find the monitor with the smallest handle which is equal or greater than the handle we provide, which should be good enough to iterate all monitors.",
       "parentUuid": "fbc648ed_ef04cd82",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 40
+      },
+      "revId": "85626217c5976d43a27b382a891400a2c4b1e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01028da1_c9e46327",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:08Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "706eed95_0e8241d0",
       "range": {
         "startLine": 349,
         "startChar": 0,

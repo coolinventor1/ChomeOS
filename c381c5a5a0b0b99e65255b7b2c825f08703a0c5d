@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378dc5e1_ff258338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-03T01:32:11Z",
+      "side": 1,
+      "message": "So fast!\n\nI also reported on list, and cc-ed you.",
+      "revId": "c381c5a5a0b0b99e65255b7b2c825f08703a0c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

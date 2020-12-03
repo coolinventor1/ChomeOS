@@ -16,6 +16,24 @@
       "message": "No..you cannot change the commit message directly...\n\n1. If you change commit message from UI, it decouples from your CL stack.\n2. You need to \"fromupstream.py -r\" again, the commit message said it picked from broonie/for-next but the title it \"UPSTREAM\" which is confusing",
       "revId": "89cd0f27953eb855d0d366af6c235be5ae468e35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6238d1_94913d89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-12-03T08:28:45Z",
+      "side": 1,
+      "message": "ok, ok, I will do it right now.",
+      "parentUuid": "252fc93e_a016a0ad",
+      "revId": "89cd0f27953eb855d0d366af6c235be5ae468e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

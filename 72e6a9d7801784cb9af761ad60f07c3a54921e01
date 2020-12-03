@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0669cf24_17aaf84a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:27Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "5a73457e_d7044e0c",
+      "range": {
+        "startLine": 3156,
+        "startChar": 0,
+        "endLine": 3156,
+        "endChar": 46
+      },
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0bbf47_ca555902",
@@ -167,6 +191,24 @@
       "side": 1,
       "message": "In the latest patchset, I supply an output parameter \"pending_report\" to detect whether we should wait for controller\u0027s response or whether we can just return.",
       "parentUuid": "c6e55522_f860c4aa",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9a4913_2a85ed3b",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4221,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:27Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "0c85c749_e3604e96",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -313,6 +355,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2488dae6_3b57b54d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:27Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "a6190277_d6302bf6",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbba7b4_121d98ed",
@@ -397,6 +457,24 @@
       "side": 1,
       "message": "Should we also attempt to remove the rest of them?\nI don\u0027t have strong opinion on this.",
       "parentUuid": "e8993c86_112ffacf",
+      "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62bf54b_8e6c9aa6",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:50:27Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "31884e1a_0822234c",
       "revId": "72e6a9d7801784cb9af761ad60f07c3a54921e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

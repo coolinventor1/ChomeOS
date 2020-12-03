@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479c6fc8_04be2004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-12-03T03:47:29Z",
+      "side": 1,
+      "message": "This patch is already merged in R87 branch at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2513886/\n\nAlso, this is not required for OLED DC mode SKU issue.",
+      "revId": "82ef3d56a125f98438b094dd4bf7fb5f2bfde080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

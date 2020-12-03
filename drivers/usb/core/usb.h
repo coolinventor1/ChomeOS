@@ -36,7 +36,13 @@ extern void usb_deauthorize_interface(struct usb_interface *);
 extern void usb_authorize_interface(struct usb_interface *);
 extern void usb_detect_quirks(struct usb_device *udev);
 extern void usb_detect_interface_quirks(struct usb_device *udev);
+<<<<<<< HEAD   (7e0831 UPSTREAM: HID: logitech-hidpp: Add PID for MX Anywhere 2)
 extern void usb_release_quirk_list(void);
+=======
+extern bool usb_endpoint_is_blacklisted(struct usb_device *udev,
+		struct usb_host_interface *intf,
+		struct usb_endpoint_descriptor *epd);
+>>>>>>> BRANCH (c196b3 Linux 4.14.210)
 extern int usb_remove_device(struct usb_device *udev);
 
 extern int usb_get_device_descriptor(struct usb_device *dev,

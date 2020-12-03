@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e15be4d_5a748d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 276
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-03T09:08:58Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2564844 WIP: drm/bridge: anx7625: support low power mode for dpi\n  CL:2531873 drm/bridge: anx7625: disable regulators when power off\n  CL:2531874 CHROMIUM: arm64: dts: mt8192: asurada: set anx power supplies to boot on ",
+      "revId": "180edf18595bdbe099474dd7438d49cb159b18ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

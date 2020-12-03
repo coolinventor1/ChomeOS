@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f582ee08_fb2bf873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-12-03T01:32:22Z",
+      "side": 1,
+      "message": "Sean, what rules/rationals lead to this patch being uploaded on the CrOs 4.4 branch ? What does it fix ?",
+      "revId": "887f0ca20a6ac294abf91a531b7361d8e0534a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

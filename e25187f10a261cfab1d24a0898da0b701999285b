@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0c4915_95ac9e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-12-03T16:39:26Z",
+      "side": 1,
+      "message": "Verified by cherry-picking to R88 and pushing to a delbin.",
+      "revId": "e25187f10a261cfab1d24a0898da0b701999285b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dbf4b3_2515109b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-03T07:37:46Z",
+      "side": 1,
+      "message": "It is not super important, but as Seanbot suggested, it is better to refresh the CL to \"UPSTREAM\".",
+      "revId": "8be1687b23dd6deb500caca49d461b18f951289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -50,6 +50,23 @@
       "message": "smbarber@ for conflict resolution in drivers/usb/core/quirls.c:\nContext conflict between commit\n    f01292ff11b8d (\"CHROMIUM: usb: quirks: add NO_LPM quirk for plankton\")\nand commit\n    cad7b76a61292 (\"USB: quirks: Add USB_QUIRK_DISCONNECT_SUSPEND quirk for Lenovo A630Z TIO built-in usb-audio card\")\n",
       "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd04571c_2062945a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-12-03T00:55:01Z",
+      "side": 1,
+      "message": "usb quirks LGTM",
+      "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

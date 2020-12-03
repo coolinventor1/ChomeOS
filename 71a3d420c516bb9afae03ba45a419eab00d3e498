@@ -16,6 +16,23 @@
       "message": "Removing CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND seems to be due to commit 3a1b4d67445187e0 (\"UPSTREAM: cpufreq: Avoid configuring old governors as default with intel_pstate\"). Adding responsible parties.\n",
       "revId": "71a3d420c516bb9afae03ba45a419eab00d3e498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf7bbf5_926a8664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-03T15:40:49Z",
+      "side": 1,
+      "message": "CONFIG_VIDEO_IPU3_CIO2 was disabled/deactivated with commit 83d148360cd5 (\"CHROMIUM: media: intel-ipu6: Add IPU6 and IPU6SE drivers\"), which removed the path to its Kconfig file. Adding responsible party.\n",
+      "revId": "71a3d420c516bb9afae03ba45a419eab00d3e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

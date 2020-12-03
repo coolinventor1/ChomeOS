@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc99f6f_f4835504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-03T17:15:39Z",
+      "side": 1,
+      "message": "Definitely looks better, thanks for cleaning this up.  A few optional thoughts.",
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a4cd87_57aa5cde",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-03T17:15:39Z",
+      "side": 1,
+      "message": "I probably would have kept referring to it as \"hp_i2c\", but I don\u0027t think it\u0027s a huge deal.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ff40b4_ac4f9856",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-03T17:15:39Z",
+      "side": 1,
+      "message": "I seem to remember it being generally good to do all the deletes together at the start rather than trying to alphabetize, but I don\u0027t think it matters tons...",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

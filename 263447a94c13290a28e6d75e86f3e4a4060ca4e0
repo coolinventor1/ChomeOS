@@ -33,6 +33,23 @@
       "message": "rrangel@ for conflict resolution in i8042.c:\n    Context conflict between commit\n        c03b0a9534caa (\"FROMLIST: Input: i8042 - Prevent intermixing i8042 commands\")\n    and commit\n        8f68a28c9ecc9 (\"Input: i8042 - allow insmod to succeed on devices without an i8042 controller\")\n\n        ",
       "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0a0aff_ee09ab86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-03T00:46:30Z",
+      "side": 1,
+      "message": "smbarber@ for conflict resolution in drivers/usb/core/quirls.c:\nContext conflict between commit\n    f01292ff11b8d (\"CHROMIUM: usb: quirks: add NO_LPM quirk for plankton\")\nand commit\n    cad7b76a61292 (\"USB: quirks: Add USB_QUIRK_DISCONNECT_SUSPEND quirk for Lenovo A630Z TIO built-in usb-audio card\")\n",
+      "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

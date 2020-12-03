@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaada168_033a3abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-12-03T09:54:57Z",
+      "side": 1,
+      "message": "Gwendal, Does any other service still need CONFIG_IIO_CROS_EC_SENSORS_RING? I uploaded the change of disabling CONFIG_IIO_CROS_EC_SENSORS_RING, since we will need to disable it to get on-body detection works on Coachz.",
+      "revId": "6cb069798a92c8cf4b0f226714c36f358a7da86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

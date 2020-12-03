@@ -16,6 +16,24 @@
       "message": "\u0026 0xff is fragile.\nConsider adding a type for activity structure: https://source.corp.google.com/chromeos_public/src/platform/ec/include/ec_commands.h;rcl\u003d559ad51bad0a4204e8735c6a9e0ec7256a8ea0b2;l\u003d2638\n\nuse \u0027enum motionsensor_activity\u0027",
       "revId": "65bfcc7aa78a6ea0ea1e06e0c0a495bb52588684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a43522_3caa31e3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-12-03T09:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406b54a7_fe3d4cc1",
+      "revId": "65bfcc7aa78a6ea0ea1e06e0c0a495bb52588684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

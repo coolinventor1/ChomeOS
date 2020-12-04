@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1e6dbf_6eb03bc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-12-04T10:04:56Z",
+      "side": 1,
+      "message": "Since James still need some time to implement another patch.\nI have updated a version base on comments.\nThanks",
+      "revId": "a5d4be0209ad13fc8470bbe8ea47e9d63ac471b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

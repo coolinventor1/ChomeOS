@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0247884b_eac5b3c8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T01:10:37Z",
+      "side": 1,
+      "message": "BTW, this looks really weird. It\u0027s a pinconf setting to pull up this pin when I\u0027d expect this to be a plain gpio that the driver sets to enable the DMIC clk. Actually it should probably be a gpio clk that could be parented to the hp_bclk inside the sc7180 but I doubt that is modeled properly.",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "812c24f43ed144ffd8efe08d86afdb153cf197d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

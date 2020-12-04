@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855f826d_f82c4d0e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Remove unused, sort",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e0e9e7_ab9e9018",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeeecca_73069856",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Do you really need to cast twice?",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 22
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2537e9b7_44e662d0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "dev_info",
+      "range": {
+        "startLine": 515,
+        "startChar": 1,
+        "endLine": 515,
+        "endChar": 8
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3d47a5_ef863c0e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9eaeda_f1e0c01f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adea5c6b_3be5b402",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "dev_info",
+      "range": {
+        "startLine": 1529,
+        "startChar": 1,
+        "endLine": 1529,
+        "endChar": 8
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6223e4_68084c4b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "dev_info",
+      "range": {
+        "startLine": 1533,
+        "startChar": 1,
+        "endLine": 1533,
+        "endChar": 8
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982b09c3_edebc1c8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd230f45_16bef253",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Not sure why cast twice",
+      "range": {
+        "startLine": 1578,
+        "startChar": 3,
+        "endLine": 1578,
+        "endChar": 21
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5563cc_9f3bc5f2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea1ee44_d577e6cc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "dev_info",
+      "range": {
+        "startLine": 1621,
+        "startChar": 1,
+        "endLine": 1621,
+        "endChar": 8
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77545de7_83e38d32",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-04T05:12:27Z",
+      "side": 1,
+      "message": "dev_info",
+      "range": {
+        "startLine": 1628,
+        "startChar": 1,
+        "endLine": 1628,
+        "endChar": 8
+      },
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

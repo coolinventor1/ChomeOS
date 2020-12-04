@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebd5e05_35db2856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-12-04T00:38:25Z",
+      "side": 1,
+      "message": "Hi Lucas,\nPlease wait for the .bin file update patch, then verify it like the TEST in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2035130",
+      "revId": "1960ab870d68153d04403605e29124f5d7afe36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

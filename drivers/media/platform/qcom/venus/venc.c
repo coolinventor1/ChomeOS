@@ -746,7 +746,13 @@ static int venc_init_session(struct venus_inst *inst)
 	int ret;
 
 	ret = hfi_session_init(inst, inst->fmt_cap->pixfmt);
+<<<<<<< HEAD   (e1096f CHROMIUM: media: intel-ipu6: Change isys freq to 250MHz for )
 	if (ret)
+=======
+	if (ret == -EALREADY)
+		return 0;
+	else if (ret)
+>>>>>>> CHANGE (1f265b FROMLIST: venus: hfi: Correct session init return error)
 		return ret;
 
 	ret = venus_helper_set_stride(inst, inst->out_width,

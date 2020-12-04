@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601210a7_639414fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-04T18:17:30Z",
+      "side": 1,
+      "message": "Normally with BACKPORTs I like to put in the commit message what the conflicts were and how I resolved them, so anybody trying to reason about or reapply this patch can recreate what I did.\n\nThis case is pretty straightforward, just nearby differences that affected the context but not the hunks themselves. No real surgery was needed, you just picked the hunks and discarded the context differences.",
+      "revId": "534cda6e00e1073a2d4c834530db7a92208c5a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

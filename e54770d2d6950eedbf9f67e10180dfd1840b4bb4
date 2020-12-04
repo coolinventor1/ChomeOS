@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d29a0682_16d433d4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "I\u0027ll add a space here.",
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "96a4cd87_57aa5cde",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
@@ -43,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9fb31e03_3c7fe2fa",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "I figured that hp_i2c wasn\u0027t in the schematic so it may be more confusing so it\u0027s best to just disable the i2c bus on this board.",
+      "parentUuid": "96a4cd87_57aa5cde",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88ff40b4_ac4f9856",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
@@ -54,6 +95,30 @@
       "writtenOn": "2020-12-03T17:15:39Z",
       "side": 1,
       "message": "I seem to remember it being generally good to do all the deletes together at the start rather than trying to alphabetize, but I don\u0027t think it matters tons...",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "e54770d2d6950eedbf9f67e10180dfd1840b4bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3e9670_33b30b8c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "That\u0027s fine. I can group the deletions.",
+      "parentUuid": "88ff40b4_ac4f9856",
       "range": {
         "startLine": 78,
         "startChar": 0,

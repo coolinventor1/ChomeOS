@@ -105,7 +105,7 @@
 				iova-mem-region-firmware {
 					/* Firmware region is 5MB */
 					iova-region-name = "firmware";
-					iova-region-start = <0x0>;
+					iova-region-start = <0x8e400000>;
 					iova-region-len = <0x500000>;
 					iova-region-id = <0x0>;
 				};

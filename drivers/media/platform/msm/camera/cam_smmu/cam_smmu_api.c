@@ -15,15 +15,19 @@
 #include <linux/dma-buf.h>
 #include <linux/dma-direction.h>
 #include <linux/of_platform.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/iommu.h>
 #include <linux/slab.h>
 #include <linux/dma-mapping.h>
 #include <linux/workqueue.h>
 #include <linux/genalloc.h>
+#include <linux/io.h>
 #include <uapi/media/cam_req_mgr.h>
 #include <linux/debugfs.h>
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
+
+//#define USE_CMA
 
 #define SHARED_MEM_POOL_GRANULARITY 16
 
@@ -904,14 +908,16 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 
 	firmware_len = iommu_cb_set.cb_info[idx].firmware_info.iova_len;
 	firmware_start = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
-	CAM_DBG(CAM_SMMU, "Firmware area len from DT = %zu", firmware_len);
-
-	icp_fw.fw_kva = dma_alloc_coherent(icp_fw.fw_dev,
-		firmware_len,
-		&icp_fw.fw_dma_hdl,
-		GFP_KERNEL);
+	CAM_INFO(CAM_SMMU, "FW addr:%lx, size:%zu", firmware_start,
+		 firmware_len);
+#if defined(USE_CMA)
+	icp_fw.fw_kva = dma_alloc_coherent(icp_fw.fw_dev, firmware_len,
+					   &icp_fw.fw_dma_hdl, GFP_KERNEL);
+#else
+	icp_fw.fw_kva = memremap(firmware_start, firmware_len, MEMREMAP_WC);
+#endif
 	if (!icp_fw.fw_kva) {
-		CAM_ERR(CAM_SMMU, "FW memory alloc failed");
+		CAM_ERR(CAM_SMMU, "FW memory allocate failed");
 		rc = -ENOMEM;
 		goto unlock_and_end;
 	} else {
@@ -920,11 +926,8 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 	}
 
 	domain = iommu_cb_set.cb_info[idx].domain;
-	rc = iommu_map(domain,
-		firmware_start,
-		icp_fw.fw_dma_hdl,
-		firmware_len,
-		IOMMU_READ|IOMMU_WRITE|IOMMU_PRIV);
+	rc = iommu_map(domain, 0/*firmware_start*/, icp_fw.fw_dma_hdl, firmware_len,
+		       IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV);
 	if (rc) {
 		CAM_ERR(CAM_SMMU, "Failed to map FW into IOMMU");
 		rc = -ENOMEM;
@@ -932,7 +935,7 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 	}
 	iommu_cb_set.cb_info[idx].is_fw_allocated = true;
 
-	*iova = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
+	*iova = 0; // iommu_cb_set.cb_info[idx].firmware_info.iova_start;
 	*cpuva = (uintptr_t)icp_fw.fw_kva;
 	*len = firmware_len;
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -940,10 +943,12 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 	return rc;
 
 alloc_fail:
-	dma_free_coherent(icp_fw.fw_dev,
-		firmware_len,
-		icp_fw.fw_kva,
-		icp_fw.fw_dma_hdl);
+#if defined(USE_CMA)
+	dma_free_coherent(icp_fw.fw_dev, firmware_len, icp_fw.fw_kva,
+			  icp_fw.fw_dma_hdl);
+#else
+	memunmap(icp_fw.fw_kva);
+#endif
 unlock_and_end:
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 end:
@@ -992,22 +997,19 @@ int cam_smmu_dealloc_firmware(int32_t smmu_hdl)
 	firmware_len = iommu_cb_set.cb_info[idx].firmware_info.iova_len;
 	firmware_start = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
 	domain = iommu_cb_set.cb_info[idx].domain;
-	unmapped = iommu_unmap(domain,
-		firmware_start,
-		firmware_len);
-
+	unmapped = iommu_unmap(domain, 0/*firmware_start*/, firmware_len);
 	if (unmapped != firmware_len) {
 		CAM_ERR(CAM_SMMU, "Only %zu unmapped out of total %zu",
 			unmapped,
 			firmware_len);
 		rc = -EINVAL;
 	}
-
-	dma_free_coherent(icp_fw.fw_dev,
-		firmware_len,
-		icp_fw.fw_kva,
-		icp_fw.fw_dma_hdl);
-
+#if defined(USE_CMA)
+	dma_free_coherent(icp_fw.fw_dev, firmware_len, icp_fw.fw_kva,
+			  icp_fw.fw_dma_hdl);
+#else
+	memunmap(icp_fw.fw_kva);
+#endif
 	icp_fw.fw_kva = 0;
 	icp_fw.fw_dma_hdl = 0;
 
@@ -2334,7 +2336,12 @@ static int cam_smmu_probe(struct platform_device *pdev)
 		icp_fw.fw_dev = &pdev->dev;
 		icp_fw.fw_kva = NULL;
 		icp_fw.fw_dma_hdl = 0;
-		return rc;
+#if !defined(USE_CMA)
+		rc = of_reserved_mem_device_init(&pdev->dev);
+		if (rc)
+			CAM_WARN(CAM_SMMU, "CMA memory will be used rc:%d", rc);
+#endif
+		return 0;
 	}
 
 	/* probe through all the subdevices */

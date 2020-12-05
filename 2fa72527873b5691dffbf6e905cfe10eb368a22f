@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb33a7f_0d2dca70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-05T05:43:23Z",
+      "side": 1,
+      "message": "This is done by crrev.com/c/1900199 when iioservice USE flag is set. To disable cros-ec-sensorring, we need iioservice.",
+      "revId": "2fa72527873b5691dffbf6e905cfe10eb368a22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

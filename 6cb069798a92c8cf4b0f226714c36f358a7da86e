@@ -16,6 +16,23 @@
       "message": "Gwendal, Does any other service still need CONFIG_IIO_CROS_EC_SENSORS_RING? I uploaded the change of disabling CONFIG_IIO_CROS_EC_SENSORS_RING, since we will need to disable it to get on-body detection works on Coachz.",
       "revId": "6cb069798a92c8cf4b0f226714c36f358a7da86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d189ce6e_4a1278a2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-05T05:45:25Z",
+      "side": 1,
+      "message": "This should be part of ec_commands.h.",
+      "revId": "6cb069798a92c8cf4b0f226714c36f358a7da86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

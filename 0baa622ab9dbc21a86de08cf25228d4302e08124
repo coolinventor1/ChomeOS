@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdd2a92_36b337d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-12-07T09:45:28Z",
+      "side": 1,
+      "message": "blank?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "0baa622ab9dbc21a86de08cf25228d4302e08124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7779b58d_5dfb4a1d",
+        "filename": "fs/fuse/dax.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-12-07T09:45:28Z",
+      "side": 1,
+      "message": "FUSE_ARGS is macro that expands to a variable declaration so we do want it to be merged with the other declarations.  See other uses of this macro in file.c and dir.c.  I\u0027ve just been ignoring that checkpatch lint when I see it.",
+      "revId": "0baa622ab9dbc21a86de08cf25228d4302e08124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

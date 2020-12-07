@@ -120,7 +120,7 @@ static int s2idle_enter(void)
 static int s2idle_loop(void)
 {
 	int ret = 0;
-	
+
 	pm_pr_dbg("suspend-to-idle\n");
 
 	/*
@@ -242,6 +242,7 @@ EXPORT_SYMBOL_GPL(suspend_valid_only_mem);
 
 static bool sleep_state_supported(suspend_state_t state)
 {
+	pr_info("DBG: %s: state=%d\n", __func__, state);
 	return state == PM_SUSPEND_TO_IDLE || (suspend_ops && suspend_ops->enter);
 }
 
@@ -435,6 +436,8 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 		goto Enable_cpus;
 	}
 
+	pr_info("DBG: %s: CPUs disabled", __func__);
+
 	arch_suspend_disable_irqs();
 	BUG_ON(!irqs_disabled());
 
@@ -446,10 +449,13 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 		if (!(suspend_test(TEST_CORE) || *wakeup)) {
 			trace_suspend_resume(TPS("machine_suspend"),
 				state, true);
+			pr_info("DBG: %s: suspend_ops->enter(state); %pF", __func__, suspend_ops->enter);
 			error = suspend_ops->enter(state);
+			pr_info("DBG: %s: suspend_ops->enter(state); err:%d", __func__, error);
 			trace_suspend_resume(TPS("machine_suspend"),
 				state, false);
 		} else if (*wakeup) {
+			pr_info("DBG: %s: wakeup", __func__);
 			pm_get_active_wakeup_sources(suspend_abort,
 				MAX_SUSPEND_ABORT_LEN);
 			log_suspend_abort_reason(suspend_abort);

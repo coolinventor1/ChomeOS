@@ -514,6 +514,7 @@ static ssize_t state_store(struct kobject *kobj, struct kobj_attribute *attr,
 {
 	suspend_state_t state;
 	int error;
+	pr_info("DBG: %s\n", __func__);
 
 	error = pm_autosleep_lock();
 	if (error)

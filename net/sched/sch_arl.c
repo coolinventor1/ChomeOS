@@ -1198,6 +1198,8 @@ static int gso_segment(struct sk_buff *skb, struct Qdisc *sch)
 	if (IS_ERR_OR_NULL(segs))
 		return qdisc_reshape_fail(skb, sch);
 
+	if (q->params.mode == ARL_INGRESS)
+		arl_sample_latency_ingress(q, skb);
 	nb = 0;
 	while (segs) {
 		nskb = segs->next;
@@ -1217,6 +1219,7 @@ static int gso_segment(struct sk_buff *skb, struct Qdisc *sch)
 	if (nb > 1)
 		qdisc_tree_decrease_qlen(sch, 1 - nb);
 	sch->qstats.backlog += len;
+	q->vars.bw_est_bytes_sent += len;
 	consume_skb(skb);
 
 	return nb > 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;
@@ -1524,7 +1527,7 @@ static int arl_dump(struct Qdisc *sch, struct sk_buff *skb)
 			 q->params.buffer / NSEC_PER_USEC)) ||
 	    (nla_put_u64(skb, TCA_ARL_MIN_RATE, q->params.min_rate * 1000)) ||
 	    (nla_put_u32(skb, TCA_ARL_LIMIT, q->params.limit)) ||
-	    (nla_put_u64(skb, TCA_ARL_MAX_BW, q->params.max_bw)) * 1000 ||
+	    (nla_put_u64(skb, TCA_ARL_MAX_BW, q->params.max_bw * 1000)) ||
 	    (nla_put_u32(skb, TCA_ARL_MODE, q->params.mode)) ||
 	    (nla_put_u32(skb, TCA_ARL_LATENCY_HYSTERESIS,
 			 q->params.latency_hysteresis)) ||

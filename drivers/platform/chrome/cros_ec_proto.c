@@ -488,6 +488,7 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	ret = cros_ec_get_host_event_wake_mask(ec_dev, proto_msg,
 					       &ec_dev->host_event_wake_mask);
 	if (ret < 0) {
+		dev_err(ec_dev->dev, "DBG: %s: ec wake mask default", __func__);
 		/*
 		 * If the EC doesn't support EC_CMD_HOST_EVENT_GET_WAKE_MASK,
 		 * use a reasonable default. Note that we ignore various
@@ -510,6 +511,8 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 		if (ret != -EOPNOTSUPP)
 			dev_err(ec_dev->dev,
 				"failed to retrieve wake mask: %d\n", ret);
+	} else {
+		dev_err(ec_dev->dev, "DBG: %s: ec wake mask from ec", __func__);
 	}
 
 	ret = 0;
@@ -745,7 +748,16 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 		else if (host_event &&
 			 !(host_event & ec_dev->host_event_wake_mask))
 			*wake_event = false;
+
+
 	}
+	dev_err(ec_dev->dev,
+		"DBG: ec event t:%x e:%x m:%x w:%d",
+		event_type,
+		host_event,
+		ec_dev->host_event_wake_mask,
+		wake_event ? *wake_event : -1
+	);
 
 	return ret;
 }

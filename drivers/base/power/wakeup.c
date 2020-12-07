@@ -810,6 +810,8 @@ void pm_wakeup_dev_event(struct device *dev, unsigned int msec, bool hard)
 	if (!dev)
 		return;
 
+	pr_err("DBG: %s: WAKEUP: dev %s", __func__, dev->init_name);
+
 	spin_lock_irqsave(&dev->power.lock, flags);
 	pm_wakeup_ws_event(dev->power.wakeup, msec, hard);
 	spin_unlock_irqrestore(&dev->power.lock, flags);
@@ -900,6 +902,8 @@ bool pm_wakeup_pending(void)
 		pm_pr_dbg("Wakeup pending, aborting suspend\n");
 		pm_print_active_wakeup_sources();
 	}
+	pr_info("DBG: %s: ret:%d, pm_abort_suspend:%d\n", __func__, ret, atomic_read(&pm_abort_suspend));
+
 
 	return ret || atomic_read(&pm_abort_suspend) > 0;
 }

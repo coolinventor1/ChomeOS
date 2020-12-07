@@ -16,6 +16,23 @@
       "message": "I have posted this patch for internal review first and if it looks good, then I can post the same to the mailing list. I have resurrected the V1 patch and added change to have only one scnprintf. ",
       "revId": "b7aaf9c9da3faa013a275ceeedc82bbec6a703de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c165ce2_c14f7989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-07T21:15:00Z",
+      "side": 1,
+      "message": "Isn\u0027t this just the same thing as a revert of the FROMLIST patch plus CL:2556437?  I checked and it seemed identical.  ...so lgtm since CL:2556437 addresses all outstanding feedback that I\u0027m aware of...",
+      "revId": "b7aaf9c9da3faa013a275ceeedc82bbec6a703de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

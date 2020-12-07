@@ -220,6 +220,15 @@ static void mtk_eint_chip_write_mask(const struct mtk_eint *eint,
 		writel_relaxed(~buf[port], reg + eint->regs->mask_set);
 		writel_relaxed(buf[port], reg + eint->regs->mask_clr);
 	}
+
+	for (port = 0; port < eint->hw->ports; port++) {
+		reg = base + (port << 2);
+		pr_info("EINT port %d status %#x mask %#x\n",
+			port,
+			readl(reg + eint->regs->stat),
+			readl(reg + eint->regs->mask));
+	}
+
 }
 
 static int mtk_eint_irq_request_resources(struct irq_data *d)

@@ -33,6 +33,24 @@
       "message": "Isn\u0027t this just the same thing as a revert of the FROMLIST patch plus CL:2556437?  I checked and it seemed identical.  ...so lgtm since CL:2556437 addresses all outstanding feedback that I\u0027m aware of...",
       "revId": "b7aaf9c9da3faa013a275ceeedc82bbec6a703de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01ff541_49f9620f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-07T21:17:04Z",
+      "side": 1,
+      "message": "(I guess I should say: a pick of the FROMLIST patch plus CL:2556437 squashed in)",
+      "parentUuid": "5c165ce2_c14f7989",
+      "revId": "b7aaf9c9da3faa013a275ceeedc82bbec6a703de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

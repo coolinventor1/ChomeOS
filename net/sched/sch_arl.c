@@ -1228,13 +1228,17 @@ static int arl_enqueue(struct sk_buff *skb, struct Qdisc *sch)
 	unsigned int len = qdisc_pkt_len(skb);
 	int ret;
 
-	if (qdisc_pkt_len(skb) > q->params.max_size) {
+	if (len > q->params.max_size) {
 		if (skb_is_gso(skb))
-			return gso_segment(skb, sch);
-		return qdisc_reshape_fail(skb, sch);
-	}
+			ret = gso_segment(skb, sch);
+		else
+			ret = NET_XMIT_DROP;
 
-	ret = qdisc_enqueue(skb, q->qdisc);
+		if (ret != NET_XMIT_SUCCESS)
+			return qdisc_reshape_fail(skb, sch);
+	} else {
+		ret = qdisc_enqueue(skb, q->qdisc);
+	}
 	if (unlikely(ret != NET_XMIT_SUCCESS)) {
 		if (net_xmit_drop_count(ret))
 			qdisc_qstats_drop(sch);
@@ -1524,7 +1528,7 @@ static int arl_dump(struct Qdisc *sch, struct sk_buff *skb)
 			 q->params.buffer / NSEC_PER_USEC)) ||
 	    (nla_put_u64(skb, TCA_ARL_MIN_RATE, q->params.min_rate * 1000)) ||
 	    (nla_put_u32(skb, TCA_ARL_LIMIT, q->params.limit)) ||
-	    (nla_put_u64(skb, TCA_ARL_MAX_BW, q->params.max_bw)) * 1000 ||
+	    (nla_put_u64(skb, TCA_ARL_MAX_BW, q->params.max_bw * 1000)) ||
 	    (nla_put_u32(skb, TCA_ARL_MODE, q->params.mode)) ||
 	    (nla_put_u32(skb, TCA_ARL_LATENCY_HYSTERESIS,
 			 q->params.latency_hysteresis)) ||

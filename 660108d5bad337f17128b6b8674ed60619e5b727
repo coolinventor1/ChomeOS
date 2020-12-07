@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffad108b_a3a5764a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-07T06:57:44Z",
+      "side": 1,
+      "message": "Thanks Michael, we have a fromlist version: https://patchwork.kernel.org/project/linux-mediatek/patch/20201207063127.28051-2-michael.kao@mediatek.com/",
+      "revId": "660108d5bad337f17128b6b8674ed60619e5b727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

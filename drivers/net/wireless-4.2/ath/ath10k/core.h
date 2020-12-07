@@ -465,6 +465,7 @@ struct ath10k_sta {
 	struct ath10k_cfr_capture cfr_capture;
 	bool pspoll_sta_ko_enable;
 	u32 pkt_status[HTT_TX_COMPL_STATES_MAX];
+	u32 tx_retry_count;
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ (5*HZ)

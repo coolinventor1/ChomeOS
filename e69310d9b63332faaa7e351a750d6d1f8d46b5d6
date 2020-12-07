@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29be19c_2c1ab399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-07T23:50:30Z",
+      "side": 1,
+      "message": "Hi Daisuke,\n\nI haven\u0027t had a chance to go through the driver, but a high level comment/question: does this need a kernel driver?\n\nThe host command responses are simple enough that one can call them directly from user-space via ioctl/ectool-via-debugd (which will likely be acceptable from a security perspective). Then only a udev event needs to be surfaced from the kernel.",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ae1f3c_9a063f34",

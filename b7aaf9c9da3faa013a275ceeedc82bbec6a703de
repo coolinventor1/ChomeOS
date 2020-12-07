@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9883cc_6f24c086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-07T21:08:22Z",
+      "side": 1,
+      "message": "I have posted this patch for internal review first and if it looks good, then I can post the same to the mailing list. I have resurrected the V1 patch and added change to have only one scnprintf. ",
+      "revId": "b7aaf9c9da3faa013a275ceeedc82bbec6a703de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

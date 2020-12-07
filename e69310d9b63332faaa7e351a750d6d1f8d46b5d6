@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ae1f3c_9a063f34",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-07T18:59:10Z",
+      "side": 1,
+      "message": "Need to import from platform/ec/include/ec_commands.h.",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

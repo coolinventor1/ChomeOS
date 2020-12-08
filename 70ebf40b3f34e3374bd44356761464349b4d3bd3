@@ -16,6 +16,23 @@
       "message": "Drop:\n  CL:2242708 HACK: config: MALI: Temp disable devfreq thermal config",
       "revId": "70ebf40b3f34e3374bd44356761464349b4d3bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecd49aa_15eea07b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 277
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-08T07:13:08Z",
+      "side": 1,
+      "message": "CK/Yidi,\nPlease help to squash the fixup CL:2578579 to CL:2567833.",
+      "revId": "70ebf40b3f34e3374bd44356761464349b4d3bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

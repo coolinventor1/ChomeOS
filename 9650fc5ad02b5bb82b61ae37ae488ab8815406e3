@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b72bb1_c1a47490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-12-08T07:52:17Z",
+      "side": 1,
+      "message": "The other half of this backport: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2305534.\n\nThe diff looks correct and I think we don\u0027t currently use this component. CR+1.",
+      "revId": "9650fc5ad02b5bb82b61ae37ae488ab8815406e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

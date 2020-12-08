@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e669ca_f3929971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2020-12-08T20:54:25Z",
+      "side": 1,
+      "message": "upstream commit 7b16994437c7 (\"Makefile: Improve compressed debug info support detection\") was a fix to this patch that should get backported together with this, or not at all.  Personally, I think BACKPORT on the LLVM_IAS change is cleaner; it\u0027s what I plan on doing once it hits mainline.  That would make a few of these dependencies unnecessary.",
+      "revId": "3ee72c1977f1f6f59e86ae235a410bd57c77dbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

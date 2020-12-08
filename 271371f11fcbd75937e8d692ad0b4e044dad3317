@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf42752_d9652014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-08T10:05:18Z",
+      "side": 1,
+      "message": "Dmitry: Wondering if you have some ideas how to do this properly. Basically I\u0027d like to call HID GET_REPORT to get the input report right after probe, so that we can read an accurate folded status.\n\nHowever, when I do this, I hit an issue where hdev-\u003edriver_input_lock is held, so hid_input_report is not called properly... Ideas?",
+      "revId": "271371f11fcbd75937e8d692ad0b4e044dad3317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

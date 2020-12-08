@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143923e1_44dba98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-08T10:34:46Z",
+      "side": 1,
+      "message": "An alternative... Makes me a bit uncomfortable to copy-paste all that code though...",
+      "revId": "e461886dd940eacfbcea9e4474c70290312bab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

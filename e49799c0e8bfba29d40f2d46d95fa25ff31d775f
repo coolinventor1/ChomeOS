@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b4f704_a2459b16",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-12-08T19:48:36Z",
+      "side": 1,
+      "message": "I\u0027d suggest we also edit the comment above to reflect the actual implementation.  Perhaps just removing the comment makes the most sense since the code is trivial.",
+      "range": {
+        "startLine": 1360,
+        "startChar": 1,
+        "endLine": 1360,
+        "endChar": 51
+      },
+      "revId": "e49799c0e8bfba29d40f2d46d95fa25ff31d775f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

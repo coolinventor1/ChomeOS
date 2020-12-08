@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af567e79_c7d9bedc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-12-08T19:46:11Z",
+      "side": 1,
+      "message": "I asked this in https://b.corp.google.com/issues/172095861#comment4 also, can we post this upstream and land this as FROMLIST?",
+      "revId": "96f1a574d166d130f9fa57d1e3e84876208f3a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

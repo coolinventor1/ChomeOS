@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f24d2e1_de4e016a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-12-08T19:30:59Z",
+      "side": 1,
+      "message": "@Prashant, @Rajat\n\nCould you kindly review the latest updates here for de-authorizing?",
+      "revId": "c92385f64ce9d8036e46f04ed74df5f829bead7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

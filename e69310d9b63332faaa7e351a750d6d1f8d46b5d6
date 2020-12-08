@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e325fdac_e5ce2283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-08T19:48:00Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think we want this feature to have dependency on ectool or debugd\n\nHmm. Well, other shipping platform2/ code has these dependencies which is why the suggestion; FWIW the essence was that this can be called from userspace directly (via IOCTL to the EC device).",
+      "parentUuid": "b626c02c_62320988",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e4cb08_e851f2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-08T19:48:00Z",
+      "side": 1,
+      "message": "Thanks for your response.\n\nUnfortunately I\u0027m a little backed up on other tasks, so am not going to have cycles for ~2 weeks to devote time to reviewing this.\n\nBest regards,",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ae1f3c_9a063f34",

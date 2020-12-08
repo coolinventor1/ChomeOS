@@ -52,6 +52,24 @@
       "parentUuid": "68311a32_35175eee",
       "revId": "96f1a574d166d130f9fa57d1e3e84876208f3a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909fa668_ff04b8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-12-08T20:49:52Z",
+      "side": 1,
+      "message": "I believe that Mika only posts his patches once the next available window opens, but we can certainly ask.",
+      "parentUuid": "7976f0ce_aac63a52",
+      "revId": "96f1a574d166d130f9fa57d1e3e84876208f3a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I asked this in https://b.corp.google.com/issues/172095861#comment4 also, can we post this upstream and land this as FROMLIST?",
       "revId": "96f1a574d166d130f9fa57d1e3e84876208f3a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68311a32_35175eee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-12-08T20:25:19Z",
+      "side": 1,
+      "message": "Apologies, I hadn\u0027t seen the update. So Mika plans to upstream this, but doesn\u0027t plan to submit until the v5.11 window opens, I believe (in his email, he said v5.12, but i think that was meant for when the v5.11 window opens).",
+      "parentUuid": "af567e79_c7d9bedc",
+      "revId": "96f1a574d166d130f9fa57d1e3e84876208f3a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

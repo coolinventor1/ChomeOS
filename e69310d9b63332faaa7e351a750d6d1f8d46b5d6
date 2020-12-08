@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b626c02c_62320988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-08T17:34:16Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nI don\u0027t think we want this feature to have dependency on ectool or debugd. It\u0027s a framework for all peripheral charging ports. I expect the command will be more complex as other protocols (e.g. WPC Qi) are added.",
+      "parentUuid": "e29be19c_2c1ab399",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ae1f3c_9a063f34",

@@ -1716,8 +1716,11 @@ static void nvme_config_write_zeroes(struct gendisk *disk, struct nvme_ns *ns)
 	u64 max_blocks;
 
 	if (!(ns->ctrl->oncs & NVME_CTRL_ONCS_WRITE_ZEROES) ||
-	    (ns->ctrl->quirks & NVME_QUIRK_DISABLE_WRITE_ZEROES))
+	    (ns->ctrl->quirks & NVME_QUIRK_DISABLE_WRITE_ZEROES)) {
+		WARN_ONCE(1, "DISABLE WRITE ZEROS");
 		return;
+	}
+		WARN_ONCE(1, "ENABLE WRITE ZEROS");
 	/*
 	 * Even though NVMe spec explicitly states that MDTS is not
 	 * applicable to the write-zeroes:- "The restriction does not apply to

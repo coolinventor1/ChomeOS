@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57bd29f_4845d3d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-08T02:23:36Z",
+      "side": 1,
+      "message": "this probably also means that my original patch was mostly working for the cases I tested by way of having extra events included (like, I thought I was masking EC_HOST_EVENT_BATTERY_LOW and EC_HOST_EVENT_BATTERY_CRITICAL, and instead I was masking EC_HOST_EVENT_BATTERY_CRITICAL and EC_HOST_EVENT_BATTERY -- but that still caught the particular battery events I was looking at, because I also included a lower-numbered event (EC_HOST_EVENT_AC_DISCONNECTED)).\n\nThat\u0027s probably a good reason to submit CL:2576309 alongside this upstream, because it helps fill in the gaps on events I probably saw but was getting the wrong bit by chance.\n\nAlso, regarding upstreaming: the formatting, etc., looks fine to me. Maybe a tiny note about how the next patch is related (helping fill in the gaps after getting the mask \"correct\") could help. And dropping the BUG\u003d/TEST\u003d/Change-Id (which mean nothing upstream) along the way. Ping your favorite nearby upstream-er if you need more tips. (BTW, in case it\u0027s your first time: I don\u0027t see a lot of Google-specific notes about upstreaming. go/bt-upstreaming is one of the better places I\u0027ve seen.)\n\nCR+1 for now",
+      "revId": "ac0c1da30172da7dfe608c3fee7c66e97f4974d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

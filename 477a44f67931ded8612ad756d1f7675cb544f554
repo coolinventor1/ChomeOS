@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4ca17d_937aaa77",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-12-08T07:05:37Z",
+      "side": 1,
+      "message": "nit:\n\nint build_lbl_len, err \u003d 0;\nchar cmd, build_label[QCA_FW_BUILD_VER_LEN];",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 18
+      },
+      "revId": "477a44f67931ded8612ad756d1f7675cb544f554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c79691a_ab3355ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 278
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-08T08:35:08Z",
+      "side": 1,
+      "message": "Update CL:2567833 CHROMIUM: arm64: dts: mt8192: add rt1015p specific dtsi\n  Squash CL:2578579 FIXUP: CHROMIUM: arm64: dts: mt8192: add rt1015p specific dtsi\n\nDrop PCIE WIP series\n  CL:2569193 WIP: PCI: mediatek: PCIe doesn\u0027t control Vaux\n  CL:2534440 WIP: PCI: mediatek: Fix PCIe resume\n  CL:2513057 WIP: PCI: mediatek: Fixup PCIe host driver suspend\n  CL:2469651 WIP: PCI: mediatek: PCIe fix no EP\n  CL:2428404 WIP: PCI: mediatek: PCIe host driver fix refclk\n  CL:2425546 WIP: PCI: mediatek: PCIe host driver fix suspend\n  CL:2196262 HACK: pci: mediatek: HACK SPM registers\n  CL:2172921 WIP: PCI: mediatek: Add PCIe host driver\n\nBackport PCIE FROMLIST v5\n  CL:2578580 WIP: PCI: mediatek: PCIe host driver for v5\n  CL:2573970 CHROMIUM: config: Add PCIe config\n  CL:2573188 WIP: arm64: dts: mt8192: Fix WiFi device node\n  CL:2573187 WIP: arm64: dts: mt8192: Fix PCIe device node for upstream\n  CL:2577101 FROMLIST: dt-bindings: PCI: mediatek: Add YAML schema\n  CL:2577102 BACKPORT: FROMLIST: PCI: mediatek-gen3: Add MediaTek Gen3 driver for MT8192\n  CL:2577101 FROMLIST: dt-bindings: PCI: mediatek: Add YAML schema\n  \n  \n",
+      "revId": "f44142fa6c725c8b385311ecba75382436185aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

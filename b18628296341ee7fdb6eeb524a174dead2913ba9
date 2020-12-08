@@ -16,6 +16,29 @@
       "message": "It compiles",
       "revId": "b18628296341ee7fdb6eeb524a174dead2913ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65ac620_ef6eec6b",
+        "filename": "arch/arm64/kernel/perf_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-08T20:16:34Z",
+      "side": 1,
+      "message": "I think this is called too early for cpufreq to have a registered device. At least most of the time the cpufreq driver is registered by cpufreq-dt and the perf nmi code is called earlier than that. This is also entangled with some x86 hack that we\u0027re carrying around. Yay!",
+      "range": {
+        "startLine": 1329,
+        "startChar": 16,
+        "endLine": 1329,
+        "endChar": 39
+      },
+      "revId": "b18628296341ee7fdb6eeb524a174dead2913ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

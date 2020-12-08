@@ -4,10 +4,24 @@
  *
  * Copyright 2020 Google LLC.
  */
+#include <dt-bindings/gpio/gpio.h>
+
+#include "mt8183-pinfunc.h"
 
 / {
-	max98357a: max98357a {
+	max98357a {
+		pinctrl-names = "default";
+		pinctrl-0 = <&max98357a_pins_default>;
 		compatible = "maxim,max98357a";
-		sdmode-gpios = <&pio 175 0>;
+		sdmode-gpios = <&pio 175 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&pio {
+	max98357a_pins_default: max98357a_pins {
+		pins {
+			pinmux = <PINMUX_GPIO175__FUNC_GPIO175>;
+			output-low;
+		};
 	};
 };

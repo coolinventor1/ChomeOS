@@ -828,6 +828,8 @@
 				      "spmimst_clk_mux";
 			assigned-clocks = <&topckgen CLK_TOP_PWRAP_ULPOSC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_OSC_D10>;
+			#address-cells = <2>;
+			#size-cells = <2>;
 		};
 
 		gce: mailbox@10228000 {

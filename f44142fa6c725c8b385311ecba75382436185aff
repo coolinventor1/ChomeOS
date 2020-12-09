@@ -33,6 +33,24 @@
       "message": "Hi,\nPlease help squash the following CLs:\nCL:2580624 into CL:2331788\nCL:2580625 into CL:2507199\nCL:2580626 into CL:2478743\n\nAlso please help check if the following two fixups are correct and squash them:\nCL:2580627 into CL:2228108\nCL:2580628 into CL:2172923",
       "revId": "f44142fa6c725c8b385311ecba75382436185aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9533e20a_268281fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 278
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-09T10:15:16Z",
+      "side": 1,
+      "message": "CL:2580628 is not needed. bus-range is defined CL:2172923.",
+      "parentUuid": "81a00b6b_1ba69ab0",
+      "revId": "f44142fa6c725c8b385311ecba75382436185aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5499a5b_6f7ed303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 279
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-09T10:15:16Z",
+      "side": 1,
+      "message": "Squash:\n  CL:2580624 into CL:2331788\n  CL:2580625 into CL:2507199\n  CL:2580626 into CL:2478743\n  CL:2580627 into CL:2228108\n\nUpdate commit message:\n  CL:2492001 TEST-ONLY: clkchk: add clkchk support for MT8192\n  CL:2546673 FROMLIST: clk: mediatek: Remove MT8192 unused clock\n\nDrop:\n  CL:2131651 WIP: drm/panel: Add truly td4330 panel driver\n",
+      "revId": "1de58c6e133e2b549cf6549eaa896b828a82f872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Typically this would include a \"Fixes:\" tag with SHA reference to the original CL.",
       "revId": "fdf33fe6d54ace1cb91e6dac88142a9028bc7a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346382ec_c537bfc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-09T00:52:55Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/html/v4.10/process/submitting-patches.html#using-reported-by-tested-by-reviewed-by-suggested-by-and-fixes",
+      "parentUuid": "a7340c16_4440b21b",
+      "revId": "fdf33fe6d54ace1cb91e6dac88142a9028bc7a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

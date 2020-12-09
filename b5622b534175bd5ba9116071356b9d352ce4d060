@@ -34,6 +34,23 @@
       "parentUuid": "314fe9e2_ade5e20f",
       "revId": "b5622b534175bd5ba9116071356b9d352ce4d060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d673857c_48b0e8f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447572
+      },
+      "writtenOn": "2020-12-09T18:05:55Z",
+      "side": 1,
+      "message": "I think the issue you are trying to address needs to be checked from EC why HPDs are missing sporadically. ",
+      "revId": "b5622b534175bd5ba9116071356b9d352ce4d060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

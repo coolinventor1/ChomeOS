@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04411213_7ab43d49",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T19:43:39Z",
+      "side": 1,
+      "message": "It was manual, I will copy it from EC build.",
+      "parentUuid": "cd536fce_2a0af5be",
+      "range": {
+        "startLine": 1289,
+        "startChar": 1,
+        "endLine": 1291,
+        "endChar": 4
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "831bae6d_69bee63b",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 6
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "Good point: Please add 42 too, even if there isn\u0027t handling or EC kernel data structures being imported for it.",
       "parentUuid": "831bae6d_69bee63b",
+      "range": {
+        "startLine": 1292,
+        "startChar": 39,
+        "endLine": 1292,
+        "endChar": 41
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d3033c_0b28e2b4",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T19:43:39Z",
+      "side": 1,
+      "message": "Ack. I will add 42 as well.",
+      "parentUuid": "651fd546_ea2b7b85",
       "range": {
         "startLine": 1292,
         "startChar": 39,

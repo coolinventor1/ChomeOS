@@ -67,6 +67,23 @@
       "message": "usb quirks LGTM",
       "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8942c9ea_42c46425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-09T02:02:29Z",
+      "side": 1,
+      "message": "On eve, I am getting a crash at boot, I am suspecting this CL: see b/175163962.",
+      "revId": "263447a94c13290a28e6d75e86f3e4a4060ca4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

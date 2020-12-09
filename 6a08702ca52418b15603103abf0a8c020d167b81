@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a3e754_0f209791",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2020-12-09T10:52:09Z",
+      "side": 1,
+      "message": "Could you add a note like this:\n[5.4-arcvm: picked from 5.4]\nto ease identifying where the commit came from later?\n( I documented it in https://docs.google.com/document/d/1PzPNHSf8LKBHQhzyRRnrUUxgdyuZ8b0TWtK7rzzxj_g/edit#bookmark\u003did.wleio8tnhzai )\n\nAlso, please do the same thing for https://crrev.com/c/2581136",
+      "revId": "6a08702ca52418b15603103abf0a8c020d167b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3aeae7c8_b7b5701c",

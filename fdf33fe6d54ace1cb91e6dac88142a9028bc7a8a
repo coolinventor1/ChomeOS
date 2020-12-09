@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7340c16_4440b21b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-09T00:23:40Z",
+      "side": 1,
+      "message": "Typically this would include a \"Fixes:\" tag with SHA reference to the original CL.",
+      "revId": "fdf33fe6d54ace1cb91e6dac88142a9028bc7a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

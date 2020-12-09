@@ -33,6 +33,24 @@
       "message": "1) Does it create /dev/tpm0 as well? It\u0027s been awhile since I looked a VTPM_PROXY... That may bcome a problem on VMs until there\u0027s an actual vtpm process sitting there.\n2) Are there non-VM boards that use the same kernel config and can unintentionally get vtpm proxy as the result?\n\n+groeck, who should be the right reviewer for chromeos/config/ changes?",
       "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6526df07_3ac92f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2020-12-09T21:15:50Z",
+      "side": 1,
+      "message": "1) Enable this module would not create /dev/tpm0 directly. It would create /dev/vtpmx. User space process could use vtpmx to create /dev/tpmX. If no user space process open that file, virtual TPM wouldn\u0027t be created.\nAnd there are some related CLs which used /dev/vtpmx to create /dev/tpm0 :\nhttps://chromium-review.googlesource.com/c/chromiumos/platform2/+/2571616\nhttps://chromium-review.googlesource.com/c/chromiumos/platform2/+/2577138\nhttps://chromium-review.googlesource.com/c/chromiumos/platform2/+/2577139\n\n2) good question, seems amd64-generic(VM), galaxy, lakitu, and some internal boards would get vtpm proxy on them.",
+      "parentUuid": "3185525c_fe2a4253",
+      "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -172,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd536fce_2a0af5be",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-09T19:39:17Z",
+      "side": 1,
+      "message": "I think the EC build generates kernel headers. Did you copy from there, or was this manual?",
+      "parentUuid": "eef4b686_99b17913",
+      "range": {
+        "startLine": 1289,
+        "startChar": 1,
+        "endLine": 1291,
+        "endChar": 4
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "831bae6d_69bee63b",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 6
@@ -183,6 +207,30 @@
       "writtenOn": "2020-12-09T19:30:37Z",
       "side": 1,
       "message": "Any reason we skip 42?",
+      "range": {
+        "startLine": 1292,
+        "startChar": 39,
+        "endLine": 1292,
+        "endChar": 41
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651fd546_ea2b7b85",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-09T19:39:17Z",
+      "side": 1,
+      "message": "Good point: Please add 42 too, even if there isn\u0027t handling or EC kernel data structures being imported for it.",
+      "parentUuid": "831bae6d_69bee63b",
       "range": {
         "startLine": 1292,
         "startChar": 39,

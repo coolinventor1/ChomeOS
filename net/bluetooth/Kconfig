@@ -150,4 +150,11 @@ config BT_FEATURE_DEBUG_FUNC_NAMES
 	  When enabled, trace statements will include the function name as a
 	  prefix which may help identify the source code references.
 
+config BT_FEATURE_VS_EXT_EVT
+	bool "Enable runtime option for vendor specific extended events logging"
+	depends on BT && !DYNAMIC_DEBUG
+	help
+	  This provides an option to enable/disable vendor specific extended
+	  events logging at runtime via the experimental features interface.
+
 source "drivers/bluetooth/Kconfig"

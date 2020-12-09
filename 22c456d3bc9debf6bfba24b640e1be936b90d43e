@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9034545_ed5d1139",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T18:02:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7bcea56_fa82ca9f",
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec41aa73_ec5e0b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T18:02:17Z",
+      "side": 1,
+      "message": "Thank you Prashant for the review.\nI will address these comments when I post these patches upstream. ",
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767a6340_766e221f",
@@ -41,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca48fde_c93518d7",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T18:02:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "767a6340_766e221f",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d082a7_a932bca4",
@@ -54,6 +113,30 @@
       "writtenOn": "2020-12-09T04:59:07Z",
       "side": 1,
       "message": "nit: save a level of indentation by framing it like so:\n\n  if (!typec-\u003eec_requires_ap_ack)\n      return ret;\n\n....",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 2
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24403e8_80a8d3c3",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-09T18:02:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7d082a7_a932bca4",
       "range": {
         "startLine": 545,
         "startChar": 1,

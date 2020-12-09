@@ -16,6 +16,23 @@
       "message": "Hello, please help me review this change.\nI\u0027m not sure I added the correct reviewer, if not please help me find the correct reviewer. Thank you.",
       "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3185525c_fe2a4253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2020-12-09T20:37:52Z",
+      "side": 1,
+      "message": "1) Does it create /dev/tpm0 as well? It\u0027s been awhile since I looked a VTPM_PROXY... That may bcome a problem on VMs until there\u0027s an actual vtpm process sitting there.\n2) Are there non-VM boards that use the same kernel config and can unintentionally get vtpm proxy as the result?\n\n+groeck, who should be the right reviewer for chromeos/config/ changes?",
+      "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

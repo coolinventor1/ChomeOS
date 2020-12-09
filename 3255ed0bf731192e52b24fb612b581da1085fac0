@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e7c95f_cb2a13b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-09T22:40:44Z",
+      "side": 1,
+      "message": "commented upstream about the Fixes tag, but that\u0027s not worth delaying",
+      "revId": "3255ed0bf731192e52b24fb612b581da1085fac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

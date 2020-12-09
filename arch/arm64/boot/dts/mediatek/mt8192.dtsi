@@ -1316,6 +1316,7 @@
 					   <0 0 0 2 &pcie_intc0 1>,
 					   <0 0 0 3 &pcie_intc0 2>,
 					   <0 0 0 4 &pcie_intc0 3>;
+				bus-range = <1 1>;
 				pcie_intc0: interrupt-controller {
 					interrupt-controller;
 					#address-cells = <0>;

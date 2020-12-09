@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bcea56_fa82ca9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-09T04:59:07Z",
+      "side": 1,
+      "message": "When this is posted, please mention the Chromium OS EC header file link (at the appropriate commit SHA) where the EC commands header update has been imported.",
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767a6340_766e221f",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-09T04:59:07Z",
+      "side": 1,
+      "message": "s/ec_requires_ap_ack/needs_mux_ack\n\nTerms like \"AP\" aren\u0027t used elsewhere in this code so it will be difficult to determine what it means. And we don\u0027t need to mention the EC again in the variable (you can add a comment for the member if you\u0027d like to elaborate that the EC needs the ack).",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d082a7_a932bca4",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-09T04:59:07Z",
+      "side": 1,
+      "message": "nit: save a level of indentation by framing it like so:\n\n  if (!typec-\u003eec_requires_ap_ack)\n      return ret;\n\n....",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 2
+      },
+      "revId": "22c456d3bc9debf6bfba24b640e1be936b90d43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

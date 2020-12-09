@@ -69,6 +69,24 @@
       "parentUuid": "9533e20a_268281fb",
       "revId": "f44142fa6c725c8b385311ecba75382436185aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831c4bcb_9e9ac1f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 278
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-09T10:31:58Z",
+      "side": 1,
+      "message": "I will discuss with Qizhong for this warning.",
+      "parentUuid": "b6a3c67f_6e331afc",
+      "revId": "f44142fa6c725c8b385311ecba75382436185aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

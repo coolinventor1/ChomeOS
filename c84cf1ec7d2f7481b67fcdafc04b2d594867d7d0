@@ -33,6 +33,23 @@
       "message": "TianShu and team at Intel will run internal validation tests and once passed they will +2 the CL and we will land and it. This is how we usually route IPU6 patches (including those that come from google).",
       "revId": "c84cf1ec7d2f7481b67fcdafc04b2d594867d7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d19b17_b6641ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-09T22:30:44Z",
+      "side": 1,
+      "message": "Any objections against moving forward with this patch ?",
+      "revId": "c84cf1ec7d2f7481b67fcdafc04b2d594867d7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

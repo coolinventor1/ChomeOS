@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf7efe8_0dd57328",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-09T08:56:05Z",
+      "side": 1,
+      "message": "Are we fine here without any debouncing?",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de3f835_a3495ec6",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-09T08:56:05Z",
+      "side": 1,
+      "message": "Is there a way to distinguish the case where no GPIO is provided from the case it was provided but there was an error setting up an IRQ on it?",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

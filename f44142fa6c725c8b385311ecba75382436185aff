@@ -51,6 +51,24 @@
       "parentUuid": "81a00b6b_1ba69ab0",
       "revId": "f44142fa6c725c8b385311ecba75382436185aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a3c67f_6e331afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 278
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-12-09T10:21:49Z",
+      "side": 1,
+      "message": "There\u0027s dts warning when compiling the kernel without CL:2580628:\n\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1320.5-29: Warning (pci_device_bus_num): /soc/pcie@11230000/\npcie@0,0/rtw_wifi@0,0:bus-range: PCI bus number 1 out of range, expected (0 - 0)\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1320.5-29: Warning (pci_device_bus_num): /soc/pcie@11230000/\npcie@0,0/rtw_wifi@0,0:bus-range: PCI bus number 1 out of range, expected (0 - 0)\n/mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/mediatek/mt8192.dtsi:1320.5-29: Warning (pci_device_bus_num): /soc/pcie@11230000/\npcie@0,0/rtw_wifi@0,0:bus-range: PCI bus number 1 out of range, expected (0 - 0)",
+      "parentUuid": "9533e20a_268281fb",
+      "revId": "f44142fa6c725c8b385311ecba75382436185aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -172,6 +172,29 @@ static void drop_tt(struct mu3h_sch_ep_info *sch_ep)
 	}
 }
 
+static void tt_budget_dump(struct mu3h_sch_tt *tt)
+{
+	struct mu3h_sch_ep_info *sch_ep;
+	int i;
+
+	if (!tt)
+		return;
+
+	pr_info("%s: tt %p:", __func__, tt);
+	list_for_each_entry(sch_ep,  &tt->ep_list, tt_endpoint)
+		pr_info (" ep %p bw %u x %u @ %u\n",
+				sch_ep, sch_ep->bw_cost_per_microframe,
+				sch_ep->budget_low,
+				sch_ep->offset);
+
+	for (i = 0; i < XHCI_MTK_MAX_ESIT; i++) {
+		if (!(i & 7))
+			pr_cont("\n");
+		pr_cont("%4u", tt->budget[i]);
+	}
+	pr_cont("\n");
+}
+
 static bool tt_budget_check(struct mu3h_sch_ep_info *sch_ep, u32 offset)
 {
 	int i, j;
@@ -200,6 +223,7 @@ static void tt_budget_load(struct mu3h_sch_ep_info *sch_ep)
 			sch_ep->sch_tt->budget[i + j + 1] += bw;
 
 	list_add_tail(&sch_ep->tt_endpoint, &sch_ep->sch_tt->ep_list);
+	pr_info("%s: bw %u sch_ep %p sch_tt %p @%u\n", __func__, bw, sch_ep, sch_ep->sch_tt, sch_ep->offset);
 }
 
 static void tt_budget_unload(struct mu3h_sch_ep_info *sch_ep)
@@ -210,6 +234,7 @@ static void tt_budget_unload(struct mu3h_sch_ep_info *sch_ep)
 	if (!sch_ep->sch_tt)
 		return;
 
+	pr_info("%s: bw %u sch_ep %p sch_tt %p\n", __func__, bw, sch_ep, sch_ep->sch_tt);
 	for (i = sch_ep->offset; i < XHCI_MTK_MAX_ESIT; i += sch_ep->esit)
 		for (j = 0; j < sch_ep->budget_low; j++)
 			sch_ep->sch_tt->budget[i + j + 1] -= bw;
@@ -503,6 +528,8 @@ static int check_sch_bw(struct usb_device *udev,
 	const u32 bw_boundary = get_bw_boundary(udev);
 	struct mu3h_sch_tt *tt = NULL;
 
+	pr_info("%s: ep %p\n", __func__, sch_ep);
+
 	if (is_fs_or_ls(udev->speed)) {
 		tt = find_tt(udev, sch_ep);
 		if (IS_ERR(tt))
@@ -524,16 +551,19 @@ static int check_sch_bw(struct usb_device *udev,
 
 		bw = get_max_bw(sch_bw, sch_ep, offset);
 
-		if (bw > bw_boundary)
-			continue;
-
 		if (min_bw > bw) {
 			min_bw = bw;
 			idx = offset;
 		}
+
+		if (bw > bw_boundary)
+			continue;
+
 		if (bw == 0)
 			break;
 	}
+
+	pr_info("%s: best offset %d, up-bw %u\n", __func__, idx, min_bw);
 
 	if (idx < 0) {
 		drop_tt(sch_ep);
@@ -644,6 +674,8 @@ int xhci_mtk_add_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 
 	list_add_tail(&sch_ep->endpoint, &mtk->bw_ep_list_new);
 
+	pr_info("%s: ep %p\n", __func__, sch_ep);
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(xhci_mtk_add_ep_quirk);
@@ -652,6 +684,8 @@ static void xhci_mtk_drop_ep(struct xhci_hcd_mtk *mtk, struct usb_device *udev,
 			     struct mu3h_sch_ep_info *sch_ep)
 {
 	struct mu3h_sch_bw_info *sch_bw = get_bw_info(mtk, udev, sch_ep->ep);
+
+	pr_info("%s: ep %p\n", __func__, sch_ep);
 
 	update_bus_bw(sch_bw, sch_ep, false);
 
@@ -676,7 +710,7 @@ void xhci_mtk_drop_ep_quirk(struct usb_hcd *hcd, struct usb_device *udev,
 	virt_dev = xhci->devs[udev->slot_id];
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->in_ctx);
 
-	xhci_dbg(xhci, "%s() type:%d, speed:%d, mpks:%d, dir:%d, ep:%p\n",
+	xhci_info(xhci, "%s() type:%d, speed:%d, mpks:%d, dir:%d, ep:%p\n",
 		__func__, usb_endpoint_type(&ep->desc), udev->speed,
 		usb_endpoint_maxp(&ep->desc),
 		usb_endpoint_dir_in(&ep->desc), ep);
@@ -701,18 +735,34 @@ int xhci_mtk_check_bandwidth(struct usb_hcd *hcd, struct usb_device *udev)
 	struct xhci_virt_device *virt_dev = xhci->devs[udev->slot_id];
 	struct mu3h_sch_bw_info *sch_bw;
 	struct mu3h_sch_ep_info *sch_ep, *tmp;
-	int ret;
+	struct mu3h_sch_ep_info *sch_ep_dump = NULL;
+	int ret = 0;
 
-	dev_dbg(&udev->dev, "%s\n", __func__);
+	dev_info(&udev->dev, "%s\n", __func__);
+
+	list_for_each_entry(sch_ep, &mtk->bw_ep_list_new, endpoint) {
+		pr_info("- new ep %p bw %u x %u esit %u\n", sch_ep,
+				sch_ep->bw_cost_per_microframe,
+				sch_ep->budget_low,
+				sch_ep->esit);
+	}
 
 	list_for_each_entry(sch_ep, &mtk->bw_ep_list_new, endpoint) {
 		sch_bw = get_bw_info(mtk, udev, sch_ep->ep);
 		ret = check_sch_bw(udev, sch_bw, sch_ep);
 
-		if (ret < 0) {
-			xhci_err(xhci, "Not enough bandwidth!\n");
-			return ret;
-		}
+		if (ret < 0)
+			break;
+
+		sch_ep_dump = sch_ep;
+	}
+
+	if (sch_ep_dump)
+		tt_budget_dump(sch_ep_dump->sch_tt);
+
+	if (ret < 0) {
+		xhci_err(xhci, "Not enough bandwidth!\n");
+		return ret;
 	}
 
 	list_for_each_entry_safe(sch_ep, tmp, &mtk->bw_ep_list_new, endpoint) {
@@ -745,7 +795,7 @@ void xhci_mtk_reset_bandwidth(struct usb_hcd *hcd, struct usb_device *udev)
 	struct xhci_hcd_mtk *mtk = hcd_to_mtk(hcd);
 	struct mu3h_sch_ep_info *sch_ep, *tmp;
 
-	dev_dbg(&udev->dev, "%s\n", __func__);
+	dev_info(&udev->dev, "%s\n", __func__);
 
 	list_for_each_entry_safe(sch_ep, tmp, &mtk->bw_ep_list_new, endpoint) {
 		xhci_mtk_drop_ep(mtk, udev, sch_ep);

@@ -16,6 +16,24 @@
       "message": "Add the structure you need for the driver in platform/ec/include force, patch the code in kernel.\nYou may want to use the structure in common/body_detection.c as well.",
       "revId": "0b80c93c6413c78a16c2bbf7bb49f9efa7e70507",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68530c0_8cfcfb9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-12-10T06:07:32Z",
+      "side": 1,
+      "message": "Added ec CL(chromium:2581708).",
+      "parentUuid": "22ae533d_b97703e9",
+      "revId": "0b80c93c6413c78a16c2bbf7bb49f9efa7e70507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

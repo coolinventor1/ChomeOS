@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfa638b_4b2d5d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 280
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-10T09:33:58Z",
+      "side": 1,
+      "message": "Update:\n  Squash CL:2583306 into CL:2573188",
+      "revId": "b42bb1d16b1362931241f11f42e26af23158e0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

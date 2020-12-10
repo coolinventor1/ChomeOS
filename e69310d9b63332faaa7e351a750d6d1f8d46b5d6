@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ea8e58_7b596094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-12-10T16:46:34Z",
+      "side": 1,
+      "message": "Let\u0027s split out the changes to common code (drivers/power/supply/power_supply_sysfs) to add WLC to a separate patch, please, and make this one just for the new charger.\n\nIf we\u0027re adding a common type, we should be able to justify it on its own as a power supply type that may be used by other drivers.\n\nI added several of the ones in power_supply some years ago.\n\nThis will make it easier when we upstream this (and we should upstream this).",
+      "revId": "e69310d9b63332faaa7e351a750d6d1f8d46b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ae1f3c_9a063f34",

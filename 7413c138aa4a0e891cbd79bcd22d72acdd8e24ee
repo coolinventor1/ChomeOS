@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d70d248_38bdaee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T00:49:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0f9c971_c024c2b4",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "7413c138aa4a0e891cbd79bcd22d72acdd8e24ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119b770c_0dad0635",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba93a706_89837573",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T00:49:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "119b770c_0dad0635",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "7413c138aa4a0e891cbd79bcd22d72acdd8e24ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9d683b_0311db79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T00:49:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51b0f4c3_8ed1a6f1",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "7413c138aa4a0e891cbd79bcd22d72acdd8e24ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196ea44f_2598dbf1",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba34e174_3f493163",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T00:49:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "196ea44f_2598dbf1",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "7413c138aa4a0e891cbd79bcd22d72acdd8e24ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1046afb_05e7c8ed",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-12-10T00:00:05Z",
       "side": 1,
       "message": "Where is this reference used? Please add a line mentioning that the CL also pulls in the corresponding EC header updates.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "7413c138aa4a0e891cbd79bcd22d72acdd8e24ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cb98c3_323f193d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T00:49:02Z",
+      "side": 1,
+      "message": "Ack. Sorry missed that.",
+      "parentUuid": "a1046afb_05e7c8ed",
       "range": {
         "startLine": 23,
         "startChar": 0,

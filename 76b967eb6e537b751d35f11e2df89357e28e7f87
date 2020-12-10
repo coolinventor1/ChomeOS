@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd52878a_e361dbb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-10T10:27:18Z",
+      "side": 1,
+      "message": "Please split bits that are generic for sc7180 from ones that are specific to coachz and place the latter into sc7180-trogdor-coachz-camera.dtsi.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322a536c_97aa61b9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera-sensor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-10T10:27:18Z",
+      "side": 1,
+      "message": "I guess this file is specific to coachz, so it should be renamed to sc7180-trogdor-coachz-camera.dtsi and included directly from sc7180-trogdor-coachz.dtsi.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8258ab_57a79b17",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera-sensor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-10T10:27:18Z",
+      "side": 1,
+      "message": "What does \"ir-led\" mean here? An infrared LED? I don\u0027t recall us having one.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756177f8_b4a44abe",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-10T10:27:18Z",
+      "side": 1,
+      "message": "Please move this to the trogdor-coachz.dtsi, because there are trogdor variants without MIPI cameras.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

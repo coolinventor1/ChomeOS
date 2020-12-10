@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8854865_b48db863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-10T11:19:16Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "cd52878a_e361dbb2",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "322a536c_97aa61b9",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-10T10:27:18Z",
       "side": 1,
       "message": "I guess this file is specific to coachz, so it should be renamed to sc7180-trogdor-coachz-camera.dtsi and included directly from sc7180-trogdor-coachz.dtsi.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8b0a95_a262b9ce",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera-sensor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-10T11:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "322a536c_97aa61b9",
       "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c68ecf_a12c5cb4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-camera-sensor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-10T11:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8258ab_57a79b17",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "756177f8_b4a44abe",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-12-10T10:27:18Z",
       "side": 1,
       "message": "Please move this to the trogdor-coachz.dtsi, because there are trogdor variants without MIPI cameras.",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba12dbb6_ecf2f173",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-10T11:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756177f8_b4a44abe",
       "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

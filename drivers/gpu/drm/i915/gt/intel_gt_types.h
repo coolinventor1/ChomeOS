@@ -22,6 +22,7 @@
 #include "intel_rc6_types.h"
 #include "intel_rps_types.h"
 #include "intel_wakeref.h"
+#include "pxp/intel_pxp.h"
 
 struct drm_i915_private;
 struct i915_ggtt;
@@ -98,6 +99,8 @@ struct intel_gt {
 	struct i915_address_space *vm;
 
 	struct i915_vma *scratch;
+
+	struct intel_pxp pxp;
 };
 
 enum intel_gt_scratch_field {

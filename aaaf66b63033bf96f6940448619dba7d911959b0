@@ -22,6 +22,29 @@
       },
       "revId": "aaaf66b63033bf96f6940448619dba7d911959b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159f32a6_dc029168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-12-10T01:19:01Z",
+      "side": 1,
+      "message": "nit: 2 instances of this in this CL and the previous one.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "aaaf66b63033bf96f6940448619dba7d911959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

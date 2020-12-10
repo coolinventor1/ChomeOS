@@ -1182,6 +1182,8 @@ static int gso_segment(struct sk_buff *skb, struct Qdisc *sch,
 	if (IS_ERR_OR_NULL(segs))
 		return qdisc_drop(skb, sch, to_free);
 
+	if (q->params.mode == ARL_INGRESS)
+		arl_sample_latency_ingress(q, skb);
 	nb = 0;
 	while (segs) {
 		nskb = segs->next;
@@ -1201,6 +1203,7 @@ static int gso_segment(struct sk_buff *skb, struct Qdisc *sch,
 	if (nb > 1)
 		qdisc_tree_reduce_backlog(sch, 1 - nb, prev_len - len);
 	sch->qstats.backlog += len;
+	q->vars.bw_est_bytes_sent += len;
 	consume_skb(skb);
 
 	return nb > 0 ? NET_XMIT_SUCCESS : NET_XMIT_DROP;

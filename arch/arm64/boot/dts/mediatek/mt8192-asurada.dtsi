@@ -1300,6 +1300,7 @@
 		#size-cells = <2>;
 		ranges;
 		num-lanes = <1>;
+		bus-range = <0x1 0x1>;
 	};
 };
 

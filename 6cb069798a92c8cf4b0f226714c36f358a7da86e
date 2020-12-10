@@ -33,6 +33,24 @@
       "message": "This should be part of ec_commands.h.",
       "revId": "6cb069798a92c8cf4b0f226714c36f358a7da86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20316aba_1ad44489",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2020-12-10T06:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d189ce6e_4a1278a2",
+      "revId": "6cb069798a92c8cf4b0f226714c36f358a7da86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

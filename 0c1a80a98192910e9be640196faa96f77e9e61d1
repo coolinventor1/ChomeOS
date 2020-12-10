@@ -51,6 +51,24 @@
       "parentUuid": "3185525c_fe2a4253",
       "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23653cc3_487aee9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2020-12-10T23:50:34Z",
+      "side": 1,
+      "message": "\u003e amd64-generic(VM), galaxy, lakitu, and some internal boards would get vtpm proxy\n\nthis is the biggest concern. can we set it in betty overlay only or enable based on some use flags?",
+      "parentUuid": "6526df07_3ac92f8d",
+      "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

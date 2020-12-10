@@ -16,6 +16,24 @@
       "message": "IMO the correct thing to do is:\n* Disable on ToT.\n* Merge disable on M-88.\n* When it\u0027s fixed, re-enable on ToT.\n\nHaving the hack on only M-88 is just going to generate confusion IMO.",
       "revId": "dc9d325dc569b8d850d60beb859b961975f9e708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a7539d_b6b45120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-12-10T18:49:17Z",
+      "side": 1,
+      "message": "My reason for only disabling on branch was to keep the tast tests running on the hw encoder.",
+      "parentUuid": "c660348d_7dbe560e",
+      "revId": "dc9d325dc569b8d850d60beb859b961975f9e708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

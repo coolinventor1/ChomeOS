@@ -70,6 +70,24 @@
       "parentUuid": "beae33b7_3493963d",
       "revId": "dc9d325dc569b8d850d60beb859b961975f9e708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f514ac_802863bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-12-10T20:11:10Z",
+      "side": 1,
+      "message": "re reading the derisking email, I think it makes sense to disable on ToT and then reenable once qualifications are passed.",
+      "parentUuid": "bcb0dfc2_f798f98e",
+      "revId": "dc9d325dc569b8d850d60beb859b961975f9e708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

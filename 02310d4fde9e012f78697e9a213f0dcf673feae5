@@ -87,6 +87,24 @@
       "parentUuid": "fa37dd0d_804f93d4",
       "revId": "02310d4fde9e012f78697e9a213f0dcf673feae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "930f6eac_52704e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-12-10T11:10:50Z",
+      "side": 1,
+      "message": "Seems like the presubmit hooks might be confused about the arcvm branch. Hikaru, can you take a look?",
+      "parentUuid": "3ec04518_abacac5c",
+      "revId": "02310d4fde9e012f78697e9a213f0dcf673feae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

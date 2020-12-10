@@ -16,6 +16,24 @@
       "message": "Please use the UPSTREAM: tag and drop \"[PATCH]",
       "revId": "d05721cbced5525df2fd16d5275751672fc0e38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf85293_28d7a9ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2020-12-10T22:49:14Z",
+      "side": 1,
+      "message": "Thanks for noticing this. This is backport (https://github.com/ClangBuiltLinux/linux/issues/1190#issuecomment-741292529) of the upstream patch so I\u0027ve added BACKPORT: tag.",
+      "parentUuid": "441569f8_fd586435",
+      "revId": "d05721cbced5525df2fd16d5275751672fc0e38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

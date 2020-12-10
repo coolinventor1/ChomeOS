@@ -68,6 +68,23 @@
       "parentUuid": "f6d19b17_b6641ea2",
       "revId": "c84cf1ec7d2f7481b67fcdafc04b2d594867d7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627c433c_2aeb58ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2020-12-10T11:12:10Z",
+      "side": 1,
+      "message": "Patch verified. Can be merged now.",
+      "revId": "c84cf1ec7d2f7481b67fcdafc04b2d594867d7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

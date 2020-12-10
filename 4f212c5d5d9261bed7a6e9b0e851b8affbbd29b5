@@ -33,6 +33,24 @@
       "message": "Thank you Prashant and Raj for the review. \nI will send out the patches upstream while we wait. ",
       "revId": "4f212c5d5d9261bed7a6e9b0e851b8affbbd29b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bc46d5_a8340810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-12-10T02:16:07Z",
+      "side": 1,
+      "message": "I think EC and kernel code should land simultaneously to prevent any confusion, as we don\u0027t want EC changes land with a dependency on kernel.\n\nIt would be nice if we can add a CQ-DEPEND\u003dCL:\u003cEC CLs\u003e in these kernel CLs and CQ-DEPEND\u003dCL:\u003cKernel CLs\u003e to ensure circular link and simultaneous merge of EC and kernel CLs, so we have Ack solution in one merge.",
+      "parentUuid": "f26f76ee_949b7d8a",
+      "revId": "4f212c5d5d9261bed7a6e9b0e851b8affbbd29b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441569f8_fd586435",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-10T22:03:27Z",
+      "side": 1,
+      "message": "Please use the UPSTREAM: tag and drop \"[PATCH]",
+      "revId": "d05721cbced5525df2fd16d5275751672fc0e38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

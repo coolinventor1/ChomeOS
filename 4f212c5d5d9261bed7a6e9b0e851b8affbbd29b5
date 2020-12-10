@@ -16,6 +16,23 @@
       "message": "LGTM, but let\u0027s wait for the EC stuff to land.\n\nOnce it does. Kindly bump this CL and we can move forward.",
       "revId": "4f212c5d5d9261bed7a6e9b0e851b8affbbd29b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a59d2a_dbeb5879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T02:07:40Z",
+      "side": 1,
+      "message": "Thank you Prashant and Raj for the review. \nI will send out the patches upstream while we wait. ",
+      "revId": "4f212c5d5d9261bed7a6e9b0e851b8affbbd29b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

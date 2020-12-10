@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d669bb8_dfe4dd07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T01:28:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2238ede7_0ea03bb9",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "aaaf66b63033bf96f6940448619dba7d911959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "159f32a6_dc029168",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-10T01:19:01Z",
       "side": 1,
       "message": "nit: 2 instances of this in this CL and the previous one.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "aaaf66b63033bf96f6940448619dba7d911959b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f7470d_61ec8168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-10T01:28:49Z",
+      "side": 1,
+      "message": "I have this problem with Googlesource :(",
+      "parentUuid": "159f32a6_dc029168",
       "range": {
         "startLine": 30,
         "startChar": 0,

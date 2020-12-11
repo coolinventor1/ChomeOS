@@ -10,6 +10,7 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/of.h>
+#include <linux/remoteproc/mtk_scp.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
@@ -87,8 +88,10 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 	void __iomem *vdec_misc_addr;
 
 	ctx = mtk_vcodec_get_curr_ctx(dev);
+	if (dev->hw_id == MTK_VDEC_LAT0)
+		ctx->time1[ctx->irq_time] = mtk_vcodec_get_time();
 
-	if (dev->hw_id == MTK_VDEC_LAT0) {
+	if (dev->hw_id == MTK_VDEC_LAT1) {
 		/* check if HW active or not */
 		cg_status = readl(dev->reg_base[VDEC_SYS]);
 		if ((cg_status & VDEC_HW_ACTIVE) != 0) {
@@ -99,11 +102,16 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 	}
 
 	vdec_misc_addr = dev->reg_base[VDEC_MISC] + VDEC_IRQ_CFG_REG;
+	if (dev->hw_id == MTK_VDEC_LAT0)
+		ctx->time2[ctx->irq_time] = mtk_vcodec_get_time();
 	dec_done_status = readl(vdec_misc_addr);
-	ctx->irq_status = dec_done_status;
+	if (dev->hw_id == MTK_VDEC_LAT0)
+		ctx->time3[ctx->irq_time] = mtk_vcodec_get_time();
 	if ((dec_done_status & MTK_VDEC_IRQ_STATUS_DEC_SUCCESS) !=
 		MTK_VDEC_IRQ_STATUS_DEC_SUCCESS)
 		return IRQ_HANDLED;
+	if (dev->hw_id == MTK_VDEC_LAT0)
+		ctx->time4[ctx->irq_time] = mtk_vcodec_get_time();
 
 	/* clear interrupt */
 	writel((readl(vdec_misc_addr) | VDEC_IRQ_CFG), vdec_misc_addr);
@@ -120,6 +128,8 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 			"mtk_vcodec_dec_core_irq_handler :wake up ctx %d, dec_done_status=%x",
 			ctx->id, dec_done_status);
 	}
+	if (dev->hw_id == MTK_VDEC_LAT0)
+		ctx->time5[ctx->irq_time] = mtk_vcodec_get_time();
 
 	return IRQ_HANDLED;
 }

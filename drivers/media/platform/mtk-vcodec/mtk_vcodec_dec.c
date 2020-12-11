@@ -167,10 +167,10 @@ void mtk_vcodec_dec_set_default_params(struct mtk_vcodec_ctx *ctx)
 
 	v4l_bound_align_image(&q_data->coded_width,
 				MTK_VDEC_MIN_W,
-				MTK_VDEC_MAX_W, 4,
+				VCODEC_DEC_4K_CODED_WIDTH, 4,
 				&q_data->coded_height,
 				MTK_VDEC_MIN_H,
-				MTK_VDEC_MAX_H, 5, 6);
+				VCODEC_DEC_4K_CODED_HEIGHT, 5, 6);
 
 	q_data->sizeimage[0] = q_data->coded_width * q_data->coded_height;
 	q_data->bytesperline[0] = q_data->coded_width;
@@ -239,10 +239,10 @@ static int vidioc_try_fmt(struct v4l2_format *f,
 
 	pix_fmt_mp->width = clamp(pix_fmt_mp->width,
 				MTK_VDEC_MIN_W,
-				MTK_VDEC_MAX_W);
+				VCODEC_DEC_4K_CODED_WIDTH);
 	pix_fmt_mp->height = clamp(pix_fmt_mp->height,
 				MTK_VDEC_MIN_H,
-				MTK_VDEC_MAX_H);
+				VCODEC_DEC_4K_CODED_HEIGHT);
 
 	if (f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		pix_fmt_mp->num_planes = 1;
@@ -260,16 +260,16 @@ static int vidioc_try_fmt(struct v4l2_format *f,
 		tmp_h = pix_fmt_mp->height;
 		v4l_bound_align_image(&pix_fmt_mp->width,
 					MTK_VDEC_MIN_W,
-					MTK_VDEC_MAX_W, 6,
+					VCODEC_DEC_4K_CODED_WIDTH, 6,
 					&pix_fmt_mp->height,
 					MTK_VDEC_MIN_H,
-					MTK_VDEC_MAX_H, 6, 9);
+					VCODEC_DEC_4K_CODED_HEIGHT, 6, 9);
 
 		if (pix_fmt_mp->width < tmp_w &&
-			(pix_fmt_mp->width + 64) <= MTK_VDEC_MAX_W)
+			(pix_fmt_mp->width + 64) <= VCODEC_DEC_4K_CODED_WIDTH)
 			pix_fmt_mp->width += 64;
 		if (pix_fmt_mp->height < tmp_h &&
-			(pix_fmt_mp->height + 64) <= MTK_VDEC_MAX_H)
+			(pix_fmt_mp->height + 64) <= VCODEC_DEC_4K_CODED_HEIGHT)
 			pix_fmt_mp->height += 64;
 
 		mtk_v4l2_debug(0,
@@ -550,7 +550,7 @@ static int vidioc_enum_framesizes(struct file *file, void *priv,
 
 		fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
 		fsize->stepwise = dec_pdata->vdec_framesizes[i].stepwise;
-		if (!(ctx->dev->dec_capability &
+		if ((ctx->dev->dec_capability &
 				VCODEC_CAPABILITY_4K_DISABLED)) {
 			mtk_v4l2_debug(3, "4K is enabled");
 			fsize->stepwise.max_width =

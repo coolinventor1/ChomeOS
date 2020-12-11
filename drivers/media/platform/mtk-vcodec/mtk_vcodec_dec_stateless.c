@@ -4,6 +4,7 @@
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <linux/module.h>
+#include <linux/remoteproc/mtk_scp.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
@@ -94,8 +95,8 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 	{
 		.fourcc	= V4L2_PIX_FMT_H264_SLICE,
-		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
-				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
+		.stepwise = {  MTK_VDEC_MIN_W, VCODEC_DEC_4K_CODED_WIDTH, 16,
+				MTK_VDEC_MIN_H, VCODEC_DEC_4K_CODED_HEIGHT, 16 },
 	},
 	{
 		.fourcc	= V4L2_PIX_FMT_VP9_FRAME,
@@ -286,7 +287,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 	struct media_request *src_buf_req;
 	bool res_chg = false;
 	int ret;
+	unsigned long start_time;
 
+	start_time = mtk_vcodec_get_time();
 	src_vb2_v4l2 = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	if (src_vb2_v4l2 == NULL) {
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
@@ -350,6 +353,10 @@ static void mtk_vdec_worker(struct work_struct *work)
 	}
 
 	v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+
+	if (ctx->work_count < 4000) {
+		ctx->work_time[ctx->work_count++] = mtk_vcodec_get_delta_time(start_time);
+	}
 }
 
 static void vb2ops_vdec_stateless_buf_queue(struct vb2_buffer *vb)

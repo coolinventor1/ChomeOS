@@ -8,6 +8,8 @@
 
 #include <linux/platform_device.h>
 
+#define test_count 100
+
 typedef void (*scp_ipi_handler_t) (void *data,
 				   unsigned int len,
 				   void *priv);
@@ -64,5 +66,7 @@ unsigned int scp_get_vdec_hw_capa(struct mtk_scp *scp);
 unsigned int scp_get_venc_hw_capa(struct mtk_scp *scp);
 
 void *scp_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr);
+unsigned long mtk_vcodec_get_delta_time(unsigned long start_time);
+unsigned long mtk_vcodec_get_time(void);
 
 #endif /* _MTK_SCP_H */

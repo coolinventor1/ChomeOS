@@ -10,8 +10,28 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/remoteproc/mtk_scp.h>
-
+#include <linux/ktime.h>
 #include "mtk_common.h"
+
+unsigned long scp_time[4000];
+unsigned long scp_count;
+unsigned long mtk_vcodec_get_time(void)
+{
+	ktime_t start_time;
+
+	start_time = ktime_get();
+	return ktime_to_ns(start_time);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_get_time);
+
+unsigned long mtk_vcodec_get_delta_time(unsigned long start_time)
+{
+	ktime_t end_time;
+
+	end_time = ktime_get();
+	return (ktime_to_ns(end_time) - start_time);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_get_delta_time);
 
 /**
  * scp_ipi_register() - register an ipi function
@@ -156,7 +176,7 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 		 unsigned int wait)
 {
 	struct mtk_share_obj __iomem *send_obj = scp->send_buf;
-	unsigned long timeout;
+	unsigned long timeout, start_time;
 	int ret;
 
 	if (WARN_ON(id <= SCP_IPI_INIT) || WARN_ON(id >= SCP_IPI_MAX) ||
@@ -165,6 +185,8 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 		return -EINVAL;
 
 	mutex_lock(&scp->send_lock);
+	if (*(unsigned int *)buf == 0xA003)
+		start_time = mtk_vcodec_get_time();
 
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
@@ -203,6 +225,15 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 			ret = -EIO;
 		else
 			ret = 0;
+	}
+
+	if (scp_count < test_count && *(unsigned int *)buf == 0xA003)
+		scp_time[scp_count++] = mtk_vcodec_get_delta_time(start_time);
+
+	if (scp_count == test_count) {
+		//for (i = 0; i < scp_count; i++)
+			//printk("ipi[%d] decode time: %lld\n", i, scp_time[i]);
+		scp_count++;
 	}
 
 clock_disable:

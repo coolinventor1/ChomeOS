@@ -12,7 +12,7 @@
 #include <media/videobuf2-v4l2.h>
 #include <linux/slab.h>
 
-#define NUM_BUFFER_COUNT 2
+#define NUM_BUFFER_COUNT 3
 #define VDEC_LAT_SLICE_HEADER_SZ    (640 * 1024)        /*alloc 2k*/
 #define VDEC_ERR_MAP_SZ_AVC         ((8192 / 16) * (4352 / 16) / 8)
 
@@ -42,7 +42,7 @@ struct mtk_vdec_msg_queue {
 
 	wait_queue_head_t lat_read;
 	struct list_head	lat_queue;
-	struct mutex		lat_lock;
+	spinlock_t		lat_lock;
 	int num_lat;
 	bool init_ok;
 };

@@ -143,6 +143,7 @@ static int vcodec_send_ap_ipi(struct vdec_vpu_inst *vpu, unsigned int msg_id)
 	msg.codec_type = vpu->codec_type;
 
 	err = vcodec_vpu_send_msg(vpu, &msg, sizeof(msg));
+
 	mtk_vcodec_debug(vpu, "- id=%X ret=%d", msg_id, err);
 	return err;
 }
@@ -231,6 +232,12 @@ int vpu_dec_core_end(struct vdec_vpu_inst *vpu)
 
 int vpu_dec_deinit(struct vdec_vpu_inst *vpu)
 {
+	//int i;
+
+	//for (i = 0; i < test_count; i++) {
+		//vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
+	//}
+
 	return vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_DEINIT);
 }
 

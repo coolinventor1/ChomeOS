@@ -49,10 +49,6 @@ struct mtk_h264_dec_slice_param {
  * @vdec_fb_va		: VDEC frame buffer struct virtual address
  */
 struct vdec_h264_dec_info {
-	uint32_t dpb_sz;
-	uint32_t resolution_changed;
-	uint32_t realloc_mv_buf;
-	uint32_t cap_num_planes;
 	uint16_t nal_info;
 	uint16_t timeout;
 	uint32_t bs_buf_size;
@@ -98,8 +94,8 @@ struct vdec_h264_vsi {
 
 	uint64_t mv_buf_dma[H264_MAX_MV_NUM];
 	struct vdec_h264_dec_info dec;
-	struct vdec_pic_info pic;
-	struct v4l2_rect crop;
+	//struct vdec_pic_info pic;
+	//struct v4l2_rect crop;
 	struct mtk_h264_dec_slice_param h264_slice_params;
 };
 
@@ -129,12 +125,16 @@ struct vdec_h264_slice_inst {
 	struct vdec_h264_vsi *vsi;
 	struct vdec_h264_vsi *vsi_core;
 	struct vdec_h264_vsi vsi_ctx;
+
+	unsigned int resolution_changed;
+	unsigned int realloc_mv_buf;
+	unsigned int cap_num_planes;
 };
 
 static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst,
 	struct vdec_h264_share_info *share_info)
 {
-	struct mtk_h264_dec_slice_param *slice_param = &inst->vsi_ctx.h264_slice_params;
+	struct mtk_h264_dec_slice_param *slice_param = &inst->vsi->h264_slice_params;
 	const struct v4l2_ctrl_h264_decode_params *dec_params =
 		get_ctrl_ptr(inst->ctx, V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAMS);
 	const struct v4l2_ctrl_h264_slice_params *slice_header =
@@ -151,9 +151,12 @@ static void get_vdec_decode_parameters(struct vdec_h264_slice_inst *inst,
 	get_h264_scaling_matrix(&slice_param->scaling_matrix, src_matrix);
 	get_h264_slice_hd_params(&slice_param->slice_header, slice_header);
 
-	memcpy(&share_info->sps, sps, sizeof(*sps));
-	memcpy(&share_info->slice_header, slice_header, sizeof(*slice_header));
-	memcpy(&share_info->dec_params, dec_params, sizeof(*dec_params));
+	share_info->sps = *sps;
+	share_info->slice_header = *slice_header;
+	share_info->dec_params = *dec_params;
+	//memcpy(&share_info->sps, sps, sizeof(*sps));
+	//memcpy(&share_info->slice_header, slice_header, sizeof(*slice_header));
+	//memcpy(&share_info->dec_params, dec_params, sizeof(*dec_params));
 }
 
 void get_vdec_decode_reflist(struct mtk_vcodec_ctx *ctx,
@@ -171,6 +174,7 @@ void get_vdec_decode_reflist(struct mtk_vcodec_ctx *ctx,
 	memcpy(fixed_params.dpb, dpb, sizeof(dpb));
 
 	get_h264_decode_params(&slice_param->decode_params, &fixed_params);
+	mtk_v4l2_debug(3, "cur poc = %d\n", fixed_params.bottom_field_order_cnt);
 	get_h264_dpb_list(ctx, &slice_param->decode_params,
 		slice_param->h264_dpb_info);
 	/* The firmware expects unused reference list entries to be set to 32 */
@@ -211,7 +215,7 @@ static int alloc_mv_buf(struct vdec_h264_slice_inst *inst,
 			mtk_vcodec_err(inst, "failed to allocate mv buf");
 			return err;
 		}
-		inst->vsi_ctx.mv_buf_dma[i] = mem->dma_addr;
+		//inst->vsi_ctx.mv_buf_dma[i] = mem->dma_addr;
 	}
 
 	return 0;
@@ -239,7 +243,7 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 	ctx->picinfo.buf_h = (ctx->picinfo.pic_h + 31) & 0xFFFFFFE0;
 	ctx->picinfo.fb_sz[0] = ctx->picinfo.buf_w * ctx->picinfo.buf_h;
 	ctx->picinfo.fb_sz[1] = ctx->picinfo.fb_sz[0] >> 1;
-	inst->vsi_ctx.dec.cap_num_planes =
+	inst->cap_num_planes =
 		ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
 
 	pic = &ctx->picinfo;
@@ -251,14 +255,14 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 
 	if ((ctx->last_decoded_picinfo.pic_w != ctx->picinfo.pic_w) ||
 		(ctx->last_decoded_picinfo.pic_h != ctx->picinfo.pic_h)) {
-		inst->vsi_ctx.dec.resolution_changed = true;
+		inst->resolution_changed = true;
 		if ((ctx->last_decoded_picinfo.buf_w != ctx->picinfo.buf_w) ||
 			(ctx->last_decoded_picinfo.buf_h != ctx->picinfo.buf_h))
-			inst->vsi_ctx.dec.realloc_mv_buf = true;
+			inst->realloc_mv_buf = true;
 
 		mtk_v4l2_debug(1, "ResChg: (%d %d) : old(%d, %d) -> new(%d, %d)",
-			inst->vsi_ctx.dec.resolution_changed,
-			inst->vsi_ctx.dec.realloc_mv_buf,
+			inst->resolution_changed,
+			inst->realloc_mv_buf,
 			ctx->last_decoded_picinfo.pic_w,
 			ctx->last_decoded_picinfo.pic_h,
 			ctx->picinfo.pic_w, ctx->picinfo.pic_h);
@@ -268,10 +272,10 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 static void get_crop_info(struct vdec_h264_slice_inst *inst,
 	struct v4l2_rect *cr)
 {
-	cr->left = inst->vsi_ctx.crop.left;
-	cr->top = inst->vsi_ctx.crop.top;
-	cr->width = inst->vsi_ctx.crop.width;
-	cr->height = inst->vsi_ctx.crop.height;
+	cr->left = 0;
+	cr->top = 0;
+	cr->width = inst->ctx->picinfo.pic_w;
+	cr->height = inst->ctx->picinfo.pic_h;
 
 	mtk_vcodec_debug(inst, "l=%d, t=%d, w=%d, h=%d",
 			 cr->left, cr->top, cr->width, cr->height);
@@ -280,7 +284,7 @@ static void get_crop_info(struct vdec_h264_slice_inst *inst,
 static void get_dpb_size(struct vdec_h264_slice_inst *inst,
 	unsigned int *dpb_sz)
 {
-	*dpb_sz = inst->vsi_ctx.dec.dpb_sz;
+	*dpb_sz = 6;
 	mtk_vcodec_debug(inst, "sz=%d", *dpb_sz);
 }
 
@@ -308,9 +312,9 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 
 	inst->vsi = (struct vdec_h264_vsi *)inst->vpu.vsi;
 	inst->vsi_core = (struct vdec_h264_vsi *)&(((unsigned char*)inst->vpu.vsi)[(sizeof(struct vdec_h264_vsi) + 1023) / 1024 * 1024]);
-	memcpy(&inst->vsi_ctx, inst->vsi, sizeof(inst->vsi_ctx));
-	inst->vsi_ctx.dec.resolution_changed = true;
-	inst->vsi_ctx.dec.realloc_mv_buf = true;
+	//memcpy(&inst->vsi_ctx, inst->vsi, sizeof(inst->vsi_ctx));
+	inst->resolution_changed = true;
+	inst->realloc_mv_buf = true;
 	inst->ctx->msg_queue.init_ok = false;
 
 	mtk_vcodec_debug(inst, "lat struct size = %d,%d,%d,%d vsi: %d\n",
@@ -359,6 +363,7 @@ static int vdec_h264_slice_core_decode(struct mtk_vdec_lat_buf *lat_buf)
 #ifdef dump_data
 	unsigned char file_name[128];
 #endif
+	unsigned long start_time, end_time;
 
 	mtk_vcodec_debug(inst, "[h264-core] vdec_h264 core decode");
 	share_info = (struct vdec_h264_share_info *)lat_buf->private_data;
@@ -399,12 +404,17 @@ static int vdec_h264_slice_core_decode(struct mtk_vdec_lat_buf *lat_buf)
 	err = vpu_dec_core(vpu);
 	if (err)
 		mtk_vcodec_err(inst, "[h264-core] core decode err=%d", err);
+	start_time = mtk_vcodec_get_time();
 
 	/* wait decoder done interrupt */
 	timeout = mtk_vcodec_wait_for_core_done_ctx(inst->ctx,
 					   MTK_INST_IRQ_RECEIVED,
 					   WAIT_INTR_TIMEOUT_MS);
+	if (timeout)
+		mtk_vcodec_err(inst, "Core decode timeout: pic_%d", ctx->decoded_frame_cnt);
 	inst->vsi_core->dec.timeout = timeout ? 1 : 0;
+	end_time = mtk_vcodec_get_delta_time(start_time);
+	mtk_v4l2_debug(1, "wait decode time = %ld", end_time);
 
 	vpu_dec_core_end(vpu);
 
@@ -436,12 +446,15 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	struct vdec_vpu_inst *vpu = &inst->vpu;
 	struct mtk_video_dec_buf *src_buf_info;
 	int nal_start_idx = 0, err = 0, timeout = 0;
-	unsigned int nal_type, data[2];
+	unsigned int nal_type, data[2], i;
 	struct mtk_vdec_lat_buf *lat_buf = NULL;
 	struct vdec_h264_share_info *share_info;
 	unsigned char *buf;
+	struct mtk_vcodec_mem *mem = NULL;
 
 	mtk_vcodec_debug(inst, "+ [%d] ", ++inst->num_nalu);
+	inst->ctx->irq_time++;
+	inst->ctx->start[inst->ctx->irq_time] = mtk_vcodec_get_time();
 
 	if (!inst->ctx->msg_queue.init_ok &&
 		mtk_vdec_init_msg_queue(inst->ctx, &inst->ctx->msg_queue,
@@ -467,50 +480,66 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	if (nal_start_idx < 0)
 		goto err_free_fb_out;
 
-	inst->vsi_ctx.dec.nal_info = buf[nal_start_idx];
+	inst->vsi->dec.nal_info = buf[nal_start_idx];
 	nal_type = NAL_TYPE(buf[nal_start_idx]);
 	mtk_vcodec_debug(inst, "\n + NALU[%d] type %d +\n", inst->num_nalu,
 			 nal_type);
 
-	inst->vsi_ctx.dec.bs_buf_addr = (uint64_t)bs->dma_addr;
-	inst->vsi_ctx.dec.bs_buf_size = bs->size;
+	inst->vsi->dec.bs_buf_addr = (uint64_t)bs->dma_addr;
+	inst->vsi->dec.bs_buf_size = bs->size;
 
 	v4l2_m2m_buf_copy_metadata(&src_buf_info->m2m_buf.vb,
 					   &lat_buf->ts_info, true);
 
 	get_vdec_decode_parameters(inst, share_info);
-	*res_chg = inst->vsi_ctx.dec.resolution_changed;
+	*res_chg = inst->resolution_changed;
 	if (*res_chg) {
 		mtk_vcodec_debug(inst, "- resolution changed -");
-		if (inst->vsi_ctx.dec.realloc_mv_buf) {
+		if (inst->realloc_mv_buf) {
 			err = alloc_mv_buf(inst, &(inst->ctx->picinfo));
-			inst->vsi_ctx.dec.realloc_mv_buf = false;
+			inst->realloc_mv_buf = false;
 			if (err)
 				goto err_free_fb_out;
 		}
 		*res_chg = false;
 	}
-	inst->vsi_ctx.wdma_start_addr = lat_buf->ctx->msg_queue.wdma_addr.dma_addr;
-	inst->vsi_ctx.wdma_end_addr = lat_buf->ctx->msg_queue.wdma_addr.dma_addr + lat_buf->ctx->msg_queue.wdma_addr.size;
-	inst->vsi_ctx.wdma_err_addr = lat_buf->wdma_err_addr.dma_addr;
-	inst->vsi_ctx.slice_bc_start_addr = lat_buf->slice_bc_addr.dma_addr;
-	inst->vsi_ctx.slice_bc_end_addr = lat_buf->slice_bc_addr.dma_addr + lat_buf->slice_bc_addr.size;
+	for (i = 0; i < H264_MAX_MV_NUM; i++) {
+		mem = &inst->mv_buf[i];
+		inst->vsi->mv_buf_dma[i] = mem->dma_addr;
+	}
+	inst->vsi->wdma_start_addr = lat_buf->ctx->msg_queue.wdma_addr.dma_addr;
+	inst->vsi->wdma_end_addr = lat_buf->ctx->msg_queue.wdma_addr.dma_addr + lat_buf->ctx->msg_queue.wdma_addr.size;
+	inst->vsi->wdma_err_addr = lat_buf->wdma_err_addr.dma_addr;
+	inst->vsi->slice_bc_start_addr = lat_buf->slice_bc_addr.dma_addr;
+	inst->vsi->slice_bc_end_addr = lat_buf->slice_bc_addr.dma_addr + lat_buf->slice_bc_addr.size;
 
-	inst->vsi_ctx.trans_end = inst->ctx->msg_queue.wdma_rptr_addr;
-	inst->vsi_ctx.trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
+	inst->vsi->trans_end = inst->ctx->msg_queue.wdma_rptr_addr;
+	inst->vsi->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
 	mtk_vcodec_debug(inst, "Lat: trans(0x%llx 0x%llx) err:0x%llx slice(0x%llx 0x%llx) rprt((0x%llx 0x%llx))",
-		inst->vsi_ctx.wdma_start_addr,
-		inst->vsi_ctx.wdma_end_addr,
-		inst->vsi_ctx.wdma_err_addr,
-		inst->vsi_ctx.slice_bc_start_addr,
-		inst->vsi_ctx.slice_bc_end_addr,
-		inst->vsi_ctx.trans_start,
-		inst->vsi_ctx.trans_end);
-	memcpy(inst->vsi, &inst->vsi_ctx, sizeof(*inst->vsi));
+		inst->vsi->wdma_start_addr,
+		inst->vsi->wdma_end_addr,
+		inst->vsi->wdma_err_addr,
+		inst->vsi->slice_bc_start_addr,
+		inst->vsi->slice_bc_end_addr,
+		inst->vsi->trans_start,
+		inst->vsi->trans_end);
+	//memcpy(&inst->vsi->dec, &inst->vsi_ctx.dec, sizeof(inst->vsi->dec));
+	//memcpy(&inst->vsi->pic, &inst->vsi_ctx.pic, sizeof(inst->vsi->pic));
+	//memcpy(&inst->vsi->crop, &inst->vsi_ctx.crop, sizeof(inst->vsi->crop));
+	//memcpy(&inst->vsi->h264_slice_params, &inst->vsi_ctx.h264_slice_params, sizeof(inst->vsi->h264_slice_params));
+	/*inst->vsi->wdma_err_addr = inst->vsi_ctx.wdma_err_addr;
+	inst->vsi->wdma_start_addr = inst->vsi_ctx.wdma_start_addr;
+	inst->vsi->wdma_end_addr = inst->vsi_ctx.wdma_end_addr;
+	inst->vsi->slice_bc_start_addr = inst->vsi_ctx.slice_bc_start_addr;
+	inst->vsi->slice_bc_end_addr = inst->vsi_ctx.slice_bc_end_addr;
+	inst->vsi->trans_start = inst->vsi_ctx.trans_start;
+	inst->vsi->trans_end = inst->vsi_ctx.trans_end;
+	inst->vsi->wdma_end_addr_offset = inst->vsi_ctx.wdma_end_addr_offset;*/
 
 	err = vpu_dec_start(vpu, data, 2);
 	if (err)
 		mtk_vcodec_debug(inst, "\n lat decode start -\n");
+	inst->ctx->time0[inst->ctx->irq_time] = mtk_vcodec_get_time();
 
 	if (nal_type == NAL_NON_IDR_SLICE || nal_type == NAL_IDR_SLICE) {
 		/* wait decoder done interrupt */
@@ -519,7 +548,9 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 						   WAIT_INTR_TIMEOUT_MS);
 		inst->vsi->dec.timeout = timeout ? 1 : 0;
 	}
+	inst->ctx->time6[inst->ctx->irq_time] = mtk_vcodec_get_time();
 	err = vpu_dec_end(vpu);
+	mb();
 	if (err == 2 || timeout || (err == 1 && inst->ctx->msg_queue.wdma_rptr_addr ==
 		inst->ctx->msg_queue.wdma_wptr_addr)) {
 		err = -1;
@@ -527,15 +558,50 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	} else if (err == 1){
 		goto err_free_fb_out;
 	}
-
+	mb();
 	inst->vsi->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr + inst->vsi->wdma_end_addr_offset;
 	inst->vsi->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
 	mtk_update_ube_wptr(&lat_buf->ctx->msg_queue, inst->vsi->wdma_end_addr_offset);
-
+	if (inst->vsi->trans_end == inst->vsi->trans_start) {
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+	}
 	memcpy(&share_info->share_vsi, inst->vsi, sizeof(inst->vsi_ctx));
 	mtk_queue_buf_to_core(inst->ctx->dev, lat_buf);
 	mtk_vcodec_debug(inst, "- NALU[%d] type=%d -\n", inst->num_nalu,
 			 nal_type);
+	
+	inst->ctx->time7[inst->ctx->irq_time] = mtk_vcodec_get_time();
+	if (inst->vsi->trans_end == inst->vsi->trans_start) {
+		mtk_vcodec_err(inst, "trans(0x%llx 0x%llx) wdma:0x%llx offset:0x%llx",
+			inst->vsi->trans_start,
+			inst->vsi->trans_end,
+			inst->ctx->msg_queue.wdma_addr.dma_addr,
+			inst->vsi->wdma_end_addr_offset);
+	}
 	return err;
 
 err_free_fb_out:

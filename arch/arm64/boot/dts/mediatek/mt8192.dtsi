@@ -2077,10 +2077,10 @@
 				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
 				 <&vdecsys_soc CLK_VDEC_SOC_LAT>,
 				 <&vdecsys CLK_VDEC_VDEC>,
-				 <&topckgen CLK_TOP_UNIVPLL_D6>;
+				 <&topckgen CLK_TOP_MAINPLL_D4>;
 			clock-names = "vdec-sel", "vdec-soc-vdec", "vdec-soc-lat", "vdec-vdec", "vdec-top";
-			assigned-clock = <&topckgen CLK_TOP_VDEC_SEL>;
-			assigned-clock-parent = <&topckgen CLK_TOP_UNIVPLL_D6>;
+			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_VDEC>;
 		};
 
@@ -2105,10 +2105,10 @@
 				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
 				 <&vdecsys_soc CLK_VDEC_SOC_LAT>,
 				 <&vdecsys CLK_VDEC_VDEC>,
-				 <&topckgen CLK_TOP_UNIVPLL_D6>;
+				 <&topckgen CLK_TOP_MAINPLL_D4>;
 			clock-names = "vdec-sel", "vdec-soc-vdec", "vdec-soc-lat", "vdec-vdec", "vdec-top";
-			assigned-clock = <&topckgen CLK_TOP_VDEC_SEL>;
-			assigned-clock-parent = <&topckgen CLK_TOP_UNIVPLL_D6>;
+			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_VDEC2>;
 		};
 

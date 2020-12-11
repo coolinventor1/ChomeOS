@@ -164,6 +164,8 @@ void get_h264_decode_params(struct slice_api_h264_decode_param *dst_params,
 	src_params->bottom_field_order_cnt = 2 * poc;
 	poc++;
 
+	if (poc == 632)
+		poc = 0;
 	for (i = 0; i < ARRAY_SIZE(dst_params->dpb); i++) {
 		struct slice_h264_dpb_entry *dst_entry = &dst_params->dpb[i];
 		const struct v4l2_h264_dpb_entry *src_entry =
@@ -182,7 +184,6 @@ void get_h264_decode_params(struct slice_api_h264_decode_param *dst_params,
 	dst_params->nal_ref_idc = src_params->nal_ref_idc;
 	dst_params->top_field_order_cnt = src_params->top_field_order_cnt;
 	dst_params->bottom_field_order_cnt = src_params->bottom_field_order_cnt;
-	printk("cur poc = %d\n", src_params->bottom_field_order_cnt);
 	dst_params->flags = src_params->flags;
 }
 

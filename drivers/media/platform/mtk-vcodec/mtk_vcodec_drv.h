@@ -310,6 +310,22 @@ struct mtk_vcodec_ctx {
 	struct mutex lock;
 
 	struct mtk_vdec_msg_queue msg_queue;
+
+	unsigned long work_time[4000];
+	unsigned int work_count;
+	unsigned long core_time[4000];
+	unsigned int core_count;
+
+	unsigned int irq_time;
+	unsigned long start[4000];
+	unsigned long time0[4000];
+	unsigned long time1[4000];
+	unsigned long time2[4000];
+	unsigned long time3[4000];
+	unsigned long time4[4000];
+	unsigned long time5[4000];
+	unsigned long time6[4000];
+	unsigned long time7[4000];
 };
 
 enum mtk_chip {
@@ -493,7 +509,7 @@ struct mtk_vcodec_dev {
 	struct task_struct		*kthread_h264;
 	wait_queue_head_t core_read;
 	struct list_head	core_queue;
-	struct mutex core_lock;
+	spinlock_t core_lock;
 	int num_core;
 };
 

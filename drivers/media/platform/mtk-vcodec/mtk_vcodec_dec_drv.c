@@ -11,6 +11,8 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/of.h>
+#include <linux/sched.h>
+
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
@@ -122,6 +124,9 @@ static int fops_vcodec_open(struct file *file)
 	int ret = 0;
 	struct vb2_queue *src_vq;
 
+	//if (sched_setaffinity(current->pid, cpumask_of(1)) == -1)
+		//mtk_v4l2_debug(0, "Set core affinity fail\n");
+
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
 		return -ENOMEM;
@@ -202,9 +207,33 @@ static int fops_vcodec_release(struct file *file)
 {
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
 	struct mtk_vcodec_ctx *ctx = fh_to_ctx(file->private_data);
+	//int i;
 
 	mtk_v4l2_debug(0, "[%d] decoder", ctx->id);
 	mutex_lock(&dev->dev_mutex);
+
+	/*
+
+	for (i = 0; i < ctx->irq_time; i++) {
+		mtk_v4l2_debug(0, "start:%ld", ctx->start[i]);
+		mtk_v4l2_debug(0, "time0:%ld", ctx->time0[i]);
+		mtk_v4l2_debug(0, "time1:%ld", ctx->time1[i]);
+		mtk_v4l2_debug(0, "time2:%ld", ctx->time2[i]);
+		mtk_v4l2_debug(0, "time3:%ld", ctx->time3[i]);
+		mtk_v4l2_debug(0, "time4:%ld", ctx->time4[i]);
+		mtk_v4l2_debug(0, "time5:%ld", ctx->time5[i]);
+		mtk_v4l2_debug(0, "time6:%ld", ctx->time6[i]);
+		mtk_v4l2_debug(0, "time7:%ld", ctx->time7[i]);
+	}
+
+	for (i = 0; i < ctx->work_count; i++) {
+		mtk_v4l2_debug(0, "[%d] work_time: %lld", i, ctx->work_time[i]);
+	}
+
+	for (i = 0; i < ctx->core_count; i++) {
+		mtk_v4l2_debug(0, "[%d] core_time: %lld", i, ctx->core_time[i]);
+	}
+*/
 
 	/*
 	 * Call v4l2_m2m_ctx_release before mtk_vcodec_dec_release. First, it
@@ -276,7 +305,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 		init_waitqueue_head(&dev->core_read);
 		INIT_LIST_HEAD(&dev->core_queue);
-		mutex_init(&dev->core_lock);
+		spin_lock_init(&dev->core_lock);
 		dev->kthread_h264 = kthread_run(mtk_vdec_core, dev, "mtk-%s", "core");
 		dev->num_core = 0;
 	}

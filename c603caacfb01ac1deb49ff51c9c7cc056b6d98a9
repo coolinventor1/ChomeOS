@@ -16,6 +16,23 @@
       "message": "Please review one patch from series: https://www.spinics.net/lists/netdev/msg702740.html\nOther patch is skipped as it is related to ath10k",
       "revId": "c603caacfb01ac1deb49ff51c9c7cc056b6d98a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e2cbd_d9242ce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-11T20:06:36Z",
+      "side": 1,
+      "message": "The ath10k patch could be good to have too, but it\u0027s nearly cosmetic, so it seems fine not to have it as well.",
+      "revId": "c603caacfb01ac1deb49ff51c9c7cc056b6d98a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

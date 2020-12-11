@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4657a1c_a36ca97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 281
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-11T06:37:27Z",
+      "side": 1,
+      "message": "Pick:\n  FROMGIT: remoteproc/mediatek: Fix kernel test robot warning (CL:2584727)\n  FROMGIT: remoteproc/mtk_scp: surround DT device IDs with CONFIG_OF (CL:2584726)\n  FROMGIT: remoteproc/mediatek: read IPI buffer offset from FW (CL:2534433)\n  FROMGIT: remoteproc/mediatek: unprepare clk if scp_before_load fails (CL:2569477)\n  FROMGIT: remoteproc/mediatek: skip if filesz is 0 (CL:2534432)\n  FROMGIT: remoteproc/mediatek: fix boundary check (CL:2534431)\n  FROMGIT: remoteproc/mediatek: fix sparse errors on dma_alloc and dma_free (CL:2543877)\n  FROMGIT: remoteproc/mediatek: fix sparse errors on sram power on and off (CL:2543876)\n\nSquash:\n  CL:2534434 into CL:2413727",
+      "revId": "41b5eadc8449001547ea207421d30477d5c5536b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

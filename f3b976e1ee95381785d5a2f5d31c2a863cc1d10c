@@ -16,6 +16,24 @@
       "message": "Please tell us what WLC means.\nWireLess Charging ?",
       "revId": "f3b976e1ee95381785d5a2f5d31c2a863cc1d10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88f693b_339f9c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-11T17:11:49Z",
+      "side": 1,
+      "message": "It\u0027s https://nfc-forum.org/product/nfc-forum-wireless-charging-wlc-candidate-technical-specification-version-1-0/.",
+      "parentUuid": "3ada6b82_f1d509c7",
+      "revId": "f3b976e1ee95381785d5a2f5d31c2a863cc1d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

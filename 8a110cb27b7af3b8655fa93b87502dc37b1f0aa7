@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8ff17c_7ad6a524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-12-11T02:31:27Z",
+      "side": 1,
+      "message": "This patch hooks up the cmd_timeout handler to an existing sdio reset function. When BT hits cmd_timeout more than 5 times, it will reset the sdio. Looking at all the suspend crashes remaining, it seems like cmd timeouts are what\u0027s causing problems.\n\nThis patch can\u0027t be upstreamed because the sdio reset api used here isn\u0027t upstreamed. \n\nI tested it on Hana-kernelnext with R89-13657.0.0, forcing command timeouts and also running a suspend stress test.",
+      "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

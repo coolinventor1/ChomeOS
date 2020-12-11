@@ -16,6 +16,23 @@
       "message": "This patch hooks up the cmd_timeout handler to an existing sdio reset function. When BT hits cmd_timeout more than 5 times, it will reset the sdio. Looking at all the suspend crashes remaining, it seems like cmd timeouts are what\u0027s causing problems.\n\nThis patch can\u0027t be upstreamed because the sdio reset api used here isn\u0027t upstreamed. \n\nI tested it on Hana-kernelnext with R89-13657.0.0, forcing command timeouts and also running a suspend stress test.",
       "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f075ad_e7b0ce4d",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2020-12-11T06:41:19Z",
+      "side": 1,
+      "message": "I don\u0027t know how all this works well yet. The reset will zero the _cnt, presumably by re-probing and zeroing out a new struct btmrvl_sdio_card?\n\nIs it OK that the card here contains the work job that resets the card? It feels circular; A contains a job to delete itself and create a new A. But if that works here, no problem.",
+      "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

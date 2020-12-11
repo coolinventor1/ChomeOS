@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b716378c_b7bc51ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2020-12-11T01:12:20Z",
+      "side": 1,
+      "message": "Heads up that these conflicts are due to not having https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2579274/3",
+      "revId": "446cf11c598ff0ff6cc7b891f8c7b32fac059179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

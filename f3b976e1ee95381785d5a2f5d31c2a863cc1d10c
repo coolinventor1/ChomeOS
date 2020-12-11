@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ada6b82_f1d509c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-11T16:41:23Z",
+      "side": 1,
+      "message": "Please tell us what WLC means.\nWireLess Charging ?",
+      "revId": "f3b976e1ee95381785d5a2f5d31c2a863cc1d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

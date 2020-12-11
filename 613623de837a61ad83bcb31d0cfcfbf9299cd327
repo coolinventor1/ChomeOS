@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b959c4_2adccca3",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-11T16:50:26Z",
+      "side": 1,
+      "message": "well sizeof(\"%d\") is not necessarily the size of the string ...",
+      "revId": "613623de837a61ad83bcb31d0cfcfbf9299cd327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

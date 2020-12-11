@@ -145,6 +145,7 @@ struct scp_domain_data {
 	const char *subsys_clk_prefix;
 	u8 caps;
 	struct bus_prot bp_table[MAX_STEPS];
+	bool skip_power_off;
 };
 
 struct scp;
@@ -424,6 +425,9 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	void __iomem *ctl_addr = scp->base + scpd->data->ctl_offs;
 	u32 val;
 	int ret, tmp;
+
+	if (scpd->data->skip_power_off)
+		return 0;
 
 	ret = scpsys_bus_protect_enable(scpd);
 	if (ret < 0) {
@@ -1124,6 +1128,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = 0,
 		.clk_id = {CLK_MFG},
+		.skip_power_off = true,
 	},
 	[MT8173_POWER_DOMAIN_MFG_2D] = {
 		.name = "mfg_2d",
@@ -1132,6 +1137,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
 		.clk_id = {CLK_NONE},
+		.skip_power_off = true,
 	},
 	[MT8173_POWER_DOMAIN_MFG] = {
 		.name = "mfg",
@@ -1144,6 +1150,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 			MT8173_TOP_AXI_PROT_EN_MFG_M0 |
 			MT8173_TOP_AXI_PROT_EN_MFG_M1 |
 			MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT,
+		.skip_power_off = true,
 	},
 };
 

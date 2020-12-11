@@ -16,6 +16,24 @@
       "message": "well sizeof(\"%d\") is not necessarily the size of the string ...",
       "revId": "613623de837a61ad83bcb31d0cfcfbf9299cd327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc00f4aa_1f882219",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-11T18:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b959c4_2adccca3",
+      "revId": "613623de837a61ad83bcb31d0cfcfbf9299cd327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

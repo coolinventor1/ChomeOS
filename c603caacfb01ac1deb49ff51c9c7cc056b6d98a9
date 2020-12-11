@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbb60c4_9cb3586e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-12-11T17:13:49Z",
+      "side": 1,
+      "message": "Please review one patch from series: https://www.spinics.net/lists/netdev/msg702740.html\nOther patch is skipped as it is related to ath10k",
+      "revId": "c603caacfb01ac1deb49ff51c9c7cc056b6d98a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

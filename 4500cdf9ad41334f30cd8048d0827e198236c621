@@ -16,6 +16,24 @@
       "message": "Question: why is this needed for issue 175170484 ?",
       "revId": "4500cdf9ad41334f30cd8048d0827e198236c621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ff8b38_caa26d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2020-12-11T03:10:19Z",
+      "side": 1,
+      "message": "I saw this is in the related chain of \u0027UPSTREAM: ASoC: qcom: lpass-cpu: Fix clock disable failure\u0027. But this CL seems not relevant to 175170484.",
+      "parentUuid": "86dfb4e9_7452ac84",
+      "revId": "4500cdf9ad41334f30cd8048d0827e198236c621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

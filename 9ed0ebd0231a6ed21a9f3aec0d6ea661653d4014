@@ -16,6 +16,69 @@
       "message": "power:\n\noriginal 4.19, login as guest:\n@@--------------------------------------------------------------\n@@                        Onboard INA                           \n@@--------------------------------------------------------------\n@@                NAME  COUNT     MEAN  STDDEV      MAX      MIN\n@@        Sample_msecs     10   186.49   20.90   227.06   171.67\n@@    pp1800_ec_vcc_mw     10     0.00    0.00     0.00     0.00\n@@      pp1800_h1_g_mw     10     0.00    0.00     0.00     0.00\n@@   pp1800_vio18_u_mw     10     0.00    0.00     0.00     0.00\n@@      pp3300_ec_g_mw     10   160.39   41.91   222.72   104.88\n@@         pp3300_g_mw     10     0.00    0.00     0.00     0.00\n@@      pp3300_h1_g_mw     10   613.06    2.03   616.07   609.51\n@@        pp3300_ts_mw     10    18.85   10.23    42.34     3.39\n@@         pp3300_u_mw     10  2402.81   42.79  2507.99  2367.36\n@@      pp3300_wlan_mw     10    18.72   26.63    73.02     1.04\n@@         pp4200_g_mw     10     0.00    0.00     0.00     0.00\n@@         pp5000_a_mw     10     0.00    0.00     0.00     0.00\n@@       ppvar_batt_mw     10     0.00    0.00     0.00     0.00\n@@         ppvar_bl_mw     10  1214.50   15.08  1239.47  1182.58\n@@        ppvar_sys_mw     10     0.00    0.00     0.00     0.00\n@@    ppvar_vbus_in_mw     10    -4.11    8.22     0.00   -20.55\n@@--------------------------------------------------------------\n@@-------------------------------------------------------\n@@                          EC                           \n@@-------------------------------------------------------\n@@            NAME  COUNT    MEAN  STDDEV     MAX     MIN\n@@    Sample_msecs      1  422.11    0.00  422.11  422.11\n@@   ppvar_vbat_mw      1    0.00    0.00    0.00    0.00\n@@-------------------------------------------------------\n\n\nthis patch, login as guest:\n@@---------------------------------------------------------------\n@@                         Onboard INA                           \n@@---------------------------------------------------------------\n@@                NAME  COUNT     MEAN   STDDEV      MAX      MIN\n@@        Sample_msecs     10   206.27    24.95   261.56   180.01\n@@    pp1800_ec_vcc_mw     10     0.00     0.00     0.00     0.00\n@@      pp1800_h1_g_mw     10     0.00     0.00     0.00     0.00\n@@   pp1800_vio18_u_mw     10     0.00     0.00     0.00     0.00\n@@      pp3300_ec_g_mw     10  1533.22  1247.92  3241.85   142.25\n@@         pp3300_g_mw     10     0.00     0.00     0.00     0.00\n@@      pp3300_h1_g_mw     10   667.05    77.32   811.60   610.69\n@@        pp3300_ts_mw     10   838.02   499.60  1432.25    42.34\n@@         pp3300_u_mw     10  3190.07   582.38  3993.04  2554.41\n@@      pp3300_wlan_mw     10   203.95    29.72   253.13   164.07\n@@         pp4200_g_mw     10     0.00     0.00     0.00     0.00\n@@         pp5000_a_mw     10     0.00     0.00     0.00     0.00\n@@       ppvar_batt_mw     10     0.00     0.00     0.00     0.00\n@@         ppvar_bl_mw     10  1211.68    17.91  1235.31  1174.66\n@@        ppvar_sys_mw     10     0.00     0.00     0.00     0.00\n@@    ppvar_vbus_in_mw     10   -14.89    11.79     0.00   -41.08\n@@---------------------------------------------------------------\n@@-------------------------------------------------------\n@@                          EC                           \n@@-------------------------------------------------------\n@@            NAME  COUNT    MEAN  STDDEV     MAX     MIN\n@@    Sample_msecs      1  402.36    0.00  402.36  402.36\n@@   ppvar_vbat_mw      1    0.00    0.00    0.00    0.00\n@@-------------------------------------------------------\n",
       "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ac55d9_25b66e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-11T10:05:40Z",
+      "side": 1,
+      "message": "feels a bit dangerous to keep the enable path active like this.",
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5300ef_9ccc68b3",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-11T10:05:40Z",
+      "side": 1,
+      "message": "hmm.  won\u0027t these ref counts keep growing out of control?",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 37
+      },
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b752c_2544452f",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-11T10:05:40Z",
+      "side": 1,
+      "message": "here too?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 46
+      },
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

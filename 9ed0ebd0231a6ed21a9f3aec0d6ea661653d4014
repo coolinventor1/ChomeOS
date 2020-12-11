@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffdec7e8_8d3ac3d9",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-12-11T13:04:03Z",
+      "side": 1,
+      "message": "In general, yes. But in practice, no, because these regulators are not hooked up in 4.19 (and only mfg_async is connected in 3.18).",
+      "parentUuid": "9c5300ef_9ccc68b3",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 37
+      },
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e69b752c_2544452f",
         "filename": "drivers/soc/mediatek/mtk-scpsys.c",
         "patchSetId": 1
@@ -95,6 +119,23 @@
         "endLine": 369,
         "endChar": 46
       },
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333470b8_9759a436",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-12-11T13:04:03Z",
+      "side": 1,
+      "message": "So genpd will see this as a success and later power on the domain. So it\u0027ll power on an already on domain. That seems a bit iffy. It it works, it works. But it also feels very sketchy.\n\nI assume the genpd starts in the off state and needs to be turned on ta least once. Maybe add a flag to scp_domain to turn it on once and never again when |skip_power_off| is set.",
       "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -138,6 +138,24 @@
       "message": "So genpd will see this as a success and later power on the domain. So it\u0027ll power on an already on domain. That seems a bit iffy. It it works, it works. But it also feels very sketchy.\n\nI assume the genpd starts in the off state and needs to be turned on ta least once. Maybe add a flag to scp_domain to turn it on once and never again when |skip_power_off| is set.",
       "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db399d1c_c0cfd111",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-11T13:38:44Z",
+      "side": 1,
+      "message": "Can we perhaps use GENPD_FLAG_ALWAYS_ON instead of a custom hack?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:src/third_party/kernel/v4.19/include/linux/pm_domain.h;l\u003d48",
+      "parentUuid": "333470b8_9759a436",
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,24 @@
       "parentUuid": "6526df07_3ac92f8d",
       "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc11364b_1af19227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2020-12-11T00:32:07Z",
+      "side": 1,
+      "message": "Then we would need to maintain another flavour.config for only betty board. Another solution is change the config value to \"m\", and let the TPM simulator daemon to enable the kernel module itself.",
+      "parentUuid": "23653cc3_487aee9c",
+      "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

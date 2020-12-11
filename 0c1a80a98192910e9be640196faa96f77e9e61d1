@@ -87,6 +87,24 @@
       "parentUuid": "23653cc3_487aee9c",
       "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb00d714_c7ef8a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2020-12-11T01:00:27Z",
+      "side": 1,
+      "message": "m is prob ok if it\u0027s not a security concern for the boards that use this flavour. I\u0027m not sure I would want to have a vtpm on prod chromebooks even as a module, though maybe I\u0027m too cautious - if they can load a module, they can get access to other stuff as a root already.",
+      "parentUuid": "fc11364b_1af19227",
+      "revId": "0c1a80a98192910e9be640196faa96f77e9e61d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

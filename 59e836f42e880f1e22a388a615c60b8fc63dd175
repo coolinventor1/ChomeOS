@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869314a7_4a07b857",
+        "filename": "drivers/gpu/drm/i915/display/intel_sprite.c.rej",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2020-12-11T20:36:36Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be here :)",
+      "revId": "59e836f42e880f1e22a388a615c60b8fc63dd175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

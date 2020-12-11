@@ -16,6 +16,23 @@
       "message": "Update:\n  Squash CL:2583306 into CL:2573188",
       "revId": "b42bb1d16b1362931241f11f42e26af23158e0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25d0f88_9ab5056f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 280
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-11T06:00:15Z",
+      "side": 1,
+      "message": "CK/Yidi,\n\nPlease move the following to the bottom-most of stack for merging:\n\nFROMGIT: remoteproc/mediatek: Fix kernel test robot warning (CL:2584727)\nFROMGIT: remoteproc/mtk_scp: surround DT device IDs with CONFIG_OF (CL:2584726)\nFROMGIT: remoteproc/mediatek: read IPI buffer offset from FW (CL:2534433)\nFROMGIT: remoteproc/mediatek: unprepare clk if scp_before_load fails (CL:2569477)\nFROMGIT: remoteproc/mediatek: skip if filesz is 0 (CL:2534432)\nFROMGIT: remoteproc/mediatek: fix boundary check (CL:2534431)\nFROMGIT: remoteproc/mediatek: fix sparse errors on dma_alloc and dma_free (CL:2543877)\nFROMGIT: remoteproc/mediatek: fix sparse errors on sram power on and off (CL:2543876)\n\n\nAnd\nSquash the following:\n\nCL:2534434 into CL:2413727",
+      "revId": "b42bb1d16b1362931241f11f42e26af23158e0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

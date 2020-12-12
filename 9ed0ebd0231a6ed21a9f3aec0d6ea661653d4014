@@ -156,6 +156,24 @@
       "parentUuid": "333470b8_9759a436",
       "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0290ba4e_9fe8f7b5",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-12T15:07:23Z",
+      "side": 1,
+      "message": "Done. This is the flag we should use",
+      "parentUuid": "db399d1c_c0cfd111",
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

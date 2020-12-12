@@ -783,7 +783,7 @@ int cam_node_handle_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg)
 					"acquire device failed(rc = %d)", rc);
 				goto acquire_kfree;
 			}
-			CAM_INFO(CAM_CORE, "Acquire HW successful");
+			CAM_DBG(CAM_CORE, "Acquire HW successful");
 		}
 
 		if (copy_to_user((void __user *)ctrl->handle, acquire_ptr,
@@ -890,7 +890,7 @@ acquire_kfree:
 					"release device failed(rc = %d)", rc);
 		}
 
-		CAM_INFO(CAM_CORE, "Release HW done(rc = %d)", rc);
+		CAM_DBG(CAM_CORE, "Release HW done(rc = %d)", rc);
 
 release_kfree:
 		kfree(release_ptr);

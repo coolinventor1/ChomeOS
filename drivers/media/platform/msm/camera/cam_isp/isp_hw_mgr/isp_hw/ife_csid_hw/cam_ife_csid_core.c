@@ -3243,7 +3243,7 @@ static int cam_ife_csid_set_csid_clock(
 		(struct cam_ife_csid_clock_update_args *)cmd_args;
 
 	csid_hw->clk_rate = clk_update->clk_rate;
-	CAM_INFO(CAM_CSID, "CSID clock rate %llu", csid_hw->clk_rate);
+	CAM_DBG(CAM_CSID, "CSID clock rate %llu", csid_hw->clk_rate);
 
 	return 0;
 }

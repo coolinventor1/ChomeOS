@@ -15,9 +15,6 @@
 #include <linux/string.h>
 #include <linux/uaccess.h>
 #include <linux/debugfs.h>
-#if defined(CONFIG_ARCH_SM6150)
-#include <soc/qcom/scm.h>
-#endif
 #include <uapi/media/cam_isp.h>
 #include "cam_smmu_api.h"
 #include "cam_req_mgr_workq.h"
@@ -63,41 +60,6 @@ static uint32_t blob_type_hw_cmd_map[CAM_ISP_GENERIC_BLOB_TYPE_MAX] = {
 };
 
 static struct cam_ife_hw_mgr g_ife_hw_mgr;
-
-static int cam_ife_notify_safe_lut_scm(bool safe_trigger)
-{
-#if defined(CONFIG_ARCH_SM6150)
-	uint32_t camera_hw_version, rc = 0;
-	struct scm_desc desc = {0};
-
-	rc = cam_cpas_get_cpas_hw_version(&camera_hw_version);
-	if (!rc) {
-		switch (camera_hw_version) {
-		case CAM_CPAS_TITAN_170_V100:
-		case CAM_CPAS_TITAN_170_V110:
-		case CAM_CPAS_TITAN_175_V100:
-		case CAM_CPAS_TITAN_150_V110:
-			desc.arginfo = SCM_ARGS(2, SCM_VAL, SCM_VAL);
-			desc.args[0] = SMMU_SE_IFE;
-			desc.args[1] = safe_trigger;
-
-			CAM_DBG(CAM_IFE, "Safe scm call %d", safe_trigger);
-			if (scm_call2(SCM_SIP_FNID(TZ_SVC_SMMU_PROGRAM,
-					TZ_SAFE_SYSCALL_ID), &desc)) {
-				CAM_ERR(CAM_IFE,
-					"scm call to Enable Safe failed");
-				rc = -EINVAL;
-			}
-			break;
-		default:
-			break;
-		}
-	}
-
-	return rc;
-#endif
-	return 0;
-}
 
 static int cam_ife_mgr_get_hw_caps(void *hw_mgr_priv,
 	void *hw_caps_args)
@@ -2876,17 +2838,6 @@ static int cam_ife_mgr_stop_hw(void *hw_mgr_priv, void *stop_hw_args)
 	CAM_DBG(CAM_IFE,
 		"Stop success for ctx id:%d rc :%d", ctx->ctx_index, rc);
 
-	mutex_lock(&g_ife_hw_mgr.ctx_mutex);
-	if (!atomic_dec_return(&g_ife_hw_mgr.active_ctx_cnt)) {
-		rc = cam_ife_notify_safe_lut_scm(CAM_IFE_SAFE_DISABLE);
-		if (rc) {
-			CAM_ERR(CAM_IFE,
-				"SAFE SCM call failed:Check TZ/HYP dependency");
-			rc = 0;
-		}
-	}
-	mutex_unlock(&g_ife_hw_mgr.ctx_mutex);
-
 end:
 	return rc;
 }
@@ -3093,24 +3044,12 @@ static int cam_ife_mgr_start_hw(void *hw_mgr_priv, void *start_hw_args)
 
 	ctx->init_done = true;
 
-	mutex_lock(&g_ife_hw_mgr.ctx_mutex);
-	if (!atomic_fetch_inc(&g_ife_hw_mgr.active_ctx_cnt)) {
-		rc = cam_ife_notify_safe_lut_scm(CAM_IFE_SAFE_ENABLE);
-		if (rc) {
-			CAM_ERR(CAM_IFE,
-				"SAFE SCM call failed:Check TZ/HYP dependency");
-			rc = -EFAULT;
-			goto deinit_hw;
-		}
-	}
-	mutex_unlock(&g_ife_hw_mgr.ctx_mutex);
-
 	CAM_DBG(CAM_IFE, "start cdm interface");
 	rc = cam_cdm_stream_on(ctx->cdm_handle);
 	if (rc) {
 		CAM_ERR(CAM_IFE, "Can not start cdm (%d)",
 			 ctx->cdm_handle);
-		goto safe_disable;
+		goto deinit_hw;
 	}
 
 	/* Apply initial configuration */
@@ -3220,9 +3159,6 @@ err:
 
 cdm_streamoff:
 	cam_cdm_stream_off(ctx->cdm_handle);
-
-safe_disable:
-	cam_ife_notify_safe_lut_scm(CAM_IFE_SAFE_DISABLE);
 
 deinit_hw:
 	cam_ife_hw_mgr_deinit_hw(ctx);

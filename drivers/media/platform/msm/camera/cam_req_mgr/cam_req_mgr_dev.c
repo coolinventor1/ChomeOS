@@ -28,9 +28,6 @@
 #include "cam_debug_util.h"
 #include "cam_common_util.h"
 #include "cam_buf_mgr.h"
-#if defined(CONFIG_ARCH_SM6150)
-#include <linux/slub_def.h>
-#endif
 
 #define CAM_REQ_MGR_EVENT_MAX 30
 
@@ -739,11 +736,6 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 		if (!g_cam_req_mgr_timer_cachep)
 			CAM_ERR(CAM_CRM,
 				"Failed to create kmem_cache for crm_timer");
-#if defined(CONFIG_ARCH_SM6150)
-		else
-			CAM_DBG(CAM_CRM, "Name : %s",
-				g_cam_req_mgr_timer_cachep->name);
-#endif
 	}
 
 	pr_info("%s driver probed successfully\n", KBUILD_MODNAME);

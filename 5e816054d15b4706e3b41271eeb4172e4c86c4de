@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d89c97_1547c60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-12-12T22:16:36Z",
+      "side": 1,
+      "message": "Hsinyi, please file an \"Upstreaming\" bug to keep track of this one as we are landing as CHROMIUM patch for now.",
+      "revId": "5e816054d15b4706e3b41271eeb4172e4c86c4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

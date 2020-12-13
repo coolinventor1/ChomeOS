@@ -27,7 +27,7 @@
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
 
-#define USE_DMA
+//#define USE_DMA
 
 #define SHARED_MEM_POOL_GRANULARITY 16
 

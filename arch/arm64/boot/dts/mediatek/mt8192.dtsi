@@ -2001,6 +2001,35 @@
 			#iommu-cells = <1>;
 		};
 
+		apusys_rv@19001000 {
+			compatible = "mediatek,apusys_rv";
+			reg = <0 0x19000000 0 0x1000>,
+			      <0 0x19001000 0 0x1000>,
+			      <0 0x19002000 0 0x10>,
+			      <0 0x19021000 0 0x1000>,
+			      <0 0x190f2000 0 0x1000>,
+			      <0 0x1d700000 0 0x20000>;
+			reg-names = "apu_mbox",
+				    "md32_sysctrl",
+				    "apu_wdt",
+				    "apu_sctrl_reviser",
+				    "apu_ao_ctl",
+				    "md32_tcm";
+			mediatek,apusys_power = <&apusys_power>;
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_wdt",
+					  "mbox0_irq";
+		};
+
+		apusys_sw_logger {
+			compatible = "mediatek,apusys_sw_logger";
+			reg = <0 0x19000000 0 0x1000>;
+			reg-names = "apu_mbox";
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+		};
+
 		camsys: syscon@1a000000 {
 			compatible = "mediatek,mt8192-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;

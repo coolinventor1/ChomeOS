@@ -51,6 +51,24 @@
       "parentUuid": "60f075ad_e7b0ce4d",
       "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db395c8a_36dc3069",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2020-12-13T23:32:23Z",
+      "side": 1,
+      "message": "Thanks. I am confused as the card contains a work struct: `schedule_work(\u0026card-\u003ereset_work);`\nBut the goal of the work seems to be to destroy \u0026card. Anyway I\u0027m sure its fine, I just dont understand the mechanisms yet.",
+      "parentUuid": "15b18c97_89dbc647",
+      "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

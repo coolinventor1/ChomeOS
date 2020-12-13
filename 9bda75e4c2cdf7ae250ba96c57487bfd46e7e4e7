@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c71c91_58a5894b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-12-13T19:36:49Z",
+      "side": 1,
+      "message": "Please help rebase and resolve merge conflicts",
+      "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a5e33f_ea31f3c7",

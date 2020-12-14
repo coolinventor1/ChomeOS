@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b3f28e_769e2da3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 282
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-14T12:36:39Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2589513 WIP: PCI: mediatek: Fixup lockdebug warning\n  CL:2584441 Revert \"FROMLIST: PM / AVS: SVS: Introduce SVS engine\"",
+      "revId": "270ea8d840c426ec0a0c337409ba39d87b249652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

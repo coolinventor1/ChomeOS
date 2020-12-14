@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f81b9a9_d4df78e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-14T02:38:45Z",
+      "side": 1,
+      "message": "Pick:\nCL:2587127 (WIP: arm64: dts: mt8192: add infra_debugsys node for uP birnup).\nCL:2587128 (WIP: apusys: enable infra_debugsys for uP birngup).",
+      "revId": "efbba401b26965f134fe7ad0ffd0bae9fd101928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

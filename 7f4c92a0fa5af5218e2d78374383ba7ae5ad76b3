@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8caa484_b8368f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-14T15:55:55Z",
+      "side": 1,
+      "message": "A bit of a mecanical review:\n* These two changes came into linux-stable at the same time (v5.4.83)\n* M-88 is v5.4.75.  No other drivers/tty changes between .75 and .83 look like obvious dependencies\n\nThis seems sane to take.",
+      "revId": "7f4c92a0fa5af5218e2d78374383ba7ae5ad76b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

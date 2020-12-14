@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "078c3fcd_3d3ace29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-14T18:13:55Z",
+      "side": 1,
+      "message": "I uploaded the new patchset and still seeing the merge-conflicts with the new patchset as well.",
+      "parentUuid": "77c71c91_58a5894b",
+      "revId": "9bda75e4c2cdf7ae250ba96c57487bfd46e7e4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a5e33f_ea31f3c7",

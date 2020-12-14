@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1baca44_13a940f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-12-14T23:29:28Z",
+      "side": 1,
+      "message": "nit: JeffersonPeak and HarrisonPeak Bluetooth controllers",
+      "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

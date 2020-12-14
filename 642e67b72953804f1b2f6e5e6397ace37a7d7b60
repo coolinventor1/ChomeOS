@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadc9418_f72805d7",
+        "filename": "drivers/power/supply/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b032da8a_ba076136",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e16fbf1_4108b885",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "you are the \u0027charger\u0027 rather than the \u0027chargee\u0027 (aka the power receptacle)\nwas there any discussion that this is the right place ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f35113a_132fa9e1",
+        "filename": "drivers/power/supply/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "power_supply_core doesn\u0027t look it assumes supplier or supplyee. My take is a power_supply node supplies power to something. It could be a main battery, a sub battery, a main system, or a peripheral battery.\n\nThis model would also allow us to naturally support charge-through (i.e. a usb-c port directly charging a peripheral device).\n\nAlso, https://www.kernel.org/doc/html/latest/power/power_supply_class.html states \"Note that specific details of the indication (including whether to use it at all) are fully controllable by user and/or specific machine defaults, per design principles of LED framework.\"",
+      "parentUuid": "9e16fbf1_4108b885",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075bfde8_ecd1efd4",
+        "filename": "drivers/power/supply/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a96c21_de06e735",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "983311f0_21f579af",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "It\u0027s Linux kernel, you probably want to avoid re-defining basic stuffs like this\nsee include/linux/stringify.h\nthis is __stringify()",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f43eb38_ac1e9d6a",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983311f0_21f579af",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3df8a6_451ac929",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a8becd_f37d781b",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a347ba05_3a915e0a",
@@ -99,6 +189,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "POWER_SUPPLY_PROP_CHARGE_NOW is likely a charge in Ah\nwhile POWER_SUPPLY_PROP_CAPACITY is in percent ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c0b4eb_bf4759b1",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a347ba05_3a915e0a",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f652d48f_3d3e2919",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5037d656_c3253803",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab10d44_eeeb8e89",
@@ -133,6 +259,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "I think you can just remove the whole callback as the \u0027core\u0027 assumes that the lack of callback means that nothing is writeable",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb942da_8c41b7a9",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eab10d44_eeeb8e89",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +300,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "109ea647_ac2937b3",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3d52a825_652b2c30",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9c44333_6e39d7ec",
         "filename": "drivers/power/supply/cros_peripheral_charger.c",
         "patchSetId": 7
@@ -167,6 +329,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "you already printed a message in the loop above",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b296b5_17d9a169",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c44333_6e39d7ec",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88550a70_61387e70",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a51c60e_60dbe986",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71401901_1c8055ec",
@@ -201,6 +399,24 @@
       "writtenOn": "2020-12-14T11:47:59Z",
       "side": 1,
       "message": "I think we used to do a separate CL only updating this file (but fully synchronizing it to a given rev of the EC repo version)",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde20f7d_d4014216",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T17:29:48Z",
+      "side": 1,
+      "message": "According to the history, cros_ec_commands.h has been updated partially as needed (rather than syncing whole contents). They diverged quite a bit. We probably want to sync them but in a separate context.\n\nIt\u0027s been updated sometimes separately and sometimes not. Do you still prefer separating it?",
+      "parentUuid": "71401901_1c8055ec",
       "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -51,6 +51,24 @@
       "message": "Please send this to upstream maintainer. Let me know if you want me to do this on your behalf so we can get this common change to FROMGIT/UPSTREAM.",
       "revId": "f3b976e1ee95381785d5a2f5d31c2a863cc1d10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df262230_d0b1ecd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-14T18:34:13Z",
+      "side": 1,
+      "message": "It looks the upstream already has POWER_SUPPLY_TYPE_WIRELESS (not used) though we may not be able to cherry-pick the patch as is because POWER_SUPPLY_TYPE_TEXT is capitalized in the upstream.",
+      "parentUuid": "81f93877_a8f5cb6e",
+      "revId": "f3b976e1ee95381785d5a2f5d31c2a863cc1d10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

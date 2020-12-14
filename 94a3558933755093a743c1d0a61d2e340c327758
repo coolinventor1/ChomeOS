@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dd6e97_70152b98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-12-14T08:35:56Z",
+      "side": 1,
+      "message": "Should it be UPSTREAM.\n\nRefer to https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md:\n\nUse UPSTREAM: if you are applying an upstream patch as-is, or BACKPORT: if you had to change the code to make it run with an older kernel version.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "94a3558933755093a743c1d0a61d2e340c327758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079f9c16_177c2938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-12-14T08:35:56Z",
+      "side": 1,
+      "message": "Please refer to https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md\nI think ",
+      "revId": "94a3558933755093a743c1d0a61d2e340c327758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

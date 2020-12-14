@@ -1176,7 +1176,7 @@ static int elan_probe(struct i2c_client *client,
 	/* Make sure there is something at this address */
 	error = i2c_smbus_read_byte(client);
 	if (error < 0) {
-		dev_dbg(&client->dev, "nothing at this address: %d\n", error);
+		dev_err(&client->dev, "nothing at this address: %d\n", error);
 		return -ENXIO;
 	}
 

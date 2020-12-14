@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546e9154_d3ffc105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-14T15:59:17Z",
+      "side": 1,
+      "message": "A bit of a mecanical review:\n* These two changes came into linux-stable at the same time (v4.14.212)\n* M-88 is v4.14.204.  No other drivers/tty changes between .204 and .212 look like obvious dependencies\n\nThis seems sane to take.",
+      "revId": "cb87219d6d7712fac19f9d66180d75652f931048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

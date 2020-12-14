@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd70834_e821c11c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-14T04:22:55Z",
+      "side": 1,
+      "message": "I measured without patch again and get:\npp3300_ec_g_mw 1590.98\npp3300_ts_mw 740.75\npp3300_u_mw 3268.19\n\nPerhaps we should run full power test instead of measuring 10s",
+      "parentUuid": "a84602fd_49d947fb",
+      "revId": "9ed0ebd0231a6ed21a9f3aec0d6ea661653d4014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c5300ef_9ccc68b3",

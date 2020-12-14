@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b032da8a_ba076136",
+        "filename": "drivers/power/supply/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "you might be missing a \"depends on\" here, on CROS_EC ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e16fbf1_4108b885",
+        "filename": "drivers/power/supply/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "you are the \u0027charger\u0027 rather than the \u0027chargee\u0027 (aka the power receptacle)\nwas there any discussion that this is the right place ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a96c21_de06e735",
+        "filename": "drivers/power/supply/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "nit: all the other entries have tab here, I don\u0027t see a reason to convert it to space",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983311f0_21f579af",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "It\u0027s Linux kernel, you probably want to avoid re-defining basic stuffs like this\nsee include/linux/stringify.h\nthis is __stringify()",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a8becd_f37d781b",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "dev_err seems too catastrophic, you will have plenty of platforms not even supporting this message ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a347ba05_3a915e0a",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "POWER_SUPPLY_PROP_CHARGE_NOW is likely a charge in Ah\nwhile POWER_SUPPLY_PROP_CAPACITY is in percent ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5037d656_c3253803",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "same as is_writeable below",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab10d44_eeeb8e89",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "I think you can just remove the whole callback as the \u0027core\u0027 assumes that the lack of callback means that nothing is writeable",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d52a825_652b2c30",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "dev_warn ?",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c44333_6e39d7ec",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "you already printed a message in the loop above",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a51c60e_60dbe986",
+        "filename": "drivers/power/supply/cros_peripheral_charger.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "not sure what this WARN() is for ?\nyou meant pr_warn() ?\n\nIf you just have no port/no support for PCHG, you clearly don\u0027t want a big fat warning here",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71401901_1c8055ec",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2020-12-14T11:47:59Z",
+      "side": 1,
+      "message": "I think we used to do a separate CL only updating this file (but fully synchronizing it to a given rev of the EC repo version)",
+      "revId": "642e67b72953804f1b2f6e5e6397ace37a7d7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

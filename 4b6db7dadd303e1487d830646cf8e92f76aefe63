@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0debba_caedf26f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-14T14:49:29Z",
+      "side": 1,
+      "message": "Rebase Asurada ToT - Patchset 282",
+      "revId": "4b6db7dadd303e1487d830646cf8e92f76aefe63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

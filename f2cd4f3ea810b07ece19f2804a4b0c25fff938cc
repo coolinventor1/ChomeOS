@@ -16,6 +16,24 @@
       "message": "Pick:\nCL:2857116 (WIP: arm64: dts: mt8192: Add apusys_rv/sw_logger nodes).\nCL:2857117 (WIP: apusys: add apusys_rv/sw_logger driver).",
       "revId": "f2cd4f3ea810b07ece19f2804a4b0c25fff938cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea260f5f_97bdef4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-14T15:21:32Z",
+      "side": 1,
+      "message": "Update Pick\nCL:2587116 (WIP: arm64: dts: mt8192: Add apusys_rv/sw_logger nodes).\nCL:2587117 (WIP: apusys: add apusys_rv/sw_logger driver).",
+      "parentUuid": "ad4aedb7_6f05c733",
+      "revId": "f2cd4f3ea810b07ece19f2804a4b0c25fff938cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

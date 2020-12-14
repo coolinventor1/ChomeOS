@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f691ba2_d48e93be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-14T19:35:55Z",
+      "side": 1,
+      "message": "Hi Prashant and YH, Please add your CR+2 for adding it to CQ+2 as Cq-Depend is changed from CL to chromium. ",
+      "revId": "2e07bf6b50e91cc6c100eff4443cb227397b150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcf218a_9b1ee889",
+        "filename": "drivers/net/wireless/realtek/rtw88/reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-14T19:34:38Z",
+      "side": 1,
+      "message": "this came from a different patch, but I guess that\u0027s OK.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "c1c093669943838c6c935205eb2dd01240af9263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

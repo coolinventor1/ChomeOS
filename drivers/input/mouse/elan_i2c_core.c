@@ -307,6 +307,22 @@ static int elan_initialize(struct elan_tp_data *data)
 	return error;
 }
 
+static int elan_check_presence(struct i2c_client *client)
+{
+	int repeat = ETP_RETRY_COUNT;
+	int error;
+
+	do {
+		error = i2c_smbus_read_byte(client);
+		if (error >= 0)
+			return 0;
+
+		msleep(30);
+	} while (--repeat > 0);
+
+	return error;
+}
+
 /*
  * Reactivate touchpad after suspend or inhibit.
  */
@@ -1174,7 +1190,7 @@ static int elan_probe(struct i2c_client *client,
 	}
 
 	/* Make sure there is something at this address */
-	error = i2c_smbus_read_byte(client);
+	error = elan_check_presence(client);
 	if (error < 0) {
 		dev_err(&client->dev, "nothing at this address: %d\n", error);
 		return -ENXIO;

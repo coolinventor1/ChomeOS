@@ -34,6 +34,23 @@
       "parentUuid": "11b8b783_5ade20ef",
       "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a44714d_e2aa5403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-12-15T01:03:31Z",
+      "side": 1,
+      "message": "Do we need to make another CL/boot change for Zork family devices to take advantage of this?",
+      "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

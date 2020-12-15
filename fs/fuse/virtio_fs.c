@@ -1482,6 +1482,10 @@ static int virtio_fs_init_fs_context(struct fs_context *fsc)
 	ctx = kzalloc(sizeof(struct fuse_fs_context), GFP_KERNEL);
 	if (!ctx)
 		return -ENOMEM;
+
+	pr_err("enable virtiofs DAX unconditionally");
+	ctx->dax = 1;
+
 	fsc->fs_private = ctx;
 	fsc->ops = &virtio_fs_context_ops;
 	return 0;

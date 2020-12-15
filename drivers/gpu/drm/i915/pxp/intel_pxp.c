@@ -369,7 +369,7 @@ int i915_pxp_ops_ioctl(struct drm_device *dev, void *data, struct drm_file *drmf
 	int ret = 0;
 	struct downstream_drm_i915_pxp_ops *pxp_ops = data;
 	struct drm_i915_private *i915 = to_i915(dev);
-	struct intel_pxp *pxp = &i915->gt.pxp;
+	struct intel_pxp *pxp = &(to_gt(i915)->pxp);
 	intel_wakeref_t wakeref;
 
 	if (!intel_pxp_is_enabled(pxp))

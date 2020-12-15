@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515c16c0_c2260e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2020-12-15T12:50:01Z",
+      "side": 1,
+      "message": "Hi jitao,Please help to me review this\nif ok,I will add google to review and CQ+2.",
+      "revId": "2ac6e21bb619ec254b061641b6499aae17efa9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

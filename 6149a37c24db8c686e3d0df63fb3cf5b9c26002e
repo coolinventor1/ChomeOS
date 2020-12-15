@@ -39,6 +39,30 @@
       },
       "revId": "6149a37c24db8c686e3d0df63fb3cf5b9c26002e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c60f592_848be24c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 4018,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-15T01:44:17Z",
+      "side": 1,
+      "message": "Ack. These are basically the most lenient params which is supported by the MSFT API, in a sense that by using these params the controller would pretty much ignore the RSSI values.",
+      "parentUuid": "4bc9e2b9_4b51c6da",
+      "range": {
+        "startLine": 4013,
+        "startChar": 2,
+        "endLine": 4018,
+        "endChar": 30
+      },
+      "revId": "6149a37c24db8c686e3d0df63fb3cf5b9c26002e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

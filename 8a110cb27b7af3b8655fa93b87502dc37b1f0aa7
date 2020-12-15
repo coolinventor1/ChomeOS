@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba596b4_ef9928ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-12-15T21:09:30Z",
+      "side": 1,
+      "message": "There is b/172214846 to track upstreaming this reset work. I gave it a go a few months ago and got stuck (didn\u0027t have time to deep dive into SDIO). This would fall into the same bucket.",
+      "parentUuid": "12d1319e_e61a1687",
+      "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93696fbf_814d669b",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-15T20:03:19Z",
       "side": 1,
       "message": "Can we create a MACRO for this?",
+      "range": {
+        "startLine": 90,
+        "startChar": 31,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "8a110cb27b7af3b8655fa93b87502dc37b1f0aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588d3648_98dd7762",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-12-15T21:09:30Z",
+      "side": 1,
+      "message": "This is copied from btusb -- there\u0027s no real reason for 5 (hence why the random magic number).\n\nEventually in hci core, we should standardize cmd_timeout to trigger when you have multiple consecutive timeouts (rather than a single one) which resets if commands succeed. I.e. 2 consecutive timeouts \u003d\u003d reset via command timeout\n\nI would prefer not to use a macro here and leave this for a future refactor.",
+      "parentUuid": "93696fbf_814d669b",
       "range": {
         "startLine": 90,
         "startChar": 31,

@@ -2635,6 +2635,16 @@ static const struct nvme_core_quirk_entry core_quirks[] = {
 		.vid = 0x14a4,
 		.fr = "22301111",
 		.quirks = NVME_QUIRK_SIMPLE_SUSPEND,
+	},
+	{
+		.vid = 0x144d,
+		.fr = "3B7QCXE7",
+		.quirks = NVME_QUIRK_SIMPLE_SUSPEND,
+	},
+	{
+		.vid = 0x144d,
+		.fr = "1B2QEXP7",
+		.quirks = NVME_QUIRK_SIMPLE_SUSPEND,
 	}
 };
 

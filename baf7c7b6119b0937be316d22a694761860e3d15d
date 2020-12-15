@@ -16,6 +16,23 @@
       "message": "nit: JeffersonPeak and HarrisonPeak Bluetooth controllers",
       "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5246b1_414941be",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-15T03:02:52Z",
+      "side": 1,
+      "message": "Q: Any chance that we also investigate 0x14 (CcP), or is it out of context?",
+      "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

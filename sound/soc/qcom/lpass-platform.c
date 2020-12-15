@@ -111,6 +111,8 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 	unsigned int dai_id = cpu_dai->driver->id;
 
 	component->id = dai_id;
+	
+	pr_err("GMTT: %s id =%d\n", __func__, dai_id);
 	data = kzalloc(sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
@@ -172,6 +174,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
 	struct lpass_pcm_data *data;
 	unsigned int dai_id = cpu_dai->driver->id;
 
+	pr_err("GMTT: %s id =%d\n", __func__, dai_id);
 	data = runtime->private_data;
 	if (dai_id == LPASS_DP_RX)
 		drvdata->hdmi_substream[data->dma_ch] = NULL;
@@ -468,7 +471,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 		id = pcm_data->dma_ch - v->wrdma_channel_start;
 		map = drvdata->lpaif_map;
 	}
-
+	pr_err("GMTT: %s cmd =%d id =%d\n", __func__, cmd, dai_id);
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
@@ -598,6 +601,9 @@ static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 	int ret, ch, dir = substream->stream;
 	struct regmap *map;
 	unsigned int dai_id = cpu_dai->driver->id;
+	unsigned int val = 0;
+	unsigned int dma_ctrl = 0;
+	static int count = 0;
 
 	if (dai_id == LPASS_DP_RX)
 		map = drvdata->hdmiif_map;
@@ -620,6 +626,19 @@ static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 		dev_err(soc_runtime->dev,
 			"error reading from rdmacurr reg: %d\n", ret);
 		return ret;
+	}
+	count++;
+	if (dai_id != LPASS_DP_RX  && count > 250) {
+		count = 0;
+		regmap_read(drvdata->lpaif_map, LPAIF_I2SCTL_REG(drvdata->variant, cpu_dai->driver->id), &val);
+
+		ret = regmap_read(map, LPAIF_DMACTL_REG(v, ch, dir, dai_id), &dma_ctrl);
+		if (ret) {
+			dev_err(soc_runtime->dev,
+				"error writing to rdmactl reg: %d\n", ret);
+			return ret;
+		}
+        pr_err("GMTT: i2sctl reg: 0X%0X, curr_addr = 0X%0X, dma_ctrl=0X%0X, dai_id=%d\n", val, curr_addr, dma_ctrl, dai_id);
 	}
 
 	return bytes_to_frames(substream->runtime, curr_addr - base_addr);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0fc039_1fbfe8a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-15T16:49:25Z",
+      "side": 1,
+      "message": "CHROMIUM: ? FROMLIST: ? If so, reference is missing. I\u0027d suggest to use fromupstream.py to import it.",
+      "revId": "785ced9c8e5226eebc5744a14ccd3e4d89a5f120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

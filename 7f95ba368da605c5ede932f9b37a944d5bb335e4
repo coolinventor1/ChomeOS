@@ -68,6 +68,23 @@
       "message": "Thanks for patch on this.",
       "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d736cdc3_425dc332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-12-15T16:43:19Z",
+      "side": 1,
+      "message": "Send upstream too?",
+      "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

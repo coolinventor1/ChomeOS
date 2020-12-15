@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affbe58a_10cb3a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-15T13:57:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4dafe3d_c6a368c4",
+      "revId": "393e29090eb115decdd725ace3b210b61cb61495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4440e57e_a6f1d18a",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-15T07:43:21Z",
       "side": 1,
       "message": "we normally use \u0027git cherry-pick -x -s \u003cupstream_commit_hash\u003e\u0027 \nwhich would append this information below the Signed-off-by lines with the standard phrasing\n(cherry picked from commit ...)",
+      "revId": "393e29090eb115decdd725ace3b210b61cb61495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d203a7_9b991878",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-15T13:57:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4440e57e_a6f1d18a",
       "revId": "393e29090eb115decdd725ace3b210b61cb61495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748b4e11_f32870b2",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-15T13:47:33Z",
+      "side": 1,
+      "message": "In all my tests it has worked just fine. I also think that if debouching is needed, it should be handed by the gpio driver, as that is platform dependent.",
+      "parentUuid": "fcf7efe8_0dd57328",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de3f835_a3495ec6",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-09T08:56:05Z",
       "side": 1,
       "message": "Is there a way to distinguish the case where no GPIO is provided from the case it was provided but there was an error setting up an IRQ on it?",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde77197_3495ff6d",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-15T13:47:33Z",
+      "side": 1,
+      "message": "There are different error codes. But in all the cases I think we should proceed the same way.\n\nI do not think that it is a good idea to not start the camera just because we cannot use the IRQ, the polling method will be good enough in most of the cases.\n\nI can add a warning message if you prefer that, something like:\n\ndev_warn(dev, \"Failed to acquire GPIO irq, continuing anyway\");",
+      "parentUuid": "6de3f835_a3495ec6",
       "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

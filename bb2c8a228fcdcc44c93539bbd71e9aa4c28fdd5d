@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b92e12_9c3e87b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-15T15:48:46Z",
+      "side": 1,
+      "message": "I put cros_ec_dev.c in a separate patch in response to a upstream feedback. PTAL.",
+      "revId": "bb2c8a228fcdcc44c93539bbd71e9aa4c28fdd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

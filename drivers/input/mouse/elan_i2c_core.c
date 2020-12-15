@@ -348,7 +348,7 @@ static int elan_inhibit(struct input_dev *input_dev)
 	struct i2c_client *client = data->client;
 	int ret;
 
-	dev_dbg(&client->dev, "inhibiting\n");
+	dev_info(&client->dev, "inhibiting\n");
 
 	/*
 	 * We are taking the mutex to make sure sysfs operations are
@@ -356,8 +356,10 @@ static int elan_inhibit(struct input_dev *input_dev)
 	 * power mode.
 	 */
 	ret = mutex_lock_interruptible(&data->sysfs_mutex);
-	if (ret)
+	if (ret) {
+		dev_err(&client->dev, "mutex lock failed: %d\n", ret);
 		return ret;
+	}
 
 	disable_irq(client->irq);
 
@@ -366,6 +368,7 @@ static int elan_inhibit(struct input_dev *input_dev)
 		enable_irq(client->irq);
 
 	mutex_unlock(&data->sysfs_mutex);
+	dev_info(&client->dev, "done inhibiting\n");
 	return ret;
 }
 
@@ -375,17 +378,20 @@ static int elan_uninhibit(struct input_dev *input_dev)
 	struct i2c_client *client = data->client;
 	int ret;
 
-	dev_dbg(&client->dev, "uninhibiting\n");
+	dev_info(&client->dev, "uninhibiting\n");
 
 	ret = mutex_lock_interruptible(&data->sysfs_mutex);
-	if (ret)
+	if (ret) {
+		dev_err(&client->dev, "mutex lock failed: %d\n", ret);
 		return ret;
+	}
 
 	ret = elan_reactivate(data);
 	if (ret == 0)
 		enable_irq(client->irq);
 
 	mutex_unlock(&data->sysfs_mutex);
+	dev_info(&client->dev, "done uninhibiting\n");
 	return ret;
 }
 
@@ -488,7 +494,7 @@ static int elan_write_fw_block(struct elan_tp_data *data,
 		if (!error)
 			return 0;
 
-		dev_dbg(&data->client->dev,
+		dev_info(&data->client->dev,
 			"IAP retrying page %d (error: %d)\n", idx, error);
 	} while (--retry > 0);
 
@@ -958,7 +964,7 @@ static void elan_report_contact(struct elan_tp_data *data,
 		pressure = finger_data[4];
 
 		if (pos_x > data->max_x || pos_y > data->max_y) {
-			dev_dbg(input->dev.parent,
+			dev_info(input->dev.parent,
 				"[%d] x=%d y=%d over max (%d, %d)",
 				contact_num, pos_x, pos_y,
 				data->max_x, data->max_y);
@@ -1296,6 +1302,8 @@ static int __maybe_unused elan_suspend(struct device *dev)
 	 * complete before we attempt to bring the device into low[er]
 	 * power mode.
 	 */
+	dev_info(&client->dev, "suspend, inhibited: %d\n",
+		 data->input->inhibited);
 	ret = mutex_lock_interruptible(&data->sysfs_mutex);
 	if (ret)
 		return ret;
@@ -1314,6 +1322,7 @@ static int __maybe_unused elan_suspend(struct device *dev)
 	}
 
 	mutex_unlock(&data->sysfs_mutex);
+	dev_info(&client->dev, "resume, done\n");
 	return ret;
 }
 
@@ -1323,6 +1332,8 @@ static int __maybe_unused elan_resume(struct device *dev)
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 	int ret = 0;
 
+	dev_info(&client->dev, "resume, inhibited: %d\n",
+		 data->input->inhibited);
 	/* Defer activation if inhibited */
 	if (!data->input->inhibited) {
 
@@ -1334,6 +1345,7 @@ static int __maybe_unused elan_resume(struct device *dev)
 		ret = elan_reactivate(data);
 		enable_irq(client->irq);
 	}
+	dev_info(&client->dev, "resume, done\n");
 
 	return ret;
 }

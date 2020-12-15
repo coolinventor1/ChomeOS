@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73236332_373a008d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-12-15T19:14:41Z",
+      "side": 1,
+      "message": "Hi all,\n\nThis change addresses the issue on extended advertising platforms where the global Connectable setting overrides the \"broadcast\" advertisement request. This change will be cherry-picked to 4.19 and 5.4 kernels only, because extended advertising is only available in these kernels. PTAL before I cherry-pick, thanks!",
+      "revId": "f64434e8bb9ef99c184d0cd32cc46ae4dda67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4f4792_7f6fcc2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-15T07:01:47Z",
+      "side": 1,
+      "message": "Thanks for reviewing! Will reupload to upstream today.",
+      "revId": "69103738a7f17682beff1c9f8549741d9b5a0e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

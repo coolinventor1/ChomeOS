@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f5b5f8f_092edc0c",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-15T14:13:34Z",
+      "side": 1,
+      "message": "If we are in an IRQ context the powerstate of the device cannot change. \n\nEven thought, if we consider a race against both state-change.\n\noff-\u003eon\nIf we get an irq is because the device has been powered, therefore the value read from the gpio will be valid.\n\non-\u003eoff:\nWe cannot delay its read, as some clocks later the device is disabled.\n\nAnyway, in both situations, if we do not send the value, it will be sent during streamon if there has been a change.\n\n\n\nBUT!\n\nI think we are not protected if streamon is calling uvc_gpio_update_value() and we get an IRQ(!) in the right point. I need to fix that.",
+      "parentUuid": "145d4dcf_c00ef2d7",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ac4d6b_e983c401",
         "filename": "drivers/media/usb/uvc/uvc_driver.c",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-09T08:59:59Z",
       "side": 1,
       "message": "Is it guaranteed that the pin will have a fixed state when the device is not streaming? E.g. it wouldn\u0027t end up floating and generating random interrupts due to noise?",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ac22da_dfed4f4e",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-15T14:13:34Z",
+      "side": 1,
+      "message": "In our hardware there is a pull-up resistor, so it is not a problem. But if you prefer we could release/request the irq during streamoff/streamon. The issue is that then we would have to handle the errors, and we could en up with different irq behaviours in two runs... which I believe it overweight all the benefits.",
+      "parentUuid": "e0ac4d6b_e983c401",
       "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

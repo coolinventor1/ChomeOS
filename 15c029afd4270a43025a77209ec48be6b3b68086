@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d6f7c4_9b9ae2ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-15T23:10:16Z",
+      "side": 1,
+      "message": "This is for the factory branch and is already in chromeos-5.4 so +2able",
+      "revId": "15c029afd4270a43025a77209ec48be6b3b68086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

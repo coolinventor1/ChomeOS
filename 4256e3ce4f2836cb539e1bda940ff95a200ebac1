@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2bc21e_1c002a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-12-15T06:32:03Z",
+      "side": 1,
+      "message": "Some patches are missing. E.g., https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit?id\u003d7c2c3e63e1e97cf8547c5818544312fb916dd0b9 \n\n```\n/mnt/host/source/src/third_party/kernel/v4.19/drivers/bluetooth/hci_qca.c:85:24: error: missing \u0027,\u0027 between enumerators                                                                                                                                                                   \n        QCA_MEMDUMP_COLLECTION                                        \n                              ^                                       \n                              ,                                       \n/mnt/host/source/src/third_party/kernel/v4.19/drivers/bluetooth/hci_qca.c:1515:19: error: no member named \u0027hci_memdump_lock\u0027 in \u0027struct qca_data\u0027                                                                                                                                         \n        mutex_lock(\u0026qca-\u003ehci_memdump_lock);                                                                                                  \n                    ~~~  ^                                            \n/mnt/host/source/src/third_party/kernel/v4.19/drivers/bluetooth/hci_qca.c:1525:21: error: no member named \u0027hci_memdump_lock\u0027 in \u0027struct qca_data\u0027                                                                                                                                         \n        mutex_unlock(\u0026qca-\u003ehci_memdump_lock);                                                                                                \n                      ~~~  ^                                          \n3 errors generated.    \n```",
+      "revId": "4256e3ce4f2836cb539e1bda940ff95a200ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

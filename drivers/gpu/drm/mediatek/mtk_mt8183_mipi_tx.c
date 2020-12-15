@@ -115,6 +115,17 @@ static void mtk_mipi_tx_config_calibration_data(struct mtk_mipi_tx *mipi_tx)
 {
 	int i, j;
 
+	mipi_tx->rt_code[0] = (mipi_tx->rt_code[0] + (0x1 << 5)) |
+			      (mipi_tx->rt_code[0] + 0x1);
+	mipi_tx->rt_code[1] = (mipi_tx->rt_code[1] + (0x8 << 5)) |
+			      (mipi_tx->rt_code[1] + 0x8);
+	mipi_tx->rt_code[2] = (mipi_tx->rt_code[2] + (0x1 << 5)) |
+			      (mipi_tx->rt_code[2] + 0x1);
+	mipi_tx->rt_code[3] = (mipi_tx->rt_code[3] + (0x1 << 5)) |
+			      (mipi_tx->rt_code[3] + 0x1);
+	mipi_tx->rt_code[4] = (mipi_tx->rt_code[4] + (0x1 << 5)) |
+			      (mipi_tx->rt_code[4] + 0x1);
+
 	for (i = 0; i < 5; i++) {
 		if ((mipi_tx->rt_code[i] & 0x1f) == 0)
 			mipi_tx->rt_code[i] |= 0x10;

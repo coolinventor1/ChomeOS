@@ -42,13 +42,13 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len)
 static int apu_start(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-	//@@@ struct device *dev = apu->dev;
-	//@@@ struct apu_run *run = &apu->run;
-	//@@@ struct timespec64 begin, end, delta;
+	struct device *dev = apu->dev;
+	struct apu_run *run = &apu->run;
+	struct timespec64 begin, end, delta;
 	int ns = 1; /* Non Secure */
 	int domain = 0;
 	int boundary = APU_IOMMU_BOUNDARY;
-	//@@@ int ret;
+	int ret;
 
 	apu_setup_iommu(apu, boundary, ns, domain);
 	apu_reset_mp(apu);
@@ -57,35 +57,35 @@ static int apu_start(struct rproc *rproc)
 
 	/* check if boot success */
 
-//@@@	getnstimeofday64(&begin);
-//@@@
-//@@@	ret = wait_event_interruptible_timeout(
-//@@@					run->wq,
-//@@@					run->signaled,
-//@@@					msecs_to_jiffies(2000));
-//@@@
-//@@@	getnstimeofday64(&end);
-//@@@
-//@@@	if (ret == 0) {
-//@@@		dev_err(dev, "APU initialization timeout!!\n");
-//@@@		ret = -ETIME;
-//@@@		goto stop;
-//@@@	}
-//@@@	if (ret == -ERESTARTSYS) {
-//@@@		dev_err(dev, "wait APU interrupted by a signal!!\n");
-//@@@		goto stop;
-//@@@	}
-//@@@
-//@@@	delta = timespec64_sub(end, begin);
-//@@@	_dev_info(dev, "APU uP boot success. boot time: %ld s, %ld ns\n",
-//@@@		delta.tv_sec, delta.tv_nsec);
+	ktime_get_ts64(&begin);
+
+	ret = wait_event_interruptible_timeout(
+					run->wq,
+					run->signaled,
+					msecs_to_jiffies(2000));
+
+	ktime_get_ts64(&end);
+
+	if (ret == 0) {
+		dev_err(dev, "APU initialization timeout!!\n");
+		ret = -ETIME;
+		goto stop;
+	}
+	if (ret == -ERESTARTSYS) {
+		dev_err(dev, "wait APU interrupted by a signal!!\n");
+		goto stop;
+	}
+
+	delta = timespec64_sub(end, begin);
+	_dev_info(dev, "APU uP boot success. boot time: %ld s, %ld ns\n",
+		delta.tv_sec, delta.tv_nsec);
 
 	return 0;
 
-//@@@ stop:
-//@@@	apu_wdt_disable(apu);
-//@@@	apu_stop_mp(apu);
-//@@@	return ret;
+ stop:
+	apu_wdt_disable(apu);
+	apu_stop_mp(apu);
+	return ret;
 }
 
 static int apu_stop(struct rproc *rproc)
@@ -157,7 +157,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	if (!pa) // pa should not be null
 		pr_err("%s: check pa fail(%d)\n", __func__, pa);
 
-	pr_info("%s: apu->code_buf = 0x%llx, apu->code_da = 0x%x\n",
+	pr_info("%s: apu->code_buf = 0x%llx, apu->code_da = 0x%llx\n",
 		__func__, apu->code_buf, apu->code_da);
 
 	return ret;
@@ -247,9 +247,9 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_dram_boot;
 
-//@@@	ret = apu_ipi_init(pdev, apu);
-//@@@	if (ret)
-//@@@		goto remove_apu_ipi;
+	ret = apu_ipi_init(pdev, apu);
+	if (ret)
+		goto remove_apu_ipi;
 
 	ret = apu_sysfs_init(pdev);
 	if (ret)
@@ -274,8 +274,8 @@ remove_apu_excep:
 remove_apu_sysfs:
 	apu_sysfs_remove(pdev);
 
-//@@@ remove_apu_ipi:
-//@@@ 	apu_ipi_remove(apu);
+remove_apu_ipi:
+	apu_ipi_remove(apu);
 
 remove_apu_dram_boot:
 	apu_dram_boot_remove(apu);
@@ -307,7 +307,7 @@ static int apu_remove(struct platform_device *pdev)
 	apu_sysfs_remove(pdev);
 	apu_coredump_remove(apu);
 	apu_memmap_remove(apu);
-	//@@@ apu_ipi_remove(apu);
+	apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);
 	apu_config_remove(apu);
 	apu_mem_remove(apu);

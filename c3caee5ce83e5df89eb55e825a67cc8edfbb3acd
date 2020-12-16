@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4c8b01_30618601",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-16T10:56:03Z",
+      "side": 1,
+      "message": "I had no idea about that, thanks :). But I still think that we are covered. I am pro-actively checking the gpio during streamon to verify that it has not changed during streamoff.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2550579/8/drivers/media/usb/uvc/uvc_queue.c#344",
+      "parentUuid": "447aa2c6_885ea08b",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ac4d6b_e983c401",

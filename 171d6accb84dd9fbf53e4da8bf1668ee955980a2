@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc052901_d6312fed",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1458120
+      },
+      "writtenOn": "2020-12-16T04:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72bc6354_c506601b",
+      "revId": "171d6accb84dd9fbf53e4da8bf1668ee955980a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c9eaeda_f1e0c01f",

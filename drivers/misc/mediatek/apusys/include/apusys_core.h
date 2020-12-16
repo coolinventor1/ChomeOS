@@ -12,12 +12,18 @@ struct apusys_core_info {
 /* declare init/exit func at other module */
 int apusys_post_init(void);
 void apusys_post_exit(void);
+int mdw_init(struct apusys_core_info *info);
+void mdw_exit(void);
+int dma_buf_init(struct apusys_core_info *info);
+void dma_buf_exit(void);
 
 /*
  * init function at other modulses
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
+	dma_buf_init,
+	mdw_init,
 };
 
 /*
@@ -25,6 +31,8 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
  * call exit function in order at apusys.ko exit stage
  */
 static void (*apusys_post_exit_func[])(void) = {
+	mdw_exit,
+	dma_buf_exit,
 };
 
 #endif

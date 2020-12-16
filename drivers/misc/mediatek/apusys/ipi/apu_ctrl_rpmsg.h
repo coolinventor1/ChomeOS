@@ -15,9 +15,11 @@ enum {
 	MDW_RECV_CMD_ID = 4,
 	MDLA_SEND_CMD_COMPL_ID = 5,
 	REVISER_SEND_CMD_COMPL_ID = 6,
-/* unit test */
-	APU_CTRL_MSG_TEST0 = 14,
-	APU_CTRL_MSG_TEST1 = 15,
+	TRACE_TIMESYNC_SYN = 7,
+
+
+	/* unit test */
+	APU_CTRL_MSG_TEST = 15,
 	APU_CTRL_MSG_NUM = 16,
 };
 

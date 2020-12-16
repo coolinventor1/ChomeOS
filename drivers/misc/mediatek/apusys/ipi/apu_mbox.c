@@ -11,16 +11,19 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 
+#include "apu_ipi_internal.h"
 #include "apu_mbox.h"
 
-#define APU_MBOX_INBOX			(0x0)
-#define APU_MBOX_OUTBOX			(0x20)
-#define APU_MBOX_DUMMY			(0x40)
-#define APU_MBOX_INBOX_IRQ		(0xc0)
-#define APU_MBOX_OUTBOX_IRQ		(0xc4)
-#define APU_MBOX_INBOX_IRQ_MASK		(0xd0)
-#define APU_MBOX_OUTBOX_IRQ_MASK	(0xd8)
+#define _INBOX(_m)		(_m->mbox_base + 0x0)
+#define _OUTBOX(_m)		(_m->mbox_base + 0x20)
+#define _DUMMY(_m)		(_m->mbox_base + 0x40)
+#define _INBOX_IRQ(_m)		(_m->mbox_base + 0xc0)
+#define _OUTBOX_IRQ(_m)		(_m->mbox_base + 0xc4)
+#define _INBOX_IRQ_MASK(_m)	(_m->mbox_base + 0xd0)
+#define _OUTBOX_IRQ_MASK(_m)	(_m->mbox_base + 0xd8)
 
+
+u32 g_apu_ipi_klog = 0;
 
 static struct apu_mailbox {
 	void *mbox_base;
@@ -30,6 +33,8 @@ static struct apu_mailbox {
 	void *priv;
 } *apu_mbox = NULL;
 
+static unsigned int tx_serial_no = 0;
+static unsigned int rx_serial_no = 0;
 
 static irqreturn_t apu_mailbox_irq_handler(int irq, void *priv)
 {
@@ -37,10 +42,18 @@ static irqreturn_t apu_mailbox_irq_handler(int irq, void *priv)
 	unsigned int i, val;
 
 	for (i = 0; i < APU_MBOX_HDR_SLOTS; i++) {
-		val = ioread32(apu_mbox->mbox_base + APU_MBOX_OUTBOX +
-				i * APU_MBOX_SLOT_SIZE);
+		val = ioread32(_OUTBOX(apu_mbox) + i * APU_MBOX_SLOT_SIZE);
 		((unsigned int *)&hdr)[i] = val;
 	}
+
+	ipi_flw_debug("id=%d, len=%d, serial_no=%u, csum=%x\n",
+		      hdr.id, hdr.len, hdr.serial_no, hdr.csum);
+
+	if (hdr.serial_no != rx_serial_no) {
+		ipi_drv_err("unmatched serial_no: curr=%u, recv=%u\n",
+			    rx_serial_no, hdr.serial_no);
+	}
+	rx_serial_no++;
 
 	mutex_lock(&apu_mbox->isr_lock);
 
@@ -50,8 +63,7 @@ static irqreturn_t apu_mailbox_irq_handler(int irq, void *priv)
 	mutex_unlock(&apu_mbox->isr_lock);
 
 	/* ack mailbox IRQ */
-	iowrite32(ioread32(apu_mbox->mbox_base + APU_MBOX_OUTBOX_IRQ),
-		  apu_mbox->mbox_base + APU_MBOX_OUTBOX_IRQ);
+	iowrite32(ioread32(_OUTBOX_IRQ(apu_mbox)), _OUTBOX_IRQ(apu_mbox));
 
 	return IRQ_HANDLED;
 }
@@ -59,14 +71,14 @@ static irqreturn_t apu_mailbox_irq_handler(int irq, void *priv)
 int apu_mailbox_register_handler(apu_mailbox_handler handler, void *priv)
 {
 	if (!handler) {
-		pr_err("%s: invalid handler.\n", __func__);
+		ipi_drv_err("invalid handler.\n");
 		return -EINVAL;
 	}
 
 	mutex_lock(&apu_mbox->isr_lock);
 
 	if (apu_mbox->handler) {
-		pr_err("%s: handler already registered\n", __func__);
+		ipi_drv_err("handler already registered.\n");
 		mutex_unlock(&apu_mbox->isr_lock);
 		return -EBUSY;
 	}
@@ -93,7 +105,7 @@ EXPORT_SYMBOL(apu_mailbox_unregister_handler);
 
 void apu_mailbox_write_reserved(unsigned int slot, unsigned int val)
 {
-	iowrite32(val, ((unsigned int *)apu_mbox->mbox_base) + slot);
+	iowrite32(val, _DUMMY(apu_mbox) + slot);
 }
 EXPORT_SYMBOL(apu_mailbox_write_reserved);
 
@@ -105,12 +117,12 @@ int apu_mailbox_wait_inbox(void)
 	timeout = jiffies + msecs_to_jiffies(1000);
 	do {
 		if (time_after(jiffies, timeout)) {
-			pr_err("%s: timeout.\n");
+			ipi_drv_err("timeout.\n");
 			return -ETIMEDOUT;
 		}
 
-		irq = ioread32(apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ);
-		mask = ioread32(apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK);
+		irq = ioread32(_INBOX_IRQ(apu_mbox));
+		mask = ioread32(_INBOX_IRQ_MASK(apu_mbox));
 
 	} while (irq & ~mask);
 
@@ -124,17 +136,14 @@ void apu_mailbox_write_inbox(struct apu_mailbox_hdr *hdr)
 
 	mutex_lock(&apu_mbox->inbox_lock);
 
-	/* workaround to co-exist with common ipi driver, remote it later */
-	iowrite32(~(1 << (APU_MBOX_HDR_SLOTS - 1)),
-		  apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK);
-	pr_err("%s: INBOX_IRQ_MASK=%x\n", __func__,
-	       ioread32(apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK));
+	hdr->serial_no = tx_serial_no++;
+
+	ipi_flw_debug("id=%d, len=%d, serial_no=%u, csum=%x\n",
+		      hdr->id, hdr->len, hdr->serial_no, hdr->csum);
 
 	for (i = 0; i < APU_MBOX_HDR_SLOTS; i++) {
 		val = ((unsigned int *)hdr)[i];
-		iowrite32(val, apu_mbox->mbox_base + i * APU_MBOX_SLOT_SIZE);
-		pr_err("[apu_mailbox] addr=%x, val=%x\n",
-			apu_mbox->mbox_base + i * APU_MBOX_SLOT_SIZE, val);
+		iowrite32(val, _INBOX(apu_mbox) +  i * APU_MBOX_SLOT_SIZE);
 	}
 
 	mutex_unlock(&apu_mbox->inbox_lock);
@@ -145,9 +154,18 @@ void apu_mailbox_write_inbox_dummy(unsigned int id)
 {
 	struct apu_mailbox_hdr hdr;
 
+	mutex_lock(&apu_mbox->inbox_lock);
+
+	memset(&hdr, 0, sizeof(hdr));
 	hdr.id = id;
-	hdr.len = 0;
+	hdr.serial_no = tx_serial_no++;
+
+	ipi_flw_debug("id=%d, len=%d, serial_no=%u, csum=%x\n",
+		      hdr.id, hdr.len, hdr.serial_no, hdr.csum);
+
 	apu_mailbox_write_inbox(&hdr);
+
+	mutex_unlock(&apu_mbox->inbox_lock);
 }
 EXPORT_SYMBOL(apu_mailbox_write_inbox_dummy);
 
@@ -163,15 +181,14 @@ static int apu_mailbox_probe(struct platform_device *pdev)
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "mbox_reg");
 	if (!res) {
-		dev_err(dev, "%s: failed to probe mbox register\n", __func__);
+		ipi_drv_err("failed to probe mbox register.\n");
 		return -EINVAL;
 	}
 
 	apu_mbox->mbox_base = devm_ioremap_nocache(dev, res->start,
 						   res->end - res->start + 1);
 	if (!apu_mbox->mbox_base) {
-		dev_err(dev, "%s: failed to map mailbox registers\n",
-			__func__);
+		ipi_drv_err("failed to map mbox registers.\n");
 		return -ENODEV;
 	}
 
@@ -179,18 +196,16 @@ static int apu_mailbox_probe(struct platform_device *pdev)
 	mutex_init(&apu_mbox->isr_lock);
 
 	/* setup inbox IRQ mask according to header size */
-	iowrite32(~(1 << (APU_MBOX_HDR_SLOTS - 1)),
-		  apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK);
-	pr_err("%s: INBOX_IRQ_MASK=%x\n", __func__,
-	       ioread32(apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK));
+	iowrite32(~(1 << (APU_MBOX_HDR_SLOTS - 1)), _INBOX_IRQ_MASK(apu_mbox));
+	ipi_hw_debug("INBOX_IRQ_MASK=%x\n",
+		     ioread32(_INBOX_IRQ_MASK(apu_mbox)));
 
 	ret = devm_request_threaded_irq(dev,
 			platform_get_irq_byname(pdev, "mbox0_irq"),
 			NULL, apu_mailbox_irq_handler, IRQF_ONESHOT,
 			pdev->name, NULL);
 	if (ret) {
-		dev_err(dev, "%s: failed to request IRQ, ret=%d\n",
-			__func__, ret);
+		ipi_drv_err("failed to request IRQ, reg=%d\n", ret);
 		goto mask_inbox_irq;
 	}
 
@@ -200,7 +215,7 @@ static int apu_mailbox_probe(struct platform_device *pdev)
 	return 0;
 
 mask_inbox_irq:
-	iowrite32(0xff, apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK);
+	iowrite32(0xff, _INBOX_IRQ_MASK(apu_mbox));
 
 	return ret;
 }
@@ -208,7 +223,7 @@ mask_inbox_irq:
 static int apu_mailbox_remove(struct platform_device *pdev)
 {
 	/* mask inbox IRQ */
-	iowrite32(0xff, apu_mbox->mbox_base + APU_MBOX_INBOX_IRQ_MASK);
+	iowrite32(0xff, _INBOX_IRQ_MASK(apu_mbox));
 
 	return 0;
 }

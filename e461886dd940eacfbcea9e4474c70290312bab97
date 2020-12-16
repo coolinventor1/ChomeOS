@@ -16,6 +16,23 @@
       "message": "An alternative... Makes me a bit uncomfortable to copy-paste all that code though...",
       "revId": "e461886dd940eacfbcea9e4474c70290312bab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db6474e_add1a344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316058
+      },
+      "writtenOn": "2020-12-16T03:09:46Z",
+      "side": 1,
+      "message": "Hi  Nicolas\n1/10 count fail rate when ESD test\nplease see\nhttps://partnerissuetracker.corp.google.com/issues/174539061\n",
+      "revId": "e461886dd940eacfbcea9e4474c70290312bab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

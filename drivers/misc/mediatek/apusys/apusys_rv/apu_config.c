@@ -10,8 +10,9 @@
 #include <linux/io.h>
 #include <linux/delay.h>
 #include <linux/sched/clock.h>
-#include <apu.h>
 
+#include "apu.h"
+#include "apu_hw.h"
 #include "apu_config.h"
 #include "sw_logger.h"
 
@@ -44,30 +45,37 @@ void apu_config_user_ptr_init(const struct mtk_apu *apu)
 
 int apu_config_setup(struct mtk_apu *apu)
 {
+	unsigned long flags;
 	int ret;
 
 	apu->conf_buf = dma_alloc_coherent(apu->dev, CONFIG_SIZE,
 					&apu->conf_da, GFP_KERNEL);
 
 	if (apu->conf_buf == NULL || apu->conf_da == 0) {
-		pr_err("%s: dma_alloc_coherent fail\n", __func__);
+		pr_info("%s: dma_alloc_coherent fail\n", __func__);
 		return -ENOMEM;
 	}
+
+	pr_info("%s: apu->conf_buf = 0x%llx, apu->conf_da = 0x%llx\n",
+		__func__, (uint64_t) apu->conf_buf, (uint64_t) apu->conf_da);
 
 	memset(apu->conf_buf, 0, CONFIG_SIZE);
 
 	apu_config_user_ptr_init(apu);
 
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* Set config addr in mbox */
-	iowrite32((u32)apu->conf_da, apu->apu_mbox + 0x48);
+	iowrite32((u32)apu->conf_da,
+		apu->apu_mbox + MBOX_HOST_CONFIG_ADDR);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	apu->conf_buf->time_offset = sched_clock();
 
-//@@@	ret = apu_ipi_config_init(apu);
-//@@@	if (ret) {
-//@@@		dev_err(apu->dev, "apu ipi config init failed\n");
-//@@@		goto out;
-//@@@	}
+	ret = apu_ipi_config_init(apu);
+	if (ret) {
+		dev_info(apu->dev, "apu ipi config init failed\n");
+		goto out;
+	}
 //@@@
 //@@@	ret = vpu_set_init_info(apu);
 //@@@	if (ret) {
@@ -83,7 +91,7 @@ int apu_config_setup(struct mtk_apu *apu)
 //@@@
 	ret = sw_logger_config_init(apu);
 	if (ret) {
-		dev_err(apu->dev, "sw logger config init failed\n");
+		dev_info(apu->dev, "sw logger config init failed\n");
 		goto out;
 	}
 
@@ -95,7 +103,7 @@ out:
 
 void apu_config_remove(struct mtk_apu *apu)
 {
-	//@@@ apu_ipi_config_remove(apu);
+	apu_ipi_config_remove(apu);
 
 	dma_free_coherent(apu->dev, CONFIG_SIZE,
 		apu->conf_buf, apu->conf_da);

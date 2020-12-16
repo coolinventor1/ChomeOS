@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948bb46a_013a6499",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-12-16T03:39:59Z",
+      "side": 1,
+      "message": "Do we need to keep malloc/free with different buffer?\nMaybe just use a buffer on stack, or it\u0027s too big, just allocate it once?",
+      "revId": "92ee5e4e0991ab4c2c96eb76bb29dc9a7fc0c433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

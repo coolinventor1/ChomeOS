@@ -52,6 +52,24 @@
       "parentUuid": "6e0c3c64_4a3e7849",
       "revId": "acb999b19f85cac128eef6397b369d0111e967db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cbec17_57a63fcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-16T17:52:33Z",
+      "side": 1,
+      "message": "I\u0027ve done exactly that for you.",
+      "parentUuid": "3f31e85b_7dbf6c87",
+      "revId": "acb999b19f85cac128eef6397b369d0111e967db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

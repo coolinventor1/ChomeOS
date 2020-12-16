@@ -7,7 +7,8 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/io.h>
-#include <apu.h>
+
+#include "apu.h"
 
 static ssize_t rv33_coredump(struct file *filep,
 		struct kobject *kobj, struct bin_attribute *attr,
@@ -52,7 +53,7 @@ int apu_sysfs_init(struct platform_device *pdev)
 
 	ret = sysfs_create_bin_file(&dev->kobj, &bin_attr_core_dump);
 	if (ret < 0) {
-		pr_err("%s: sysfs create fail for core_dump(%d)\n",
+		pr_info("%s: sysfs create fail for core_dump(%d)\n",
 			__func__, ret);
 		goto end;
 	}

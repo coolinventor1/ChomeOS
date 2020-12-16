@@ -81,7 +81,7 @@ static void mtk_apu_rpmsg_ipi_handler(void *data, unsigned int len, void *priv)
 
 	ret = (*ept->cb)(ept->rpdev, data, len, ept->priv, ept->addr);
 	if (ret)
-		dev_warn(&ept->rpdev->dev, "rpmsg handler return error = %d",
+		dev_info(&ept->rpdev->dev, "rpmsg handler return error = %d",
 			 ret);
 }
 
@@ -113,7 +113,7 @@ __mtk_create_ept(struct mtk_apu_rpmsg_rproc_subdev *mtk_subdev,
 					     mtk_apu_rpmsg_ipi_handler,
 					     mept);
 	if (ret) {
-		dev_err(&pdev->dev, "IPI register failed, id = %d", id);
+		dev_info(&pdev->dev, "IPI register failed, id = %d", id);
 		kref_put(&ept->refcount, __mtk_ept_release);
 		return NULL;
 	}
@@ -253,7 +253,7 @@ static void mtk_register_device_work_function(struct work_struct *register_work)
 
 		ret = mtk_apu_rpmsg_register_device(subdev, &info->info);
 		if (ret) {
-			dev_err(&pdev->dev, "Can't create rpmsg_device\n");
+			dev_info(&pdev->dev, "Can't create rpmsg_device\n");
 			continue;
 		}
 
@@ -293,7 +293,7 @@ static int mtk_apu_rpmsg_ns_cb(struct rpmsg_device *rpdev, void *data, int len,
 	int ret;
 
 	if (len != sizeof(*msg)) {
-		dev_err(dev, "malformed ns msg (%d)\n", len);
+		dev_info(dev, "malformed ns msg (%d)\n", len);
 		return -EINVAL;
 	}
 
@@ -304,7 +304,7 @@ static int mtk_apu_rpmsg_ns_cb(struct rpmsg_device *rpdev, void *data, int len,
 	 * in somehow.
 	 */
 	if (rpdev) {
-		dev_err(dev, "anomaly: ns ept has an rpdev handle\n");
+		dev_info(dev, "anomaly: ns ept has an rpdev handle\n");
 		return -EINVAL;
 	}
 
@@ -315,7 +315,7 @@ static int mtk_apu_rpmsg_ns_cb(struct rpmsg_device *rpdev, void *data, int len,
 
 	ret = mtk_apu_rpmsg_create_device(mtk_subdev, msg->name, msg->addr);
 	if (ret) {
-		dev_err(dev, "create rpmsg device failed\n");
+		dev_info(dev, "create rpmsg device failed\n");
 		return ret;
 	}
 
@@ -333,7 +333,7 @@ static int mtk_apu_rpmsg_prepare(struct rproc_subdev *subdev)
 					 mtk_subdev,
 					 mtk_subdev->info->ns_ipi_id);
 		if (!mtk_subdev->ns_ept) {
-			dev_err(&mtk_subdev->pdev->dev,
+			dev_info(&mtk_subdev->pdev->dev,
 				"failed to create name service endpoint\n");
 			return -ENOMEM;
 		}
@@ -374,7 +374,7 @@ static void mtk_apu_rpmsg_stop(struct rproc_subdev *subdev, bool crashed)
 		if (!info->registered)
 			continue;
 		if (rpmsg_unregister_device(dev, &info->info)) {
-			dev_warn(
+			dev_info(
 				dev,
 				"rpmsg_unregister_device failed for %s.%d.%d\n",
 				info->info.name, info->info.src,

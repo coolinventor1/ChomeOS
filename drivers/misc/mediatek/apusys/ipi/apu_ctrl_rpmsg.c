@@ -14,8 +14,36 @@
 #include "apu_ctrl_rpmsg.h"
 #include "apusys_core.h"
 
-/* FIXME: this should be defined in mtk_apu module */
-#define APU_IPI_BUFFER_SIZE	(256)
+enum {
+	IPI_DBG_HW	= 0x1,
+	IPI_DBG_FLW	= 0x2,
+};
+
+#define APU_IPI_PREFIX	"[apu_ipi]"
+
+static u32 g_apu_ipi_klog;
+
+static inline int ipi_debug_on(int mask)
+{
+	return g_apu_ipi_klog & mask;
+}
+
+#define ipi_debug(mask, x, ...)						\
+	do {								\
+		if (ipi_debug_on(mask))					\
+			pr_info(APU_IPI_PREFIX " %s/%d " x,		\
+				__func__, __LINE__, ##__VA_ARGS__);	\
+	} while (0)
+
+#define ipi_drv_info(x, args...) \
+	pr_info(APU_IPI_PREFIX "%s " x, __func__, ##args)
+#define ipi_drv_warn(x, args...) \
+	pr_warn(APU_IPI_PREFIX "[warn] %s " x, __func__, ##args)
+#define ipi_drv_err(x, args...) \
+	pr_err(APU_IPI_PREFIX "[error] %s " x, __func__, ##args)
+
+#define ipi_hw_debug(x, ...)	ipi_debug(IPI_DBG_HW, x, ##__VA_ARGS__)
+#define ipi_flw_debug(x, ...)	ipi_debug(IPI_DBG_FLW, x, ##__VA_ARGS__)
 
 struct apu_ctrl_rpmsg {
 	struct rpmsg_device *rpdev;
@@ -47,152 +75,61 @@ struct apu_ctrl_msg {
 	unsigned char data[APU_CTRL_MSG_MAX_SIZE];
 };
 
+extern int apu_timesync_init(void);
+extern int apu_timesync_remove(void);
+
 static struct apu_ctrl_dev *ctldev;
 static bool initialized;
 
 
 #define APU_CTRL_RPMSG_TEST
 #ifdef APU_CTRL_RPMSG_TEST
+static uint32_t tx_msg[4], rx_msg[4];
 
-#include <linux/ioctl.h>
-
-struct ctrl_message {
-	unsigned int ch_id;
-	unsigned int send_data_len;
-	char send_data_buf[256];
-	unsigned int recv_data_len;
-	char recv_data_buf[256];
-};
-
-#define MAGIC_NO	'R'
-#define APU_CTRL_SEND_MESSAGE	_IOWR(MAGIC_NO, 0, struct ctrl_message)
-#define APU_CTRL_RECV_MESSAGE	_IOWR(MAGIC_NO, 1, struct ctrl_message)
-#define APU_CTRL_SEND_ONLY	_IOWR(MAGIC_NO, 2, struct ctrl_message)
-
-static char test0_recv_buf[256];
-static char test1_recv_buf[256];
-
-static struct miscdevice misc;
-
-static long apu_ctrl_ioctl(struct file *filp, unsigned int cmd,
-				unsigned long arg)
+static void apu_ctrl_rpmsg_test(void)
 {
-	struct ctrl_message msg;
-	char *recv_buf;
-	int ret;
+	int ret, i;
+	bool err = false;
 
-	switch (cmd) {
-	case APU_CTRL_SEND_MESSAGE:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
-		ret = apu_ctrl_send_msg(msg.ch_id, msg.send_data_buf,
-					msg.send_data_len, 2000);
-		if (ret) {
-			pr_err("%s: failed to send ctrl msg, ret=%d\n",
-			       __func__, ret);
-			break;
-		}
-
-		if (msg.ch_id == APU_CTRL_MSG_TEST0)
-			recv_buf = test0_recv_buf;
-		else
-			recv_buf = test1_recv_buf;
-
-		msg.recv_data_len = 248;
-		memcpy(msg.recv_data_buf, recv_buf, 248);
-		copy_to_user((void *)arg, &msg, sizeof(msg));
-
-		break;
-
-	case APU_CTRL_RECV_MESSAGE:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
-
-		ret = apu_ctrl_recv_msg(msg.ch_id);
-		if (ret) {
-			pr_err("%s: failed to recv msg, ret=%d\n",
-			       __func__, ret);
-			break;
-		}
-
-		if (msg.ch_id == APU_CTRL_MSG_TEST0)
-			recv_buf = test0_recv_buf;
-		else
-			recv_buf = test1_recv_buf;
-
-		msg.recv_data_len = 248;
-		memcpy(msg.recv_data_buf, recv_buf, 248);
-		copy_to_user((void *)arg, &msg, sizeof(msg));
-
-		break;
-
-	case APU_CTRL_SEND_ONLY:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
-		ret = apu_ctrl_send_msg(msg.ch_id, msg.send_data_buf,
-					msg.send_data_len, 0);
-		if (ret) {
-			pr_err("%s: failed to send only, ret=%d\n",
-			       __func__, ret);
-			break;
-		}
-
-		break;
-
-	default:
-		pr_err("%s: invalid cmd=%d\n", __func__, cmd);
-		return -EINVAL;
+	ret = apu_ctrl_register_channel(APU_CTRL_MSG_TEST,
+					NULL, NULL, rx_msg, 16);
+	if (ret) {
+		ipi_drv_err("failed to register channel for unittest, ret=%d\n",
+			    ret);
+		return;
 	}
 
-	return ret;
-}
+	/* test case: AP send, uP receive, invert and reply */
+	tx_msg[0] = 0x55aa5a5a;
+	tx_msg[1] = 0xaa55a5a5;
+	tx_msg[2] = 0x66996969;
+	tx_msg[3] = 0x99669696;
+	ret = apu_ctrl_send_msg(APU_CTRL_MSG_TEST, tx_msg, 16, 1000);
+	if(ret) {
+		ipi_drv_err("send unit test msg failed, ret=%d\n", ret);
+		goto unregister_test_channel;
+	}
 
-static int apu_ctrl_open(struct inode *inode, struct file *filp)
-{
-	return 0;
-}
+	for (i = 0; i < 4; i++) {
+		if (rx_msg[i] != (tx_msg[i] ^ 0xffffffff)) {
+			ipi_drv_err("error: tx[%d]=0x%08x, rx[%d]=0x%08x\n",
+				    i, tx_msg[i], i, rx_msg[i]);
+			err = true;
+		}
+	}
 
-static int apu_ctrl_release(struct inode *inode, struct file *filp)
-{
-	return 0;
-}
+	if (err)
+		ipi_drv_err("unit test failed\n");
+	else
+		ipi_drv_info("unit test passed.\n");
 
-static const struct file_operations apu_ctrl_fops = {
-	.unlocked_ioctl	= apu_ctrl_ioctl,
-	.open		= apu_ctrl_open,
-	.release	= apu_ctrl_release,
-};
-
-static void apu_ctrl_msg_handler(u32 ch_id, void *priv, void *data, u32 len)
-{
-	pr_err("%s: ch_id=%d, data_len=%d, data=%s\n",
-	       __func__, ch_id, len, data);
-}
-
-void register_miscdevice(void)
-{
-	apu_ctrl_register_channel(APU_CTRL_MSG_TEST0, apu_ctrl_msg_handler,
-				  NULL, test0_recv_buf, 256);
-	apu_ctrl_register_channel(APU_CTRL_MSG_TEST1, apu_ctrl_msg_handler,
-				  NULL, test1_recv_buf, 256);
-
-	misc.minor = MISC_DYNAMIC_MINOR;
-	misc.fops = &apu_ctrl_fops;
-	misc.name = "apu_ctrl_rpmsg";
-	misc.parent = ctldev->dev;
-
-	misc_register(&misc);
-}
-
-void unregister_miscdevice(void)
-{
-	apu_ctrl_unregister_channel(APU_CTRL_MSG_TEST0);
-	apu_ctrl_unregister_channel(APU_CTRL_MSG_TEST1);
-
-	misc_deregister(&misc);
+unregister_test_channel:
+	apu_ctrl_unregister_channel(APU_CTRL_MSG_TEST);
 }
 
 #else /* APU_CTRL_RPMSG_TEST */
 
-void register_miscdevice(void) { }
-void unregister_miscdevice(void) { }
+static void apu_ctrl_rpmsg_test(void) { }
 
 #endif /* APU_CTRL_RPMSG_TEST */
 
@@ -206,18 +143,17 @@ int apu_ctrl_send_msg(u32 ch_id, void *data, unsigned int len,
 	int ret;
 
 	if (!initialized || !ctldev) {
-		pr_err("%s: apu_ctrl_rpmsg dirver is not initialized\n",
-		       __func__);
-		return -EINVAL;
+		ipi_drv_err("apu_ctrl_rpmsg dirver is not initialized\n");
+		return -EPROBE_DEFER;
 	}
 
 	if (ch_id >= APU_CTRL_MSG_NUM) {
-		pr_err("%s: invalid ctrl msg channel id=%d\n", __func__, ch_id);
+		ipi_drv_err("invalid ctrl msg channel id=%d\n", ch_id);
 		return -EINVAL;
 	}
 
 	if (len > APU_CTRL_MSG_MAX_SIZE) {
-		pr_err("%s: message too long, len=%d\n", __func__, len);
+		ipi_drv_err("message too long, len=%d\n", len);
 		return -EINVAL;
 	}
 
@@ -227,10 +163,13 @@ int apu_ctrl_send_msg(u32 ch_id, void *data, unsigned int len,
 
 	mutex_lock(&ctldev->send_lock);
 
+	reinit_completion(&ch->comp);
+
 	ret = rpmsg_send(ept, (void *)&msg, len + APU_CTRL_MSG_HDR_SIZE);
 	if (ret) {
-		pr_err("%s: failed to send msg. ch_id=%d, len=%d\n", __func__,
-		       ch_id, len);
+		ipi_drv_err("failed to send msg. ch_id=%d, len=%d\n",
+			    ch_id, len);
+		goto unlock;
 	}
 
 	if (timeout > 0) {
@@ -238,13 +177,13 @@ int apu_ctrl_send_msg(u32 ch_id, void *data, unsigned int len,
 				msecs_to_jiffies(timeout));
 
 		if (ret < 0) {
-			pr_err("%s: waiting for ack interrupted, ret=%d\n",
-			       __func__, ret);
+			ipi_drv_err("waiting for ack interrupted, ret=%d\n",
+				    ret);
 			goto unlock;
 		}
 
 		if (ret == 0) {
-			pr_err("%s: waiting for ack timeout.\n", __func__);
+			ipi_drv_err("waiting for ack timeout.\n");
 			ret = -ETIMEDOUT;
 			goto unlock;
 		}
@@ -265,21 +204,19 @@ int apu_ctrl_recv_msg(u32 ch_id)
 	int ret;
 
 	if (!initialized || !ctldev) {
-		pr_err("%s: apu_ctrl_rpmsg dirver is not initialized\n",
-		       __func__);
-		return -EINVAL;
+		ipi_drv_err("apu_ctrl_rpmsg dirver is not initialized\n");
+		return -EPROBE_DEFER;
 	}
 
 	if (ch_id >= APU_CTRL_MSG_NUM) {
-		pr_err("%s: invalid virtual channel id=%d\n", __func__, ch_id);
+		ipi_drv_err("invalid virtual channel id=%d\n", ch_id);
 		return -EINVAL;
 	}
 
 	ret = wait_for_completion_interruptible(&ch->comp);
 
 	if (ret < 0) {
-		pr_err("%s: waiting for ack interrupted, ret=%d\n",
-		       __func__, ret);
+		ipi_drv_err("waiting for ack interrupted, ret=%d\n", ret);
 		return ret;
 	}
 
@@ -296,19 +233,18 @@ static int apu_ctrl_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 	struct ctrl_msg_channel *ch = &ctldev->ch[ch_id];
 
 	if (!initialized || !ctldev) {
-		pr_err("%s: apu_ctrl_rpmsg dirver is not initialized\n",
-		       __func__);
-		return -ENODEV;
+		ipi_drv_err("apu_ctrl_rpmsg dirver is not initialized\n");
+		return -EPROBE_DEFER;
 	}
 
 	if (ch_id >= APU_CTRL_MSG_NUM) {
-		pr_err("%s: invalid apu ctrl channel id=%d\n", __func__, ch_id);
+		ipi_drv_err("invalid apu ctrl channel id=%d\n", ch_id);
 		return -EINVAL;
 	}
 
-	pr_err("%s: ch_id=%d, len=%d, buf=%p, handler=%p, size=%d\n",
-		__func__, ch_id, msg_len, ch->recv_buf, ch->handler,
-	       ch->recv_buf_size);
+	ipi_flw_debug("ch_id=%d, len=%d, buf=%p, handler=%p, size=%d\n",
+		      ch_id, msg_len, ch->recv_buf, ch->handler,
+		      ch->recv_buf_size);
 
 	mutex_lock(&ch->lock);
 
@@ -316,8 +252,8 @@ static int apu_ctrl_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 		goto ack_comp;
 
 	if (msg_len > ch->recv_buf_size) {
-		pr_warn("%s: receive over-sized message, ch_id=%d, size=%d\n",
-			__func__, ch_id, msg_len);
+		ipi_drv_warn("receive over-sized message, ch_id=%d, size=%d\n",
+			     ch_id, msg_len);
 		msg_len = ch->recv_buf_size;
 	}
 
@@ -340,25 +276,24 @@ int apu_ctrl_register_channel(u32 ch_id, ctrl_msg_handler handler, void *priv,
 	struct ctrl_msg_channel *ch = &ctldev->ch[ch_id];
 
 	if (!initialized || !ctldev) {
-		pr_err("%s: apu_ctrl_rpmsg dirver is not initialized\n",
-		       __func__);
-		return -ENODEV;
+		ipi_drv_err("apu_ctrl_rpmsg dirver is not initialized\n");
+		return -EPROBE_DEFER;
 	}
 
 	if (ch_id >= APU_CTRL_MSG_NUM) {
-		pr_err("%s: invalid ctrl msg ch id=%d\n", __func__, ch_id);
+		ipi_drv_err("invalid ctrl msg ch id=%d\n", ch_id);
 		return -EINVAL;
 	}
 
 	mutex_lock(&ch->lock);
 	if (ch->handler) {
-		pr_err("%s: ch_id=%d already registered\n", __func__, ch_id);
+		ipi_drv_err("ch_id=%d already registered\n", ch_id);
 		mutex_unlock(&ch->lock);
 		return -EBUSY;
 	}
 
-	pr_err("%s: id=%d, handler=%p, priv=%p, recv_buf=%p, size=%d\n",
-	       __func__, ch_id, handler, priv, recv_buf, recv_buf_size);
+	ipi_drv_info("id=%d, handler=%p, priv=%p, recv_buf=%p, size=%d\n",
+			ch_id, handler, priv, recv_buf, recv_buf_size);
 
 	ch->handler = handler;
 	ch->priv = priv;
@@ -404,7 +339,7 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct device *dev = &rpdev->dev;
 	struct apu_ctrl_rpmsg *ctrl_rpmsg;
 	struct apu_ctrl_dev *ctrl_dev;
-	int i, ret;
+	int i;//@@@ , ret;
 
 	ctrl_rpmsg = devm_kzalloc(dev, sizeof(*ctrl_rpmsg), GFP_KERNEL);
 	if (!ctrl_rpmsg)
@@ -430,19 +365,19 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	ctldev = ctrl_dev;
 	initialized = true;
 
-	register_miscdevice();
+	apu_ctrl_rpmsg_test();
+	apu_timesync_init();
 
-	ret = apusys_post_init();
-	if (ret) {
-		pr_err("%s: apusys_post_init fail, ret=%d\n", __func__, ret);
-		goto err_out;
-	}
+	//@@@ ret = apusys_post_init();
+	//@@@ if (ret) {
+	//@@@	ipi_drv_err("apusys_post_init fail, ret=%d\n", ret);
+	//@@@	goto err_out;
+	//@@@ }
 
 	return 0;
 
-err_out:
-	unregister_miscdevice();
-	return ret;
+//@@@ err_out:
+//@@@	return ret;
 }
 
 static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
@@ -450,17 +385,14 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct apu_ctrl_dev *ctrl_dev = dev_get_drvdata(&rpdev->dev);
 	struct apu_ctrl_rpmsg *ctrl_rpmsg = ctrl_dev->priv;
 
-	apusys_post_exit();
+	//@@@ apusys_post_exit();
 
-	unregister_miscdevice();
-	pr_err("%s: %d\n", __func__, __LINE__);
+	apu_timesync_remove();
 
 	ctldev = NULL;
 	initialized = false;
-	pr_err("%s: %d\n", __func__, __LINE__);
 
 	rpmsg_destroy_ept(ctrl_rpmsg->ept);
-	pr_err("%s: %d\n", __func__, __LINE__);
 }
 
 static const struct of_device_id apu_ctrl_rpmsg_of_match[] = {
@@ -484,8 +416,7 @@ static int apu_ctrl_rpmsg_init(void)
 
 	ret = register_rpmsg_driver(&apu_ctrl_rpmsg_driver);
 	if (ret)
-		pr_err("%s: failed to register apu_ctrl_rpmsg driver\n",
-		       __func__);
+		ipi_drv_err("failed to register apu_ctrl_rpmsg driver\n");
 
 	return ret;
 }

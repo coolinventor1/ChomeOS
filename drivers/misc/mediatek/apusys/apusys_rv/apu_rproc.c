@@ -16,10 +16,10 @@
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/device.h>
-#include <apu.h>
-#include <apu_map.h>
-#include <apu_excep.h>
 
+#include "apu.h"
+#include "apu_map.h"
+#include "apu_excep.h"
 #include "apu_config.h"
 
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len)
@@ -42,13 +42,13 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len)
 static int apu_start(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-	//@@@ struct device *dev = apu->dev;
-	//@@@ struct apu_run *run = &apu->run;
-	//@@@ struct timespec64 begin, end, delta;
+	struct device *dev = apu->dev;
+	struct apu_run *run = &apu->run;
+	struct timespec64 begin, end, delta;
 	int ns = 1; /* Non Secure */
 	int domain = 0;
 	int boundary = APU_IOMMU_BOUNDARY;
-	//@@@ int ret;
+	int ret;
 
 	apu_setup_iommu(apu, boundary, ns, domain);
 	apu_reset_mp(apu);
@@ -56,36 +56,39 @@ static int apu_start(struct rproc *rproc)
 	apu_start_mp(apu);
 
 	/* check if boot success */
+	ktime_get_ts64(&begin);
 
-//@@@	getnstimeofday64(&begin);
-//@@@
-//@@@	ret = wait_event_interruptible_timeout(
-//@@@					run->wq,
-//@@@					run->signaled,
-//@@@					msecs_to_jiffies(2000));
-//@@@
-//@@@	getnstimeofday64(&end);
-//@@@
-//@@@	if (ret == 0) {
-//@@@		dev_err(dev, "APU initialization timeout!!\n");
-//@@@		ret = -ETIME;
-//@@@		goto stop;
-//@@@	}
-//@@@	if (ret == -ERESTARTSYS) {
-//@@@		dev_err(dev, "wait APU interrupted by a signal!!\n");
-//@@@		goto stop;
-//@@@	}
-//@@@
-//@@@	delta = timespec64_sub(end, begin);
-//@@@	_dev_info(dev, "APU uP boot success. boot time: %ld s, %ld ns\n",
-//@@@		delta.tv_sec, delta.tv_nsec);
+	ret = wait_event_interruptible_timeout(
+					run->wq,
+					run->signaled,
+					msecs_to_jiffies(2000));
+
+	ktime_get_ts64(&end);
+
+	if (ret == 0) {
+		dev_info(dev, "APU initialization timeout!!\n");
+		ret = -ETIME;
+		goto stop;
+	}
+	if (ret == -ERESTARTSYS) {
+		dev_info(dev, "wait APU interrupted by a signal!!\n");
+		goto stop;
+	}
+
+	delta = timespec64_sub(end, begin);
+	dev_info(dev, "APU uP boot success. boot time: %llu s, %llu ns\n",
+		  (uint64_t) delta.tv_sec, (uint64_t) delta.tv_nsec);
 
 	return 0;
 
-//@@@ stop:
-//@@@	apu_wdt_disable(apu);
-//@@@	apu_stop_mp(apu);
-//@@@	return ret;
+stop:
+	/* disable apu wdt */
+	iowrite32(ioread32(apu->apu_wdt + 4) &
+		(~(0x1U << 31)), apu->apu_wdt + 4);
+	/* clear wdt interrupt */
+	iowrite32(0x1, apu->apu_wdt);
+	apu_stop_mp(apu);
+	return ret;
 }
 
 static int apu_stop(struct rproc *rproc)
@@ -119,7 +122,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	phys_addr_t pa;
 
 	if (domain == NULL) {
-		pr_err("%s: iommu_get_domain_for_dev fail\n", __func__);
+		pr_info("%s: iommu_get_domain_for_dev fail\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -127,7 +130,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	apu->code_buf = dma_alloc_coherent(apu->dev, DRAM_SIZE,
 					&apu->code_da, GFP_KERNEL);
 	if (apu->code_buf == NULL || apu->code_da == 0) {
-		pr_err("%s: dma_alloc_coherent fail\n", __func__);
+		pr_info("%s: dma_alloc_coherent fail\n", __func__);
 		return -ENOMEM;
 	}
 	memset(apu->code_buf, 0, DRAM_SIZE);
@@ -137,7 +140,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	ret = dma_get_sgtable(apu->dev, &sgt, apu->code_buf,
 		apu->code_da, DRAM_SIZE);
 	if (ret < 0 || sgt.sgl == NULL) {
-		pr_err("get sgtable fail\n");
+		pr_info("get sgtable fail\n");
 		return -EINVAL;
 	}
 
@@ -150,15 +153,18 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 		__func__, sgt.nents, sgt.orig_nents);
 	pr_info("%s: map_sg_sz = %d\n", __func__, map_sg_sz);
 	if (map_sg_sz != DRAM_SIZE)
-		pr_err("%s: iommu_map_sg fail(%d)\n", __func__, ret);
+		pr_info("%s: iommu_map_sg fail(%d)\n", __func__, ret);
 
-	pa = iommu_iova_to_phys(domain, DRAM_IOVA_ADDR + DRAM_SIZE - SZ_4K);
-	pr_info("%s: pa = 0x%llx\n", __func__, pa);
+	pa = iommu_iova_to_phys(domain,
+		DRAM_IOVA_ADDR + DRAM_SIZE - SZ_4K);
+	pr_info("%s: pa = 0x%llx\n",
+		__func__, (uint64_t) pa);
 	if (!pa) // pa should not be null
-		pr_err("%s: check pa fail(%d)\n", __func__, pa);
+		pr_info("%s: check pa fail(0x%llx)\n",
+			__func__, (uint64_t) pa);
 
-	pr_info("%s: apu->code_buf = 0x%llx, apu->code_da = 0x%x\n",
-		__func__, apu->code_buf, apu->code_da);
+	pr_info("%s: apu->code_buf = 0x%llx, apu->code_da = 0x%llx\n",
+		__func__, (uint64_t) apu->code_buf, (uint64_t) apu->code_da);
 
 	return ret;
 }
@@ -176,7 +182,7 @@ static int apu_probe(struct platform_device *pdev)
 
 	ret = device_rename(dev, "apusys_rv");
 	if(ret) {
-		dev_err(dev, "unable to modify device name\n");
+		dev_info(dev, "unable to modify device name\n");
 		return -ENOMEM;
 	}
 
@@ -213,7 +219,7 @@ static int apu_probe(struct platform_device *pdev)
 						sizeof(struct mtk_apu));
 
 	if (!rproc) {
-		dev_err(dev, "unable to allocate remoteproc\n");
+		dev_info(dev, "unable to allocate remoteproc\n");
 		pm_runtime_put(&apupower_pdev->dev);
 		return -ENOMEM;
 	}
@@ -226,6 +232,7 @@ static int apu_probe(struct platform_device *pdev)
 	apu->dev = dev;
 	apu->apupower_pdev = apupower_pdev;
 	platform_set_drvdata(pdev, apu);
+	spin_lock_init(&apu->reg_lock);
 
 	ret = apu_memmap_init(pdev, apu);
 	if (ret)
@@ -247,9 +254,9 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_dram_boot;
 
-//@@@	ret = apu_ipi_init(pdev, apu);
-//@@@	if (ret)
-//@@@		goto remove_apu_ipi;
+	ret = apu_ipi_init(pdev, apu);
+	if (ret)
+		goto remove_apu_ipi;
 
 	ret = apu_sysfs_init(pdev);
 	if (ret)
@@ -261,7 +268,7 @@ static int apu_probe(struct platform_device *pdev)
 
 	ret = rproc_add(rproc);
 	if (ret < 0) {
-		dev_err(dev, "boot fail ret:%d\n", ret);
+		dev_info(dev, "boot fail ret:%d\n", ret);
 		rproc_del(rproc);
 		goto remove_apu_excep;
 	}
@@ -274,8 +281,8 @@ remove_apu_excep:
 remove_apu_sysfs:
 	apu_sysfs_remove(pdev);
 
-//@@@ remove_apu_ipi:
-//@@@ 	apu_ipi_remove(apu);
+remove_apu_ipi:
+	apu_ipi_remove(apu);
 
 remove_apu_dram_boot:
 	apu_dram_boot_remove(apu);
@@ -306,10 +313,10 @@ static int apu_remove(struct platform_device *pdev)
 	apu_excep_remove(pdev, apu);
 	apu_sysfs_remove(pdev);
 	apu_coredump_remove(apu);
-	apu_memmap_remove(apu);
-	//@@@ apu_ipi_remove(apu);
+	apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);
 	apu_config_remove(apu);
+	apu_memmap_remove(apu);
 	apu_mem_remove(apu);
 
 	rproc_free(apu->rproc);

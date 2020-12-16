@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "447aa2c6_885ea08b",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-16T10:48:00Z",
+      "side": 1,
+      "message": "\u003e off-\u003eon\n\u003e If we get an irq is because the device has been powered, therefore the value read from the gpio will be valid.\n\nStill, wouldn\u0027t there be a period of time when the CPU is running STREAMON (or actually the .start_streaming vb2 callback), when the camera would be already in the streaming mode, but uvc_ext_gpio_is_streaming() would return false? This seems to come from the implementation of vb2, which sets queue-\u003estreaming to true only after the .start_streaming callback returns.\n\nhttps://elixir.bootlin.com/linux/latest/source/drivers/media/common/videobuf2/videobuf2-core.c#L2063",
+      "parentUuid": "7d4a8ff3_b29552b1",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ac4d6b_e983c401",
         "filename": "drivers/media/usb/uvc/uvc_driver.c",
         "patchSetId": 7
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "In our hardware there is a pull-up resistor, so it is not a problem. But if you prefer we could release/request the irq during streamoff/streamon. The issue is that then we would have to handle the errors, and we could en up with different irq behaviours in two runs... which I believe it overweight all the benefits.",
       "parentUuid": "e0ac4d6b_e983c401",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ce3a27_841279de",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-16T10:48:00Z",
+      "side": 1,
+      "message": "I think we can keep it as is. It could be changed when there is a need. :)",
+      "parentUuid": "90ac22da_dfed4f4e",
       "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

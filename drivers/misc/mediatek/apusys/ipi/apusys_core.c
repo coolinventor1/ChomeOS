@@ -9,6 +9,8 @@
 
 int apusys_post_init(void)
 {
+//@@@
+#if 0
 	int i, j, ret = 0;
 	int func_num = sizeof(apusys_post_init_func) / sizeof(int *);
 
@@ -31,14 +33,19 @@ err_out:
 		apusys_post_exit_func[i]();
 
 	return ret;
+#endif
+	return 0;
 }
 
 void apusys_post_exit(void)
 {
+//@@@
+#if 0
 	int func_num = sizeof(apusys_post_exit_func) / sizeof(int *);
 	int i;
 
 	for (i = 0; i < func_num; i++)
 		apusys_post_exit_func[i]();
+#endif
 }
 

@@ -63,11 +63,11 @@ int apu_config_setup(struct mtk_apu *apu)
 
 	apu->conf_buf->time_offset = sched_clock();
 
-//@@@	ret = apu_ipi_config_init(apu);
-//@@@	if (ret) {
-//@@@		dev_err(apu->dev, "apu ipi config init failed\n");
-//@@@		goto out;
-//@@@	}
+	ret = apu_ipi_config_init(apu);
+	if (ret) {
+		dev_err(apu->dev, "apu ipi config init failed\n");
+		goto out;
+	}
 //@@@
 //@@@	ret = vpu_set_init_info(apu);
 //@@@	if (ret) {
@@ -87,6 +87,9 @@ int apu_config_setup(struct mtk_apu *apu)
 		goto out;
 	}
 
+	pr_info("%s: apu->conf_buf = 0x%llx, apu->conf_da = 0x%llx\n",
+		__func__, apu->conf_buf, apu->conf_da);
+
 	return 0;
 
 out:
@@ -95,7 +98,7 @@ out:
 
 void apu_config_remove(struct mtk_apu *apu)
 {
-	//@@@ apu_ipi_config_remove(apu);
+	apu_ipi_config_remove(apu);
 
 	dma_free_coherent(apu->dev, CONFIG_SIZE,
 		apu->conf_buf, apu->conf_da);

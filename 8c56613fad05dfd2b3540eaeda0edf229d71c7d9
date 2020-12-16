@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48aea5a_b70656f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-12-16T03:46:38Z",
+      "side": 1,
+      "message": "Please help review this patch.",
+      "revId": "8c56613fad05dfd2b3540eaeda0edf229d71c7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

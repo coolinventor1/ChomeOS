@@ -8,6 +8,13 @@ endif
 # target object
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys.o
 
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/mem_alloc_driver.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/mem_alloc_dbgfs.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/mem_alloc_ioctl.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/vpubuf-core.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/vpubuf-dma-contig.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mem_alloc/vpubuf-memops.o
+
 # common include path
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
 

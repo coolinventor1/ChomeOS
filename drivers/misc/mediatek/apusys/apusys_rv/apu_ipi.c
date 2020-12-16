@@ -220,7 +220,7 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 
 void apu_ipi_config_remove(struct mtk_apu *apu)
 {
-	dma_free_coherent(apu->dev, sizeof(struct mtk_share_obj) * 2,
+	dma_free_coherent(apu->dev, APU_SHARE_BUF_SIZE,
 			  apu->recv_buf, apu->recv_buf_da);
 }
 
@@ -232,7 +232,7 @@ int apu_ipi_config_init(struct mtk_apu *apu)
 	dma_addr_t ipi_buf_da = 0;
 
 	/* initialize shared buffer */
-	ipi_buf = dma_alloc_coherent(dev, sizeof(struct mtk_share_obj) * 2,
+	ipi_buf = dma_alloc_coherent(dev, APU_SHARE_BUF_SIZE,
 				     &ipi_buf_da, GFP_KERNEL);
 	if (!ipi_buf || !ipi_buf_da) {
 		dev_err(dev, "failed to allocate ipi share memory\n");

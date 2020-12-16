@@ -14,6 +14,9 @@
 #include "apu_ctrl_rpmsg.h"
 #include "apusys_core.h"
 
+extern int apu_timesync_init(void);
+extern int apu_timesync_remove(void);
+
 /* FIXME: this should be defined in mtk_apu module */
 #define APU_IPI_BUFFER_SIZE	(256)
 
@@ -83,7 +86,12 @@ static long apu_ctrl_ioctl(struct file *filp, unsigned int cmd,
 
 	switch (cmd) {
 	case APU_CTRL_SEND_MESSAGE:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
+		ret = copy_from_user(&msg, (void *)arg, sizeof(msg));
+		if (ret) {
+			pr_err("%s: copy_from_user failed, cmd=%d, ret=%d\n",
+			       __func__, cmd, ret);
+			break;
+		}
 		ret = apu_ctrl_send_msg(msg.ch_id, msg.send_data_buf,
 					msg.send_data_len, 2000);
 		if (ret) {
@@ -99,12 +107,22 @@ static long apu_ctrl_ioctl(struct file *filp, unsigned int cmd,
 
 		msg.recv_data_len = 248;
 		memcpy(msg.recv_data_buf, recv_buf, 248);
-		copy_to_user((void *)arg, &msg, sizeof(msg));
+		ret = copy_to_user((void *)arg, &msg, sizeof(msg));
+		if (ret) {
+			pr_err("%s: copy_to_user failed, cmd=%d, ret=%d\n",
+			       __func__, cmd, ret);
+			break;
+		}
 
 		break;
 
 	case APU_CTRL_RECV_MESSAGE:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
+		ret = copy_from_user(&msg, (void *)arg, sizeof(msg));
+		if (ret) {
+			pr_err("%s: copy_from_user failed, cmd=%d, ret=%d\n",
+			       __func__, cmd, ret);
+			break;
+		}
 
 		ret = apu_ctrl_recv_msg(msg.ch_id);
 		if (ret) {
@@ -120,12 +138,22 @@ static long apu_ctrl_ioctl(struct file *filp, unsigned int cmd,
 
 		msg.recv_data_len = 248;
 		memcpy(msg.recv_data_buf, recv_buf, 248);
-		copy_to_user((void *)arg, &msg, sizeof(msg));
+		ret = copy_to_user((void *)arg, &msg, sizeof(msg));
+		if (ret) {
+			pr_err("%s: copy_to_user failed, cmd=%d, ret=%d\n",
+			       __func__, cmd, ret);
+			break;
+		}
 
 		break;
 
 	case APU_CTRL_SEND_ONLY:
-		copy_from_user(&msg, (void *)arg, sizeof(msg));
+		ret = copy_from_user(&msg, (void *)arg, sizeof(msg));
+		if (ret) {
+			pr_err("%s: copy_from_user failed, cmd=%d, ret=%d\n",
+			       __func__, cmd, ret);
+			break;
+		}
 		ret = apu_ctrl_send_msg(msg.ch_id, msg.send_data_buf,
 					msg.send_data_len, 0);
 		if (ret) {
@@ -404,7 +432,7 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct device *dev = &rpdev->dev;
 	struct apu_ctrl_rpmsg *ctrl_rpmsg;
 	struct apu_ctrl_dev *ctrl_dev;
-	int i, ret;
+	int i;//@@@ , ret;
 
 	ctrl_rpmsg = devm_kzalloc(dev, sizeof(*ctrl_rpmsg), GFP_KERNEL);
 	if (!ctrl_rpmsg)
@@ -431,18 +459,19 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	initialized = true;
 
 	register_miscdevice();
+	apu_timesync_init();
 
-	ret = apusys_post_init();
-	if (ret) {
-		pr_err("%s: apusys_post_init fail, ret=%d\n", __func__, ret);
-		goto err_out;
-	}
+	//@@@ ret = apusys_post_init();
+	//@@@ if (ret) {
+	//@@@ 	pr_err("%s: apusys_post_init fail, ret=%d\n", __func__, ret);
+	//@@@ 	goto err_out;
+	//@@@ }
 
 	return 0;
 
-err_out:
-	unregister_miscdevice();
-	return ret;
+//@@@ err_out:
+//@@@ 	unregister_miscdevice();
+//@@@ 	return ret;
 }
 
 static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
@@ -450,8 +479,9 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct apu_ctrl_dev *ctrl_dev = dev_get_drvdata(&rpdev->dev);
 	struct apu_ctrl_rpmsg *ctrl_rpmsg = ctrl_dev->priv;
 
-	apusys_post_exit();
+	//@@@ apusys_post_exit();
 
+	apu_timesync_remove();
 	unregister_miscdevice();
 	pr_err("%s: %d\n", __func__, __LINE__);
 

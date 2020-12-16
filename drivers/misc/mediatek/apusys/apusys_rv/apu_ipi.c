@@ -23,6 +23,48 @@ static const char *ipi_lock_name[APU_IPI_MAX] = {
 };
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
+static inline void dump_msg_buf(struct device *dev, void *data, uint32_t len)
+{
+	uint32_t i;
+	int size = 64, num;
+	uint8_t buf[64], *ptr = buf;
+
+	dev_err(dev, "===== dump message =====\n");
+	for (i = 0; i < len; i++) {
+		num = snprintf(ptr, size, "%02x ", ((uint8_t *)data)[i]);
+		size -= num;
+		ptr += num;
+
+		if ((i + 1) % 4 == 0)
+			snprintf(ptr++, size--, " ");
+
+		if ((i + 1) % 16 == 0 || (i + 1) >= len) {
+			dev_err(dev, "%s\n", buf);
+			size = 64;
+			ptr = buf;
+		}
+	}
+	dev_err(dev, "========================\n");
+}
+
+static uint32_t calculate_csum(void *data, uint32_t len)
+{
+	uint32_t csum = 0, res = 0, i;
+	uint8_t *ptr;
+
+	for (i = 0; i < (len / sizeof(csum)); i++)
+		csum += *(((uint32_t *)data) + i);
+
+	ptr = (uint8_t *)data + len / sizeof(csum) * sizeof(csum);
+	for (i = 0; i < (len % sizeof(csum)); i++) {
+		res |= *(ptr + i) << i * 8;
+	}
+
+	csum += res;
+
+	return csum;
+}
+
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms)
 {
@@ -53,6 +95,7 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	hdr.id = id;
 	hdr.len = len;
+	hdr.csum = calculate_csum(data, len);
 	apu_mailbox_write_inbox(&hdr);
 
 	apu->ipi_id_ack[id] = false;
@@ -138,9 +181,8 @@ static void apu_ipi_handler(struct apu_mailbox_hdr *hdr, void *priv)
 	ipi_handler_t handler;
 	u32 id = hdr->id;
 	u32 len = hdr->len;
+	u32 csum = hdr->csum, calc_csum;
 	u8 temp_buf[APU_SHARE_BUFFER_SIZE];
-
-	dev_info(apu->dev, "%s: id=%d, len=%d\n", __func__, id, len);
 
 	if (len > APU_SHARE_BUFFER_SIZE) {
 		dev_err(apu->dev, "IPI message too long(len %d, max %d)", len,
@@ -162,6 +204,17 @@ static void apu_ipi_handler(struct apu_mailbox_hdr *hdr, void *priv)
 	}
 
 	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
+
+	calc_csum = calculate_csum(temp_buf, len);
+	if (calc_csum != csum) {
+		pr_err("csum error: recv=0x%08x, calc=0x%08x\n",
+		       csum, calc_csum);
+		dump_msg_buf(apu->dev, temp_buf, len);
+	}
+
+	pr_err("receive csum=0x%08x, calculate csum=0x%08x\n",
+		csum, calc_csum);
+
 	handler(temp_buf, len, apu->ipi_desc[id].priv);
 	mutex_unlock(&apu->ipi_desc[id].lock);
 
@@ -220,7 +273,7 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 
 void apu_ipi_config_remove(struct mtk_apu *apu)
 {
-	dma_free_coherent(apu->dev, sizeof(struct mtk_share_obj) * 2,
+	dma_free_coherent(apu->dev, APU_SHARE_BUF_SIZE,
 			  apu->recv_buf, apu->recv_buf_da);
 }
 
@@ -232,7 +285,7 @@ int apu_ipi_config_init(struct mtk_apu *apu)
 	dma_addr_t ipi_buf_da = 0;
 
 	/* initialize shared buffer */
-	ipi_buf = dma_alloc_coherent(dev, sizeof(struct mtk_share_obj) * 2,
+	ipi_buf = dma_alloc_coherent(dev, APU_SHARE_BUF_SIZE,
 				     &ipi_buf_da, GFP_KERNEL);
 	if (!ipi_buf || !ipi_buf_da) {
 		dev_err(dev, "failed to allocate ipi share memory\n");
@@ -255,7 +308,6 @@ int apu_ipi_config_init(struct mtk_apu *apu)
 	return 0;
 }
 
-#define MBOX_INBOX_MASK 0xd0
 void apu_ipi_remove(struct mtk_apu *apu)
 {
 	apu_mailbox_unregister_handler();

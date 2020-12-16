@@ -15,9 +15,13 @@ enum {
 	MDW_RECV_CMD_ID = 4,
 	MDLA_SEND_CMD_COMPL_ID = 5,
 	REVISER_SEND_CMD_COMPL_ID = 6,
-/* unit test */
-	APU_CTRL_MSG_TEST0 = 14,
-	APU_CTRL_MSG_TEST1 = 15,
+	TRACE_TIMESYNC_SYN = 7,
+	MVPU_SEND_CMD_COMPL_ID = 8,
+	DEEP_IDLE_ID = 9,
+	SYSTEM_SUSPEND_ID = 10,
+
+	/* unit test */
+	APU_CTRL_MSG_TEST = 15,
 	APU_CTRL_MSG_NUM = 16,
 };
 
@@ -34,6 +38,4 @@ int apu_ctrl_register_channel(u32 ch_id, ctrl_msg_handler handler, void *priv,
 			      void *recv_buf, unsigned int recv_buf_size);
 void apu_ctrl_unregister_channel(u32 ch_id);
 
-
 #endif /* __APU_CTRL_RPMSG_H__ */
-

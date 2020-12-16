@@ -38,14 +38,6 @@
 #define DBG_ATTACH_INSTR (0x900)
 #define DBG_DEATTACH_INSTR (0x901)
 
-#define apusys_rv_aee_warn(key, format, args...) \
-	do { \
-		pr_info(format, ##args); \
-		aee_kernel_warning("APUSYS_RV", \
-			"\nCRDISPATCH_KEY:" key "\n" format, ##args); \
-	} while (0)
-
-void apu_wdt_disable(struct mtk_apu *apu);
 int apu_excep_init(struct platform_device *pdev, struct mtk_apu *apu);
 void apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu);
 

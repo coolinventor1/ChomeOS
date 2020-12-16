@@ -6,51 +6,9 @@
 #ifndef APU_H_
 #define APU_H_
 #include <linux/platform_device.h>
+#include <linux/spinlock.h>
 
-#include  "mtk_apu_rpmsg.h"
-
-#include "apu_ipi_id.h"
-
-struct config;
-
-/*
- *struct apusys_kmem {
- *		unsigned long long uva;
- *		unsigned long long kva;
- *		unsigned int iova;
- *		unsigned int size;
- *		unsigned int iova_size;
- *
- *		unsigned int align;
- *		unsigned int cache;
- *
- *		int mem_type;
- *		int fd;
- *		unsigned long long khandle;
- *		int property;
- *};
- */
-
-struct apu_ipi_desc {
-	struct mutex lock;
-	ipi_handler_t handler;
-	void *priv;
-};
-
-#define APU_FW_VER_LEN	(32)
-#define APU_SHARE_BUFFER_SIZE	(256)
-struct mtk_share_obj {
-	//u32 id;
-	//u32 len;
-	u8 share_buf[APU_SHARE_BUFFER_SIZE];
-};
-
-struct apu_run {
-	//u32 signaled;
-	s8 fw_ver[APU_FW_VER_LEN];
-	u32 signaled;
-	wait_queue_head_t wq;
-};
+#include "apu_ipi.h"
 
 struct mtk_apu {
 	struct rproc *rproc;
@@ -66,6 +24,8 @@ struct mtk_apu {
 	void *coredump_buf;
 	dma_addr_t coredump_da;
 	int wdt_irq_number;
+	int mbox0_irq_number;
+	spinlock_t reg_lock;
 
 	/* Buffer to place execution area */
 	void *code_buf;
@@ -94,19 +54,19 @@ struct mtk_apu {
 	struct platform_device *apupower_pdev;
 };
 
-#define TCM_SIZE (128UL * 1024UL)
-#define DRAM_SIZE (1024UL * 1024UL)
+#define TCM_SIZE            (128UL * 1024UL)
+#define DRAM_SIZE           (1024UL * 1024UL * 2)
 /* first 128kB is only for bootstrap */
-#define DRAM_DUMP_SIZE (DRAM_SIZE - TCM_SIZE)
-#define CONFIG_SIZE (round_up(sizeof(struct config_v1), PAGE_SIZE))
-#define REG_SIZE (4 * 151)
-#define TBUF_SIZE (4 * 32)
-#define DRAM_OFFSET (0x00000UL)
-#define DRAM_DUMP_OFFSET (TCM_SIZE)
-#define TCM_OFFSET (0x1d700000UL)
-//#define APU_IOMMU_BOUNDARY (0x3UL)
-#define APU_IOMMU_BOUNDARY (0x0UL) // for MT8192
-#define DRAM_IOVA_ADDR (DRAM_OFFSET | APU_IOMMU_BOUNDARY << 32)
+#define DRAM_DUMP_SIZE      (DRAM_SIZE - TCM_SIZE)
+#define CONFIG_SIZE         (round_up(sizeof(struct config_v1), PAGE_SIZE))
+#define REG_SIZE            (4UL * 151UL)
+#define TBUF_SIZE           (4UL * 32UL)
+#define CACHE_DUMP_SIZE     (37UL * 1024UL)
+#define DRAM_OFFSET         (0x00000UL)
+#define DRAM_DUMP_OFFSET    (TCM_SIZE)
+#define TCM_OFFSET          (0x1d700000UL)
+#define APU_IOMMU_BOUNDARY  (0x0UL)
+#define DRAM_IOVA_ADDR      (DRAM_OFFSET | APU_IOMMU_BOUNDARY << 32)
 
 struct apu_coredump {
 	char tcmdump[TCM_SIZE];
@@ -114,7 +74,7 @@ struct apu_coredump {
 	char regdump[REG_SIZE];
 	char tbufdump[TBUF_SIZE];
 };
-#define COREDUMP_SIZE (round_up(sizeof(struct apu_coredump), PAGE_SIZE))
+#define COREDUMP_SIZE       (round_up(sizeof(struct apu_coredump), PAGE_SIZE))
 
 int apu_mem_init(struct mtk_apu *apu);
 void apu_mem_remove(struct mtk_apu *apu);
@@ -125,7 +85,7 @@ void apu_config_remove(struct mtk_apu *apu);
 void apu_ipi_remove(struct mtk_apu *apu);
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id,
-		ipi_handler_t handler, void *priv);
+		     ipi_handler_t handler, void *priv);
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms);
 

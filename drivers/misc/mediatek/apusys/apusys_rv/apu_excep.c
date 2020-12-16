@@ -8,10 +8,9 @@
 #include <linux/workqueue.h>
 #include <linux/iommu.h>
 #include <linux/delay.h>
-//#include <aee.h>
-#include <apu.h>
-#include <apu_excep.h>
 
+#include "apu.h"
+#include "apu_excep.h"
 #include "apu_config.h"
 
 const uint32_t TaskContext[] = {
@@ -195,25 +194,36 @@ static void apu_do_ramdump(struct mtk_apu *apu)
 
 static void dbg_apb_dw(struct mtk_apu *apu, uint32_t dbg_reg, uint32_t val)
 {
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	iowrite32(dbg_reg, apu->md32_debug_apb + DBG_INSTR);
 	iowrite32(0x1, apu->md32_debug_apb + DBG_INSTR_WR);
 	iowrite32(val, apu->md32_debug_apb + DBG_WDATA);
 	iowrite32(0x1, apu->md32_debug_apb + DBG_WDATA_WR);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 }
 
 static void dbg_apb_iw(struct mtk_apu *apu, uint32_t dbg_cmd)
 {
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	iowrite32(dbg_cmd, apu->md32_debug_apb + DBG_INSTR);
 	iowrite32(0x1, apu->md32_debug_apb + DBG_INSTR_WR);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 }
 
 static uint32_t dbg_apb_dr(struct mtk_apu *apu, uint32_t dbg_reg)
 {
+	unsigned long flags;
 	uint32_t ret;
 
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	iowrite32(dbg_reg, apu->md32_debug_apb + DBG_INSTR);
 	iowrite32(0x1, apu->md32_debug_apb + DBG_INSTR_WR);
 	ret = ioread32(apu->md32_debug_apb + DBG_RDATA);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	return ret;
 }
@@ -231,6 +241,7 @@ static uint32_t dbg_read_csr(struct mtk_apu *apu, uint32_t csr_id)
 /* todo: move all debug apb/hw reg access related functions to atf */
 static void apu_coredump_work_func(struct work_struct *p_work)
 {
+	unsigned long flags;
 	int i, j;
 	struct apu_coredump_work_struct *apu_coredump_work =
 		container_of(p_work, struct apu_coredump_work_struct, work);
@@ -249,7 +260,6 @@ static void apu_coredump_work_func(struct work_struct *p_work)
 	 * is triggered by uP exception
 	 */
 	if (apu->conf_buf->ramdump_type == 0x1) {
-		//apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV EXCEPTION");
 		return;
 	}
 
@@ -267,7 +277,9 @@ static void apu_coredump_work_func(struct work_struct *p_work)
 
 	tbuf_cur_ptr = (ioread32(apu->md32_sysctrl + MD32_STATUS) >> 16 & 0x7);
 	for (i = 0; i < 8; i++) {
+		spin_lock_irqsave(&apu->reg_lock, flags);
 		iowrite32(tbuf_cur_ptr, apu->md32_sysctrl + TBUF_DBG_SEL);
+		spin_unlock_irqrestore(&apu->reg_lock, flags);
 		if (tbuf_cur_ptr > 0)
 			tbuf_cur_ptr--;
 		else
@@ -280,10 +292,12 @@ static void apu_coredump_work_func(struct work_struct *p_work)
 	}
 	memcpy(coredump->tbufdump, tbuf_dump, sizeof(tbuf_dump));
 
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* set DBG_EN */
 	iowrite32(0x1, apu->md32_debug_apb + DBG_EN);
 	/* set DBG MODE */
 	iowrite32(0x0, apu->md32_debug_apb + DBG_MODE);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 	/* ATTACH */
 	dbg_apb_iw(apu, DBG_ATTACH_INSTR);
 	/* REQUEST */
@@ -298,7 +312,7 @@ static void apu_coredump_work_func(struct work_struct *p_work)
 		/* Read DBG STATUS Register */
 		status = dbg_apb_dr(apu, DBG_STATUS_REG_INSTR);
 		if (timeout++ > 100000) {
-			pr_err("%s: timeout(status = 0x%x)\n",
+			pr_info("%s: timeout(status = 0x%x)\n",
 				__func__, status);
 			break;
 		}
@@ -333,25 +347,29 @@ static void apu_coredump_work_func(struct work_struct *p_work)
 	}
 
 	dsb(SY); /* may take lot of time */
-
-	/* todo: add aee flow */
-	//apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV TIMEOUT");
 }
 
 static irqreturn_t apu_wdt_isr(int irq, void *private_data)
 {
+	unsigned long flags;
 	struct mtk_apu *apu = (struct mtk_apu *) private_data;
 
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* freeze md32 by turn off cg */
 	iowrite32(ioread32(apu->md32_sysctrl) &
 		(~(0x1U << 11)), apu->md32_sysctrl);
-	apu_wdt_disable(apu);
+	/* disable apu wdt */
+	iowrite32(ioread32(apu->apu_wdt + 4) &
+		(~(0x1U << 31)), apu->apu_wdt + 4);
+	/* clear wdt interrupt */
+	iowrite32(0x1, apu->apu_wdt);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	disable_irq_nosync(apu->wdt_irq_number);
 	pr_info("%s: disable wdt_irq(%d)\n", __func__,
 		apu->wdt_irq_number);
 
-	pr_err("%s\n", __func__);
+	pr_info("%s\n", __func__);
 
 	schedule_work(&(apu_coredump_work.work));
 
@@ -370,7 +388,7 @@ static int apu_wdt_irq_register(struct platform_device *pdev,
 			irq_get_trigger_type(apu->wdt_irq_number),
 			"apusys_wdt", apu);
 	if (ret < 0)
-		pr_err("%s: devm_request_irq Failed to request irq %d: %d\n",
+		pr_info("%s: devm_request_irq Failed to request irq %d: %d\n",
 				__func__, apu->wdt_irq_number, ret);
 
 	return ret;
@@ -389,18 +407,17 @@ int apu_excep_init(struct platform_device *pdev, struct mtk_apu *apu)
 	return ret;
 }
 
-void apu_wdt_disable(struct mtk_apu *apu)
+void apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu)
 {
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* disable apu wdt */
 	iowrite32(ioread32(apu->apu_wdt + 4) &
 		(~(0x1U << 31)), apu->apu_wdt + 4);
 	/* clear wdt interrupt */
 	iowrite32(0x1, apu->apu_wdt);
-}
-
-void apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu)
-{
-	apu_wdt_disable(apu);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	disable_irq(apu->wdt_irq_number);
 	pr_info("%s: disable wdt_irq(%d)\n", __func__,

@@ -34,6 +34,24 @@
       "parentUuid": "f7d91ab3_501bfb9f",
       "revId": "acb999b19f85cac128eef6397b369d0111e967db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f31e85b_7dbf6c87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-16T17:46:40Z",
+      "side": 1,
+      "message": "Run \"git rebase -i HEAD~2\". Mark the first patch \"edit\". When the rebase stops to edit the first patch, run \"fromupstream.py --replace \u003creference to first patch\u003e\". Then continue the rebase. Finally, run \"fromupstream.py --replace \u003creference to second patch\u003e\" on the second patch.",
+      "parentUuid": "6e0c3c64_4a3e7849",
+      "revId": "acb999b19f85cac128eef6397b369d0111e967db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

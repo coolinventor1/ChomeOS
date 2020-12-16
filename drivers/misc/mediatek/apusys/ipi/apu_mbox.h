@@ -9,6 +9,8 @@
 struct apu_mailbox_hdr {
 	unsigned int id;
 	unsigned int len;
+	unsigned int serial_no;
+	unsigned int csum;
 };
 
 #define APU_MBOX_SLOT_SIZE	(4)
@@ -16,7 +18,6 @@ struct apu_mailbox_hdr {
 		(sizeof(struct apu_mailbox_hdr) / APU_MBOX_SLOT_SIZE)
 
 typedef void (*apu_mailbox_handler)(struct apu_mailbox_hdr *hdr, void *priv);
-
 
 int apu_mailbox_register_handler(apu_mailbox_handler handler, void *priv);
 

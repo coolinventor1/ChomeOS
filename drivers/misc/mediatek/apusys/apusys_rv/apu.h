@@ -44,6 +44,7 @@ struct mtk_share_obj {
 	//u32 len;
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
 };
+#define APU_SHARE_BUF_SIZE (round_up(sizeof(struct mtk_share_obj)*2, PAGE_SIZE))
 
 struct apu_run {
 	//u32 signaled;

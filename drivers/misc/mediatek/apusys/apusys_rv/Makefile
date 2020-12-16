@@ -1,5 +1,4 @@
 
-
 #ccflags-y += -I$(srctree)/drivers/staging/android/ion
 #ccflags-y += -I$(srctree)/drivers/misc/mediatek/m4u/$(MTK_PLATFORM)/
 #ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat
@@ -12,6 +11,5 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include
 
 
 obj-m := apu.o
-#@@@ apu-y := apu_rproc.o apu_sysfs.o apu_mem.o apu_hw.o apu_coredump.o apu_excep.o apu_config.o apu_ipi.o
-apu-y := apu_rproc.o apu_sysfs.o apu_mem.o apu_hw.o apu_coredump.o apu_excep.o apu_config.o
+apu-y := apu_rproc.o apu_sysfs.o apu_mem.o apu_hw.o apu_coredump.o apu_excep.o apu_config.o apu_ipi.o apu_mbox.o
 

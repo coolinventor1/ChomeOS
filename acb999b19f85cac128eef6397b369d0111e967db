@@ -16,6 +16,24 @@
       "message": "Sign-off should be after BUG\u003d etc, and there should be \"am from\" with a reference to the mailing list. See https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/factory-grunt-11164.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you\nThe best approach, really, would be to use fromupstream.py with --replace option to replace the existing patches with the FROMLIST version.",
       "revId": "acb999b19f85cac128eef6397b369d0111e967db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0c3c64_4a3e7849",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-16T17:27:26Z",
+      "side": 1,
+      "message": "Does \u0027fromupstream.py --replace\u0027 work on multiple paches? If I feed two locations (patch 1/2 and 2/2) using msgid://, I get only the 2nd one applied (and the 1st patch disappears).",
+      "parentUuid": "f7d91ab3_501bfb9f",
+      "revId": "acb999b19f85cac128eef6397b369d0111e967db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -6,6 +6,7 @@
 #ifndef __ASSEMBLY__
 
 #include <linux/bits.h>
+#include <asm/msr.h>
 
 #define KEYLOCKER_CPUID                0x019
 #define KEYLOCKER_CPUID_EAX_SUPERVISOR BIT(0)
@@ -24,6 +25,17 @@ void invalidate_keylocker_data(void);
 #else
 #define invalidate_keylocker_data() do { } while (0)
 #endif
+
+static inline u64 read_keylocker_backup_status(void)
+{
+	u64 status;
+
+	rdmsrl(MSR_IA32_IWKEYBACKUP_STATUS, status);
+	return status;
+}
+
+void backup_keylocker(void);
+bool copy_keylocker(void);
 
 #endif /*__ASSEMBLY__ */
 #endif /* _ASM_KEYLOCKER_H */

@@ -16,6 +16,24 @@
       "message": "Confused. This was now submitted upstream. Why CHROMIUM: and not FROMLIST: ?",
       "revId": "73ca79b3bf25caccac18ea78170ea67b7bddc06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f350f3c_1af40a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2020-12-16T17:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2f067d_66f95e42",
+      "revId": "73ca79b3bf25caccac18ea78170ea67b7bddc06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

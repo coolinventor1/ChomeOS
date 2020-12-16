@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2f067d_66f95e42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-16T16:47:00Z",
+      "side": 1,
+      "message": "Confused. This was now submitted upstream. Why CHROMIUM: and not FROMLIST: ?",
+      "revId": "73ca79b3bf25caccac18ea78170ea67b7bddc06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

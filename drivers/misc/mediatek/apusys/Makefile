@@ -1,15 +1,31 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 APUSYS_VERSION_DEBUG = 1.0
+APUSYS_VERSION_MIDWARE = 2.0
+
 ifeq ($(CONFIG_MTK_APUSYS_POWER_MT6873),y)
 APUSYS_VERSION_POWER_PLATFORM = mar
 endif
 
 # target object
-obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys.o
+#obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys.o
+obj-m += apusys.o
+
+# midware include path
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/midware/2.0/
+
+apusys-objs += mem_alloc/mem_alloc_driver.o
+apusys-objs += mem_alloc/mem_alloc_dbgfs.o
+apusys-objs += mem_alloc/mem_alloc_ioctl.o
+apusys-objs += mem_alloc/vpubuf-core.o
+apusys-objs += mem_alloc/vpubuf-dma-contig.o
+apusys-objs += mem_alloc/vpubuf-memops.o
 
 # common include path
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
+
+# common include path
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/mem_alloc/
 
 # core makefile
 apusys-objs += core/apusys_core.o
@@ -46,6 +62,18 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apu_top/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
+
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmn.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dbg.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dev.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_fence.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem.o
+#apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_ion.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_dma.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
+apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_usr.o
 
 endif
 

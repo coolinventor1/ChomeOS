@@ -25,7 +25,11 @@
  * rax: dest
  */
 SYM_FUNC_START_WEAK(memmove)
+<<<<<<< HEAD   (86bc6c Revert "UPSTREAM: Bluetooth: Add support for utilizing Fast )
 SYM_FUNC_START(__memmove)
+=======
+ENTRY(__memmove)
+>>>>>>> BRANCH (8a866b Linux 5.4.84)
 
 	/* Handle more 32 bytes in loop */
 	mov %rdi, %rax

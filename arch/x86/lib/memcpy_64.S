@@ -26,7 +26,11 @@
  * Output:
  * rax original destination
  */
+<<<<<<< HEAD   (86bc6c Revert "UPSTREAM: Bluetooth: Add support for utilizing Fast )
 SYM_FUNC_START_ALIAS(__memcpy)
+=======
+ENTRY(__memcpy)
+>>>>>>> BRANCH (8a866b Linux 5.4.84)
 SYM_FUNC_START_WEAK(memcpy)
 	ALTERNATIVE_2 "jmp memcpy_orig", "", X86_FEATURE_REP_GOOD, \
 		      "jmp memcpy_erms", X86_FEATURE_ERMS

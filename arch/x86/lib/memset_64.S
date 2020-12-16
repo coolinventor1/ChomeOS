@@ -18,7 +18,11 @@
  * rax   original destination
  */
 SYM_FUNC_START_WEAK(memset)
+<<<<<<< HEAD   (86bc6c Revert "UPSTREAM: Bluetooth: Add support for utilizing Fast )
 SYM_FUNC_START(__memset)
+=======
+ENTRY(__memset)
+>>>>>>> BRANCH (8a866b Linux 5.4.84)
 	/*
 	 * Some CPUs support enhanced REP MOVSB/STOSB feature. It is recommended
 	 * to use it when possible. If not available, use fast string instructions.

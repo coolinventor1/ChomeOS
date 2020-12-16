@@ -2172,15 +2172,10 @@
 
 			interrupt-names = "apu_wdt";
 
-			//apu_mdw {
-			//	compatible = "mediatek,apu-mdw-rpmsg";
-			//	mtk,rpmsg-name = "apu-mdw-rpmsg";
-			//};
-
-			//apu_ctrl {
-			//	compatible = "mediatek,apu-ctrl-rpmsg";
-			//	mtk,rpmsg-name = "apu-ctrl-rpmsg";
-			//};
+			apu_ctrl {
+				compatible = "mediatek,apu-ctrl-rpmsg";
+				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+			};
 		};
 
 		apusys_sw_logger {

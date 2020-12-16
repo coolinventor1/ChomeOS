@@ -8,8 +8,9 @@
 #include <linux/io.h>
 #include <linux/delay.h>
 #include <linux/sched/clock.h>
-#include <apu.h>
 
+#include "apu.h"
+#include "apu_hw.h"
 #include "apu_config.h"
 
 void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns, int domain)
@@ -74,4 +75,3 @@ void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da)
 	/* Set coredump type(AP dump by default) */
 	apu->conf_buf->ramdump_type = 0;
 }
-

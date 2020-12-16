@@ -81,7 +81,6 @@ struct config_v1 {
 	/* user data payload end */
 } __attribute__((__packed__));
 
-
 void apu_ipi_config_remove(struct mtk_apu *apu);
 int apu_ipi_config_init(struct mtk_apu *apu);
 
@@ -102,5 +101,3 @@ static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
 	return (void *)conf + entry_tbl->user_entry[user_id];
 }
 #endif /* __APU_CONFIG_H__ */
-
-

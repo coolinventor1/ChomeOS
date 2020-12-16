@@ -7,9 +7,7 @@
 #define APU_H_
 #include <linux/platform_device.h>
 
-#include  "mtk_apu_rpmsg.h"
-
-#include "apu_ipi_id.h"
+#include "apu_ipi.h"
 
 struct config;
 
@@ -31,27 +29,6 @@ struct config;
  *};
  */
 
-struct apu_ipi_desc {
-	struct mutex lock;
-	ipi_handler_t handler;
-	void *priv;
-};
-
-#define APU_FW_VER_LEN	(32)
-#define APU_SHARE_BUFFER_SIZE	(256)
-struct mtk_share_obj {
-	//u32 id;
-	//u32 len;
-	u8 share_buf[APU_SHARE_BUFFER_SIZE];
-};
-
-struct apu_run {
-	//u32 signaled;
-	s8 fw_ver[APU_FW_VER_LEN];
-	u32 signaled;
-	wait_queue_head_t wq;
-};
-
 struct mtk_apu {
 	struct rproc *rproc;
 	struct device *dev;
@@ -66,6 +43,7 @@ struct mtk_apu {
 	void *coredump_buf;
 	dma_addr_t coredump_da;
 	int wdt_irq_number;
+	int mbox0_irq_number;
 
 	/* Buffer to place execution area */
 	void *code_buf;
@@ -125,7 +103,7 @@ void apu_config_remove(struct mtk_apu *apu);
 void apu_ipi_remove(struct mtk_apu *apu);
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id,
-		ipi_handler_t handler, void *priv);
+		     ipi_handler_t handler, void *priv);
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d91ab3_501bfb9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-16T17:14:11Z",
+      "side": 1,
+      "message": "Sign-off should be after BUG\u003d etc, and there should be \"am from\" with a reference to the mailing list. See https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/factory-grunt-11164.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you\nThe best approach, really, would be to use fromupstream.py with --replace option to replace the existing patches with the FROMLIST version.",
+      "revId": "acb999b19f85cac128eef6397b369d0111e967db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

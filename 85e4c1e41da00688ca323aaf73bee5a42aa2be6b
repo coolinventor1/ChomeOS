@@ -105,6 +105,24 @@
       "parentUuid": "bde77197_3495ff6d",
       "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add293f1_c5cf5456",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-16T10:48:45Z",
+      "side": 1,
+      "message": "The follow-up patch does not enable polling, it just ignores the irqs and disable control_read if the devices is not powered up.\n\nCan I wait to get some feedback from V4 before sending a new version just with this?\n\nOn the meantime I will post the change in https://github.com/ribalda/linux/tree/uvctest-v5",
+      "parentUuid": "36dbf3e3_41aada5a",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

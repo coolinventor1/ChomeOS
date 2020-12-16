@@ -123,6 +123,24 @@
       "parentUuid": "36dbf3e3_41aada5a",
       "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7369cb26_102a27f8",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-16T10:55:46Z",
+      "side": 1,
+      "message": "\u003e The follow-up patch does not enable polling, it just ignores the irqs and disable control_read if the devices is not powered up.\n\nRight, sorry, I mixed things up.\n\n\u003e Can I wait to get some feedback from V4 before sending a new version just with this?\n\nIf it\u0027s just this, I think I\u0027d be okay just ignoring it and landing as is. Could be always added as a follow up patch, or if sending V5 in the end.",
+      "parentUuid": "add293f1_c5cf5456",
+      "revId": "85e4c1e41da00688ca323aaf73bee5a42aa2be6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

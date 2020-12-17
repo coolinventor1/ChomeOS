@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609fa351_a3507140",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-17T01:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1baca44_13a940f8",
+      "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5246b1_414941be",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-15T03:02:52Z",
       "side": 1,
       "message": "Q: Any chance that we also investigate 0x14 (CcP), or is it out of context?",
+      "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591f138a_87f6869c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-17T01:40:29Z",
+      "side": 1,
+      "message": "You\u0027re right, CcP should be in the context as well. Added it.",
+      "parentUuid": "aa5246b1_414941be",
       "revId": "baf7c7b6119b0937be316d22a694761860e3d15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1041,6 +1041,12 @@
 		};
 	};
 
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+	};
+
 	bring-up {
 		compatible = "mediatek,clk-bring-up";
 		clocks = <&infracfg CLK_INFRA_SSPM>,

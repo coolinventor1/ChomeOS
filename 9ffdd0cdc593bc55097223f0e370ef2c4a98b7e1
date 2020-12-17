@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9725a7f2_3f4b4dab",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-12-17T22:11:58Z",
+      "side": 1,
+      "message": "Are curly braces required?  Same for the else clause.",
+      "revId": "9ffdd0cdc593bc55097223f0e370ef2c4a98b7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

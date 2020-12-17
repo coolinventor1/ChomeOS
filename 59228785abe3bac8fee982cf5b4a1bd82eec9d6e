@@ -16,6 +16,24 @@
       "message": "We didn\u0027t seem to have the FROMLIST so the revert wasn\u0027t needed.",
       "revId": "59228785abe3bac8fee982cf5b4a1bd82eec9d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c33e8f_abd8feee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-17T19:23:50Z",
+      "side": 1,
+      "message": "I think Abhishek told Guenter to drop it on rebase, since it was getting updated.",
+      "parentUuid": "e0c324b1_1782a48a",
+      "revId": "59228785abe3bac8fee982cf5b4a1bd82eec9d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

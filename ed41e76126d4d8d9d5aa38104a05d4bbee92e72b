@@ -34,6 +34,24 @@
       "parentUuid": "03a4e394_21f9dbf1",
       "revId": "ed41e76126d4d8d9d5aa38104a05d4bbee92e72b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f70f2e_e737158a",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-17T08:04:16Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "a3e83b8f_8a74d5ed",
+      "revId": "ed41e76126d4d8d9d5aa38104a05d4bbee92e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

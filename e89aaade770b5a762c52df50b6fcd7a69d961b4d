@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451d051c_76746612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-12-17T04:10:45Z",
+      "side": 1,
+      "message": "This cl will cause the camera of factory branch to not open, but that of ToT and release branch is ok, please help to review it.",
+      "revId": "e89aaade770b5a762c52df50b6fcd7a69d961b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c324b1_1782a48a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T15:41:37Z",
+      "side": 1,
+      "message": "We didn\u0027t seem to have the FROMLIST so the revert wasn\u0027t needed.",
+      "revId": "59228785abe3bac8fee982cf5b4a1bd82eec9d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

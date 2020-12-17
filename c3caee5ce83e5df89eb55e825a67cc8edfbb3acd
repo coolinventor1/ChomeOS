@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf55c36_74057f8c",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-17T04:39:38Z",
+      "side": 1,
+      "message": "Ah, yes, that should indeed work. Thanks for double checking.",
+      "parentUuid": "5f4c8b01_30618601",
+      "revId": "c3caee5ce83e5df89eb55e825a67cc8edfbb3acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ac4d6b_e983c401",

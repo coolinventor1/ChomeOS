@@ -16,6 +16,24 @@
       "message": "why do we need this ? is this for debug ?\ndoes this allocate extra memory on host ?",
       "revId": "0c5c8089d8607e50f734d8b0ba29f7d071a21d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd56b5d0_b38a477d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418384
+      },
+      "writtenOn": "2020-12-17T09:16:25Z",
+      "side": 1,
+      "message": "This change is to fix crashes due to unexpected IRAM corruptions in the FW.\nThis change is not for debug purpose, when ever FW find IRAM corruption then it will download the IRAM contents for host backup.\nYes, this change allocates extra memory in host which is the size of IRAM.",
+      "parentUuid": "57f764b1_37bcd405",
+      "revId": "0c5c8089d8607e50f734d8b0ba29f7d071a21d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

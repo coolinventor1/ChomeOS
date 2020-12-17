@@ -16,6 +16,23 @@
       "message": "Need https://crrev.com/c/2597194 to land to fix the CQ.",
       "revId": "81203335873ae1a21bafca10cdb70976744a6f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16beff8_8c24ba63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T21:11:24Z",
+      "side": 1,
+      "message": "https://crrev.com/c/2597194 should be landed...",
+      "revId": "81203335873ae1a21bafca10cdb70976744a6f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

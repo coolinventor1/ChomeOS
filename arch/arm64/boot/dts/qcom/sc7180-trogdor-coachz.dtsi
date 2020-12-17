@@ -96,8 +96,6 @@ i2c_wlc: &i2c5 {
 	model = "sc7180-adau7002-max98357a";
 	audio-routing =
 		"PDM_DAT", "DMIC";
-	pinctrl-names = "default";
-	pinctrl-0 = <&dmic_clk_en>;
 
 	dai-link@0 {
 		link-name = "MultiMedia0";

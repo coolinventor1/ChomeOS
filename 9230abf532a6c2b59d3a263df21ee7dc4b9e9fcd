@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddbab8a_ea17dce0",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-12-17T18:49:12Z",
+      "side": 1,
+      "message": "I thought tx_fail count is applicable to AP interface too . is there any specific reason that we want to limit this to mesh interface only ?",
+      "revId": "9230abf532a6c2b59d3a263df21ee7dc4b9e9fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

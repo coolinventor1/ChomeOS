@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8facd8b2_7dbb196d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-18T08:39:58Z",
+      "side": 1,
+      "message": "remove apu cg. control in pm when trun on apu top.",
+      "revId": "3e87eade0c9ff76333ce20073c827fb4848deef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

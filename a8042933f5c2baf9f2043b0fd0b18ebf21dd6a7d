@@ -69,6 +69,24 @@
       "parentUuid": "54bbdf32_b387d4fa",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0ffe0b_2fd91cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-18T05:52:52Z",
+      "side": 1,
+      "message": "I have CL:2554677 and CL:2569243 on my local repo.\nI saw the dependency by\n1. emerge-asurada --unmerge media-libs/mali-drivers-valhall-bin chromeos-kernel-5_4\n2. emerge-asurada -pv chromeos-kernel-5_4\n\nI do following steps on my local repo and UI is shown.\n1. Checkout kernel ToT #285\n2. emerge-asurada --unmerge media-libs/mali-drivers-valhall-bin\n3. emerge-asurada media-libs/mali-drivers-valhall-bin\n- the version is 25.0_p16\n4. emerge-asurada -C chromeos-kernel-5_4; rm -rf /build/asurada/var/cache/portage/sys-kernel/chromeos-kernel-5_4/; emerge-asurada chromeos-kernel-5_4\n5. Update the kernel to remote DUT.\n\nDo I need to update the mali binary ?",
+      "parentUuid": "1b4b1f4a_42b49fb3",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

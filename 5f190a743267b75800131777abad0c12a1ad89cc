@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01a41ba_0deffea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-18T03:54:54Z",
+      "side": 1,
+      "message": "Bingbu and TianShu, thanks a lot for taking a look at the series. I\u0027ll abandon it, since we figured out that we don\u0027t need IPU6 on 5.10 as of now.",
+      "revId": "5f190a743267b75800131777abad0c12a1ad89cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

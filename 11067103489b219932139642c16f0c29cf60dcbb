@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961469a5_15423693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 283
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-18T02:02:13Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2503538 WIP: CHROMIUM: MALI: Defer WA FW request to device open\n\nPick:\n  CL:2576302 WIP: mtu3: fix usb radom wakeup issue\n\n",
+      "revId": "11067103489b219932139642c16f0c29cf60dcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

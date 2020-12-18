@@ -105,6 +105,24 @@
       "parentUuid": "0c0ffe0b_2fd91cc7",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a8f54d_6718be71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-18T06:00:52Z",
+      "side": 1,
+      "message": "Oh if you have mali-drivers-valhall-bin it should be fine now. 25.0_p16 is good enough.\n\nThe kernel build would fail if you don\u0027t have the Mali binary, so you don\u0027t need to do anything as your build passed already.\n\nI\u0027m not aware of the error you mentioned, could you file a bug please?",
+      "parentUuid": "c22ad872_558bb2ef",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

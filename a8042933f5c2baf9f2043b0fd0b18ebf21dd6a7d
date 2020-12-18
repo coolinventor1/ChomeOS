@@ -87,6 +87,24 @@
       "parentUuid": "1b4b1f4a_42b49fb3",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22ad872_558bb2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-18T05:55:53Z",
+      "side": 1,
+      "message": "[   12.770371] udevd[2928]: Process \u0027/usr/sbin/mems_setup...\n[   12.770371] udevd[2928]: Process \u0027/usr/sbin/mems_setup --device_id\u003d3 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   12.772310] udevd[2922]: Process \u0027/usr/sbin/mems_setup --device_id\u003d1 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   12.944727] low_mem: setting ram weight to 4\n[   13.509032] low_mem: setting ram weight to 4\n[   13.729579] init: ui main process (3002) terminated with status 2\n[   14.091748] udevd[3323]: Process \u0027/usr/sbin/mems_setup --device_id\u003d3 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   14.095326] udevd[3317]: Process \u0027/usr/sbin/mems_setup --device_id\u003d1 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   14.273126] low_mem: setting ram weight to 4\n[   14.451478] low_mem: setting ram weight to 4\n[   14.654000] low_mem: setting ram weight to 4\n[   15.024608] low_mem: setting ram weight to 4\n[   15.058071] init: ui main process (3403) terminated with status 2\n[   15.391942] udevd[3782]: Process \u0027/usr/sbin/mems_setup --device_id\u003d1 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   15.403194] udevd[3787]: Process \u0027/usr/sbin/mems_setup --device_id\u003d3 --sensor_kind\u003daccel\u0027 failed with exit code 1.\n[   15.593528] low_mem: setting ram weight to 4\n[   15.769869] low_mem: setting ram weight to 4\n[   15.963328] low_mem: setting ram weight to 4\n\nI saw above logs if rebased to latest head.\nMaybe it is not related to mali driver.",
+      "parentUuid": "0c0ffe0b_2fd91cc7",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

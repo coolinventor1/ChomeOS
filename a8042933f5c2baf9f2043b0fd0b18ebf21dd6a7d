@@ -33,6 +33,24 @@
       "message": "drinkcat@\n\nThe ui process is terminated when I rebase to the latest head.\nCould you take a look at this issue ?",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bbdf32_b387d4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-18T05:35:34Z",
+      "side": 1,
+      "message": "Can you try a full repo sync?  After dropping CL:2503538, you\u0027ll need CL:2554677 and CL:2569243 to see the UI again (and probably follow by a manual `emerge-asurada mali-drivers-valhall` if emerge didn\u0027t do that).\n\n(I was planning to keep CL:2503538 for a few more weeks, but it\u0027s also fine if you\u0027ve just done that in advance)",
+      "parentUuid": "766e7a24_25244fda",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

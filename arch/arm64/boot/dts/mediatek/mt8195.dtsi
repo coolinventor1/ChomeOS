@@ -331,7 +331,7 @@
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11001100 0 0x1000>;
 			interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&clk26m>, <&infracfg CLK_INFRA_UART0>;
+			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "baud", "bus";
 			status = "disabled";
 		};

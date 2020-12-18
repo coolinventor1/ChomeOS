@@ -16,6 +16,23 @@
       "message": "Rebase to the same head(742bd6ac323d5) as PS282\n\nDrop:\n  CL:2503538 WIP: CHROMIUM: MALI: Defer WA FW request to device open\nPick:\n\n  CL:2576302 WIP: mtu3: fix usb radom wakeup issue\n",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766e7a24_25244fda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-18T05:11:32Z",
+      "side": 1,
+      "message": "drinkcat@\n\nThe ui process is terminated when I rebase to the latest head.\nCould you take a look at this issue ?",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

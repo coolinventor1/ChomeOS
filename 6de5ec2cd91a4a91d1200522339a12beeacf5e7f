@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe64e57_1d8ae469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2020-12-18T04:06:19Z",
+      "side": 1,
+      "message": "snoc.c is for wcn3990,v4.19 not support it",
+      "revId": "6de5ec2cd91a4a91d1200522339a12beeacf5e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

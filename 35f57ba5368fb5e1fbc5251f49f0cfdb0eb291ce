@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70b78dd_44924cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-18T10:15:30Z",
+      "side": 1,
+      "message": "Rebase Asurada ToT - Patchset 285",
+      "revId": "35f57ba5368fb5e1fbc5251f49f0cfdb0eb291ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

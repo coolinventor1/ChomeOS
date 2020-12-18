@@ -51,6 +51,24 @@
       "parentUuid": "766e7a24_25244fda",
       "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4b1f4a_42b49fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-18T05:48:57Z",
+      "side": 1,
+      "message": "Err, I guess you probably don\u0027t have access to mali-drivers-valhall...\n\nPlease follow this instead:\n1. repo sync\n2. Download \"valhall-1691526.wa\" from https://drive.google.com/file/d/1_OUpo4hUEkkywuCa5t-NXjh2e5mh6P-v/view?usp\u003dsharing\u0026resourcekey\u003d0-NwajyVrlQgj6UcsRjHFAvg\n3. sudo mv path/to/valhall-1691526.wa /build/asurada/lib/firmware\n4. now you should be able to build kernel as usual",
+      "parentUuid": "54bbdf32_b387d4fa",
+      "revId": "a8042933f5c2baf9f2043b0fd0b18ebf21dd6a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a964cfc4_0442f6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-12-18T18:54:09Z",
+      "side": 1,
+      "message": "Amara, Please update this with FROMGIT patch.",
+      "revId": "5a18246d65da1f4f72938f3402f39d269c3585a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

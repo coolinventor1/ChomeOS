@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6c4c9b_ddd0f00e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-19T15:08:05Z",
+      "side": 1,
+      "message": "Seems to me it would be much better to either rename obsolete branches to something like \"\u003cbranchname\u003e-obsolete\" or to disable commits into them completely.\n",
+      "revId": "9d92657d1d624dc4dd9108b92c56fccd7813e61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

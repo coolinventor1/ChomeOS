@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d4c150_d729c62f",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 41
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-21T10:09:16Z",
+      "side": 1,
+      "message": "Do we really need this one?",
+      "revId": "74221b4ef87385d5c3d6cc3cf540a2f7fbc62a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

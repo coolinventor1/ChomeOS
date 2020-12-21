@@ -6,7 +6,7 @@
  */
 
 #include <dt-bindings/clock/mt8183-clk.h>
-#include <dt-bindings/gce/mt8173-gce.h>
+#include <dt-bindings/gce/mt8183-gce.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/memory/mt8183-larb-port.h>
@@ -1066,6 +1066,9 @@
 			#size-cells = <1>;
 			mipi_tx_calibration: calib@190 {
 				reg = <0x190 0xc>;
+			};
+			thermal_calibration: calib@180 {
+				reg = <0x180 0xc>;
 			};
 		};
 

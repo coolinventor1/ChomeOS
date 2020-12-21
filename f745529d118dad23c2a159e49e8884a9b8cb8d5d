@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d93a918_1b9b9dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T04:26:00Z",
+      "side": 1,
+      "message": "If so, use \"TEST-ONLY\" or \"DO-NOT-SUBMIT\" prefix for the CL.",
+      "parentUuid": "97b33188_c0266b9c",
+      "revId": "f745529d118dad23c2a159e49e8884a9b8cb8d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4ea3c5a_ae84b87c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 3

@@ -16,6 +16,24 @@
       "message": "I thought tx_fail count is applicable to AP interface too . is there any specific reason that we want to limit this to mesh interface only ?",
       "revId": "9230abf532a6c2b59d3a263df21ee7dc4b9e9fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a8bd40_05f9c12a",
+        "filename": "net/mac80211/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-21T05:36:02Z",
+      "side": 1,
+      "message": "We have initialized this tx_fail_cnt only for mesh path under mesh-\u003esta and we log only the mesh tx failure count which is not related to other interfaces.",
+      "parentUuid": "4ddbab8a_ea17dce0",
+      "revId": "9230abf532a6c2b59d3a263df21ee7dc4b9e9fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

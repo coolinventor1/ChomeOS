@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c5025a_da9cde4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-12-21T12:44:35Z",
+      "side": 1,
+      "message": "submitted patch in chromeos-5.4 branch, please refer this link for review https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2599777",
+      "revId": "639968e5384c1b41c729b2294cf76b035430a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

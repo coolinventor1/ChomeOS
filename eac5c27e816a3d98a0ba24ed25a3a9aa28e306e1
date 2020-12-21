@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e402d74_aa9048a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-21T23:36:06Z",
+      "side": 1,
+      "message": "Did it show up in our wlan regulatory tests ?",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacf816c_cdef25b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-21T23:36:06Z",
+      "side": 1,
+      "message": "Ya, the cr 699801 does not seems to something that can be upstreamed.",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1aa3da3_4fe07cdd",
@@ -14,6 +48,23 @@
       "writtenOn": "2020-12-21T22:54:54Z",
       "side": 1,
       "message": "now to figure out if anyone wants to review this stuff before 2021...",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22175d85_ff626f41",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4412,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-21T23:36:06Z",
+      "side": 1,
+      "message": "I see that we want to remove this Oak devices because the Wifi EEPROMs not necessarily have the country code ..... but this will effect other devices which are on 4.19 and intend to use country code specified in EEPROM, isn\u0027t it ?",
       "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

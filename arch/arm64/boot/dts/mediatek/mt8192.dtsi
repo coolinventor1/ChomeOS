@@ -34,8 +34,8 @@
 		i2c8 = &i2c8;
 		i2c9 = &i2c9;
 		ovl0 = &ovl0;
-		ovl_2l0 = &ovl_2l0;
-		ovl_2l2 = &ovl_2l2;
+		ovl-2l0 = &ovl_2l0;
+		ovl-2l2 = &ovl_2l2;
 		rdma0 = &rdma0;
 		rdma4 = &rdma4;
 	};

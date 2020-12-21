@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02584fa_7c7f7e3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-21T11:20:47Z",
+      "side": 1,
+      "message": "Is it for some change that is still incoming? I don\u0027t see the later changes making any use of the pdev pointer.\n\nAlso, is pdev the best object to pass? Should we have some private struct instead or maybe pass struct device, which is usually used for DMA buffer management?",
+      "revId": "ef1acc816545fd8cb003b65fce03cdc2f2ff6a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

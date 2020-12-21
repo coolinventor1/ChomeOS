@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab65e835_432478cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-21T04:41:46Z",
+      "side": 1,
+      "message": "Sorry if I was not clear, but what I was asking for was to have sc7180-camera.dtsi with nodes that apply to any sc7180 device that wants to use MIPI cameras and sc7180-trogdor-coachz-camera.dtsi that has nodes that apply only to coachz.\n\nThe resulting layout would be:\n - sc7180-camera.dtsi\n - sc7180-trogdor-coachz-camera.dtsi\n   - includes sc7180-camera.dtsi\n - sc7180-trogdor-coachz.dtsi\n   - includes sc7180-trogdor-coachz-camera.dtsi\n\nNo need to split into pinctl/sensor/cci.",
+      "parentUuid": "a8854865_b48db863",
+      "revId": "76b967eb6e537b751d35f11e2df89357e28e7f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "322a536c_97aa61b9",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-camera-sensor.dtsi",
         "patchSetId": 36

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de58fbe_b5cab4ba",
+        "filename": "drivers/media/platform/msm/camera/cam_sensor_module/cam_cci/cam_cci_dev.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-21T11:31:50Z",
+      "side": 1,
+      "message": "Hmm, V4L2 ioctls are generally not binary-compatible between 32-bit and 64-bit ABIs. How about the ioctls used by this driver?",
+      "revId": "a6a0b91066c1e18f4d162df2240aa399969d98b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

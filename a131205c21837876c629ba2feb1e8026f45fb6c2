@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3babe4_2b9a9929",
+        "filename": "drivers/media/platform/msm/camera/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-21T11:17:30Z",
+      "side": 0,
+      "message": "Shouldn\u0027t these changes be a part of another CL?",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 0
+      },
+      "revId": "a131205c21837876c629ba2feb1e8026f45fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

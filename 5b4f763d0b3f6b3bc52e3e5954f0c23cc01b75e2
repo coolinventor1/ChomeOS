@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa805e2_c77b16fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-21T09:44:33Z",
+      "side": 1,
+      "message": "Pick:\nCL:2594597(WIP: apusys: enable ipi/rpmsg driver)",
+      "revId": "5b4f763d0b3f6b3bc52e3e5954f0c23cc01b75e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

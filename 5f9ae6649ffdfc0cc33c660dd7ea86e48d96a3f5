@@ -16,6 +16,24 @@
       "message": "hopefully this comes after https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2596460\n but i dont know how to make that happen.",
       "revId": "5f9ae6649ffdfc0cc33c660dd7ea86e48d96a3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4717cf88_5474c85e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-21T22:33:57Z",
+      "side": 1,
+      "message": "If you\u0027re using the Gerrit cherry-pick UI, there\u0027s an option for \"Provide base commit sha1 for cherry-pick\". If you do that, you can stack this on top. As-is, there\u0027s a path conflict and this can\u0027t land.\n\nI\u0027ll try to Rebase myself.",
+      "parentUuid": "e35063b6_fd52a9b7",
+      "revId": "5f9ae6649ffdfc0cc33c660dd7ea86e48d96a3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

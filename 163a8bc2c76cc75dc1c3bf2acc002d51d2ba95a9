@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b23cc44_ad034fbd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "Looks like the return `match` is only for determining errors...",
+      "parentUuid": "4c89163b_884d45df",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df681e5c_6bb2c175",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 8
@@ -495,6 +519,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31da9e4e_7657835e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "The variable renaming can move to a smaller independent patch",
+      "range": {
+        "startLine": 453,
+        "startChar": 20,
+        "endLine": 453,
+        "endChar": 40
+      },
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc040dab_cefe3a6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "Is it a good idea to replace these boilerplate to 2 module_platform_driver() ?",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 27
+      },
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c88085a_087a13e8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
         "patchSetId": 8
@@ -694,6 +764,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e1f35402_4c730988",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d8a9ba_3a3fb81b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "You didn\u0027t return an error code here.",
+      "parentUuid": "1e7644f5_9058031a",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -1786,6 +1880,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecb08b5b_d2ff2a31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "Why don\u0027t you set status \u003d -1 first, and then print the error?",
+      "parentUuid": "3768978a_530af94c",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8601a2e_4505e1a6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
         "patchSetId": 8
@@ -2848,6 +2966,24 @@
       "side": 1,
       "message": "At current period, need to debug. Will revert in upstream version.",
       "parentUuid": "776fcc34_d72bdc8a",
+      "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71af9411_82290885",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T08:00:45Z",
+      "side": 1,
+      "message": "If you need this kind of hack code, you should separate them to another \"TEST-ONLY\" or \"DO-NOT-SUBMIT\" CL.",
+      "parentUuid": "059dbf58_4fc46e00",
       "revId": "163a8bc2c76cc75dc1c3bf2acc002d51d2ba95a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2a5bbf4f_bd078347",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-22T02:53:58Z",
+      "side": 1,
+      "message": "Marking resolved, as we seem to agree ;)",
+      "parentUuid": "423cc555_ee28ef72",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1aa3da3_4fe07cdd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -101,6 +119,23 @@
       "writtenOn": "2020-12-22T02:03:59Z",
       "side": 1,
       "message": "(deferring to abhishek, don\u0027t have much knowledge in this area).",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1fbfa2_5cfeb98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-22T02:53:58Z",
+      "side": 1,
+      "message": "Thanks for the look!",
       "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

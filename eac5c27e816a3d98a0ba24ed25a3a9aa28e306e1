@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea838625_e06479a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-22T00:55:00Z",
+      "side": 1,
+      "message": "These devices did fail network_WlanRegulatory too, but that doesn\u0027t necessarily mean they will have the problem specified at ${BUG}. If the EEPROMs all had valid country codes, then we might still have reasonable behavior and yet still fail network_WlanRegulatory.\n\nOr put another way: we had b/162803532, but I didn\u0027t realize that was a legitimate bug.",
+      "parentUuid": "5e402d74_aa9048a2",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacf816c_cdef25b7",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-21T23:36:06Z",
       "side": 1,
       "message": "Ya, the cr 699801 does not seems to something that can be upstreamed.",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423cc555_ee28ef72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-22T00:55:00Z",
+      "side": 1,
+      "message": "It\u0027s possible it could be, but it\u0027s not a guarantee. I think given we don\u0027t have any long-term plans for this driver, it\u0027s not worth a lot of work.",
+      "parentUuid": "eacf816c_cdef25b7",
       "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2020-12-21T23:36:06Z",
       "side": 1,
       "message": "I see that we want to remove this Oak devices because the Wifi EEPROMs not necessarily have the country code ..... but this will effect other devices which are on 4.19 and intend to use country code specified in EEPROM, isn\u0027t it ?",
+      "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c49d48_dc2e9a43",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4412,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-22T00:55:00Z",
+      "side": 1,
+      "message": "The veyron family has a few Marvell users. I expect they\u0027re actually in the same boat; I personally have never seen an mwifiex user that didn\u0027t have a US country code; that could partly be because I haven\u0027t looked so hard, but now I\u0027m suspecting that there aren\u0027t any at all. (Also, those veyron systems were also built before Linux started utilizing the EEPROM code. So the commit message\u0027s reasoning still applies.)\n\nMarking resolved, because I think this is fine and intentional. Feel free to reopen if you have some different thoughts.",
+      "parentUuid": "22175d85_ff626f41",
       "revId": "eac5c27e816a3d98a0ba24ed25a3a9aa28e306e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "Do we really need this one?",
       "revId": "74221b4ef87385d5c3d6cc3cf540a2f7fbc62a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f435a3e_36905198",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 41
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-22T16:19:28Z",
+      "side": 1,
+      "message": "In case of engines debug the log became overwritten. We talk about per frames messages. At least in the beginning this, will be very helpful for diagnostic. Is it a issue?",
+      "parentUuid": "09d4c150_d729c62f",
+      "revId": "74221b4ef87385d5c3d6cc3cf540a2f7fbc62a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

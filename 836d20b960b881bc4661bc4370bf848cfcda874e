@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992e7bb7_5c20272b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-12-22T00:20:44Z",
+      "side": 1,
+      "message": "Verified on Ezkinil that this adds the central-peripheral role. Added in btrtl because RTL8822CE has lots of vid:pid in btusb and this is simply the more reliable method of marking this quirk.",
+      "revId": "836d20b960b881bc4661bc4370bf848cfcda874e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

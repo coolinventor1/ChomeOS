@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1820f122_a715e783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-23T02:59:22Z",
+      "side": 1,
+      "message": "Hmm, Laurent\u0027s reply suggests that this isn\u0027t necessary in the end. Have you seen any issues happen without this change?",
+      "revId": "6aa1cf87074862f2b12c01b9a96639af47aed466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

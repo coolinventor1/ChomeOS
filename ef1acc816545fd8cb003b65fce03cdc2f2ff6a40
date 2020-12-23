@@ -16,6 +16,24 @@
       "message": "Is it for some change that is still incoming? I don\u0027t see the later changes making any use of the pdev pointer.\n\nAlso, is pdev the best object to pass? Should we have some private struct instead or maybe pass struct device, which is usually used for DMA buffer management?",
       "revId": "ef1acc816545fd8cb003b65fce03cdc2f2ff6a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd60884d_27fa42e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-23T18:58:48Z",
+      "side": 1,
+      "message": "The idea was to remove all custom labels in DTS used for matching and migrate to the natural pdev name. However it doesn\u0027t make sense to spend extra time with this \"drivers\", so I will remove this change.",
+      "parentUuid": "e02584fa_7c7f7e3f",
+      "revId": "ef1acc816545fd8cb003b65fce03cdc2f2ff6a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

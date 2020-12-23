@@ -22,6 +22,30 @@
       },
       "revId": "a131205c21837876c629ba2feb1e8026f45fb6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce02a0_6f943611",
+        "filename": "drivers/media/platform/msm/camera/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-12-23T18:50:44Z",
+      "side": 0,
+      "message": "Agreed, but if I move it in other CL, the build will fail, because of warning for unused functions.",
+      "parentUuid": "cc3babe4_2b9a9929",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 774,
+        "endChar": 0
+      },
+      "revId": "a131205c21837876c629ba2feb1e8026f45fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

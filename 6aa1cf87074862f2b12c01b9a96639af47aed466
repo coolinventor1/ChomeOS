@@ -16,6 +16,24 @@
       "message": "Hmm, Laurent\u0027s reply suggests that this isn\u0027t necessary in the end. Have you seen any issues happen without this change?",
       "revId": "6aa1cf87074862f2b12c01b9a96639af47aed466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6219d451_d483a741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2020-12-23T08:28:27Z",
+      "side": 1,
+      "message": "As Laurent says, the race can only happen between the GPIO unit and the urb. So it will be easier to fix it by splitting the event handler int two parts and allow to call it directly without WQ. I have already sent a patch upstream for review.\n\nhttps://patchwork.linuxtv.org/project/linux-media/patch/20201222230446.1027916-5-ribalda@chromium.org/\n\nWe can abandon this patch.\n\nThanks!",
+      "parentUuid": "1820f122_a715e783",
+      "revId": "6aa1cf87074862f2b12c01b9a96639af47aed466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae5c168_8cfe691b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 287
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-23T12:29:01Z",
+      "side": 1,
+      "message": "Drop DVFSRC series patches:\n  CL:2411916 DO-NOT-SUBMIT: Snapshot of DVFSRC patches\n  CL:2339022 WIP: arm64: dts: mt8192: add dvfsrc related nodes\n  CL:2339027 WIP: arm64: dts: mt8192: add dvfsrc related nodes\n  CL:2339029 WIP: arm64: dts: mt8192: add dvfsrc regulator nodes\n  CL:2387916 HACK: arm64: dts: mt8192: asurada: default disable dvfsrc\n  CL:2423693 CHROMIUM: config: enable Mediatek MT8192 dvfsrc TEST\u003dbuild pass and boot to shell\n\nThis feature is currently disabled. I will create a DVFSRC ToT based on FROMLIST v6.",
+      "revId": "7eb52971a008b89d562a1f65da4ca965efd074c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

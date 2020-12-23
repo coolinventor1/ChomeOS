@@ -1111,6 +1111,7 @@ static int ath10k_debug_htt_stats_req(struct ath10k *ar)
 		return 0;
 
 	cookie = get_jiffies_64();
+	ar->debug.htt_req_cookie = cookie;
 
 	ret = ath10k_htt_h2t_stats_req(&ar->htt, ar->debug.htt_stats_mask,
 				       cookie);
@@ -1163,7 +1164,7 @@ static ssize_t ath10k_write_htt_stats_mask(struct file *file,
 		return ret;
 
 	/* max 17 bit masks (for now) */
-	if (mask > 0x1ffff)
+	if (mask > HTT_STATS_BIT_MASK)
 		return -E2BIG;
 
 	mutex_lock(&ar->conf_mutex);
@@ -1261,7 +1262,7 @@ static ssize_t ath10k_write_reset_htt_stats(struct file *file,
 	if (ret)
 		return ret;
 
-	if (reset == 0 || reset > 0x1ffff)
+	if (reset == 0 || reset > 0x7ffff)
 		return -EINVAL;
 
 	mutex_lock(&ar->conf_mutex);
@@ -3759,6 +3760,8 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	debugfs_create_file("rts_threshold", 0600,
 			    ar->debug.debugfs_phy, ar, &fops_rts_threshold);
+
+	ath10k_htt_debug_stats_init(ar);
 	return 0;
 }
 

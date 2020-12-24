@@ -1099,20 +1099,70 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 	return (blocks_num + 1);
 }
 
-static void anx7625_power_on(struct anx7625_data *ctx)
+static void anx7625_regulator_poweron(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
 	int ret;
 
-	if (!ctx->pdata.low_power_mode) {
-		DRM_DEV_DEBUG_DRIVER(dev, "not low power mode!\n");
+	ret = regulator_enable(ctx->pdata.vdd10);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to enable regulator vdd10: %d\n", ret);
 		return;
 	}
+	usleep_range(1000, 2000);
 
-	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->pdata.supplies),
-				    ctx->pdata.supplies);
-	if (ret < 0) {
-		DRM_DEV_DEBUG_DRIVER(dev, "cannot enable regulators %d\n", ret);
+	ret = regulator_enable(ctx->pdata.vdd18);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to enable regulator vdd18: %d\n", ret);
+		return;
+	}
+	usleep_range(1000, 2000);
+
+	ret = regulator_enable(ctx->pdata.vdd33);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to enable regulator vdd33: %d\n", ret);
+		return;
+	}
+	usleep_range(4000, 6000);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "regulator power on!\n");
+}
+
+static void anx7625_regulator_poweroff(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+	int ret;
+
+	ret = regulator_disable(ctx->pdata.vdd33);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to disable regulator vdd10: %d\n", ret);
+		return;
+	}
+	usleep_range(2000, 5000);
+
+	ret = regulator_disable(ctx->pdata.vdd18);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to disable regulator vdd18: %d\n", ret);
+		return;
+	}
+	usleep_range(1000, 2000);
+
+	ret = regulator_disable(ctx->pdata.vdd10);
+	if (ret){
+		DRM_DEV_ERROR(dev, "fail to disable regulator vdd10: %d\n", ret);
+		return;
+	}
+	usleep_range(1000, 2000);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "regulator power off!\n");
+}
+
+static void anx7625_power_on(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+
+	if (!ctx->pdata.low_power_mode) {
+		DRM_DEV_DEBUG_DRIVER(dev, "not low power mode!\n");
 		return;
 	}
 
@@ -1129,7 +1179,6 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 static void anx7625_power_standby(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
-	int ret;
 
 	if (!ctx->pdata.low_power_mode) {
 		DRM_DEV_DEBUG_DRIVER(dev, "not low power mode!\n");
@@ -1140,11 +1189,6 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 	usleep_range(1000, 1100);
 	gpiod_set_value(ctx->pdata.gpio_p_on, 0);
 	usleep_range(1000, 1100);
-
-	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->pdata.supplies),
-				     ctx->pdata.supplies);
-	if (ret < 0)
-		DRM_DEV_DEBUG_DRIVER(dev, "cannot disable regulators %d\n", ret);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "power down\n");
 }
@@ -1517,8 +1561,10 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 		data->has_dp = false;
 
 	// dp on, power on first
-	if (!atomic_read(&ctx->power_status) && data->has_dp)
+	if (!atomic_read(&ctx->power_status) && data->has_dp){
+		anx7625_regulator_poweron(ctx);
 		anx7625_chip_control(ctx, data->has_dp);
+	}
 
 	anx7625_usb_two_ports_update(ctx);
 
@@ -1526,8 +1572,10 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 		drm_helper_hpd_irq_event(ctx->bridge.dev);
 
 	// dp off, power off last
-	if (atomic_read(&ctx->power_status) && !data->has_dp)
+	if (atomic_read(&ctx->power_status) && !data->has_dp){
 		anx7625_chip_control(ctx, data->has_dp);
+		anx7625_regulator_poweroff(ctx);
+	}
 
 	return 0;
 }
@@ -1971,6 +2019,8 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm enable\n");
 
+	anx7625_regulator_poweron(ctx);
+
 	anx7625_low_power_mode_check(ctx, 1);
 
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
@@ -1992,6 +2042,8 @@ static void anx7625_bridge_disable(struct drm_bridge *bridge)
 	anx7625_dp_stop(ctx);
 
 	anx7625_low_power_mode_check(ctx, 0);
+
+	anx7625_regulator_poweroff(ctx);
 }
 
 static enum drm_connector_status
@@ -2127,15 +2179,25 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->client = client;
 	i2c_set_clientdata(client, platform);
 
-	pdata->supplies[0].supply = "vdd10";
-	pdata->supplies[1].supply = "vdd18";
-	pdata->supplies[2].supply = "vdd33";
-	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(pdata->supplies),
-				      pdata->supplies);
-	if (ret) {
-		DRM_DEV_ERROR(dev, "fail to get power supplies: %d\n", ret);
-		return ret;
+	pdata->vdd10 = devm_regulator_get(dev, "vdd10");
+	if (IS_ERR(pdata->vdd10)) {
+		if (PTR_ERR(pdata->vdd10) != -EPROBE_DEFER)
+			DRM_DEV_ERROR(dev, "fail to get vdd10 regulator\n");
+		return PTR_ERR(pdata->vdd10);
 	}
+	pdata->vdd18 = devm_regulator_get(dev, "vdd18");
+	if (IS_ERR(pdata->vdd18)) {
+		if (PTR_ERR(pdata->vdd18) != -EPROBE_DEFER)
+			DRM_DEV_ERROR(dev, "fail to get vdd18 regulator\n");
+		return PTR_ERR(pdata->vdd18);
+	}
+	pdata->vdd33 = devm_regulator_get(dev, "vdd33");
+	if (IS_ERR(pdata->vdd33)) {
+		if (PTR_ERR(pdata->vdd33) != -EPROBE_DEFER)
+			DRM_DEV_ERROR(dev, "fail to get vdd33 regulator\n");
+		return PTR_ERR(pdata->vdd33);
+	}
+
 	anx7625_init_gpio(platform);
 
 	atomic_set(&platform->power_status, 0);

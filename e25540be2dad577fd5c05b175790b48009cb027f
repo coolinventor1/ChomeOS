@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a033c7e_97de77d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 288
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-24T08:08:15Z",
+      "side": 1,
+      "message": "Update USB to FROMLIST v3.\nPick:\n  CL:2602210 FROMLIST: usb: xhci-mtk: improve bandwidth scheduling with multi-TT\n  CL:2602211 FROMLIST: usb: xhci-mtk: add mt8192 wakeup\n  CL:2602212 FROMLIST: usb: xhci-mtk: fix random remote wakeup\n  CL:2602213 FROMLIST: usb: xhci-mtk: add support runtime pm\n\nDorp:\n  FROMLIST: usb: xhci-mtk: improve bandwidth scheduling with multi-TT\n  FROMLIST: usb: xhci-mtk: add mt8192 wakeup\n  FROMLIST: usb: xhci-mtk: add support runtime pm\n  FIXUP: usb: xhci-mtk: add support runtime pm\n  FIXUP: usb: xhci-mtk: add support runtime pm\n  WIP: mtu3: fix usb radom wakeup issue",
+      "revId": "e25540be2dad577fd5c05b175790b48009cb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

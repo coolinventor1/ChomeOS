@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c1fa5b_67d49a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-24T05:47:55Z",
+      "side": 1,
+      "message": "Update Patchset 5 to avoid -Werror build fail: \nmdw_dbg.c:307:20: error: variable length arrays are a C99 feature [-Werror,-Wvla-extension]\n        unsigned int args[max_arg];\n                          ^~~~~~~",
+      "revId": "705692dd404acd80b6a488f3c1b8dabe1e645124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

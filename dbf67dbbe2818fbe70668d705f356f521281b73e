@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d52898_fa8184a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-24T02:05:57Z",
+      "side": 1,
+      "message": "\u003e Fix lock usages in psys:\n\u003e 1. use list_for_each_entry_safe iterate ppg list\n\u003e 2. use lock to protect kppg list in deinit\n\u003e 3. unlock the fh mutex before free kcmd\n\nTianShu, may I please ask why?",
+      "revId": "dbf67dbbe2818fbe70668d705f356f521281b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90de2b2e_c37f60bc",
+        "filename": "drivers/media/pci/intel/ipu-isys-csi2-be-soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-24T02:01:26Z",
+      "side": 1,
+      "message": "Ditto. Where -\u003eav.compression_ctrl is being freed?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 41
+      },
+      "revId": "cf428bc915f41a240553d436a48f70abad4806f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23a31f4_56779c13",
+        "filename": "drivers/media/pci/intel/ipu-isys-csi2-be.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-24T02:01:26Z",
+      "side": 1,
+      "message": "A question - where -\u003eav.compression_ctrl is being freed?",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 38
+      },
+      "revId": "cf428bc915f41a240553d436a48f70abad4806f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

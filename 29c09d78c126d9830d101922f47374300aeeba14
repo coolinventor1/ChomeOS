@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2dc7a0_d723b837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-24T05:45:12Z",
+      "side": 1,
+      "message": "Pick:\nCL:2591862(WIP: apusys/mediatek: Porting midware/memory)",
+      "revId": "29c09d78c126d9830d101922f47374300aeeba14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

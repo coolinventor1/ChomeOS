@@ -16,6 +16,23 @@
       "message": "Can we merge this CL since the related CL of EC(https://crrev.com/c/2578620) had been merged.",
       "revId": "e11337c57cad85d4b2352b635837d3029bd76956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca89368c_9cad87d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-24T22:57:01Z",
+      "side": 1,
+      "message": "Sent to list here: https://patchwork.kernel.org/project/linux-input/patch/20201224114502.1.I41b9795e4b5bda7209eb9099aebdc6a29677391e@changeid/ .\n\nGive it a few more day please, I\u0027ll cherry-pick as FROMLIST next week.",
+      "revId": "e11337c57cad85d4b2352b635837d3029bd76956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5033d59_57ef7ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449895
+      },
+      "writtenOn": "2020-12-24T13:41:29Z",
+      "side": 1,
+      "message": "Can we merge this CL since the related CL of EC(https://crrev.com/c/2578620) had been merged.",
+      "revId": "e11337c57cad85d4b2352b635837d3029bd76956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

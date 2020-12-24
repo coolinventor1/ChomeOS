@@ -16,6 +16,24 @@
       "message": "\u003e Fix lock usages in psys:\n\u003e 1. use list_for_each_entry_safe iterate ppg list\n\u003e 2. use lock to protect kppg list in deinit\n\u003e 3. unlock the fh mutex before free kcmd\n\nTianShu, may I please ask why?",
       "revId": "dbf67dbbe2818fbe70668d705f356f521281b73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189622e6_a01fb3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-12-24T02:36:07Z",
+      "side": 1,
+      "message": "We found a issue during some auto-tests, the PSYS release and PG STOP run simultaneously at 1 point, it will cause some kppg was removed from the list and destroyed during the kppg access in PPG command processing thread, it will cause system crash.",
+      "parentUuid": "62d52898_fa8184a4",
+      "revId": "dbf67dbbe2818fbe70668d705f356f521281b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

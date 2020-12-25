@@ -39,6 +39,30 @@
       },
       "revId": "c09bc77a8dfe232f6918dd9cb99cc7289b036794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee235998_ffeba7c3",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-25T07:41:58Z",
+      "side": 1,
+      "message": "Hi Xin Ji, I tried extend delay to 20ms but still fails.",
+      "parentUuid": "78f34df1_9c1443d6",
+      "range": {
+        "startLine": 1113,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 28
+      },
+      "revId": "c09bc77a8dfe232f6918dd9cb99cc7289b036794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9827b6_9ddf8886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 290
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-25T09:38:50Z",
+      "side": 1,
+      "message": "Update cmdq series.\n\nPick:\n  CL:2601979 FROMLIST: mailbox: cmdq: add mt8192 support\n  CL:2601980 FROMLIST: dt-binding: gce: add gce header file for mt8192\n  CL:2601978 FROMLIST: soc: mediatek: cmdq: add address shift in jump\n  CL:2601977 UPSTREAM: mailbox: cmdq: support mt6779 gce platform definition\n  CL:2601976 UPSTREAM: dt-binding: gce: add gce header file for mt6779\n\nDrop:\n  \"WIP: dt-binding: gce: add gce header file for mt8192\"\n  \"WIP: soc: mediatek: cmdq: add address shift in jump\"\n  \"WIP: mailbox: cmdq: add mt8192 support\"\n  \"WIP: mailbox: mediatek: add controy_by_sw private data\"",
+      "revId": "efd5672983c01e8f70e898f25dfad7c56e2c3234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

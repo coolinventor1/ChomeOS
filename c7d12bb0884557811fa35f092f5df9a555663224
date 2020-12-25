@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb0b5d8_2ec207e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 289
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-25T08:43:11Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2550876 WIP: i2c: mediatek: Fix apdma and i2c hand-shake timeout\n  CL:2282487 WIP: arm64: dts: mt8192: Add cpu-idle-states\n\nPick:\n  CL:2596671 FROMLIST: i2c: mediatek: Fix apdma and i2c hand-shake timeout\n  CL:2602301 FROMLIST: arm64: dts: mt8192: Add cpu-idle-state",
+      "revId": "c7d12bb0884557811fa35f092f5df9a555663224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

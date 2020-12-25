@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a3d118f_cee27495",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-ppg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-25T02:56:54Z",
+      "side": 1,
+      "message": "Hi, a separate patch would be OK. Thank you.",
+      "parentUuid": "1e879939_44f5b075",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 4
+      },
+      "revId": "dbf67dbbe2818fbe70668d705f356f521281b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9906e0a_c80eaa5e",
         "filename": "drivers/media/pci/intel/ipu6/ipu6-ppg.c",
         "patchSetId": 1

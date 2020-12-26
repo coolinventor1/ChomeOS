@@ -685,6 +685,32 @@ static u64 rtw_update_rate_mask(struct rtw_dev *rtwdev,
 	return ra_mask;
 }
 
+static u8 rtw_get_rty_rate_lmt(struct rtw_dev *rtwdev, enum nl80211_band band,
+			       u32 supp_rate)
+{
+	struct ieee80211_supported_band *sband;
+	int i;
+	u8 rty_rate_lmt;
+
+	/* Since hardware only supports retry rate limit instead of rate mask,
+	 * we exclude the rates lower than first unsupported rate.
+	 */
+	sband = rtwdev->hw->wiphy->bands[band];
+	for (i = sband->n_bitrates - 1; i >= 0; i--)
+		if ((supp_rate & BIT(i)) == 0)
+			break;
+
+	if (i < sband->n_bitrates - 1) {
+		rty_rate_lmt = sband->bitrates[i + 1].hw_value;
+	} else {
+		rtw_dbg(rtwdev, RTW_DBG_TX, "retry rate limit not found, disabled");
+		rty_rate_lmt = DESC_RATE1M;
+	}
+
+	rtw_dbg(rtwdev, RTW_DBG_TX, "rty_rate_lmt: %d", rty_rate_lmt);
+	return rty_rate_lmt;
+}
+
 void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si)
 {
 	struct ieee80211_sta *sta = si->sta;
@@ -700,6 +726,7 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si)
 	u64 ra_mask = 0;
 	bool is_vht_enable = false;
 	bool is_support_sgi = false;
+	u8 rty_rate_lmt = DESC_RATE1M;
 
 	if (sta->vht_cap.vht_supported) {
 		is_vht_enable = true;
@@ -722,6 +749,8 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si)
 
 	if (hal->current_band_type == RTW_BAND_5G) {
 		ra_mask |= (u64)sta->supp_rates[NL80211_BAND_5GHZ] << 4;
+		rty_rate_lmt = rtw_get_rty_rate_lmt(rtwdev, NL80211_BAND_5GHZ,
+						    sta->supp_rates[NL80211_BAND_5GHZ]);
 		if (sta->vht_cap.vht_supported) {
 			ra_mask &= RA_MASK_VHT_RATES | RA_MASK_OFDM_IN_VHT;
 			wireless_set = WIRELESS_OFDM | WIRELESS_VHT;
@@ -733,6 +762,8 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si)
 		}
 	} else if (hal->current_band_type == RTW_BAND_2G) {
 		ra_mask |= sta->supp_rates[NL80211_BAND_2GHZ];
+		rty_rate_lmt = rtw_get_rty_rate_lmt(rtwdev, NL80211_BAND_2GHZ,
+						    sta->supp_rates[NL80211_BAND_2GHZ]);
 		if (sta->vht_cap.vht_supported) {
 			ra_mask &= RA_MASK_VHT_RATES | RA_MASK_CCK_IN_VHT |
 				   RA_MASK_OFDM_IN_VHT;
@@ -793,6 +824,7 @@ void rtw_update_sta_info(struct rtw_dev *rtwdev, struct rtw_sta_info *si)
 	si->vht_enable = is_vht_enable;
 	si->ra_mask = ra_mask;
 	si->rate_id = rate_id;
+	si->rty_rate_lmt = rty_rate_lmt;
 
 	rtw_fw_send_ra_info(rtwdev, si);
 }

@@ -606,6 +606,7 @@ struct rtw_tx_pkt_info {
 	bool dis_qselseq;
 	bool en_hwseq;
 	u8 hw_ssn_sel;
+	u8 rty_rate_lmt;
 };
 
 struct rtw_rx_pkt_stat {
@@ -753,6 +754,7 @@ struct rtw_sta_info {
 	bool updated;
 	u8 init_ra_lv;
 	u64 ra_mask;
+	u8 rty_rate_lmt;
 
 	DECLARE_BITMAP(tid_ba, IEEE80211_NUM_TIDS);
 

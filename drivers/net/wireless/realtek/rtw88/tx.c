@@ -61,6 +61,7 @@ void rtw_tx_fill_tx_desc(struct rtw_tx_pkt_info *pkt_info, struct sk_buff *skb)
 	SET_TX_DESC_DISQSELSEQ(txdesc, pkt_info->dis_qselseq);
 	SET_TX_DESC_EN_HWSEQ(txdesc, pkt_info->en_hwseq);
 	SET_TX_DESC_HW_SSN_SEL(txdesc, pkt_info->hw_ssn_sel);
+	SET_TX_DESC_DATA_RTY_LOWEST_RATE(txdesc, pkt_info->rty_rate_lmt);
 }
 EXPORT_SYMBOL(rtw_tx_fill_tx_desc);
 
@@ -283,6 +284,7 @@ static void rtw_tx_data_pkt_info_update(struct rtw_dev *rtwdev,
 	u8 bw = RTW_CHANNEL_WIDTH_20;
 	bool stbc = false;
 	bool ldpc = false;
+	u8 rty_rate_lmt = DESC_RATE1M;
 
 	seq = (le16_to_cpu(hdr->seq_ctrl) & IEEE80211_SCTL_SEQ) >> 4;
 
@@ -314,6 +316,7 @@ static void rtw_tx_data_pkt_info_update(struct rtw_dev *rtwdev,
 	rate_id = si->rate_id;
 	stbc = si->stbc_en;
 	ldpc = si->ldpc_en;
+	rty_rate_lmt = si->rty_rate_lmt;
 
 out:
 	pkt_info->seq = seq;
@@ -325,6 +328,7 @@ out:
 	pkt_info->bw = bw;
 	pkt_info->stbc = stbc;
 	pkt_info->ldpc = ldpc;
+	pkt_info->rty_rate_lmt = rty_rate_lmt;
 
 	fix_rate = dm_info->fix_rate;
 	if (fix_rate < DESC_RATE_MAX) {

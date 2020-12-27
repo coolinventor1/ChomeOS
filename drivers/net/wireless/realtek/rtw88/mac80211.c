@@ -357,11 +357,13 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
 			rtw_coex_media_status_notify(rtwdev, conf->assoc);
 			if (rtw_bf_support)
 				rtw_bf_assoc(rtwdev, vif, conf);
+			rtwvif->basic_rates = vif->bss_conf.basic_rates;
 		} else {
 			rtw_leave_lps(rtwdev);
 			net_type = RTW_NET_NO_LINK;
 			rtwvif->aid = 0;
 			rtw_bf_disassoc(rtwdev, vif, conf);
+			rtwvif->basic_rates = 0;
 		}
 
 		rtwvif->net_type = net_type;
@@ -387,6 +389,12 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
 
 	if (changed & BSS_CHANGED_ERP_SLOT)
 		rtw_conf_tx(rtwdev, rtwvif);
+
+	if (changed & BSS_CHANGED_BASIC_RATES) {
+		rtwvif->basic_rates = vif->bss_conf.basic_rates;
+		rtw_dbg(rtwdev, RTW_DBG_TX, "basic rates=0x%x\n",
+			rtwvif->basic_rates);
+	}
 
 	rtw_vif_port_config(rtwdev, rtwvif, config);
 

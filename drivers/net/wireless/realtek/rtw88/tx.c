@@ -232,8 +232,32 @@ static void rtw_tx_mgmt_pkt_info_update(struct rtw_dev *rtwdev,
 					struct ieee80211_sta *sta,
 					struct sk_buff *skb)
 {
+	struct ieee80211_tx_info *tx_info = IEEE80211_SKB_CB(skb);
+	struct ieee80211_vif *vif = tx_info->control.vif;
+	struct rtw_vif *rtwvif = NULL;
+
+	if (vif)
+		rtwvif = (struct rtw_vif *)vif->drv_priv;
+
+	if (rtwdev->hal.current_band_type == RTW_BAND_2G) {
+		pkt_info->rate_id = RTW_RATEID_B_20M;
+		if (rtwvif && rtwvif->basic_rates)
+			pkt_info->rate =
+				rtw_get_lowest_basic_rate(rtwvif->basic_rates);
+		else
+			pkt_info->rate = DESC_RATE1M;
+	} else {
+		pkt_info->rate_id = RTW_RATEID_G;
+		if (rtwvif && rtwvif->basic_rates) {
+			/* no CCK rate in 5G */
+			pkt_info->rate =
+				rtw_get_lowest_basic_rate(rtwvif->basic_rates << 4);
+		} else {
+			pkt_info->rate = DESC_RATE6M;
+		}
+	}
+
 	pkt_info->use_rate = true;
-	pkt_info->rate_id = 6;
 	pkt_info->dis_rate_fallback = true;
 	pkt_info->dis_qselseq = true;
 	pkt_info->en_hwseq = true;

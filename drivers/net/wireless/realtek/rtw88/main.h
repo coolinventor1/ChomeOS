@@ -797,6 +797,7 @@ struct rtw_vif {
 	u8 bssid[ETH_ALEN];
 	u8 port;
 	u8 bcn_ctrl;
+	u32 basic_rates;
 	struct list_head rsvd_page_list;
 	struct ieee80211_tx_queue_params tx_params[IEEE80211_NUM_ACS];
 	const struct rtw_vif_port *conf;
@@ -1872,6 +1873,11 @@ static inline bool rtw_chip_wcpu_11ac(struct rtw_dev *rtwdev)
 static inline bool rtw_chip_has_rx_ldpc(struct rtw_dev *rtwdev)
 {
 	return rtwdev->chip->rx_ldpc;
+}
+
+static inline u8 rtw_get_lowest_basic_rate(u32 basic_rates)
+{
+	return ffs(basic_rates) - 1 + DESC_RATE1M;
 }
 
 void rtw_get_channel_params(struct cfg80211_chan_def *chandef,

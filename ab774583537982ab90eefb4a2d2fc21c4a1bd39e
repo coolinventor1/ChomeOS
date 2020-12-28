@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cd969c_33163a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-12-28T13:55:33Z",
+      "side": 1,
+      "message": "Hi allen, could you cherry-pick this cl to R88 and factory branch?",
+      "revId": "ab774583537982ab90eefb4a2d2fc21c4a1bd39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

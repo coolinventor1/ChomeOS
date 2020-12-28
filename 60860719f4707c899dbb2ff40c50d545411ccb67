@@ -22,6 +22,23 @@
       },
       "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "890bab98_3f758b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-28T22:43:06Z",
+      "side": 1,
+      "message": "This looks all wrong. I can not imagine that a presumably simple addition of a new driver would result in such a substantive configuration change.\n",
+      "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

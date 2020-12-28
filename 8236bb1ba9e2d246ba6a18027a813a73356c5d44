@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b103c2f_45fb61d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2020-12-28T13:10:47Z",
+      "side": 1,
+      "message": "Pick\nCL:2604755 (WIP: dt-bindings: apusys: Add support for apusys top power domain)\nCL:2604756 (WIP: arm64: dts: mt8192: Add apusys power domain dts)\nCL:2604757 (WIP: apusys: power: add apusys power domains)\nCL:2604758 (WIP: apusys: update apu_rproc to use pm runtime)\nCL:2604759 (WIP: apusys: disable power all on)",
+      "revId": "8236bb1ba9e2d246ba6a18027a813a73356c5d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

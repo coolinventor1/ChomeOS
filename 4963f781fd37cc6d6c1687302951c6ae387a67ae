@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d54e881_45558b84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-12-28T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d66b4e_4275c664",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "4963f781fd37cc6d6c1687302951c6ae387a67ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529683d2_746a8cb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-12-28T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cb6745_d9365f0b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "4963f781fd37cc6d6c1687302951c6ae387a67ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2e9030_af363aa0",
@@ -83,6 +131,54 @@
       "writtenOn": "2020-12-21T04:25:19Z",
       "side": 1,
       "message": "Add period (.)",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "4963f781fd37cc6d6c1687302951c6ae387a67ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81dbd55_0b986d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-12-28T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2e9030_af363aa0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "4963f781fd37cc6d6c1687302951c6ae387a67ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d565380e_cc3805ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-12-28T06:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb650aa_3bf661e8",
       "range": {
         "startLine": 9,
         "startChar": 43,

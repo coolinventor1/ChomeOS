@@ -33,6 +33,23 @@
       "message": "I\u0027ll reply upstream",
       "revId": "123de799cf9de9e086076cc187a05036903d21c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8235c71_2787c450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-12-28T18:06:33Z",
+      "side": 1,
+      "message": "Done. https://lkml.org/lkml/2020/12/28/2340\n\nLet\u0027s drop this",
+      "revId": "123de799cf9de9e086076cc187a05036903d21c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

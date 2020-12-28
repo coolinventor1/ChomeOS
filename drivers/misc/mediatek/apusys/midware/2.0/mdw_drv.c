@@ -275,15 +275,11 @@ static int mdw_open(struct inode *inode, struct file *filp)
 	struct mdw_usr *u;
 
 	u = mdw_usr_create();
-	if (!u) {
-		mdw_drv_debug("+Fail");
+	if (!u)
 		return -ENOMEM;
-	}
-
 
 	filp->private_data = u;
 
-	mdw_drv_debug("+");
 	return 0;
 }
 

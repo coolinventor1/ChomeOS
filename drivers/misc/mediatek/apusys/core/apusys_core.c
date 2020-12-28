@@ -79,7 +79,7 @@ static void __exit apusys_exit(void)
 	destroy_dbg_root();
 }
 
-module_init(apusys_init);
+late_initcall(apusys_init);
 module_exit(apusys_exit);
 MODULE_DESCRIPTION("MTK APUSys Driver");
 MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);

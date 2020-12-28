@@ -47,7 +47,7 @@ static int __init apusys_init(void)
 	for (i = 0; i < func_num; i++) {
 		if (apusys_init_func[i] == NULL)
 			break;
-
+		pr_info("%s idx(%d/%d)\n", __func__, i, func_num);
 		ret = apusys_init_func[i](&g_core_info);
 		if (ret) {
 			pr_info("init function(%d) fail(%d)", i, ret);
@@ -79,7 +79,7 @@ static void __exit apusys_exit(void)
 	destroy_dbg_root();
 }
 
-module_init(apusys_init);
+late_initcall(apusys_init);
 module_exit(apusys_exit);
 MODULE_DESCRIPTION("MTK APUSys Driver");
 MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);

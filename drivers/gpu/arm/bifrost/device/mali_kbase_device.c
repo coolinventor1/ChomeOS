@@ -199,7 +199,7 @@ int kbase_device_misc_init(struct kbase_device * const kbdev)
 		}
 	}
 	err = dma_set_max_seg_size(kbdev->dev,
-			DMA_BIT_MASK(kbdev->gpu_props.mmu.pa_bits));
+			0xFFFFFFFF);
 	if (err)
 		goto dma_set_mask_failed;
 

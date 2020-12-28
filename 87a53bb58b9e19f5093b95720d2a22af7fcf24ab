@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c8d54d_b0053e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-28T23:20:23Z",
+      "side": 1,
+      "message": "Another bad hair day problem.\nerror: RPC failed; HTTP 429 curl 22 The requested URL returned error: 429\n",
+      "revId": "87a53bb58b9e19f5093b95720d2a22af7fcf24ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

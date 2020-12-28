@@ -16,6 +16,7 @@
 #include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/interconnect/mtk,mt6873-emi.h>
 #include <dt-bindings/thermal/thermal.h>
+#include <dt-bindings/apusys/mt8192-apusys-power.h>
 
 / {
 	compatible = "mediatek,mt8192";
@@ -2132,7 +2133,7 @@
 			compatible = "mediatek,mt8192-iommu-apu";
 			reg = <0 0x19010000 0 0x1000>;
 			interrupts = <GIC_SPI 394 IRQ_TYPE_LEVEL_HIGH 0>;
-			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
+			power-domains = <&apuspm MT8192_POWER_DOMAIN_APUSYS_TOP>;
 			#iommu-cells = <1>;
 		};
 
@@ -2166,6 +2167,7 @@
 				    "apu_ao_ctl",
 				    "md32_tcm";
 
+			mediatek,apusys_power = <&apusys_power>;
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 
 			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -2224,13 +2226,32 @@
 		apu_top: apu_top@0x190f0000 {
 			compatible = "mediatek,apu_top";
 			reg = <0 0x190f0000 0 0x1000>;
-			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
 			clocks = <&topckgen CLK_TOP_DSP_SEL>,	    /* CONN */
 				<&topckgen CLK_TOP_IPU_IF_SEL>,	        /* VCORE */
-				<&infracfg CLK_INFRA_DEBUGSYS>;            /* INFRA DEBUG */				
+				<&infracfg CLK_INFRA_DEBUGSYS>;            /* INFRA DEBUG */
 			clock-names = "clk_top_dsp_sel",
 				"clk_top_ipu_if_sel",
 				"clk_infra_debugsys";
+		};
+
+		apuspm: apusys-power-controller@0x190f0000 {
+			reg = <0 0x190f0000 0 0x1000>;
+			compatible = "mediatek,apusys-power-controller";
+			mediatek,scpsys = <&scpsys>;
+			mediatek,apu_conn = <&apu_conn>;
+			mediatek,apu_vcore = <&apu_vcore>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			#power-domain-cells = <1>;
+			apusys_top@MT8192_POWER_DOMAIN_APUSYS_TOP {
+				reg = <MT8192_POWER_DOMAIN_APUSYS_TOP>;
+				clocks = <&topckgen CLK_TOP_DSP_SEL>,	 /* CONN */
+						<&topckgen CLK_TOP_IPU_IF_SEL>,  /* VCORE */
+						<&infracfg CLK_INFRA_DEBUGSYS>;  /* INFRA DEBUG */
+				clock-names = "clk_top_dsp_sel",
+							"clk_top_ipu_if_sel",
+							"clk_infra_debugsys";
+			};
 		};
 
 		apusys_power: apusys_power@0x190f1000 {
@@ -2243,7 +2264,7 @@
 					"apusys_vcore";
 			nvmem-cells = <&efuse_segment &apu_pod19 &apu_pod26>;
 			nvmem-cell-names = "efuse_segment", "efuse_pod19", "efuse_pod26";
-			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
+			power-domains = <&apuspm MT8192_POWER_DOMAIN_APUSYS_TOP>;
 			clocks = <&topckgen CLK_TOP_DSP_SEL>,	    /* CONN */
 				<&topckgen CLK_TOP_DSP1_SEL>,	        /* VPU_CORE0 */
 				<&topckgen CLK_TOP_DSP1_NPUPLL_SEL>,	/* VPU_CORE0 */

@@ -284,6 +284,11 @@
 	vcore-supply = <&dvfsrc_vcore>;
 };
 
+&apuspm {
+	vvpu-supply = <&mt6359_vproc1_buck_reg>;
+	vsram_apu-supply = <&mt6359_vsram_md_ldo_reg>;
+};
+
 /* for EMMC */
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;

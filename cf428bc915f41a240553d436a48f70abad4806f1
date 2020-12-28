@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1ba5c01_89c6d149",
+        "filename": "drivers/media/pci/intel/ipu-isys-csi2-be-soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-28T03:32:34Z",
+      "side": 1,
+      "message": "Ah, OK, it\u0027s added to the hdl-\u003ectrls list. I see, thanks.",
+      "parentUuid": "83fe783b_6eacb870",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 41
+      },
+      "revId": "cf428bc915f41a240553d436a48f70abad4806f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e23a31f4_56779c13",
         "filename": "drivers/media/pci/intel/ipu-isys-csi2-be.c",
         "patchSetId": 1

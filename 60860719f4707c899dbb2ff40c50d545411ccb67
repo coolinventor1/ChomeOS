@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d113623_4f9ba4c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-12-28T22:14:53Z",
+      "side": 1,
+      "message": "Did you have the ARM toolchains installed when you generated this CL? Could you split it into two one for splitconfig, then one where you add the AMD driver",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

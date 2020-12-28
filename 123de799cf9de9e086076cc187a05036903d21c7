@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29602c9f_8246a5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-12-28T17:49:35Z",
+      "side": 1,
+      "message": "This patch is unnecessary mremap already checks that the VMA is anonymous. I don\u0027t think we should bring it in.",
+      "revId": "123de799cf9de9e086076cc187a05036903d21c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

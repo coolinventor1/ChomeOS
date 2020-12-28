@@ -7,12 +7,11 @@
 #include <linux/io.h>
 #include <linux/iopoll.h>
 #include <linux/mfd/syscon.h>
-#include <linux/of_clk.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
-#include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/soc/mediatek/infracfg.h>
 
 #include <dt-bindings/power/mt2701-power.h>
 #include <dt-bindings/power/mt2712-power.h>
@@ -20,16 +19,12 @@
 #include <dt-bindings/power/mt7622-power.h>
 #include <dt-bindings/power/mt7623a-power.h>
 #include <dt-bindings/power/mt8173-power.h>
-#include <dt-bindings/power/mt8183-power.h>
-#include <dt-bindings/power/mt8192-power.h>
 
 #define MTK_POLL_DELAY_US   10
 #define MTK_POLL_TIMEOUT    USEC_PER_SEC
 
 #define MTK_SCPD_ACTIVE_WAKEUP		BIT(0)
 #define MTK_SCPD_FWAIT_SRAM		BIT(1)
-#define MTK_SCPD_SRAM_ISO		BIT(2)
-#define MTK_SCPD_KEEP_DEFAULT_OFF	BIT(3)
 #define MTK_SCPD_CAPS(_scpd, _x)	((_scpd)->data->caps & (_x))
 
 #define SPM_VDE_PWR_CON			0x0210
@@ -61,8 +56,6 @@
 #define PWR_ON_BIT			BIT(2)
 #define PWR_ON_2ND_BIT			BIT(3)
 #define PWR_CLK_DIS_BIT			BIT(4)
-#define PWR_SRAM_CLKISO_BIT		BIT(5)
-#define PWR_SRAM_ISOINT_B_BIT		BIT(6)
 
 #define PWR_STATUS_CONN			BIT(1)
 #define PWR_STATUS_DISP			BIT(3)
@@ -85,130 +78,35 @@
 #define PWR_STATUS_HIF1			BIT(26)	/* MT7622 */
 #define PWR_STATUS_WB			BIT(27)	/* MT7622 */
 
-#define MT2701_TOP_AXI_PROT_EN_MM_M0		BIT(1)
-#define MT2701_TOP_AXI_PROT_EN_CONN_M		BIT(2)
-#define MT2701_TOP_AXI_PROT_EN_CONN_S		BIT(8)
+enum clk_id {
+	CLK_NONE,
+	CLK_MM,
+	CLK_MFG,
+	CLK_VENC,
+	CLK_VENC_LT,
+	CLK_ETHIF,
+	CLK_VDEC,
+	CLK_HIFSEL,
+	CLK_JPGDEC,
+	CLK_AUDIO,
+	CLK_MAX,
+};
 
-#define MT7622_TOP_AXI_PROT_EN_ETHSYS		(BIT(3) | BIT(17))
-#define MT7622_TOP_AXI_PROT_EN_HIF0		(BIT(24) | BIT(25))
-#define MT7622_TOP_AXI_PROT_EN_HIF1		(BIT(26) | BIT(27) | \
-						 BIT(28))
-#define MT7622_TOP_AXI_PROT_EN_WB		(BIT(2) | BIT(6) | \
-						 BIT(7) | BIT(8))
-
-#define MT8173_TOP_AXI_PROT_EN_MM_M0		BIT(1)
-#define MT8173_TOP_AXI_PROT_EN_MM_M1		BIT(2)
-#define MT8173_TOP_AXI_PROT_EN_MFG_S		BIT(14)
-#define MT8173_TOP_AXI_PROT_EN_MFG_M0		BIT(21)
-#define MT8173_TOP_AXI_PROT_EN_MFG_M1		BIT(22)
-#define MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT	BIT(23)
-
-#define MT8183_TOP_AXI_PROT_EN_DISP			(BIT(10) | BIT(11))
-#define MT8183_TOP_AXI_PROT_EN_CONN			(BIT(13) | BIT(14))
-#define MT8183_TOP_AXI_PROT_EN_MFG			(BIT(21) | BIT(22))
-#define MT8183_TOP_AXI_PROT_EN_CAM			BIT(28)
-#define MT8183_TOP_AXI_PROT_EN_VPU_TOP			BIT(27)
-#define MT8183_TOP_AXI_PROT_EN_1_DISP			(BIT(16) | BIT(17))
-#define MT8183_TOP_AXI_PROT_EN_1_MFG			GENMASK(21, 19)
-#define MT8183_TOP_AXI_PROT_EN_MM_ISP			(BIT(3) | BIT(8))
-#define MT8183_TOP_AXI_PROT_EN_MM_ISP_2ND		BIT(10)
-#define MT8183_TOP_AXI_PROT_EN_MM_CAM			(BIT(4) | BIT(5) | \
-							 BIT(9) | BIT(13))
-#define MT8183_TOP_AXI_PROT_EN_MM_VPU_TOP		(GENMASK(9, 6) | \
-							 BIT(12))
-#define MT8183_TOP_AXI_PROT_EN_MM_VPU_TOP_2ND		(BIT(10) | BIT(11))
-#define MT8183_TOP_AXI_PROT_EN_MM_CAM_2ND		BIT(11)
-#define MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE0_2ND	(BIT(0) | BIT(2) | \
-							 BIT(4))
-#define MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE1_2ND	(BIT(1) | BIT(3) | \
-							 BIT(5))
-#define MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE0		BIT(6)
-#define MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE1		BIT(7)
-#define MT8183_SMI_COMMON_SMI_CLAMP_DISP		GENMASK(7, 0)
-#define MT8183_SMI_COMMON_SMI_CLAMP_VENC		BIT(1)
-#define MT8183_SMI_COMMON_SMI_CLAMP_ISP			BIT(2)
-#define MT8183_SMI_COMMON_SMI_CLAMP_CAM			(BIT(3) | BIT(4))
-#define MT8183_SMI_COMMON_SMI_CLAMP_VPU_TOP		(BIT(5) | BIT(6))
-#define MT8183_SMI_COMMON_SMI_CLAMP_VDEC		BIT(7)
-
-#define MT8192_TOP_AXI_PROT_EN_DISP			(BIT(6) | BIT(23))
-#define MT8192_TOP_AXI_PROT_EN_CONN			(BIT(13) | BIT(18))
-#define MT8192_TOP_AXI_PROT_EN_CONN_2ND		BIT(14)
-#define MT8192_TOP_AXI_PROT_EN_MFG1			GENMASK(22, 21)
-#define MT8192_TOP_AXI_PROT_EN_1_CONN			BIT(10)
-#define MT8192_TOP_AXI_PROT_EN_1_MFG1			BIT(21)
-#define MT8192_TOP_AXI_PROT_EN_1_CAM			BIT(22)
-#define MT8192_TOP_AXI_PROT_EN_2_CAM			BIT(0)
-#define MT8192_TOP_AXI_PROT_EN_2_ADSP			BIT(3)
-#define MT8192_TOP_AXI_PROT_EN_2_AUDIO			BIT(4)
-#define MT8192_TOP_AXI_PROT_EN_2_MFG1			GENMASK(6, 5)
-#define MT8192_TOP_AXI_PROT_EN_2_MFG1_2ND		BIT(7)
-#define MT8192_TOP_AXI_PROT_EN_MM_CAM			(BIT(0) | BIT(2))
-#define MT8192_TOP_AXI_PROT_EN_MM_DISP			(BIT(0) | BIT(2) | \
-							BIT(10) | BIT(12) | \
-							BIT(14) | BIT(16) | \
-							BIT(24) | BIT(26))
-#define MT8192_TOP_AXI_PROT_EN_MM_CAM_2ND		(BIT(1) | BIT(3))
-#define MT8192_TOP_AXI_PROT_EN_MM_DISP_2ND		(BIT(1) | BIT(3) | \
-							BIT(15) | BIT(17) | \
-							BIT(25) | BIT(27))
-#define MT8192_TOP_AXI_PROT_EN_MM_ISP2			BIT(14)
-#define MT8192_TOP_AXI_PROT_EN_MM_ISP2_2ND		BIT(15)
-#define MT8192_TOP_AXI_PROT_EN_MM_IPE			BIT(16)
-#define MT8192_TOP_AXI_PROT_EN_MM_IPE_2ND		BIT(17)
-#define MT8192_TOP_AXI_PROT_EN_MM_VDEC			BIT(24)
-#define MT8192_TOP_AXI_PROT_EN_MM_VDEC_2ND		BIT(25)
-#define MT8192_TOP_AXI_PROT_EN_MM_VENC			BIT(26)
-#define MT8192_TOP_AXI_PROT_EN_MM_VENC_2ND		BIT(27)
-#define MT8192_TOP_AXI_PROT_EN_MM_2_ISP		BIT(8)
-#define MT8192_TOP_AXI_PROT_EN_MM_2_DISP		(BIT(8) | BIT(12))
-#define MT8192_TOP_AXI_PROT_EN_MM_2_ISP_2ND		BIT(9)
-#define MT8192_TOP_AXI_PROT_EN_MM_2_DISP_2ND		(BIT(9) | BIT(13))
-#define MT8192_TOP_AXI_PROT_EN_MM_2_MDP		BIT(12)
-#define MT8192_TOP_AXI_PROT_EN_MM_2_MDP_2ND		BIT(13)
-#define MT8192_TOP_AXI_PROT_EN_VDNR_CAM		BIT(21)
+static const char * const clk_names[] = {
+	NULL,
+	"mm",
+	"mfg",
+	"venc",
+	"venc_lt",
+	"ethif",
+	"vdec",
+	"hif_sel",
+	"jpgdec",
+	"audio",
+	NULL,
+};
 
 #define MAX_CLKS	3
-#define MAX_SUBSYS_CLKS 10
-
-#define MAX_STEPS	5
-
-#define _BUS_PROT(_type, _set_ofs, _clr_ofs,			\
-		_en_ofs, _sta_ofs, _mask, _ignore_clr_ack) {	\
-		.type = _type,					\
-		.set_ofs = _set_ofs,				\
-		.clr_ofs = _clr_ofs,				\
-		.en_ofs = _en_ofs,				\
-		.sta_ofs = _sta_ofs,				\
-		.mask = _mask,					\
-		.ignore_clr_ack = _ignore_clr_ack,		\
-	}
-
-#define BUS_PROT(_type, _set_ofs, _clr_ofs,		\
-		_en_ofs, _sta_ofs, _mask)		\
-		_BUS_PROT(_type, _set_ofs, _clr_ofs,	\
-		_en_ofs, _sta_ofs, _mask, false)
-
-#define BUS_PROT_IGN(_type, _set_ofs, _clr_ofs,	\
-		_en_ofs, _sta_ofs, _mask)		\
-		_BUS_PROT(_type, _set_ofs, _clr_ofs,	\
-		_en_ofs, _sta_ofs, _mask, true)
-
-enum regmap_type {
-	INVALID_TYPE = 0,
-	IFR_TYPE,
-	SMI_TYPE,
-};
-
-struct bus_prot {
-	enum regmap_type type;
-	u32 set_ofs;
-	u32 clr_ofs;
-	u32 en_ofs;
-	u32 sta_ofs;
-	u32 mask;
-	bool ignore_clr_ack;
-};
 
 /**
  * struct scp_domain_data - scp domain data for power on/off flow
@@ -217,9 +115,9 @@ struct bus_prot {
  * @ctl_offs: The offset for main power control register.
  * @sram_pdn_bits: The mask for sram power control bits.
  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
- * @basic_clk_name: The basic clocks required by this power domain.
+ * @bus_prot_mask: The mask for single step bus protection.
+ * @clk_id: The basic clocks required by this power domain.
  * @caps: The flag for active wake-up action.
- * @bp_table: The mask table for multiple step bus protection.
  */
 struct scp_domain_data {
 	const char *name;
@@ -227,9 +125,9 @@ struct scp_domain_data {
 	int ctl_offs;
 	u32 sram_pdn_bits;
 	u32 sram_pdn_ack_bits;
-	const char *basic_clk_name[MAX_CLKS];
+	u32 bus_prot_mask;
+	enum clk_id clk_id[MAX_CLKS];
 	u8 caps;
-	struct bus_prot bp_table[MAX_STEPS];
 };
 
 struct scp;
@@ -238,7 +136,6 @@ struct scp_domain {
 	struct generic_pm_domain genpd;
 	struct scp *scp;
 	struct clk *clk[MAX_CLKS];
-	struct clk *subsys_clk[MAX_SUBSYS_CLKS];
 	const struct scp_domain_data *data;
 	struct regulator *supply;
 };
@@ -254,15 +151,13 @@ struct scp {
 	struct device *dev;
 	void __iomem *base;
 	struct regmap *infracfg;
-	struct regmap *smi_common;
 	struct scp_ctrl_reg ctrl_reg;
-	struct list_head dep_links;
+	bool bus_prot_reg_update;
 };
 
 struct scp_subdomain {
 	int origin;
 	int subdomain;
-	struct list_head list;
 };
 
 struct scp_soc_data {
@@ -271,6 +166,7 @@ struct scp_soc_data {
 	const struct scp_subdomain *subdomains;
 	int num_subdomains;
 	const struct scp_ctrl_reg regs;
+	bool bus_prot_reg_update;
 };
 
 static int scpsys_domain_is_on(struct scp_domain *scpd)
@@ -361,14 +257,6 @@ static int scpsys_sram_enable(struct scp_domain *scpd, void __iomem *ctl_addr)
 			return ret;
 	}
 
-	if (MTK_SCPD_CAPS(scpd, MTK_SCPD_SRAM_ISO))	{
-		val = readl(ctl_addr) | PWR_SRAM_ISOINT_B_BIT;
-		writel(val, ctl_addr);
-		udelay(1);
-		val &= ~PWR_SRAM_CLKISO_BIT;
-		writel(val, ctl_addr);
-	}
-
 	return 0;
 }
 
@@ -378,15 +266,8 @@ static int scpsys_sram_disable(struct scp_domain *scpd, void __iomem *ctl_addr)
 	u32 pdn_ack = scpd->data->sram_pdn_ack_bits;
 	int tmp;
 
-	if (MTK_SCPD_CAPS(scpd, MTK_SCPD_SRAM_ISO))	{
-		val = readl(ctl_addr) | PWR_SRAM_CLKISO_BIT;
-		writel(val, ctl_addr);
-		val &= ~PWR_SRAM_ISOINT_B_BIT;
-		writel(val, ctl_addr);
-		udelay(1);
-	}
-
-	val = readl(ctl_addr) | scpd->data->sram_pdn_bits;
+	val = readl(ctl_addr);
+	val |= scpd->data->sram_pdn_bits;
 	writel(val, ctl_addr);
 
 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
@@ -395,87 +276,28 @@ static int scpsys_sram_disable(struct scp_domain *scpd, void __iomem *ctl_addr)
 			MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
 }
 
-static int set_bus_protection(struct regmap *map, const struct bus_prot *bp)
-{
-	u32 val;
-
-	if (bp->set_ofs)
-		regmap_write(map, bp->set_ofs, bp->mask);
-	else
-		regmap_update_bits(map, bp->en_ofs, bp->mask, bp->mask);
-
-	return regmap_read_poll_timeout(map, bp->sta_ofs,
-			val, (val & bp->mask) == bp->mask,
-			MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-}
-
-static int clear_bus_protection(struct regmap *map, const struct bus_prot *bp)
-{
-	u32 val;
-
-	if (bp->clr_ofs)
-		regmap_write(map, bp->clr_ofs, bp->mask);
-	else
-		regmap_update_bits(map, bp->en_ofs, bp->mask, 0);
-
-	if (bp->ignore_clr_ack)
-		return 0;
-
-	return regmap_read_poll_timeout(map, bp->sta_ofs,
-			val, !(val & bp->mask),
-			MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
-}
-
 static int scpsys_bus_protect_enable(struct scp_domain *scpd)
 {
 	struct scp *scp = scpd->scp;
-	const struct bus_prot *bp_table = scpd->data->bp_table;
-	struct regmap *infracfg = scp->infracfg;
-	struct regmap *smi_common = scp->smi_common;
-	struct regmap *map;
-	int i, ret;
 
-	for (i = 0; i < MAX_STEPS; i++) {
-		if (bp_table[i].type == IFR_TYPE)
-			map = infracfg;
-		else if (bp_table[i].type == SMI_TYPE)
-			map = smi_common;
-		else
-			break;
+	if (!scpd->data->bus_prot_mask)
+		return 0;
 
-		ret = set_bus_protection(map, &bp_table[i]);
-
-		if (ret)
-			return ret;
-	}
-
-	return 0;
+	return mtk_infracfg_set_bus_protection(scp->infracfg,
+			scpd->data->bus_prot_mask,
+			scp->bus_prot_reg_update);
 }
 
 static int scpsys_bus_protect_disable(struct scp_domain *scpd)
 {
 	struct scp *scp = scpd->scp;
-	const struct bus_prot *bp_table = scpd->data->bp_table;
-	struct regmap *infracfg = scp->infracfg;
-	struct regmap *smi_common = scp->smi_common;
-	struct regmap *map;
-	int i, ret;
 
-	for (i = MAX_STEPS - 1; i >= 0; i--) {
-		if (bp_table[i].type == IFR_TYPE)
-			map = infracfg;
-		else if (bp_table[i].type == SMI_TYPE)
-			map = smi_common;
-		else
-			continue;
+	if (!scpd->data->bus_prot_mask)
+		return 0;
 
-		ret = clear_bus_protection(map, &bp_table[i]);
-
-		if (ret)
-			return ret;
-	}
-
-	return 0;
+	return mtk_infracfg_clear_bus_protection(scp->infracfg,
+			scpd->data->bus_prot_mask,
+			scp->bus_prot_reg_update);
 }
 
 static int scpsys_power_on(struct generic_pm_domain *genpd)
@@ -516,22 +338,16 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	val |= PWR_RST_B_BIT;
 	writel(val, ctl_addr);
 
-	ret = scpsys_clk_enable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
+	ret = scpsys_sram_enable(scpd, ctl_addr);
 	if (ret < 0)
 		goto err_pwr_ack;
 
-	ret = scpsys_sram_enable(scpd, ctl_addr);
-	if (ret < 0)
-		goto err_sram;
-
 	ret = scpsys_bus_protect_disable(scpd);
 	if (ret < 0)
-		goto err_sram;
+		goto err_pwr_ack;
 
 	return 0;
 
-err_sram:
-	scpsys_clk_disable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
 err_pwr_ack:
 	scpsys_clk_disable(scpd->clk, MAX_CLKS);
 err_clk:
@@ -557,8 +373,6 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	ret = scpsys_sram_disable(scpd, ctl_addr);
 	if (ret < 0)
 		goto out;
-
-	scpsys_clk_disable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
 
 	/* subsys power off */
 	val = readl(ctl_addr);
@@ -597,126 +411,24 @@ out:
 	return ret;
 }
 
-static int init_subsys_clks(struct device_node *np,
-		struct clk **clk)
-{
-	int sub_clk_cnt = of_clk_get_parent_count(np);
-	int i;
-
-	BUG_ON(sub_clk_cnt > MAX_SUBSYS_CLKS);
-
-	for (i = 0; i < sub_clk_cnt; i++) {
-		clk[i] = of_clk_get(np, i);
-
-		if (IS_ERR(clk[i]))
-			return PTR_ERR(clk[i]);
-	}
-
-	return 0;
-}
-
-static int init_basic_clks(struct platform_device *pdev, struct clk **clk,
-			const char * const *name)
+static void init_clks(struct platform_device *pdev, struct clk **clk)
 {
 	int i;
 
-	for (i = 0; i < MAX_CLKS && name[i]; i++) {
-		clk[i] = devm_clk_get(&pdev->dev, name[i]);
-
-		if (IS_ERR(clk[i]))
-			return PTR_ERR(clk[i]);
-	}
-
-	return 0;
-}
-
-static int scpsys_get_domain_id(struct device_node *node, u32 *id)
-{
-	int ret;
-
-	ret = of_property_read_u32(node, "reg", id);
-	if (ret)
-		pr_err("%pOFn: failed to retrieve domain id, ret=%d\n", node, ret);
-
-	return ret;
-}
-
-static int scpsys_get_domain(struct platform_device *pdev, struct scp *scp,
-			struct device_node *node, const struct scp_domain_data *data)
-{
-	struct scp_subdomain *dep_node;
-	struct device_node *sub;
-	u32 parent_id, child_id;
-	int ret;
-	struct scp_domain *scpd;
-
-	ret = scpsys_get_domain_id(node, &parent_id);
-	if (ret)
-		return ret;
-
-	scpd = &scp->domains[parent_id];
-	ret = init_subsys_clks(node, scpd->subsys_clk);
-	if (ret)
-		return ret;
-
-	for_each_child_of_node(node, sub) {
-		ret = scpsys_get_domain_id(sub, &child_id);
-		if (ret)
-			goto out;
-
-		dep_node = devm_kzalloc(&pdev->dev, sizeof(*dep_node), GFP_KERNEL);
-		if (!dep_node) {
-			ret = -ENOMEM;
-			goto out;
-		}
-
-		dep_node->origin = parent_id;
-		dep_node->subdomain = child_id;
-		list_add(&dep_node->list, &scp->dep_links);
-
-		scpsys_get_domain(pdev, scp, sub, data);
-	}
-
-	return 0;
-
-out:
-	of_node_put(sub);
-	return ret;
-}
-
-static int traverse_scp(struct platform_device *pdev, struct scp *scp,
-			const struct scp_domain_data *scp_domain_data)
-{
-	struct device *dev = &pdev->dev;
-	struct device_node *np = dev->of_node;
-	struct device_node *sub;
-	int ret;
-
-	INIT_LIST_HEAD(&scp->dep_links);
-
-	for_each_available_child_of_node(np, sub) {
-		ret = scpsys_get_domain(pdev, scp, sub, scp_domain_data);
-		if (ret) {
-			dev_err(&pdev->dev, "failed to handle node %pOFn: %d\n", sub, ret);
-			goto err;
-		}
-	}
-
-	return 0;
-
-err:
-	of_node_put(sub);
-	return ret;
+	for (i = CLK_NONE + 1; i < CLK_MAX; i++)
+		clk[i] = devm_clk_get(&pdev->dev, clk_names[i]);
 }
 
 static struct scp *init_scp(struct platform_device *pdev,
 			const struct scp_domain_data *scp_domain_data, int num,
-			const struct scp_ctrl_reg *scp_ctrl_reg)
+			const struct scp_ctrl_reg *scp_ctrl_reg,
+			bool bus_prot_reg_update)
 {
 	struct genpd_onecell_data *pd_data;
 	struct resource *res;
-	int i, ret;
+	int i, j;
 	struct scp *scp;
+	struct clk *clk[CLK_MAX];
 
 	scp = devm_kzalloc(&pdev->dev, sizeof(*scp), GFP_KERNEL);
 	if (!scp)
@@ -724,6 +436,8 @@ static struct scp *init_scp(struct platform_device *pdev,
 
 	scp->ctrl_reg.pwr_sta_offs = scp_ctrl_reg->pwr_sta_offs;
 	scp->ctrl_reg.pwr_sta2nd_offs = scp_ctrl_reg->pwr_sta2nd_offs;
+
+	scp->bus_prot_reg_update = bus_prot_reg_update;
 
 	scp->dev = &pdev->dev;
 
@@ -752,17 +466,6 @@ static struct scp *init_scp(struct platform_device *pdev,
 		return ERR_CAST(scp->infracfg);
 	}
 
-	scp->smi_common = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
-			"mediatek,smi");
-
-	if (scp->smi_common == ERR_PTR(-ENODEV)) {
-		scp->smi_common = NULL;
-	} else if (IS_ERR(scp->smi_common)) {
-		dev_err(&pdev->dev, "Cannot find smi_common controller: %ld\n",
-				PTR_ERR(scp->smi_common));
-		return ERR_CAST(scp->smi_common);
-	}
-
 	for (i = 0; i < num; i++) {
 		struct scp_domain *scpd = &scp->domains[i];
 		const struct scp_domain_data *data = &scp_domain_data[i];
@@ -778,9 +481,7 @@ static struct scp *init_scp(struct platform_device *pdev,
 
 	pd_data->num_domains = num;
 
-	ret = traverse_scp(pdev, scp, scp_domain_data);
-	if (ret)
-		return ERR_PTR(ret);
+	init_clks(pdev, clk);
 
 	for (i = 0; i < num; i++) {
 		struct scp_domain *scpd = &scp->domains[i];
@@ -792,9 +493,17 @@ static struct scp *init_scp(struct platform_device *pdev,
 
 		scpd->data = data;
 
-		ret = init_basic_clks(pdev, scpd->clk, data->basic_clk_name);
-		if (ret)
-			return ERR_PTR(ret);
+		for (j = 0; j < MAX_CLKS && data->clk_id[j]; j++) {
+			struct clk *c = clk[data->clk_id[j]];
+
+			if (IS_ERR(c)) {
+				dev_err(&pdev->dev, "%s: clk unavailable\n",
+					data->name);
+				return ERR_CAST(c);
+			}
+
+			scpd->clk[j] = c;
+		}
 
 		genpd->name = data->name;
 		genpd->power_off = scpsys_power_off;
@@ -817,24 +526,15 @@ static void mtk_register_power_domains(struct platform_device *pdev,
 		struct generic_pm_domain *genpd = &scpd->genpd;
 		bool on;
 
-		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_KEEP_DEFAULT_OFF)) {
-			if (scpsys_domain_is_on(scpd)) {
-				/* To balance the reference count of clock or regulator */
-				genpd->power_on(genpd);
-				genpd->power_off(genpd);
-			}
-			pm_genpd_init(genpd, NULL, true);
-		} else {
-			/*
-			 * Initially turn on all domains to make the domains usable
-			 * with !CONFIG_PM and to get the hardware in sync with the
-			 * software.  The unused domains will be switched off during
-			 * late_init time.
-			 */
-			on = !WARN_ON(genpd->power_on(genpd) < 0);
+		/*
+		 * Initially turn on all domains to make the domains usable
+		 * with !CONFIG_PM and to get the hardware in sync with the
+		 * software.  The unused domains will be switched off during
+		 * late_init time.
+		 */
+		on = !WARN_ON(genpd->power_on(genpd) < 0);
 
-			pm_genpd_init(genpd, NULL, !on);
-		}
+		pm_genpd_init(genpd, NULL, !on);
 	}
 
 	/*
@@ -859,11 +559,9 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.name = "conn",
 		.sta_mask = PWR_STATUS_CONN,
 		.ctl_offs = SPM_CONN_PWR_CON,
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT2701_TOP_AXI_PROT_EN_CONN_M |
-				MT2701_TOP_AXI_PROT_EN_CONN_S),
-		},
+		.bus_prot_mask = MT2701_TOP_AXI_PROT_EN_CONN_M |
+				 MT2701_TOP_AXI_PROT_EN_CONN_S,
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_DISP] = {
@@ -871,11 +569,8 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.sta_mask = PWR_STATUS_DISP,
 		.ctl_offs = SPM_DIS_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
-		.basic_clk_name = {"mm"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT2701_TOP_AXI_PROT_EN_MM_M0),
-		},
+		.clk_id = {CLK_MM},
+		.bus_prot_mask = MT2701_TOP_AXI_PROT_EN_MM_M0,
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_MFG] = {
@@ -884,7 +579,7 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.ctl_offs = SPM_MFG_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mfg"},
+		.clk_id = {CLK_MFG},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_VDEC] = {
@@ -893,7 +588,7 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.ctl_offs = SPM_VDE_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_ISP] = {
@@ -902,7 +597,7 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.ctl_offs = SPM_ISP_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_BDP] = {
@@ -910,6 +605,7 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.sta_mask = PWR_STATUS_BDP,
 		.ctl_offs = SPM_BDP_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_ETH] = {
@@ -918,7 +614,7 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.ctl_offs = SPM_ETH_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"ethif"},
+		.clk_id = {CLK_ETHIF},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_HIF] = {
@@ -927,13 +623,14 @@ static const struct scp_domain_data scp_domain_data_mt2701[] = {
 		.ctl_offs = SPM_HIF_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"ethif"},
+		.clk_id = {CLK_ETHIF},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2701_POWER_DOMAIN_IFR_MSC] = {
 		.name = "ifr_msc",
 		.sta_mask = PWR_STATUS_IFR_MSC,
 		.ctl_offs = SPM_IFR_MSC_PWR_CON,
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 };
@@ -948,7 +645,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_DIS_PWR_CON,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_VDEC] = {
@@ -957,7 +654,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_VDE_PWR_CON,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm", "vdec"},
+		.clk_id = {CLK_MM, CLK_VDEC},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_VENC] = {
@@ -966,7 +663,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_VEN_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"mm", "venc", "jpgdec"},
+		.clk_id = {CLK_MM, CLK_VENC, CLK_JPGDEC},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_ISP] = {
@@ -975,7 +672,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_ISP_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_AUDIO] = {
@@ -984,7 +681,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_AUDIO_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"audio"},
+		.clk_id = {CLK_AUDIO},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_USB] = {
@@ -993,6 +690,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_USB_PWR_CON,
 		.sram_pdn_bits = GENMASK(10, 8),
 		.sram_pdn_ack_bits = GENMASK(14, 12),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_USB2] = {
@@ -1001,6 +699,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_USB2_PWR_CON,
 		.sram_pdn_bits = GENMASK(10, 8),
 		.sram_pdn_ack_bits = GENMASK(14, 12),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_MFG] = {
@@ -1009,11 +708,8 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = SPM_MFG_PWR_CON,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(16, 16),
-		.basic_clk_name = {"mfg"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x260, 0x264, 0x220, 0x228,
-				BIT(14) | BIT(21) | BIT(23)),
-		},
+		.clk_id = {CLK_MFG},
+		.bus_prot_mask = BIT(14) | BIT(21) | BIT(23),
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_MFG_SC1] = {
@@ -1022,6 +718,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = 0x02c0,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(16, 16),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_MFG_SC2] = {
@@ -1030,6 +727,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = 0x02c4,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(16, 16),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT2712_POWER_DOMAIN_MFG_SC3] = {
@@ -1038,6 +736,7 @@ static const struct scp_domain_data scp_domain_data_mt2712[] = {
 		.ctl_offs = 0x01f8,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(16, 16),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 };
@@ -1062,7 +761,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x300,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"vdec"},
+		.clk_id = {CLK_VDEC},
 	},
 	[MT6797_POWER_DOMAIN_VENC] = {
 		.name = "venc",
@@ -1070,6 +769,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x304,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
+		.clk_id = {CLK_NONE},
 	},
 	[MT6797_POWER_DOMAIN_ISP] = {
 		.name = "isp",
@@ -1077,6 +777,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x308,
 		.sram_pdn_bits = GENMASK(9, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
+		.clk_id = {CLK_NONE},
 	},
 	[MT6797_POWER_DOMAIN_MM] = {
 		.name = "mm",
@@ -1084,11 +785,8 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x30C,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				BIT(1) | BIT(2)),
-		},
+		.clk_id = {CLK_MM},
+		.bus_prot_mask = (BIT(1) | BIT(2)),
 	},
 	[MT6797_POWER_DOMAIN_AUDIO] = {
 		.name = "audio",
@@ -1096,6 +794,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x314,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
+		.clk_id = {CLK_NONE},
 	},
 	[MT6797_POWER_DOMAIN_MFG_ASYNC] = {
 		.name = "mfg_async",
@@ -1103,7 +802,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x334,
 		.sram_pdn_bits = 0,
 		.sram_pdn_ack_bits = 0,
-		.basic_clk_name = {"mfg"},
+		.clk_id = {CLK_MFG},
 	},
 	[MT6797_POWER_DOMAIN_MJC] = {
 		.name = "mjc",
@@ -1111,6 +810,7 @@ static const struct scp_domain_data scp_domain_data_mt6797[] = {
 		.ctl_offs = 0x310,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+		.clk_id = {CLK_NONE},
 	},
 };
 
@@ -1135,10 +835,8 @@ static const struct scp_domain_data scp_domain_data_mt7622[] = {
 		.ctl_offs = SPM_ETHSYS_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT7622_TOP_AXI_PROT_EN_ETHSYS),
-		},
+		.clk_id = {CLK_NONE},
+		.bus_prot_mask = MT7622_TOP_AXI_PROT_EN_ETHSYS,
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7622_POWER_DOMAIN_HIF0] = {
@@ -1147,11 +845,8 @@ static const struct scp_domain_data scp_domain_data_mt7622[] = {
 		.ctl_offs = SPM_HIF0_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"hif_sel"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT7622_TOP_AXI_PROT_EN_HIF0),
-		},
+		.clk_id = {CLK_HIFSEL},
+		.bus_prot_mask = MT7622_TOP_AXI_PROT_EN_HIF0,
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7622_POWER_DOMAIN_HIF1] = {
@@ -1160,11 +855,8 @@ static const struct scp_domain_data scp_domain_data_mt7622[] = {
 		.ctl_offs = SPM_HIF1_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"hif_sel"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT7622_TOP_AXI_PROT_EN_HIF1),
-		},
+		.clk_id = {CLK_HIFSEL},
+		.bus_prot_mask = MT7622_TOP_AXI_PROT_EN_HIF1,
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7622_POWER_DOMAIN_WB] = {
@@ -1173,10 +865,8 @@ static const struct scp_domain_data scp_domain_data_mt7622[] = {
 		.ctl_offs = SPM_WB_PWR_CON,
 		.sram_pdn_bits = 0,
 		.sram_pdn_ack_bits = 0,
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT7622_TOP_AXI_PROT_EN_WB),
-		},
+		.clk_id = {CLK_NONE},
+		.bus_prot_mask = MT7622_TOP_AXI_PROT_EN_WB,
 		.caps = MTK_SCPD_ACTIVE_WAKEUP | MTK_SCPD_FWAIT_SRAM,
 	},
 };
@@ -1190,11 +880,9 @@ static const struct scp_domain_data scp_domain_data_mt7623a[] = {
 		.name = "conn",
 		.sta_mask = PWR_STATUS_CONN,
 		.ctl_offs = SPM_CONN_PWR_CON,
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT2701_TOP_AXI_PROT_EN_CONN_M |
-				MT2701_TOP_AXI_PROT_EN_CONN_S),
-		},
+		.bus_prot_mask = MT2701_TOP_AXI_PROT_EN_CONN_M |
+				 MT2701_TOP_AXI_PROT_EN_CONN_S,
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7623A_POWER_DOMAIN_ETH] = {
@@ -1203,7 +891,7 @@ static const struct scp_domain_data scp_domain_data_mt7623a[] = {
 		.ctl_offs = SPM_ETH_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"ethif"},
+		.clk_id = {CLK_ETHIF},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7623A_POWER_DOMAIN_HIF] = {
@@ -1212,13 +900,14 @@ static const struct scp_domain_data scp_domain_data_mt7623a[] = {
 		.ctl_offs = SPM_HIF_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"ethif"},
+		.clk_id = {CLK_ETHIF},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT7623A_POWER_DOMAIN_IFR_MSC] = {
 		.name = "ifr_msc",
 		.sta_mask = PWR_STATUS_IFR_MSC,
 		.ctl_offs = SPM_IFR_MSC_PWR_CON,
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 };
@@ -1234,7 +923,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_VDE_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 	},
 	[MT8173_POWER_DOMAIN_VENC] = {
 		.name = "venc",
@@ -1242,7 +931,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_VEN_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"mm", "venc"},
+		.clk_id = {CLK_MM, CLK_VENC},
 	},
 	[MT8173_POWER_DOMAIN_ISP] = {
 		.name = "isp",
@@ -1250,7 +939,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_ISP_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"mm"},
+		.clk_id = {CLK_MM},
 	},
 	[MT8173_POWER_DOMAIN_MM] = {
 		.name = "mm",
@@ -1258,12 +947,9 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_DIS_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT8173_TOP_AXI_PROT_EN_MM_M0 |
-				MT8173_TOP_AXI_PROT_EN_MM_M1),
-		},
+		.clk_id = {CLK_MM},
+		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MM_M0 |
+			MT8173_TOP_AXI_PROT_EN_MM_M1,
 	},
 	[MT8173_POWER_DOMAIN_VENC_LT] = {
 		.name = "venc_lt",
@@ -1271,7 +957,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_VEN2_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"mm", "venc_lt"},
+		.clk_id = {CLK_MM, CLK_VENC_LT},
 	},
 	[MT8173_POWER_DOMAIN_AUDIO] = {
 		.name = "audio",
@@ -1279,6 +965,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_AUDIO_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
+		.clk_id = {CLK_NONE},
 	},
 	[MT8173_POWER_DOMAIN_USB] = {
 		.name = "usb",
@@ -1286,6 +973,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_USB_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
+		.clk_id = {CLK_NONE},
 		.caps = MTK_SCPD_ACTIVE_WAKEUP,
 	},
 	[MT8173_POWER_DOMAIN_MFG_ASYNC] = {
@@ -1294,7 +982,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_MFG_ASYNC_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = 0,
-		.basic_clk_name = {"mfg"},
+		.clk_id = {CLK_MFG},
 	},
 	[MT8173_POWER_DOMAIN_MFG_2D] = {
 		.name = "mfg_2d",
@@ -1302,6 +990,7 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_MFG_2D_PWR_CON,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(13, 12),
+		.clk_id = {CLK_NONE},
 	},
 	[MT8173_POWER_DOMAIN_MFG] = {
 		.name = "mfg",
@@ -1309,13 +998,11 @@ static const struct scp_domain_data scp_domain_data_mt8173[] = {
 		.ctl_offs = SPM_MFG_PWR_CON,
 		.sram_pdn_bits = GENMASK(13, 8),
 		.sram_pdn_ack_bits = GENMASK(21, 16),
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0, 0, 0x220, 0x228,
-				MT8173_TOP_AXI_PROT_EN_MFG_S |
-				MT8173_TOP_AXI_PROT_EN_MFG_M0 |
-				MT8173_TOP_AXI_PROT_EN_MFG_M1 |
-				MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT),
-		},
+		.clk_id = {CLK_NONE},
+		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MFG_S |
+			MT8173_TOP_AXI_PROT_EN_MFG_M0 |
+			MT8173_TOP_AXI_PROT_EN_MFG_M1 |
+			MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT,
 	},
 };
 
@@ -1324,449 +1011,14 @@ static const struct scp_subdomain scp_subdomain_mt8173[] = {
 	{MT8173_POWER_DOMAIN_MFG_2D, MT8173_POWER_DOMAIN_MFG},
 };
 
-/*
- * MT8183 power domain support
- */
-
-static const struct scp_domain_data scp_domain_data_mt8183[] = {
-	[MT8183_POWER_DOMAIN_AUDIO] = {
-		.name = "audio",
-		.sta_mask = PWR_STATUS_AUDIO,
-		.ctl_offs = 0x0314,
-		.sram_pdn_bits = GENMASK(11, 8),
-		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.basic_clk_name = {"audio", "audio1", "audio2"},
-	},
-	[MT8183_POWER_DOMAIN_CONN] = {
-		.name = "conn",
-		.sta_mask = PWR_STATUS_CONN,
-		.ctl_offs = 0x032c,
-		.sram_pdn_bits = 0,
-		.sram_pdn_ack_bits = 0,
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				MT8183_TOP_AXI_PROT_EN_CONN),
-		},
-	},
-	[MT8183_POWER_DOMAIN_MFG_ASYNC] = {
-		.name = "mfg_async",
-		.sta_mask = PWR_STATUS_MFG_ASYNC,
-		.ctl_offs = 0x0334,
-		.sram_pdn_bits = 0,
-		.sram_pdn_ack_bits = 0,
-		.basic_clk_name = {"mfg"},
-	},
-	[MT8183_POWER_DOMAIN_MFG] = {
-		.name = "mfg",
-		.sta_mask = PWR_STATUS_MFG,
-		.ctl_offs = 0x0338,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8183_POWER_DOMAIN_MFG_CORE0] = {
-		.name = "mfg_core0",
-		.sta_mask = BIT(7),
-		.ctl_offs = 0x034c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8183_POWER_DOMAIN_MFG_CORE1] = {
-		.name = "mfg_core1",
-		.sta_mask = BIT(20),
-		.ctl_offs = 0x0310,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8183_POWER_DOMAIN_MFG_2D] = {
-		.name = "mfg_2d",
-		.sta_mask = PWR_STATUS_MFG_2D,
-		.ctl_offs = 0x0348,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
-				MT8183_TOP_AXI_PROT_EN_1_MFG),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				MT8183_TOP_AXI_PROT_EN_MFG),
-		},
-	},
-	[MT8183_POWER_DOMAIN_DISP] = {
-		.name = "disp",
-		.sta_mask = PWR_STATUS_DISP,
-		.ctl_offs = 0x030c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mm"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
-				MT8183_TOP_AXI_PROT_EN_1_DISP),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				MT8183_TOP_AXI_PROT_EN_DISP),
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_DISP),
-		},
-	},
-	[MT8183_POWER_DOMAIN_CAM] = {
-		.name = "cam",
-		.sta_mask = BIT(25),
-		.ctl_offs = 0x0344,
-		.sram_pdn_bits = GENMASK(9, 8),
-		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"cam"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_CAM),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				MT8183_TOP_AXI_PROT_EN_CAM),
-			BUS_PROT_IGN(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_CAM_2ND),
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_CAM),
-		},
-	},
-	[MT8183_POWER_DOMAIN_ISP] = {
-		.name = "isp",
-		.sta_mask = PWR_STATUS_ISP,
-		.ctl_offs = 0x0308,
-		.sram_pdn_bits = GENMASK(9, 8),
-		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"isp"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_ISP),
-			BUS_PROT_IGN(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_ISP_2ND),
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_ISP),
-		},
-	},
-	[MT8183_POWER_DOMAIN_VDEC] = {
-		.name = "vdec",
-		.sta_mask = BIT(31),
-		.ctl_offs = 0x0300,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.bp_table = {
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_VDEC),
-		},
-	},
-	[MT8183_POWER_DOMAIN_VENC] = {
-		.name = "venc",
-		.sta_mask = PWR_STATUS_VENC,
-		.ctl_offs = 0x0304,
-		.sram_pdn_bits = GENMASK(11, 8),
-		.sram_pdn_ack_bits = GENMASK(15, 12),
-		.bp_table = {
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_VENC),
-		},
-	},
-	[MT8183_POWER_DOMAIN_VPU_TOP] = {
-		.name = "vpu_top",
-		.sta_mask = BIT(26),
-		.ctl_offs = 0x0324,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"vpu", "vpu1"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_VPU_TOP),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
-				MT8183_TOP_AXI_PROT_EN_VPU_TOP),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0, 0x2ec,
-				MT8183_TOP_AXI_PROT_EN_MM_VPU_TOP_2ND),
-			BUS_PROT(SMI_TYPE, 0x3c4, 0x3c8, 0, 0x3c0,
-				MT8183_SMI_COMMON_SMI_CLAMP_VPU_TOP),
-		},
-	},
-	[MT8183_POWER_DOMAIN_VPU_CORE0] = {
-		.name = "vpu_core0",
-		.sta_mask = BIT(27),
-		.ctl_offs = 0x33c,
-		.sram_pdn_bits = GENMASK(11, 8),
-		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"vpu2"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2c4, 0x2c8, 0, 0x2e4,
-				MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE0),
-			BUS_PROT(IFR_TYPE, 0x2c4, 0x2c8, 0, 0x2e4,
-				MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE0_2ND),
-		},
-		.caps = MTK_SCPD_SRAM_ISO,
-	},
-	[MT8183_POWER_DOMAIN_VPU_CORE1] = {
-		.name = "vpu_core1",
-		.sta_mask = BIT(28),
-		.ctl_offs = 0x0340,
-		.sram_pdn_bits = GENMASK(11, 8),
-		.sram_pdn_ack_bits = GENMASK(13, 12),
-		.basic_clk_name = {"vpu3"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2c4, 0x2c8, 0, 0x2e4,
-				MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE1),
-			BUS_PROT(IFR_TYPE, 0x2c4, 0x2c8, 0, 0x2e4,
-				MT8183_TOP_AXI_PROT_EN_MCU_VPU_CORE1_2ND),
-		},
-		.caps = MTK_SCPD_SRAM_ISO,
-	},
-};
-
-/*
- * MT8192 power domain support
- */
-
-static const struct scp_domain_data scp_domain_data_mt8192[] = {
-	[MT8192_POWER_DOMAIN_AUDIO] = {
-		.name = "audio",
-		.sta_mask = BIT(21),
-		.ctl_offs = 0x0354,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"audio", "audio1", "audio2"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x714, 0x718, 0x710, 0x724,
-				MT8192_TOP_AXI_PROT_EN_2_AUDIO),
-		},
-	},
-	[MT8192_POWER_DOMAIN_CONN] = {
-		.name = "conn",
-		.sta_mask = PWR_STATUS_CONN,
-		.ctl_offs = 0x0304,
-		.sram_pdn_bits = 0,
-		.sram_pdn_ack_bits = 0,
-		.basic_clk_name = {"conn"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0x220, 0x228,
-				MT8192_TOP_AXI_PROT_EN_CONN),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0x220, 0x228,
-				MT8192_TOP_AXI_PROT_EN_CONN_2ND),
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0x250, 0x258,
-				MT8192_TOP_AXI_PROT_EN_1_CONN),
-		},
-		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-	},
-	[MT8192_POWER_DOMAIN_MFG0] = {
-		.name = "mfg",
-		.sta_mask = BIT(2),
-		.ctl_offs = 0x0308,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mfg"},
-	},
-	[MT8192_POWER_DOMAIN_MFG1] = {
-		.name = "mfg1",
-		.sta_mask = BIT(3),
-		.ctl_offs = 0x030c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0x250, 0x258,
-				MT8192_TOP_AXI_PROT_EN_1_MFG1),
-			BUS_PROT(IFR_TYPE, 0x714, 0x718, 0x710, 0x724,
-				MT8192_TOP_AXI_PROT_EN_2_MFG1),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0x220, 0x228,
-				MT8192_TOP_AXI_PROT_EN_MFG1),
-			BUS_PROT(IFR_TYPE, 0x714, 0x718, 0x710, 0x724,
-				MT8192_TOP_AXI_PROT_EN_2_MFG1_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_MFG2] = {
-		.name = "mfg2",
-		.sta_mask = BIT(4),
-		.ctl_offs = 0x0310,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_MFG3] = {
-		.name = "mfg3",
-		.sta_mask = BIT(5),
-		.ctl_offs = 0x0314,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_MFG4] = {
-		.name = "mfg4",
-		.sta_mask = BIT(6),
-		.ctl_offs = 0x0318,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_MFG5] = {
-		.name = "mfg5",
-		.sta_mask = BIT(7),
-		.ctl_offs = 0x031c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_MFG6] = {
-		.name = "mfg6",
-		.sta_mask = BIT(8),
-		.ctl_offs = 0x0320,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_DISP] = {
-		.name = "disp",
-		.sta_mask = BIT(20),
-		.ctl_offs = 0x0350,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"disp", "disp1"},
-		.bp_table = {
-			BUS_PROT_IGN(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_DISP),
-			BUS_PROT_IGN(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_DISP),
-			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0x220, 0x228,
-				MT8192_TOP_AXI_PROT_EN_DISP),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_DISP_2ND),
-			BUS_PROT(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_DISP_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_IPE] = {
-		.name = "ipe",
-		.sta_mask = BIT(14),
-		.ctl_offs = 0x0338,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"ipe"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_IPE),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_IPE_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_ISP] = {
-		.name = "isp",
-		.sta_mask = BIT(12),
-		.ctl_offs = 0x0330,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"isp"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_ISP),
-			BUS_PROT(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_ISP_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_ISP2] = {
-		.name = "isp2",
-		.sta_mask = BIT(13),
-		.ctl_offs = 0x0334,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"isp1"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_ISP2),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_ISP2_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_MDP] = {
-		.name = "mdp",
-		.sta_mask = BIT(19),
-		.ctl_offs = 0x034c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"mdp"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_MDP),
-			BUS_PROT(IFR_TYPE, 0xdcc, 0xdd0, 0xdc8, 0xdd8,
-				MT8192_TOP_AXI_PROT_EN_MM_2_MDP_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_VENC] = {
-		.name = "venc",
-		.sta_mask = BIT(17),
-		.ctl_offs = 0x0344,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"venc"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_VENC),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_VENC_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_VDEC] = {
-		.name = "vdec",
-		.sta_mask = BIT(15),
-		.ctl_offs = 0x033c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"vdec"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_VDEC),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_VDEC_2ND),
-		},
-	},
-	[MT8192_POWER_DOMAIN_VDEC2] = {
-		.name = "vdec2",
-		.sta_mask = BIT(16),
-		.ctl_offs = 0x0340,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_CAM] = {
-		.name = "cam",
-		.sta_mask = BIT(23),
-		.ctl_offs = 0x035c,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.basic_clk_name = {"cam"},
-		.bp_table = {
-			BUS_PROT(IFR_TYPE, 0x714, 0x718, 0x710, 0x724,
-				MT8192_TOP_AXI_PROT_EN_2_CAM),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_CAM),
-			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0x250, 0x258,
-				MT8192_TOP_AXI_PROT_EN_1_CAM),
-			BUS_PROT(IFR_TYPE, 0x2d4, 0x2d8, 0x2d0, 0x2ec,
-				MT8192_TOP_AXI_PROT_EN_MM_CAM_2ND),
-			BUS_PROT(IFR_TYPE, 0xb84, 0xb88, 0xb80, 0xb90,
-				MT8192_TOP_AXI_PROT_EN_VDNR_CAM),
-		},
-	},
-	[MT8192_POWER_DOMAIN_CAM_RAWA] = {
-		.name = "cam_rawa",
-		.sta_mask = BIT(24),
-		.ctl_offs = 0x0360,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_CAM_RAWB] = {
-		.name = "cam_rawb",
-		.sta_mask = BIT(25),
-		.ctl_offs = 0x0364,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-	[MT8192_POWER_DOMAIN_CAM_RAWC] = {
-		.name = "cam_rawc",
-		.sta_mask = BIT(26),
-		.ctl_offs = 0x0368,
-		.sram_pdn_bits = GENMASK(8, 8),
-		.sram_pdn_ack_bits = GENMASK(12, 12),
-	},
-};
-
 static const struct scp_soc_data mt2701_data = {
 	.domains = scp_domain_data_mt2701,
 	.num_domains = ARRAY_SIZE(scp_domain_data_mt2701),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
 	},
+	.bus_prot_reg_update = true,
 };
 
 static const struct scp_soc_data mt2712_data = {
@@ -1776,8 +1028,9 @@ static const struct scp_soc_data mt2712_data = {
 	.num_subdomains = ARRAY_SIZE(scp_subdomain_mt2712),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
 	},
+	.bus_prot_reg_update = false,
 };
 
 static const struct scp_soc_data mt6797_data = {
@@ -1787,8 +1040,9 @@ static const struct scp_soc_data mt6797_data = {
 	.num_subdomains = ARRAY_SIZE(scp_subdomain_mt6797),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS_MT6797,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND_MT6797,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND_MT6797
 	},
+	.bus_prot_reg_update = true,
 };
 
 static const struct scp_soc_data mt7622_data = {
@@ -1796,8 +1050,9 @@ static const struct scp_soc_data mt7622_data = {
 	.num_domains = ARRAY_SIZE(scp_domain_data_mt7622),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
 	},
+	.bus_prot_reg_update = true,
 };
 
 static const struct scp_soc_data mt7623a_data = {
@@ -1805,8 +1060,9 @@ static const struct scp_soc_data mt7623a_data = {
 	.num_domains = ARRAY_SIZE(scp_domain_data_mt7623a),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
 	},
+	.bus_prot_reg_update = true,
 };
 
 static const struct scp_soc_data mt8173_data = {
@@ -1816,26 +1072,9 @@ static const struct scp_soc_data mt8173_data = {
 	.num_subdomains = ARRAY_SIZE(scp_subdomain_mt8173),
 	.regs = {
 		.pwr_sta_offs = SPM_PWR_STATUS,
-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND,
+		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
 	},
-};
-
-static const struct scp_soc_data mt8183_data = {
-	.domains = scp_domain_data_mt8183,
-	.num_domains = ARRAY_SIZE(scp_domain_data_mt8183),
-	.regs = {
-		.pwr_sta_offs = 0x0180,
-		.pwr_sta2nd_offs = 0x0184,
-	}
-};
-
-static const struct scp_soc_data mt8192_data = {
-	.domains = scp_domain_data_mt8192,
-	.num_domains = ARRAY_SIZE(scp_domain_data_mt8192),
-	.regs = {
-		.pwr_sta_offs = 0x016c,
-		.pwr_sta2nd_offs = 0x0170,
-	},
+	.bus_prot_reg_update = true,
 };
 
 /*
@@ -1862,12 +1101,6 @@ static const struct of_device_id of_scpsys_match_tbl[] = {
 		.compatible = "mediatek,mt8173-scpsys",
 		.data = &mt8173_data,
 	}, {
-		.compatible = "mediatek,mt8183-scpsys",
-		.data = &mt8183_data,
-	}, {
-		.compatible = "mediatek,mt8192-scpsys",
-		.data = &mt8192_data,
-	}, {
 		/* sentinel */
 	}
 };
@@ -1878,11 +1111,12 @@ static int scpsys_probe(struct platform_device *pdev)
 	const struct scp_soc_data *soc;
 	struct scp *scp;
 	struct genpd_onecell_data *pd_data;
-	int i, ret = 0;
+	int i, ret;
 
 	soc = of_device_get_match_data(&pdev->dev);
 
-	scp = init_scp(pdev, soc->domains, soc->num_domains, &soc->regs);
+	scp = init_scp(pdev, soc->domains, soc->num_domains, &soc->regs,
+			soc->bus_prot_reg_update);
 	if (IS_ERR(scp))
 		return PTR_ERR(scp);
 
@@ -1890,23 +1124,15 @@ static int scpsys_probe(struct platform_device *pdev)
 
 	pd_data = &scp->pd_data;
 
-	if (soc->subdomains && soc->num_subdomains) {
-		for (i = 0, sd = soc->subdomains; i < soc->num_subdomains; i++, sd++) {
-			ret = pm_genpd_add_subdomain(pd_data->domains[sd->origin],
-						     pd_data->domains[sd->subdomain]);
-			if (ret && IS_ENABLED(CONFIG_PM))
-				dev_err(&pdev->dev, "Failed to add subdomain: %d\n", ret);
-		}
-	} else {
-		list_for_each_entry(sd, &scp->dep_links, list) {
-			ret = pm_genpd_add_subdomain(pd_data->domains[sd->origin],
-						     pd_data->domains[sd->subdomain]);
-			if (ret && IS_ENABLED(CONFIG_PM))
-				dev_err(&pdev->dev, "Failed to add subdomain: %d\n", ret);
-		}
+	for (i = 0, sd = soc->subdomains; i < soc->num_subdomains; i++, sd++) {
+		ret = pm_genpd_add_subdomain(pd_data->domains[sd->origin],
+					     pd_data->domains[sd->subdomain]);
+		if (ret && IS_ENABLED(CONFIG_PM))
+			dev_err(&pdev->dev, "Failed to add subdomain: %d\n",
+				ret);
 	}
 
-	return ret;
+	return 0;
 }
 
 static struct platform_driver scpsys_drv = {

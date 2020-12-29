@@ -39,6 +39,23 @@
       "message": "This looks all wrong. I can not imagine that a presumably simple addition of a new driver would result in such a substantive configuration change.\n",
       "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20045e99_13a16b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-29T18:55:52Z",
+      "side": 1,
+      "message": "Running\n\n\"echo \"CONFIG_AMD_PMC\u003dy\" \u003e\u003e chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\"\n\nfollowed by\n\n\"chromeos/scripts/kernelconfig olddefconfig\"\n\nresults in:\n\ndiff --git a/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config b/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\nindex 8ad9e42041484..bd2f571747dcf 100644\n--- a/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n+++ b/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n@@ -6,6 +6,7 @@ CONFIG_ACPI_VIDEO\u003dy\n CONFIG_ACPI_WMI\u003dy\n CONFIG_AMD_IOMMU\u003dy\n CONFIG_AMD_IOMMU_V2\u003dy\n+CONFIG_AMD_PMC\u003dy\n CONFIG_ATH10K\u003dm\n CONFIG_ATH10K_DEBUG\u003dy\n CONFIG_ATH10K_DEBUGFS\u003dy\n\nconfirming my CR-2.",
+      "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

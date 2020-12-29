@@ -33,6 +33,23 @@
       "message": "Yidi,\nCould you put CL:2596470 under \"Asurada ToT\" and prepend \"WIP: \" to its title?",
       "revId": "efd5672983c01e8f70e898f25dfad7c56e2c3234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f3e864_0e017e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 290
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-29T10:00:56Z",
+      "side": 1,
+      "message": "Hi, please help pick up CL:2537213 (the boot issue should have been fixed), thanks!",
+      "revId": "efd5672983c01e8f70e898f25dfad7c56e2c3234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

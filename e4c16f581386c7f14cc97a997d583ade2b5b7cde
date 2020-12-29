@@ -16,6 +16,24 @@
       "message": "I can\u0027t tell from the bug what the reason for the revert is?",
       "revId": "e4c16f581386c7f14cc97a997d583ade2b5b7cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9abd39_cf9d972d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2020-12-29T22:38:10Z",
+      "side": 1,
+      "message": "There are reports of this CL increasing power which could in-turn could explain thermal issues.  I\u0027m mostly interested in getting an image w/o the CL to see if it demonstrates better thermals during automated testing.",
+      "parentUuid": "a52a9440_c9a882fc",
+      "revId": "e4c16f581386c7f14cc97a997d583ade2b5b7cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

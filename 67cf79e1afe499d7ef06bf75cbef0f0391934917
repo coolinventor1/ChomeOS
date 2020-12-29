@@ -16,6 +16,103 @@
       "message": "Hi Nicolas, please help review this patch before I send public review. Many thanks.",
       "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f373956a_9d8d9c72",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-29T05:20:30Z",
+      "side": 1,
+      "message": "Missing blank line below",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6415d5c5_ac2fd637",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-29T05:20:30Z",
+      "side": 1,
+      "message": "goto err_clk_enable; (you can pick another label name if you prefer)",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01a69dc_b12839bb",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-29T05:20:30Z",
+      "side": 1,
+      "message": "Add just before:\nerr_clk_enable:",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e7dee0_85cfd6d6",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-29T05:20:30Z",
+      "side": 1,
+      "message": "Why optional? If there is a name, don\u0027t you want to always get the regulator?",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3fe4d7d_0dce6315",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-29T05:20:30Z",
+      "side": 1,
+      "message": "You can replace this with the shorthand: pd-\u003edata-\u003ename ?: node-\u003ename;",
+      "range": {
+        "startLine": 430,
+        "startChar": 18,
+        "endLine": 430,
+        "endChar": 63
+      },
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

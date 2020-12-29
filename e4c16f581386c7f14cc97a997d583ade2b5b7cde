@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52a9440_c9a882fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2020-12-29T18:42:51Z",
+      "side": 1,
+      "message": "I can\u0027t tell from the bug what the reason for the revert is?",
+      "revId": "e4c16f581386c7f14cc97a997d583ade2b5b7cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

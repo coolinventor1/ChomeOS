@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f577b7c_778f4424",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-12-29T10:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d819da87_33ab6aaa",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "4e4bebdcda2caab7be761232b08863f560bbf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9febbab_e91cead8",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-18T12:23:58Z",
       "side": 1,
       "message": "I think again the question here is, from the hardware point of view, how does this differ from shared-dma-pool? Maybe we should just explicitly mention that this would be the only region accessible to the device?",
+      "revId": "4e4bebdcda2caab7be761232b08863f560bbf1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355c1703_b74cbe94",
+        "filename": "Documentation/devicetree/bindings/reserved-memory/reserved-memory.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-12-29T10:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9febbab_e91cead8",
       "revId": "4e4bebdcda2caab7be761232b08863f560bbf1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

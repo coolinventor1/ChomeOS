@@ -32,6 +32,8 @@
 #include <linux/spinlock.h>
 #include <dt-bindings/input/gpio-keys.h>
 
+#include "../kernel/irq/internals.h"
+
 struct gpio_button_data {
 	const struct gpio_keys_button *button;
 	struct input_dev *input;
@@ -879,7 +881,9 @@ static int __maybe_unused
 gpio_keys_button_enable_wakeup(struct gpio_button_data *bdata)
 {
 	int error;
+	struct irq_desc *desc;
 
+	desc = irq_to_desc(bdata->irq);
 	error = enable_irq_wake(bdata->irq);
 	if (error) {
 		dev_err(bdata->input->dev.parent,
@@ -889,8 +893,11 @@ gpio_keys_button_enable_wakeup(struct gpio_button_data *bdata)
 	}
 
 	if (bdata->wakeup_trigger_type) {
+		mask_irq(desc);
 		error = irq_set_irq_type(bdata->irq,
 					 bdata->wakeup_trigger_type);
+		desc->irq_data.chip->irq_ack(&desc->irq_data);
+		unmask_irq(desc);
 		if (error) {
 			dev_err(bdata->input->dev.parent,
 				"failed to set wakeup trigger %08x for IRQ %d: %d\n",
@@ -907,13 +914,18 @@ static void __maybe_unused
 gpio_keys_button_disable_wakeup(struct gpio_button_data *bdata)
 {
 	int error;
+	struct irq_desc *desc;
 
+	desc = irq_to_desc(bdata->irq);
 	/*
 	 * The trigger type is always both edges for gpio-based keys and we do
 	 * not support changing wakeup trigger for interrupt-based keys.
 	 */
 	if (bdata->wakeup_trigger_type) {
+		mask_irq(desc);
 		error = irq_set_irq_type(bdata->irq, IRQ_TYPE_EDGE_BOTH);
+		desc->irq_data.chip->irq_ack(&desc->irq_data);
+		unmask_irq(desc);
 		if (error)
 			dev_warn(bdata->input->dev.parent,
 				 "failed to restore interrupt trigger for IRQ %d: %d\n",

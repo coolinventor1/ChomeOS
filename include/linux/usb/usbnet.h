@@ -48,6 +48,8 @@ struct usbnet {
 	struct net_device	*net;
 	int			msg_enable;
 	unsigned long		data[5];
+	u32			rx_speed;	/* in bps - NOT Mbps */
+	u32			tx_speed;	/* in bps - NOT Mbps */
 	u32			xid;
 	u32			hard_mtu;	/* count any extra framing */
 	size_t			rx_urb_size;	/* size for rx urbs */

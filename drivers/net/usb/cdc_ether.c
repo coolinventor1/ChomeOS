@@ -371,10 +371,13 @@ EXPORT_SYMBOL_GPL(usbnet_cdc_unbind);
 
 static void dumpspeed(struct usbnet *dev, __le32 *speeds)
 {
+	dev->tx_speed = __le32_to_cpu(speeds[0]);
+	dev->rx_speed = __le32_to_cpu(speeds[1]);
+
 	netif_info(dev, timer, dev->net,
 		   "link speeds: %u kbps up, %u kbps down\n",
-		   __le32_to_cpu(speeds[0]) / 1000,
-		   __le32_to_cpu(speeds[1]) / 1000);
+		   dev->tx_speed / 1000,
+		   dev->rx_speed / 1000);
 }
 
 void usbnet_cdc_status(struct usbnet *dev, struct urb *urb)

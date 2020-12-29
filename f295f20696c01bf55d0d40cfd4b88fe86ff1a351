@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7161c7f_526c2402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 291
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-29T11:19:45Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2596470 WIP: ASoC: rt1015: Modify register sequence for calibration to get better performance\n  CL:2537213 CHROMIUM: arm64: dts: mt8192: asurada: remove regulator-always-on property\n  CL:2603708 FROMLIST: drm/mediatek: dsi: Use IRQF_TRIGGER_NONE for dsi irq trigger type\n\nDrop:\n  CL:2135235 WIP: drm/mediatek: modify dsi",
+      "revId": "f295f20696c01bf55d0d40cfd4b88fe86ff1a351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

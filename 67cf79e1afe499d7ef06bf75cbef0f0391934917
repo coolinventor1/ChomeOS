@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c6b3fe_95f589b9",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-29T06:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f373956a_9d8d9c72",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6415d5c5_ac2fd637",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069ab845_ba403595",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-29T06:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6415d5c5_ac2fd637",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01a69dc_b12839bb",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-12-29T05:20:30Z",
       "side": 1,
       "message": "Add just before:\nerr_clk_enable:",
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7008a876_0b1d9db8",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-29T06:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01a69dc_b12839bb",
       "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ee522ca_06ba702a",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-29T06:34:14Z",
+      "side": 1,
+      "message": "If fact, power domain name is used for regulator lookup and can fix the debugfs warning(warning log is under below) in this new pm-domain driver. Not every domain with name need to get the regulator, if we just want to fix the debugfs warning log by adding names to power domains.\n\ndebugfs: Directory \u0027power-domain\u0027 with parent \u0027pm_genpd\u0027 already present!",
+      "parentUuid": "16e7dee0_85cfd6d6",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3fe4d7d_0dce6315",
         "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
         "patchSetId": 1
@@ -105,6 +183,30 @@
       "writtenOn": "2020-12-29T05:20:30Z",
       "side": 1,
       "message": "You can replace this with the shorthand: pd-\u003edata-\u003ename ?: node-\u003ename;",
+      "range": {
+        "startLine": 430,
+        "startChar": 18,
+        "endLine": 430,
+        "endChar": 63
+      },
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be209810_ec730a3a",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-29T06:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3fe4d7d_0dce6315",
       "range": {
         "startLine": 430,
         "startChar": 18,

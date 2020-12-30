@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a3b1b8_4707cb17",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-30T09:56:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ee522ca_06ba702a",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "67cf79e1afe499d7ef06bf75cbef0f0391934917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3fe4d7d_0dce6315",

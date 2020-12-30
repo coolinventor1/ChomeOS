@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd8d352_0319f4a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-12-30T19:22:41Z",
+      "side": 1,
+      "message": "LGTM except for missing info in the commit message (see comment on CL:2606595)\n\n",
+      "revId": "27478ff78428c4dc22a459160cf9c30ad7afb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

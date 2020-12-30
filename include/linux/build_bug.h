@@ -80,6 +80,7 @@
 
 #endif	/* __CHECKER__ */
 
+<<<<<<< HEAD   (97dd7c FROMLIST: HID: google: Get HID report on probe to confirm ta)
 /**
  * static_assert - check integer constant expression at build time
  *
@@ -98,5 +99,11 @@
  */
 #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
 #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+=======
+#ifdef __GENKSYMS__
+/* genksyms gets confused by _Static_assert */
+#define _Static_assert(expr, ...)
+#endif
+>>>>>>> BRANCH (0a2dbf Revert "media: mtk-vcodec: add missing put_device() call in )
 
 #endif	/* _LINUX_BUILD_BUG_H */

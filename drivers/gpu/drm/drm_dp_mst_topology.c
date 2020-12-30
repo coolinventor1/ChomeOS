@@ -4328,6 +4328,13 @@ bool drm_dp_mst_allocate_vcpi(struct drm_dp_mst_topology_mgr *mgr,
 	int ret;
 
 	if (slots < 0)
+<<<<<<< HEAD   (97dd7c FROMLIST: HID: google: Get HID report on probe to confirm ta)
+=======
+		return false;
+
+	port = drm_dp_get_validated_port_ref(mgr, port);
+	if (!port)
+>>>>>>> BRANCH (0a2dbf Revert "media: mtk-vcodec: add missing put_device() call in )
 		return false;
 
 	port = drm_dp_mst_topology_get_port_validated(mgr, port);
@@ -4346,8 +4353,13 @@ bool drm_dp_mst_allocate_vcpi(struct drm_dp_mst_topology_mgr *mgr,
 	ret = drm_dp_init_vcpi(mgr, &port->vcpi, pbn, slots);
 	if (ret) {
 		DRM_DEBUG_KMS("failed to init vcpi slots=%d max=63 ret=%d\n",
+<<<<<<< HEAD   (97dd7c FROMLIST: HID: google: Get HID report on probe to confirm ta)
 			      DIV_ROUND_UP(pbn, mgr->pbn_div), ret);
 		drm_dp_mst_topology_put_port(port);
+=======
+				DIV_ROUND_UP(pbn, mgr->pbn_div), ret);
+		drm_dp_put_port(port);
+>>>>>>> BRANCH (0a2dbf Revert "media: mtk-vcodec: add missing put_device() call in )
 		goto out;
 	}
 	DRM_DEBUG_KMS("initing vcpi for pbn=%d slots=%d\n",

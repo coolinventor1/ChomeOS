@@ -824,9 +824,8 @@
 			reg = <0 0x10228000 0 0x4000>;
 			interrupts = <GIC_SPI 203 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <3>;
-			clocks = <&infracfg CLK_INFRA_GCE>,
-				 <&infracfg CLK_INFRA_GCE_26M>;
-			clock-names = "gce", "gce-timer";
+			clocks = <&infracfg CLK_INFRA_GCE>;
+			clock-names = "gce";
 		};
 
 		emicen: emicen@10219000 {

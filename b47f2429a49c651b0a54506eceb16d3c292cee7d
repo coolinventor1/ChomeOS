@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3494c0_83be50cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2020-12-30T13:18:26Z",
+      "side": 1,
+      "message": "Add Vincent, \n\nHi LCFC team, \n\nAFAIK, the Dynamic SAR feature is not ready on Fibocom WWAN module, Will you please confirm that? ",
+      "revId": "b47f2429a49c651b0a54506eceb16d3c292cee7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

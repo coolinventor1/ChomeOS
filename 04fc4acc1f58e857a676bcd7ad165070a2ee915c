@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca77b34a_87511a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-12-30T18:03:44Z",
+      "side": 1,
+      "message": "This patch has been intentionally delayed to get test data without variant. Now that we have test data without this patch but only board-2.bin version 15. We can safely merge this.",
+      "revId": "04fc4acc1f58e857a676bcd7ad165070a2ee915c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

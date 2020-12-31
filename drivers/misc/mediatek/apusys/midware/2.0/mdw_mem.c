@@ -5,6 +5,8 @@
 
 #include <linux/slab.h>
 #include <linux/list.h>
+#include <linux/vmalloc.h>
+#include <linux/ktime.h>
 
 #include "apusys_drv.h"
 #include "mdw_cmn.h"
@@ -18,15 +20,20 @@
 #define APUSYS_VLM_START 0x1D800000
 #define APUSYS_VLM_SIZE 0x100000
 
+struct mdw_mem_history_mgr {
+	struct list_head list;
+	unsigned int count;
+	struct mutex mtx;
+};
+
 struct mdw_mem_mgr {
 	struct list_head list;
 	struct mutex mtx;
-
 	struct mdw_mem_ops *dops; //dram mem ops
 };
 
 static struct mdw_mem_mgr m_mgr;
-
+static struct mdw_mem_history_mgr mh_mgr;
 //----------------------------------------------
 void mdw_mem_u2k(struct apusys_mem *umem, struct apusys_kmem *kmem)
 {
@@ -65,6 +72,95 @@ static void mdw_mem_list_del(struct mdw_mem *mmem)
 	mutex_unlock(&m_mgr.mtx);
 }
 
+static int mdw_mem_history_tag(struct apusys_kmem *km, int mem_op)
+{
+	int ret = 0;
+	struct mdw_mem_history *mh = NULL;
+	struct mdw_mem_history *mh_delete = NULL;
+
+	if (!km) {
+		mdw_drv_err("Invalid kmem\n");
+		return -EINVAL;
+	}
+	mh = vzalloc(sizeof(struct mdw_mem_history));
+	if (!mh)
+		return -ENOMEM;
+
+	mh->op = mem_op;
+	memcpy(&mh->kmem, km, sizeof(struct apusys_kmem));
+	mh->stamp = ktime_get_boottime();
+
+	mutex_lock(&mh_mgr.mtx);
+	list_add_tail(&mh->h_item, &mh_mgr.list);
+	mh_mgr.count++;
+
+	if (mh_mgr.count > 10) {
+		mh_delete = list_first_entry(&mh_mgr.list, struct mdw_mem_history, h_item);
+		list_del(&mh_delete->h_item);
+		vfree(mh_delete);
+	}
+
+	mutex_unlock(&mh_mgr.mtx);
+
+	return ret;
+}
+
+
+int mdw_mem_history_print(struct seq_file *s)
+{
+	int ret = 0;
+	struct list_head *ptr;
+	struct mdw_mem_history *mh = NULL;
+	struct apusys_kmem *km;
+	int i = 0;
+
+	mutex_lock(&mh_mgr.mtx);
+
+	mdw_con_info(s,"------history-----\n");
+	list_for_each(ptr, &mh_mgr.list) {
+		mh = list_entry(ptr, struct mdw_mem_history, h_item);
+		km = &mh->kmem;
+		mdw_con_info(s,"mem %d (%d/0x%llx/0x%x/0x%x/%d/0x%x/0x%llx/0x%llx) - (%d/%lld)\n",
+			i, km->fd, km->uva, km->iova,
+			km->iova_size ? (km->iova + km->iova_size - 1) : 0,
+			km->size, km->iova_size, km->d, km->kva, mh->op, mh->stamp);
+		i++;
+	}
+	mdw_con_info(s,"------history-----\n");
+	mutex_unlock(&mh_mgr.mtx);
+
+	return ret;
+}
+
+static int mdw_mem_history_clear()
+{
+	int ret = 0;
+	struct list_head *ptr;
+	struct mdw_mem_history *mh = NULL;
+	struct apusys_kmem *km;
+	int i = 0;
+
+	mutex_lock(&mh_mgr.mtx);
+
+	mdw_drv_info("count %d\n", mh_mgr.count);
+
+	list_for_each(ptr, &mh_mgr.list) {
+		mh = list_entry(ptr, struct mdw_mem_history, h_item);
+		km = &mh->kmem;
+		mdw_drv_info("%d op %d, stamp %lld\n", i, mh->op, mh->stamp);
+		apu_mem_dbg(km);
+		list_del(&mh->h_item);
+		vfree(mh);
+		i++;
+	}
+
+	mutex_unlock(&mh_mgr.mtx);
+
+
+
+	return ret;
+}
+
 /**
  * Allocate memory with mapping to kva and iova.<br>
  * <b>Inputs</b><br>
@@ -96,6 +192,8 @@ int mdw_mem_alloc(struct mdw_mem *m)
 	m->kmem.property = APUSYS_MEM_PROP_ALLOC;
 	mdw_mem_list_add(m);
 
+	mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_ALLOC);
+
 	return ret;
 }
 
@@ -115,6 +213,9 @@ int mdw_mem_free(struct mdw_mem *m)
 
 	ret = m_mgr.dops->free(&m->kmem);
 	mdw_mem_list_del(m);
+
+	mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_FREE);
+
 
 	return ret;
 }
@@ -149,6 +250,8 @@ int mdw_mem_import(struct mdw_mem *m)
 	m->kmem.property = APUSYS_MEM_PROP_IMPORT;
 	mdw_mem_list_add(m);
 
+	mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_IMPORT);
+
 	return ret;
 }
 
@@ -168,6 +271,9 @@ int mdw_mem_unimport(struct mdw_mem *m)
 
 	ret = m_mgr.dops->unmap_iova(&m->kmem);
 	mdw_mem_list_del(m);
+
+	if (!ret)
+		mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_UNIMPORT);
 
 	return ret;
 }
@@ -190,6 +296,9 @@ int mdw_mem_map(struct mdw_mem *m)
 	m->kmem.property = APUSYS_MEM_PROP_MAP;
 	mdw_mem_list_add(m);
 
+	if (!ret)
+		mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_MAP);
+
 	return 0;
 
 fail_map_iova:
@@ -200,6 +309,7 @@ fail_map_kva:
 
 int mdw_mem_unmap(struct mdw_mem *m)
 {
+	int ret = 0;
 	if (!m_mgr.dops || !m_mgr.dops->unmap_iova || !m_mgr.dops->unmap_kva)
 		return -ENODEV;
 
@@ -207,7 +317,10 @@ int mdw_mem_unmap(struct mdw_mem *m)
 	m_mgr.dops->unmap_kva(&m->kmem);
 	mdw_mem_list_del(m);
 
-	return 0;
+	if (!ret)
+		mdw_mem_history_tag(&m->kmem, APUSYS_MEM_OP_UNMAP);
+
+	return ret;
 }
 
 int mdw_mem_flush(struct apusys_kmem *km)
@@ -234,10 +347,16 @@ int mdw_mem_invalidate(struct apusys_kmem *km)
  */
 int mdw_mem_map_iova(struct apusys_kmem *km)
 {
+	int ret = 0;
 	if (!m_mgr.dops || !m_mgr.dops->map_iova)
 		return -ENODEV;
 
-	return m_mgr.dops->map_iova(km);
+	ret = m_mgr.dops->map_iova(km);
+
+	if (!ret)
+		mdw_mem_history_tag(km, APUSYS_MEM_OP_MAP_IOVA);
+
+	return ret;
 }
 
 /**
@@ -247,10 +366,17 @@ int mdw_mem_map_iova(struct apusys_kmem *km)
  */
 int mdw_mem_unmap_iova(struct apusys_kmem *km)
 {
+	int ret = 0;
+
 	if (!m_mgr.dops || !m_mgr.dops->unmap_iova)
 		return -ENODEV;
 
-	return m_mgr.dops->unmap_iova(km);
+	ret = m_mgr.dops->unmap_iova(km);
+
+	if (!ret)
+		mdw_mem_history_tag(km, APUSYS_MEM_OP_UNMAP_IOVA);
+
+	return ret;
 }
 
 /**
@@ -261,10 +387,16 @@ int mdw_mem_unmap_iova(struct apusys_kmem *km)
  */
 int mdw_mem_map_kva(struct apusys_kmem *km)
 {
+	int ret = 0;
+
 	if (!m_mgr.dops || !m_mgr.dops->map_kva)
 		return -ENODEV;
 
-	return m_mgr.dops->map_kva(km);
+	ret = m_mgr.dops->map_kva(km);
+	if (!ret)
+		mdw_mem_history_tag(km, APUSYS_MEM_OP_MAP_KVA);
+
+	return ret;
 }
 
 /**
@@ -274,10 +406,16 @@ int mdw_mem_map_kva(struct apusys_kmem *km)
  */
 int mdw_mem_unmap_kva(struct apusys_kmem *km)
 {
+	int ret = 0;
+
 	if (!m_mgr.dops || !m_mgr.dops->unmap_kva)
 		return -ENODEV;
 
-	return m_mgr.dops->unmap_kva(km);
+	ret = m_mgr.dops->unmap_kva(km);
+	if (!ret)
+		mdw_mem_history_tag(km, APUSYS_MEM_OP_UNMAP_KVA);
+
+	return ret;
 }
 
 unsigned int mdw_mem_get_support(void)
@@ -316,6 +454,11 @@ int mdw_mem_init(void)
 	mutex_init(&m_mgr.mtx);
 	INIT_LIST_HEAD(&m_mgr.list);
 
+
+	memset(&mh_mgr, 0, sizeof(mh_mgr));
+	mutex_init(&mh_mgr.mtx);
+	INIT_LIST_HEAD(&mh_mgr.list);
+
 #ifdef APUSYS_OPTIONS_MEM_DMA
 	m_mgr.dops = mdw_mops_dma();
 #endif
@@ -327,6 +470,9 @@ int mdw_mem_init(void)
 
 void mdw_mem_exit(void)
 {
+
+	mdw_mem_history_clear();
+
 	if (m_mgr.dops)
 		m_mgr.dops->exit();
 }

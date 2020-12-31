@@ -69,7 +69,6 @@
 			compatible = "arm,cortex-a55";
 			reg = <0x000>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 0>;
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
@@ -82,7 +81,6 @@
 			compatible = "arm,cortex-a55";
 			reg = <0x100>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 0>;
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
@@ -95,7 +93,6 @@
 			compatible = "arm,cortex-a55";
 			reg = <0x200>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 0>;
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
@@ -108,7 +105,6 @@
 			compatible = "arm,cortex-a55";
 			reg = <0x300>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 0>;
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
@@ -121,7 +117,6 @@
 			compatible = "arm,cortex-a76";
 			reg = <0x400>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 1>;
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
@@ -134,7 +129,6 @@
 			compatible = "arm,cortex-a76";
 			reg = <0x500>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 1>;
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
@@ -147,7 +141,6 @@
 			compatible = "arm,cortex-a76";
 			reg = <0x600>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 1>;
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
@@ -160,7 +153,6 @@
 			compatible = "arm,cortex-a76";
 			reg = <0x700>;
 			enable-method = "psci";
-			mtk-freq-domain = <&cpufreq_hw 1>;
 			clock-frequency = <2171000000>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			next-level-cache = <&l2_1>;
@@ -432,13 +424,6 @@
 		#size-cells = <2>;
 		compatible = "simple-bus";
 		ranges;
-
-		cpufreq_hw: cpufreq@0011bc00 {
-			compatible = "mediatek,cpufreq-hw";
-			reg = <0 0x0011bc10 0 0x460>, <0 0x0011bca0 0 0x460>;
-			reg-names = "freq-domain0", "freq-domain1";
-			#freq-domain-cells = <1>;
-		};
 
 		gic: interrupt-controller@c000000 {
 			compatible = "arm,gic-v3";

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855b73de_ee45b070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 292
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2020-12-31T03:09:52Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2606896 WIP: mailbox: mediatek: add controy_by_sw private data\n  CL:2606895 WIP: arm64: dts: remove gce useless clock\n",
+      "revId": "1ae6fa6adc4c5f9ec322d38fe456be531281c1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

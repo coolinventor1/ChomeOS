@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d62cb9_e8a7e950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-31T08:56:20Z",
+      "side": 1,
+      "message": "v2:\n\nadd CL:2608084, fix CL:2607127",
+      "revId": "e1a313844234fc218f1f68ab78e85c31ecca7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

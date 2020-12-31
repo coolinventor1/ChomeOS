@@ -6,6 +6,9 @@
 #ifndef __APUSYS_MDW_MEM_H__
 #define __APUSYS_MDW_MEM_H__
 
+#include <linux/time.h>
+#include <linux/ktime.h>
+
 #include "apusys_drv.h"
 
 enum {
@@ -15,6 +18,22 @@ enum {
 	APUSYS_MEM_PROP_MAP,
 	APUSYS_MEM_PROP_MAX,
 };
+
+enum {
+	APUSYS_MEM_OP_NONE,
+	APUSYS_MEM_OP_ALLOC,
+	APUSYS_MEM_OP_FREE,
+	APUSYS_MEM_OP_IMPORT,
+	APUSYS_MEM_OP_UNIMPORT,
+	APUSYS_MEM_OP_MAP,
+	APUSYS_MEM_OP_UNMAP,
+	APUSYS_MEM_OP_MAP_KVA,
+	APUSYS_MEM_OP_UNMAP_KVA,
+	APUSYS_MEM_OP_MAP_IOVA,
+	APUSYS_MEM_OP_UNMAP_IOVA,
+	APUSYS_MEM_OP_MAX,
+};
+
 
 struct apusys_kmem {
 	unsigned long long uva;
@@ -53,6 +72,15 @@ struct mdw_mem {
 	struct list_head u_item; // to usr list
 };
 
+
+struct mdw_mem_history {
+	struct apusys_kmem kmem;
+	struct list_head h_item; // to history list
+	int op;  // Memory Operation
+	ktime_t stamp;
+};
+
+
 int mdw_mem_alloc(struct mdw_mem *m);
 int mdw_mem_free(struct mdw_mem *m);
 int mdw_mem_map(struct mdw_mem *m);
@@ -76,5 +104,6 @@ void mdw_mem_u2k(struct apusys_mem *umem, struct apusys_kmem *kmem);
 void mdw_mem_k2u(struct apusys_kmem *kmem, struct apusys_mem *umem);
 uint64_t apusys_mem_query_kva(uint32_t iova);
 uint32_t apusys_mem_query_iova(uint64_t kva);
+int mdw_mem_history_print(struct seq_file *s);
 
 #endif

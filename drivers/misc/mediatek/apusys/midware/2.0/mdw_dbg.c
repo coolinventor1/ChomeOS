@@ -165,7 +165,7 @@ static int mdw_dbg_dump_mem(struct seq_file *s, void *unused)
 {
 	//mdw_user_print_log();
 	//TODO
-	//mdw_user_show_log(s);
+	mdw_mem_history_print(s);
 	return 0;
 }
 

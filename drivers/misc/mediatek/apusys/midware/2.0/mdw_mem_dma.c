@@ -95,52 +95,6 @@ err:
 	if (ret)
 		dma_buf_put(d);
 
-
-#if 0
-	void *buffer = NULL;
-	struct dma_buf *d = NULL;
-
-	mdw_mem_debug("+\n");
-
-	if (!md.dev) {
-		mdw_drv_err("No memory device\n");
-		return -EINVAL;
-	}
-
-	/* check argument */
-	if (!mem) {
-		mdw_drv_err("invalid argument\n");
-		return -EINVAL;
-	}
-
-	d = dma_buf_get(mem->fd);
-	if (IS_ERR_OR_NULL(d)) {
-		ret = PTR_ERR(d);
-		mdw_drv_err("dma_buf_get(%d) failed: %d\n", mem->fd, ret);
-		return -EBADF;
-	}
-
-	ret = dma_buf_begin_cpu_access(d, DMA_FROM_DEVICE);
-	if (ret) {
-		mdw_drv_err("dma_buf_begin_cpu_access fail(%p)\n", d);
-		goto err;
-	}
-	/* map kernel va*/
-	buffer = dma_buf_kmap(d, 0);
-	if (IS_ERR_OR_NULL(buffer)) {
-		mdw_drv_err("map kernel va fail(%p)\n",	d);
-		ret = -ENOMEM;
-		goto err;
-	}
-
-	mem->d = d;
-	mem->kva = (uint64_t)buffer;
-	apu_mem_dbg(mem);
-
-err:
-	if (ret)
-		dma_buf_put(d);
-#endif
 	return ret;
 }
 

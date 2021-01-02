@@ -5,8 +5,6 @@
 #ifndef __APUSYS_CORE_H__
 #define __APUSYS_CORE_H__
 
-#include "mdw_drv.h"
-
 struct apusys_core_info {
 	struct dentry *dbg_root;
 };

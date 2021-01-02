@@ -602,6 +602,13 @@
 	regulator-always-on;
 };
 
+&apusys_power {
+	vvpu-supply = <&mt6359_vproc1_buck_reg>;
+	vmdla-supply = <&mt6359_vproc2_buck_reg>;
+	vsram_apu-supply = <&mt6359_vsram_md_ldo_reg>;
+	vcore-supply = <&mt6359_vgpu11_buck_reg>;
+};
+
 &apuspm {
 	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
 	apu_top: power-domain@0 {

@@ -2258,10 +2258,13 @@
 			compatible = "mediatek,apusys_power";
 			reg = <0 0x190f1000 0 0x1000>,
 				  <0 0x190f0000 0 0x1000>,
-				  <0 0x19029000 0 0x1000>;
+				  <0 0x190f2000 0 0x1000>;
 			reg-names = "apusys_pcu",
 					"apusys_rpc",
-					"apusys_vcore";
+					"apusys_ao_ctl";
+			mediatek,scpsys = <&scpsys>;
+			mediatek,apu_conn = <&apu_conn>;
+			mediatek,apu_vcore = <&apu_vcore>;
 			nvmem-cells = <&efuse_segment &apu_pod19 &apu_pod26>;
 			nvmem-cell-names = "efuse_segment", "efuse_pod19", "efuse_pod26";
 			power-domains = <&apuspm MT8192_POWER_DOMAIN_APUSYS_TOP>;

@@ -18,6 +18,7 @@
 #include "apusys_power_debug.h"
 #include "apusys_power_internal.h"
 #include "apusys_power_reg.h"
+#include "apusys_power_remote_ex.h"
 #include "apusys_power_user.h"
 #include "apusys_power_driver.h"
 
@@ -167,6 +168,9 @@ void get_current_power_info(struct apusys_power_device *apusys_power,
 	mdla_0 = (apu_get_power_on_status(MDLA0)) ? info->dsp5_freq : 0;
 	rem_nsec = do_div(info->id, 1000000000);
 
+	// to know uP power state
+	info->uP_boot_stat = get_uP_boot_state();
+
 	if (info->type == 1) {
 		// including APUsys pwr related reg
 		apusys_power_reg_dump(apusys_power, info);
@@ -266,8 +270,8 @@ int apu_power_dump_curr_status(struct seq_file *s, int oneline_str)
 	seq_puts(s, "\n");
 
 	seq_printf(s,
-	"rpc_intf_rdy:0x%x, spm_wakeup:0x%x,\nvcore_cg_con:0x%x, conn_cg_con:0x%x\nvpu0_cg_con:0x%x, vpu1_cg_con:0x%x, mdla0_cg_con:0x%x\n",
-		info.rpc_intf_rdy, info.spm_wakeup,
+	"rpc_intf_rdy:0x%x, spm_wakeup:0x%x, uP_boot_stat:%d\nvcore_cg_con:0x%x, conn_cg_con:0x%x\nvpu0_cg_con:0x%x, vpu1_cg_con:0x%x, mdla0_cg_con:0x%x\n",
+		info.rpc_intf_rdy, info.spm_wakeup, info.uP_boot_stat,
 		info.vcore_cg_stat, info.conn_cg_stat,
 		info.vpu0_cg_stat, info.vpu1_cg_stat,
 		info.mdla0_cg_stat);
@@ -343,6 +347,13 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 			aputop_power_off(apusys_power);
 		break;
 
+	case 5: // debug power wrapper
+		if (opp == 0)
+			debug_power_wrapper(0);
+		else
+			debug_power_wrapper(1);
+		break;
+
 	default:
 		LOG_WRN("%s invalid type %d !\n", __func__, type);
 	}
@@ -357,6 +368,13 @@ static void change_log_level(int new_level)
 	LOG_INF("%s, new log level = %d\n", __func__, g_pwr_log_level);
 }
 
+static void change_ulog_level(int new_level)
+{
+	g_pwr_ulog_level = new_level;
+	change_log_level_remote(new_level);
+	LOG_INF("%s, new ulog level = %d\n", __func__, g_pwr_ulog_level);
+}
+
 static int apusys_debug_power_show(struct seq_file *s, void *unused)
 {
 	//sync_stat_from_uP();
@@ -369,7 +387,9 @@ static int apusys_debug_power_show(struct seq_file *s, void *unused)
 		apu_power_dump_curr_status(s, 0);
 		break;
 	case POWER_PARAM_LOG_LEVEL:
+	case POWER_PARAM_ULOG_LEVEL:
 		seq_printf(s, "g_pwr_log_level = %d\n", g_pwr_log_level);
+		seq_printf(s, "g_pwr_ulog_level = %d\n", g_pwr_ulog_level);
 		break;
 	default:
 		apu_power_dump_curr_status(s, 1); // one line string
@@ -391,8 +411,16 @@ static int apusys_set_power_parameter(
 
 	switch (param) {
 	case POWER_PARAM_FIX_OPP:
+		if (args[0] == 0) {
+			update_fixed_opp_by_reg(apusys_power, 0xffffffff);
+			power_notify_uP_opp_limit(OPP_LIMIT_FIX_OPP);
+		}
 		break;
 	case POWER_PARAM_DVFS_DEBUG:
+		if (args[0] >= 0 && args[0] <= 0xffffffff) {
+			update_fixed_opp_by_reg(apusys_power, args[0]);
+			power_notify_uP_opp_limit(OPP_LIMIT_DVFS_DEBUG);
+		}
 		break;
 	case POWER_PARAM_GET_POWER_REG:
 		break;
@@ -444,6 +472,20 @@ static int apusys_set_power_parameter(
 		else
 			change_log_level(args[0]);
 		break;
+	case POWER_PARAM_ULOG_LEVEL:
+		ret = (argc == 1) ? 0 : -EINVAL;
+		if (ret) {
+			LOG_ERR(
+				"invalid argument, expected:1, received:%d\n",
+				argc);
+			goto out;
+		}
+		if (args[0] == 9)
+			g_debug_option = POWER_PARAM_ULOG_LEVEL;
+		else
+			change_ulog_level(args[0]);
+		break;
+
 	default:
 		LOG_ERR("unsupport the power parameter:%d\n", param);
 		break;
@@ -490,8 +532,10 @@ static ssize_t apusys_debug_power_write(struct file *filp,
 		param = POWER_PARAM_OPP_TABLE;
 	else if (strcmp(token, "curr_status") == 0)
 		param = POWER_PARAM_CURR_STATUS;
-	else if (strcmp(token, "log_level") == 0)
+	else if (strcmp(token, "klog") == 0)
 		param = POWER_PARAM_LOG_LEVEL;
+	else if (strcmp(token, "ulog") == 0)
+		param = POWER_PARAM_ULOG_LEVEL;
 	else {
 		ret = -EINVAL;
 		LOG_ERR("no power param[%s]!\n", token);

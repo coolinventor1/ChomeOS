@@ -20,13 +20,46 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_power_table.h"
 #include "apusys_power_debug.h"
+#include "apusys_power_remote_ex.h"
 
+// apusys_rv
+#include "apu.h"
+#include "apu_config.h"
+
+struct apusys_chip_data apusys_chip;
 static uint8_t apu_power_status[APUSYS_DVFS_USER_NUM];
 static uint8_t apu_power_status_prev[APUSYS_DVFS_USER_NUM];
 spinlock_t pwr_info_lock;  /* MT8192 TODO, not global? */
 
 static const char *efuse_field[APUSYS_EFUSE_NUM] = {
 	"efuse_segment", "efuse_pod19", "efuse_pod26"};
+
+int power_set_chip_info(struct mtk_apu *apu)
+{
+	struct apusys_chip_data *chip_data;
+
+	if (!apu) {
+		LOG_ERR("%s invalid argument: apu\n", __func__);
+		return -EINVAL;
+	}
+
+	if (!(apu->conf_buf)) {
+		LOG_ERR("%s invalid argument: apu->conf_buf\n", __func__);
+		return -EINVAL;
+	}
+
+	chip_data = (struct apusys_chip_data *)
+		get_apu_config_user_ptr(apu->conf_buf, eAPUSYS_CHIP_DATA);
+	memset((void *)chip_data, 0, sizeof(struct apusys_chip_data));
+
+	chip_data->s_code = apusys_chip.s_code;
+	chip_data->b_code = apusys_chip.b_code;
+	chip_data->r_code = apusys_chip.r_code;
+	chip_data->a_code = apusys_chip.a_code;
+
+	return 0;
+}
+EXPORT_SYMBOL(power_set_chip_info);
 
 static int apusys_chip_data_init(struct device *dev)
 {
@@ -55,6 +88,15 @@ static int apusys_chip_data_init(struct device *dev)
 
 		kfree(buf[i]);
 	}
+
+	apusys_chip.s_code = apusys_power->efuse[EF_SEGMENT];
+	apusys_chip.b_code = apusys_power->efuse[EF_POD26];
+	apusys_chip.r_code = apusys_power->efuse[EF_POD19];
+#ifdef AGING_MARGIN
+	apusys_chip.a_code = 0x1;
+#else
+	apusys_chip.a_code = 0x0;
+#endif
 	apusys_opps.opps = dvfs_table_0;
 
 	if (apusys_power->efuse[EF_SEGMENT] == 0x0)
@@ -373,6 +415,22 @@ void _uninit_platform_resource(struct platform_device *pdev)
 	unprepare_regulator(VPU_BUCK, dev);
 	unprepare_regulator(MDLA_BUCK, dev);
 	unprepare_apu_clock();
+}
+
+int32_t _apusys_thermal_en_throttle(enum DVFS_USER user, enum APU_OPP_INDEX opp)
+{
+	update_thermal_opp_by_reg(user, (int)opp);
+	power_notify_uP_opp_limit(OPP_LIMIT_THERM);
+
+	return 0;
+}
+
+int32_t _apusys_thermal_dis_throttle(enum DVFS_USER user)
+{
+	update_thermal_opp_by_reg(user, (int)0);
+	power_notify_uP_opp_limit(OPP_LIMIT_THERM);
+
+	return 0;
 }
 
 void _apu_device_set_opp(struct apusys_power_device *apusys_power,

@@ -7,6 +7,7 @@
 #define _APUSYS_LOG_H_
 
 extern int g_pwr_log_level;
+extern int g_pwr_ulog_level;
 
 enum {
 	APUSYS_PWR_LOG_ERR,

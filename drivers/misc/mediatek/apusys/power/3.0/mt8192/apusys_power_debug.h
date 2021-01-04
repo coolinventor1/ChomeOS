@@ -6,6 +6,8 @@
 #ifndef _APUSYS_POWER_DEBUG_H_
 #define _APUSYS_POWER_DEBUG_H_
 
+#include "apusys_core.h"
+
 enum APUSYS_POWER_PARAM {
 	POWER_PARAM_FIX_OPP,
 	POWER_PARAM_DVFS_DEBUG,
@@ -42,6 +44,7 @@ struct apu_power_info {
 	unsigned int power_lock;
 	unsigned int type;
 	unsigned int force_print;
+	int uP_boot_stat;
 	unsigned long long id;
 };
 

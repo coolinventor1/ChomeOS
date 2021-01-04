@@ -98,6 +98,11 @@ int devfreq_set_target(struct device *dev, unsigned long *freq, u32 flags)
 
 	apusys_opps.thermal_opp[dvfs_user] = normalize_opp;
 
+	if (normalize_opp == 0)
+		_apusys_thermal_dis_throttle(dvfs_user);
+	else
+		_apusys_thermal_en_throttle(dvfs_user, normalize_opp);
+
 	return 0;
 }
 

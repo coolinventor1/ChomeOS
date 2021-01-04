@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277fbfff_9c056be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-04T03:12:31Z",
+      "side": 1,
+      "message": "Add FROMLIST: tag.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "8daff75464318b834c7f0c5fb21b42921e20dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f87a8e1_e8a04c8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-04T03:12:31Z",
+      "side": 1,
+      "message": "(am from https://patchwork.kernel.org/project/linux-mediatek/patch/1607586516-6547-2-git-send-email-hector.yuan@mediatek.com/)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 116
+      },
+      "revId": "8daff75464318b834c7f0c5fb21b42921e20dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb72aff1_b404b397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-04T03:12:31Z",
+      "side": 1,
+      "message": "BUG\u003db:160296339\nTEST\u003d(how to test it)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "8daff75464318b834c7f0c5fb21b42921e20dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

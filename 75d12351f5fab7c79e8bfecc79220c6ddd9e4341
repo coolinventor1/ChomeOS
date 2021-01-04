@@ -16,6 +16,24 @@
       "message": "What is the meaning of tag FROMLIST? otherwise CL looks good. There are no crashes seen while running the sanity.",
       "revId": "75d12351f5fab7c79e8bfecc79220c6ddd9e4341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e4d04b_cdc4cce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-04T10:04:35Z",
+      "side": 1,
+      "message": "FROMLIST: use this tag when a patch has been sent to a public mailing list for review, but hasn\u0027t yet been merged anywhere.",
+      "parentUuid": "799afd48_9cbe39ec",
+      "revId": "75d12351f5fab7c79e8bfecc79220c6ddd9e4341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -219,3 +219,13 @@ void mtk_deinit_msg_queue(
 	msg_queue->init_ok = false;
 }
 
+void mtk_vdec_core_unlock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_unlock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+
+void mtk_vdec_core_lock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+

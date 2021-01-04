@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966c50e6_59c4aa58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-04T07:29:09Z",
+      "side": 1,
+      "message": "Able to write into ani_level. There was no errors thrown. But could not confirm whether the ani_level written with proper values, as failing to read ani_level.",
+      "revId": "e44d598c9dee59520d00a32a79fef73df5f44875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

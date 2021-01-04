@@ -7,10 +7,10 @@
 #include <linux/pm_runtime.h>
 
 #include "apusys_log.h"
+#include "apusys_power.h"
 #include "apusys_power_reg.h"
 #include "apusys_power_api.h"
 #include "apusys_power_debug.h"
-
 
 /**********************************************
  * macro for clock management operation

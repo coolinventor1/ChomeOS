@@ -7,18 +7,76 @@
 #define _APUSYS_POWER_H_
 
 #include <linux/platform_device.h>
-#include "apusys_power_internal.h"
-#include "apusys_power_user.h"
 
 /******************************************************
  * for apusys power platform device API
  ******************************************************/
+
+enum EFUSE_INOF {
+	EF_SEGMENT = 0,	// 30
+	EF_POD19 = 1,	// 69
+	EF_POD26 = 2,	// 209
+	APUSYS_EFUSE_NUM,
+};
+
+enum POWER_CALLBACK_USER {
+	IOMMU = 0,
+	REVISOR = 1,
+	MNOC = 2,
+	DEVAPC = 3,
+	APUSYS_POWER_CALLBACK_USER_NUM,
+};
+
+enum DVFS_USER {
+	VPU0 = 0,
+	VPU1,
+	MDLA0,
+	APUSYS_DVFS_USER_NUM,
+
+	EDMA = 0x10,	// power user only
+	REVISER, // power user only
+	APUSYS_POWER_USER_NUM,
+};
+
+// do not remove TYPE_MDLA even if no mdla device in your platform
+enum DVFS_USER_TYPE {
+	TYPE_VPU,
+	TYPE_MDLA,
+	DVFS_USER_TYPE_NUM,
+	TYPE_UNKNOWN,
+};
 
 // keep power data for vpu, mdla engine driver (per core usage)
 struct apu_dev_power_data {
 	int dev_type;
 	int dev_core;
 	void *pdata;
+};
+
+struct power_base_data {
+	struct device *dev;
+	void __iomem *ao_ctl_base_addr;
+	void __iomem *rpc_base_addr;
+	void __iomem *pcu_base_addr;
+	void __iomem *vcore_base_addr;
+	void __iomem *conn_base_addr;
+	void __iomem *spm_base_addr;
+	void __iomem *vpu0_base_addr;
+	void __iomem *vpu1_base_addr;
+	void __iomem *mdla0_base_addr;
+};
+
+struct apusys_power_device {
+	struct device *dev;
+	struct workqueue_struct *apusys_power_wq;
+	struct task_struct *power_task_handle;
+	struct power_base_data power_base;
+	spinlock_t pwr_info_lock;
+	struct regulator *vvpu_reg_id;
+	struct regulator *vmdla_reg_id;
+	struct regulator *vcore_reg_id;
+	struct regulator *vsram_reg_id;
+	u32 efuse[APUSYS_EFUSE_NUM];
 };
 
 /* APUSYS Common Usage */

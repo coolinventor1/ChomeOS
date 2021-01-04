@@ -6,6 +6,7 @@
 #ifndef _APUSYS_POWER_API_H_
 #define _APUSYS_POWER_API_H_
 
+#include "apusys_power.h"
 #include "apusys_power_user.h"
 #include "apusys_power_internal.h"
 #include "apusys_power_debug.h"

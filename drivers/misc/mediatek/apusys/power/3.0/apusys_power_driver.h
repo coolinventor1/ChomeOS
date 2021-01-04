@@ -8,6 +8,7 @@
 
 #include <linux/platform_device.h>
 
+#include "apusys_power.h"
 #include "apusys_power_user.h"
 #include "apusys_power_internal.h"
 

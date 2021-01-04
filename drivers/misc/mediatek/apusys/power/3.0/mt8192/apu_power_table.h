@@ -8,6 +8,7 @@
 
 #include <linux/types.h>
 
+#include "apusys_power.h"
 #include "apusys_power_user.h"
 
 enum APU_OPP_INDEX {

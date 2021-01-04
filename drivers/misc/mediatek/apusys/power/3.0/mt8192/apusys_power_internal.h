@@ -26,43 +26,10 @@
 #define MDLA_DEV_ENABLE_COOLING		(1)
 #define DEVFREQ_POOLING_INTERVAL        (0) // ms, 0 means event trigger
 
-enum EFUSE_INOF {
-	EF_SEGMENT = 0,	// 30
-	EF_POD19 = 1,	// 69
-	EF_POD26 = 2,	// 209
-	APUSYS_EFUSE_NUM,
-};
-
 enum SEGMENT_INFO {
 	SEGMENT_0 = 0,	// 5G_A++
 	SEGMENT_1 = 1,	// 5G_A
 	SEGMENT_2 = 2,	// 5G_A+(defalut)
-};
-
-struct power_base_data {
-	struct device *dev;
-	void __iomem *ao_ctl_base_addr;
-	void __iomem *rpc_base_addr;
-	void __iomem *pcu_base_addr;
-	void __iomem *vcore_base_addr;
-	void __iomem *conn_base_addr;
-	void __iomem *spm_base_addr;
-	void __iomem *vpu0_base_addr;
-	void __iomem *vpu1_base_addr;
-	void __iomem *mdla0_base_addr;
-};
-
-struct apusys_power_device {
-	struct device *dev;
-	struct workqueue_struct *apusys_power_wq;
-	struct task_struct *power_task_handle;
-	struct power_base_data power_base;
-	spinlock_t pwr_info_lock;
-	struct regulator *vvpu_reg_id;
-	struct regulator *vmdla_reg_id;
-	struct regulator *vcore_reg_id;
-	struct regulator *vsram_reg_id;
-	u32 efuse[APUSYS_EFUSE_NUM];
 };
 
 // for callback func of iommu driver usage

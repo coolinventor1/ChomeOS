@@ -6,33 +6,6 @@
 #ifndef _APUSYS_POWER_USER_H_
 #define _APUSYS_POWER_USER_H_
 
-enum POWER_CALLBACK_USER {
-	IOMMU = 0,
-	REVISOR = 1,
-	MNOC = 2,
-	DEVAPC = 3,
-	APUSYS_POWER_CALLBACK_USER_NUM,
-};
-
-enum DVFS_USER {
-	VPU0 = 0,
-	VPU1,
-	MDLA0,
-	APUSYS_DVFS_USER_NUM,
-
-	EDMA = 0x10,	// power user only
-	REVISER, // power user only
-	APUSYS_POWER_USER_NUM,
-};
-
-// do not remove TYPE_MDLA even if no mdla device in your platform
-enum DVFS_USER_TYPE {
-	TYPE_VPU,
-	TYPE_MDLA,
-	DVFS_USER_TYPE_NUM,
-	TYPE_UNKNOWN,
-};
-
 enum DVFS_VOLTAGE {
 	DVFS_VOLT_NOT_SUPPORT = 0,
 	DVFS_VOLT_00_550000_V = 550000,

@@ -120,4 +120,11 @@ bool mtk_vcodec_msg_lat_buf_is_full(struct mtk_vdec_msg_queue *msg_queue);
 void mtk_vcodec_msg_queue_deinit(
 	struct mtk_vcodec_ctx *ctx,
 	struct mtk_vdec_msg_queue *msg_queue);
+
+/**
+ * mtk_vcodec_core_thead - used for core decoder.
+ * @data: private data used for each codec
+ */
+int mtk_vcodec_core_thead(void *data);
+
 #endif

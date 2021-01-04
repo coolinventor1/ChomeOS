@@ -12,6 +12,8 @@ struct apusys_core_info {
 /* declare init/exit func at other module */
 int apusys_post_init(void);
 void apusys_post_exit(void);
+int power_wrapper_init(struct apusys_core_info *apu_core_info);
+void power_wrapper_uninit(void);
 int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int apumem_init(struct apusys_core_info *info);
@@ -22,6 +24,7 @@ void apumem_exit(void);
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
+	power_wrapper_init,
 	apumem_init,
 	mdw_init,
 };
@@ -33,6 +36,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 static void (*apusys_post_exit_func[])(void) = {
 	mdw_exit,
 	apumem_exit,
+	power_wrapper_uninit,
 };
 
 #endif

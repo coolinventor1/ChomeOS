@@ -220,3 +220,50 @@ void mtk_vcodec_msg_queue_deinit(
 
 	msg_queue->init_done = false;
 }
+
+void mtk_vcodec_core_unlock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_unlock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+
+void mtk_vcodec_core_lock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+
+int mtk_vcodec_core_thead(void *data)
+{
+	struct mtk_vcodec_dev *dev = data;
+	struct mtk_vdec_lat_buf *lat_buf;
+	struct mtk_vcodec_ctx *ctx;
+
+	set_freezable();
+	for (;;) {
+		try_to_freeze();
+		if (kthread_should_stop())
+			break;
+
+		lat_buf = mtk_vcodec_msg_get_core_buf(dev);
+		if (!lat_buf)
+			continue;
+
+		ctx = lat_buf->ctx;
+		mtk_vcodec_core_lock(ctx);
+		mtk_vcodec_set_curr_ctx(dev, ctx, MTK_VDEC_CORE);
+		mtk_vcodec_dec_pw_on(dev, MTK_VDEC_CORE);
+		mtk_vcodec_dec_clock_on(dev, MTK_VDEC_CORE);
+		if (!lat_buf->core_decode)
+			mtk_v4l2_err("Core decode callback func is NULL");
+		else
+			lat_buf->core_decode(lat_buf);
+		mtk_vcodec_dec_clock_off(dev, MTK_VDEC_CORE);
+		mtk_vcodec_dec_pw_off(dev, MTK_VDEC_CORE);
+		mtk_vcodec_set_curr_ctx(dev, NULL, MTK_VDEC_CORE);
+		mtk_vcodec_core_unlock(ctx);
+
+		mtk_vcodec_msg_queue_buf_to_lat(lat_buf);
+	}
+
+	mtk_v4l2_debug(3, "Video Capture Thread End");
+	return 0;
+}

@@ -21,9 +21,6 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
 # common include path
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/mem_alloc/
 
-# core makefile
-apusys-objs += core/apusys_core.o
-
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apu_top/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += power/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/

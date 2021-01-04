@@ -76,13 +76,12 @@ int apu_config_setup(struct mtk_apu *apu)
 		dev_info(apu->dev, "apu ipi config init failed\n");
 		goto out;
 	}
-//@@@
-//@@@	ret = vpu_set_init_info(apu);
-//@@@	if (ret) {
-//@@@		dev_err(apu->dev, "apu vpu config init failed\n");
-//@@@		goto out;
-//@@@	}
-//@@@
+
+	ret = vpu_set_init_info(apu);
+	if (ret) {
+		dev_err(apu->dev, "apu vpu config init failed\n");
+		goto out;
+	}
 
 	ret = sw_logger_config_init(apu);
 	if (ret) {

@@ -74,7 +74,7 @@ int mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
 		comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 		if (!comp_dev) {
 			mtk_v4l2_err("Failed to get hw dev\n");
-			return;
+			return -EINVAL;
 		}
 		pm = &comp_dev->pm;
 	} else {

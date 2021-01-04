@@ -26,6 +26,7 @@
 #define MTK_VCODEC_MAX_PLANES	3
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
+#define VDEC_IS_LAT(hw_arch) (hw_arch >= MTK_VDEC_LAT_SIN_CORE)
 
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
@@ -312,6 +313,11 @@ enum mtk_chip {
 	MTK_MT8173,
 	MTK_MT8183,
 };
+enum mtk_vdec_hw_arch {
+	MTK_VDEC_PURE_SIN_CORE,
+	MTK_VDEC_LAT_SIN_CORE,
+	MTK_VDEC_LAT_DUAL_CORE,
+};
 
 enum mtk_vdec_hw_id {
 	MTK_VDEC_LAT0,
@@ -359,6 +365,7 @@ struct mtk_vcodec_dec_pdata {
 	const int num_framesizes;
 
 	enum mtk_chip chip;
+	enum mtk_vdec_hw_arch hw_arch;
 
 	bool uses_stateless_api;
 };

@@ -192,6 +192,21 @@ enum {
 	 * This quirk must be set before hci_register_dev is called.
 	 */
 	HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED,
+<<<<<<< HEAD   (2d8a3e CHROMIUM: SFE DSCP Rewrite Table)
+=======
+
+	/* When this quirk is set, the controller has validated that
+	 * LE states reported through the HCI_LE_READ_SUPPORTED_STATES are
+	 * valid.  This mechanism is necessary as many controllers have
+	 * been seen has having trouble initiating a connectable
+	 * advertisement despite the state combination being reported as
+	 * supported.
+	 */
+	HCI_QUIRK_VALID_LE_STATES,
+
+	/* This quirk will be set when running on Intel StP controller */
+	HCI_QUIRK_INTEL_STP_CONTROLLER,
+>>>>>>> CHANGE (073335 CHROMIUM: Bluetooth: Fix for LE mouse lag issue on StP)
 };
 
 /* HCI device flags */

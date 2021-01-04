@@ -56,6 +56,23 @@
       "message": "Running\n\n\"echo \"CONFIG_AMD_PMC\u003dy\" \u003e\u003e chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\"\n\nfollowed by\n\n\"chromeos/scripts/kernelconfig olddefconfig\"\n\nresults in:\n\ndiff --git a/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config b/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\nindex 8ad9e42041484..bd2f571747dcf 100644\n--- a/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n+++ b/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n@@ -6,6 +6,7 @@ CONFIG_ACPI_VIDEO\u003dy\n CONFIG_ACPI_WMI\u003dy\n CONFIG_AMD_IOMMU\u003dy\n CONFIG_AMD_IOMMU_V2\u003dy\n+CONFIG_AMD_PMC\u003dy\n CONFIG_ATH10K\u003dm\n CONFIG_ATH10K_DEBUG\u003dy\n CONFIG_ATH10K_DEBUGFS\u003dy\n\nconfirming my CR-2.",
       "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571c236d_bbb89bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1290417
+      },
+      "writtenOn": "2021-01-04T03:50:37Z",
+      "side": 1,
+      "message": "Did not have arm compiler and hacked the way by changing splitconfig file. Will push with fixed changes.",
+      "revId": "60860719f4707c899dbb2ff40c50d545411ccb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

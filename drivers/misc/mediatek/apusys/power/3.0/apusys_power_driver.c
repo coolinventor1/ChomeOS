@@ -21,14 +21,18 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_power_table.h"
 #include "apusys_platform_driver.h"
+#include "apusys_power_remote_ex.h"
+#include "apusys_core.h"
 
 #define MAX(a, b)       ((a) > (b) ? (a) : (b))
 #define MIN(a, b)       ((a) < (b) ? (a) : (b))
 
 #if APUSYS_ENABLE_POWER_LOG
-int g_pwr_log_level = APUSYS_PWR_LOG_VERBOSE;
+int g_pwr_log_level = APUSYS_PWR_LOG_INFO; /*kernel log level */
+int g_pwr_ulog_level = APUSYS_PWR_LOG_INFO; /*uP log level */
 #else
 int g_pwr_log_level = APUSYS_PWR_LOG_ERR;
+int g_pwr_ulog_level = APUSYS_PWR_LOG_ERR;
 #endif
 
 struct apusys_dvfs_opps apusys_opps;
@@ -42,6 +46,29 @@ static int check_aputop_init_done(void)
 {
 	return true;
 }
+
+int32_t apusys_thermal_en_throttle_cb(enum DVFS_USER user,
+		enum APU_OPP_INDEX opp)
+{
+	if (!check_aputop_init_done() || !apusys_power_init_done) {
+		LOG_ERR("%s power is not ready to work!\n", __func__);
+		return -ENODEV;
+	}
+
+	return _apusys_thermal_en_throttle(user, opp);
+}
+EXPORT_SYMBOL(apusys_thermal_en_throttle_cb);
+
+int32_t apusys_thermal_dis_throttle_cb(enum DVFS_USER user)
+{
+	if (!check_aputop_init_done() || !apusys_power_init_done) {
+		LOG_ERR("%s power is not ready to work!\n", __func__);
+		return -ENODEV;
+	}
+
+	return _apusys_thermal_dis_throttle(user);
+}
+EXPORT_SYMBOL(apusys_thermal_dis_throttle_cb);
 
 bool apu_get_power_on_status(enum DVFS_USER user)
 {

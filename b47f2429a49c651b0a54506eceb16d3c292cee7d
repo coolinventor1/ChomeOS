@@ -33,6 +33,23 @@
       "message": "With the patch, I have some varying numbers in the /sys/bus/i2c/drivers/sx932x/i2c-STH9324\\:00/iio\\:device6/in_proximity* files on my Boten. Let\u0027s call this a verification",
       "revId": "b47f2429a49c651b0a54506eceb16d3c292cee7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba239172_167d6ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-01-04T13:46:52Z",
+      "side": 1,
+      "message": "Thanks for verifying this, Vincent! ",
+      "revId": "b47f2429a49c651b0a54506eceb16d3c292cee7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

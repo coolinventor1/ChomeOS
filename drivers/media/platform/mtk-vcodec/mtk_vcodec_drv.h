@@ -308,6 +308,13 @@ enum mtk_chip {
 	MTK_MT8183,
 };
 
+enum mtk_vdec_hw_id {
+	MTK_VDEC_LAT0,
+	MTK_VDEC_LAT1,
+	MTK_VDEC_CORE,
+	MTK_VDEC_HW_MAX,
+};
+
 /**
  * struct mtk_vcodec_dec_pdata - compatible data for each IC
  * @init_vdec_params: init vdec params

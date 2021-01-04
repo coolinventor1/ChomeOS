@@ -39,6 +39,23 @@
       "message": "Why is this patch tagged CHROMIUM:, or in other words why is it not sent upstream ?\n",
       "revId": "2d524117e107b9d4d3d13af9e1dfe61de85ce731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63521d61_9db46b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1290417
+      },
+      "writtenOn": "2021-01-04T04:45:08Z",
+      "side": 1,
+      "message": "nvme quirk are hardcoded for a particular nvme device based on its vid and fr.\nWe can keep this for not merging as this is for the device we had in our inventory. We can merge upstream the devices which are part of avl and are selected to be part of the platform.\n\nCommand used \"nvme id-ctrl /dev/nvme0 \" ",
+      "revId": "2d524117e107b9d4d3d13af9e1dfe61de85ce731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

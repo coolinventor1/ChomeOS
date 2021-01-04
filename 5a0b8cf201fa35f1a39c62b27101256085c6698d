@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4aad99_161c0d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-04T01:58:50Z",
+      "side": 1,
+      "message": "Pick:\nCL:2604760(WIP: apusys/mediatek: midware porting)\nCL:2608087(WIP: apusys: power: Remove power 2.0 driver)\nCL:2608088(WIP: apusys: remove debug folder)\nCL:2608085(WIP: arm64: dts: mt8192: update apusys_power nodes for 3.0 power driver)\nCL:2608089(WIP: apusys: power: Add power 3.0 driver for uP)\nCL:2608090(WIP: apusys: enable power_wrapper_init)\n",
+      "revId": "5a0b8cf201fa35f1a39c62b27101256085c6698d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

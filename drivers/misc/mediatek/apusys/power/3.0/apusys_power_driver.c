@@ -21,6 +21,8 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_power_table.h"
 #include "apusys_platform_driver.h"
+#include "apusys_power_remote_ex.h"
+#include "apusys_core.h"
 
 #define MAX(a, b)       ((a) > (b) ? (a) : (b))
 #define MIN(a, b)       ((a) < (b) ? (a) : (b))
@@ -42,6 +44,29 @@ static int check_aputop_init_done(void)
 {
 	return true;
 }
+
+int32_t apusys_thermal_en_throttle_cb(enum DVFS_USER user,
+		enum APU_OPP_INDEX opp)
+{
+	if (!check_aputop_init_done() || !apusys_power_init_done) {
+		LOG_ERR("%s power is not ready to work!\n", __func__);
+		return -ENODEV;
+	}
+
+	return _apusys_thermal_en_throttle(user, opp);
+}
+EXPORT_SYMBOL(apusys_thermal_en_throttle_cb);
+
+int32_t apusys_thermal_dis_throttle_cb(enum DVFS_USER user)
+{
+	if (!check_aputop_init_done() || !apusys_power_init_done) {
+		LOG_ERR("%s power is not ready to work!\n", __func__);
+		return -ENODEV;
+	}
+
+	return _apusys_thermal_dis_throttle(user);
+}
+EXPORT_SYMBOL(apusys_thermal_dis_throttle_cb);
 
 bool apu_get_power_on_status(enum DVFS_USER user)
 {

@@ -70,25 +70,34 @@ static void wake_up_ctx(struct mtk_vcodec_ctx *ctx)
 	wake_up_interruptible(&ctx->queue);
 }
 
+/* Wake up core context wait_queue */
+static void wake_up_core_ctx(struct mtk_vcodec_ctx *ctx)
+{
+	ctx->int_core_cond = 1;
+	wake_up_interruptible(&ctx->core_queue);
+}
+
 static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 {
 	struct mtk_vcodec_dev *dev = priv;
 	struct mtk_vcodec_ctx *ctx;
 	u32 cg_status = 0;
 	unsigned int dec_done_status = 0;
-	void __iomem *vdec_misc_addr = dev->reg_base[VDEC_MISC] +
-					VDEC_IRQ_CFG_REG;
+	void __iomem *vdec_misc_addr;
 
 	ctx = mtk_vcodec_get_curr_ctx(dev);
 
-	/* check if HW active or not */
-	cg_status = readl(dev->reg_base[0]);
-	if ((cg_status & VDEC_HW_ACTIVE) != 0) {
-		mtk_v4l2_err("DEC ISR, VDEC active is not 0x0 (0x%08x)",
-				 cg_status);
-		return IRQ_HANDLED;
+	if (dev->comp_idx == MTK_VDEC_LAT1) {
+		/* check if HW active or not */
+		cg_status = readl(dev->reg_base[VDEC_SYS]);
+		if (cg_status & VDEC_HW_ACTIVE) {
+			mtk_v4l2_err("DEC ISR, VDEC active is not 0x0 (0x%08x)",
+				     cg_status);
+			return IRQ_HANDLED;
+		}
 	}
 
+	vdec_misc_addr = dev->reg_base[VDEC_MISC] + VDEC_IRQ_CFG_REG;
 	dec_done_status = readl(vdec_misc_addr);
 	ctx->irq_status = dec_done_status;
 	if ((dec_done_status & MTK_VDEC_IRQ_STATUS_DEC_SUCCESS) !=
@@ -96,16 +105,20 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 		return IRQ_HANDLED;
 
 	/* clear interrupt */
-	writel((readl(vdec_misc_addr) | VDEC_IRQ_CFG),
-		dev->reg_base[VDEC_MISC] + VDEC_IRQ_CFG_REG);
-	writel((readl(vdec_misc_addr) & ~VDEC_IRQ_CLR),
-		dev->reg_base[VDEC_MISC] + VDEC_IRQ_CFG_REG);
+	writel((readl(vdec_misc_addr) | VDEC_IRQ_CFG), vdec_misc_addr);
+	writel((readl(vdec_misc_addr) & ~VDEC_IRQ_CLR), vdec_misc_addr);
 
-	wake_up_ctx(ctx);
-
-	mtk_v4l2_debug(3,
+	if (dev->comp_idx == MTK_VDEC_LAT0) {
+		wake_up_ctx(ctx);
+		mtk_v4l2_debug(3,
 			"mtk_vcodec_dec_irq_handler :wake up ctx %d, dec_done_status=%x",
 			ctx->id, dec_done_status);
+	} else {
+		wake_up_core_ctx(ctx);
+		mtk_v4l2_debug(3,
+			"mtk_vcodec_dec_core_irq_handler :wake up ctx %d, dec_done_status=%x",
+			ctx->id, dec_done_status);
+	}
 
 	return IRQ_HANDLED;
 }

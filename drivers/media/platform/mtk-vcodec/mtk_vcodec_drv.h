@@ -284,6 +284,9 @@ struct mtk_vcodec_ctx {
 	int int_cond;
 	int int_type;
 	wait_queue_head_t queue;
+	int int_core_cond;
+	int int_core_type;
+	wait_queue_head_t core_queue;
 	unsigned int irq_status;
 
 	struct v4l2_ctrl_handler ctrl_hdl;

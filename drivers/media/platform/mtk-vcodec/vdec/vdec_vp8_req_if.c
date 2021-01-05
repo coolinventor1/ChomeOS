@@ -124,6 +124,8 @@ static void vp8_get_pic_info(struct vdec_vp8_inst *inst, struct vdec_pic_info *p
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
 	unsigned int data[3];
 
+	ctx->picinfo.pic_w = 320;
+	ctx->picinfo.pic_h = 240;
 	data[0] = ctx->picinfo.pic_w;
 	data[1] = ctx->picinfo.pic_h;
 	data[2] = ctx->capture_fourcc;

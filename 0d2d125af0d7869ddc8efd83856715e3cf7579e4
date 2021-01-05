@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f45110_1c1cb284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-05T03:29:11Z",
+      "side": 1,
+      "message": "Otherwise, still purely mechanical.",
+      "revId": "0d2d125af0d7869ddc8efd83856715e3cf7579e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9780df6b_ea632927",
+        "filename": "include/linux/swiotlb.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-05T03:29:11Z",
+      "side": 1,
+      "message": "Since there is no device private swiotlb, yet, I wonder if you want to add this comment to a follow-up patch.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "0d2d125af0d7869ddc8efd83856715e3cf7579e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cced34e_344957e7",
+        "filename": "include/linux/swiotlb.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-05T03:29:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "0d2d125af0d7869ddc8efd83856715e3cf7579e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

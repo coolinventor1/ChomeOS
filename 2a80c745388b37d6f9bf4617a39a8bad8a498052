@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb06a263_84621897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473294
+      },
+      "writtenOn": "2021-01-05T13:09:39Z",
+      "side": 1,
+      "message": "A significant increase in FPS observed during the Aquarius test. Results for 1000 fishes reaching almost 59 FPS, several results below:\n\n58.8764193752\n58.3164131745\n58.8822687818\n59.0135545651\n58.5768488244\n58.9821256536\n\nSo patch doing it\u0027s work, but let\u0027s treat it as a temporary solution, which should be replaced by a more reasonable patch.",
+      "revId": "2a80c745388b37d6f9bf4617a39a8bad8a498052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

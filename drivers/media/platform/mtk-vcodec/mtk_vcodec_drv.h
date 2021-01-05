@@ -315,7 +315,9 @@ struct mtk_vcodec_ctx {
 enum mtk_chip {
 	MTK_MT8173,
 	MTK_MT8183,
+	MTK_MT8192,
 };
+
 enum mtk_vdec_hw_arch {
 	MTK_VDEC_PURE_SIN_CORE,
 	MTK_VDEC_LAT_SIN_CORE,

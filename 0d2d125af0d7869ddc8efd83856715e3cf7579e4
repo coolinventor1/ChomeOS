@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1bb6c5_af268629",
+        "filename": "include/linux/swiotlb.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-05T08:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9780df6b_ea632927",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "0d2d125af0d7869ddc8efd83856715e3cf7579e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cced34e_344957e7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-05T03:29:11Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "0d2d125af0d7869ddc8efd83856715e3cf7579e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7ce0b8_51ab5731",
+        "filename": "include/linux/swiotlb.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-05T08:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cced34e_344957e7",
       "range": {
         "startLine": 82,
         "startChar": 9,

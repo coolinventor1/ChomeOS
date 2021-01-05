@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c4ea52_2ce19d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-01-05T06:05:56Z",
+      "side": 1,
+      "message": "Hi Wentao,\nDid you verify these CLs?\nIf yes, please help verified +1.\n\nCan you also share more information about the context or the reason why we cherry-pick them to R88?\nIs there any related issue?",
+      "revId": "7be93641c2b92bd4da6816cbf3257b0cfa613946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

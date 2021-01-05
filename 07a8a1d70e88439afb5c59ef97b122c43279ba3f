@@ -68,6 +68,24 @@
       "message": "IMO we should redo the IOMMU patches ahead of this.  Yell if you agree and want me to post.",
       "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbfeec4_8d6ab6d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-05T17:46:15Z",
+      "side": 1,
+      "message": "In general I would agree. However, given the status of CQ, it may take a long time for a large series of CLs to be accepted, even if there are no HW tests. This means we would be even more behind with merges than we already are by the time this is done. Also, there is no real guarantee that taking the upstream patches would solve the conflicts, since those seemed to be primarily because v5.10.x is missing some patches which are in chromeos-5.10. On top of that, I\u0027d have to restart the merge from scratch with potentially different conflicts (or the same conflicts again). Overall, I\u0027d rather live with merge problems in the future than with CQ problems today.\nNote: This response got flagged as possibly inappropriate by the Wording Police. I don\u0027t know how to phrase it differently while still expressing my opinion; attempts to do so failed. My apologies to anyone who may be offended by my choice of words.",
+      "parentUuid": "4daa37fb_365738f7",
+      "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

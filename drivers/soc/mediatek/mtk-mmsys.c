@@ -62,8 +62,7 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 	struct mtk_mmsys_private_data *private = dev_get_drvdata(dev);
 	void __iomem *config_regs = private->config_regs;
 	struct mtk_mmsys_conn_funcs *priv_funcs = private->funcs;
-	unsigned int addr, reg;
-	int value;
+	unsigned int addr, value, reg;
 
 	value = priv_funcs->mout_en(cur, next, &addr);
 	if (value) {

@@ -33,6 +33,41 @@
       "message": "Due to the number of conflicts, I\u0027ll hold this one off for another day for feedback. However, v5.10.5  is lurking, so I\u0027ll move forward no later than 8am tomorrow (1/6/2021).\n",
       "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd358df4_c0a91535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-05T17:07:13Z",
+      "side": 1,
+      "message": "\u003e drivers/soc/qcom/qcom-geni-se.c\n\u003e     0b5b58e599cd FROMGIT: soc: qcom: geni: Optimize/comment select fifo/dma mode\n\u003e     edc62288fe94 FROMLIST: soc: qcom: geni: More properly switch to DMA mode\n\u003e   against\n\u003e     614199a8d1d1 soc: qcom: geni: More properly switch to DMA mode\n\u003e \n\u003e   keep local changes\n\u003e   dianders@\n\nLooks good.\n\n\n\u003e drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c\n\u003e     fd569f287253 FROMLIST: iommu/arm-smmu: add a way for implementations to influence SCTLR\n\u003e     d450c17048b2 FROMLIST: iommu/arm-smmu-qcom: Add implementation for the adreno GPU SMMU\n\u003e   against\n\u003e     1dd44b5e5f20 iommu/arm-smmu-qcom: Implement S2CR quirk\n\u003e     f48e7f77713e iommu/arm-smmu-qcom: Read back stream mappings\n\u003e \n\u003e   keep local changes\n\u003e   dianders@, robdclark@\n\nWe just need to get rid of those FROMLIST patches and replace them with upstream before this becomes more of a nightmare.  I _think_ the magic is this (I haven\u0027t compiled it / tested it / double-checked it):\n\n git checkout m/master\n git revert --no-edit 6d0ab8cd3bc2 # FROMLIST: iommu: arm-smmu-impl: Add a\n git revert --no-edit 2394a4512cdf # FROMLIST: iommu: arm-smmu-impl: Use tabl...\n git revert --no-edit a959b82811ae # FROMLIST: iommu/arm-smmu: Add domain...\n git revert --no-edit 4ee72e715883 # FROMLIST: iommu/io-pgtable-arm: Add supp...\n git revert --no-edit fd569f287253 # FROMLIST: iommu/arm-smmu: add a way...\n git revert --no-edit d450c17048b2 # FROMLIST: iommu/arm-smmu-qcom: Add imple...\n\n git revert --no-edit 9ff4c71c4dc7 # FROMLIST: drm/msm/a6xx: Add support for...\n git revert --no-edit 9b6dc22ce776 # FROMLIST: drm/msm: rearrange the gpu_rmw...\n\n git cherry-pick 56b75b51ed6d # iommu/arm-smmu: Allow implementation specific...\n git cherry-pick 07a7f2caaa5a # iommu/arm-smmu-qcom: Read back stream mappings\n git cherry-pick f9081b8ff593 # iommu/arm-smmu-qcom: Implement S2CR quirk\n\n git cherry-pick af9da91493e5 # iommu/arm-smmu: Use new devm_krealloc()\n # Resolve conflict since we have 72b55c96f3a5 arm-smmu-qcom: Ensure the...\n\n git cherry-pick 5c7469c66f95 # iommu/arm-smmu-qcom: Add implementation for t...\n git cherry-pick bffb2eaf0ba2 # iommu/arm-smmu: Add a way for implementations...\n git cherry-pick a29bbb0861f4 # dt-bindings: arm-smmu: Add compatible string ...\n\n git cherry-pick a7656ecf825a # iommu/io-pgtable: Add a domain attribute for ...\n git cherry-pick e67890c97944 # iommu/io-pgtable-arm: Add support to use sys...\n git cherry-pick c99110a865a3 # iommu/arm-smmu: Add support for pagetable con...\n git cherry-pick 12bc36793fd6 # iommu/arm-smmu: Move non-strict mode to use ...\n\n git cherry-pick 40a72b0c7f99 # drm/msm: rearrange the gpu_rmw() function\n git cherry-pick 474dadb8b0d5 # drm/msm/a6xx: Add support for using system...\n git cherry-pick 3d247123b5a1 # drm/msm/a6xx: Add support for using system ca...\n\n git cherry-pick 00597f9ff5ec # iommu: arm-smmu-impl: Use table to list QCOM ...\n git cherry-pick 7f575a6087f4 # iommu: arm-smmu-impl: Add a space before open...\n\nI can post that as a series if you want...",
+      "parentUuid": "10cbe8c1_05dc0ce8",
+      "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daa37fb_365738f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-05T17:07:13Z",
+      "side": 1,
+      "message": "IMO we should redo the IOMMU patches ahead of this.  Yell if you agree and want me to post.",
+      "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

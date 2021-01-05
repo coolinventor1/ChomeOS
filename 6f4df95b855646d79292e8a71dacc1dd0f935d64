@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de55e17_a4f3f405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352727
+      },
+      "writtenOn": "2021-01-05T23:56:46Z",
+      "side": 1,
+      "message": "Verified on Sarien with CPFE latest OS \u0026 CB",
+      "revId": "6f4df95b855646d79292e8a71dacc1dd0f935d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

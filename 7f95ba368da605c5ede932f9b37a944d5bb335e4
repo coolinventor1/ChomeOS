@@ -138,6 +138,23 @@
       "message": "tag missing",
       "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc529cee_d4201914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-01-05T16:56:26Z",
+      "side": 1,
+      "message": "AMD chose the fix for this to be in firmware. Do we still want this CL? \n\nhttps://buganizer.corp.google.com/issues/161486666#comment37\nhttps://chrome-internal-review.googlesource.com/c/chromeos/third_party/amd-firmware/picasso/+/3471183",
+      "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

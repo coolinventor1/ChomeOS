@@ -254,7 +254,6 @@ static void mtk_vdec_worker(struct work_struct *work)
 		container_of(work, struct mtk_vcodec_ctx, decode_work);
 	struct mtk_vcodec_dev *dev = ctx->dev;
 	struct vb2_buffer *src_buf;
-	struct vdec_fb *dst_buf;
 	struct mtk_vcodec_mem *buf;
 	struct mtk_video_dec_buf *src_buf_info;
 	struct vb2_v4l2_buffer *src_vb2_v4l2;
@@ -297,12 +296,8 @@ static void mtk_vdec_worker(struct work_struct *work)
 	else
 		mtk_v4l2_err("vb2 buffer media request is NULL");
 
-	dst_buf = vdec_get_cap_buffer(ctx);
-
-	v4l2_m2m_buf_copy_metadata(src_vb2_v4l2,
-				   v4l2_m2m_next_dst_buf(ctx->m2m_ctx), true);
-	ret = vdec_if_decode(ctx, buf, dst_buf, &res_chg);
-	if (ret) {
+	ret = vdec_if_decode(ctx, buf, NULL, &res_chg);
+	if (ret < 0) {
 		mtk_v4l2_err(
 			" <===[%d], src_buf[%d] sz=0x%zx pts=%llu vdec_if_decode() ret=%d res_chg=%d===>",
 			ctx->id,
@@ -317,11 +312,10 @@ static void mtk_vdec_worker(struct work_struct *work)
 		}
 	}
 
-	mtk_vdec_stateless_out_to_done(ctx, buf, ret);
-	if (!ret)
-		mtk_vdec_stateless_cap_to_disp(ctx, dst_buf, 0);
-
-	v4l2_ctrl_request_complete(src_buf_req, &ctx->ctrl_hdl);
+	if (ret <= 0) {
+		mtk_vdec_stateless_out_to_done(ctx, buf, ret);
+		v4l2_ctrl_request_complete(src_buf_req, &ctx->ctrl_hdl);
+	}
 
 	v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
 }
@@ -482,6 +476,8 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata = {
 	.uses_stateless_api = true,
 	.worker = mtk_vdec_worker,
 	.flush_decoder = mtk_vdec_flush_decoder,
+	.cap_to_disp = mtk_vdec_stateless_cap_to_disp,
+	.get_cap_buffer = vdec_get_cap_buffer,
 	.hw_arch = MTK_VDEC_PURE_SIN_CORE,
 };
 

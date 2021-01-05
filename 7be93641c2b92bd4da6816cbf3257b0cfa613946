@@ -16,6 +16,24 @@
       "message": "Hi Wentao,\nDid you verify these CLs?\nIf yes, please help verified +1.\n\nCan you also share more information about the context or the reason why we cherry-pick them to R88?\nIs there any related issue?",
       "revId": "7be93641c2b92bd4da6816cbf3257b0cfa613946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1704dd_3bda6849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-01-05T07:08:32Z",
+      "side": 1,
+      "message": "Yes,Verify is ok, I will mark verify +1\nWe are currently waiting for marinakz to approve our merge into R88\n\nAt present, we verify that the following problems can be solved:\n1.Connect the external display through type-C to HDMI dongle. It takes 5 minutes to enter suspend \n2.When the external display (ASUS mx27uc) is connected through the type-C to type-C cable, the \"mirror built-in display\" is stuck after waking up from S3\n\nhttps://partnerissuetracker.corp.google.com/issues/174305799\nhttps://partnerissuetracker.corp.google.com/issues/174324368",
+      "parentUuid": "98c4ea52_2ce19d2d",
+      "revId": "7be93641c2b92bd4da6816cbf3257b0cfa613946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

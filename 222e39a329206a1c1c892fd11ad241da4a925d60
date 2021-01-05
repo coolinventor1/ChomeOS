@@ -16,6 +16,24 @@
       "message": "Do we still need CL:2368655 and CL:2368654 ?",
       "revId": "222e39a329206a1c1c892fd11ad241da4a925d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a298a949_c593b11f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-05T08:23:38Z",
+      "side": 1,
+      "message": "Not really, these seem like old bindings.\n\nOn the other hand, I guess we still need  patches 1/3 and 2/3 from this series? https://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d357507\n\n(only 3/3 was merged)",
+      "parentUuid": "f1c8fdec_1d36e509",
+      "revId": "222e39a329206a1c1c892fd11ad241da4a925d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

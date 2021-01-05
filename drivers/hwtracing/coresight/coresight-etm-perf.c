@@ -19,6 +19,7 @@
 #include <linux/workqueue.h>
 
 #include "coresight-etm-perf.h"
+#include "coresight-etm-perf-polling.h"
 #include "coresight-priv.h"
 
 static struct pmu etm_pmu;
@@ -70,8 +71,7 @@ etm_event_cpu_path_ptr(struct etm_event_data *data, int cpu)
 	return per_cpu_ptr(data->path, cpu);
 }
 
-static inline struct list_head *
-etm_event_cpu_path(struct etm_event_data *data, int cpu)
+struct list_head * etm_event_cpu_path(struct etm_event_data *data, int cpu)
 {
 	return *etm_event_cpu_path_ptr(data, cpu);
 }
@@ -302,7 +302,7 @@ err:
 	goto out;
 }
 
-static void etm_event_start(struct perf_event *event, int flags)
+void etm_event_start(struct perf_event *event, int flags)
 {
 	int cpu = smp_processor_id();
 	struct etm_event_data *event_data;
@@ -344,6 +344,8 @@ static void etm_event_start(struct perf_event *event, int flags)
 	/* Tell the perf core the event is alive */
 	event->hw.state = 0;
 
+	etm_perf_polling_event_start(event, event_data, handle);
+
 	/* Finally enable the tracer */
 	if (source_ops(csdev)->enable(csdev, event, CS_MODE_PERF))
 		goto fail_disable_path;
@@ -361,7 +363,7 @@ fail:
 	goto out;
 }
 
-static void etm_event_stop(struct perf_event *event, int mode)
+void etm_event_stop(struct perf_event *event, int mode)
 {
 	int cpu = smp_processor_id();
 	unsigned long size;
@@ -370,6 +372,7 @@ static void etm_event_stop(struct perf_event *event, int mode)
 	struct etm_event_data *event_data = perf_get_aux(handle);
 	struct list_head *path;
 
+	etm_perf_polling_event_stop(event);
 	if (event->hw.state == PERF_HES_STOPPED)
 		return;
 
@@ -620,6 +623,8 @@ static int __init etm_perf_init(void)
 	etm_pmu.addr_filters_sync	= etm_addr_filters_sync;
 	etm_pmu.addr_filters_validate	= etm_addr_filters_validate;
 	etm_pmu.nr_addr_filters		= ETM_ADDR_CMP_MAX;
+
+	etm_perf_polling_init();
 
 	ret = perf_pmu_register(&etm_pmu, CORESIGHT_ETM_PMU_NAME, -1);
 	if (ret == 0)

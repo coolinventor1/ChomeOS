@@ -8,6 +8,7 @@
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
+#include <soc/mediatek/smi.h>
 #include <linux/interrupt.h>
 
 #include "mtk_vcodec_dec_pm.h"
@@ -15,11 +16,13 @@
 
 int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 {
+	struct platform_device *larb_pdev;
 	struct platform_device *pdev;
 	struct mtk_vcodec_pm *pm;
 	struct mtk_vcodec_clk *dec_clk;
 	struct mtk_vcodec_clk_info *clk_info;
 	int i = 0, ret = 0;
+	struct device_node *node;
 
 	pdev = mtkdev->plat_dev;
 	pm = &mtkdev->pm;
@@ -56,6 +59,19 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 			return PTR_ERR(clk_info->vcodec_clk);
 		}
 	}
+	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larbs", 0);
+	if (!node) {
+		mtk_v4l2_err("mtk smi larb get 0 fail");
+		return -EINVAL;
+	}
+
+	larb_pdev = of_find_device_by_node(node);
+	if (!larb_pdev) {
+		mtk_v4l2_err("mtk smi larb fail to get larb node");
+		of_node_put(node);
+		return -EINVAL;
+	}
+	mtk_smi_larb_get(&larb_pdev->dev);
 
 	pm_runtime_enable(&pdev->dev);
 

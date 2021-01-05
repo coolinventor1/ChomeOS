@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c8fdec_1d36e509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-05T08:01:10Z",
+      "side": 1,
+      "message": "Do we still need CL:2368655 and CL:2368654 ?",
+      "revId": "222e39a329206a1c1c892fd11ad241da4a925d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

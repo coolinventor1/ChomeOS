@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47f31cf_8dd42bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-05T09:36:00Z",
+      "side": 1,
+      "message": "Pick:\nCL:2608064 (WIP: apusys/mediatek: support memory history)",
+      "revId": "a0c3c613bea3805e0ef2a6dc9c5da009f9f851c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

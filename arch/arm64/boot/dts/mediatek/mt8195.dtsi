@@ -5,7 +5,6 @@
  */
 
 /dts-v1/;
-#include <dt-bindings/clock/mt8195-clk.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/memory/mt8195-memory-port.h>
@@ -214,9 +213,9 @@
 		nor_flash: nor_flash@0x1132C0000 {
 			compatible = "mediatek,mt8173-nor";
 			reg = <0 0x1132C000 0 0x1000>;
-			clocks = <&topckgen CLK_TOP_SFLASH_SEL>,
-				<&infracfg CLK_INFRA_FLASHIF_SFLASH>,
-				<&infracfg CLK_INFRA_FLASHIF_TOP_H_133M>;
+			clocks = <&clk26m>,
+				<&clk26m>,
+				<&clk26m>;
 			interrupts = <GIC_SPI 825 IRQ_TYPE_LEVEL_HIGH 0>;
 			clock-names = "spi", "sf", "axi";
 			status = "ok";
@@ -247,12 +246,6 @@
 			};
 		};
 
-		topckgen: syscon@10000000 {
-			compatible = "mediatek,mt8195-topckgen", "syscon";
-			reg = <0 0x10000000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		infracfg: syscon@10001000 {
 			compatible = "mediatek,mt8195-infracfg", "syscon", "simple-mfd";
 			reg = <0 0x10001000 0 0x1000>;
@@ -265,12 +258,6 @@
 					0x140 26 0x144 26 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
 				>;
 			};
-		};
-
-		pericfg: syscon@10003000 {
-			compatible = "mediatek,mt8195-pericfg", "syscon";
-			reg = <0 0x10003000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		pio: pinctrl@10005000 {
@@ -292,12 +279,6 @@
 			interrupt-controller;
 			interrupts = <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
-		};
-
-		apmixedsys: syscon@1000c000 {
-			compatible = "mediatek,mt8195-apmixedsys", "syscon";
-			reg = <0 0x1000c000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		iommu_infra: infra-iommu@10315000 {
@@ -347,12 +328,6 @@
 			assigned-clock-parents = <&topckgen CLK_TOP_ULPOSC_D10>;
 		};
 
-		scp_adsp: syscon@10720000 {
-			compatible = "mediatek,mt8195-scp_adsp", "syscon";
-			reg = <0 0x10720000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		uart0: serial@11001100 {
 			compatible = "mediatek,mt8195-uart",
 				     "mediatek,mt6577-uart";
@@ -371,12 +346,6 @@
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "baud", "bus";
 			status = "disabled";
-		};
-
-		imp_iic_wrap_c: syscon@11007000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_c", "syscon";
-			reg = <0 0x11007000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		spi0: spi@1100a000 {
@@ -491,18 +460,6 @@
 			status = "disabled";
 		};
 
-		audsys: syscon@11210000 {
-			compatible = "mediatek,mt8195-audsys", "syscon";
-			reg = <0 0x11210000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		imp_iic_wrap_e: syscon@11cb1000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_e", "syscon";
-			reg = <0 0x11cb1000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		i2c5: i2c5@11d00000 {
 			compatible = "mediatek,mt8195-i2c",
 				"mediatek,mt8192-i2c";
@@ -543,18 +500,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";
-		};
-
-		imp_iic_wrap_s: syscon@11d03000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_s", "syscon";
-			reg = <0 0x11d03000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		imp_iic_wrap_ws: syscon@11d23000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_ws", "syscon";
-			reg = <0 0x11d23000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		i2c0: i2c0@11e00000 {
@@ -625,42 +570,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";
-		};
-
-		imp_iic_wrap_w: syscon@11e01000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_w", "syscon";
-			reg = <0 0x11e01000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		imp_iic_wrap_n: syscon@11f02000 {
-			compatible = "mediatek,mt8195-imp_iic_wrap_n", "syscon";
-			reg = <0 0x11f02000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		msdc_top: syscon@11f10000 {
-			compatible = "mediatek,mt8195-msdc_top", "syscon";
-			reg = <0 0x11f10000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		msdc: syscon@11f60000 {
-			compatible = "mediatek,mt8195-msdc", "syscon";
-			reg = <0 0x11f60000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		mfgcfg: syscon@13fbf000 {
-			compatible = "mediatek,mt8195-mfgcfg", "syscon";
-			reg = <0 0x13fbf000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		mmsys: syscon@14000000 {
-			compatible = "mediatek,mt8195-mmsys", "syscon";
-			reg = <0 0x14000000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		smi_common2: smi@1400e000 {
@@ -752,12 +661,6 @@
 			clock-names = "apb", "smi";
 		};
 
-		imgsys: syscon@15020000 {
-			compatible = "mediatek,mt8195-imgsys", "syscon";
-			reg = <0 0x15020000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		larb10: larb@15120000 {
 			compatible = "mediatek,mt8195-smi-larb";
 			reg = <0 0x15120000 0 0x1000>;
@@ -785,12 +688,6 @@
 			clock-names = "apb", "smi";
 		};
 
-		imgsys2: syscon@15820000 {
-			compatible = "mediatek,mt8195-imgsys2", "syscon";
-			reg = <0 0x15820000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		larb13: larb@16001000 {
 			compatible = "mediatek,mt8195-smi-larb";
 			reg = <0 0x16001000 0 0x1000>;
@@ -807,12 +704,6 @@
 			mediatek,smi = <&smi_common1>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "apb", "smi";
-		};
-
-		vdecsys_soc: syscon@1600f000 {
-			compatible = "mediatek,mt8195-vdecsys_soc", "syscon";
-			reg = <0 0x1600f000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		larb16: larb@16012000 {
@@ -851,12 +742,6 @@
 			clock-names = "apb", "smi";
 		};
 
-		vdecsys: syscon@1602f000 {
-			compatible = "mediatek,mt8195-vdecsys", "syscon";
-			reg = <0 0x1602f000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		larb25: larb@16141000 {
 			compatible = "mediatek,mt8195-smi-larb";
 			reg = <0 0x16141000 0 0x1000>;
@@ -873,12 +758,6 @@
 			mediatek,smi = <&smi_common1>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "apb", "smi";
-		};
-
-		vencsys: syscon@17000000 {
-			compatible = "mediatek,mt8195-vencsys", "syscon";
-			reg = <0 0x17000000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		larb18: larb@17201000 {
@@ -946,12 +825,6 @@
 			status = "disabled";
 		};
 
-		camsys: syscon@1a000000 {
-			compatible = "mediatek,mt8195-camsys", "syscon";
-			reg = <0 0x1a000000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
 		larb19: larb@1a010000 {
 			compatible = "mediatek,mt8195-smi-larb";
 			reg = <0 0x1a010000 0 0x1000>;
@@ -959,30 +832,6 @@
 			mediatek,smi = <&smi_common0>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "apb", "smi";
-		};
-
-		camsys_rawa: syscon@1a04f000 {
-			compatible = "mediatek,mt8195-camsys_rawa", "syscon";
-			reg = <0 0x1a04f000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		camsys_rawb: syscon@1a06f000 {
-			compatible = "mediatek,mt8195-camsys_rawb", "syscon";
-			reg = <0 0x1a06f000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		camsys_rawc: syscon@1a08f000 {
-			compatible = "mediatek,mt8195-camsys_rawc", "syscon";
-			reg = <0 0x1a08f000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		ipesys: syscon@1b000000 {
-			compatible = "mediatek,mt8195-ipesys", "syscon";
-			reg = <0 0x1b000000 0 0x1000>;
-			#clock-cells = <1>;
 		};
 
 		larb20: larb@1b010000 {
@@ -1053,25 +902,11 @@
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "apb", "smi";
 		};
-
-		mdpsys: syscon@1f000000 {
-			compatible = "mediatek,mt8195-mdpsys", "syscon";
-			reg = <0 0x1f000000 0 0x1000>;
-			#clock-cells = <1>;
-		};
 	};
 
 	reserved_memory: reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-	};
-
-	bring-up {
-		compatible = "mediatek,clk-bring-up";
-		clocks = <&infracfg CLK_INFRA_SSPM>,
-			 <&infracfg CLK_INFRA_MCUPM>,
-			 <&infracfg CLK_INFRA_SCPSYS>,
-			 <&topckgen CLK_TOP_I2C_SEL>; /* make clkdbg dump_clks work by default*/
 	};
 };

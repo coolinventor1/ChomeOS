@@ -16,6 +16,23 @@
       "message": "s/overlayfs/file.c:\n    c0eac000d8f8 FROMLIST: overlayfs: override_creds\u003doff option bypass creator_cred\n  against\n    7c8c9e1e53fa ovl: make ioctl() safe\n  [ Android ]\n\nfs/eventpoll.c\n    522114c5b864 ANDROID: fs: epoll: use freezable blocking call\n  against\n    1afb979cdcee epoll: check for events when removing a timed out thread from the wait queue\n  [ Android ]\n\ndrivers/soc/qcom/qcom-geni-se.c\n    0b5b58e599cd FROMGIT: soc: qcom: geni: Optimize/comment select fifo/dma mode\n    edc62288fe94 FROMLIST: soc: qcom: geni: More properly switch to DMA mode\n  against\n    614199a8d1d1 soc: qcom: geni: More properly switch to DMA mode\n\n  keep local changes\n  dianders@\n\ndrivers/remoteproc/qcom_sysmon.c\n  ef99dd89672e FROMGIT: remoteproc: sysmon: Expose the shutdown result\n  cf3245cc2e54 FROMGIT: remoteproc: sysmon: Ensure remote notification ordering\n  against\n    450fc74de129 remoteproc: sysmon: Ensure remote notification ordering\n\n  keep local changes\n  evgreen@\n\ndrivers/iommu/arm/arm-smmu/arm-smmu-qcom.c\n    fd569f287253 FROMLIST: iommu/arm-smmu: add a way for implementations to influence SCTLR\n    d450c17048b2 FROMLIST: iommu/arm-smmu-qcom: Add implementation for the adreno GPU SMMU\n  against\n    1dd44b5e5f20 iommu/arm-smmu-qcom: Implement S2CR quirk\n    f48e7f77713e iommu/arm-smmu-qcom: Read back stream mappings\n\n  keep local changes\n  dianders@, robdclark@\n\ndrivers/gpu/drm/msm/dp/dp_catalog.[ch]\n    0d677be155a0 FROMGIT: drm/msm/dp: deinitialize mainlink if link training failed\n    82876f29ce84 FIXUP: FROMLIST: drm/msm/dp: return correct connection status after suspend\n    7e1b883b1343 FROMLIST: drm/msm/dp: return correct connection status after suspend\n  against\n    ae5b3fc2dce4 drm/msm/dp: return correct connection status after suspend\n\n  because 0d677be155a0 is not in v5.10.4. Keep local changes.\n  robdclark@, hoegsberg@\n\ndrivers/gpu/drm/msm/dp/dp_ctrl.c\n    1e52a553f4d3 FROMGIT: drm/msm/dp: skip checking LINK_STATUS_UPDATED bit\n    0d677be155a0 FROMGIT: drm/msm/dp: deinitialize mainlink if link training failed\n    82876f29ce84 FIXUP: FROMLIST: drm/msm/dp: return correct connection status after suspend\n    b266dbbd4201 FROMLIST: drm/msm/dp: DisplayPort PHY compliance tests fixup\n  against\n    be5795e2098f drm/msm/dp: skip checking LINK_STATUS_UPDATED bit\n    ae5b3fc2dce4 drm/msm/dp: return correct connection status after suspend\n    cfc0c1840354 drm/msm/dp: DisplayPort PHY compliance tests fixup\n\n  because commit 0d677be155a0 is not in v5.10.4.\n  keep local changes\n  robdclark@\n\ndrivers/gpu/drm/msm/dp/dp_display.c\n    8aa2eb02cc70 FROMLIST: drm/msm/dp: fix connect/disconnect handled at irq_hpd\n    8f478db5cdc2 FROMGIT: drm/msm/dp: do not notify audio subsystem if sink doesn\u0027t support audio\n    120aab261cb9 FROMGIT: drm/msm/dp: promote irq_hpd handle to handle link training correctly\n    0d677be155a0 FROMGIT: drm/msm/dp: deinitialize mainlink if link training failed\n    0413145cf660 FROMLIST: drm/msm/dp: fixes wrong connection state caused by failure of link train\n    82876f29ce84 FIXUP: FROMLIST: drm/msm/dp: return correct connection status after suspend\n    b266dbbd4201 FROMLIST: drm/msm/dp: DisplayPort PHY compliance tests fixup\n    7e1b883b1343 FROMLIST: drm/msm/dp: return correct connection status after suspend\n  against\n    56b491d7de00 drm/msm/dp: do not notify audio subsystem if sink doesn\u0027t support audio\n    ae5b3fc2dce4 drm/msm/dp: return correct connection status after suspend\n    cfc0c1840354 drm/msm/dp: DisplayPort PHY compliance tests fixup\n  because many of the local changes are not in v5.10.4.\n  keep local changes\n  robdclark@\n",
       "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a1fe95_a4b14648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-05T15:55:15Z",
+      "side": 1,
+      "message": "Due to the number of conflicts, I\u0027ll hold this one off for another day for feedback. However, v5.10.5  is lurking, so I\u0027ll move forward no later than 8am tomorrow (1/6/2021).\n",
+      "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

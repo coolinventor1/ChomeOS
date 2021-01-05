@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34b8c41_c58eb106",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-05T21:48:51Z",
+      "side": 1,
+      "message": "Yes -- it is actually merged upstream but needs a follow-up CL to fix a null dereference.",
+      "parentUuid": "5b50e016_b19a1fc4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "836d20b960b881bc4661bc4370bf848cfcda874e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "992e7bb7_5c20272b",

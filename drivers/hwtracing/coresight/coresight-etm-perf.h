@@ -75,6 +75,9 @@ static inline void *etm_perf_sink_config(struct perf_output_handle *handle)
 int etm_perf_add_symlink_cscfg(struct device *dev,
 			       struct cscfg_config_desc *cscfg_desc);
 void etm_perf_del_symlink_cscfg(struct cscfg_config_desc *cscfg_desc);
+void etm_event_start(struct perf_event *event, int flags);
+void etm_event_stop(struct perf_event *event, int mode);
+struct list_head *etm_event_cpu_path(struct etm_event_data *data, int cpu);
 #else
 static inline int etm_perf_symlink(struct coresight_device *csdev, bool link)
 { return -EINVAL; }

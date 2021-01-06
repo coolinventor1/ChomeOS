@@ -33,6 +33,24 @@
       "message": "Hi Chethan, I am working on a patch which enables the telemetry debug feature as an experimental feature through set_exp_feature() in mgmt. Because of the privacy reason, the debug feature will be enabled only for a restricted set of users. That means that the feature will not be enabled by default.\n\nHence, we will need two modifications:\n(1) Could you please remove the following line from btusb.c:btusb_setup_intel_new()\n    btintel_set_debug_features(hdev, \u0026features);\n\n(2) Could you upstream this patch? Since you have upstreamed commit d5a42fd, we would like to upstream any following up code if possible.\n\nThanks!\n",
       "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47175487_2d53611f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-01-06T14:49:26Z",
+      "side": 1,
+      "message": "Hi Joseph,\n\nThe intention of the commit d5a42fd is to enable the Intel telemetry exception event by default. \n\nHowever, now the if the design is to enable it through MGMT interface and the changes shall be up streamed as well. In that case we could collaborate and submit the series of patch to open source including the revert of  commit d5a42fd. \n\nLet me know you opinion.",
+      "parentUuid": "eef8ea7e_96068630",
+      "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

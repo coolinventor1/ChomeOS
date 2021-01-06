@@ -56,7 +56,7 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	unsigned int addr, value, reg;
-	const struct mtk_mmsys_conn_funcs *funcs = mmsys->data->funcs;
+	struct mtk_mmsys_conn_funcs *funcs = mmsys->data->funcs;
 
 	if (!funcs)
 		return;
@@ -83,7 +83,7 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	unsigned int addr, value, reg;
-	const struct mtk_mmsys_conn_funcs *funcs = mmsys->data->funcs;
+	struct mtk_mmsys_conn_funcs *funcs = mmsys->data->funcs;
 
 	if (!funcs)
 		return;

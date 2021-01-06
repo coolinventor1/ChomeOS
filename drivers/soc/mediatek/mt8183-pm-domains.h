@@ -16,6 +16,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 		.ctl_offs = 0x0314,
 		.sram_pdn_bits = GENMASK(11, 8),
 		.sram_pdn_ack_bits = GENMASK(15, 12),
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_CONN] = {
 		.sta_mask = PWR_STATUS_CONN,
@@ -26,12 +28,16 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 			BUS_PROT_WR(MT8183_TOP_AXI_PROT_EN_CONN, MT8183_TOP_AXI_PROT_EN_SET,
 				    MT8183_TOP_AXI_PROT_EN_CLR, MT8183_TOP_AXI_PROT_EN_STA1),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_MFG_ASYNC] = {
 		.sta_mask = PWR_STATUS_MFG_ASYNC,
 		.ctl_offs = 0x0334,
 		.sram_pdn_bits = 0,
 		.sram_pdn_ack_bits = 0,
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_MFG] = {
 		.sta_mask = PWR_STATUS_MFG,
@@ -39,18 +45,24 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
 		.caps = MTK_SCPD_DOMAIN_SUPPLY,
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_MFG_CORE0] = {
 		.sta_mask = BIT(7),
 		.ctl_offs = 0x034c,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_MFG_CORE1] = {
 		.sta_mask = BIT(20),
 		.ctl_offs = 0x0310,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_MFG_2D] = {
 		.sta_mask = PWR_STATUS_MFG_2D,
@@ -63,6 +75,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 			BUS_PROT_WR(MT8183_TOP_AXI_PROT_EN_MFG, MT8183_TOP_AXI_PROT_EN_SET,
 				    MT8183_TOP_AXI_PROT_EN_CLR, MT8183_TOP_AXI_PROT_EN_STA1),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_DISP] = {
 		.sta_mask = PWR_STATUS_DISP,
@@ -81,6 +95,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_CAM] = {
 		.sta_mask = BIT(25),
@@ -103,6 +119,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_ISP] = {
 		.sta_mask = PWR_STATUS_ISP,
@@ -125,6 +143,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_VDEC] = {
 		.sta_mask = BIT(31),
@@ -137,6 +157,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_VENC] = {
 		.sta_mask = PWR_STATUS_VENC,
@@ -149,6 +171,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_VPU_TOP] = {
 		.sta_mask = BIT(26),
@@ -175,6 +199,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_SMI_COMMON_CLAMP_EN_CLR,
 				    MT8183_SMI_COMMON_CLAMP_EN),
 		},
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_VPU_CORE0] = {
 		.sta_mask = BIT(27),
@@ -192,6 +218,8 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_TOP_AXI_PROT_EN_MCU_STA1),
 		},
 		.caps = MTK_SCPD_SRAM_ISO,
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 	[MT8183_POWER_DOMAIN_VPU_CORE1] = {
 		.sta_mask = BIT(28),
@@ -209,14 +237,14 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
 				    MT8183_TOP_AXI_PROT_EN_MCU_STA1),
 		},
 		.caps = MTK_SCPD_SRAM_ISO,
+		.pwr_sta_offs = 0x0180,
+		.pwr_sta2nd_offs = 0x0184,
 	},
 };
 
 static const struct scpsys_soc_data mt8183_scpsys_data = {
 	.domains_data = scpsys_domain_data_mt8183,
 	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt8183),
-	.pwr_sta_offs = 0x0180,
-	.pwr_sta2nd_offs = 0x0184
 };
 
 #endif /* __SOC_MEDIATEK_MT8183_PM_DOMAINS_H */

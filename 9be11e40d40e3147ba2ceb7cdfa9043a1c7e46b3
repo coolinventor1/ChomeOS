@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f090af_d0a0450c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-06T21:46:53Z",
+      "side": 1,
+      "message": "NOTE: patch #1 in the series came in through stable.",
+      "revId": "9be11e40d40e3147ba2ceb7cdfa9043a1c7e46b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "f3c595a3_3bdf9a62",
       "revId": "979db07f62e6757023862dc4f6a746f9478e1b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73367d3_33711177",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-01-06T05:28:59Z",
+      "side": 1,
+      "message": "Understood.\nThank you both.",
+      "parentUuid": "a11dca72_54ac387c",
+      "revId": "979db07f62e6757023862dc4f6a746f9478e1b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

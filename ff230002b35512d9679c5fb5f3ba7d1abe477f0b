@@ -22,6 +22,30 @@
       },
       "revId": "ff230002b35512d9679c5fb5f3ba7d1abe477f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5327bfa2_475b8e4e",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1208707
+      },
+      "writtenOn": "2021-01-06T13:05:11Z",
+      "side": 1,
+      "message": "Yup, and the unlock below as well. sent patch set 2.",
+      "parentUuid": "438e2410_b75d73f9",
+      "range": {
+        "startLine": 2937,
+        "startChar": 0,
+        "endLine": 2937,
+        "endChar": 23
+      },
+      "revId": "ff230002b35512d9679c5fb5f3ba7d1abe477f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

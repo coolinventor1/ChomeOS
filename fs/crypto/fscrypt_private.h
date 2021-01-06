@@ -26,6 +26,9 @@ struct fscrypt_master_key;
 #define FSCRYPT_CONTEXT_V1	1
 #define FSCRYPT_CONTEXT_V2	2
 
+/* Keep this in sync with include/uapi/linux/fscrypt.h */
+#define FSCRYPT_MODE_MAX	FSCRYPT_MODE_ADIANTUM
+
 struct fscrypt_context_v1 {
 	u8 version; /* FSCRYPT_CONTEXT_V1 */
 	u8 contents_encryption_mode;
@@ -441,8 +444,13 @@ struct fscrypt_master_key {
 	struct list_head	mk_decrypted_inodes;
 	spinlock_t		mk_decrypted_inodes_lock;
 
+<<<<<<< HEAD   (8c95a0 FROMGIT: pinctrl: mediatek: Fix fallback call path)
 	/* Crypto API transforms for DIRECT_KEY policies, allocated on-demand */
 	struct crypto_skcipher	*mk_direct_tfms[__FSCRYPT_MODE_MAX + 1];
+=======
+	/* Per-mode tfms for DIRECT_KEY policies, allocated on-demand */
+	struct crypto_skcipher	*mk_mode_keys[FSCRYPT_MODE_MAX + 1];
+>>>>>>> BRANCH (b3f656 Linux 5.4.87)
 
 	/*
 	 * Crypto API transforms for filesystem-layer implementation of

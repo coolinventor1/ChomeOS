@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152651a6_c7e3d80b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-06T21:59:25Z",
+      "side": 1,
+      "message": "Could maybe clarify, I believe references\nto \u0027classifier\u0027 here and below means Netfilter\nIngress hook point?\n\nOptional.",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "91d5ab03291a77fc15bf9c99a380c8be595470f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

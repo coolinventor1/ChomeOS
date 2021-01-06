@@ -86,6 +86,24 @@
       "parentUuid": "bde79172_d5f01bc6",
       "revId": "9f6e22b25ee9f1d54ec54b17c42d7a34948ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7015a6d_6961491c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-06T03:42:28Z",
+      "side": 1,
+      "message": "If you use \"upstream://hash\" or \"linux://hash\" (they are exactly the same) you don\u0027t need any \"tag\".  Basically there are 3 modes:\n* upstream: will grab only from an official \"upstream\" git repo and add the UPSTREAM tag by default.\n* fromgit: will grab from any git repo and add the FROMGIT tag by default.\n* fromlist / msgid: will grab from a patchwork server and add the FROMLIST tag by default.\n\n...so if you\u0027re using the fromlist/msgid mode then it will tag as coming from a list, not as coming from upstream.",
+      "parentUuid": "cea89b37_c741fa36",
+      "revId": "9f6e22b25ee9f1d54ec54b17c42d7a34948ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56d56ed_f3b5e6de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-01-06T14:01:57Z",
+      "side": 1,
+      "message": "Sorry, Chethan, I accidentally rebased your CL.",
+      "revId": "33b29542d58351dd3948c23216f07a5642f243a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

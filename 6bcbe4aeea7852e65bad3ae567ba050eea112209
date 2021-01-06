@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef78292_79b0f8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "Could you include a little detail on what the\nspecific issues are being addressed regarding\nARL packet statistics.  The lack of detail left\nme somewhat confused when I was trying to analyze\nthe logic changes.\n\nOptional.",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64b919b_47529713",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "I didn\u0027t see any change in the CL logic that appears\nto correlate to \"Dynamic update ARL\u0027s \"max_size\"\"\nmentioned in the bug report.  Can you explain a\nlittle about that, was the dropping of the check\nfor skb_gso_mac_seglen(skb) vs. q-\u003eparams.max_size?\n\nOptional.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9074804b_73b40244",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "I looked briefly at gso_segment(), in there I see if\nthe skb_gso_segment() call fails it does a qdisc_drop().\nI\u0027m assuming the gso_segment() returns a non-NET_XMIT_SUCCESS\non failures, which will trigger qdisc_drop() at line 1222.\nIs it possible duplicate calls to qdisc_drop() could result\nin errors?",
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61d7233_62e8811b",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "If the code path taken in this function performed a\ncall to gso_segment() is this original skb guaranteed\nto still be valid?  My limited understanding of\ngso_segment() appears to create new sk_buff for each\nsegment generated and then finishes with consume_skb(skb),\nwhich worries me this skb pointer may be refrencing\nalready freed memory.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 32,
+        "endLine": 1233,
+        "endChar": 35
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eef78cf_5192aaa7",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "It\u0027s not obvious to me what is the exact issue with the\noriginal stats behavior / logic so I\u0027m a little confused.\nTo me it looks like gso_segment() increments q.qlen by\nthe number of segments generated from the jumbo buffer,\nand also increments qstats.backlog by the #bytes queued.\nThe updated logic appears to maintain the existing stats\nupdate in gso_segment() and then arl_enqueue_update()\nrepeats / double accounts qstats.backlog and adds an\nadditional phantom packet to q.qlen?\n\nIs the intent of calling arl_enqueue_update() just to\nmaintain var.bw_est_bytes_sent(), which was not happening\nunder the original logic?  If so maybe that should just\nbe moved into gso_segment()?",
+      "range": {
+        "startLine": 1234,
+        "startChar": 1,
+        "endLine": 1234,
+        "endChar": 30
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd838fb_519e556e",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-06T02:00:12Z",
+      "side": 1,
+      "message": "When the arl_enqueue() logic invokes gso_segment()\nthen I\u0027m not sure use of this \u0027len\u0027 value correctly\naccounts for the exact #bytes enqueued.\n\n1. \u0027len\u0027 here is the original packet total length but\n   the amount queued by gso_segment() may actually\n   expand if e.g. IP+TCP headers are generated for\n   multiple segments?\n\n2. Another potential inaccuracy is that gso_segment()\n   allows for some segments to fail qdisc_enqueue(),\n   in which case the total packet \u0027len\u0027 here may\n   actually overaccount the #bytes enqueued.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 25,
+        "endLine": 1234,
+        "endChar": 28
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

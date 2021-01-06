@@ -473,11 +473,11 @@ out:
 }
 
 #define DEBUG_MAX_ARGS_NUM (5)
-static ssize_t apusys_debug_power_write(struct file *flip,
+static ssize_t apusys_debug_power_write(struct file *filp,
 		const char __user *buffer,
 		size_t count, loff_t *f_pos)
 {
-	struct apusys_power_device *obj = flip->private_data;
+	struct apusys_power_device *obj = file_inode(filp)->i_private;
 	char *tmp, *token, *cursor;
 	int ret, i, param;
 	unsigned int args[DEBUG_MAX_ARGS_NUM];

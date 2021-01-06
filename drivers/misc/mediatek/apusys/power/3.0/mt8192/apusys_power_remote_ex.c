@@ -166,8 +166,8 @@ static void d_work_power_res_ctl_func(struct work_struct *work)
 	reply_data.data0 = 0xaabb;
 	reply_data.data1 = 0xccdd;
 
-	LOG_INF("%s end sn:0x%08x d0:0x%08x d1:0x%08x\n", __func__,
-			reply_data.cmd_sn, reply_data.data0, reply_data.data1);
+	LOG_INF("%s end sn:0x%08x d0:0x%08x d1:0x%08x, size: %d\n", __func__,
+			reply_data.cmd_sn, reply_data.data0, reply_data.data1, sizeof(reply_data));
 
 	// send reply data to remote (no blocking)
 	ret |= apu_ctrl_send_msg(PWR_RECV_CMD_COMPL_ID, &reply_data,
@@ -333,8 +333,8 @@ int power_wrapper_send(struct power_cmd_AP *pcmd,
 	ipi_cmd_send.data0 = *data0;
 	ipi_cmd_send.data1 = *data1;
 
-	LOG_DBG("%s waiting mtx lock for cmd %d ...\n",
-					__func__, pcmd->req_id);
+	LOG_DBG("%s waiting mtx lock for cmd %d, size=%d...\n",
+					__func__, pcmd->req_id, sizeof(ipi_cmd_send));
 	mutex_lock(&power_ipi_mtx);
 
 	do {

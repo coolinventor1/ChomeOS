@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ee83b4_3f6edbc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-01-06T04:41:30Z",
+      "side": 1,
+      "message": "To me, this CL is more like an experiment.\n\nCould we prevent to create an unexpacted interrupt in mtk_eint_set_type(), instead of mask/unmask irq here?\n\nAnd, this CL should be upstreamed to kernel first.",
+      "revId": "350fedbd35cc439eae664993289f097f5019aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4280f81_4fcc4b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2021-01-06T20:54:33Z",
+      "side": 1,
+      "message": "is this needed for the arm64 config as well?",
+      "revId": "73dcab6dff3f062ea01efab97ba6b75d73ba2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

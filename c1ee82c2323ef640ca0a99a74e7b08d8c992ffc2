@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d870949_2414fcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-01-06T07:30:04Z",
+      "side": 1,
+      "message": "The change was backported to upstream 5.4 and merged into chromium: https://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/ec13738c6ec645fbc3fa8d5d0b9920170e9c200f.",
+      "revId": "c1ee82c2323ef640ca0a99a74e7b08d8c992ffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

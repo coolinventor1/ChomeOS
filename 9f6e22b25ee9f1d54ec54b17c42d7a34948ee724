@@ -50,6 +50,42 @@
       "message": "I\u0027ll leave it to you to V+1 and CQ+2.  I just upgraded it to UPSTREAM and the proper tagging...",
       "revId": "9f6e22b25ee9f1d54ec54b17c42d7a34948ee724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9b6585_07be3baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-01-06T02:41:28Z",
+      "side": 1,
+      "message": "Agree, the second patch series was misleading.",
+      "parentUuid": "5405f04d_204d3813",
+      "revId": "9f6e22b25ee9f1d54ec54b17c42d7a34948ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea89b37_c741fa36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-01-06T02:41:28Z",
+      "side": 1,
+      "message": "Thanks, Doug.\nSo did I just have to use`--tag \"UPSTREAM: \"` with fromupstream.py? And if so do I have to use \"upstream://HASH\" location instead of \"msgid://MSGID\"?",
+      "parentUuid": "bde79172_d5f01bc6",
+      "revId": "9f6e22b25ee9f1d54ec54b17c42d7a34948ee724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

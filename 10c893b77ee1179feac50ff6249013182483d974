@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be44fa1_635838b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 294
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-06T04:42:41Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2131591 WIP: arm64: dts: mt8192: Add clock controller device nodes of MT8192\n\nUpdate:\n  CL:2537213 CHROMIUM: arm64: dts: mt8192: asurada: remove regulator-always-on property",
+      "revId": "10c893b77ee1179feac50ff6249013182483d974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

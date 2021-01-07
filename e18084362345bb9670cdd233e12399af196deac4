@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2602215 FIXUP: drm/bridge: anx7625: turn off regulator when bridge is disabled.\n\nUpdate:\n  mmsys FROMLIST v4\n  https://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d409005",
       "revId": "e18084362345bb9670cdd233e12399af196deac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e00890e_c475c0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 296
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-07T09:11:33Z",
+      "side": 1,
+      "message": "Hi Yidi, please drop https://crrev.com/c/2317126 (\"HACK: CHROMIUM: bluetooth: disable 5.x LE BlueZ features\"). Thanks!",
+      "revId": "e18084362345bb9670cdd233e12399af196deac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

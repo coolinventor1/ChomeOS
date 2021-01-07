@@ -16,6 +16,23 @@
       "message": "thanks! LGTM",
       "revId": "0da8737262eac4662052dbc84953dacb2e621395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2f82e4_8d8fea54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-01-07T04:11:24Z",
+      "side": 1,
+      "message": "emerge chromeos-base/google-breakpad failed.  Seems irrelevant.",
+      "revId": "0da8737262eac4662052dbc84953dacb2e621395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

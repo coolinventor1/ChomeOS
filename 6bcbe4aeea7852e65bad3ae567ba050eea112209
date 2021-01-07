@@ -160,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdb5af0_ab515893",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-07T22:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9074804b_73b40244",
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a61d7233_62e8811b",
@@ -173,6 +191,30 @@
       "writtenOn": "2021-01-06T02:00:12Z",
       "side": 1,
       "message": "If the code path taken in this function performed a\ncall to gso_segment() is this original skb guaranteed\nto still be valid?  My limited understanding of\ngso_segment() appears to create new sk_buff for each\nsegment generated and then finishes with consume_skb(skb),\nwhich worries me this skb pointer may be refrencing\nalready freed memory.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 32,
+        "endLine": 1233,
+        "endChar": 35
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4294c25_7246c956",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-07T22:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a61d7233_62e8811b",
       "range": {
         "startLine": 1233,
         "startChar": 32,
@@ -272,6 +314,30 @@
         "startChar": 1,
         "endLine": 1234,
         "endChar": 30
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8fea71f_31c66038",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-07T22:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd838fb_519e556e",
+      "range": {
+        "startLine": 1234,
+        "startChar": 25,
+        "endLine": 1234,
+        "endChar": 28
       },
       "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

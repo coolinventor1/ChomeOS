@@ -16,6 +16,23 @@
       "message": "PS295 requires using blob ToT #14\nhttps://review.coreboot.org/c/blobs/+/47796/14\n\nUpdate cpufreq related patches\nDrop:\n  CL:2606898\n  CL:2606899\n  CL:2606900\nPick:\n  CL:2606903 FROMLIST: arm64: dts: mediatek: Add Mediatek mt8192 cpufreq device nodes\n  CL:2606902 FROMLIST: dt-bindings: cpufreq: add bindings for MediaTek cpufreq HW\n  CL:2606901 FROMLIST: cpufreq: mediatek-hw: Add support for CPUFREQ HW\n\n[v2] arm64: dts: mediatek: Add Mediatek mt8192 cpufreq device nodes\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d407061\n[v9,1/2] cpufreq: mediatek-hw: Add support for CPUFREQ HW\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d399497\n\n",
       "revId": "39ff8444f1849852b0efa15c7eb3b6a56aace64d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbd34b5_10c1994c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 295
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-07T05:13:04Z",
+      "side": 1,
+      "message": "Yidi: Can you please pull in CL:2602215 as a temporary workaround? Thanks.",
+      "revId": "39ff8444f1849852b0efa15c7eb3b6a56aace64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

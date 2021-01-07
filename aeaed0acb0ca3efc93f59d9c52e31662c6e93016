@@ -16,6 +16,24 @@
       "message": "Probably it doesn\u0027t matter since we only have \"critical\" defined and one it fires we shut down (no need for polling), but sure...",
       "revId": "aeaed0acb0ca3efc93f59d9c52e31662c6e93016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f85244_d9390297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-01-07T21:40:08Z",
+      "side": 1,
+      "message": "Polling is needed to detect the critical temperature in the first place, the thermistor/ADC doesn\u0027t generate interrupts.",
+      "parentUuid": "3142048a_58b708ec",
+      "revId": "aeaed0acb0ca3efc93f59d9c52e31662c6e93016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

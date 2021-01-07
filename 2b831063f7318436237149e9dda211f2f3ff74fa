@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4857326_160ae0f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-07T06:11:29Z",
+      "side": 1,
+      "message": "v10: update following series:\n- mmsys: https://patchwork.kernel.org/project/linux-mediatek/patch/1609815993-22744-2-git-send-email-yongqiang.niu@mediatek.com/ patch 01 ~ 05\n- drm: https://patchwork.kernel.org/project/linux-mediatek/patch/1609989081-29353-2-git-send-email-yongqiang.niu@mediatek.com/ all\n- dsi dts: https://patchwork.kernel.org/project/linux-mediatek/patch/20210107052206.2599844-1-hsinyi@chromium.org/ all\n",
+      "revId": "2b831063f7318436237149e9dda211f2f3ff74fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

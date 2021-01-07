@@ -22,7 +22,7 @@
 
 #include <linux/cache.h>
 #include <linux/dma-direct.h>
-#include <linux/dma-noncoherent.h>
+#include <linux/dma-map-ops.h>
 #include <linux/mm.h>
 #include <linux/export.h>
 #include <linux/spinlock.h>
@@ -40,6 +40,7 @@
 #include <linux/of.h>
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
+#include <linux/slab.h>
 #ifdef CONFIG_DEBUG_FS
 #include <linux/debugfs.h>
 #endif
@@ -75,7 +76,7 @@ struct io_tlb_mem io_tlb_default_mem;
  * Max segment that we can provide which (if pages are contingous) will
  * not be bounced (unless SWIOTLB_FORCE is set).
  */
-unsigned int max_segment;
+static unsigned int max_segment;
 
 static int late_alloc;
 
@@ -124,8 +125,6 @@ void swiotlb_set_max_segment(unsigned int val)
 		max_segment = rounddown(val, PAGE_SIZE);
 }
 
-/* default to 64MB */
-#define IO_TLB_DEFAULT_SIZE (64UL<<20)
 unsigned long swiotlb_size_or_default(void)
 {
 	unsigned long size;
@@ -135,19 +134,37 @@ unsigned long swiotlb_size_or_default(void)
 	return size ? size : (IO_TLB_DEFAULT_SIZE);
 }
 
+void __init swiotlb_adjust_size(unsigned long new_size)
+{
+	struct io_tlb_mem *mem = &io_tlb_default_mem;
+	unsigned long size;
+
+	/*
+	 * If swiotlb parameter has not been specified, give a chance to
+	 * architectures such as those supporting memory encryption to
+	 * adjust/expand SWIOTLB size for their use.
+	 */
+	if (!mem->nslabs) {
+		size = ALIGN(new_size, 1 << IO_TLB_SHIFT);
+		mem->nslabs = size >> IO_TLB_SHIFT;
+		mem->nslabs = ALIGN(mem->nslabs, IO_TLB_SEGSIZE);
+
+		pr_info("SWIOTLB bounce buffer size adjusted to %luMB", size >> 20);
+	}
+}
+
 void swiotlb_print_info(void)
 {
-	unsigned long bytes = io_tlb_default_mem.nslabs << IO_TLB_SHIFT;
+	struct io_tlb_mem *mem = &io_tlb_default_mem;
+	unsigned long bytes = mem->nslabs << IO_TLB_SHIFT;
 
 	if (no_iotlb_memory) {
 		pr_warn("No low mem\n");
 		return;
 	}
 
-	pr_info("mapped [mem %#010llx-%#010llx] (%luMB)\n",
-		(unsigned long long)io_tlb_default_mem.start,
-		(unsigned long long)io_tlb_default_mem.end,
-		bytes >> 20);
+	pr_info("mapped [mem %pa-%pa] (%luMB)\n", &mem->start, &mem->end,
+	       bytes >> 20);
 }
 
 /*
@@ -158,14 +175,15 @@ void swiotlb_print_info(void)
  */
 void __init swiotlb_update_mem_attributes(void)
 {
+	struct io_tlb_mem *mem = &io_tlb_default_mem;
 	void *vaddr;
 	unsigned long bytes;
 
 	if (no_iotlb_memory || late_alloc)
 		return;
 
-	vaddr = phys_to_virt(io_tlb_default_mem.start);
-	bytes = PAGE_ALIGN(io_tlb_default_mem.nslabs << IO_TLB_SHIFT);
+	vaddr = phys_to_virt(mem->start);
+	bytes = PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT);
 	set_memory_decrypted((unsigned long)vaddr, bytes >> PAGE_SHIFT);
 	memset(vaddr, 0, bytes);
 }
@@ -185,7 +203,7 @@ int __init swiotlb_init_with_tbl(char *tlb, unsigned long nslabs, int verbose)
 	/*
 	 * Allocate and initialize the free list array.  This array is used
 	 * to find contiguous free memory regions of size up to IO_TLB_SEGSIZE
-	 * between io_tlb_default_mem.start and io_tlb_default_mem.end.
+	 * between mem->start and mem->end.
 	 */
 	alloc_size = PAGE_ALIGN(mem->nslabs * sizeof(int));
 	mem->list = memblock_alloc(alloc_size, PAGE_SIZE);
@@ -203,13 +221,12 @@ int __init swiotlb_init_with_tbl(char *tlb, unsigned long nslabs, int verbose)
 		mem->list[i] = IO_TLB_SEGSIZE - OFFSET(i, IO_TLB_SEGSIZE);
 		mem->orig_addr[i] = INVALID_PHYS_ADDR;
 	}
+	mem->index = 0;
 
 	if (verbose)
 		swiotlb_print_info();
 
 	swiotlb_set_max_segment(mem->nslabs << IO_TLB_SHIFT);
-	spin_lock_init(&mem->lock);
-
 	return 0;
 }
 
@@ -237,9 +254,11 @@ swiotlb_init(int verbose)
 	if (vstart && !swiotlb_init_with_tbl(vstart, mem->nslabs, verbose))
 		return;
 
-	if (mem->start)
+	if (mem->start) {
 		memblock_free_early(mem->start,
 				    PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT));
+		mem->start = 0;
+	}
 	pr_warn("Cannot allocate buffer");
 	no_iotlb_memory = true;
 }
@@ -296,9 +315,11 @@ swiotlb_late_init_with_default_size(size_t default_size)
 
 static void swiotlb_cleanup(void)
 {
-	io_tlb_default_mem.end = 0;
-	io_tlb_default_mem.start = 0;
-	io_tlb_default_mem.nslabs = 0;
+	struct io_tlb_mem *mem = &io_tlb_default_mem;
+
+	mem->end = 0;
+	mem->start = 0;
+	mem->nslabs = 0;
 	max_segment = 0;
 }
 
@@ -306,18 +327,25 @@ static int swiotlb_init_io_tlb_mem(struct io_tlb_mem *mem, phys_addr_t start,
 				   size_t size)
 {
 	unsigned long i;
+	void *vaddr = phys_to_virt(start);
 
+	size = ALIGN(size, 1 << IO_TLB_SHIFT);
 	mem->nslabs = size >> IO_TLB_SHIFT;
+	mem->nslabs = ALIGN(mem->nslabs, IO_TLB_SEGSIZE);
+
 	mem->start = start;
 	mem->end = mem->start + size;
+
+	set_memory_decrypted((unsigned long)vaddr, size >> PAGE_SHIFT);
+	memset(vaddr, 0, size);
 
 	/*
 	 * Allocate and initialize the free list array.  This array is used
 	 * to find contiguous free memory regions of size up to IO_TLB_SEGSIZE
-	 * between io_tlb_default_mem.start and io_tlb_default_mem.end.
+	 * between mem->start and mem->end.
 	 */
 	mem->list = (unsigned int *)__get_free_pages(GFP_KERNEL,
-				    get_order(mem->nslabs * sizeof(int)));
+	                              get_order(mem->nslabs * sizeof(int)));
 	if (!mem->list)
 		goto cleanup3;
 
@@ -334,13 +362,11 @@ static int swiotlb_init_io_tlb_mem(struct io_tlb_mem *mem, phys_addr_t start,
 	}
 	mem->index = 0;
 
-	spin_lock_init(&mem->lock);
-
 	return 0;
 
 cleanup4:
-	free_pages((unsigned long)mem->list, get_order(mem->nslabs *
-						       sizeof(int)));
+	free_pages((unsigned long)mem->list,
+		   get_order(mem->nslabs * sizeof(int)));
 	mem->list = NULL;
 cleanup3:
 	swiotlb_cleanup();
@@ -350,33 +376,22 @@ cleanup3:
 int swiotlb_late_init_with_tbl(char *tlb, unsigned long nslabs)
 {
 	struct io_tlb_mem *mem = &io_tlb_default_mem;
-	unsigned long bytes;
+	unsigned long bytes = nslabs << IO_TLB_SHIFT;
 	int ret;
-
-	bytes = nslabs << IO_TLB_SHIFT;
-
-	set_memory_decrypted((unsigned long)tlb, bytes >> PAGE_SHIFT);
-	memset(tlb, 0, bytes);
 
 	ret = swiotlb_init_io_tlb_mem(mem, virt_to_phys(tlb), bytes);
 	if (ret)
 		return ret;
 
+	no_iotlb_memory = false;
+
 	swiotlb_print_info();
 
 	late_alloc = 1;
 
-	swiotlb_set_max_segment(mem->nslabs << IO_TLB_SHIFT);
+	swiotlb_set_max_segment(bytes);
 
 	return 0;
-}
-
-static void swiotlb_free_pages(struct io_tlb_mem *mem)
-{
-	free_pages((unsigned long)mem->orig_addr,
-		   get_order(mem->nslabs * sizeof(phys_addr_t)));
-	free_pages((unsigned long)mem->list,
-		   get_order(mem->nslabs * sizeof(int)));
 }
 
 void __init swiotlb_exit(void)
@@ -387,7 +402,10 @@ void __init swiotlb_exit(void)
 		return;
 
 	if (late_alloc) {
-		swiotlb_free_pages(mem);
+		free_pages((unsigned long)mem->orig_addr,
+			   get_order(mem->nslabs * sizeof(phys_addr_t)));
+		free_pages((unsigned long)mem->list,
+			   get_order(mem->nslabs * sizeof(int)));
 		free_pages((unsigned long)phys_to_virt(mem->start),
 			   get_order(mem->nslabs << IO_TLB_SHIFT));
 	} else {
@@ -441,24 +459,24 @@ static void swiotlb_bounce(phys_addr_t orig_addr, phys_addr_t tlb_addr,
 	}
 }
 
-static int swiotlb_tbl_find_free_region(struct device *dev,
+static int swiotlb_tbl_find_free_region(struct device *hwdev,
 					dma_addr_t tbl_dma_addr,
-					unsigned int nslots,
+					size_t alloc_size,
 					unsigned long attrs)
 {
-	struct io_tlb_mem *mem = get_io_tlb_mem(dev);
+	struct io_tlb_mem *mem = get_io_tlb_mem(hwdev);
 	unsigned long flags;
-	unsigned int stride, wrap;
-	int i, index;
+	unsigned int nslots, stride, index, wrap;
+	int i;
 	unsigned long mask;
 	unsigned long offset_slots;
 	unsigned long max_slots;
 	unsigned long tmp_io_tlb_used;
 
-	if (!dev->dma_io_tlb_mem && no_iotlb_memory)
+	if (no_iotlb_memory && !hwdev->dma_io_tlb_mem)
 		panic("Can not allocate SWIOTLB buffer earlier and can't now provide you with the DMA bounce buffer");
 
-	mask = dma_get_seg_boundary(dev);
+	mask = dma_get_seg_boundary(hwdev);
 
 	tbl_dma_addr &= mask;
 
@@ -475,7 +493,8 @@ static int swiotlb_tbl_find_free_region(struct device *dev,
 	 * For mappings greater than or equal to a page, we limit the stride
 	 * (and hence alignment) to a page size.
 	 */
-	if ((nslots << IO_TLB_SHIFT) >= PAGE_SIZE)
+	nslots = ALIGN(alloc_size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
+	if (alloc_size >= PAGE_SIZE)
 		stride = (1 << (PAGE_SHIFT - IO_TLB_SHIFT));
 	else
 		stride = 1;
@@ -538,11 +557,10 @@ not_found:
 
 	spin_unlock_irqrestore(&mem->lock, flags);
 	if (!(attrs & DMA_ATTR_NO_WARN) && printk_ratelimit())
-		dev_warn(
-			dev,
-			"swiotlb buffer is full (sz: %zd bytes), total %lu (slots), used %lu (slots)\n",
-			nslots << IO_TLB_SHIFT, mem->nslabs, tmp_io_tlb_used);
+		dev_warn(hwdev, "swiotlb buffer is full (sz: %zd bytes), total %lu (slots), used %lu (slots)\n",
+			 alloc_size, mem->nslabs, tmp_io_tlb_used);
 	return -ENOMEM;
+
 found:
 	mem->used += nslots;
 	spin_unlock_irqrestore(&mem->lock, flags);
@@ -550,12 +568,12 @@ found:
 	return index;
 }
 
-static void swiotlb_tbl_release_region(struct device *dev, int index,
-				       unsigned int nslots)
+static void swiotlb_tbl_release_region(struct device *hwdev, int index,
+				       size_t size)
 {
-	struct io_tlb_mem *mem = get_io_tlb_mem(dev);
+	struct io_tlb_mem *mem = get_io_tlb_mem(hwdev);
 	unsigned long flags;
-	int i, count;
+	int i, count, nslots = ALIGN(size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
 
 	/*
 	 * Return the buffer to the free list by setting the corresponding
@@ -564,59 +582,49 @@ static void swiotlb_tbl_release_region(struct device *dev, int index,
 	 * with slots below and above the pool being returned.
 	 */
 	spin_lock_irqsave(&mem->lock, flags);
+	{
+		count = ((index + nslots) < ALIGN(index + 1, IO_TLB_SEGSIZE) ?
+			 mem->list[index + nslots] : 0);
+		/*
+		 * Step 1: return the slots to the free list, merging the
+		 * slots with superceeding slots
+		 */
+		for (i = index + nslots - 1; i >= index; i--) {
+			mem->list[i] = ++count;
+			mem->orig_addr[i] = INVALID_PHYS_ADDR;
+		}
+		/*
+		 * Step 2: merge the returned slots with the preceding slots,
+		 * if available (non zero)
+		 */
+		for (i = index - 1; (OFFSET(i, IO_TLB_SEGSIZE) != IO_TLB_SEGSIZE -1) && mem->list[i]; i--)
+			mem->list[i] = ++count;
 
-	count = ((index + nslots) < ALIGN(index + 1, IO_TLB_SEGSIZE) ?
-			       mem->list[index + nslots] :
-			       0);
-	/*
-	 * Step 1: return the slots to the free list, merging the
-	 * slots with superceeding slots
-	 */
-	for (i = index + nslots - 1; i >= index; i--) {
-		mem->list[i] = ++count;
-		mem->orig_addr[i] = INVALID_PHYS_ADDR;
+		mem->used -= nslots;
 	}
-
-	/*
-	 * Step 2: merge the returned slots with the preceding slots,
-	 * if available (non zero)
-	 */
-	for (i = index - 1;
-	     (OFFSET(i, IO_TLB_SEGSIZE) != IO_TLB_SEGSIZE - 1) && mem->list[i];
-	     i--)
-		mem->list[i] = ++count;
-
-	mem->used -= nslots;
-
 	spin_unlock_irqrestore(&mem->lock, flags);
 }
 
-phys_addr_t swiotlb_tbl_map_single(struct device *hwdev,
-				   dma_addr_t tbl_dma_addr,
-				   phys_addr_t orig_addr, size_t mapping_size,
-				   size_t alloc_size,
-				   enum dma_data_direction dir,
-				   unsigned long attrs)
+phys_addr_t swiotlb_tbl_map_single(struct device *hwdev, phys_addr_t orig_addr,
+		size_t mapping_size, size_t alloc_size,
+		enum dma_data_direction dir, unsigned long attrs)
 {
 	struct io_tlb_mem *mem = get_io_tlb_mem(hwdev);
-	unsigned int nslots;
-	int index, i;
+	dma_addr_t tbl_dma_addr = phys_to_dma_unencrypted(hwdev, mem->start);
 	phys_addr_t tlb_addr;
+	unsigned int nslots, index;
+	int i;
 
 	if (mem_encrypt_active())
-		pr_warn_once(
-			"Memory encryption is active and system is using DMA bounce buffers\n");
+		pr_warn_once("Memory encryption is active and system is using DMA bounce buffers\n");
 
 	if (mapping_size > alloc_size) {
-		dev_warn_once(
-			hwdev,
-			"Invalid sizes (mapping: %zd bytes, alloc: %zd bytes)",
-			mapping_size, alloc_size);
+		dev_warn_once(hwdev, "Invalid sizes (mapping: %zd bytes, alloc: %zd bytes)",
+			      mapping_size, alloc_size);
 		return (phys_addr_t)DMA_MAPPING_ERROR;
 	}
 
-	nslots = ALIGN(alloc_size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
-	index = swiotlb_tbl_find_free_region(hwdev, tbl_dma_addr, nslots,
+	index = swiotlb_tbl_find_free_region(hwdev, tbl_dma_addr, alloc_size,
 					     attrs);
 	if (index < 0)
 		return (phys_addr_t)DMA_MAPPING_ERROR;
@@ -628,6 +636,7 @@ phys_addr_t swiotlb_tbl_map_single(struct device *hwdev,
 	 * This is needed when we sync the memory.  Then we sync the buffer if
 	 * needed.
 	 */
+	nslots = ALIGN(alloc_size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
 	for (i = 0; i < nslots; i++)
 		mem->orig_addr[index+i] = orig_addr + (i << IO_TLB_SHIFT);
 	if (!(attrs & DMA_ATTR_SKIP_CPU_SYNC) &&
@@ -646,7 +655,6 @@ void swiotlb_tbl_unmap_single(struct device *hwdev, phys_addr_t tlb_addr,
 {
 	struct io_tlb_mem *mem = get_io_tlb_mem(hwdev);
 	int index = (tlb_addr - mem->start) >> IO_TLB_SHIFT;
-	int nslots = ALIGN(alloc_size, 1 << IO_TLB_SHIFT) >> IO_TLB_SHIFT;
 	phys_addr_t orig_addr = mem->orig_addr[index];
 
 	/*
@@ -657,7 +665,7 @@ void swiotlb_tbl_unmap_single(struct device *hwdev, phys_addr_t tlb_addr,
 	    ((dir == DMA_FROM_DEVICE) || (dir == DMA_BIDIRECTIONAL)))
 		swiotlb_bounce(orig_addr, tlb_addr, mapping_size, DMA_FROM_DEVICE);
 
-	swiotlb_tbl_release_region(hwdev, index, nslots);
+	swiotlb_tbl_release_region(hwdev, index, alloc_size);
 }
 
 void swiotlb_tbl_sync_single(struct device *hwdev, phys_addr_t tlb_addr,
@@ -699,21 +707,19 @@ void swiotlb_tbl_sync_single(struct device *hwdev, phys_addr_t tlb_addr,
 dma_addr_t swiotlb_map(struct device *dev, phys_addr_t paddr, size_t size,
 		enum dma_data_direction dir, unsigned long attrs)
 {
-	struct io_tlb_mem *mem = get_io_tlb_mem(dev);
 	phys_addr_t swiotlb_addr;
 	dma_addr_t dma_addr;
 
 	trace_swiotlb_bounced(dev, phys_to_dma(dev, paddr), size,
 			      swiotlb_force);
 
-	swiotlb_addr = swiotlb_tbl_map_single(dev,
-			__phys_to_dma(dev, mem->start),
-			paddr, size, size, dir, attrs);
+	swiotlb_addr = swiotlb_tbl_map_single(dev, paddr, size, size, dir,
+			attrs);
 	if (swiotlb_addr == (phys_addr_t)DMA_MAPPING_ERROR)
 		return DMA_MAPPING_ERROR;
 
 	/* Ensure that the address returned is DMA'ble */
-	dma_addr = __phys_to_dma(dev, swiotlb_addr);
+	dma_addr = phys_to_dma_unencrypted(dev, swiotlb_addr);
 	if (unlikely(!dma_capable(dev, dma_addr, size, true))) {
 		swiotlb_tbl_unmap_single(dev, swiotlb_addr, size, size, dir,
 			attrs | DMA_ATTR_SKIP_CPU_SYNC);
@@ -733,33 +739,30 @@ void *swiotlb_alloc(struct device *dev, size_t size, dma_addr_t *dma_handle,
 {
 	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
 	int index;
-	unsigned int nslots;
 	void *vaddr;
 	phys_addr_t tlb_addr;
 
-	if (!mem)
-		return NULL;
-
 	size = PAGE_ALIGN(size);
-	nslots = size >> IO_TLB_SHIFT;
-	index = swiotlb_tbl_find_free_region(dev, mem->start, nslots, attrs);
+	index = swiotlb_tbl_find_free_region(dev, mem->start, size, attrs);
 	if (index < 0)
 		return NULL;
 
 	tlb_addr = mem->start + (index << IO_TLB_SHIFT);
-	*dma_handle = phys_to_dma(dev, tlb_addr);
+	*dma_handle = phys_to_dma_unencrypted(dev, tlb_addr);
 
-	if (dma_alloc_need_uncached(dev, attrs)) {
+	if (!dev_is_dma_coherent(dev)) {
+		unsigned long pfn = PFN_DOWN(tlb_addr);
+
 		/* remove any dirty cache lines on the kernel alias */
-		arch_dma_prep_coherent(phys_to_page(tlb_addr), size);
+		arch_dma_prep_coherent(pfn_to_page(pfn), size);
 
 		/* create a coherent mapping */
 		vaddr = dma_common_contiguous_remap(
-			phys_to_page(tlb_addr), size,
+			pfn_to_page(pfn), size,
 			dma_pgprot(dev, PAGE_KERNEL, attrs),
 			__builtin_return_address(0));
 		if (!vaddr) {
-			swiotlb_tbl_release_region(dev, index, nslots);
+			swiotlb_tbl_release_region(dev, index, size);
 			return NULL;
 		}
 	} else {
@@ -775,17 +778,13 @@ void swiotlb_free(struct device *dev, size_t size, void *vaddr,
 		  dma_addr_t dma_addr, unsigned long attrs)
 {
 	struct io_tlb_mem *mem = dev->dma_io_tlb_mem;
-	unsigned int index, nslots;
+	unsigned int index;
 
-	if (!mem)
-		return;
-
-	if (dma_alloc_need_uncached(dev, attrs))
+	if (!dev_is_dma_coherent(dev))
 		vunmap(vaddr);
 
 	index = (dma_addr - mem->start) >> IO_TLB_SHIFT;
-	nslots = PAGE_ALIGN(size) >> IO_TLB_SHIFT;
-	swiotlb_tbl_release_region(dev, index, nslots);
+	swiotlb_tbl_release_region(dev, index, PAGE_ALIGN(size));
 }
 
 size_t swiotlb_max_mapping_size(struct device *dev)
@@ -796,10 +795,10 @@ size_t swiotlb_max_mapping_size(struct device *dev)
 bool is_swiotlb_active(struct device *dev)
 {
 	/*
-	 * When SWIOTLB is initialized, even if io_tlb_default_mem.start points
-	 * to physical address zero, io_tlb_default_mem.end surely doesn't.
+	 * When SWIOTLB is initialized, even if mem->start points to physical
+	 * address zero, mem->end surely doesn't.
 	 */
-	return dev->dma_io_tlb_mem || io_tlb_default_mem.end != 0;
+	return io_tlb_default_mem.end != 0 || dev->dma_io_tlb_mem;
 }
 
 #ifdef CONFIG_DEBUG_FS
@@ -837,7 +836,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
 		if (!mem)
 			return -ENOMEM;
 
-		if (!devm_memremap(dev, rmem->base, rmem->size, MEMREMAP_WB)) {
+		if (!memremap(rmem->base, rmem->size, MEMREMAP_WB)) {
 			ret = -EINVAL;
 			goto cleanup;
 		}

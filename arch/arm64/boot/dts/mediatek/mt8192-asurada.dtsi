@@ -229,7 +229,7 @@
 
 		wifi_restricted_dma_region: wifi_restricted_dma_region {
 			compatible = "restricted-dma-pool";
-			reg = <0 0x80000000 0 0x4000000>;
+			reg = <0 0xC0000000 0 0x4000000>;
 		};
 	};
 
@@ -1280,21 +1280,11 @@
 	pinctrl-0 = <&pcie_pinmux>;
 
 	pcie0: pcie@0,0 {
-		device_type = "pci";
-		reg = <0x0000 0 0 0 0>;
-		#address-cells = <3>;
-		#size-cells = <2>;
-		ranges;
-		num-lanes = <1>;
-		bus-range = <0x1 0x1>;
-	};
-};
-
-&pcie0 {
-	rtw_wifi: rtw_wifi@0,0 {
-		reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
-		       0x83010000 0x0 0x00100000 0x0 0x00100000>;
-		memory-region = <&wifi_restricted_dma_region>;
+		rtw_wifi: rtw_wifi@0,0 {
+			reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
+			       0x83010000 0x0 0x00100000 0x0 0x00100000>;
+			memory-region = <&wifi_restricted_dma_region>;
+		};
 	};
 };
 

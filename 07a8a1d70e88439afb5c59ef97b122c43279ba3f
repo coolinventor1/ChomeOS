@@ -121,6 +121,23 @@
       "message": "Moving forward: v5.10.5 has been released.",
       "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bb9f2c_c639b5f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-07T18:34:03Z",
+      "side": 1,
+      "message": "I\u0027m still catching up on my holiday inbox, so I was too late, but qcom_sysmon.c looks good anyway!",
+      "revId": "07a8a1d70e88439afb5c59ef97b122c43279ba3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

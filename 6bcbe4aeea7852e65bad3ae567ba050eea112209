@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57495c61_ca5248e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53c2101_6d0821c2",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64b919b_47529713",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\"Dynamic update ARL\u0027s \"max_size\" handling are in the next CL:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2593462/3",
       "parentUuid": "c64b919b_47529713",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64ce7c7_ed10e9ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91ea419_d78bd312",
       "range": {
         "startLine": 9,
         "startChar": 4,
@@ -195,6 +243,30 @@
       "side": 1,
       "message": "Thanks for the suggestion, will keep the original structure and update var.bw_est_bytes_sent in gso_segment",
       "parentUuid": "9eef78cf_5192aaa7",
+      "range": {
+        "startLine": 1234,
+        "startChar": 1,
+        "endLine": 1234,
+        "endChar": 30
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3810a06_5b74b816",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T17:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef8e7ce_bcea9eb3",
       "range": {
         "startLine": 1234,
         "startChar": 1,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66d70b1_bd51eaf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2021-01-07T16:45:39Z",
+      "side": 1,
+      "message": "The upstream review isn\u0027t going as fast as expected. Shall we submit the patches to the chromium tree first?",
+      "revId": "05435b4e535d03d3d01e5e9d558dfe0e769c9d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

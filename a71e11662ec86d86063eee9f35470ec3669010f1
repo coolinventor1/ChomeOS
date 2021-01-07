@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a184a6a_dc815664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 297
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-07T10:38:16Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2317126 HACK: CHROMIUM: bluetooth: disable 5.x LE BlueZ features\nSquash:\n  Squash CL:2613849 and CL:2573188 into CL:2558142 ",
+      "revId": "a71e11662ec86d86063eee9f35470ec3669010f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

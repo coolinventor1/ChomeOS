@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b53c2101_6d0821c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:21:42Z",
+      "side": 1,
+      "message": "The goal of this CL is to fix a few GSO related issue:\n1. ARL stats shows incorrect bandwidth estimate when GSO is enabled.\n2. Using GSO packet for latency sampling.\n\ncommit message updated.",
+      "parentUuid": "fef78292_79b0f8d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c64b919b_47529713",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-06T02:00:12Z",
       "side": 1,
       "message": "I didn\u0027t see any change in the CL logic that appears\nto correlate to \"Dynamic update ARL\u0027s \"max_size\"\"\nmentioned in the bug report.  Can you explain a\nlittle about that, was the dropping of the check\nfor skb_gso_mac_seglen(skb) vs. q-\u003eparams.max_size?\n\nOptional.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91ea419_d78bd312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:21:42Z",
+      "side": 1,
+      "message": "\"Dynamic update ARL\u0027s \"max_size\" handling are in the next CL:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2593462/3",
+      "parentUuid": "c64b919b_47529713",
       "range": {
         "startLine": 9,
         "startChar": 4,
@@ -128,6 +176,30 @@
         "startChar": 25,
         "endLine": 1234,
         "endChar": 28
+      },
+      "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef8e7ce_bcea9eb3",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:21:42Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, will keep the original structure and update var.bw_est_bytes_sent in gso_segment",
+      "parentUuid": "9eef78cf_5192aaa7",
+      "range": {
+        "startLine": 1234,
+        "startChar": 1,
+        "endLine": 1234,
+        "endChar": 30
       },
       "revId": "6bcbe4aeea7852e65bad3ae567ba050eea112209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

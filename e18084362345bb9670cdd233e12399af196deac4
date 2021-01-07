@@ -33,6 +33,23 @@
       "message": "Hi Yidi, please drop https://crrev.com/c/2317126 (\"HACK: CHROMIUM: bluetooth: disable 5.x LE BlueZ features\"). Thanks!",
       "revId": "e18084362345bb9670cdd233e12399af196deac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6443ddbd_5310bc4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 296
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-07T09:45:57Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help squash https://crrev.com/c/2613849 into https://crrev.com/c/2558142 and keep the commit message of https://crrev.com/c/2613849? Thanks!",
+      "revId": "e18084362345bb9670cdd233e12399af196deac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

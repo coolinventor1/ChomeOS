@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb147057_4a23f21d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-07T06:28:15Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, I encounter compiling error when picking this patch to ToT.",
+      "revId": "f13b82727079326ad7f539357352de7c5eadeb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3407bf0a_be01c98d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-07T06:28:15Z",
+      "side": 1,
+      "message": "undeclared ?",
+      "range": {
+        "startLine": 1112,
+        "startChar": 5,
+        "endLine": 1112,
+        "endChar": 8
+      },
+      "revId": "f13b82727079326ad7f539357352de7c5eadeb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9543b21_7fd60968",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7714cb7_66528181",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce553192_7fc571d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-06T21:31:08Z",
       "side": 1,
       "message": "I don\u0027t know if it has any significant performance impact,\nbut if this is expected to be unlikely in normal operation\nthen could provide that as a hint:\n  if (unlikely(sfe_bypass_mode \u003d\u003d 1))\n\nSimilar comment on the line 155.\n\nOptional.",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9ddde4_a7006ced",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "The branch prediction hint is not set as I don\u0027t have a strong conviction on what is the best choice. It is unlikely (sfe_bypass_mode \u003d\u003d 1) to be true for the normal operation. However, when sfe_bypass_mode \u003d\u003d 1 is the case with the most intensive CPU usage (slow path only).",
+      "parentUuid": "ce553192_7fc571d0",
       "range": {
         "startLine": 152,
         "startChar": 5,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41ba13e3_3ade1f10",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "This bypass_mode allows individual packets that carry the special firewall mark to be processed via the slow path. The bypass decision is made on a per packet basis, independently for each direction.\n\nThe intended use of the bypass mode is to capture the TLS/DTLS handshake packets of a certain type. As for the concern of TCP windows bounds, I don\u0027t think that will be an issue, as the bypass mode is only set for one or a few packets sparsely in a flow, the subsequent packet in the same direction that is not bypassed will updates the window to keep it in sync.",
+      "parentUuid": "ef49c718_5c5bd18d",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 57
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78819952_65863eeb",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-06T21:31:08Z",
       "side": 1,
       "message": "Since sfe_bypass_mode is declared as \u0027int\u0027 would it\nmake more sense to parse value as integer rather\nthan unsigned?  i.e. kstrtoint().",
+      "range": {
+        "startLine": 1053,
+        "startChar": 7,
+        "endLine": 1053,
+        "endChar": 16
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9ba3f9_aab69188",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78819952_65863eeb",
       "range": {
         "startLine": 1053,
         "startChar": 7,
@@ -110,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fcceab_8d4bfe56",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85ffdc4_e19bce5d",
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e093bfec_566ea096",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-01-06T21:31:08Z",
       "side": 1,
       "message": "If you end up changing sfe_bypass_mark to unsigned based\non my comment at it declaration then consider changing\nthis formatting to unsigned also.\n\nI can\u0027t remember if tc,iptables commands always interpret\nand present \u0027mark\u0027 values as hex?  If so then I\u0027d suggest\nfollowing that convention here also for consistent formatting\nand less confusion.  [I maybe thinking of tc \u0027class\u0027 values\nthat are always hex?]",
+      "range": {
+        "startLine": 1065,
+        "startChar": 42,
+        "endLine": 1065,
+        "endChar": 48
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78a2c38_f6ab37c4",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-07T00:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e093bfec_566ea096",
       "range": {
         "startLine": 1065,
         "startChar": 42,

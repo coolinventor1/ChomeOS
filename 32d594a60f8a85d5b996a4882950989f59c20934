@@ -51,6 +51,24 @@
       "parentUuid": "eef8ea7e_96068630",
       "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f29373_2dd281b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-01-07T10:03:43Z",
+      "side": 1,
+      "message": "Yes, we would like to use MGMT to enable the debug feature. However, IMO, we can keep commit d5a42fd. My current thought is to add a condition in btusb.c\n\nif (hdev-\u003evs_dbg_evt) {\n    btintel_read_debug_features(hdev, \u0026features);\n    btintel_set_debug_features(hdev, \u0026features);\n}\n\nand add the new vs_dbg_evt flag for hdev. In this way, the debug feature is disabled by default in chrome os. On the other hand, the open source community can simply set vs_dbg_evt to 1 if they want to enable the exception by default without bothering to handle the user space program.\n\nI will use \"vs_dbg_evt\" in my patch to replace \"vs_ext_evt\" as I think the former is more expressive and straightforward.\n\nPlease let me know how you think. If you agree, please add the condition of \"vs_dbg_evt\" and upstream it. I will follow up with my patch(es) once yours is ready. Thanks!",
+      "parentUuid": "47175487_2d53611f",
+      "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

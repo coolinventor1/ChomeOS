@@ -15,10 +15,8 @@
 void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns, int domain)
 {
 	/*Setup IOMMU */
-	#if 0 /* Disable reviser for Sec. Not set reg in kernel. */
 	iowrite32(boundary, apu->apu_sctrl_reviser + 0x300);
 	iowrite32(boundary, apu->apu_sctrl_reviser + 0x304);
-	#endif
 	iowrite32((ns << 4) | domain, apu->apu_ao_ctl + 0x10);
 }
 

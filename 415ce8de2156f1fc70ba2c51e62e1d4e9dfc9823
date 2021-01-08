@@ -33,6 +33,29 @@
       "message": "Consider moving the call to arl_sample_latency_ingress()\ninto this block also, unless you think the \u0027while\u0027 loop\nat line 1188 to enqueue segments is going to through off\nthe timing estimates.  Saves a redundant check of\nmode\u003d\u003dARL_INGRESS, but I don\u0027t expect any measurable\ndifference in performance either way so whatever you\nprefer is fine.\n\nOptional.",
       "revId": "415ce8de2156f1fc70ba2c51e62e1d4e9dfc9823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726f8735_e18f823a",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-08T01:28:48Z",
+      "side": 1,
+      "message": "It\u0027s been so long since I\u0027ve reviewed the ARL logic in\nmuch detail and I\u0027m a bit hazy; is the bw_est_bytes_sent\nsupposed to track the amount of bytes that came in on\nthe WAN interface or bytes going out IFB/LAN interface?\nJust trying to understand if this should maybe be\nreferencing the original packet size vs. the post\nsegmentation length.",
+      "range": {
+        "startLine": 1207,
+        "startChar": 31,
+        "endLine": 1207,
+        "endChar": 34
+      },
+      "revId": "415ce8de2156f1fc70ba2c51e62e1d4e9dfc9823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

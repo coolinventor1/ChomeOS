@@ -10,3 +10,4 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += midware/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += dma_buf/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += reviser/

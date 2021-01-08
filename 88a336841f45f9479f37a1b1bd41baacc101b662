@@ -16,6 +16,24 @@
       "message": "In the non-gso arl_enqueue() logic the\nvars.bw_est_bytes_sent appears to only get incremented\nfor mode\u003d\u003dARL_INGRESS (this happens inside\narl_enqueue_update()).  Should that restriction be\nfollowed here also?  To me it appears this is currently\nincrementing for both ARL_INGRESS and ARL_EGRESS.",
       "revId": "88a336841f45f9479f37a1b1bd41baacc101b662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0142af61_83abebef",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-08T00:55:51Z",
+      "side": 1,
+      "message": "Good point, bw_est_bytes_sent is updated during enqueue for ingress and during dequeue for egress.",
+      "parentUuid": "613cb5bd_56375b0b",
+      "revId": "88a336841f45f9479f37a1b1bd41baacc101b662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

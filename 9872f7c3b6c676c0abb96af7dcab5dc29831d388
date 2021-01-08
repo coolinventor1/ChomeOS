@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc65a2da_1fc0d370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-08T16:34:40Z",
+      "side": 1,
+      "message": "Pick:\nCL:2616050 (WIP: arch64: dts: mt8192: enable reviser dts)\nCL:2612317 (WIP: apusys/mediatek: support reviser driver)",
+      "revId": "9872f7c3b6c676c0abb96af7dcab5dc29831d388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

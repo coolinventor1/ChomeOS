@@ -29,4 +29,5 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += midware/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += reviser/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += vpu/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mdla/
 

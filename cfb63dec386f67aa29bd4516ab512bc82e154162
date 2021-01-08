@@ -22,6 +22,30 @@
       },
       "revId": "cfb63dec386f67aa29bd4516ab512bc82e154162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f671ac0e_27e667f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2021-01-08T19:21:27Z",
+      "side": 1,
+      "message": "abandoning this CL and moving to 2618459",
+      "parentUuid": "64556f1d_99221c95",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 79
+      },
+      "revId": "cfb63dec386f67aa29bd4516ab512bc82e154162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

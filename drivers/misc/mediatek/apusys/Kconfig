@@ -16,4 +16,12 @@ config MTK_APUSYS_POWER_MT6873
 	  depending on power resources & power table.
 	  Disable, if you don't need them.
 
+config MTK_APUSYS_MDLA_SUPPORT
+	bool "MDLA driver"
+	help
+	  Support deep neural network calculation using
+	  hardware accelerator. Customers and third party
+	  could use MDLA to develop feature and algorithm
+	  by themselves.
+
 source "drivers/misc/mediatek/apusys/apu_top/Kconfig"

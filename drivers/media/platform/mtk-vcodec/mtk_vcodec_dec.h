@@ -67,6 +67,7 @@ extern const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops;
 extern const struct v4l2_m2m_ops mtk_vdec_m2m_ops;
 extern const struct media_device_ops mtk_vcodec_media_ops;
 
+extern struct platform_driver mtk_vdec_hw_driver;
 
 /*
  * mtk_vdec_lock/mtk_vdec_unlock are for ctx instance to

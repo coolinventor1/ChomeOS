@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea108f2_ccdd2f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-01-08T17:11:38Z",
+      "side": 1,
+      "message": "Relaying a few notes. Patch one from https://patchwork.kernel.org/project/linux-pm/list/?series\u003d349379. All three are submitted.",
+      "revId": "d19de7170196004981f9f4abbad8e613e950d7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

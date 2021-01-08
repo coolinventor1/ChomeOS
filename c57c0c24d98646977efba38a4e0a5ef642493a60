@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90e61e5_6b3f5a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-01-08T01:25:33Z",
+      "side": 1,
+      "message": "hi chentsung， please help to review https://partnerissuetracker.corp.google.com/issues/174539061#comment58",
+      "revId": "c57c0c24d98646977efba38a4e0a5ef642493a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

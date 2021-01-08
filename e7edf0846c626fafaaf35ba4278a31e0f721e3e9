@@ -50,6 +50,24 @@
       "message": "msft_set_filter_enable creates and sends an hci_request internally. The callback function also acquires the hci_lock. This will create a deadlock.",
       "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58126453_4581a148",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-08T18:33:30Z",
+      "side": 1,
+      "message": "Nvm, callback is not done immediately (this isn\u0027t hci_req_run_sync) so there is no deadlock. However, there could be a race here since suspend_tasks bit isn\u0027t set.\n\nAlso, since msft_set_filter_enable creates its own hci_request and runs it, it will actually run before any of the other commands in this function (i.e. disabling scanning, disabling page scan, etc). This might cause unintended races during subsequent development so I would prefer if the msft command was sent in the same hci_request as all the other commands for suspend.",
+      "parentUuid": "b22f3010_eb400e55",
+      "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

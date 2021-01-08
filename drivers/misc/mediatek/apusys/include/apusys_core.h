@@ -18,6 +18,8 @@ int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int mem_alloc_init(struct apusys_core_info *info);
 void mem_alloc_exit(void);
+int mdla_init(struct apusys_core_info *info);
+void mdla_exit(void);
 
 /*
  * init function at other modulses
@@ -27,6 +29,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 	power_wrapper_init,
 	mem_alloc_init,
 	mdw_init,
+	mdla_init,
 };
 
 /*
@@ -35,6 +38,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
  */
 
 static void (*apusys_post_exit_func[])(void) = {
+	mdla_exit,
 	mdw_exit,
 	mem_alloc_exit,
 	power_wrapper_uninit,

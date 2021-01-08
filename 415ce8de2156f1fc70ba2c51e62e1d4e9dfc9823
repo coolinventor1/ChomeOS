@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9f24e5_eaeafd4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-08T01:18:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "415ce8de2156f1fc70ba2c51e62e1d4e9dfc9823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8b0868_627787a1",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-01-08T01:18:49Z",
+      "side": 1,
+      "message": "Consider moving the call to arl_sample_latency_ingress()\ninto this block also, unless you think the \u0027while\u0027 loop\nat line 1188 to enqueue segments is going to through off\nthe timing estimates.  Saves a redundant check of\nmode\u003d\u003dARL_INGRESS, but I don\u0027t expect any measurable\ndifference in performance either way so whatever you\nprefer is fine.\n\nOptional.",
+      "revId": "415ce8de2156f1fc70ba2c51e62e1d4e9dfc9823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

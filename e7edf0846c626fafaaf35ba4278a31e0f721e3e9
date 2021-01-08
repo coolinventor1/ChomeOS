@@ -16,6 +16,40 @@
       "message": "Thanks for the review!",
       "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef653d1_c2f63f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-08T18:27:18Z",
+      "side": 1,
+      "message": "So it looks like MSFT extensions don\u0027t properly handle \"Command Status\" and \"Command Complete\" events for vendor extensions so the \"req\" completion function is used to do so instead. This is different from the rest of the architecture and is probably going to cause some pain for suspend.\n\nIf we are to keep the existing design for the rest of the MSFT extensions (i.e. using the req completion as a command complete), you will need to change msft_set_filter_enable to schedule work to actually send the request and handle the result. When you schedule the work, set a new suspend event to signal that a filter is about to be set (see the suspend tasks enum in hci_core.h; you\u0027ll want to add a new one). In the completion function, clear that bit (to signal that you\u0027ve completed that task). This is assuming you don\u0027t require any ordering (i.e. the order of commands run in hci_req_prepare_suspend doesn\u0027t matter).\n\nIt might be better instead to add new function handlers in hci_cmd_status_evt and hci_cmd_complete_evt to specifically handle the msft version of the events and use that to handle the completion of these things instead. As it is, MSFT extensions can\u0027t be queued into a single hci_request with their current design.",
+      "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22f3010_eb400e55",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-08T18:27:18Z",
+      "side": 1,
+      "message": "msft_set_filter_enable creates and sends an hci_request internally. The callback function also acquires the hci_lock. This will create a deadlock.",
+      "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

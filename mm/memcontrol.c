@@ -1872,7 +1872,11 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
 			}
 		}
 
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 		for (i = 0; i < NR_VM_EVENT_ITEMS; i++) {
+=======
+		for (i = 0; i < MEMCG_NR_EVENTS; i++) {
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 			long x;
 
 			x = this_cpu_xchg(memcg->stat_cpu->events[i], 0);

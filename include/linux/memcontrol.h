@@ -231,10 +231,16 @@ struct mem_cgroup {
 	struct task_struct	*move_lock_task;
 	unsigned long		move_lock_flags;
 
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 	/* memory.stat */
 	struct mem_cgroup_stat_cpu __percpu *stat_cpu;
 	atomic_long_t		stat[MEMCG_NR_STAT];
 	atomic_long_t		events[NR_VM_EVENT_ITEMS];
+=======
+	struct mem_cgroup_stat_cpu __percpu *stat_cpu;
+	atomic_long_t		stat[MEMCG_NR_STAT];
+	atomic_long_t		events[MEMCG_NR_EVENTS];
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 
 	unsigned long		socket_pressure;
 
@@ -524,11 +530,17 @@ static inline void __mod_memcg_state(struct mem_cgroup *memcg,
 static inline void mod_memcg_state(struct mem_cgroup *memcg,
 				   int idx, int val)
 {
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 	unsigned long flags;
 
 	local_irq_save(flags);
 	__mod_memcg_state(memcg, idx, val);
 	local_irq_restore(flags);
+=======
+	preempt_disable();
+	__mod_memcg_state(memcg, idx, val);
+	preempt_enable();
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 }
 
 /**
@@ -609,11 +621,17 @@ static inline void __mod_lruvec_state(struct lruvec *lruvec,
 static inline void mod_lruvec_state(struct lruvec *lruvec,
 				    enum node_stat_item idx, int val)
 {
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 	unsigned long flags;
 
 	local_irq_save(flags);
 	__mod_lruvec_state(lruvec, idx, val);
 	local_irq_restore(flags);
+=======
+	preempt_disable();
+	__mod_lruvec_state(lruvec, idx, val);
+	preempt_enable();
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 }
 
 static inline void __mod_lruvec_page_state(struct page *page,
@@ -635,17 +653,24 @@ static inline void __mod_lruvec_page_state(struct page *page,
 static inline void mod_lruvec_page_state(struct page *page,
 					 enum node_stat_item idx, int val)
 {
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 	unsigned long flags;
 
 	local_irq_save(flags);
 	__mod_lruvec_page_state(page, idx, val);
 	local_irq_restore(flags);
+=======
+	preempt_disable();
+	__mod_lruvec_page_state(page, idx, val);
+	preempt_enable();
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 }
 
 unsigned long mem_cgroup_soft_limit_reclaim(pg_data_t *pgdat, int order,
 						gfp_t gfp_mask,
 						unsigned long *total_scanned);
 
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 static inline void __count_memcg_events(struct mem_cgroup *memcg,
 					enum vm_event_item idx,
 					unsigned long count)
@@ -666,14 +691,45 @@ static inline void __count_memcg_events(struct mem_cgroup *memcg,
 static inline void count_memcg_events(struct mem_cgroup *memcg,
 				      enum vm_event_item idx,
 				      unsigned long count)
+=======
+/* idx can be of type enum memcg_event_item or vm_event_item */
+static inline void __count_memcg_events(struct mem_cgroup *memcg,
+					int idx, unsigned long count)
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 {
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 	unsigned long flags;
 
 	local_irq_save(flags);
 	__count_memcg_events(memcg, idx, count);
 	local_irq_restore(flags);
+=======
+	unsigned long x;
+
+	if (mem_cgroup_disabled())
+		return;
+
+	x = count + __this_cpu_read(memcg->stat_cpu->events[idx]);
+	if (unlikely(x > MEMCG_CHARGE_BATCH)) {
+		atomic_long_add(x, &memcg->events[idx]);
+		x = 0;
+	}
+	__this_cpu_write(memcg->stat_cpu->events[idx], x);
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 }
 
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
+=======
+static inline void count_memcg_events(struct mem_cgroup *memcg,
+				      int idx, unsigned long count)
+{
+	preempt_disable();
+	__count_memcg_events(memcg, idx, count);
+	preempt_enable();
+}
+
+/* idx can be of type enum memcg_event_item or vm_event_item */
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 static inline void count_memcg_page_event(struct page *page,
 					  enum vm_event_item idx)
 {
@@ -699,10 +755,17 @@ static inline void count_memcg_event_mm(struct mm_struct *mm,
 	rcu_read_unlock();
 }
 
+<<<<<<< HEAD   (7cb6af FROMGIT: Bluetooth: btrtl: Add null check in setup)
 static inline void memcg_memory_event(struct mem_cgroup *memcg,
 				      enum memcg_memory_event event)
 {
 	atomic_long_inc(&memcg->memory_events[event]);
+=======
+static inline void mem_cgroup_event(struct mem_cgroup *memcg,
+				    enum memcg_event_item event)
+{
+	count_memcg_events(memcg, event, 1);
+>>>>>>> BRANCH (ec822b Linux 4.14.214)
 	cgroup_file_notify(&memcg->events_file);
 }
 

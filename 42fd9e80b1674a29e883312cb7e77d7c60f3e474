@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34b3062_ab9ca3a2",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-10T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9ddde4_a7006ced",
+      "range": {
+        "startLine": 152,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef49c718_5c5bd18d",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "This bypass_mode allows individual packets that carry the special firewall mark to be processed via the slow path. The bypass decision is made on a per packet basis, independently for each direction.\n\nThe intended use of the bypass mode is to capture the TLS/DTLS handshake packets of a certain type. As for the concern of TCP windows bounds, I don\u0027t think that will be an issue, as the bypass mode is only set for one or a few packets sparsely in a flow, the subsequent packet in the same direction that is not bypassed will updates the window to keep it in sync.",
       "parentUuid": "ef49c718_5c5bd18d",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 57
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc63d95_a6ac2ea6",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-10T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ba13e3_3ade1f10",
       "range": {
         "startLine": 155,
         "startChar": 29,

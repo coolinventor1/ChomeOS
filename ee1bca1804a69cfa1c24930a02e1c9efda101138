@@ -16,6 +16,24 @@
       "message": "I think the answer is yes, but just to clarify: The changes from both of these patches are reflected in Sean H\u0027s patchset upstream?",
       "revId": "ee1bca1804a69cfa1c24930a02e1c9efda101138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bb81ef_817218b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2021-01-11T19:02:18Z",
+      "side": 1,
+      "message": "He\u0027s working on posting a new rev with these fixes later today",
+      "parentUuid": "2b386f91_2f2e0170",
+      "revId": "ee1bca1804a69cfa1c24930a02e1c9efda101138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

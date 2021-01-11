@@ -155,6 +155,24 @@
       "message": "AMD chose the fix for this to be in firmware. Do we still want this CL? \n\nhttps://buganizer.corp.google.com/issues/161486666#comment37\nhttps://chrome-internal-review.googlesource.com/c/chromeos/third_party/amd-firmware/picasso/+/3471183",
       "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d6b389_9c6b41c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-01-11T12:12:17Z",
+      "side": 1,
+      "message": "If the FW fixes it, I don\u0027t think we should move forward with this. It\u0027s been pointed out to me by the upstream maintainer that the spectre logic is already too difficult to reason about. Adding more options is likely to get a lot of push-back upstream. If we need to, I can always resurrect this.",
+      "parentUuid": "bc529cee_d4201914",
+      "revId": "7f95ba368da605c5ede932f9b37a944d5bb335e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -227,6 +227,8 @@ int __init swiotlb_init_with_tbl(char *tlb, unsigned long nslabs, int verbose)
 		swiotlb_print_info();
 
 	swiotlb_set_max_segment(mem->nslabs << IO_TLB_SHIFT);
+	spin_lock_init(&mem->lock);
+
 	return 0;
 }
 
@@ -361,6 +363,8 @@ static int swiotlb_init_io_tlb_mem(struct io_tlb_mem *mem, phys_addr_t start,
 		mem->orig_addr[i] = INVALID_PHYS_ADDR;
 	}
 	mem->index = 0;
+
+	spin_lock_init(&mem->lock);
 
 	return 0;
 
@@ -849,7 +853,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
 	}
 
 #ifdef CONFIG_DEBUG_FS
-	swiotlb_create_debugfs(mem, dev_name(dev), io_tlb_default_mem.debugfs);
+	swiotlb_create_debugfs(mem, rmem->name, io_tlb_default_mem.debugfs);
 #endif
 
 	dev->dma_io_tlb_mem = mem;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0e399e_c0ddf6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-11T05:23:04Z",
+      "side": 1,
+      "message": "Pick:\nCL:2608093 (WIP: apusys/mediatek: vpu porting)",
+      "revId": "b2e34e10ab8f0d5c4a3b90007f91e0cb837e6102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

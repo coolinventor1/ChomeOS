@@ -3694,7 +3694,20 @@ static int wm_adsp_read_data_block(struct wm_adsp *dsp, int mem_type,
 static inline int wm_adsp_read_data_word(struct wm_adsp *dsp, int mem_type,
 					 unsigned int mem_addr, u32 *data)
 {
+<<<<<<< HEAD   (7ea197 UPSTREAM: ASoC: wm_adsp: Use snd_ctl_elem_type_t for control)
 	return wm_adsp_read_data_block(dsp, mem_type, mem_addr, 1, data);
+=======
+	__be32 raw;
+	int ret;
+
+	ret = wm_adsp_read_raw_data_block(dsp, mem_type, mem_addr, 1, &raw);
+	if (ret < 0)
+		return ret;
+
+	*data = be32_to_cpu(raw) & 0x00ffffffu;
+
+	return 0;
+>>>>>>> CHANGE (b0966f UPSTREAM: ASoC: wm_adsp: Fix uninitialized variable warnings)
 }
 
 static int wm_adsp_write_data_word(struct wm_adsp *dsp, int mem_type,

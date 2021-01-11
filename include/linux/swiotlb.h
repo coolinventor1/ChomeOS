@@ -2,12 +2,12 @@
 #ifndef __LINUX_SWIOTLB_H
 #define __LINUX_SWIOTLB_H
 
-#include <linux/device.h>
 #include <linux/dma-direction.h>
 #include <linux/init.h>
 #include <linux/types.h>
 #include <linux/limits.h>
 
+struct device;
 struct page;
 struct scatterlist;
 
@@ -68,70 +68,23 @@ extern void swiotlb_tbl_sync_single(struct device *hwdev,
 dma_addr_t swiotlb_map(struct device *dev, phys_addr_t phys,
 		size_t size, enum dma_data_direction dir, unsigned long attrs);
 
-void *swiotlb_alloc(struct device *dev, size_t size, dma_addr_t *dma_handle,
-		    unsigned long attrs);
-
-void swiotlb_free(struct device *dev, size_t size, void *vaddr,
-		  dma_addr_t dma_addr, unsigned long attrs);
-
 #ifdef CONFIG_SWIOTLB
 extern enum swiotlb_force swiotlb_force;
+extern phys_addr_t io_tlb_start, io_tlb_end;
 
-/**
- * struct io_tlb_mem - IO TLB Memory Pool Descriptor
- *
- * @start:	The start address of the swiotlb memory pool. Used to do a quick
- *		range check to see if the memory was in fact allocated by this
- *		API. For restricted DMA pool, this is device tree adjustable.
- * @end:	The end address of the swiotlb memory pool. Used to do a quick
- *		range check to see if the memory was in fact allocated by this
- *		API. For restricted DMA pool, this is device tree adjustable.
- * @nslabs:	The number of IO TLB blocks (in groups of 64) between @start and
- *		@end. For default swiotlb, this is command line adjustable via
- *		setup_io_tlb_npages.
- * @used:	The number of used IO TLB block.
- * @list:	The free list describing the number of free entries available
- *		from each index.
- * @index:	The index to start searching in the next round.
- * @orig_addr:	The original address corresponding to a mapped entry for the
- *		sync operations.
- * @lock:	The lock to protect the above data structures in the map and
- *		unmap calls.
- * @debugfs:	The dentry to debugfs.
- */
-struct io_tlb_mem {
-	phys_addr_t start;
-	phys_addr_t end;
-	unsigned long nslabs;
-	unsigned long used;
-	unsigned int *list;
-	unsigned int index;
-	phys_addr_t *orig_addr;
-	spinlock_t lock;
-	struct dentry *debugfs;
-};
-extern struct io_tlb_mem io_tlb_default_mem;
-
-static inline struct io_tlb_mem *get_io_tlb_mem(struct device *dev)
+static inline bool is_swiotlb_buffer(phys_addr_t paddr)
 {
-	return dev->dma_io_tlb_mem ? dev->dma_io_tlb_mem : &io_tlb_default_mem;
-}
-
-static inline bool is_swiotlb_buffer(struct device *dev, phys_addr_t paddr)
-{
-	struct io_tlb_mem *mem = get_io_tlb_mem(dev);
-
-	return paddr >= mem->start && paddr < mem->end;
+	return paddr >= io_tlb_start && paddr < io_tlb_end;
 }
 
 void __init swiotlb_exit(void);
 unsigned int swiotlb_max_segment(void);
 size_t swiotlb_max_mapping_size(struct device *dev);
-bool is_swiotlb_active(struct device *dev);
+bool is_swiotlb_active(void);
 void __init swiotlb_adjust_size(unsigned long new_size);
 #else
 #define swiotlb_force SWIOTLB_NO_FORCE
-static inline bool is_swiotlb_buffer(struct device *dev, phys_addr_t paddr)
+static inline bool is_swiotlb_buffer(phys_addr_t paddr)
 {
 	return false;
 }
@@ -147,7 +100,7 @@ static inline size_t swiotlb_max_mapping_size(struct device *dev)
 	return SIZE_MAX;
 }
 
-static inline bool is_swiotlb_active(struct device *dev)
+static inline bool is_swiotlb_active(void)
 {
 	return false;
 }

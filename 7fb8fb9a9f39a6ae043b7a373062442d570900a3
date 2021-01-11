@@ -33,6 +33,24 @@
       "message": "I picked the UPSTREAM patches related to clock here: CL:2605154, added correct BUG/TEST (please do that yourself next time).\n\nNow looking if there are other FROMLIST patches in the stack that we can push.",
       "revId": "7fb8fb9a9f39a6ae043b7a373062442d570900a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be760a70_174a8ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 298
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-11T02:22:53Z",
+      "side": 1,
+      "message": "I also added correct tracking bug to the 4 FROMLIST USB patches here: https://crrev.com/c/2602213 . But there are still a lot of comments on list on 4/4, so I don\u0027t think we should land this just yet.\n\nReset controller patches can\u0027t land due to http://issuetracker.google.com/issues/156206177#comment13 .\n\nSo if you want to rebase, you can on top of CL:2602213 . Still checking if some other FROMLIST patches are good enough so that we can land them.",
+      "parentUuid": "d8f98bb3_025303f1",
+      "revId": "7fb8fb9a9f39a6ae043b7a373062442d570900a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

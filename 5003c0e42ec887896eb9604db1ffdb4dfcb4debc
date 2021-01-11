@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffab6334_d3096dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-11T02:18:03Z",
+      "side": 1,
+      "message": "LGTM, Approval",
+      "revId": "5003c0e42ec887896eb9604db1ffdb4dfcb4debc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

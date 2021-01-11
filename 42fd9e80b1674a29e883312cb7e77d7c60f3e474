@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffe0bc9d_4ae167ad",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-11T02:18:03Z",
+      "side": 1,
+      "message": "When I originally added asymmetric DSCP support I\nallowed some TCP traffic through SFE in one direction\nwhile the opposite direction was still went through\nslow path / Conntrack, and could lead to \"out of\nwindow\" RST.  b/141434791  That\u0027s why I raise the\nconcern.\n\nIf you\u0027re saying the connection is already fully\nSFE offload for both directions and after that you\u0027re\ngoing to trigger just a couple packets through the\nslow path then I guess it\u0027s most likely not going\nto cause an issue.  I think SFE pushes the stats\nand TCP window state upto Conntrack at least once\nper second so window data is not too out-of-date,\nespecially if this use case is during App startup\nbefore any real significant data transfer.  Each\npacket bypassed will perturb connection stats slightly,\nContrack will update the byte,packet count in it\u0027s\nstate but then SFE will overwrite later with stats\nthat do not contain the bypass packet/byte counts.",
+      "parentUuid": "bfc63d95_a6ac2ea6",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 57
+      },
+      "revId": "42fd9e80b1674a29e883312cb7e77d7c60f3e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78819952_65863eeb",
         "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
         "patchSetId": 4

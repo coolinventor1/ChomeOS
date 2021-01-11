@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0c9536_041ca4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-11T01:41:28Z",
+      "side": 1,
+      "message": "I verified this is a clean cherrypick of the upstream\ncommit ea7f827.\n\nLGTM, Approval",
+      "revId": "5b43daf3c362c54e35c0638bdefbbe6ede654750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

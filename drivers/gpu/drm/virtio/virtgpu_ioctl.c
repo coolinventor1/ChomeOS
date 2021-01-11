@@ -366,6 +366,7 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 			goto out;
 	}
 
+	ri->cros_magic = VIRTGPU_RESOURCE_INFO_CROS_MAGIC;
 	if (qobj->num_planes) {
 		int i;
 

@@ -104,6 +104,12 @@ struct drm_virtgpu_resource_info {
 	__u32 bo_handle;
 	__u32 res_handle;
 	__u32 size;
+	__u32 blob_mem;
+
+	/* CHROMIUM ONLY */
+#define VIRTGPU_RESOURCE_INFO_CROS_MAGIC 0x43524f53
+	__u32 pad;
+	__u32 cros_magic;
 	union {
 		__u32 stride;
 		__u32 strides[4]; /* strides[0] is accessible with stride. */

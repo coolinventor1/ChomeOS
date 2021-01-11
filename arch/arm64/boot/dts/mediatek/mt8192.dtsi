@@ -2126,6 +2126,10 @@
 			#clock-cells = <1>;
 		};
 
+		mtk_mdla {
+			compatible = "mediatek,rv";
+		};
+
 		apuspm: power-domain@190f0000 {
 			compatible = "mediatek,mt8192-apu-pm", "syscon";
 			reg = <0 0x190f0000 0 0x1000>;

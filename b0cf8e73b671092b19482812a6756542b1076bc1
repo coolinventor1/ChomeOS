@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89054d2_b5d156ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-11T19:15:05Z",
+      "side": 1,
+      "message": "nitpick: remove the slash before the bug number\nso that the review tool (Gerrit) is able to\nparse and create hyperlink.  Optional.",
+      "revId": "b0cf8e73b671092b19482812a6756542b1076bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "af5bb936_9da73ccc",

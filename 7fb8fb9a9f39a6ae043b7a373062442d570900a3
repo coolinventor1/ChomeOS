@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2612332 WIP: PCI: meditek: Fixup kmemleak",
       "revId": "7fb8fb9a9f39a6ae043b7a373062442d570900a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f98bb3_025303f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 298
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-11T01:23:10Z",
+      "side": 1,
+      "message": "I picked the UPSTREAM patches related to clock here: CL:2605154, added correct BUG/TEST (please do that yourself next time).\n\nNow looking if there are other FROMLIST patches in the stack that we can push.",
+      "revId": "7fb8fb9a9f39a6ae043b7a373062442d570900a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

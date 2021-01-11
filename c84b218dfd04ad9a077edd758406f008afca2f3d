@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63c59ab_2f0e5430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 301
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-11T11:04:53Z",
+      "side": 1,
+      "message": "Squash:\n  Squash CL:2620768 into CL:2613849\n\nUpdate:\n  - CL:2262777 BACKPORT: FROMLIST: arm64: dts: mt8192: add infracfg_rst node\n    (fix wifi broken issue)\n  - Thermal FROMLIST v1 patches.\n  - SVS FROMLIST v11 patches.\n  - Clock commit messages (ending at CL:2605176)\n\nRevert:\n  - CL:2621513\n    \"Bluetooth: hci_h5: close serdev device and free hu in h5_close\"\n    (This upstream patch breaks suspend/resume)\n",
+      "revId": "c84b218dfd04ad9a077edd758406f008afca2f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

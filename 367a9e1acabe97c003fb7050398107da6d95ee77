@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c20255_c83e9b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 302
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-11T11:20:04Z",
+      "side": 1,
+      "message": "Update clock commit messages ending at CL:2605176.",
+      "revId": "367a9e1acabe97c003fb7050398107da6d95ee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

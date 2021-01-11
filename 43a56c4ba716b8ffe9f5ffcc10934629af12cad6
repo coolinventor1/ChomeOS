@@ -51,6 +51,24 @@
       "parentUuid": "49079127_2b79ca7b",
       "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cb8ebc_e6ead6e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 299
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-11T06:38:37Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2262777/168..169/arch/arm64/boot/dts/mediatek/mt8192.dtsi\nreset-bits seems related to pci-e.",
+      "parentUuid": "95e4529b_673d9ba7",
+      "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

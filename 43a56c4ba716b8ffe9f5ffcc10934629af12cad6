@@ -16,6 +16,23 @@
       "message": "Rebased onto CL:2602213.\n\nUpdate\n  CL:2262777 BACKPORT: FROMLIST: arm64: dts: mt8192: add infracfg_rst node",
       "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7a9dee_e6dc86da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 299
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-11T05:23:19Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help pick https://crrev.com/c/2620768 and fixup into \"TEST-ONLY: restricted DMA squash\"? Thanks",
+      "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

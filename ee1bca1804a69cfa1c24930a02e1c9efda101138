@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b386f91_2f2e0170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-01-11T17:52:26Z",
+      "side": 1,
+      "message": "I think the answer is yes, but just to clarify: The changes from both of these patches are reflected in Sean H\u0027s patchset upstream?",
+      "revId": "ee1bca1804a69cfa1c24930a02e1c9efda101138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

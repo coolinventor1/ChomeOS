@@ -86,6 +86,24 @@
       "message": "Yidi: We\u0027re going to push all the clock patches, so please rebase on top of CL:2605176, if required.",
       "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1d6498_64df41d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 299
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-11T07:47:38Z",
+      "side": 1,
+      "message": "Nicolas: I am adding BUG / TEST to clock patches.\nI will keep same base and pick  CL:260768. Also, should I change back ti,reset-bits for now ?",
+      "parentUuid": "1cddaa00_99bd3c0e",
+      "revId": "43a56c4ba716b8ffe9f5ffcc10934629af12cad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

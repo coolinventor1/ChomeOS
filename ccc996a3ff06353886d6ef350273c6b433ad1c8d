@@ -16,6 +16,69 @@
       "message": "Please take another look, thanks!!",
       "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb32594_0a0e747e",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T07:33:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be merged with the test below? Otherwise we could have two wake_ups, is that OK?",
+      "range": {
+        "startLine": 1202,
+        "startChar": 5,
+        "endLine": 1202,
+        "endChar": 23
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f5c599_7a1031bc",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T07:33:17Z",
+      "side": 1,
+      "message": "I think we can just always disable the filter no matter what the state of le scanning, because we always enable the filter on resume anyway. Otherwise when turning it back on the controller might give us \"already enabled\" error (which is not a big deal, but it\u0027s a noise).",
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bca1916_7d354d72",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T07:33:17Z",
+      "side": 1,
+      "message": "Q: Do we also have this callback called when we resume from suspend?",
+      "range": {
+        "startLine": 607,
+        "startChar": 29,
+        "endLine": 607,
+        "endChar": 71
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

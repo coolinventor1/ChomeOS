@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952ff122_1a93327d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-12T07:00:09Z",
+      "side": 1,
+      "message": "Pick:\nCL:2610528 (WIP: arm64: dts: mt8192: update vpu nodes)",
+      "revId": "fbabdf93eea8c6db0cc02ffb6dd151bd7dea107e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

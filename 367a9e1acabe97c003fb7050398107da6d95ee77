@@ -16,6 +16,23 @@
       "message": "Update clock commit messages ending at CL:2605176.",
       "revId": "367a9e1acabe97c003fb7050398107da6d95ee77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3a6bec_06276d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 302
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-12T08:47:35Z",
+      "side": 1,
+      "message": "Yidi,\nFYI: after you rebase to the latest chromeos-5.4, you should find CL:2596470 disappear.  It has been merged in CL:2623450 ",
+      "revId": "367a9e1acabe97c003fb7050398107da6d95ee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

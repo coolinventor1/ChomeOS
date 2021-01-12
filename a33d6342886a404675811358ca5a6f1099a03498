@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801d6bc6_cc286e2f",
+        "filename": "drivers/clk/mediatek/clk-mt8192-aud.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-01-12T06:04:02Z",
+      "side": 1,
+      "message": "mtk_clk_simple_probe()?",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "a33d6342886a404675811358ca5a6f1099a03498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

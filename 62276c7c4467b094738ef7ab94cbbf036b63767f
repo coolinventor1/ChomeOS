@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79bc1de5_3c12548a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T06:13:44Z",
+      "side": 1,
+      "message": "It looks like it\u0027s not an err.\nIf it is, might as well put it inside the bt_dev_err function.",
+      "range": {
+        "startLine": 589,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 50
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd669c1_944daa59",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T06:13:44Z",
+      "side": 1,
+      "message": "I would expect that writing to the file would change the value of the debug variable, but IIUC writing any thing to this file would attempt to reset gpio.\nIs it a common practice that writing to debugfs is used to invoke something instead of changing parameters? Not that I am against it though since I don\u0027t know any better way to do that.",
+      "range": {
+        "startLine": 598,
+        "startChar": 11,
+        "endLine": 598,
+        "endChar": 35
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdb923ab_b00d5bcf",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -31,6 +77,24 @@
       "writtenOn": "2021-01-12T01:53:28Z",
       "side": 1,
       "message": "We might want to add this debugfs entry to other drivers as well. Should I rename this to \"toggle_hw_reset\"?",
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ae7407_cf18e016",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4230,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T06:13:44Z",
+      "side": 1,
+      "message": "Personally I don\u0027t have a problem with either of the names",
+      "parentUuid": "bdb923ab_b00d5bcf",
       "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

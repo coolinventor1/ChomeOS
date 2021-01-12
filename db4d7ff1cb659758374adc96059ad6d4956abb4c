@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ba2742_b961183a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T08:16:02Z",
+      "side": 1,
+      "message": "lgtm, wait for abhishek\u0027s approval.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

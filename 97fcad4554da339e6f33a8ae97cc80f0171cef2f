@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17c12b7_e79aa0c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-12T22:52:42Z",
+      "side": 1,
+      "message": "seanpaul@, marcheu@ for conflict in drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c:\nContext conflict between\n    4b59b9866e9fd UPSTREAM: drm/i915/gem: Use chained reloc batches\nand\n    828f2a20f946f drm/i915: clear the gpu reloc batch\n",
+      "revId": "97fcad4554da339e6f33a8ae97cc80f0171cef2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

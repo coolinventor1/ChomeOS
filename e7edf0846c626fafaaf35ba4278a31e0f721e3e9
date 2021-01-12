@@ -68,6 +68,24 @@
       "parentUuid": "b22f3010_eb400e55",
       "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5677a5_51059a2d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-12T07:33:12Z",
+      "side": 1,
+      "message": "Thanks for the comment! I agree it is better to handle the command completion function in hci_cmd_status_evt and hci_cmd_complete_evt, but since the previous patches are still in the middle of upstream review, I think we won\u0027t change the current design recently. The approach I take is adding a new function to only insert set_filter_enable command into request, setting suspend tasks bit after the command is added, and clearing the bit upon suspend_req_complete. This is not ideal because we won\u0027t know if set_filter_enable was success or not, but I think it won\u0027t cause a big harm because there is nothing we can do if the command failed.",
+      "parentUuid": "58126453_4581a148",
+      "revId": "e7edf0846c626fafaaf35ba4278a31e0f721e3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -155,7 +155,7 @@ int hda_dsp_stream_spib_config(struct snd_sof_dev *sdev,
 
 /* get next unused stream */
 struct hdac_ext_stream *
-hda_dsp_stream_get(struct snd_sof_dev *sdev, int direction)
+hda_dsp_stream_get(struct snd_sof_dev *sdev, int direction, bool d0i3_compatible)
 {
 	struct hdac_bus *bus = sof_to_bus(sdev);
 	struct sof_intel_hda_stream *hda_stream;
@@ -189,15 +189,17 @@ hda_dsp_stream_get(struct snd_sof_dev *sdev, int direction)
 			"playback" : "capture");
 
 	/*
-	 * Disable DMI Link L1 entry when capture stream is opened.
+	 * Prevent DMI Link L1 entry when non-d0i3-compatible capture stream is opened.
 	 * Workaround to address a known issue with host DMA that results
 	 * in xruns during pause/release in capture scenarios.
 	 */
 	if (!IS_ENABLED(CONFIG_SND_SOC_SOF_HDA_ALWAYS_ENABLE_DMI_L1))
-		if (stream && direction == SNDRV_PCM_STREAM_CAPTURE)
+		if (stream && direction == SNDRV_PCM_STREAM_CAPTURE && !d0i3_compatible)
 			snd_sof_dsp_update_bits(sdev, HDA_DSP_HDA_BAR,
 						HDA_VS_INTEL_EM2,
 						HDA_VS_INTEL_EM2_L1SEN, 0);
+
+	hda_stream->d0i3_compatible = d0i3_compatible;
 
 	return stream;
 }
@@ -214,7 +216,7 @@ int hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stream_tag)
 
 	/*
 	 * close stream matching the stream tag
-	 * and check if there are any open capture streams.
+	 * and check if there are any non-d0i3-compatible capture streams open.
 	 */
 	list_for_each_entry(s, &bus->stream_list, list) {
 		if (!s->opened)
@@ -224,13 +226,18 @@ int hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stream_tag)
 			s->opened = false;
 			found = true;
 		} else if (s->direction == SNDRV_PCM_STREAM_CAPTURE) {
-			active_capture_stream = true;
+			struct hdac_ext_stream *stream = stream_to_hdac_ext_stream(s);
+			struct sof_intel_hda_stream *hda_stream;
+
+			hda_stream = container_of(stream, struct sof_intel_hda_stream, hda_stream);
+			if (!hda_stream->d0i3_compatible)
+				active_capture_stream = true;
 		}
 	}
 
 	spin_unlock_irq(&bus->reg_lock);
 
-	/* Enable DMI L1 entry if there are no capture streams open */
+	/* Enter DMI L1 if all remaining streams support it */
 	if (!IS_ENABLED(CONFIG_SND_SOC_SOF_HDA_ALWAYS_ENABLE_DMI_L1))
 		if (!active_capture_stream)
 			snd_sof_dsp_update_bits(sdev, HDA_DSP_HDA_BAR,

@@ -16,6 +16,23 @@
       "message": "Hi folks,\n\nWhile testing more gpio resets, I got sick of having to check dmesg so I wrote up this debugfs entry to /sys/kernel/debug/bluetooth/hci0/toggle_reset_gpio.\n\nThis should let us write an autotest to make sure reset gpio exists on a platform and we can trigger it for recovery in tests (if necessary).\n\nAbhishek",
       "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb923ab_b00d5bcf",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4230,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-12T01:53:28Z",
+      "side": 1,
+      "message": "We might want to add this debugfs entry to other drivers as well. Should I rename this to \"toggle_hw_reset\"?",
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770a071b_22f03f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-12T02:43:47Z",
+      "side": 1,
+      "message": "CL:2620759 (WIP: arm64: dts: mt8192: add mdla node)\nCL:2617679 (WIP: apusys: MDLA: mt8192: add mdla support)\nCL:2620758 (WIP: CHROMIUM: config: Add MDLA support)",
+      "revId": "12b2b796028407780dabb9be7c259046f9726e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

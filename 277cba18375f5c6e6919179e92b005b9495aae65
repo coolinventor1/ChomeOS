@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2772efd5_9d433964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438432
+      },
+      "writtenOn": "2021-01-12T01:32:46Z",
+      "side": 1,
+      "message": "M88 Merge approved, please help review",
+      "revId": "277cba18375f5c6e6919179e92b005b9495aae65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

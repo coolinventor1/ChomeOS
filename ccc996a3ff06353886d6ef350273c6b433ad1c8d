@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3543d2_f3471918",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T08:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "470cca7b_f6344ce7",
+      "range": {
+        "startLine": 1202,
+        "startChar": 5,
+        "endLine": 1202,
+        "endChar": 23
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48f5c599_7a1031bc",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Good idea.",
       "parentUuid": "48f5c599_7a1031bc",
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59441e8_464bc392",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T08:04:51Z",
+      "side": 1,
+      "message": "Upon rethinking, this might actually is necessary since the error might cause the request series to be terminated.",
+      "parentUuid": "cb80b98c_a387085f",
       "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +179,30 @@
       "side": 1,
       "message": "No. We will not handle the reply in this case. If we want to get the reply, we need to add new function in hci_cmd_complete_evt for msft commands, where the opcode might be different between controllers, the new function also needs to parse the sub opcode, so I think it\u0027s better to do this together when we want to change our current design.",
       "parentUuid": "1bca1916_7d354d72",
+      "range": {
+        "startLine": 607,
+        "startChar": 29,
+        "endLine": 607,
+        "endChar": 71
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30af33f7_8855f3b9",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-12T08:04:51Z",
+      "side": 1,
+      "message": "Hm. In that case the variable filter_enabled in msft will have incorrect value. Currently nobody is using that so it won\u0027t break anything.\nLet\u0027s wait for upstream\u0027s decision, then maybe we could just remove the flag altogether.",
+      "parentUuid": "4b04c7d7_35235dd5",
       "range": {
         "startLine": 607,
         "startChar": 29,

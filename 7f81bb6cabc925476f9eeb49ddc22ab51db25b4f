@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd781e8_dd4651d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-01-12T09:18:11Z",
+      "side": 1,
+      "message": "5.4-arcvm cherry-pick",
+      "revId": "7f81bb6cabc925476f9eeb49ddc22ab51db25b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

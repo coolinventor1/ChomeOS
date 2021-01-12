@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "470cca7b_f6344ce7",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-12T07:56:56Z",
+      "side": 1,
+      "message": "I think two wake_ups is OK (references: https://manpages.debian.org/testing/linux-manual-4.8/wait_event_timeout.9.en.html and https://source.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/net/bluetooth/hci_core.c;l\u003d3439?q\u003dhci_suspend_wait_event\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fthird_party%2Fkernel%2Fv4.19%2Fnet%2Fbluetooth%2F)\n\nBecause it is not only test_bit, it also clears the bit if it\u0027s not set, I couldn\u0027t find an easy way to merge the new block into existing one. The reason that SUSPEND_SCAN_ENABLE and SUSPEND_SCAN_DISABLE can be put into single if block is that they shouldn\u0027t be true at the same time.",
+      "parentUuid": "dcb32594_0a0e747e",
+      "range": {
+        "startLine": 1202,
+        "startChar": 5,
+        "endLine": 1202,
+        "endChar": 23
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48f5c599_7a1031bc",
         "filename": "net/bluetooth/hci_request.c",
         "patchSetId": 3
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb80b98c_a387085f",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-12T07:56:56Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "48f5c599_7a1031bc",
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bca1916_7d354d72",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 3
@@ -71,6 +113,30 @@
       "writtenOn": "2021-01-12T07:33:17Z",
       "side": 1,
       "message": "Q: Do we also have this callback called when we resume from suspend?",
+      "range": {
+        "startLine": 607,
+        "startChar": 29,
+        "endLine": 607,
+        "endChar": 71
+      },
+      "revId": "ccc996a3ff06353886d6ef350273c6b433ad1c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b04c7d7_35235dd5",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-12T07:56:56Z",
+      "side": 1,
+      "message": "No. We will not handle the reply in this case. If we want to get the reply, we need to add new function in hci_cmd_complete_evt for msft commands, where the opcode might be different between controllers, the new function also needs to parse the sub opcode, so I think it\u0027s better to do this together when we want to change our current design.",
+      "parentUuid": "1bca1916_7d354d72",
       "range": {
         "startLine": 607,
         "startChar": 29,

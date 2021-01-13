@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f36946_01b45958",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:42:44Z",
+      "side": 1,
+      "message": "nit, slot_id for consistency w/ other xhci_warn\u0027s above.",
+      "range": {
+        "startLine": 481,
+        "startChar": 49,
+        "endLine": 481,
+        "endChar": 53
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dff1866_3b29b4e0",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:42:44Z",
+      "side": 1,
+      "message": "nit, \u0027stream ID\u0027 for consistency based on line 1105 below.",
+      "range": {
+        "startLine": 481,
+        "startChar": 27,
+        "endLine": 481,
+        "endChar": 34
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8a5fdd_5b993cab",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:42:44Z",
+      "side": 1,
+      "message": "parameters aren\u0027t ordered correctly based on format string.  Should be,\n  stream_id, ep-\u003evdev-\u003eslot_id, ep-\u003eep_index",
+      "range": {
+        "startLine": 482,
+        "startChar": 5,
+        "endLine": 482,
+        "endChar": 47
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

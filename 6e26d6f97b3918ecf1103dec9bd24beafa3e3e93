@@ -16,6 +16,24 @@
       "message": "Should this be posted for upstream review?",
       "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a5a56d_756efca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-13T09:57:27Z",
+      "side": 1,
+      "message": "Eventually yes, but not yet.\n\nReasons:\n1. We are still reviewing them on Gerrit.\nIf you could find the stack https://crrev.com/c/2342959/30, this giant CL has been splitted into smaller pieces.\n\n2. The stack depends on MT8183 stack https://crrev.com/c/2282451/10, which hasn\u0027t upstreamed yet.",
+      "parentUuid": "53f085f7_fe479525",
+      "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

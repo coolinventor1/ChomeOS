@@ -52,6 +52,24 @@
       "parentUuid": "85a5a56d_756efca4",
       "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d8ede7_81e797a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-01-13T10:57:25Z",
+      "side": 1,
+      "message": "I believe the idea is also to make sure the initial series submitted upstream is properly split and void of any obvious mistake. Upstream maintainers are (understandably) reluctant to spend their attention on code that has not been carefully prepared.",
+      "parentUuid": "2049e2de_a762a41c",
+      "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

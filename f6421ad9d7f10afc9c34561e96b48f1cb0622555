@@ -34,6 +34,24 @@
       "parentUuid": "30af5055_ede27202",
       "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0233269b_406ebdfe",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2021-01-13T19:17:14Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t realize sfe_cm and sfe_ipVx are separated modules.",
+      "parentUuid": "6794ff95_09df5f09",
+      "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

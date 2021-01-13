@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30af5055_ede27202",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2021-01-13T16:56:05Z",
+      "side": 1,
+      "message": "Is this symbol export necessary? Does it being used by other modules?",
+      "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

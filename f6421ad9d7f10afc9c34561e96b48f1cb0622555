@@ -16,6 +16,24 @@
       "message": "Is this symbol export necessary? Does it being used by other modules?",
       "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6794ff95_09df5f09",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-13T19:13:18Z",
+      "side": 1,
+      "message": "You\u0027ll see a call to this function (and\nsfe_ipv6_set_dscp_rewrite()) in sfe_cm.c.  The\nget|set functions for the sysfs entries are in\nsfe_cm.c and then these sfe_ipv{4,6}_set_dscp_rewrite()\nfunctions are called to publish the values.",
+      "parentUuid": "30af5055_ede27202",
+      "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

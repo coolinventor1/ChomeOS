@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8ca35db_acd4a034",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T17:27:39Z",
+      "side": 1,
+      "message": "The purpose of \"toggle_hw_reset\" is to trigger a hw reset, not to give details about how the hw reset is implemented. Since \u0027toggle_hw_reset\u0027 always exists in debugfs, what is useful information is showing whether or not it supports reset. If we showed a number instead, people might try to write a different number to it to change it and that doesn\u0027t make sense.\n\ni.e.\n$ cat /sys/kernel/debug/bluetooth/hci0/toggle_hw_reset\n200\n$ echo 300 \u003e /sys/kernel/debug/bluetooth/hci0/toggle_hw_reset\n???",
+      "parentUuid": "b71bc640_c72b1f08",
+      "range": {
+        "startLine": 572,
+        "startChar": 29,
+        "endLine": 572,
+        "endChar": 39
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79bc1de5_3c12548a",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-12T06:13:44Z",
       "side": 1,
       "message": "It looks like it\u0027s not an err.\nIf it is, might as well put it inside the bt_dev_err function.",
+      "range": {
+        "startLine": 589,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 50
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53079c82_8704c034",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T17:27:39Z",
+      "side": 1,
+      "message": "I will change this to bt_dev_warn(hdev, \"Debugfs triggering HW reset via gpio\")",
+      "parentUuid": "79bc1de5_3c12548a",
       "range": {
         "startLine": 589,
         "startChar": 1,
@@ -113,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8937f1f_aa12a57a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T17:27:39Z",
+      "side": 1,
+      "message": "Debugfs is nice in that you can use it however you want (there are no rules): https://www.kernel.org/doc/html/latest/filesystems/debugfs.html\n\nUsing debugfs to trigger changes is well established. Sysfs is often used for this purpose too (for example, you can trigger crashdumps by writing to a sysfs entry) but sysfs entries act as a driver ABI and are more resistant to change.",
+      "parentUuid": "81229de4_c42355ca",
+      "range": {
+        "startLine": 598,
+        "startChar": 11,
+        "endLine": 598,
+        "endChar": 35
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dad93351_b1442f85",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -124,6 +196,30 @@
       "writtenOn": "2021-01-13T06:26:03Z",
       "side": 1,
       "message": "Q: Why we are setting 200ms for Reaktek controller?",
+      "range": {
+        "startLine": 4135,
+        "startChar": 28,
+        "endLine": 4135,
+        "endChar": 31
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda0c0fe_8404f672",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4135,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T17:27:39Z",
+      "side": 1,
+      "message": "From btusb_rtl_reset_gpio (see removed code), the reset duration was 200ms. This is controller specific (each requires a different amount of time in order to reach a quiescent state) and Realtek requires 200ms.",
+      "parentUuid": "dad93351_b1442f85",
       "range": {
         "startLine": 4135,
         "startChar": 28,

@@ -167,6 +167,8 @@ static int mtk_eint_set_type(struct irq_data *d, unsigned int type)
 		return -EINVAL;
 	}
 
+	mtk_eint_mask(d);
+
 	if ((type & IRQ_TYPE_EDGE_BOTH) == IRQ_TYPE_EDGE_BOTH)
 		eint->dual_edge[d->hwirq] = 1;
 	else
@@ -190,6 +192,9 @@ static int mtk_eint_set_type(struct irq_data *d, unsigned int type)
 
 	if (eint->dual_edge[d->hwirq])
 		mtk_eint_flip_edge(eint, d->hwirq);
+
+	mtk_eint_ack(d);
+	mtk_eint_unmask(d);
 
 	return 0;
 }

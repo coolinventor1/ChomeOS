@@ -16,6 +16,23 @@
       "message": "v27 base on: 2120817/302 and contain iommu v6.\n\nTest fastlogo ok.",
       "revId": "778147d01070d352915f28c9c0d93caaf5a78f98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593037cb_bec2f60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-01-13T03:00:33Z",
+      "side": 1,
+      "message": "Hi Yidi,\n\nCould you help push this into Asurada ToT?\n\nAfter that, I need rework for apu.\n\nThanks.\n\n",
+      "revId": "778147d01070d352915f28c9c0d93caaf5a78f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

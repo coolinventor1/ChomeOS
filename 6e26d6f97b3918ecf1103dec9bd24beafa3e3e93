@@ -34,6 +34,24 @@
       "parentUuid": "53f085f7_fe479525",
       "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2049e2de_a762a41c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-01-13T10:09:19Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll leave it to your judgement, but generally we want to move on with upstream review as possible to avoid suggesting things internally that upstream could later dispute. Also, it takes some time to someone from upstream pick a series and review it, so it\u0027s always better to post it earlier.\n\nAs for 2., it may not necessarily be a problem either, because it can be described in the cover letter as based on another series on the mailing lists.",
+      "parentUuid": "85a5a56d_756efca4",
+      "revId": "6e26d6f97b3918ecf1103dec9bd24beafa3e3e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

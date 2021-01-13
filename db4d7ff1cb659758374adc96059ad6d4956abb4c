@@ -16,6 +16,74 @@
       "message": "lgtm, wait for abhishek\u0027s approval.",
       "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038a8a1e_60c823c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T01:30:14Z",
+      "side": 1,
+      "message": "Looks good with some nits.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54c125a_e3a5cd5d",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T01:30:14Z",
+      "side": 1,
+      "message": "Maybe rename this to SUSPEND_SET_ADV_FILTER since we don\u0027t specifically care about enabling.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edb0d4b_35f3a26a",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T01:30:14Z",
+      "side": 1,
+      "message": "FYI, this will have a merge conflict with upstream.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b46f1d_e165f360",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-13T01:30:14Z",
+      "side": 1,
+      "message": "Maybe leave a comment that you don\u0027t need to block when enabling since it\u0027s on the resume path.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

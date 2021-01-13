@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e107461_3df1cb2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-01-13T07:06:46Z",
+      "side": 1,
+      "message": "Rebased code on new TOT, please check new patch at: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2626934",
+      "revId": "d6ddfc9a160bcd2478a8d0f8e69996e3d8e464bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

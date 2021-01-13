@@ -70,6 +70,24 @@
       "parentUuid": "0233269b_406ebdfe",
       "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195c20ba_e0ad0465",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2021-01-13T20:33:17Z",
+      "side": 1,
+      "message": "I don\u0027t think export symbol is needed for just different .o files in the same module.\n\nThere are three ko for SFE:\nlsmod | grep fe\nshortcut_fe_cm         18552  0\nshortcut_fe_ipv6       59915  1 shortcut_fe_cm\nshortcut_fe            59913  1 shortcut_fe_cm",
+      "parentUuid": "601efd82_7c4d7242",
+      "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

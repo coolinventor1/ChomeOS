@@ -33,6 +33,24 @@
       "message": "Maharaja,\n\nCan you please resolve the merge conflicts, raise new patch-set and make sure that all the CL\u0027s are merged ASAP.\n\nThanks,",
       "revId": "4b5f712ac61968bc254ed3f0397c4c47efdbdc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c7e00b_b018e539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-13T14:34:25Z",
+      "side": 1,
+      "message": "I rebased on the latest TOT and pushed this chain of changes. But still seeing the merge-conflict for this change. This change is applied properly in my workspace without any hunks. Could you please check once?",
+      "parentUuid": "2ff74d32_278dce49",
+      "revId": "4b5f712ac61968bc254ed3f0397c4c47efdbdc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

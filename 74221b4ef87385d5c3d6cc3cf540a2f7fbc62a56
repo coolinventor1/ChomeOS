@@ -52,6 +52,24 @@
       "parentUuid": "5f435a3e_36905198",
       "revId": "74221b4ef87385d5c3d6cc3cf540a2f7fbc62a56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bbe2bc_a126f64a",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 41
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-01-13T08:46:39Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "51aa9ac6_777c86d6",
+      "revId": "74221b4ef87385d5c3d6cc3cf540a2f7fbc62a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

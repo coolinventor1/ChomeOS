@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9ff1b5_319b7504",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-13T02:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54c125a_e3a5cd5d",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8edb0d4b_35f3a26a",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-01-13T01:30:14Z",
       "side": 1,
       "message": "FYI, this will have a merge conflict with upstream.",
+      "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7760efc0_1bebf620",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-01-13T02:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8edb0d4b_35f3a26a",
       "revId": "db4d7ff1cb659758374adc96059ad6d4956abb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

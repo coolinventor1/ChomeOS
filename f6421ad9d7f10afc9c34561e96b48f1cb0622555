@@ -52,6 +52,24 @@
       "parentUuid": "6794ff95_09df5f09",
       "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601efd82_7c4d7242",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1251658
+      },
+      "writtenOn": "2021-01-13T20:02:34Z",
+      "side": 1,
+      "message": "They are the same loadable module, just different .o.\nI thought Linux build did allow simple \u0027extern\u0027 declaration\nto link across different .o in same module but SFE\ndoesn\u0027t seem to behave that way.  I don\u0027t know if I\u0027m\nmisremembering how module linking works, or it could\nalso be some breakage due to SFE Makefile being a\nbit different / convoluted compared to normal Linux\nmodule structure.",
+      "parentUuid": "0233269b_406ebdfe",
+      "revId": "f6421ad9d7f10afc9c34561e96b48f1cb0622555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

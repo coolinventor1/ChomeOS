@@ -16,6 +16,23 @@
       "message": "I have cherry-picked the all the CL\u0027s and verified that \"last ack signal\" and \"average ack signal\" value are being reflected on station dump",
       "revId": "4b5f712ac61968bc254ed3f0397c4c47efdbdc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff74d32_278dce49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454888
+      },
+      "writtenOn": "2021-01-13T06:09:55Z",
+      "side": 1,
+      "message": "Maharaja,\n\nCan you please resolve the merge conflicts, raise new patch-set and make sure that all the CL\u0027s are merged ASAP.\n\nThanks,",
+      "revId": "4b5f712ac61968bc254ed3f0397c4c47efdbdc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Rebased onto c986ebb94b5b2.\n\nUpdate:\n  - codec tot\n    Snapshot of CL:2282451/9\n  - iommu tot\n    Snapshot of CL:2139176/27\n\nPick:\n  CL:2626941 HACK: config: mediatek add MTK_SCP\n  (bring scp node back)\n  CL:2626940 HACK: mtk-vcodec: Fix build failure\n  (Fix codec build failure)\n\n",
       "revId": "eb286756242a80405981089cd5bf27d2ba7d305f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d365b707_794e33fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 303
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-01-14T08:15:29Z",
+      "side": 1,
+      "message": "Hi Yidi,\n\nPlease help squash the fixup at CL:2628811 to CL:2131650, thanks.\n",
+      "revId": "eb286756242a80405981089cd5bf27d2ba7d305f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

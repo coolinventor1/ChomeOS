@@ -16,6 +16,46 @@
       "message": "lgtm, will give Rajat \u0026 Aashay time to review as well.",
       "revId": "483d3f7a836b8ca4f773d55493bad50e64acc70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8a6faa_37cd1059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-14T03:51:51Z",
+      "side": 1,
+      "message": "Is there a reason the same newly introduced helper function xhci_get_virt_ep() was not used for the other occurences in this file? Do you know if any of these indexes in the following occurences are derived out of DMA context from the device?\n\nrajatja@rajat2:~/stock_kernel/linux/drivers/usb/host$ grep -Rn \"\\[slot_id\\]\" * | grep \"\\[ep_index\\]\"\nxhci.c:1603:    ep_state \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ep_state;\nxhci.c:3393:    ep_state \u003d xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ep_state;\nxhci.c:3403:    if (!list_empty(\u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ring-\u003etd_list)) {\nxhci.c:3486:            ep_state \u003d xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ep_state;\nxhci.c:5427:    xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ep_state \u0026\u003d ~EP_CLEARING_TT;\nxhci-ring.c:395:        struct xhci_virt_ep *ep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:424:        ep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:466:        return \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:908:        ep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:3801:       xep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:3802:       ep_ring \u003d xhci-\u003edevs[slot_id]-\u003eeps[ep_index].ring;\nxhci-ring.c:3989:       xep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nxhci-ring.c:4204:       ep \u003d \u0026xhci-\u003edevs[slot_id]-\u003eeps[ep_index];\nrajatja@rajat2:~/stock_kernel/linux/drivers/usb/host$ \n\nCode reviewing this +2 in the meanwhile in the interest of getting this in. But can you please ask about the above?",
+      "revId": "483d3f7a836b8ca4f773d55493bad50e64acc70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962f888e_2f9683cc",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-14T03:51:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why slot_id can\u0027t be 0, but I guess being a maintainer, Mattias may know better...",
+      "range": {
+        "startLine": 453,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 17
+      },
+      "revId": "483d3f7a836b8ca4f773d55493bad50e64acc70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

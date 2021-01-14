@@ -120,6 +120,10 @@
 	status = "okay";
 };
 
+&u3phy1 {
+	status = "okay";
+};
+
 &mmc0 {
 	status = "okay";
 	bus-width = <8>;

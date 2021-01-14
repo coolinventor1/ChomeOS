@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fbec49_4beedd41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-14T05:18:41Z",
+      "side": 1,
+      "message": "I think it is better to wait for clarification about whether or not slot_id \u003d\u003d 0 is a valid value, because otherwise all devices may break. Selma can you please seek clarification? ",
+      "revId": "483d3f7a836b8ca4f773d55493bad50e64acc70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962f888e_2f9683cc",

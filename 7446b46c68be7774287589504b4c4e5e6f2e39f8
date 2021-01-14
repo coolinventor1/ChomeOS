@@ -16,6 +16,24 @@
       "message": "Can you chain this CL to https://crrev.com/c/2624187 ? (It looks like those commits have a dependency as https://crrev.com/c/2592613)",
       "revId": "7446b46c68be7774287589504b4c4e5e6f2e39f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c184f007_b6c2bc3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-01-14T08:26:44Z",
+      "side": 1,
+      "message": "I rebased on ToT but the other change has already been merged.",
+      "parentUuid": "f92927a0_5a4cd967",
+      "revId": "7446b46c68be7774287589504b4c4e5e6f2e39f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

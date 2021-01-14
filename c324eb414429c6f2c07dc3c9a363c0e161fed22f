@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2aaf38f_99120988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 305
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-14T13:14:03Z",
+      "side": 1,
+      "message": "- Move most of TEST-ONLY patches to the tail of the chain.\n- Squash CL:2595666 into CL:2131648\n- Squash CL:2175944 into CL:2172923\n\nUpdate:\n  CL:2317132 BACKPORT: FROMLIST: arm64: dts: mt6359: add PMIC MT6359 related node\n\nDrop:\n  CL:2358719 WIP: arm64: dts: mt6359: Add mt6359rtc node\n  CL:2404298 WIP: arm64: dts: mt6359: add audio-related nodes",
+      "revId": "c324eb414429c6f2c07dc3c9a363c0e161fed22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

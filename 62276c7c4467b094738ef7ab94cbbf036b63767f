@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "687c17bf_2e0a590d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-14T16:46:15Z",
+      "side": 1,
+      "message": "I think this might also happen even though the content of the file is a bool.\n\ni.e.\n$ cat /sys/kernel/debug/bluetooth/hci0/toggle_hw_reset\nN\n$ echo Y \u003e /sys/kernel/debug/bluetooth/hci0/toggle_hw_reset\n???\n\nFrom my little experience with debugfs I would expect the parameter to change upon writing to file and would be reflected in subsequent read of the file, but it won\u0027t be in this case.",
+      "parentUuid": "f8ca35db_acd4a034",
+      "range": {
+        "startLine": 572,
+        "startChar": 29,
+        "endLine": 572,
+        "endChar": 39
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79bc1de5_3c12548a",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "Debugfs is nice in that you can use it however you want (there are no rules): https://www.kernel.org/doc/html/latest/filesystems/debugfs.html\n\nUsing debugfs to trigger changes is well established. Sysfs is often used for this purpose too (for example, you can trigger crashdumps by writing to a sysfs entry) but sysfs entries act as a driver ABI and are more resistant to change.",
       "parentUuid": "81229de4_c42355ca",
+      "range": {
+        "startLine": 598,
+        "startChar": 11,
+        "endLine": 598,
+        "endChar": 35
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a37f47a_8dd90bfa",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-14T16:46:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8937f1f_aa12a57a",
       "range": {
         "startLine": 598,
         "startChar": 11,

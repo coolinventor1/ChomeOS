@@ -68,6 +68,29 @@
       },
       "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8441d5e7_2ed17d5c",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-14T05:42:02Z",
+      "side": 1,
+      "message": "If stream_id\u003d\u003d0, the xhci_stream_id_to_ring() used to return ep-\u003ering. While this new function will return NULL with a warning of \"invalid stream\". Is this by design?",
+      "range": {
+        "startLine": 1103,
+        "startChar": 11,
+        "endLine": 1103,
+        "endChar": 31
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

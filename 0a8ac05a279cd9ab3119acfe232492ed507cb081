@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1649fa4_6b35c33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 304
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-14T08:34:40Z",
+      "side": 1,
+      "message": "Update:\n  - DRM FORMLIST v3\n  (https://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d412143)\nSquash:\n  - squash CL:2628811 into CL:2131650",
+      "revId": "0a8ac05a279cd9ab3119acfe232492ed507cb081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

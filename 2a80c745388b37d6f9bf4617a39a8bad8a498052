@@ -34,6 +34,23 @@
       "parentUuid": "cb06a263_84621897",
       "revId": "2a80c745388b37d6f9bf4617a39a8bad8a498052",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f25faca_fbf688f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-01-14T22:19:23Z",
+      "side": 1,
+      "message": "Łukasz will update the patch where we switch to more polished way of RPS power mode control.",
+      "revId": "2a80c745388b37d6f9bf4617a39a8bad8a498052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

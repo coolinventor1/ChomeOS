@@ -2171,6 +2171,10 @@
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "apu_wdt";
+			apu_ctrl {
+				compatible = "mediatek,apu-ctrl-rpmsg";
+				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+			};
 		};
 
 		apusys_sw_logger {

@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b23dcc2_9634d1da",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1483967
+      },
+      "writtenOn": "2021-01-15T11:42:27Z",
+      "side": 1,
+      "message": "True, nice catch, I\u0027ll fix those",
+      "parentUuid": "db8a5fdd_5b993cab",
+      "range": {
+        "startLine": 482,
+        "startChar": 5,
+        "endLine": 482,
+        "endChar": 47
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8441d5e7_2ed17d5c",
         "filename": "drivers/usb/host/xhci-ring.c",
         "patchSetId": 4

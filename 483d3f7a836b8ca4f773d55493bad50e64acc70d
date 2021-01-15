@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d459198_64c2450c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483967
+      },
+      "writtenOn": "2021-01-15T10:56:01Z",
+      "side": 1,
+      "message": "slot_id is an index to an array where xHC controller writes info about a enabled usb device. slot_id 0 in this array is reserved for xHC internal scratchpad usage and does not point to a device context. Some events by xHC controller are however not tied to any device and the slot_id field in the event trb is thus set to zero. If we hoverver are looking for endpoint data for a specific device in this array, like this helper does, then we need to have a non-zero slot id to find the right device context.",
+      "parentUuid": "33aac43d_c5358998",
+      "revId": "483d3f7a836b8ca4f773d55493bad50e64acc70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962f888e_2f9683cc",

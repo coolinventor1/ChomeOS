@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b27bc8_07858c1a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4059,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:43:26Z",
+      "side": 1,
+      "message": "nit: This line should be indented.",
+      "range": {
+        "startLine": 4059,
+        "startChar": 2,
+        "endLine": 4059,
+        "endChar": 8
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5792226_09b9099d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:43:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 4061,
+        "startChar": 2,
+        "endLine": 4061,
+        "endChar": 8
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1f3b34_5896914b",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:43:26Z",
+      "side": 1,
+      "message": "nit: This should be 1 space.",
+      "range": {
+        "startLine": 805,
+        "startChar": 16,
+        "endLine": 805,
+        "endChar": 18
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec191d91_7e8e3b7e",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:43:26Z",
+      "side": 1,
+      "message": "Q: What are these bytes? Adding a brief comment here can help.",
+      "range": {
+        "startLine": 806,
+        "startChar": 28,
+        "endLine": 806,
+        "endChar": 45
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

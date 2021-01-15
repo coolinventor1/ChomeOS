@@ -16,6 +16,23 @@
       "message": "This patch does not apply to chromium 5.4 kernel cleanly.",
       "revId": "cc895f550718fa7a75d8a67fcfe44b0a8f7d1039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b29d1a_8e226070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2021-01-15T08:20:44Z",
+      "side": 1,
+      "message": "pls ignore my previous comment, as applying for different branch.",
+      "revId": "cc895f550718fa7a75d8a67fcfe44b0a8f7d1039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

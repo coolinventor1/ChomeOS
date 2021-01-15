@@ -91,6 +91,30 @@
       },
       "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3621c99b_2fbc255c",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1483967
+      },
+      "writtenOn": "2021-01-15T10:56:41Z",
+      "side": 1,
+      "message": "Yes, If streams are used then ep-\u003ering isn\u0027t valid.\nThe correct stream ring buffer can be found from an array based on stream_id.\nAs with slot_id the stream_id \u003d 0 does not point to a valid stream ring. (see xhci 6.4.2 stream context array). The xhci_stream_id_to_ring() name suggested that it should be called for endpoints with streams, when in reality it was called for any endpoint, and assumed that if stream_id was 0 then endpoint didn\u0027t use streams.\n\nInstead I prefer first checking if endpoint uses streams, and if yes make sure stream id is valid.",
+      "parentUuid": "8441d5e7_2ed17d5c",
+      "range": {
+        "startLine": 1103,
+        "startChar": 11,
+        "endLine": 1103,
+        "endChar": 31
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f6ad35d_d7874cfb",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1483967
+      },
+      "writtenOn": "2021-01-15T11:51:52Z",
+      "side": 1,
+      "message": "Now fixed, patchseries bluntly force-updated in my fuzzing_cleanup branch",
+      "parentUuid": "0b23dcc2_9634d1da",
+      "range": {
+        "startLine": 482,
+        "startChar": 5,
+        "endLine": 482,
+        "endChar": 47
+      },
+      "revId": "8fd5736b8fc54d5e887f9f216e18d862bb4e99ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8441d5e7_2ed17d5c",
         "filename": "drivers/usb/host/xhci-ring.c",
         "patchSetId": 4

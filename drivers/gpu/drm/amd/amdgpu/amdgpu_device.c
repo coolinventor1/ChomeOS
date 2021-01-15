@@ -2052,6 +2052,7 @@ static int amdgpu_device_ip_late_init(struct amdgpu_device *adev)
 {
 	int i = 0, r;
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	for (i = 0; i < adev->num_ip_blocks; i++) {
 		if (!adev->ip_blocks[i].status.hw)
 			continue;
@@ -2065,18 +2066,24 @@ static int amdgpu_device_ip_late_init(struct amdgpu_device *adev)
 		}
 		adev->ip_blocks[i].status.late_initialized = true;
 	}
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 
 	amdgpu_device_set_cg_state(adev, AMD_CG_STATE_GATE);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	amdgpu_device_set_pg_state(adev, AMD_PG_STATE_GATE);
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	amdgpu_device_fill_reset_magic(adev);
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	r = amdgpu_device_enable_mgpu_fan_boost();
 	if (r)
 		DRM_ERROR("enable mgpu fan boost failed (%d).\n", r);
 
 	/* set to low pstate by default */
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	amdgpu_xgmi_set_pstate(adev, 0);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 
 	return 0;
 }
@@ -2483,16 +2490,20 @@ static int amdgpu_device_ip_resume(struct amdgpu_device *adev)
 {
 	int r;
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	r = amdgpu_device_ip_resume_phase1(adev);
 	if (r)
 		return r;
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	r = amdgpu_device_fw_loading(adev);
 	if (r)
 		return r;
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	r = amdgpu_device_ip_resume_phase2(adev);
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	return r;
 }
 
@@ -3171,7 +3182,7 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 
 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
 		return 0;
-
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	if (resume) {
 		pci_set_power_state(dev->pdev, PCI_D0);
 		pci_restore_state(dev->pdev);
@@ -3179,7 +3190,7 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 		if (r)
 			return r;
 	}
-
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	/* post card */
 	if (amdgpu_device_need_post(adev)) {
 		r = amdgpu_device_asic_init(adev);
@@ -3187,21 +3198,26 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 			DRM_ERROR("amdgpu asic init failed\n");
 	}
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	r = amdgpu_device_ip_resume(adev);
 	if (r) {
 		DRM_ERROR("amdgpu_device_ip_resume failed (%d).\n", r);
 		return r;
 	}
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	amdgpu_fence_driver_resume(adev);
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 
 	r = amdgpu_device_ip_late_init(adev);
 	if (r)
 		return r;
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	queue_delayed_work(system_wq, &adev->delayed_init_work,
 			   msecs_to_jiffies(AMDGPU_RESUME_MS));
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	if (!amdgpu_device_has_dc_support(adev)) {
 		/* pin cursors */
 		list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
@@ -3220,12 +3236,16 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 			}
 		}
 	}
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	r = amdgpu_amdkfd_resume(adev);
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	if (r)
 		return r;
 
 	/* Make sure IB tests flushed */
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	flush_delayed_work(&adev->delayed_init_work);
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 
 	/* blat the mode back in */
 	if (fbcon) {
@@ -3247,10 +3267,13 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 		amdgpu_fbdev_set_suspend(adev, 0);
 	}
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	drm_kms_helper_poll_enable(dev);
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	amdgpu_ras_resume(adev);
 
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	/*
 	 * Most of the connector probing functions try to acquire runtime pm
 	 * refs to ensure that the GPU is powered on when connector polling is
@@ -3263,10 +3286,12 @@ int amdgpu_device_resume(struct drm_device *dev, bool resume, bool fbcon)
 #ifdef CONFIG_PM
 	dev->dev->power.disable_depth++;
 #endif
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 	if (!amdgpu_device_has_dc_support(adev))
 		drm_helper_hpd_irq_event(dev);
 	else
 		drm_kms_helper_hotplug_event(dev);
+printk(KERN_CRIT"Ikshwaku !!!! %d\n", __LINE__);
 #ifdef CONFIG_PM
 	dev->dev->power.disable_depth--;
 #endif

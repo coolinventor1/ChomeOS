@@ -232,7 +232,9 @@ int amdgpu_amdkfd_resume(struct amdgpu_device *adev)
 	int r = 0;
 
 	if (adev->kfd.dev)
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 		r = kgd2kfd_resume(adev->kfd.dev);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 
 	return r;
 }

@@ -1496,8 +1496,10 @@ void amdgpu_ras_resume(struct amdgpu_device *adev)
 		 * MULTI_UNCORRECTABLE, but as driver does not handle it, so
 		 * ERROR_NONE make sense anyway.
 		 */
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 		amdgpu_ras_enable_all_features(adev, 1);
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 		/* We enable ras on all hw_supported block, but as boot
 		 * parameter might disable some of them and one or more IP has
 		 * not implemented yet. So we disable them on behalf.
@@ -1509,6 +1511,7 @@ void amdgpu_ras_resume(struct amdgpu_device *adev)
 				WARN_ON(alive_obj(obj));
 			}
 		}
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	}
 
 	if (con->flags & AMDGPU_RAS_FLAG_INIT_NEED_RESET) {
@@ -1520,8 +1523,10 @@ void amdgpu_ras_resume(struct amdgpu_device *adev)
 		 * then issue another TA disable cmd.
 		 * See feature_enable_on_boot
 		 */
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 		amdgpu_ras_disable_all_features(adev, 1);
 		amdgpu_ras_reset_gpu(adev, 0);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	}
 }
 

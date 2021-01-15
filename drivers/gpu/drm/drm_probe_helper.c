@@ -232,13 +232,17 @@ void drm_kms_helper_poll_enable(struct drm_device *dev)
 	if (!dev->mode_config.poll_enabled || !drm_kms_helper_poll)
 		return;
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	drm_connector_list_iter_begin(dev, &conn_iter);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	drm_for_each_connector_iter(connector, &conn_iter) {
 		if (connector->polled & (DRM_CONNECTOR_POLL_CONNECT |
 					 DRM_CONNECTOR_POLL_DISCONNECT))
 			poll = true;
 	}
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	drm_connector_list_iter_end(&conn_iter);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 
 	if (dev->mode_config.delayed_event) {
 		/*
@@ -255,8 +259,10 @@ void drm_kms_helper_poll_enable(struct drm_device *dev)
 		delay = HZ;
 	}
 
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 	if (poll)
 		schedule_delayed_work(&dev->mode_config.output_poll_work, delay);
+	printk(KERN_CRIT"Ikshwaku !!!! %d %s\n", __LINE__,__func__);
 }
 EXPORT_SYMBOL(drm_kms_helper_poll_enable);
 

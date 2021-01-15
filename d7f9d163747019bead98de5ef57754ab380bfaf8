@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43bebb7_3e0e9375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-01-15T12:38:28Z",
+      "side": 1,
+      "message": "It seems to be a VM-related change but was not included to 5.4-arcvm so being cherry-picked.",
+      "revId": "d7f9d163747019bead98de5ef57754ab380bfaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efb7a52_5c199255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-01-15T09:04:07Z",
+      "side": 1,
+      "message": "Verified on Caroline with full kernelnext image build.",
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

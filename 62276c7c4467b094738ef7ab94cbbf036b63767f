@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b97925_0553672a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:52:11Z",
+      "side": 1,
+      "message": "I understand the purpose is to trigger the hw reset. Apart from that, I thought there might be more flexibility to adjust the time, but Abhishek\u0027s reply below around reset time used for realtek hints that the time is specific to controller, so having the flexibility here doesn\u0027t add any value here.",
+      "parentUuid": "687c17bf_2e0a590d",
+      "range": {
+        "startLine": 572,
+        "startChar": 29,
+        "endLine": 572,
+        "endChar": 39
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bc1de5_3c12548a",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "From btusb_rtl_reset_gpio (see removed code), the reset duration was 200ms. This is controller specific (each requires a different amount of time in order to reach a quiescent state) and Realtek requires 200ms.",
       "parentUuid": "dad93351_b1442f85",
+      "range": {
+        "startLine": 4135,
+        "startChar": 28,
+        "endLine": 4135,
+        "endChar": 31
+      },
+      "revId": "62276c7c4467b094738ef7ab94cbbf036b63767f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b845bcdc_7a3cdb96",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4135,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T22:52:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cda0c0fe_8404f672",
       "range": {
         "startLine": 4135,
         "startChar": 28,

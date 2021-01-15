@@ -2306,6 +2306,11 @@
 				"clk_apmixed_npupll_rate";
 		};
 
+		apu_mem_alloc {
+			compatible = "mediatek,apu_mem_alloc";
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+		};
+
 		larb13: larb@1a001000 {
 			compatible = "mediatek,mt8192-smi-larb";
 			reg = <0 0x1a001000 0 0x1000>;

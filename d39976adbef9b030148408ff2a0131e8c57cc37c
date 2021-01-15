@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b5774f_a8f65439",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-01-15T15:06:31Z",
+      "side": 1,
+      "message": "Just noted that here is one unnecessary space, just in case you would upload some new version (or just ignore).",
+      "range": {
+        "startLine": 3551,
+        "startChar": 10,
+        "endLine": 3551,
+        "endChar": 11
+      },
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d117fecb_db4228ab",
         "filename": "drivers/gpu/drm/i915/i915_params.c",
         "patchSetId": 3
@@ -94,6 +117,30 @@
       "writtenOn": "2021-01-15T10:04:29Z",
       "side": 1,
       "message": "rps-\u003epower.interactive counter is not increased when disable_rps_interactive flag is set so this additional condition is unnecessary.",
+      "range": {
+        "startLine": 6467,
+        "startChar": 5,
+        "endLine": 6467,
+        "endChar": 44
+      },
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2566c1d3_4d24a6a5",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-01-15T15:06:31Z",
+      "side": 1,
+      "message": "The logic allows to be rps-\u003epower.interactive \u003e 0 (means pending) and the sysfs user access may set i915_modparams.disable_rps_interactive \u003d 1\nWe want to disable interactive mode influence as soon as this happens and not wait till next intel_rps_mark_interactive(i915, false).\n\nSo this condition is actually needed as it stop interactive influence as soon user request it to disable (modulo cache sync between CPU cores).",
+      "parentUuid": "fdf1c2fa_d4fb49b1",
       "range": {
         "startLine": 6467,
         "startChar": 5,

@@ -69,6 +69,24 @@
       "parentUuid": "47175487_2d53611f",
       "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15b359c_06b0c47b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-01-15T07:09:35Z",
+      "side": 1,
+      "message": "Hi Joseph, \n\nSounds reasonable to me. However just had a thought in my mind that can this be part of debugfs. I believe ChromeOS also supports.\n\nPlease let us know will prepare the patch accordingly.\n\nThanks \nChethan",
+      "parentUuid": "53f29373_2dd281b7",
+      "revId": "32d594a60f8a85d5b996a4882950989f59c20934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

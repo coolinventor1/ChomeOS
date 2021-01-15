@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ed1824_bff0ae63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-15T01:20:52Z",
+      "side": 1,
+      "message": "Pick:\nCL:2629207 (WIP: apusys/mediatek: vpu load firmware)\nCL:2629208 (WIP: arm64: dts: mt8192: update vpu nodes)",
+      "revId": "fcd8fdf397b5cdbb2eb1ecc6a78b0c2981594e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

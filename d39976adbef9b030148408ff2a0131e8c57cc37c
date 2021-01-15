@@ -16,6 +16,92 @@
       "message": "Verified on Caroline with full kernelnext image build.",
       "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aece17e_9387268d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1458672
+      },
+      "writtenOn": "2021-01-15T10:04:29Z",
+      "side": 1,
+      "message": "Some minor comments which are not critical. Overall code looks good to me.",
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecaab0fe_bf589404",
+        "filename": "drivers/gpu/drm/i915/i915_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1458672
+      },
+      "writtenOn": "2021-01-15T10:04:29Z",
+      "side": 1,
+      "message": "Extra space here.",
+      "range": {
+        "startLine": 2232,
+        "startChar": 47,
+        "endLine": 2232,
+        "endChar": 48
+      },
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d117fecb_db4228ab",
+        "filename": "drivers/gpu/drm/i915/i915_params.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1458672
+      },
+      "writtenOn": "2021-01-15T10:04:29Z",
+      "side": 1,
+      "message": "Could be bool which clearly defining what \"disable\" mean in param name.",
+      "range": {
+        "startLine": 178,
+        "startChar": 42,
+        "endLine": 178,
+        "endChar": 45
+      },
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf1c2fa_d4fb49b1",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1458672
+      },
+      "writtenOn": "2021-01-15T10:04:29Z",
+      "side": 1,
+      "message": "rps-\u003epower.interactive counter is not increased when disable_rps_interactive flag is set so this additional condition is unnecessary.",
+      "range": {
+        "startLine": 6467,
+        "startChar": 5,
+        "endLine": 6467,
+        "endChar": 44
+      },
+      "revId": "d39976adbef9b030148408ff2a0131e8c57cc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

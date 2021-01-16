@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc786cb5_284e3dd4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4059,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-16T14:50:11Z",
+      "side": 1,
+      "message": "This is a cherry pick so I\u0027d rather keep it the same.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2621492",
+      "parentUuid": "02b27bc8_07858c1a",
+      "range": {
+        "startLine": 4059,
+        "startChar": 2,
+        "endLine": 4059,
+        "endChar": 8
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5792226_09b9099d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-15T22:43:26Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 4061,
+        "startChar": 2,
+        "endLine": 4061,
+        "endChar": 8
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fbf559_3fb9307a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-16T14:50:11Z",
+      "side": 1,
+      "message": "ditto :)",
+      "parentUuid": "a5792226_09b9099d",
       "range": {
         "startLine": 4061,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e75d7d1_fa3a8687",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-16T14:50:11Z",
+      "side": 1,
+      "message": "this is a cp from: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2621492",
+      "parentUuid": "2a1f3b34_5896914b",
+      "range": {
+        "startLine": 805,
+        "startChar": 16,
+        "endLine": 805,
+        "endChar": 18
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec191d91_7e8e3b7e",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-15T22:43:26Z",
       "side": 1,
       "message": "Q: What are these bytes? Adding a brief comment here can help.",
+      "range": {
+        "startLine": 806,
+        "startChar": 28,
+        "endLine": 806,
+        "endChar": 45
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a50c35_daba413f",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-16T14:50:11Z",
+      "side": 1,
+      "message": "The first 3 bytes of MAC address is the vendor\u0027s \"Organizationally Unique Identifier\" - OUI",
+      "parentUuid": "ec191d91_7e8e3b7e",
       "range": {
         "startLine": 806,
         "startChar": 28,

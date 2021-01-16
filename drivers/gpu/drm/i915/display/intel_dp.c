@@ -77,6 +77,36 @@
 #include "intel_vdsc.h"
 #include "intel_vrr.h"
 
+#include <drm/display/drm_dp.h>
+
+
+static int dp_link_power_down(struct drm_dp_aux *aux)
+{
+	u8 dpcd[DP_RECEIVER_CAP_SIZE], value;
+	int err;
+
+	err = drm_dp_dpcd_read(aux, DP_DPCD_REV, dpcd, sizeof(dpcd));
+	if (err < 0)
+		return err;
+
+	/* DP_SET_POWER register is only available on DPCD v1.1 and later */
+	if (dpcd[DP_DPCD_REV] < 0x11)
+		return 0;
+
+	err = drm_dp_dpcd_readb(aux, DP_SET_POWER, &value);
+	if (err < 0)
+		return err;
+
+	value &= ~DP_SET_POWER_MASK;
+	value |= DP_SET_POWER_D3;
+
+	err = drm_dp_dpcd_writeb(aux, DP_SET_POWER, value);
+	if (err < 0)
+		return err;
+
+	return 0;
+}
+
 /* DP DSC throughput values used for slice count calculations KPixels/s */
 #define DP_DSC_PEAK_PIXEL_RATE			2720000
 #define DP_DSC_MAX_ENC_THROUGHPUT_0		340000
@@ -4898,6 +4928,11 @@ void intel_dp_encoder_flush_work(struct drm_encoder *encoder)
 void intel_dp_encoder_suspend(struct intel_encoder *intel_encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(intel_encoder);
+	struct intel_lspcon *lspcon = dp_to_lspcon(intel_dp);
+
+	if (lspcon && lspcon->active) {
+		dp_link_power_down(&intel_dp->aux);
+	}
 
 	intel_pps_vdd_off_sync(intel_dp);
 }

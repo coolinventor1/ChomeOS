@@ -33,6 +33,23 @@
       "message": "I see, this commit is then reverted:\nf601e8f37c2c (\"Revert \"driver core: Annotate dev_err_probe() with __must_check\"\")\n\nGuenter: What\u0027s best here? Backport the revert as well? (and maybe the patch robot should try to follow Fixes of Fixes and port them all at the same time?)",
       "revId": "0dcf68d8d3c601f170c42c7b1c94a360024614fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815ec6ee_473a5ec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-17T16:22:16Z",
+      "side": 1,
+      "message": "The robot does find fixes of fixes, and it did find the revert. However, it doesn\u0027t realize that the fix of the fix is a revert, and fails to apply it. I\u0027ll file a bug for that.\nAs for handling such CLs, just abandon them.\n",
+      "revId": "0dcf68d8d3c601f170c42c7b1c94a360024614fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

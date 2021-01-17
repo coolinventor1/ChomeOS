@@ -16,6 +16,23 @@
       "message": "This code needs to be fixed upstream (this is still wrong in linux-next)\n\n chromeos-kernel-5_4-5.4.89-r1724: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.89-r1724/work/chromeos-kernel-5_4-5.4.89/drivers/soc/mediatek/mtk-pm-domains.c:346:4: error: ignoring return value of function declared with \u0027warn_unused_result\u0027 attribute [-Werror,-Wunused-result]\n chromeos-kernel-5_4-5.4.89-r1724:                         dev_err_probe(scpsys-\u003edev, ret,\n chromeos-kernel-5_4-5.4.89-r1724:                         ^~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~\n chromeos-kernel-5_4-5.4.89-r1724: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.89-r1724/work/chromeos-kernel-5_4-5.4.89/drivers/soc/mediatek/mtk-pm-domains.c:358:4: error: ignoring return value of function declared with \u0027warn_unused_result\u0027 attribute [-Werror,-Wunused-result]\n chromeos-kernel-5_4-5.4.89-r1724:                         dev_err_probe(scpsys-\u003edev, ret,\n chromeos-kernel-5_4-5.4.89-r1724:                         ^~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~\n chromeos-kernel-5_4-5.4.89-r1724: 2 errors generated.",
       "revId": "0dcf68d8d3c601f170c42c7b1c94a360024614fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c439596_3c6d6c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-17T11:00:23Z",
+      "side": 1,
+      "message": "I see, this commit is then reverted:\nf601e8f37c2c (\"Revert \"driver core: Annotate dev_err_probe() with __must_check\"\")\n\nGuenter: What\u0027s best here? Backport the revert as well? (and maybe the patch robot should try to follow Fixes of Fixes and port them all at the same time?)",
+      "revId": "0dcf68d8d3c601f170c42c7b1c94a360024614fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

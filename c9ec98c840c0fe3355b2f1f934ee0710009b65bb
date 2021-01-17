@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53980e8_f39e1759",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4059,
+      "author": {
+        "id": 1426323
+      },
+      "writtenOn": "2021-01-17T05:12:30Z",
+      "side": 1,
+      "message": "I relied on checkpatch.pl for indentation issues and it didn\u0027t report indentation issue for break statement. Let me know if I can amend the pending ones or submit a new patch. Thanks",
+      "parentUuid": "bc786cb5_284e3dd4",
+      "range": {
+        "startLine": 4059,
+        "startChar": 2,
+        "endLine": 4059,
+        "endChar": 8
+      },
+      "revId": "c9ec98c840c0fe3355b2f1f934ee0710009b65bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5792226_09b9099d",

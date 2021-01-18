@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8dc634_d7728351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-18T05:58:57Z",
+      "side": 1,
+      "message": "1. move dts to\nCL:2631678 WIP: arm64: dts: mt8192: add apu memory allocate nodes\n2. update makefile and init flow into the CL.\n",
+      "revId": "8077ed89e4a89581e437e5af06e41cf27024382a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

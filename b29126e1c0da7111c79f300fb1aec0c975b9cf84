@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af28a39_8703aff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-18T05:43:33Z",
+      "side": 1,
+      "message": "Rebase Asurada ToT - Patchset 303",
+      "revId": "b29126e1c0da7111c79f300fb1aec0c975b9cf84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

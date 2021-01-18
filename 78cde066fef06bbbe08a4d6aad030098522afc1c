@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9932af24_be71005a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 306
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-18T07:01:07Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help pick https://crrev.com/c/2635466 up? Thanks!",
+      "revId": "78cde066fef06bbbe08a4d6aad030098522afc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

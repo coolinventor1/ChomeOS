@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fb9664_f0270bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-18T10:36:15Z",
+      "side": 1,
+      "message": "This is not the proper way to backport an UPSTREAM patch.\n\nAlso, this really needs to be tested on a wide range of kukui devices, as well as oak family, as scrolling may appear on some devices, and not others.",
+      "revId": "3a8d687a863cd696c83764d02c33734b5e4f64db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

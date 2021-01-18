@@ -2154,11 +2154,12 @@ struct dev_pm_opp *dev_pm_opp_xlate_required_opp(struct opp_table *src_table,
 	struct dev_pm_opp *opp, *dest_opp = NULL;
 	int i;
 
-	if (!src_table || !dst_table || !src_opp)
+	if (!src_table || !dst_table || !src_opp || !src_table->required_opp_tables)
 		return NULL;
 
 	for (i = 0; i < src_table->required_opp_count; i++) {
-		if (src_table->required_opp_tables[i]->np == dst_table->np)
+		if (src_table->required_opp_tables[i]
+		    && src_table->required_opp_tables[i]->np == dst_table->np)
 			break;
 	}
 

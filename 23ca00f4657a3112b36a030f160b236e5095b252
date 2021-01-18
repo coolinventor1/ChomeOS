@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2f1d3b_753b605a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2021-01-18T06:49:11Z",
+      "side": 1,
+      "message": "Can you cherry-pick in gerrit from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2321895/ instead? That should preserve the Change-Id and other fields, and then gerrit will associate this with the original CL.",
+      "revId": "23ca00f4657a3112b36a030f160b236e5095b252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

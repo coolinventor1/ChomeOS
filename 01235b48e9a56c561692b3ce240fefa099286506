@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2757dd_84f7728d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-18T06:51:09Z",
+      "side": 1,
+      "message": "This part is the change due to cci shared with same reg. It\u0027s not related to SVS support. Do we want to separate this to anther CL? Same with the old_vproc below.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "01235b48e9a56c561692b3ce240fefa099286506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795ddf5f_f9f6d65b",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-18T06:51:09Z",
+      "side": 1,
+      "message": "here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 52
+      },
+      "revId": "01235b48e9a56c561692b3ce240fefa099286506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

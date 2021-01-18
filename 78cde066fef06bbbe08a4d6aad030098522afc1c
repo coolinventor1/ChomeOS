@@ -16,6 +16,23 @@
       "message": "Hi Yidi, could you help pick https://crrev.com/c/2635466 up? Thanks!",
       "revId": "78cde066fef06bbbe08a4d6aad030098522afc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4976ebf_771e95b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 306
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T07:41:09Z",
+      "side": 1,
+      "message": "Yidi,\n\nPlease pick the following CLs and move to the stack bottom for merging.\n\nCL:2617694 UPSTREAM: Documentation: devres: add missing entry for devm_platform_ioremap_resource()\nCL:2617695 UPSTREAM: lib: devres: prepare devm_ioremap_resource() for more variants\nCL:2617696 UPSTREAM: lib: devres: provide devm_ioremap_resource_wc()\nCL:2617697 UPSTREAM: drivers: platform: provide devm_platform_ioremap_resource_wc()\nCL:2617718 UPSTREAM: drivers: provide devm_platform_ioremap_resource_byname()\nCL:2635497 UPSTREAM: drivers: provide devm_platform_get_and_ioremap_resource()\nCL:2635498 UPSTREAM: driver core: platform: Reimplement devm_platform_ioremap_resource",
+      "revId": "78cde066fef06bbbe08a4d6aad030098522afc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

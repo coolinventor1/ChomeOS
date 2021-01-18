@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87dc45e5_a64d5eaf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T09:53:07Z",
+      "side": 0,
+      "message": "Remove this line in the patch makes less sense.",
+      "revId": "d099c764247b8f7aab65133dbb488c3ef1e4bcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

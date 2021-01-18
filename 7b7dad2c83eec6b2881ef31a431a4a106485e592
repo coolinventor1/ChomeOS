@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc83a63_14dec3cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-18T06:52:45Z",
+      "side": 1,
+      "message": "To make cpufreq based passive governor work, we need to add required-opp table.",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "7b7dad2c83eec6b2881ef31a431a4a106485e592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

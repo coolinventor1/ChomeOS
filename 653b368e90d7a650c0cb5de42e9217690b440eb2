@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "febd6883_26aec58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-18T07:46:34Z",
+      "side": 1,
+      "message": "Bip bip still not a bot. And I lack imagination for a cool way to say LGTM.",
+      "revId": "653b368e90d7a650c0cb5de42e9217690b440eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -536,7 +536,7 @@ static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
 		if ((to_read + read_count) > len)
 			to_read = len - read_count;
 
-		if (copy_to_user(buffer + read_count, buf, to_read)) {
+		if (probe_user_write(buffer + read_count, buf, to_read)) {
 			read_count = -EFAULT;
 			break;
 		}

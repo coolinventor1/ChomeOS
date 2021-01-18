@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea9bab7_bd56e520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 307
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-18T10:07:27Z",
+      "side": 1,
+      "message": "Rebased onto d803e55c99641.\n\nPick:\n  CL:2635466 CHROMIUM: arm64: dts: mt8192: asurada: support wake on bluetooth\n  CL:2617694 UPSTREAM: Documentation: devres: add missing entry for devm_platform_ioremap_resource()\n  CL:2617695 UPSTREAM: lib: devres: prepare devm_ioremap_resource() for more variants\n  CL:2617696 UPSTREAM: lib: devres: provide devm_ioremap_resource_wc()\n  CL:2617697 UPSTREAM: drivers: platform: provide devm_platform_ioremap_resource_wc()\n  CL:2617718 UPSTREAM: drivers: provide devm_platform_ioremap_resource_byname()\n  CL:2635497 UPSTREAM: drivers: provide devm_platform_get_and_ioremap_resource()\n  CL:2635498 UPSTREAM: driver core: platform: Reimplement devm_platform_ioremap_resource",
+      "revId": "9e1028b9c2a86cd105a7b38b7597aefae1a1069a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

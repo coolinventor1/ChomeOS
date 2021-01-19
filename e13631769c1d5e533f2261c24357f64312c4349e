@@ -1,0 +1,283 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db8f2a0_2f6bbdd3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "You can copy the header from other patches.\nE.g.:\nhttps://crrev.com/c/2614324/6/drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098c77f5_b98490c1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Sort.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c60b878_18566e52",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Could you arrange them to be ready for upstreaming?",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b5374d_1dd86d9d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "What do you mean?",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74dd8a7_c1211d2a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Use DIV_ROUND_UP().",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a889e382_b050f054",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Use DIV_ROUND_UP().",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642dfaeb_efc34857",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Refine them by for loop.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 46
+      },
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85129164_e1cd2582",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Why i + 1?",
+      "range": {
+        "startLine": 657,
+        "startChar": 27,
+        "endLine": 657,
+        "endChar": 31
+      },
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58816a5_3fedb208",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "There should be some helper to do this.",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f14a657_e8692638",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Looks like empty function.  Does it really to be a function?",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7770bde_2f28934e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Remove the blank line.",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4776cbbc_c2cda05c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Remove the blank line.",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78facbea_495b664e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Remove the blank line.",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdda4c4d_b398b190",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Remove extra spaces and tabs.",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1da3b17_96bba7ad",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:04:47Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 5,
+        "endLine": 1697,
+        "endChar": 6
+      },
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

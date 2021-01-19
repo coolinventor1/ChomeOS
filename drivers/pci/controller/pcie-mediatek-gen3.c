@@ -139,7 +139,6 @@ struct mtk_pcie_port {
 	struct phy *phy;
 	struct clk_bulk_data *clks;
 	int num_clks;
-	unsigned int busnr;
 
 	int irq;
 	struct irq_domain *intx_domain;
@@ -863,16 +862,8 @@ static int mtk_pcie_setup(struct mtk_pcie_port *port)
 {
 	struct device *dev = port->dev;
 	struct platform_device *pdev = to_platform_device(dev);
-	struct pci_host_bridge *host = pci_host_bridge_from_priv(port);
-	struct list_head *windows = &host->windows;
-	struct resource *regs, *bus;
+	struct resource *regs;
 	int err;
-
-	err = pci_parse_request_of_pci_ranges(dev, windows, &bus);
-	if (err)
-		return err;
-
-	port->busnr = bus->start;
 
 	regs = platform_get_resource_byname(pdev, IORESOURCE_MEM, "pcie-mac");
 	port->base = devm_ioremap_resource(dev, regs);
@@ -929,10 +920,6 @@ static int mtk_pcie_probe(struct platform_device *pdev)
 	if (err)
 		return err;
 
-	host->busnr = port->busnr;
-	host->dev.parent = port->dev;
-	host->map_irq = of_irq_parse_and_map_pci;
-	host->swizzle_irq = pci_common_swizzle;
 	host->ops = &mtk_pcie_ops;
 	host->sysdata = port;
 

@@ -16,6 +16,24 @@
       "message": "Given that these sensors are only present on some of the devices, can this driver, along with the sensor hub, be enabled as a module instead of having it built into the kernel?",
       "revId": "a01ac4029b191951fa123e3f3f4427c2b9a8c232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a666d7_cb21974d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2021-01-19T20:41:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbdae05_671369f1",
+      "revId": "a01ac4029b191951fa123e3f3f4427c2b9a8c232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

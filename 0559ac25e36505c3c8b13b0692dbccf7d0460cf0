@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb239a28_f49b0a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-01-19T21:43:22Z",
+      "side": 1,
+      "message": "I think you can leave this CL. It doesn\u0027t add any behavior",
+      "revId": "0559ac25e36505c3c8b13b0692dbccf7d0460cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

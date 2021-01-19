@@ -52,6 +52,24 @@
       "parentUuid": "22a9440b_521f9787",
       "revId": "e99a6feacbc1598ac695d0294036d18d5a0643a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f08151_880ca986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447356
+      },
+      "writtenOn": "2021-01-19T08:51:31Z",
+      "side": 1,
+      "message": "Hi Vincent,\n\nAfter internal sync, since Google can’t merge the below P-sensor CLs by 1/19, then we need to temperately revert this CL, which is the only P-sensor CL merged, to avoid unexpected IRQ triggered and found in dmesg.\nWithout the other P-sensor CLs merged in b/175932166, there are some unexpected interruption. We found some interrupts when running PLT tests and this might affect factory suspend, reboot stress testing and might cause these tests failed.\nThis CL is critical to us and I think this is the fastest way for making sure toolkit testing won’t be affected. Can you please help to merge by today? \n\nThank you!",
+      "parentUuid": "85531cb3_4665def1",
+      "revId": "e99a6feacbc1598ac695d0294036d18d5a0643a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "85531cb3_4665def1",
       "revId": "e99a6feacbc1598ac695d0294036d18d5a0643a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8356becc_7bbb60cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447356
+      },
+      "writtenOn": "2021-01-19T08:54:33Z",
+      "side": 1,
+      "message": "We will merge back this CL when other P-sensor CLs are ready for submit.\n\nThank you!",
+      "parentUuid": "a1f08151_880ca986",
+      "revId": "e99a6feacbc1598ac695d0294036d18d5a0643a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

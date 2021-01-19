@@ -34,6 +34,24 @@
       "parentUuid": "c4fb9664_f0270bca",
       "revId": "3a8d687a863cd696c83764d02c33734b5e4f64db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63002904_c997e10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-01-19T03:19:56Z",
+      "side": 1,
+      "message": "the 3.18 version used by the Hana project?",
+      "parentUuid": "7ea1d243_8846b3b1",
+      "revId": "3a8d687a863cd696c83764d02c33734b5e4f64db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

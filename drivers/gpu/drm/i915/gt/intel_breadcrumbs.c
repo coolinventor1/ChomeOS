@@ -453,7 +453,6 @@ void i915_request_cancel_breadcrumb(struct i915_request *rq)
 {
 	struct intel_breadcrumbs *b = READ_ONCE(rq->engine)->breadcrumbs;
 	struct intel_context *ce = rq->context;
-	unsigned long flags;
 	bool release;
 
 	spin_lock(&ce->signal_lock);
@@ -462,11 +461,9 @@ void i915_request_cancel_breadcrumb(struct i915_request *rq)
 		return;
 	}
 
-	spin_lock_irqsave(&ce->signal_lock, flags);
-
 	list_del_rcu(&rq->signal_link);
 	release = remove_signaling_context(b, ce);
-	spin_unlock_irqrestore(&ce->signal_lock, flags);
+	spin_unlock(&ce->signal_lock);
 	if (release)
 		intel_context_put(ce);
 

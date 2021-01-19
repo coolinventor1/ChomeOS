@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580c349e_1dcaf3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T05:22:20Z",
+      "side": 1,
+      "message": "This patch is a way too small.  Usually, it needs real use case for a patch.",
+      "revId": "1fd70863571ba4139fd63b74d22ea64b93978c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -567,6 +567,7 @@ struct hci_dev {
 	__u16			msft_opcode;
 	void			*msft_data;
 #endif
+	bool			vs_dbg_evt;
 
 	int (*open)(struct hci_dev *hdev);
 	int (*close)(struct hci_dev *hdev);

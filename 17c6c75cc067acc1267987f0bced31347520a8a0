@@ -16,6 +16,23 @@
       "message": "Can you please add a Cq-Depend on 2625108?",
       "revId": "17c6c75cc067acc1267987f0bced31347520a8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2dbbaa_59088a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-01-19T18:43:37Z",
+      "side": 1,
+      "message": "Thanks for submitting Patrick. Verified on a delbin.\n\n```\nemerge-volteer linux-firmware chromeos-kernel-5_4 \u0026\u0026 cros deploy ${DUT_IP} linux-firmware \u0026\u0026 ~/trunk/src/scripts/update_kernel.sh --remote ${DUT_IP}\n\nlocalhost ~ # cat /sys/kernel/debug/dri/0/i915_dmc_info\nfw loaded: yes\npath: i915/tgl_dmc_ver2_08.bin\n```",
+      "revId": "17c6c75cc067acc1267987f0bced31347520a8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842230d2_80c55d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-01-19T08:13:18Z",
+      "side": 1,
+      "message": "Why do we need to revert this patch to merge the other CLs ?",
+      "revId": "e99a6feacbc1598ac695d0294036d18d5a0643a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

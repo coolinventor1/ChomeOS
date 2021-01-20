@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a90243_39a02ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-20T17:52:51Z",
+      "side": 1,
+      "message": "The:\n\n  Disallow-Recycled-Builds: test-failures\n\nShould be the default.  Sigh.  ...and then whenever I add it it always takes me an extra moment that Sean-bot will growl at me unless I add my SoB.  ",
+      "revId": "4c5b9bb7521666dd6ed0a4735e33f7a59d9d56a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

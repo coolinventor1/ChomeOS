@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b0c6b4_ccc8ca46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-20T22:30:47Z",
+      "side": 1,
+      "message": "I have picked up these changes from this EC CL.\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2594492\n\nWill add dependencies in this patch series as applicable.",
+      "parentUuid": "5276f152_f76660d1",
+      "revId": "bdfb6522dd4547d3f6539480a444d16268a24f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12894a6b_e173a141",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-20T21:31:31Z",
       "side": 1,
       "message": "nit: might be good to spell out DA, just like NDA",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 8
+      },
+      "revId": "bdfb6522dd4547d3f6539480a444d16268a24f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4ab3c7_91b7f240",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-20T22:30:47Z",
+      "side": 1,
+      "message": "Ack. Added this comment in the EC CL on your behalf.",
+      "parentUuid": "12894a6b_e173a141",
       "range": {
         "startLine": 391,
         "startChar": 6,

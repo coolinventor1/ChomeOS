@@ -50,6 +50,24 @@
       "message": "Hi Yidi, please help drop CL:2564844 and CL:2531873 and pick CL:2639414. thanks",
       "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d027fd_b723391f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 308
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-20T03:53:31Z",
+      "side": 1,
+      "message": "CL:2602215 is conflicted CL:2639414.\nCould you submit a new CL to replace CL:2602215?",
+      "parentUuid": "602c440d_0da828a8",
+      "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

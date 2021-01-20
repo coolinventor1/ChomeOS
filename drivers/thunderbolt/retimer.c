@@ -191,6 +191,133 @@ int tb_retimer_acpi_dsm_force_power(struct tb_switch *sw, bool on)
 	return on == data ? 0 : -EIO;
 }
 
+int tb_retimer_acpi_dsm_suspend_pd(struct tb_switch *sw, bool suspend,
+				   u8 typec_port_index)
+{
+	u32 result;
+	u8 data;
+	int ret;
+
+	// suspend / resume the PD
+	data = ((suspend ? BB_RETIMER_FW_UPDATE_PD_SUSPEND :
+		BB_RETIMER_FW_UPDATE_PD_RESUME)
+		<< BB_RETIMER_FW_UPDATE_OP_SHIFT) |
+		typec_port_index;
+	ret = tb_retimer_acpi_dsm_set_retimer_info(sw, data);
+	if (ret)
+		return ret;
+
+	// Check status
+	ret = tb_retimer_wait_for_value(sw, !suspend, &result, 250, true);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+int tb_retimer_acpi_dsm_get_mux(struct tb_switch *sw, u32 *result,
+				u8 typec_port_index)
+{
+	u8 data;
+	int ret;
+
+	if (!result)
+		return -EINVAL;
+
+	data = (BB_RETIMER_FW_UPDATE_GET_MUX << BB_RETIMER_FW_UPDATE_OP_SHIFT) |
+	       typec_port_index;
+	ret = tb_retimer_acpi_dsm_set_retimer_info(sw, data);
+	if (ret)
+		return ret;
+
+	// Check status
+	*result = BB_RETIMER_FW_UPDATE_INVALID_MUX;
+	ret = tb_retimer_wait_for_value(sw, BB_RETIMER_FW_UPDATE_INVALID_MUX,
+					result, 250, false);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+int tb_retimer_acpi_dsm_set_mux(struct tb_switch *sw, u8 mux_mode, u32 match,
+				u8 typec_port_index)
+{
+	u32 result;
+	u8 data;
+	int ret;
+
+	if (mux_mode > BB_RETIMER_FW_UPDATE_DISCONNECT)
+		return -EINVAL;
+
+	data = (mux_mode << BB_RETIMER_FW_UPDATE_OP_SHIFT) | typec_port_index;
+	ret = tb_retimer_acpi_dsm_set_retimer_info(sw, data);
+	if (ret)
+		return ret;
+
+	ret = tb_retimer_wait_for_value(sw, match, &result, 500, true);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+int tb_retimer_acpi_dsm_get_port_info(struct tb_switch *sw, u32 *result)
+{
+	u8 data;
+	int ret;
+
+	/* Only onboard retimers supported now */
+	if (!sw || tb_route(sw) || !result)
+		return -EINVAL;
+
+	data = BB_RETIMER_FW_UPDATE_PORT_INFO << BB_RETIMER_FW_UPDATE_OP_SHIFT;
+	ret = tb_retimer_acpi_dsm_set_retimer_info(sw, data);
+	if (ret)
+		return ret;
+
+	// Check status
+	ret = tb_retimer_wait_for_value(sw, 0, result, 250, false);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+int tb_retimer_enter_tbt_alt_mode(struct tb_switch *sw,	u8 typec_port_index)
+{
+	int ret;
+
+	// CONNECT mode
+	ret = tb_retimer_acpi_dsm_set_mux(sw, BB_RETIMER_FW_UPDATE_SET_USB,
+					  USB_PD_MUX_USB_ENABLED,
+					  typec_port_index);
+	if (ret)
+		goto err_connect;
+
+	// SAFE mode
+	ret = tb_retimer_acpi_dsm_set_mux(sw, BB_RETIMER_FW_UPDATE_SET_SAFE,
+					  USB_PD_MUX_SAFE_MODE,
+					  typec_port_index);
+	if (ret)
+		goto err_disconnect;
+
+	// TBT ALT mode
+	ret = tb_retimer_acpi_dsm_set_mux(sw, BB_RETIMER_FW_UPDATE_SET_TBT,
+					  USB_PD_MUX_TBT_COMPAT_ENABLED,
+					  typec_port_index);
+	if (ret)
+		goto err_disconnect;
+
+	return 0;
+
+err_disconnect:
+	tb_retimer_acpi_dsm_set_mux(sw, BB_RETIMER_FW_UPDATE_DISCONNECT,
+				    USB_PD_MUX_NONE, typec_port_index);
+err_connect:
+	return ret;
+}
+
 static int tb_retimer_nvm_read(void *priv, unsigned int offset, void *val,
 			       size_t bytes)
 {

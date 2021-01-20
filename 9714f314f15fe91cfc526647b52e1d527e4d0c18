@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2ea67a_3288ca1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-20T00:11:50Z",
+      "side": 1,
+      "message": "marcheu@, seanpaul@ for conflict resolution in drivers/gpu/drm/i915/display/intel_panel.c:\n\nContext conflict between\n  ea0b541e86ac6 (\"UPSTREAM: drm/i915/panel: use intel_de_*() functions for register access\")\nand\n  425faacff2135 (\"drm/i915/backlight: fix CPU mode backlight takeover on LPT\")\n",
+      "revId": "9714f314f15fe91cfc526647b52e1d527e4d0c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

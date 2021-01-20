@@ -68,6 +68,24 @@
       "parentUuid": "602c440d_0da828a8",
       "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4986f2_7d109bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 308
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-20T04:21:51Z",
+      "side": 1,
+      "message": "Correct: drop CL:2602215 and CL:2531873 and pick CL:2639414. (keep CL:2564844)",
+      "parentUuid": "36d027fd_b723391f",
+      "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

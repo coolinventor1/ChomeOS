@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6887a00f_698bcd95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-20T06:18:27Z",
+      "side": 1,
+      "message": "V+1 \u0026 CR+1 as new patchsets are uploaded.",
+      "revId": "6bd73ba92f523baa051dc3356d4270e838f0abbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

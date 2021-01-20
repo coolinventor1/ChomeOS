@@ -88,6 +88,24 @@
       "parentUuid": "82c89d4c_f112a22b",
       "revId": "3a8d687a863cd696c83764d02c33734b5e4f64db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcf2ea5_7b4748ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-20T17:10:39Z",
+      "side": 1,
+      "message": "hi, we\u0027re going to uprev all oak to 4.19 from 3.18, which will happen this and next week, so we should make sure this won\u0027t break 4.19 hana.",
+      "parentUuid": "2e2ed845_9bd2a508",
+      "revId": "3a8d687a863cd696c83764d02c33734b5e4f64db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

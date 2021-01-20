@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2635680 arm64: dts: mt8192: asurada: Add gpio-line-name",
       "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10962fe_3bb5b1d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 308
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-20T02:34:21Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help fixup https://crrev.com/c/2638997 into https://crrev.com/c/2635466? Thanks!",
+      "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

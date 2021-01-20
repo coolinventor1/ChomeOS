@@ -50,6 +50,24 @@
       "message": "Hi, Yidi, \nI would like to backport some kernel patch for feature development, could you help to add into TOT?\nCL:2636830 (BACKPORT: PM: domains: Rename power state enums for genpd)\nCL:2636831 (BACKPORT: PM: domains: Allow to abort power off when no -\u003epower_off() callback)\nCL:2636832 (BACKPORT: PM: domains: Add support for PM domain on/off notifiers for genpd)\nCL:2638994 (TEST-ONLY: clkchk: fix build fail in clkchk for MT8192)",
       "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba3764f_42fd2103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 310
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-20T07:06:19Z",
+      "side": 1,
+      "message": "CL:2638994 is to fix the build fail which gpd_status is renamed in BACKPORT sets.",
+      "parentUuid": "663d7700_41d1e041",
+      "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

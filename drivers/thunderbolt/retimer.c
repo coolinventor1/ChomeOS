@@ -810,65 +810,110 @@ static struct tb_retimer *tb_port_find_retimer(struct tb_port *port, u8 index)
 /**
  * tb_retimer_scan() - Scan for on-board retimers under port
  * @port: USB4 port to scan
- *
+ * @enumerate: Enumerate the retimer or just scan and prepare the retimer for IO
+ * @mux_mode: stores the mux mode
  * Tries to enumerate on-board retimers connected to @port. Found
  * retimers are registered as children of @port. Does not scan for cable
  * retimers for now.
  */
-int tb_retimer_scan(struct tb_port *port)
+int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode)
 {
-	u32 status[TB_MAX_RETIMER_INDEX] = {};
-	int ret, i, last_idx = 0;
+	u32 status[TB_MAX_RETIMER_INDEX] = {}, result = 0;
+	int ret, i, j, last_idx;
 
-	if (!port->cap_usb4)
+	if (!port->cap_usb4 || !mux_mode)
 		return 0;
 
-	/*
-	 * Send broadcast RT to make sure retimer indices facing this
-	 * port are set.
-	 */
-	ret = usb4_port_enumerate_retimers(port);
+	if (!enumerate && port->retimer_scan_done && !port->retimer_present)
+		return 0;
+
+	if (enumerate && port->retimer_scan_done)
+		return 0;
+
+	*mux_mode = BB_RETIMER_FW_UPDATE_INVALID_MUX;
+
+	ret = tb_retimer_acpi_dsm_get_port_info(port->sw, &result);
 	if (ret)
-		return ret;
+		result = 1;
 
-	/*
-	 * Before doing anything else, read the authentication status.
-	 * If the retimer has it set, store it for the new retimer
-	 * device instance.
-	 */
-	for (i = 1; i <= TB_MAX_RETIMER_INDEX; i++)
-		usb4_port_retimer_nvm_authenticate_status(port, i, &status[i]);
+	for_each_set_bit(j, (const unsigned long *)&result, BITS_PER_BYTE) {
+		last_idx = 0;
 
-	for (i = 1; i <= TB_MAX_RETIMER_INDEX; i++) {
-		/*
-		 * Last retimer is true only for the last on-board
-		 * retimer (the one connected directly to the Type-C
-		 * port).
-		 */
-		ret = usb4_port_retimer_is_last(port, i);
-		if (ret > 0)
-			last_idx = i;
-		else if (ret < 0)
-			break;
-	}
+		/* skip non-matching USB4 ports given the Type-C port info */
+		if (port->port != (BIT(j + 1) - 1))
+			continue;
 
-	if (!last_idx)
-		return 0;
+		ret = tb_retimer_start_io(port->sw, mux_mode, j);
 
-	/* Add on-board retimers if they do not exist already */
-	for (i = 1; i <= last_idx; i++) {
-		struct tb_retimer *rt;
-
-		rt = tb_port_find_retimer(port, i);
-		if (rt) {
-			put_device(&rt->dev);
-		} else {
-			ret = tb_retimer_add(port, i, status[i]);
-			if (ret && ret != -EOPNOTSUPP)
-				return ret;
+		if (*mux_mode == USB_PD_MUX_NONE) {
+			usb4_port_router_offline(port, false);
+			msleep(100);
 		}
-	}
 
+		/*
+		 * Send broadcast RT to make sure retimer indices facing this
+		 * port are set.
+		 */
+		ret = usb4_port_enumerate_retimers(port);
+		if (ret) {
+			tb_retimer_stop_io(port->sw, *mux_mode, j, port);
+			continue;
+		}
+
+		msleep(100);
+
+		/*
+		 * Before doing anything else, read the authentication status.
+		 * If the retimer has it set, store it for the new retimer
+		 * device instance.
+		 */
+		for (i = 1; i <= TB_MAX_RETIMER_INDEX; i++) {
+			if (*mux_mode == USB_PD_MUX_NONE)
+				ret = usb4_port_set_inbound_sbtx(port, i, true);
+			usb4_port_retimer_nvm_authenticate_status(port, i,
+								  &status[i]);
+		}
+
+		for (i = 1; i <= TB_MAX_RETIMER_INDEX; i++) {
+			/*
+			 * Last retimer is true only for the last on-board
+			 * retimer (the one connected directly to the Type-C
+			 * port).
+			 */
+			ret = usb4_port_retimer_is_last(port, i);
+			if (ret > 0)
+				last_idx = i;
+			else if (ret < 0)
+				break;
+		}
+
+		if (!enumerate)
+			continue;
+
+		if (!last_idx) {
+			port->retimer_scan_done = true;
+			goto out_retimer_stop_io;
+		}
+
+		/* Add on-board retimers if they do not exist already */
+		for (i = 1; i <= last_idx; i++) {
+			struct tb_retimer *rt;
+
+			rt = tb_port_find_retimer(port, i);
+			if (rt) {
+				put_device(&rt->dev);
+			} else {
+				ret = tb_retimer_add(port, i, status[i]);
+				if (ret && ret != -EOPNOTSUPP)
+					goto out_retimer_stop_io;
+
+				port->retimer_scan_done = true;
+				port->retimer_present = true;
+			}
+		}
+out_retimer_stop_io:
+		tb_retimer_stop_io(port->sw, *mux_mode, j, port);
+	}
 	return 0;
 }
 

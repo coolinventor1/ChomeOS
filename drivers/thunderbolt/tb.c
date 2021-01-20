@@ -555,6 +555,7 @@ static void tb_scan_port(struct tb_port *port)
 	struct tb_cm *tcm = tb_priv(port->sw->tb);
 	struct tb_port *upstream_port;
 	struct tb_switch *sw;
+	u32 mux_mode;
 
 	if (tb_is_upstream_port(port))
 		return;
@@ -575,7 +576,7 @@ static void tb_scan_port(struct tb_port *port)
 			 * Only scan on the primary port (link_nr == 0).
 			 */
 
-	tb_retimer_scan(port);
+	tb_retimer_scan(port, true, &mux_mode);
 
 	if (tb_wait_for_port(port, false) <= 0)
 		return;
@@ -649,7 +650,7 @@ static void tb_scan_port(struct tb_port *port)
 		tb_sw_warn(sw, "failed to enable TMU\n");
 
 	/* Scan upstream retimers */
-	tb_retimer_scan(upstream_port);
+	tb_retimer_scan(upstream_port, true, &mux_mode);
 
 	/*
 	 * Create USB 3.x tunnels only when the switch is plugged to the

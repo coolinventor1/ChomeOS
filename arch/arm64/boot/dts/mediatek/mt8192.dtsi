@@ -2253,6 +2253,7 @@
 			boundary = <0x0>;
 			iommus = <&iommu_apu M4U_PORT_L22_APU_VLM>;
 			dma-ranges = <0 0x4000000 0 0x40000000 0 0x4000000>;
+			power-domains = <&apuspm MT8192_POWER_DOMAIN_APUSYS_TOP>;
 		};
 		apu_vcore: apu_vcore@19029000 {
 			compatible = "mediatek,mt8192-apu_vcore", "syscon";

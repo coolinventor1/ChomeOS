@@ -16,6 +16,23 @@
       "message": "Update:\n  PCIe FORMLIST v7\n\nDrop:\n  CL:2602215 FIXUP: drm/bridge: anx7625: turn off regulator when bridge is disabled.\n  CL:2531873 drm/bridge: anx7625: disable regulators when power off\n\nPick:\n  CL:2639414 drm/bridge: anx7625: disable regulators when power off\n\nFixup:\n  Fixup CL:2638997 into CL:2635466\n",
       "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f2d44d_809cfd20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 310
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2021-01-20T06:37:23Z",
+      "side": 1,
+      "message": "Yidi, for the next time you update ToT, please use PS4 of CL:2635680. Not in a hurry.",
+      "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

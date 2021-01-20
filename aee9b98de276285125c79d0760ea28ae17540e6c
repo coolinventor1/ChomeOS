@@ -33,6 +33,23 @@
       "message": "Yidi, for the next time you update ToT, please use PS4 of CL:2635680. Not in a hurry.",
       "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663d7700_41d1e041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 310
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-20T07:04:41Z",
+      "side": 1,
+      "message": "Hi, Yidi, \nI would like to backport some kernel patch for feature development, could you help to add into TOT?\nCL:2636830 (BACKPORT: PM: domains: Rename power state enums for genpd)\nCL:2636831 (BACKPORT: PM: domains: Allow to abort power off when no -\u003epower_off() callback)\nCL:2636832 (BACKPORT: PM: domains: Add support for PM domain on/off notifiers for genpd)\nCL:2638994 (TEST-ONLY: clkchk: fix build fail in clkchk for MT8192)",
+      "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

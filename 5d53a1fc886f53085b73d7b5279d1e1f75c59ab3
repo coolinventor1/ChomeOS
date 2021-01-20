@@ -33,6 +33,23 @@
       "message": "Hi Yidi, could you help fixup https://crrev.com/c/2638997 into https://crrev.com/c/2635466? Thanks!",
       "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602c440d_0da828a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 308
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-20T03:40:24Z",
+      "side": 1,
+      "message": "Hi Yidi, please help drop CL:2564844 and CL:2531873 and pick CL:2639414. thanks",
+      "revId": "5d53a1fc886f53085b73d7b5279d1e1f75c59ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

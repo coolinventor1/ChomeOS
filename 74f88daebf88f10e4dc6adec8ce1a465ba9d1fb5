@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f435b1c5_0e64acb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-20T17:22:13Z",
+      "side": 1,
+      "message": "It\u0027s probably not a huge deal in this case, but for hygiene purposes if we\u0027re also picking a \"Fix\" for a given comment it\u0027s nice to add a dependency on the fix so that we don\u0027t land the patch without the fix.  In other words, add:\n\n Cq-Depend:chromium:2638985\n\nNow 2638985 will depend on this patch because this path is its parent.  ...and this patch will depend on 2638985 because we explicitly stated it.  A circular dependency!  That\u0027s the official way tell our bots to either land all the patches in the circle or none of them.",
+      "revId": "74f88daebf88f10e4dc6adec8ce1a465ba9d1fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

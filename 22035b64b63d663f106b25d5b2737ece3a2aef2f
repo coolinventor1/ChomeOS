@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f692b1_92e843f7",
+        "filename": "drivers/thunderbolt/usb4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T21:10:34Z",
+      "side": 1,
+      "message": "Is this function always setting the router offline? The USB4_SB_OPCODE_ROUTER_OFFLINE suggested that.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 51,
+        "endLine": 1189,
+        "endChar": 63
+      },
+      "revId": "22035b64b63d663f106b25d5b2737ece3a2aef2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73a87bb_df76f59b",
+        "filename": "drivers/thunderbolt/usb4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T21:10:34Z",
+      "side": 1,
+      "message": "Is there any reason why this is being called again? If ret \u003d\u003d -ENODEV when setting the first time is expected, can we just return 0 or ret \u003d 0;",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1291,
+        "endChar": 14
+      },
+      "revId": "22035b64b63d663f106b25d5b2737ece3a2aef2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

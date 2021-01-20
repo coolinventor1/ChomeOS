@@ -68,6 +68,24 @@
       "parentUuid": "663d7700_41d1e041",
       "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d43dfa_6cce3d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 310
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-20T09:12:11Z",
+      "side": 1,
+      "message": "Hi, Yidi. \nUpdate commit messages for CL. Please check and help to add them into the next TOT. \nCL:2636830 (UPSTREAM: PM: domains: Rename power state enums for genpd)\nCL:2636831 (BACKPORT: PM: domains: Allow to abort power off when no -\u003epower_off() callback)\nCL:2636832 (UPSTREAM: PM: domains: Add support for PM domain on/off notifiers for genpd)\nCL:2638994 (TEST-ONLY: clkchk: fix build fail in clkchk for MT8192)",
+      "parentUuid": "4ba3764f_42fd2103",
+      "revId": "aee9b98de276285125c79d0760ea28ae17540e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

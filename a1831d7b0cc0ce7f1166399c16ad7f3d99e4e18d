@@ -16,6 +16,24 @@
       "message": "The flash KEY loading to check HDCP support affect normal firmware process, so add a vendor defined flag in the DT to tell the driver if support HDCP is a way. But it seems the vendor defined flag is not accepted by maintainer.",
       "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120d28cd_6bab33f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-20T09:42:35Z",
+      "side": 1,
+      "message": "for HDCP issue, can we read it at probe() once, then add a flag in the driver to know if driver supports HDCP. \n\nIs HDCP support only if we are in non low power mode?",
+      "parentUuid": "77f9348f_ac0bc23b",
+      "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

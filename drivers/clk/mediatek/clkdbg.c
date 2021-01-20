@@ -1361,7 +1361,7 @@ static void show_genpd_state(struct genpd_state *pdst)
 		}
 
 		pr_info("%c [%-9s %11s]\n",
-			(pdst->status == GPD_STATE_ACTIVE) ? '+' : '-',
+			(pdst->status == GENPD_STATE_ON) ? '+' : '-',
 			pd->name, gpd_status_name[pdst->status]);
 
 		for (i = 0; i < pdst->num_dev_state; i++) {
@@ -1408,7 +1408,7 @@ static void dump_genpd_state(struct genpd_state *pdst, struct seq_file *s)
 		}
 
 		seq_printf(s, "%c [%-9s %11s]\n",
-			(pdst->status == GPD_STATE_ACTIVE) ? '+' : '-',
+			(pdst->status == GENPD_STATE_ON) ? '+' : '-',
 			pd->name, gpd_status_name[pdst->status]);
 
 		for (i = 0; i < pdst->num_dev_state; i++) {

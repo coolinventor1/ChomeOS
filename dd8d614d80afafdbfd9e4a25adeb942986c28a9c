@@ -16,6 +16,23 @@
       "message": "Latest revision looks good to me.",
       "revId": "dd8d614d80afafdbfd9e4a25adeb942986c28a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1410a930_e8388bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-01-20T04:10:09Z",
+      "side": 1,
+      "message": "Verified on the Atlas device.",
+      "revId": "dd8d614d80afafdbfd9e4a25adeb942986c28a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

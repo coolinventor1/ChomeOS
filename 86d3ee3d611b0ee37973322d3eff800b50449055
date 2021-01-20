@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50062c51_9ce4052f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-01-20T11:52:11Z",
+      "side": 1,
+      "message": "Hi, I\u0027d like to enable io_uring to make crosvm use by CL:2306786.\nIf some security patches or important patches are missed, please let me know.\n\nI tested it on rammus with v5.4. \nWe may want to test it on some ARM boards as well. (I tried it on krane, but v5.4 kernel didn\u0027t boot even without this chain of commits.)",
+      "revId": "86d3ee3d611b0ee37973322d3eff800b50449055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "120d28cd_6bab33f8",
       "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b5a637_e0abaf60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-01-21T02:21:09Z",
+      "side": 1,
+      "message": "OK, maybe there is some risk to load HDCP KEY from driver, so add a flag to indicate whether chip support HDCP is a way.\n\nI\u0027ll add HDCP support flag and upstream.",
+      "parentUuid": "94469abe_6fe6ada4",
+      "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

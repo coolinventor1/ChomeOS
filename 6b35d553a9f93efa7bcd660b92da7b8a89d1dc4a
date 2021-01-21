@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1490da6_1813abf8",
+        "filename": "virt/kvm/arm/paravirt-state.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-01-21T01:25:53Z",
+      "side": 1,
+      "message": "Do we need to get srcu read lock here too?",
+      "revId": "6b35d553a9f93efa7bcd660b92da7b8a89d1dc4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

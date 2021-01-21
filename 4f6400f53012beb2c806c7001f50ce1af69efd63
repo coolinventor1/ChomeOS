@@ -34,6 +34,24 @@
       "parentUuid": "b2508ae9_2ad3f019",
       "revId": "4f6400f53012beb2c806c7001f50ce1af69efd63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465ad69f_e29ff98a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-21T18:05:04Z",
+      "side": 1,
+      "message": "It probably complains because of the FROMLIST:. I suspect it assumes that there must be an \"am from\" because there is a FROMLIST: tag somewhere in the commit message.\nI don\u0027t want to remove any of the tags just to silence seanbot because it would make revert tracking more complicated (and it really isn\u0027t warrented).",
+      "parentUuid": "f059c169_e0f083f7",
+      "revId": "4f6400f53012beb2c806c7001f50ce1af69efd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

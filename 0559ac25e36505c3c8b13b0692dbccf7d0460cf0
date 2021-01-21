@@ -16,6 +16,23 @@
       "message": "I think you can leave this CL. It doesn\u0027t add any behavior",
       "revId": "0559ac25e36505c3c8b13b0692dbccf7d0460cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92345be3_dd64fcb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2021-01-21T00:38:36Z",
+      "side": 1,
+      "message": "According to the discussion we had today with ODM, this CL was reverted on M87 as fix was not in. We need the same to happen on M88.",
+      "revId": "0559ac25e36505c3c8b13b0692dbccf7d0460cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

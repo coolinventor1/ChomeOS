@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a165f39_3958a715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-21T05:57:35Z",
+      "side": 1,
+      "message": "update CL:2608093 for enabling vpu in uP",
+      "revId": "983a369f47538bb1eb9754c18f5aaeb8d2ccedbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

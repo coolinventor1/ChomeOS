@@ -16,6 +16,29 @@
       "message": "Hi Srini, please check with DP team whether this is a proper fix.\nIf there needs to be other changes, I prefer QC to handle it.\nOtherwise, Judy can post this upstream.\nThanks!",
       "revId": "d93664914cb7025f8f56eaaba085cb4d6b065fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732dc470_fdd94742",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-01-21T19:31:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these two statements be swapped? Presumably the dp_display_handle_plugged_change() function will cause the completion to be set, so we should first reset the completion, handle plugged, and make sure that the completion doesn\u0027t timeout after that.",
+      "range": {
+        "startLine": 897,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 37
+      },
+      "revId": "d93664914cb7025f8f56eaaba085cb4d6b065fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

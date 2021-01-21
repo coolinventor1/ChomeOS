@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a140f1a_e60df038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-01-21T07:23:18Z",
+      "side": 1,
+      "message": "Hi Srini, please check with DP team whether this is a proper fix.\nIf there needs to be other changes, I prefer QC to handle it.\nOtherwise, Judy can post this upstream.\nThanks!",
+      "revId": "d93664914cb7025f8f56eaaba085cb4d6b065fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

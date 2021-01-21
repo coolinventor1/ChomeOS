@@ -16,6 +16,24 @@
       "message": "perhaps throw in a comment explaining that we are avoiding a deadlock",
       "revId": "dcdd2713152119ad81a879eee56effcd97a5589a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88cc01c_aade32a5",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-01-21T01:02:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "db0b6318_3ddd282c",
+      "revId": "dcdd2713152119ad81a879eee56effcd97a5589a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

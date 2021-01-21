@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca5f82_1e62ab2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-21T18:14:35Z",
+      "side": 1,
+      "message": "Self-approving for 5.10 since it\u0027s still fairly recent and we want to carry the 5.4 change over.",
+      "revId": "69bb3a543d6a1e65f3d68f29723bd3f68a48e6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

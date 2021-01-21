@@ -50,12 +50,17 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 		.type = V4L2_CTRL_TYPE_H264_DECODE_PARAMS,
 		.codec_type = V4L2_PIX_FMT_H264_SLICE,
 	},
+	{
+		.id = V4L2_CID_MPEG_VIDEO_VP9_FRAME_DECODE_PARAMS,
+		.type = V4L2_CTRL_TYPE_VP9_FRAME_DECODE_PARAMS,
+		.codec_type = V4L2_PIX_FMT_VP9_FRAME,
+	},
 };
 
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
 
-static struct mtk_video_fmt mtk_video_formats[3];
-static struct mtk_codec_framesizes mtk_vdec_framesizes[3];
+static struct mtk_video_fmt mtk_video_formats[4];
+static struct mtk_codec_framesizes mtk_vdec_framesizes[4];
 
 struct mtk_video_fmt default_out_format;
 struct mtk_video_fmt default_cap_format;
@@ -399,6 +404,19 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 		return ctx->ctrl_hdl.error;
 	}
 
+	/* register VP9 profile ctrl */
+	v4l2_ctrl_new_std_menu(&ctx->ctrl_hdl,
+			&mtk_vcodec_dec_ctrl_ops,
+			V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
+			V4L2_MPEG_VIDEO_VP9_PROFILE_3,
+			0,
+			V4L2_MPEG_VIDEO_VP9_PROFILE_0);
+	if (ctx->ctrl_hdl.error) {
+		mtk_v4l2_err("Adding VP9 profile control failed %d",
+				ctx->ctrl_hdl.error);
+		return ctx->ctrl_hdl.error;
+	}
+
 	for (i = 0; i < NUM_CTRLS; i++) {
 		struct v4l2_ctrl_config cfg = { 0 };
 
@@ -440,6 +458,16 @@ static void mtk_vcodec_add_formats(unsigned int fourcc,
 		num_formats++;
 
 		mtk_vdec_framesizes[count_framesizes].fourcc = V4L2_PIX_FMT_H264_SLICE;
+		mtk_vdec_framesizes[count_framesizes].stepwise = stepwise_fhd;
+		num_framesizes++;
+		break;
+	case V4L2_PIX_FMT_VP9_FRAME:
+		mtk_video_formats[count_formats].fourcc = V4L2_PIX_FMT_VP9_FRAME;
+		mtk_video_formats[count_formats].type = MTK_FMT_DEC;
+		mtk_video_formats[count_formats].num_planes = 1;
+		num_formats++;
+
+		mtk_vdec_framesizes[count_framesizes].fourcc = V4L2_PIX_FMT_VP9_FRAME;
 		mtk_vdec_framesizes[count_framesizes].stepwise = stepwise_fhd;
 		num_framesizes++;
 		break;
@@ -487,6 +515,10 @@ static void mtk_vcodec_get_supported_formats(struct mtk_vcodec_ctx *ctx)
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_H264_SLICE) {
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_H264_SLICE, ctx);
+		out_format_count++;
+	}
+	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_VP9_FRAME) {
+		mtk_vcodec_add_formats(V4L2_PIX_FMT_VP9_FRAME, ctx);
 		out_format_count++;
 	}
 

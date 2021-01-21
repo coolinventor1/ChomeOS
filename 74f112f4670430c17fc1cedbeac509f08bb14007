@@ -34,6 +34,24 @@
       "parentUuid": "06f17e08_242f0026",
       "revId": "74f112f4670430c17fc1cedbeac509f08bb14007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6604805_62b1021d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-01-21T01:24:51Z",
+      "side": 1,
+      "message": "The commit in question is this one https://lore.kernel.org/linux-arm-kernel/20191011125930.40834-4-steven.price@arm.com/\n\nSo backporting it is not entirely difficult, but it\n     a) will need more patches to backport\n     b) will introduce another PV_TIME feature to kvm",
+      "parentUuid": "af0b5501_350cdbe1",
+      "revId": "74f112f4670430c17fc1cedbeac509f08bb14007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

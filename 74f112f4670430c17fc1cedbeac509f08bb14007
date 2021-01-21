@@ -52,6 +52,24 @@
       "parentUuid": "af0b5501_350cdbe1",
       "revId": "74f112f4670430c17fc1cedbeac509f08bb14007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df227141_bad1be07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-01-21T01:27:24Z",
+      "side": 1,
+      "message": "Well, maybe it will not need more patches. We just can return UNSUPPORTED for PV_TIME SMMC feature check.",
+      "parentUuid": "a6604805_62b1021d",
+      "revId": "74f112f4670430c17fc1cedbeac509f08bb14007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

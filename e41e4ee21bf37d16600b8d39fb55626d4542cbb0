@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0490528_dbd1b33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-01-21T23:57:28Z",
+      "side": 1,
+      "message": "Rubber-stamping upstream cherry-pick",
+      "revId": "e41e4ee21bf37d16600b8d39fb55626d4542cbb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

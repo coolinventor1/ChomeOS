@@ -72,7 +72,8 @@ void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev)
 	pm_runtime_disable(dev->pm.dev);
 }
 
-void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
+static void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev,
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
@@ -89,7 +90,8 @@ void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
 		mtk_v4l2_err("pm_runtime_get_sync fail %d", ret);
 }
 
-void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
+static void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
@@ -106,7 +108,8 @@ void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
 		mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
 }
 
-void mtk_vcodec_dec_clock_on(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
+static  void mtk_vcodec_dec_clock_on(struct mtk_vcodec_dev *vdec_dev,
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
@@ -138,7 +141,8 @@ error:
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
 }
 
-void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
+static void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev,
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
@@ -156,4 +160,20 @@ void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev, int comp_idx)
 	disable_irq(comp_dev->dec_irq);
 	for (i = dec_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
+}
+
+void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_ctx *ctx,
+	int comp_idx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[comp_idx]);
+	mtk_vcodec_dec_pw_on(ctx->dev, comp_idx);
+	mtk_vcodec_dec_clock_on(ctx->dev, comp_idx);
+}
+
+void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx,
+	int comp_idx)
+{
+	mtk_vcodec_dec_clock_off(ctx->dev, comp_idx);
+	mtk_vcodec_dec_pw_off(ctx->dev, comp_idx);
+	mutex_unlock(&ctx->dev->dec_mutex[comp_idx]);
 }

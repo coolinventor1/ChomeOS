@@ -16,6 +16,24 @@
       "message": "Do we need to get srcu read lock here too?",
       "revId": "6b35d553a9f93efa7bcd660b92da7b8a89d1dc4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39cf6af_545e04da",
+        "filename": "virt/kvm/arm/paravirt-state.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-01-21T01:34:24Z",
+      "side": 1,
+      "message": "That\u0027s a great question. Most likely yes we need to, since it calls kvm_memslots()",
+      "parentUuid": "d1490da6_1813abf8",
+      "revId": "6b35d553a9f93efa7bcd660b92da7b8a89d1dc4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

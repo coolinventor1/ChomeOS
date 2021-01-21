@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c086919d_f7c3b57f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "nit: Do you mean `improve`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13056836_2c9e498a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "communication",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aefa684_f2d7cb29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "nit: keep the tense consistent (either all past or all present).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc499036_6ca6157e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "It looks like this doesn\u0027t need to be an argument:\n- In tb.c, it is only passed in at two callsites, and I don\u0027t see it being used anywhere else there.\n- Over here, it is uncondtionally set to a starting invalid value (L833)",
+      "range": {
+        "startLine": 819,
+        "startChar": 58,
+        "endLine": 819,
+        "endChar": 71
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d405d1_127d3f07",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "I would move the addition of these struct port variables into a separate CL. The current CL is too large and difficult to follow.",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 831,
+        "endChar": 11
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bc6fae_40fe9470",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "and what if it\u0027s not? Do you have some check after the msleep() to gaurantee that the router has been brought online?",
+      "range": {
+        "startLine": 848,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f487e55_937ffca1",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "without knowing more about what this function does: I don\u0027t see the variable \u0027j\u0027 being used passed this line. That *suggests* to me that the innermost for loop doesn\u0027t need to extend beyond here.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dcef1d_ce5a1c10",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "can\u0027t this part be separated from the retimer authenticate parts you\u0027ve added?",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 913,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4167ee_55cae595",
+        "filename": "drivers/thunderbolt/tb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-21T00:09:42Z",
+      "side": 1,
+      "message": "As mentioned elsewhere. I would make this a separate CL.",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

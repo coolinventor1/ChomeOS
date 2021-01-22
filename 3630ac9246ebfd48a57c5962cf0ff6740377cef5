@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620b4d28_14bc5382",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b729ff24_de7b68a4",
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c82459_4fa71270",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Can join to the previous line.",
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46969ef2_5084212b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c82459_4fa71270",
       "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +117,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "132d4217_a16a0954",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5d96b91_bd517117",
+      "range": {
+        "startLine": 84,
+        "startChar": 45,
+        "endLine": 84,
+        "endChar": 69
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413e5e54_0eec90de",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ad53de_4a7dd103",
+      "range": {
+        "startLine": 84,
+        "startChar": 36,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f1cc86e_4e1b9196",
@@ -94,6 +178,24 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Can join to the previous line.",
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ea4e48_87df47df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1cc86e_4e1b9196",
       "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +246,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8ef07b_45922c58",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ae1f55_c60d6dad",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c434e1f4_1e0fadf2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d93f60_a6982052",
+      "range": {
+        "startLine": 102,
+        "startChar": 46,
+        "endLine": 102,
+        "endChar": 69
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16bfae9_41277905",
@@ -161,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22322ebd_af931979",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16bfae9_41277905",
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02100445_1e7d5b60",
@@ -174,6 +342,30 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Remove.\n\nI know it is not related to the patch, but since you are refactoring.  It is acceptable to remove such kind of nit.",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b9f2ea_6095cf4d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02100445_1e7d5b60",
       "range": {
         "startLine": 117,
         "startChar": 11,
@@ -230,6 +422,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49fff2d_50ea2299",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde649ab_8a57b1ba",
+      "range": {
+        "startLine": 121,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 69
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796abea7_ce64a0d5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d54c9f_27baa8e1",
+      "range": {
+        "startLine": 121,
+        "startChar": 36,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815425c5_4f789759",
@@ -247,6 +487,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c66727b_e81f7a15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815425c5_4f789759",
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a375519_77f7b8cb",
@@ -260,6 +518,30 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Remove.\n\nSame concern.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 150,
+        "endChar": 10
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fd27b0_2a08bc08",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a375519_77f7b8cb",
       "range": {
         "startLine": 150,
         "startChar": 6,
@@ -316,6 +598,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cd7163_8ff88169",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cf09f0_3b6d32a3",
+      "range": {
+        "startLine": 154,
+        "startChar": 46,
+        "endLine": 154,
+        "endChar": 69
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5413534_57678701",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986eb54c_9e74fae6",
+      "range": {
+        "startLine": 154,
+        "startChar": 36,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23d7cf0_361fff67",
@@ -329,6 +659,30 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Can join to the previous line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef47d6f5_a9655a82",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d23d7cf0_361fff67",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -362,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afea200_c417008a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3539c72_abf92e61",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea26d982_95a37550",
@@ -385,6 +763,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b39434e_35841e68",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea26d982_95a37550",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41539e56_02b3a9e2",
@@ -398,6 +800,30 @@
       "writtenOn": "2021-01-19T05:12:51Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 127,
+        "startChar": 36,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f92712a_6de034e8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41539e56_02b3a9e2",
       "range": {
         "startLine": 127,
         "startChar": 36,

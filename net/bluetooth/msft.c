@@ -201,6 +201,26 @@ void msft_do_open(struct hci_dev *hdev)
 
 	INIT_LIST_HEAD(&msft->handle_map);
 	hdev->msft_data = msft;
+}
+
+void msft_do_close(struct hci_dev *hdev)
+{
+	struct msft_data *msft = hdev->msft_data;
+
+	if (!msft)
+		return;
+
+	bt_dev_dbg(hdev, "Cleanup of MSFT extension");
+
+	hdev->msft_data = NULL;
+
+	kfree(msft->evt_prefix);
+	kfree(msft);
+}
+
+void msft_power_on(struct hci_dev *hdev)
+{
+	struct msft_data *msft = hdev->msft_data;
 
 	if (msft_monitor_supported(hdev)) {
 		msft->flags.reregistering = true;
@@ -209,18 +229,11 @@ void msft_do_open(struct hci_dev *hdev)
 	}
 }
 
-void msft_do_close(struct hci_dev *hdev)
+void msft_power_off(struct hci_dev *hdev)
 {
 	struct msft_data *msft = hdev->msft_data;
 	struct msft_monitor_advertisement_handle_data *handle_data, *tmp;
 	struct adv_monitor *monitor;
-
-	if (!msft)
-		return;
-
-	bt_dev_dbg(hdev, "Cleanup of MSFT extension");
-
-	hdev->msft_data = NULL;
 
 	list_for_each_entry_safe(handle_data, tmp, &msft->handle_map, list) {
 		monitor = idr_find(&hdev->adv_monitors_idr,
@@ -232,9 +245,6 @@ void msft_do_close(struct hci_dev *hdev)
 		list_del(&handle_data->list);
 		kfree(handle_data);
 	}
-
-	kfree(msft->evt_prefix);
-	kfree(msft);
 }
 
 void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb)

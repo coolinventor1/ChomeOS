@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa9b86b_1d1d3b5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80afb12f_532a6cd4",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fe5ebf8_032124db",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-19T05:25:43Z",
       "side": 1,
       "message": "\u0027",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43034e7d_9eb1262b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe5ebf8_032124db",
       "range": {
         "startLine": 9,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10dd7b02_aa7269a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d3d77d_d7f0e02a",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64508a8f_2724fd8f",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-01-19T05:25:43Z",
       "side": 1,
       "message": "This is some kind of \"Support XXXX in MT8192\" patch.\n\nIt needs a separate DT-bindings document for adding the new compatible string.",
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1500dfa4_16ec5c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:18Z",
+      "side": 1,
+      "message": "The DT-bindings will be changed in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2631666/4",
+      "parentUuid": "64508a8f_2724fd8f",
       "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "But may need to check patch order and overall series.",
       "revId": "71ca013bb361285585e2093168e64b75b5200cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccf7378_1ce880de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:00Z",
+      "side": 1,
+      "message": "Got it, when the patch is ready. We can try to reorder the patches.",
+      "parentUuid": "51bba432_53c6585d",
+      "revId": "71ca013bb361285585e2093168e64b75b5200cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

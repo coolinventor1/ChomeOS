@@ -25,6 +25,12 @@
 
 #define DRV_NAME "cros-ec-typec"
 
+#define USB_PD_MUX_USB_SAFE  (USB_PD_MUX_USB_ENABLED | USB_PD_MUX_SAFE_MODE)
+#define USB_PD_MUX_SAFE_DP  (USB_PD_MUX_SAFE_MODE | USB_PD_MUX_DP_ENABLED)
+#define USB_PD_MUX_USB_SAFE_DP  (USB_PD_MUX_USB_SAFE | USB_PD_MUX_DP_ENABLED)
+#define USB_PD_MUX_USB4_TBT  (USB_PD_MUX_USB4_ENABLED | USB_PD_MUX_TBT_COMPAT_ENABLED)
+#define USB_PD_MUX_MFD  (USB_PD_MUX_USB_ENABLED | USB_PD_MUX_DP_ENABLED)
+
 /* Supported alt modes. */
 enum {
 	CROS_EC_ALTMODE_DP = 0,
@@ -215,6 +221,7 @@ static void cros_typec_remove_partner(struct cros_typec_data *typec,
 	port->state.data = NULL;
 
 	usb_role_switch_set_role(port->role_sw, USB_ROLE_NONE);
+	port->mux_flags = USB_PD_MUX_NONE;
 	typec_switch_set(port->ori_sw, TYPEC_ORIENTATION_NONE);
 	typec_mux_set(port->mux, &port->state);
 
@@ -533,8 +540,11 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct ec_params_usb_pd_mux_ack mux_ack;
+	struct usb_role_switch *role_sw;
 	enum typec_orientation orientation;
-	int ret;
+	int ret = 0;
+	uint8_t mux_flags_prev, mux_flags_curr;
+	enum usb_role role;
 
 	if (!port->partner)
 		return 0;
@@ -548,9 +558,81 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	if (ret)
 		return ret;
 
-	ret = usb_role_switch_set_role(typec->ports[port_num]->role_sw,
-					pd_ctrl->role & PD_CTRL_RESP_ROLE_DATA
-					? USB_ROLE_HOST : USB_ROLE_DEVICE);
+
+	role_sw = typec->ports[port_num]->role_sw;
+	role = pd_ctrl->role & PD_CTRL_RESP_ROLE_DATA ?
+			USB_ROLE_HOST : USB_ROLE_DEVICE;
+
+	mux_flags_prev = port->mux_flags & ~USB_PD_MUX_POLARITY_INVERTED;
+	mux_flags_prev &= ~(USB_PD_MUX_HPD_IRQ | USB_PD_MUX_HPD_LVL);
+
+	mux_flags_curr = mux_flags & ~USB_PD_MUX_POLARITY_INVERTED;
+	mux_flags_curr &= ~(USB_PD_MUX_HPD_IRQ | USB_PD_MUX_HPD_LVL);
+
+	typec->ports[port_num]->mux_flags = mux_flags;
+
+	if (mux_flags_prev == USB_PD_MUX_NONE) {
+		if (mux_flags & (USB_PD_MUX_USB_SAFE_DP |
+		    USB_PD_MUX_TBT_COMPAT_ENABLED |
+		     USB_PD_MUX_USB4_ENABLED)) {
+			ret = usb_role_switch_set_role(role_sw, role);
+		}
+		if (mux_flags & (USB_PD_MUX_SAFE_DP | USB_PD_MUX_USB4_TBT))
+			ret = cros_typec_usb_safe_state(port);
+
+       } else if (mux_flags_prev == USB_PD_MUX_USB_ENABLED) {
+		if (mux_flags_curr == USB_PD_MUX_NONE)
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+		if (mux_flags_curr == USB_PD_MUX_USB_ENABLED)
+			ret = usb_role_switch_set_role(role_sw, role);
+		if (mux_flags_curr == USB_PD_MUX_SAFE_MODE)
+                       ret = cros_typec_usb_safe_state(port);
+
+       } else if (mux_flags_prev == USB_PD_MUX_SAFE_MODE) {
+		if (mux_flags_curr == USB_PD_MUX_NONE)
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+		if (mux_flags_curr == USB_PD_MUX_USB_ENABLED) {
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+			ret = usb_role_switch_set_role(role_sw, role);
+	       }
+
+       } else if ((mux_flags_prev == USB_PD_MUX_DP_ENABLED) ||
+	          (mux_flags_prev == USB_PD_MUX_MFD)) {
+
+	       if (mux_flags_curr == USB_PD_MUX_NONE)
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+
+	       if (mux_flags_curr == USB_PD_MUX_USB_ENABLED) {
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+			ret = usb_role_switch_set_role(role_sw, role);
+	       }
+
+	       if ((mux_flags_curr == USB_PD_MUX_SAFE_MODE) ||
+		   (mux_flags_curr == USB_PD_MUX_TBT_COMPAT_ENABLED) ||
+		   (mux_flags_curr == USB_PD_MUX_USB4_ENABLED)) {
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+			ret = usb_role_switch_set_role(role_sw, role);
+			ret = cros_typec_usb_safe_state(port);
+	       }
+	} else if ((mux_flags_prev == USB_PD_MUX_TBT_COMPAT_ENABLED) ||
+		   (mux_flags_prev == USB_PD_MUX_USB4_ENABLED)) {
+
+	       if (mux_flags_curr == USB_PD_MUX_NONE)
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+
+	       if (mux_flags_curr == USB_PD_MUX_USB_ENABLED) {
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+			ret = usb_role_switch_set_role(role_sw, role);
+	       }
+
+	       if ((mux_flags_curr == USB_PD_MUX_SAFE_MODE) ||
+		    (mux_flags_curr == USB_PD_MUX_MFD) ||
+		    (mux_flags_curr == USB_PD_MUX_DP_ENABLED)) {
+			ret = usb_role_switch_set_role(role_sw,USB_PD_MUX_NONE);
+			ret = usb_role_switch_set_role(role_sw, role);
+			ret = cros_typec_usb_safe_state(port);
+	       }
+	}
 	if (ret)
 		return ret;
 
@@ -560,8 +642,6 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 		ret = cros_typec_enable_tbt(typec, port_num, pd_ctrl);
 	} else if (mux_flags & USB_PD_MUX_DP_ENABLED) {
 		ret = cros_typec_enable_dp(typec, port_num, pd_ctrl);
-	} else if (mux_flags & USB_PD_MUX_SAFE_MODE) {
-		ret = cros_typec_usb_safe_state(port);
 	} else if (mux_flags & USB_PD_MUX_USB_ENABLED) {
 		port->state.alt = NULL;
 		port->state.mode = TYPEC_STATE_USB;
@@ -571,6 +651,8 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 			"Unrecognized mode requested, mux flags: %x\n",
 			mux_flags);
 	}
+	if (ret)
+		return ret;
 
 	if (!typec->needs_mux_ack)
 		return ret;
@@ -953,10 +1035,10 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	if (typec->ports[port_num]->mux_flags == mux_resp.flags)
 		return 0;
 
-	typec->ports[port_num]->mux_flags = mux_resp.flags;
 	ret = cros_typec_configure_mux(typec, port_num, mux_resp.flags, &resp);
 	if (ret)
 		dev_warn(typec->dev, "Configure muxes failed, err = %d\n", ret);
+	typec->ports[port_num]->mux_flags = mux_resp.flags;
 
 	return ret;
 }

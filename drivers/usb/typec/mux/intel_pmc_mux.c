@@ -178,7 +178,10 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	u8 response[4];
 	u8 status_res;
 	int ret;
+	int i;
 
+	for (i=0;i < len; i++)
+                dev_err(port->pmc->dev, "amara msg[%d] = 0x%x\n", i, msg[i]);
 	/*
 	 * Error bit will always be 0 with the USBC command.
 	 * Status can be checked from the response message if the
@@ -186,6 +189,9 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	 */
 	ret = intel_scu_ipc_dev_command(port->pmc->ipc, PMC_USBC_CMD, 0, msg,
 					len, response, sizeof(response));
+
+	for (i=0;i < 4; i++)
+                dev_err(port->pmc->dev,  "amara resp[%d] = 0x%x\n", i,response[i]);
 
 	if (ret)
 		return ret;
@@ -422,6 +428,7 @@ pmc_usb_mux_set(struct typec_mux *mux, struct typec_mux_state *state)
 
 	update_port_status(port);
 
+       dev_err(port->pmc->dev, "amara set orient 0x%x 0x%x mode = 0x%x\n", port->orientation,port->role, state->mode);
 	if (port->orientation == TYPEC_ORIENTATION_NONE || port->role == USB_ROLE_NONE)
 		return 0;
 

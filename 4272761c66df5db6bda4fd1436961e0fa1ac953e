@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fe9303_e673d113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-01-22T23:25:06Z",
+      "side": 1,
+      "message": "there\u0027s feedback upstream, and Qualcomm hasn\u0027t responded to it. I\u0027ll wait for that, at a minimum.\n\nI also was going to ask for upstream review anyway (e.g., Johannes), because I\u0027m not all that familiar with this code, unless this is really a high-priority bug. Are we seeing a high rate of firmware crashes? And what happens if we do -- do we tend to just get disconnected by the AP eventually anyway, due to non-matching SNs? That doesn\u0027t quite sound like we need to rush this fix.\n\nThe other 2 look fine, but they\u0027re not useful without this one ;)",
+      "revId": "4272761c66df5db6bda4fd1436961e0fa1ac953e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

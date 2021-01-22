@@ -22,6 +22,30 @@
       },
       "revId": "a3a69fdfb566c18717bfebfcb614a88658c1a42a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee4226b_ce945519",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-22T05:46:01Z",
+      "side": 1,
+      "message": "Correct, the version submitted upstream is fixed but i forgot to do that here.\nWill fix.",
+      "parentUuid": "26a5afbe_492b3d97",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "a3a69fdfb566c18717bfebfcb614a88658c1a42a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

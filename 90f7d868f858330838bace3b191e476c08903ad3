@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5523c1f6_666424cb",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-01-22T19:43:43Z",
+      "side": 1,
+      "message": "Is there concern that upstream might use 0x0b for something else, or that the upstreamed version of context-init is incompatible with this version?",
+      "revId": "90f7d868f858330838bace3b191e476c08903ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cf1cf3_2a42b438",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-01-22T19:43:43Z",
+      "side": 1,
+      "message": "Is VIRTGPU_PARAM_SUPPORTED_CAPSET_IDs needed?",
+      "revId": "90f7d868f858330838bace3b191e476c08903ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

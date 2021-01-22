@@ -27,8 +27,12 @@
 
 #include <linux/init.h>
 #include <linux/ioport.h>
+<<<<<<< HEAD
+=======
+#include <linux/mm.h>
+#include <linux/dma-map-ops.h> /* for dma_default_coherent */
+>>>>>>> 6d4e9a8efe3d (driver core: lift dma_default_coherent into common code)
 
-#include <asm/dma-coherence.h>
 #include <asm/mipsregs.h>
 
 #include <au1000.h>

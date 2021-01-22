@@ -33,6 +33,23 @@
       "message": "Requesting for feedback to proceed further",
       "revId": "2eb995653d57c430108cd6f7f0be25db2f2d29a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e413bf_fde1b89c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-01-22T03:05:51Z",
+      "side": 1,
+      "message": "From the fail log, the build error was not related to this CL.\nI saw a successs run recently\n\nhttps://ci.chromium.org/p/chromeos/builders/cq/amd64-generic-kernel-v4_19-cq\n\nso I think we should just retry.",
+      "revId": "2eb995653d57c430108cd6f7f0be25db2f2d29a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

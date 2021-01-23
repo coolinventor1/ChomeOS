@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c5289f_39db7596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-01-23T00:36:58Z",
+      "side": 1,
+      "message": "LGTM.\n\nCan the Tx coalesce parameters be also fine tuned to further reduce the latency? Related to stmmac_init_tx_coalesce().\n",
+      "revId": "b8215688d4ed4c518e6239693ec52bdd8c6d1879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

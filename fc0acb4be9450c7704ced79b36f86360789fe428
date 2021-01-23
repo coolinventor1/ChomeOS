@@ -452,6 +452,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e026d5bd_34e536df",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T02:27:02Z",
+      "side": 1,
+      "message": "Yes, so with port-\u003eport, you can already calculate the corresponding type C port index, i.e |j|. That means you don\u0027t need to iterate over |result| to find which bit is set.\n\nIt would be easier to just check whether the calculated value of |j| is a valid type-c port index and bail if it isn\u0027t (since in L843, you skip the entire for block if the bit field doesn\u0027t match the USB4 port value).\n\nSo, instead of the entire L839 for loop one could do (conversion to j and usage of result might be wrong, but it is for illustrative purposes):\n\n /* convert port number to bit */\n int j \u003d port-\u003eport + 1\n\n ret \u003d tb_retimer_acpi_dsm_get_port_info(port-\u003esw, \u0026result);\n\tif (ret)\n\t\tresult \u003d 1;\n\n if (!test_bit(j, result))   \n        return;\n\n (...continue with the rest of the code)\n\nThat said, this is all moot depending on how you re-structure these parts based on Mika\u0027s comments.",
+      "parentUuid": "57f9557a_5179df45",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1

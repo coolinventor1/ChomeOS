@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fe0d1bb_988bd45e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T01:41:43Z",
+      "side": 1,
+      "message": "Thanks, I\u0027m beginning to understand the flow a bit better.\n\n\u003e Will add comments to make this clear, as part of breaking down this CL.\n\u003e \n\u003e 1. j represent Type-C port index\n\u003e 2. For each Type-C port, we start retimer IO. If there are failures in enumerating the retimers, then we do stop IO.\n\u003e 3. This is what CL does\n\u003e \n\u003e - For every Type-C port, for matching USB4 ports,\n\nSo for this, part, why do we repeatedly iterate over each type-c port. Instead, for each USB4 port, find the matching Type-C port, and execute the instructions on that ? You might save a level of indentation and perhaps be able to encapsulate some of the stuff you are doing for the NDA case into an auxiliary function.\n\n\n\u003e   - start io*\n\u003e   - if nda, enter router offline mode*\n\u003e   - enumerate retimers\n\u003e   - Since each USB4 port can have a max of 6 retimers, for all the retimers, enable sbtx for nda*, then store the nvm authentication status\n\u003e   - check if the retimer is the last one (this indicates if a retimer is present)\n\u003e   - enumerate and add the retimer device\n\u003e   - stop the IO*\n\u003e \n\u003e Only the changes with * are added in this CL. Everything else is there in the existing code.\n\u003e \n\u003e L839 is necessitated by the presence of 2 entities in play here, which are\n\u003e 1. Type-C ports\n\u003e 2. USB4 ports\n\u003e \n\u003e Type-C port specific mux requests require the right Type-C index as the USB4 port number is not  going to be useful for EC to detect which Type-C port this mux request is intended to.\n\u003e \n\u003e Yes. I will add more comments to make it simpler.",
+      "parentUuid": "16e96882_49209649",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1

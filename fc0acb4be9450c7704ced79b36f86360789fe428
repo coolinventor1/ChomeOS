@@ -476,6 +476,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4052d7df_51947dcd",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2021-01-23T03:04:34Z",
+      "side": 1,
+      "message": "Ack.\nA single USB4 port can match only to a single Type-C port. Hence we can do away with the outer for loop and save the indentation with the existing logic. Will update the patch accordingly. Thanks.",
+      "parentUuid": "e026d5bd_34e536df",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1

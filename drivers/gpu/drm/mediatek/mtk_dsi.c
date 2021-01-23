@@ -199,6 +199,7 @@ struct mtk_dsi {
 	struct phy *phy;
 	struct regmap *mmsys_sw_rst_b;
 	u32 sw_rst_b;
+	u32 da_trail_delta;
 
 	void __iomem *regs;
 
@@ -252,7 +253,7 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	timing->da_hs_prepare = (80 * data_rate_mhz + 4 * 1000) / 8000;
 	timing->da_hs_zero = (170 * data_rate_mhz + 10 * 1000) / 8000 + 1 -
 			     timing->da_hs_prepare;
-	timing->da_hs_trail = timing->da_hs_prepare + 1;
+	timing->da_hs_trail = timing->da_hs_prepare + 1 + dsi->da_trail_delta;
 
 	timing->ta_go = 4 * timing->lpx - 2;
 	timing->ta_sure = timing->lpx + 2;
@@ -1300,7 +1301,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 						 "mediatek,syscon-dsi");
 	ret = of_property_read_u32_index(dev->of_node, "mediatek,syscon-dsi", 1,
 					 &dsi->sw_rst_b);
-
 	if (IS_ERR(regmap))
 		ret = PTR_ERR(regmap);
 
@@ -1311,6 +1311,13 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	}
 
 	dsi->mmsys_sw_rst_b = regmap;
+
+	ret = of_property_read_u32_index(dev->of_node, "da_trail_delta", 1,
+					 &dsi->da_trail_delta);
+	if (ret) {
+		dev_info(dev, "Can't get da_trail_delta, keep it as 0: %d\n", ret);
+		dsi->da_trail_delta = 0;
+	}
 
 	comp_id = mtk_ddp_comp_get_id(dev->of_node, MTK_DSI);
 	if (comp_id < 0) {

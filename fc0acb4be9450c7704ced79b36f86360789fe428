@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a42ddbf_f33a5d56",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:42:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58b8a14e_b4c51c4d",
+      "range": {
+        "startLine": 819,
+        "startChar": 58,
+        "endLine": 819,
+        "endChar": 71
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2d405d1_127d3f07",
@@ -332,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af770fad_63ae8a5b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:42:13Z",
+      "side": 1,
+      "message": "Hmm.\nOk, I think I might not have completely understood what this CL does.\nSo a few question to help me understand:\n1. What does j represent? Each type C port?\n2. If each typec C port, you first stop the IO for the retimer connected to the port.\n3. Then you go through each retimer (for this type C port port? for all ports? it is not clear to me) and perform a bunch of scans and checks (authentication status, sbtx setting etc.)\n\nIf the above interpretation is correct (and I\u0027m guessing it\u0027s not), why do we need to repeatedly go through all the retimer\u0027s for a port.\n\nBasically, this code was parsing all the retimers on a port before. Why does this extra outer for loop L839 need to be added. Nested for loops suggest to me something something superfluous is being performed.",
+      "parentUuid": "aa2544d8_a9e05ce8",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
@@ -367,6 +415,30 @@
       "side": 1,
       "message": "I am not sure if I follow your comments.\nMost of this highlighted code exists prior to this CL.  Lines 908 to 911 is the new code in this highlighted section.",
       "parentUuid": "24dcef1d_ce5a1c10",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 913,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91c1fba_1136e145",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:42:13Z",
+      "side": 1,
+      "message": "I think the flags (retimer_scan_done \u0026 retimer_present) should be added as a separate CL (which exists before this one in the chain).\n\nIt doesn\u0027t need to be part of this CL.\n\nOverall. I think this CL could benefit from breaking up into smaller parts.",
+      "parentUuid": "d3ff0f00_0fc954fe",
       "range": {
         "startLine": 898,
         "startChar": 2,

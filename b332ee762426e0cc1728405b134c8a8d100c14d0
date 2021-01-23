@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40c2793_65032ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-23T02:00:18Z",
+      "side": 1,
+      "message": "As mentioned in the email, we need to reland as the original ones you landed but not the revert of my revert due to limitation of the kernel rebasing script.",
+      "revId": "b332ee762426e0cc1728405b134c8a8d100c14d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

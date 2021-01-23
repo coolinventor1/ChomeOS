@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37b77f1e_04578e42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Ack.\nI just looked up the dictionary for what \"improvise\" actually means!",
+      "parentUuid": "c086919d_f7c3b57f",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13056836_2c9e498a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-21T00:09:42Z",
       "side": 1,
       "message": "communication",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d19aa9d_4ab85876",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13056836_2c9e498a",
       "range": {
         "startLine": 14,
         "startChar": 11,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-21T00:09:42Z",
       "side": 1,
       "message": "nit: keep the tense consistent (either all past or all present).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bc51ff_afac61c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7aefa684_f2d7cb29",
       "range": {
         "startLine": 16,
         "startChar": 2,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b8a14e_b4c51c4d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "For tb.c, I will mark them as NULL.\nIn subsequent CL, this value is used in nvm_authenticate_store() in retimer.c for the call to tb_retimer_stop_io().",
+      "parentUuid": "bc499036_6ca6157e",
+      "range": {
+        "startLine": 819,
+        "startChar": 58,
+        "endLine": 819,
+        "endChar": 71
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2d405d1_127d3f07",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2021-01-21T00:09:42Z",
       "side": 1,
       "message": "I would move the addition of these struct port variables into a separate CL. The current CL is too large and difficult to follow.",
+      "range": {
+        "startLine": 827,
+        "startChar": 0,
+        "endLine": 831,
+        "endChar": 11
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e97f90_dac7a247",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2d405d1_127d3f07",
       "range": {
         "startLine": 827,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63c31404_4f536e5a",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Let me add some error check here.",
+      "parentUuid": "45bc6fae_40fe9470",
+      "range": {
+        "startLine": 848,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f487e55_937ffca1",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
@@ -152,6 +296,30 @@
       "writtenOn": "2021-01-21T00:09:42Z",
       "side": 1,
       "message": "without knowing more about what this function does: I don\u0027t see the variable \u0027j\u0027 being used passed this line. That *suggests* to me that the innermost for loop doesn\u0027t need to extend beyond here.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2544d8_a9e05ce8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "By innermost for loop, do you mean the for loop at line 839?\nFor any errors that happen, the stop_io() call at line 915 needs to know j/typec_port_index.",
+      "parentUuid": "4f487e55_937ffca1",
       "range": {
         "startLine": 861,
         "startChar": 0,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3ff0f00_0fc954fe",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "I am not sure if I follow your comments.\nMost of this highlighted code exists prior to this CL.  Lines 908 to 911 is the new code in this highlighted section.",
+      "parentUuid": "24dcef1d_ce5a1c10",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 913,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d4167ee_55cae595",
         "filename": "drivers/thunderbolt/tb.h",
         "patchSetId": 1
@@ -198,6 +390,30 @@
       "writtenOn": "2021-01-21T00:09:42Z",
       "side": 1,
       "message": "As mentioned elsewhere. I would make this a separate CL.",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bff2e91_e099f4ec",
+        "filename": "drivers/thunderbolt/tb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:20:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d4167ee_55cae595",
       "range": {
         "startLine": 214,
         "startChar": 1,

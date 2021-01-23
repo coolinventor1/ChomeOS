@@ -380,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16e96882_49209649",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T01:25:54Z",
+      "side": 1,
+      "message": "Will add comments to make this clear, as part of breaking down this CL.\n\n1. j represent Type-C port index\n2. For each Type-C port, we start retimer IO. If there are failures in enumerating the retimers, then we do stop IO.\n3. This is what CL does\n\n- For every Type-C port, for matching USB4 ports,\n  - start io*\n  - if nda, enter router offline mode*\n  - enumerate retimers\n  - Since each USB4 port can have a max of 6 retimers, for all the retimers, enable sbtx for nda*, then store the nvm authentication status\n  - check if the retimer is the last one (this indicates if a retimer is present)\n  - enumerate and add the retimer device\n  - stop the IO*\n\nOnly the changes with * are added in this CL. Everything else is there in the existing code.\n\nL839 is necessitated by the presence of 2 entities in play here, which are\n1. Type-C ports\n2. USB4 ports\n\nType-C port specific mux requests require the right Type-C index as the USB4 port number is not  going to be useful for EC to detect which Type-C port this mux request is intended to.\n\nYes. I will add more comments to make it simpler.",
+      "parentUuid": "af770fad_63ae8a5b",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
@@ -439,6 +463,30 @@
       "side": 1,
       "message": "I think the flags (retimer_scan_done \u0026 retimer_present) should be added as a separate CL (which exists before this one in the chain).\n\nIt doesn\u0027t need to be part of this CL.\n\nOverall. I think this CL could benefit from breaking up into smaller parts.",
       "parentUuid": "d3ff0f00_0fc954fe",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 913,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05936b03_10f5b53d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T01:25:54Z",
+      "side": 1,
+      "message": "Ack.\nLet me see how I can make it easier to review by breaking this down this CL.",
+      "parentUuid": "c91c1fba_1136e145",
       "range": {
         "startLine": 898,
         "startChar": 2,

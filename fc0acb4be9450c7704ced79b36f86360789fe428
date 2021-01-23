@@ -428,6 +428,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57f9557a_5179df45",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T02:11:15Z",
+      "side": 1,
+      "message": "RE: Instead, for each USB4 port, find the matching Type-C port, and execute the instructions on that\n\ntb_retimer_scan() is already being called for a particular USB4 port, based on a hot plug event  or from tb_scan_switch (for each USB4 port). We want to only scan retimers for this particular USB4 port, with which tb_retimer_scan() is called with.",
+      "parentUuid": "6fe0d1bb_988bd45e",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24dcef1d_ce5a1c10",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1

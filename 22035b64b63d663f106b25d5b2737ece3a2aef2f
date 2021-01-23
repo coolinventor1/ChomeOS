@@ -165,6 +165,30 @@
       },
       "revId": "22035b64b63d663f106b25d5b2737ece3a2aef2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13372abe_3d075e1b",
+        "filename": "drivers/thunderbolt/usb4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:27:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f4fec6b_f28102f9",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1291,
+        "endChar": 14
+      },
+      "revId": "22035b64b63d663f106b25d5b2737ece3a2aef2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

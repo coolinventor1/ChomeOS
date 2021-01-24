@@ -353,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c89740_9291e470",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1458120
+      },
+      "writtenOn": "2021-01-24T03:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcce42ca_a0554a2b",
+      "range": {
+        "startLine": 690,
+        "startChar": 1,
+        "endLine": 700,
+        "endChar": 2
+      },
+      "revId": "0ec69286621d21b73b7abb38a5a2c76da93d4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f2ce76_75fed8fb",

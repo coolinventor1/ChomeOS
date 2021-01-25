@@ -16,6 +16,23 @@
       "message": "Cc: Johannes Berg for iwl7000 adjustments\n",
       "revId": "3da335ee648ebca2bd2e484bcdc89ab0c2df506c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba346e95_66cdef23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-25T22:47:05Z",
+      "side": 1,
+      "message": "Cc: briannorris@ for iwl7000 changes\n",
+      "revId": "3da335ee648ebca2bd2e484bcdc89ab0c2df506c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

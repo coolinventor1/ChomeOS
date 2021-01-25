@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3476a9f_ab9404e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-01-25T05:26:43Z",
+      "side": 1,
+      "message": "https://b.corp.google.com/issues/176958531#comment21 khsieh acked this fix.\nPlease post this upstream. Thanks!",
+      "revId": "9caad7110570851190d8ea827877b6cc218aa870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c804a0_89695f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-01-25T02:35:53Z",
+      "side": 1,
+      "message": "Adding Evan to confirm the branch \"-chromeos-5.4\"? I don\u0027t know how to check what\u0027s the differences between \"factory-dedede-13683.B-xxx\". Thanks. ",
+      "revId": "6801e2cd7333535943e3fce898e0a212d95472a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

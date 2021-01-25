@@ -16,6 +16,23 @@
       "message": "Update:\n  CL:2635680 using PS4\n\nPick:\n  CL:2636830 (UPSTREAM: PM: domains: Rename power state enums for genpd)\n  CL:2636831 (BACKPORT: PM: domains: Allow to abort power off when no -\u003epower_off() callback)\n  CL:2636832 (UPSTREAM: PM: domains: Add support for PM domain on/off notifiers for genpd)\n  CL:2638994 (TEST-ONLY: clkchk: fix build fail in clkchk for MT8192) \n\nFixup:\n  Fixup CL:2638841 into CL:2448719",
       "revId": "aec4ee55729e6d90f35ee74bd480bb245ceba44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdc8340_12145e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 311
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T02:28:57Z",
+      "side": 1,
+      "message": "Yidi: A good number of drm-related patches landed FROMGIT on chromeos-5.4, so it\u0027d be good to rebase the stack (I\u0027ll refresh my spreadsheet after that).",
+      "revId": "aec4ee55729e6d90f35ee74bd480bb245ceba44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

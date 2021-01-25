@@ -573,16 +573,16 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 	.enable = mtk_dpi_bridge_enable,
 };
 
-static void mtk_dpi_start(struct device *dev)
+static void mtk_dpi_start(struct mtk_ddp_comp *comp)
 {
-	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
 	mtk_dpi_power_on(dpi);
 }
 
-static void mtk_dpi_stop(struct device *dev)
+static void mtk_dpi_stop(struct mtk_ddp_comp *comp)
 {
-	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
 	mtk_dpi_power_off(dpi);
 }

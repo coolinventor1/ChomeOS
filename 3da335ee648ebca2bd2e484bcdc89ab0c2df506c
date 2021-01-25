@@ -33,6 +33,24 @@
       "message": "Cc: briannorris@ for iwl7000 changes\n",
       "revId": "3da335ee648ebca2bd2e484bcdc89ab0c2df506c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf2df2e_2a1643c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-01-25T23:40:19Z",
+      "side": 1,
+      "message": "My bet is that Intel will write something more complex than this (to account for [4.14.0..4.14.216] and similar), but no need to block on that. If it compiles, ship it.\n\nFiled https://b.corp.google.com/issues/178423337",
+      "parentUuid": "ba346e95_66cdef23",
+      "revId": "3da335ee648ebca2bd2e484bcdc89ab0c2df506c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

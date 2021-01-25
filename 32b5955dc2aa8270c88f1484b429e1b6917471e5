@@ -16,6 +16,23 @@
       "message": "I verified that suspend_stress_test  worked fine. The display resumed fine each time. The state of the display engine context was saved and restored when it entered low power mode and came back to normal.",
       "revId": "32b5955dc2aa8270c88f1484b429e1b6917471e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb73546b_8048127b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362700
+      },
+      "writtenOn": "2021-01-25T22:51:43Z",
+      "side": 1,
+      "message": "I verified that suspend_stress_test  worked fine. The display resumed fine each time. The state of the display engine context was saved and restored when it entered low power mode and came back to normal.",
+      "revId": "32b5955dc2aa8270c88f1484b429e1b6917471e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

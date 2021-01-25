@@ -22,6 +22,30 @@
       },
       "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87406d8_bc9a4071",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T19:42:33Z",
+      "side": 1,
+      "message": "Sure.\n\nI wanted to avoid repeated calls to tb_retimer_acpi_dsm_get_port_info(), hence this way.\nAlso, this code will not be around in the final upstream solution, where all of these details will get into the coreboot. So it may be okay to have this code as is, for this CHROIMUM patch.\n\nLet me know if you still think we should make the above change.",
+      "parentUuid": "c489fc34_73d1488e",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 874,
+        "endChar": 26
+      },
+      "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

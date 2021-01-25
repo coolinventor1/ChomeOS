@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c85418_ac1d3371",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-25T19:20:14Z",
+      "side": 1,
+      "message": "nit: This might benefit from a line explaining what is the use of the mux mode.",
+      "range": {
+        "startLine": 840,
+        "startChar": 14,
+        "endLine": 840,
+        "endChar": 33
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b09f5d6_29cc7a10",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-25T19:20:14Z",
+      "side": 1,
+      "message": "just checking: a match is guaranteed to be found, right?",
+      "range": {
+        "startLine": 864,
+        "startChar": 2,
+        "endLine": 865,
+        "endChar": 8
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba916040_0286253d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-25T19:20:14Z",
+      "side": 1,
+      "message": "Thanks, the CL looks more tractable now.\n\nNow, for the next step :) Is it possible to further break this into 2 CLs ?\n\nOne which *just* does retimer_stop_io and retimer_start_io() and retimer_stop_io()  (along with the related functions), and 1 which does the set_inbound_sbtx() ?\n\nWe can try to stick to \"1 patch does 1 thing\", but LMK if these changes need to go together as 1 patch.",
+      "range": {
+        "startLine": 884,
+        "startChar": 2,
+        "endLine": 884,
+        "endChar": 46
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

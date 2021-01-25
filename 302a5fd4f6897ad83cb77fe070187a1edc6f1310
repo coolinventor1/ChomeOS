@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c489fc34_73d1488e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-25T19:34:10Z",
+      "side": 1,
+      "message": "I think it would be better to :\n- Make a separate utility function out of L891-L897 (for example. tb_retimer_get_port_index())\n- Have tb_retimer_scan() call the above function.\n- Have other callers call tb_retimer_get_port_index() too if they need that port_index value.\n\nIt seems better to have a dedicated function for this rather than relying on one of the side-outcomes of calling tb_retimer_scan(). If only 1 of the tb_retimer_scan() call-sites is supplying a non-NULL pointer value, it is a strong suggestion that that argument shouldn\u0027t be an argument.",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 874,
+        "endChar": 26
+      },
+      "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

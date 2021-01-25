@@ -16,6 +16,24 @@
       "message": "zachr@ seems that gerrit dropped your +2. Could you review it again?",
       "revId": "37f2a6e522a6e8d71a03df63f83f68bfbe1acb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beccde63_f07badae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2021-01-25T23:00:06Z",
+      "side": 1,
+      "message": "Thanks, sorry for late response. Was OOO.",
+      "parentUuid": "94a9b7b5_2953683b",
+      "revId": "37f2a6e522a6e8d71a03df63f83f68bfbe1acb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

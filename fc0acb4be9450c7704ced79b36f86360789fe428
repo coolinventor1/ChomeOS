@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7da75fd7_8664ed4a",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T20:08:55Z",
+      "side": 1,
+      "message": "In fact other than the return value of the usb4_port_router_offline(), there are no ways to ensure offline mode is entered. Indirectly, we find out by the failure of the subsequent usb4_port_enumerate_retimers() call. So it can be left as is.",
+      "parentUuid": "63c31404_4f536e5a",
+      "range": {
+        "startLine": 848,
+        "startChar": 2,
+        "endLine": 851,
+        "endChar": 3
+      },
+      "revId": "fc0acb4be9450c7704ced79b36f86360789fe428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f487e55_937ffca1",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1

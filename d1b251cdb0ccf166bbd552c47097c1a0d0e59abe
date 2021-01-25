@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14dbb313_24bad6dd",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T20:08:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97c85418_ac1d3371",
+      "range": {
+        "startLine": 840,
+        "startChar": 14,
+        "endLine": 840,
+        "endChar": 33
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b09f5d6_29cc7a10",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43d35ac0_d6d4639d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T20:08:55Z",
+      "side": 1,
+      "message": "Yes. Firmware supplies non-zero values as part of the tb_retimer_acpi_dsm_get_port_info() call.",
+      "parentUuid": "3b09f5d6_29cc7a10",
+      "range": {
+        "startLine": 864,
+        "startChar": 2,
+        "endLine": 865,
+        "endChar": 8
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba916040_0286253d",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-25T19:20:14Z",
       "side": 1,
       "message": "Thanks, the CL looks more tractable now.\n\nNow, for the next step :) Is it possible to further break this into 2 CLs ?\n\nOne which *just* does retimer_stop_io and retimer_start_io() and retimer_stop_io()  (along with the related functions), and 1 which does the set_inbound_sbtx() ?\n\nWe can try to stick to \"1 patch does 1 thing\", but LMK if these changes need to go together as 1 patch.",
+      "range": {
+        "startLine": 884,
+        "startChar": 2,
+        "endLine": 884,
+        "endChar": 46
+      },
+      "revId": "d1b251cdb0ccf166bbd552c47097c1a0d0e59abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbf10c0_13954f6b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T20:08:55Z",
+      "side": 1,
+      "message": "Entering / exiting router offline mode, enabling / diabling sbtx is part of start / stop IO. So it makes sense to keep the changes together, along with the other changes that are part of this CL.\nBesides, this might also change in the final upstream solution.",
+      "parentUuid": "ba916040_0286253d",
       "range": {
         "startLine": 884,
         "startChar": 2,

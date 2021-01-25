@@ -94,6 +94,30 @@
       },
       "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a105a434_f501bb51",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-25T20:25:34Z",
+      "side": 1,
+      "message": "Hmm. So we might need to discuss this a bit more. My understanding was that the USB4 retimer FW update design document would be similar/close to the final upstream solution. That was before the reviews commenced.\n\nIf Intel is planning on having the design-doc version for submission now, and the upstream variant is going to differ from it significantly (with all the differing _DSM implementations), that may be an issue; we don\u0027t want release/shipping images to be different in implementation from what eventually lands upstream (this has ramifications for validation, stability, automatic updates etc.)\n\nDo you have an ETA on the upstream solution? Again, it doesn\u0027t matter if it\u0027s CHROMIUM, as long as the coreboot ABI is what upstream will eventually use.",
+      "parentUuid": "739c5a09_30ba83bf",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 874,
+        "endChar": 26
+      },
+      "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

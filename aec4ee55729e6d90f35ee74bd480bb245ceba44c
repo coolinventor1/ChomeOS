@@ -33,6 +33,24 @@
       "message": "Yidi: A good number of drm-related patches landed FROMGIT on chromeos-5.4, so it\u0027d be good to rebase the stack (I\u0027ll refresh my spreadsheet after that).",
       "revId": "aec4ee55729e6d90f35ee74bd480bb245ceba44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e38292_15cd8c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 311
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-25T04:08:59Z",
+      "side": 1,
+      "message": "Can be droppped:\nCL:2621431 FROMLIST: drm/mediatek: add fifo_size into rdma private data\nCL:2621447 FROMLIST: drm/mediatek: fix aal size config\nCL:2621436 UPSTREAM: drm/mediatek: Add DDP support for MT8167\n\nOthers still needs yongqiang to rebase to mediatek-drm-next",
+      "parentUuid": "ffdc8340_12145e6a",
+      "revId": "aec4ee55729e6d90f35ee74bd480bb245ceba44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e920c4_bcba4b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-25T16:04:14Z",
+      "side": 1,
+      "message": "Odd build error:\n\narmv7a-cros-linux-gnueabihf-gcc.real.elf: fatal error: failed to get exit status: Unknown error 512\n\nTrying again.\n",
+      "revId": "59e1c0c77b8ee52a82a41182a13efa2fbcbf4ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -39,6 +39,30 @@
       },
       "revId": "d93664914cb7025f8f56eaaba085cb4d6b065fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5e4fad_294c258d",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-01-25T03:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "732dc470_fdd94742",
+      "range": {
+        "startLine": 897,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 37
+      },
+      "revId": "d93664914cb7025f8f56eaaba085cb4d6b065fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

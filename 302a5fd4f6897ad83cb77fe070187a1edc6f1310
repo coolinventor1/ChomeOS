@@ -70,6 +70,30 @@
       },
       "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739c5a09_30ba83bf",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-25T20:13:11Z",
+      "side": 1,
+      "message": "This is what we aligned as part of the USB4 retimer Fw update design document, where kernel will be making all of these requests.\nUpstream solution is currently taking shape, as we are trying working on this present solution.",
+      "parentUuid": "805bdf23_bb419eed",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 874,
+        "endChar": 26
+      },
+      "revId": "302a5fd4f6897ad83cb77fe070187a1edc6f1310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

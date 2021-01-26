@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38243e76_6a785edc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:21:14Z",
+      "side": 1,
+      "message": "Stateless don\u0027t use vdec_fb, but stateful will use this param. Can not removed it directly.",
+      "parentUuid": "b00083bd_ff16ae24",
+      "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beee1327_da9ad403",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-26T00:08:29Z",
       "side": 1,
       "message": "this should come after fb is computed below",
+      "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0331d6be_0fcd1757",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:21:14Z",
+      "side": 1,
+      "message": "For this is the upstream code, whether change it in this patch is reasonable?",
+      "parentUuid": "beee1327_da9ad403",
       "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

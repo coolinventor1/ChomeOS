@@ -486,7 +486,8 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 			}
 			ctx->state = MTK_STATE_INIT;
 		}
-	}
+	} else
+		ctx->capture_fourcc = fmt->fourcc;
 
 	/*
 	 * If using the stateless API, S_FMT should have the effect of setting

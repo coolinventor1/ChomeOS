@@ -16,6 +16,24 @@
       "message": "drop |int comp_idx| as a parameter.  it is already in |ctx|, and it isn\u0027t being used consistently.  below there are references to comp_idx and ctx-\u003ehw_id.  and this differs from the enable function.",
       "revId": "04a35c06efbabfd95ad271c23f066289d6692335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a5f61e_58bd66a0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T17:23:20Z",
+      "side": 1,
+      "message": "I think the follow on patch uses the |int comp_idx|, so it is needed.  Then I think that |ctx-\u003ehw_id| should be replaced by |comp_idx|",
+      "parentUuid": "df91edd1_a03088b9",
+      "revId": "04a35c06efbabfd95ad271c23f066289d6692335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

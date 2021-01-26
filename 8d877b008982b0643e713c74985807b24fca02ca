@@ -70,6 +70,30 @@
       },
       "revId": "8d877b008982b0643e713c74985807b24fca02ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbeb5dd_c2461cf1",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-01-26T18:33:35Z",
+      "side": 1,
+      "message": "I see that sco_param has pkt_type which is a bit field with the supported packet types and the values you want to skip are all `EDR_ESCO_MASK \u0026 ~ESCO_2EV3`\n\nCould you simply add a while loop before the size check to skip unsupported flags?\n\ni.e.\n  inline void skip_unsupported_2m(struct hci_conn *conn, struct sco_param *params, int size) {\n    if (!lmp_esco_2m_capable(conn-\u003elink) \u0026\u0026 conn-\u003eattempt \u003c\u003d size) {\n      for(struct sco_param *p \u003d \u0026params[conn-\u003eattempt - 1];\n          conn-\u003eattempt \u003c\u003d size \u0026\u0026 ((p-\u003epkt_type \u0026 ESCO_2EV3) \u003d\u003d 0);\n          conn-\u003eattempt++, p++) {\n           bt_dev_dbg(conn-\u003ehdev, \"Skipped attempt %d; ESCO 2M not supported\", conn-\u003eattempt);\n      }\n    }\n  }\n\nAlternatively, if the ESCO_2EV3 isn\u0027t actually informative, you can add a new field in sco_param that sets whether it is 2M capable and use that instead to skip an entry.",
+      "parentUuid": "54a59b74_8cf33f15",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "8d877b008982b0643e713c74985807b24fca02ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

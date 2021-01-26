@@ -94,6 +94,30 @@
       },
       "revId": "8d877b008982b0643e713c74985807b24fca02ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a69fd5_c41c470e",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1348612
+      },
+      "writtenOn": "2021-01-26T20:23:22Z",
+      "side": 1,
+      "message": "I made similar change based on you guys\u0027 input, please take another look.",
+      "parentUuid": "0dbeb5dd_c2461cf1",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "8d877b008982b0643e713c74985807b24fca02ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

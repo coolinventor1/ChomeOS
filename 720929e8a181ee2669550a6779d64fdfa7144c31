@@ -69,6 +69,24 @@
       "parentUuid": "dc23f62b_fc6ae554",
       "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3766eb88_152a3fbe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T17:12:48Z",
+      "side": 1,
+      "message": "sorry, let me try and rephrase: |mtk_vcodec_wait_for_done_ctx| and |mtk_vcodec_wait_for_done_ctx| are almost identical.  Why create a new function and copy everything over?  can we make do with a single function with an extra parameter?",
+      "parentUuid": "c7fdba52_8c0865da",
+      "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

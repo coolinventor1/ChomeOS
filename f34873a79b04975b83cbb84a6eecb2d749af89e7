@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2a2be3c_f667138d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "It is just a param name. I can\u0027t explain it very detail.",
+      "parentUuid": "4fff04a0_23b90088",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14d3eeab_eef73af0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-25T23:05:26Z",
       "side": 1,
       "message": "comment on where these numbers come from.  why is so much more space required for anything over 1080p?",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4564a9a3_32ddca84",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "It is a buffer used for hardware according to resolution.",
+      "parentUuid": "14d3eeab_eef73af0",
       "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0919968f_6c36be7e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "If allocate fail, will call stream off, then call https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614324/8/drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c#197 to free all buffer.",
+      "parentUuid": "d6946f95_29c3ca4b",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15fd8c2e_1792b8de",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
         "patchSetId": 8
@@ -65,6 +119,24 @@
       "writtenOn": "2021-01-25T23:05:26Z",
       "side": 1,
       "message": "updata -\u003e update?",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c78f7e_53e37e99",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fd8c2e_1792b8de",
       "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2795f271_4d546ca7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56eaf4e7_f3d2b427",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc04d038_024a7f50",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-01-25T23:05:26Z",
       "side": 1,
       "message": "are you sure that printing |rptr_addr| is appropriate?  It isn\u0027t referenced in this function.",
+      "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c62b11_dd20e109",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:17:55Z",
+      "side": 1,
+      "message": "Yes, used for debug.",
+      "parentUuid": "cc04d038_024a7f50",
       "revId": "f34873a79b04975b83cbb84a6eecb2d749af89e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

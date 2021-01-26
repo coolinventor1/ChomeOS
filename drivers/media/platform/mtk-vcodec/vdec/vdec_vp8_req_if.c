@@ -122,11 +122,17 @@ static void vp8_get_crop_info(struct vdec_vp8_inst *inst, struct v4l2_rect *cr)
 static void vp8_get_pic_info(struct vdec_vp8_inst *inst, struct vdec_pic_info *pic)
 {
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
+	unsigned int data[3];
+
+	data[0] = ctx->picinfo.pic_w;
+	data[1] = ctx->picinfo.pic_h;
+	data[2] = ctx->capture_fourcc;
+	vpu_dec_get_param(&inst->vpu, data, 3, GET_PARAM_PIC_INFO);
 
 	ctx->picinfo.buf_w = (ctx->picinfo.pic_w + 63) & ~63;
 	ctx->picinfo.buf_h = (ctx->picinfo.pic_h + 63) & ~63;
-	ctx->picinfo.fb_sz[0] = ctx->picinfo.buf_w * ctx->picinfo.buf_h;
-	ctx->picinfo.fb_sz[1] = ctx->picinfo.fb_sz[0] >> 1;
+	ctx->picinfo.fb_sz[0] = inst->vpu.fb_sz[0];
+	ctx->picinfo.fb_sz[1] = inst->vpu.fb_sz[1];
 
 	pic = &ctx->picinfo;
 	mtk_vcodec_debug(inst, "pic(%d, %d), buf(%d, %d)",
@@ -281,6 +287,7 @@ static int vdec_vp8_slice_init(struct mtk_vcodec_ctx *ctx)
 	inst->vpu.core_id = SCP_IPI_VDEC_CORE;
 	inst->vpu.ctx = ctx;
 	inst->vpu.codec_type = ctx->current_codec;
+	inst->vpu.capture_type = ctx->capture_fourcc;
 
 	err = vpu_dec_init(&inst->vpu);
 	if (err) {

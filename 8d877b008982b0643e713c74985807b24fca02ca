@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33132a9b_181c91e9",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-26T14:17:34Z",
+      "side": 1,
+      "message": "This seems a bit fragile as it assumes knowledge about the location within the table where the 2m packet types are located.\n\nAlternatively, we could more generically look at the pkt_type against the link capabilities to compute what the effective parameters should be.",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 62
+      },
+      "revId": "8d877b008982b0643e713c74985807b24fca02ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

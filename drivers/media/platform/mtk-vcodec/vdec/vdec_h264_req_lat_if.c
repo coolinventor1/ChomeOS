@@ -250,11 +250,18 @@ static void get_pic_info(struct vdec_h264_slice_inst *inst,
 			 struct vdec_pic_info *pic)
 {
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
+	unsigned int data[3];
 
-	ctx->picinfo.buf_w = (ctx->picinfo.pic_w + 15) & 0xFFFFFFF0;
-	ctx->picinfo.buf_h = (ctx->picinfo.pic_h + 31) & 0xFFFFFFE0;
-	ctx->picinfo.fb_sz[0] = ctx->picinfo.buf_w * ctx->picinfo.buf_h;
-	ctx->picinfo.fb_sz[1] = ctx->picinfo.fb_sz[0] >> 1;
+	data[0] = ctx->picinfo.pic_w;
+	data[1] = ctx->picinfo.pic_h;
+	data[2] = ctx->capture_fourcc;
+	mtk_vcodec_err(inst, "[h264] ctx->capture_fourcc=0x%x", ctx->capture_fourcc);
+	vpu_dec_get_param(&inst->vpu, data, 3, GET_PARAM_PIC_INFO);
+
+	ctx->picinfo.buf_w = (ctx->picinfo.pic_w + 63) & ~63;
+	ctx->picinfo.buf_h = (ctx->picinfo.pic_h + 63) & ~63;
+	ctx->picinfo.fb_sz[0] = inst->vpu.fb_sz[0];
+	ctx->picinfo.fb_sz[1] = inst->vpu.fb_sz[1];
 	inst->cap_num_planes =
 		ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
 
@@ -308,6 +315,7 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 	inst->vpu.core_id = SCP_IPI_VDEC_CORE;
 	inst->vpu.ctx = ctx;
 	inst->vpu.codec_type = ctx->current_codec;
+	inst->vpu.capture_type = ctx->capture_fourcc;
 
 	err = vpu_dec_init(&inst->vpu);
 	if (err) {

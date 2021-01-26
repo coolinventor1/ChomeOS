@@ -16,6 +16,24 @@
       "message": "this enable/disable list looks to be almost duplicated.  could it be put into a couple of functions so that enable/disable are always matched?\n\nstatic void mtk_vdec_???(ctx) {\n\tmtk_vdec_lock(ctx);\n\tmtk_vcodec_dec_pw_on(ctx-\u003edev, ctx-\u003ehw_id);\n\tmtk_vcodec_dec_clock_on(ctx-\u003edev, ctx-\u003ehw_id);\n}",
       "revId": "e296ec5c730371c0318c673879973fe36d250ee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c80b131_a95c0332",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:19:33Z",
+      "side": 1,
+      "message": "Add new interface to enable and disable hardware.",
+      "parentUuid": "2f7a9a13_22a13989",
+      "revId": "e296ec5c730371c0318c673879973fe36d250ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

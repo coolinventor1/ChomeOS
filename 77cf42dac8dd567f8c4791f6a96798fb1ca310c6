@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a61b0a_b0ee8d8c",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-26T04:53:14Z",
+      "side": 1,
+      "message": "There are regressions in enumerating onboard retimers, with TBT3/USB4 devices connected. I find that the acting of suspending and resuming the PD, breaks down the sbtx communication. So, enabling sbtx additionally for TBT3/USB4 mode, brings back the sbtx communication, leading to enumeration of retimers.\nWill expand the mode check to include TBT3/USB4.",
+      "range": {
+        "startLine": 894,
+        "startChar": 6,
+        "endLine": 894,
+        "endChar": 29
+      },
+      "revId": "77cf42dac8dd567f8c4791f6a96798fb1ca310c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -164,15 +164,17 @@
 	nor_pins_default: nordefault {
 		pins0 {
 			pinmux = <PINMUX_GPIO142__FUNC_SPINOR_IO0>,
-					 <PINMUX_GPIO141__FUNC_SPINOR_CK>,
-					 <PINMUX_GPIO143__FUNC_SPINOR_IO1>;
+				 <PINMUX_GPIO141__FUNC_SPINOR_CK>,
+				 <PINMUX_GPIO143__FUNC_SPINOR_IO1>;
+			drive-strength = <MTK_DRIVE_6mA>;
 			bias-pull-down;
 		};
 
 		pins1 {
 			pinmux = <PINMUX_GPIO140__FUNC_SPINOR_CS>,
-				     <PINMUX_GPIO130__FUNC_SPINOR_IO2>,
-				     <PINMUX_GPIO131__FUNC_SPINOR_IO3>;
+				 <PINMUX_GPIO130__FUNC_SPINOR_IO2>,
+				 <PINMUX_GPIO131__FUNC_SPINOR_IO3>;
+			drive-strength = <MTK_DRIVE_6mA>;
 			bias-pull-up;
 		};
 	};
@@ -286,7 +288,7 @@
 	flash@0 {
 		compatible = "jedec,spi-nor";
 		reg = <0>;
-		spi-max-frequency = <50000000>;
+		spi-max-frequency = <52000000>;
 	};
 };
 

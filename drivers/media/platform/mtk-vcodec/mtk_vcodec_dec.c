@@ -495,6 +495,7 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 	if (dec_pdata->uses_stateless_api) {
 		ctx->picinfo.pic_w = pix_mp->width;
 		ctx->picinfo.pic_h = pix_mp->height;
+		ctx->capture_fourcc = fmt->fourcc;
 
 		ret = vdec_if_get_param(ctx, GET_PARAM_PIC_INFO, &ctx->picinfo);
 		if (ret) {

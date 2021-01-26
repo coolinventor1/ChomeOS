@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a47c3c_b5f82e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-01-26T22:01:43Z",
+      "side": 1,
+      "message": "Please review all CPs linked to this CL.",
+      "revId": "54c4e6bd0466c06d9e58b08e5f7c6332b977422a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

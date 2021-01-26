@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dd8b9b5_f4d460de",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T17:40:03Z",
+      "side": 1,
+      "message": "then change to |struct vdec_fb  *unused| so that it is understood that parameter is not valid here.",
+      "parentUuid": "38243e76_6a785edc",
+      "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beee1327_da9ad403",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
         "patchSetId": 8
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "For this is the upstream code, whether change it in this patch is reasonable?",
       "parentUuid": "beee1327_da9ad403",
+      "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6472b1ab_816731dc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T17:40:03Z",
+      "side": 1,
+      "message": "Yes, fb will not be valid, so it should either be removed from the debug statement, or the debug statement moved so that there will be a valid value.",
+      "parentUuid": "0331d6be_0fcd1757",
       "revId": "54f5cfd50ff15a43586b1ad50e7085677be62eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

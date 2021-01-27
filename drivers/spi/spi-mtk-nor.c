@@ -771,7 +771,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	if (IS_ERR(ctlr_clk))
 		return PTR_ERR(ctlr_clk);
 
-	axi_clk = devm_clk_get_optional(&pdev->dev, "axi");
+	axi_clk = devm_clk_get(&pdev->dev, "axi");
 	if (IS_ERR(axi_clk))
 		return PTR_ERR(axi_clk);
 

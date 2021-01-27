@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f261b0_2a63ef24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-27T01:36:34Z",
+      "side": 1,
+      "message": "squash change from: CL:2649055 (WIP: arm64: dts: mt8192: rename memory dts)",
+      "revId": "39b1d752dc94d22ec57a2647d20b9197fc452e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

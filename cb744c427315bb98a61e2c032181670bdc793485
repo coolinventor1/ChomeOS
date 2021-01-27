@@ -33,6 +33,24 @@
       "message": "CQ is failing on this line due to missing ; is this a bug in the patch?",
       "revId": "cb744c427315bb98a61e2c032181670bdc793485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a79e93_10591ead",
+        "filename": "sound/soc/sof/intel/hda-compress.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-01-27T01:39:51Z",
+      "side": 1,
+      "message": "Thank you Curtis, instead of asking for what is the error. I should have this comment :). I just saw this one. Sorry!\n\nThank you for fixing.",
+      "parentUuid": "798452f9_d231da07",
+      "revId": "cb744c427315bb98a61e2c032181670bdc793485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

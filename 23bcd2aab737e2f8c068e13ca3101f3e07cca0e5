@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41497b8_4f4a1c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-27T09:55:59Z",
+      "side": 1,
+      "message": "This BT change has literally no chance of causing an issue with arc.PhysicalKeyboard on a board that... doesn\u0027t even use the RTL wifi AFAICT?\n\nChumping.",
+      "revId": "23bcd2aab737e2f8c068e13ca3101f3e07cca0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

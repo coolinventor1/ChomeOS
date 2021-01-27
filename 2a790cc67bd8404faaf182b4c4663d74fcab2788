@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d434a746_93be0a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-27T01:37:24Z",
+      "side": 1,
+      "message": "squash patch from CL:2647007 (WIP: apusys/mediatek: modify kmap/iovamap)",
+      "revId": "2a790cc67bd8404faaf182b4c4663d74fcab2788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

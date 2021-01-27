@@ -87,6 +87,24 @@
       "parentUuid": "c7fdba52_8c0865da",
       "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7307dffc_c29f943a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-27T06:53:42Z",
+      "side": 1,
+      "message": "Lat and core have different irq number, If use one function, need to add one new parameter to separate lat with core, and 8173/8183 all need to be changed.\n\nThe function will be wrote like this, is it ok?\n\nint mtk_vcodec_wait_for_done_ctx(struct mtk_vcodec_ctx  *ctx, int command,\n\t\t\t\tunsigned int timeout_ms, bool is_core)\n{\n\twait_queue_head_t *waitqueue;\n\tlong timeout_jiff, ret;\n\tint status \u003d 0, cond, type;\n\n\ttimeout_jiff \u003d msecs_to_jiffies(timeout_ms);\n\n\tif (is_core) {\n\t\twaitqueue \u003d (wait_queue_head_t *)\u0026ctx-\u003equeue;\n\t\tret \u003d wait_event_interruptible_timeout(*waitqueue,\n\t\t\t\t\tctx-\u003eint_cond,\n\t\t\t\t\ttimeout_jiff);\n\t\tcond \u003d ctx-\u003eint_core_cond;\n\t\ttype \u003d ctx-\u003eint_core_type;\n\n\t\tctx-\u003eint_core_cond \u003d 0;\n\t\tctx-\u003eint_core_type \u003d 0;\n\t} else {\n\t\twaitqueue \u003d (wait_queue_head_t *)\u0026ctx-\u003ecore_queue;\n\t\tret \u003d wait_event_interruptible_timeout(*waitqueue,\n\t\t\t\t\tctx-\u003eint_core_cond,\n\t\t\t\t\ttimeout_jiff);\n\t\tcond \u003d ctx-\u003eint_cond;\n\t\ttype \u003d ctx-\u003eint_type;\n\n\t\tctx-\u003eint_cond \u003d 0;\n\t\tctx-\u003eint_type \u003d 0;\n\t}\n\n\tif (ret \u003c\u003d 0)\n\t\tstatus \u003d -1;\n\tif (!ret)\n\t{\n\t\tmtk_v4l2_err(\"[%d] cmd\u003d%d, ctx-\u003etype\u003d%d, wait_event_interruptible_timeout time\u003d%ums out %d %d!\",\n\t\t\t\tctx-\u003eid, ctx-\u003etype, command, timeout_ms, cond, type);\n\t} else if (-ERESTARTSYS \u003d\u003d ret) {\n\t\tmtk_v4l2_err(\"[%d] cmd\u003d%d, ctx-\u003etype\u003d%d, wait_event_interruptible_timeout interrupted by a signal %d %d\",\n\t\t\t\tctx-\u003eid, ctx-\u003etype, command, cond, type);\n\t}\n\n\treturn status;\n}\nEXPORT_SYMBOL(mtk_vcodec_wait_for_done_ctx);",
+      "parentUuid": "3766eb88_152a3fbe",
+      "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

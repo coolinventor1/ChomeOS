@@ -16,6 +16,132 @@
       "message": "v+1 as build locally is fixed",
       "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c11a660_d0364624",
+        "filename": "sound/soc/sof/intel/hda-compress.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "nit: I would add \n\nu32 flags \u003d 0;\n\nand pass flags as a variable. This is more readable and adds foundation for future changes",
+      "range": {
+        "startLine": 28,
+        "startChar": 55,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7e0cb8_0ccce652",
+        "filename": "sound/soc/sof/intel/hda-loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3d66d1_6ba25353",
+        "filename": "sound/soc/sof/intel/hda-pcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "direction",
+      "range": {
+        "startLine": 224,
+        "startChar": 18,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d6980_2d7fb5d6",
+        "filename": "sound/soc/sof/intel/hda-stream.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "why is this check needed? in line 186 you already make sure stream isn\u0027t NULL",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 12
+      },
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d894daa_2738f8ec",
+        "filename": "sound/soc/sof/intel/hda-stream.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "is this logic okay? shouldn\u0027t this be reversed? or at least the name",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 25
+      },
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc8b112_eaf267be",
+        "filename": "sound/soc/sof/intel/hda-trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-27T03:06:19Z",
+      "side": 1,
+      "message": "ditto flags",
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

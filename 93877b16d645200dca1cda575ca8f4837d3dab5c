@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4972efb9_ea1f0a26",
+        "filename": "sound/soc/sof/intel/hda-stream.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-01-27T17:32:46Z",
+      "side": 1,
+      "message": "Thank you Alex, I have reviewed again internally on this and it seems ok.\n\nFor other comments also, I will share. Thank you!  \n\nBut Mark Brown just merged in ALSA tree.",
+      "parentUuid": "6d894daa_2738f8ec",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 25
+      },
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adc8b112_eaf267be",
         "filename": "sound/soc/sof/intel/hda-trace.c",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5600496_be05a599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-27T01:38:01Z",
+      "side": 1,
+      "message": "squash patch to CL:2591862 (WIP: apusys/mediatek: Porting midware/memory)",
+      "revId": "2b441945aeabb03dbf65933947a7d073cfea5a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

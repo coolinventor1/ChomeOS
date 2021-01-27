@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840b4876_c0b0a3c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-01-27T06:17:42Z",
+      "side": 1,
+      "message": "This is not only for keeping mtk_dsi.c unchanged.\n\nAccording to the header file, MIPI_DSI_MODE_EOT_PACKET is really a disable bit.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/include/drm/drm_mipi_dsi.h#131",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "cef3abf36a509d65a0e65dddedc4673900286b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "b10b18a06803c57274c5b3b56cc203f1750d037a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29be16b7_c81f4418",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-27T23:49:26Z",
+      "side": 1,
+      "message": "Ok. I\u0027ll drop this patch for now. I can create a new bug to handle the port revisions.",
+      "parentUuid": "0c594b80_4d3eb755",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 58
+      },
+      "revId": "b10b18a06803c57274c5b3b56cc203f1750d037a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

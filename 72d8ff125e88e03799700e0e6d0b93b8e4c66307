@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ec60d0_4909f7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-27T02:15:06Z",
+      "side": 1,
+      "message": "Fix memory issue:\nupdate CL:2631678 (WIP: arm64: dts: mt8192: add apu memory allocate nodes)\nupdate CL:2591862 (WIP: apusys/mediatek: Porting midware/memory)",
+      "revId": "72d8ff125e88e03799700e0e6d0b93b8e4c66307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

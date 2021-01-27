@@ -715,16 +715,11 @@ static int at24_probe(struct i2c_client *client)
 	 */
 	if (!low_power) {
 		err = at24_read(at24, 0, &test_byte, 1);
+		pm_runtime_idle(dev);
 		if (err) {
 			pm_runtime_disable(dev);
 			return -ENODEV;
 		}
-	}
-
-	pm_runtime_idle(dev);
-	if (err) {
-		pm_runtime_disable(dev);
-		return -ENODEV;
 	}
 
 	dev_info(dev, "%u byte %s EEPROM, %s, %u bytes/write\n",

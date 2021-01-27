@@ -105,6 +105,24 @@
       "parentUuid": "3766eb88_152a3fbe",
       "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98492d86_a73d1cd8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-27T17:57:33Z",
+      "side": 1,
+      "message": "It is too much to fit into one function, two functions is best.  I thought there was more shared coded than there is.",
+      "parentUuid": "7307dffc_c29f943a",
+      "revId": "720929e8a181ee2669550a6779d64fdfa7144c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

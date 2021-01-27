@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195f7aa0_c8af8555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-27T01:35:37Z",
+      "side": 1,
+      "message": "Squash to CL:2631678 (WIP: arm64: dts: mt8192: add apu memory allocate nodes)",
+      "revId": "62157e5183a3a00bbad6c79170c6b8d8e90b5e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6664a1b4_e304dcfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-01-27T17:34:23Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nQuick question:\nThese two patches just got merged in ALSA/Broonie\u0027s tree..\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/log/\n\nDo you want me to update TAGS here or let it be because already reviews happened? Please suggest.",
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c11a660_d0364624",

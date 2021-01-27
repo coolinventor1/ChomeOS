@@ -338,6 +338,9 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 		if (ret < 0)
 			goto unregister_ports;
 
+		cap->revision = USB_TYPEC_REV_2_0;	/* USB-C spec release 2.0 */
+		cap->pd_revision = 0x0300;	/* USB PD spec release 3.0 */
+
 		cros_port->port = typec_register_port(dev, cap);
 		if (IS_ERR(cros_port->port)) {
 			dev_err(dev, "Failed to register port %d\n", port_num);

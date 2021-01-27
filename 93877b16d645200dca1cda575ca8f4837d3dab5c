@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f984921_da7ed57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-01-27T19:12:37Z",
+      "side": 1,
+      "message": "Hi Sathya, no we don\u0027t want that as it will reset the CQ runs and everything will need to be retested. We can revert and reland after we get this into stabilize branch",
+      "parentUuid": "6664a1b4_e304dcfa",
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c11a660_d0364624",

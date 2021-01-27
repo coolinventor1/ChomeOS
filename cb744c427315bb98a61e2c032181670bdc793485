@@ -16,6 +16,23 @@
       "message": "Ran suspend stress test on 10 systems and all systems passed 2500 cycles each. ",
       "revId": "cb744c427315bb98a61e2c032181670bdc793485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798452f9_d231da07",
+        "filename": "sound/soc/sof/intel/hda-compress.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-01-27T00:20:39Z",
+      "side": 1,
+      "message": "CQ is failing on this line due to missing ; is this a bug in the patch?",
+      "revId": "cb744c427315bb98a61e2c032181670bdc793485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

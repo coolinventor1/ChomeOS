@@ -51,6 +51,23 @@
       "parentUuid": "46af03dc_d0dc562a",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4529c486_5a69456c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-01-28T13:02:06Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help \n1) fixup https://crrev.com/c/2638997 into https://crrev.com/c/2635466\nand\n2) fixup https://crrev.com/c/2655815 into https://crrev.com/c/2219615?\nThanks!",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

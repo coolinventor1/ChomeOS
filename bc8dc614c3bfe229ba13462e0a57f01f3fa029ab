@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d065d46_9014d8fa",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-28T21:43:41Z",
+      "side": 1,
+      "message": "It is possible that result can be zero as well. In those cases, just proceed with the regular retimer eumeration flow (line 878), while doing the same for error cases.",
+      "range": {
+        "startLine": 851,
+        "startChar": 1,
+        "endLine": 853,
+        "endChar": 13
+      },
+      "revId": "bc8dc614c3bfe229ba13462e0a57f01f3fa029ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d0a5d2_1c38e1b2",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-28T21:43:41Z",
+      "side": 1,
+      "message": "Here the return value can be stored and checked for before calling tb_retimer_stop_io() at the end.",
+      "range": {
+        "startLine": 864,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 20
+      },
+      "revId": "bc8dc614c3bfe229ba13462e0a57f01f3fa029ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58335a85_65c393ba",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-28T21:43:41Z",
+      "side": 1,
+      "message": "Here a goto can be used that makes use of the error handling commented in line 864.",
+      "range": {
+        "startLine": 880,
+        "startChar": 2,
+        "endLine": 880,
+        "endChar": 46
+      },
+      "revId": "bc8dc614c3bfe229ba13462e0a57f01f3fa029ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a2d169_1a269c66",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-28T21:43:41Z",
+      "side": 1,
+      "message": "Check for a successful call to tb_retimer_start_io() before calling this.\nWill address this and all other error handling comments in a separate CL.",
+      "range": {
+        "startLine": 928,
+        "startChar": 1,
+        "endLine": 928,
+        "endChar": 45
+      },
+      "revId": "bc8dc614c3bfe229ba13462e0a57f01f3fa029ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

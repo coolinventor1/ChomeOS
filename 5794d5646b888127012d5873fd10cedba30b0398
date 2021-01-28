@@ -16,6 +16,24 @@
       "message": "Why is _removing_ this flag enabling EOTP?",
       "revId": "5794d5646b888127012d5873fd10cedba30b0398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02444831_9bf82da2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-01-28T07:40:17Z",
+      "side": 0,
+      "message": "Hi Nicolas, this flag means disable EOTP as drm_mipi_dsi.h defined as:\n/* disable EoT packets in HS mode */\n#define MIPI_DSI_MODE_EOT_PACKET\tBIT(9)\nSo, needs remove it to enable EOTP.",
+      "parentUuid": "f44f0801_41710ec5",
+      "revId": "5794d5646b888127012d5873fd10cedba30b0398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

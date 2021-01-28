@@ -16,6 +16,24 @@
       "message": "Hi Nicolas,\n\nb:126008328 looks are blocked. \n\nCould I seperate that \"clean-up smi\" patches into many patches(smi part; iommu part; jpeg part; display part; vcodec part....at last, remove the two interface)?",
       "revId": "411c250a138a8a8725e8a61b5805754b56bb9edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30953873_60452506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-28T08:36:39Z",
+      "side": 1,
+      "message": "Yeah sorry, need to ping Eizan, or maybe you could help pick up those MDP patches...",
+      "parentUuid": "9201bd8a_687081e2",
+      "revId": "411c250a138a8a8725e8a61b5805754b56bb9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

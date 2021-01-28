@@ -243,3 +243,4 @@ void cscfg_csdev_disable_config(struct cscfg_config_csdev *cfg)
 		cfg->enabled = false;
 	}
 }
+

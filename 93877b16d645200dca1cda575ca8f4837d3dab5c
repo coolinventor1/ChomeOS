@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce46bc35_68682a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-01-28T16:50:09Z",
+      "side": 1,
+      "message": "@Intel, has this been tested on JSL? This is continously failing on an keyboard input test on JSL across multiple bots. Does the keyboard use this link as well?",
+      "revId": "93877b16d645200dca1cda575ca8f4837d3dab5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c11a660_d0364624",

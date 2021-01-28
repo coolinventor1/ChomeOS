@@ -83,6 +83,42 @@
 #define IORING_MAX_ENTRIES	32768
 #define IORING_MAX_FIXED_FILES	1024
 
+
+#define DBG(fmt, args...)                                       \
+        pr_err("keiichiw %s:%-5d: " fmt, __func__, __LINE__, ## args)
+
+char * opcode2name(int opcode)  {
+	switch (opcode) {
+	case IORING_OP_NOP:
+		return "IORING_OP_NOP";
+	case IORING_OP_READV:
+		return "IORING_OP_READV";
+	case IORING_OP_WRITEV:
+		return "IORING_OP_WRITEV";
+	case IORING_OP_READ_FIXED:
+		return "IORING_OP_READ_FIXED";
+	case IORING_OP_WRITE_FIXED:
+		return "IORING_OP_WRITE_FIXED";
+	case IORING_OP_FSYNC:
+		return "IORING_OP_FSYNC";
+	case IORING_OP_POLL_ADD:
+		return "IORING_OP_POLL_ADD";
+	case IORING_OP_POLL_REMOVE:
+		return "IORING_OP_POLL_REMOVE";
+	case IORING_OP_SYNC_FILE_RANGE:
+		return "IORING_OP_SYNC_FILE_RANGE";
+	case IORING_OP_SENDMSG:
+		return "IORING_OP_SENDMSG";
+	case IORING_OP_RECVMSG:
+		return "IORING_OP_RECVMSG";
+	case IORING_OP_TIMEOUT:
+		return "IORING_OP_TIMEOUT";
+	default:
+		return "invalid opcode";
+	}
+}
+
+
 struct io_uring {
 	u32 head ____cacheline_aligned_in_smp;
 	u32 tail ____cacheline_aligned_in_smp;
@@ -1404,16 +1440,22 @@ static int io_read(struct io_kiocb *req, const struct sqe_submit *s,
 	ssize_t read_size, ret;
 
 	ret = io_prep_rw(req, s, force_nonblock);
-	if (ret)
+	if (ret) {
+		DBG("failed io_prep_rw");
 		return ret;
+	}
 	file = kiocb->ki_filp;
 
-	if (unlikely(!(file->f_mode & FMODE_READ)))
+	if (unlikely(!(file->f_mode & FMODE_READ))) {
+		DBG("FMODE_READ is not set");
 		return -EBADF;
+	}
 
 	ret = io_import_iovec(req->ctx, READ, req, &iovec, &iter);
-	if (ret < 0)
+	if (ret < 0) {
+		DBG("failed io_import_iovec");
 		return ret;
+	}
 
 	read_size = ret;
 	if (req->flags & REQ_F_LINK)
@@ -2084,6 +2126,7 @@ static int __io_submit_sqe(struct io_ring_ctx *ctx, struct io_kiocb *req,
 	if (unlikely(s->index >= ctx->sq_entries))
 		return -EINVAL;
 
+	DBG("opcode=%s", opcode2name(req->submit.opcode));
 	switch (req->submit.opcode) {
 	case IORING_OP_NOP:
 		ret = io_nop(req, req->user_data);
@@ -2130,8 +2173,10 @@ static int __io_submit_sqe(struct io_ring_ctx *ctx, struct io_kiocb *req,
 		break;
 	}
 
-	if (ret)
+	if (ret) {
+		DBG("failed to process operation %s: %d", opcode2name(req->submit.opcode), ret);
 		return ret;
+	}
 
 	if (ctx->flags & IORING_SETUP_IOPOLL) {
 		if (req->result == -EAGAIN)

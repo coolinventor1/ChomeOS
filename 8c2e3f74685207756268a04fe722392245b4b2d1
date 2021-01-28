@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52099dd6_6548798c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:18:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b6c2386_5fbf6849",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 50
+      },
+      "revId": "8c2e3f74685207756268a04fe722392245b4b2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb95b3ae_036bd0d6",
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "mtk_v4l2_debug already print function.",
       "parentUuid": "58ac1e0d_a0b0e274",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 30
+      },
+      "revId": "8c2e3f74685207756268a04fe722392245b4b2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d63ea19_44c511a2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:18:19Z",
+      "side": 1,
+      "message": "No, I mean: you don\u0027t need to use literal function name here.\n\nYou can consider to remove them if mtk_v4l2_debug() already do that.",
+      "parentUuid": "df7ec2b5_1b7525fa",
       "range": {
         "startLine": 141,
         "startChar": 4,

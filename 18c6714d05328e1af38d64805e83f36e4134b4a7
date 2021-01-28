@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30ade5e_e31b7deb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "946a416c_b9dc96cd",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8059ccb7_6c18e282",
@@ -247,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce509d6_16c206a0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a869a1bd_88d1298b",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c5e4a5_11c8d307",
@@ -284,6 +332,30 @@
       "side": 1,
       "message": "If allocate memory fail, will call queue_deinit when stop decode, will release all allocated memory.",
       "parentUuid": "07c5e4a5_11c8d307",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 17
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59a95af_79e8135e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b123a64_beaff224",
       "range": {
         "startLine": 64,
         "startChar": 11,
@@ -388,6 +460,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d99ad1_88f56c29",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbdf7269_db12f957",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e61786_1f3c6125",
@@ -425,6 +521,30 @@
       "side": 1,
       "message": "When need to allocated memory, this flag will be used to check whether need to allocate memory again in each codec driver.",
       "parentUuid": "27e61786_1f3c6125",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6308d7ec_c86dd083",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f661252_d3c39a25",
       "range": {
         "startLine": 78,
         "startChar": 12,
@@ -681,6 +801,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbbebeb_d8a5530b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1702e67e_4719598f",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 9
+      },
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e58996e7_4b2b8d71",
@@ -765,6 +909,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b98dc065_22cd45b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "I mean, is mtk_vcodec_msg_lat_buf_wait_until_full() a better name for the function?",
+      "parentUuid": "284e4374_29afe27f",
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b12a12f_3360a89d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
         "patchSetId": 5
@@ -794,6 +956,24 @@
       "side": 1,
       "message": "Add condition to check lat buf is full.",
       "parentUuid": "5b12a12f_3360a89d",
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf3292b_1d7416b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db523aee_6e8edbaa",
       "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -876,6 +1056,24 @@
       "side": 1,
       "message": "Ok thanks",
       "parentUuid": "f55ddd09_837f8e0a",
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e7f70f_985eab39",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:33:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b563917e_9674eca4",
       "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

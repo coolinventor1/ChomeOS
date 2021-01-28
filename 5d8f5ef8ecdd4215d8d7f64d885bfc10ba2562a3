@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91741f4d_ad331a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2021-01-28T03:20:24Z",
+      "side": 1,
+      "message": "Please help to review this change.  It should be part of the patch, \"FROMGIT/BACKPORT: drm/i915/jsl: Split EHL/JSL platform info and PCI ids\".  Thank you.",
+      "revId": "5d8f5ef8ecdd4215d8d7f64d885bfc10ba2562a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

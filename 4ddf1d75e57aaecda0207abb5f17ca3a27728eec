@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6262cd3d_8f7376ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T05:29:39Z",
+      "side": 1,
+      "message": "You need at least remove Change-Id from squashed commits (to avoid changing them).",
+      "revId": "4ddf1d75e57aaecda0207abb5f17ca3a27728eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

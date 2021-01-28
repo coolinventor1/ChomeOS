@@ -62,11 +62,15 @@ static int cros_pchg_ec_command(const struct charger_data *charger,
 				const void *outdata,
 				unsigned int outsize,
 				void *indata,
-				unsigned int insize)
+				unsigned int insize,
+				u32 *result)
 {
 	struct cros_ec_dev *ec_dev = charger->ec_dev;
 	struct cros_ec_command *msg;
 	int ret;
+
+	if (result)
+		*result = EC_RES_SUCCESS;
 
 	msg = kzalloc(sizeof(*msg) + max(outsize, insize), GFP_KERNEL);
 	if (!msg)
@@ -81,6 +85,8 @@ static int cros_pchg_ec_command(const struct charger_data *charger,
 		memcpy(msg->data, outdata, outsize);
 
 	ret = cros_ec_cmd_xfer_status(charger->ec_device, msg);
+	if (result)
+		*result = msg->result;
 	if (ret >= 0 && insize)
 		memcpy(indata, msg->data, insize);
 
@@ -94,7 +100,7 @@ static int cros_pchg_port_count(const struct charger_data *charger)
 	int ret;
 
 	ret = cros_pchg_ec_command(charger, 0, EC_CMD_PCHG_COUNT,
-				   NULL, 0, &rsp, sizeof(rsp));
+				   NULL, 0, &rsp, sizeof(rsp), NULL);
 	if (ret < 0) {
 		dev_warn(charger->dev,
 			 "Unable to get number or ports (err:%d)\n", ret);
@@ -112,11 +118,23 @@ static int cros_pchg_get_status(struct port_data *port)
 	struct device *dev = charger->dev;
 	int old_status = port->psy_status;
 	int old_percentage = port->battery_percentage;
+	static bool cmd_ver_supported = true;
+	const int cmd_version = 1;
+	u32 result;
 	int ret;
 
 	req.port = port->port_number;
-	ret = cros_pchg_ec_command(charger, 0, EC_CMD_PCHG,
-				   &req, sizeof(req), &rsp, sizeof(rsp));
+	ret = cros_pchg_ec_command(charger, cmd_version, EC_CMD_PCHG,
+				   &req, sizeof(req), &rsp, sizeof(rsp),
+				   &result);
+	if (result == EC_RES_INVALID_VERSION) {
+		if (cmd_ver_supported) {
+			dev_err(dev, "EC_CMD_PCHG_V%d not supported\n",
+			cmd_version);
+			cmd_ver_supported = false;
+		}
+		return ret;
+	}
 	if (ret < 0) {
 		dev_err(dev, "Unable to get port.%d status (err:%d)\n",
 			port->port_number, ret);
@@ -223,7 +241,7 @@ static u32 cros_get_device_event(const struct charger_data *charger)
 
 	req.param = EC_DEVICE_EVENT_PARAM_GET_CURRENT_EVENTS;
 	ret = cros_pchg_ec_command(charger, 0, EC_CMD_DEVICE_EVENT,
-				   &req, sizeof(req), &rsp, sizeof(rsp));
+				   &req, sizeof(req), &rsp, sizeof(rsp), NULL);
 	if (ret < 0) {
 		dev_warn(dev, "Unable to get device events (err:%d)\n", ret);
 		return 0;

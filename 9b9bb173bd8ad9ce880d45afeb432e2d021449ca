@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793267b2_5951b3d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-28T05:38:55Z",
+      "side": 1,
+      "message": "(Flora: just FYI I could make this a clean UPSTREAM by applying CL:2654793 as well)",
+      "revId": "9b9bb173bd8ad9ce880d45afeb432e2d021449ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

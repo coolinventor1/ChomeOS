@@ -139,6 +139,9 @@ static int cros_pchg_get_status(struct port_data *port)
 		port->psy_status = POWER_SUPPLY_STATUS_CHARGING;
 		port->battery_percentage = rsp.battery_percentage;
 		break;
+	case PCHG_STATE_FULL:
+		port->psy_status = POWER_SUPPLY_STATUS_FULL;
+		break;
 	}
 
 	if (port->psy_status != old_status

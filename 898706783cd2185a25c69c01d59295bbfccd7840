@@ -22,6 +22,30 @@
       },
       "revId": "898706783cd2185a25c69c01d59295bbfccd7840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd624570_9f9389b8",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-01-28T23:32:46Z",
+      "side": 1,
+      "message": "No, the old way does not work: acpi_data_prop_read through device_property_read_u32_array returns -EOVERFLOW if the number of entry in the array is greater than the property count.\ndevice_property_read_u32_array will return the number of element if the given array is NULL, for both of and acpi. On the of side, the function called is of_property_count_elems_of_size().",
+      "parentUuid": "dbf28f16_de5cb291",
+      "range": {
+        "startLine": 1239,
+        "startChar": 0,
+        "endLine": 1244,
+        "endChar": 12
+      },
+      "revId": "898706783cd2185a25c69c01d59295bbfccd7840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

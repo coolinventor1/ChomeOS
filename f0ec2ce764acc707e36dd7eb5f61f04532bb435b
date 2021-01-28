@@ -33,6 +33,24 @@
       "message": "Yidi: Pushing 4 upstream patches here: CL:2636832, so please rebase on top at next opportunity.",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c7d235_0983b0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-28T08:40:43Z",
+      "side": 1,
+      "message": "Also landing the IOMMU patches: CL:2340456\n\nI think this will conflict with Claire\u0027s restricted DMA patches though, let us know if you need help. See b/153618578#comment63 too.",
+      "parentUuid": "46af03dc_d0dc562a",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

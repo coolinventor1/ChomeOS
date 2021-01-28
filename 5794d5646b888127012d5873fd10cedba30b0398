@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44f0801_41710ec5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-28T07:34:38Z",
+      "side": 0,
+      "message": "Why is _removing_ this flag enabling EOTP?",
+      "revId": "5794d5646b888127012d5873fd10cedba30b0398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ static void mdw_dev_show(struct mdw_dev *ud)
 	mdw_drv_debug("---------------------------\n");
 	mdw_drv_debug(" mdw device information\n");
 	mdw_drv_debug("---------------------------\n");
-	mdw_drv_debug(" magic = %u\n", ud->magic);
+	mdw_drv_debug(" magic = 0x%llx\n", ud->magic);
 	mdw_drv_debug(" cmd version = %u\n", ud->version);
 	mdw_drv_debug(" dev bmp = 0x%llx\n", ud->dev_bmp);
 	for (i = 0; i < sizeof(ud->dev_num)/
@@ -185,7 +185,7 @@ static int mdw_dev_send_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 {
 	int ret = 0;
 
-	mdw_flw_debug("run cmd(0x%llx)\n", c->kid);
+	mdw_drv_debug("run cmd(0x%llx/0x%llx)\n", c->u_hdr->uid, c->kid);
 
 	c->s_msg.msg.id = MDW_IPI_APU_CMD;
 	c->s_msg.msg.c.iova = c->buf.kmem.iova;
@@ -435,7 +435,9 @@ static int mdw_dev_handshake(struct mdw_dev *md)
 		md->magic, md->version, md->dev_bmp);
 
 	do {
-		type = find_next_bit((unsigned long *)&md->dev_bmp, 64, type);
+		type = find_next_bit((unsigned long *)&md->dev_bmp, APUSYS_DEVICE_MAX, type);
+		if (type >= APUSYS_DEVICE_MAX)
+			break;
 
 		memset(&msg, 0, sizeof(msg));
 		msg.id = MDW_IPI_HANDSHAKE;
@@ -457,7 +459,7 @@ static int mdw_dev_handshake(struct mdw_dev *md)
 		md_mgr.dev_num[msg.h.dev.type] += md->dev_num[msg.h.dev.type];
 		mutex_unlock(&md_mgr.mtx);
 		type++;
-	} while (type <= 64);
+	} while (type < APUSYS_DEVICE_MAX);
 
 	atomic_set(&md->is_init,  1);
 out:

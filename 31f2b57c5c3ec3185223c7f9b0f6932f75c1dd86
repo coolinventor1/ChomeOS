@@ -34,6 +34,24 @@
       "parentUuid": "b7695c91_bd9a1aec",
       "revId": "31f2b57c5c3ec3185223c7f9b0f6932f75c1dd86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b01719_5e1b812d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T03:04:24Z",
+      "side": 1,
+      "message": "Yes we must stack another patch on top to restore it, if the vcodec folks need that property.\n\nI think we can land this series first, have Yidi rebase the ToT on top, then include back all the extra patches we\u0027ll need on top.",
+      "parentUuid": "cfc53365_fc542b00",
+      "revId": "31f2b57c5c3ec3185223c7f9b0f6932f75c1dd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

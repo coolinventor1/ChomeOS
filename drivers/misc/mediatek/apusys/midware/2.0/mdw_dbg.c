@@ -21,7 +21,7 @@
 #ifdef CONFIG_MTK_AEE_FEATURE
 #include "aee.h"
 #endif
-#define APUSYS_DBG_DIR "midware"
+#define APUSYS_DBG_DIR "apusys_midware"
 
 struct dentry *mdw_dbg_root;
 struct dentry *mdw_dbg_user;
@@ -51,7 +51,6 @@ enum {
 	APUSYS_DBG_TEST_AEE,
 	APUSYS_DBG_CMD_TIMEOUT_AEE,
 	APUSYS_DBG_TEST_LOCKMDWDEV,
-	APUSYS_DBG_TEST_UPLOG,
 	APUSYS_DBG_TEST_MAX,
 };
 

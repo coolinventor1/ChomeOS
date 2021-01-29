@@ -16,6 +16,24 @@
       "message": "We currently do not have support for this in 5.4 (Claire has a big backport patch that includes it but it\u0027s unclear if we want this forward).\n\nYong Wu: Now, I think this only really matters if we have dma-ranges in the device tree, which is not the case for now on 8192, so can I just drop this patch for now?",
       "revId": "1dc5d1c54cafc11f6614237d8a828799003ed58b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7949d72a_4d9fe668",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T00:37:54Z",
+      "side": 1,
+      "message": "It\u0027s hard to drop it... Maybe one approach would be to return 0 unconditionally.",
+      "parentUuid": "56efaf4c_4f1ae424",
+      "revId": "1dc5d1c54cafc11f6614237d8a828799003ed58b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

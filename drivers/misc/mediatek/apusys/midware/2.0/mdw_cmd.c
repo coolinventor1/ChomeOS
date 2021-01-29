@@ -41,7 +41,7 @@ struct mdw_apu_cmd *mdw_cmd_create(int fd, uint32_t size, uint32_t ofs)
 
 	init_completion(&c->s_msg.cmplt);
 	INIT_LIST_HEAD(&c->d_item);
-	c->kid = (uint64_t)c;
+	c->kid = (uint64_t)&c->s_msg;
 	c->size = size;
 	c->ofs = ofs;
 	c->buf.kmem.fd = fd;

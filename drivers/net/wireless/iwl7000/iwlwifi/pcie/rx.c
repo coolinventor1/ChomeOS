@@ -2196,12 +2196,15 @@ irqreturn_t iwl_pcie_irq_msix_handler(int irq, void *dev_id)
 	u32 inta_fh, inta_hw;
 	bool polling = false;
 
+<<<<<<< HEAD   (41d79f CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 	if (trans_pcie->shared_vec_mask & IWL_SHARED_IRQ_NON_RX)
 		inta_fh_msk |= MSIX_FH_INT_CAUSES_Q0;
 
 	if (trans_pcie->shared_vec_mask & IWL_SHARED_IRQ_FIRST_RSS)
 		inta_fh_msk |= MSIX_FH_INT_CAUSES_Q1;
 
+=======
+>>>>>>> BRANCH (e6fe23 Merge "CHROMIUM: Merge 'v4.4.253' into chromeos-4.4" into ch)
 	lock_map_acquire(&trans->sync_cmd_lockdep_map);
 
 	spin_lock_bh(&trans_pcie->irq_lock);

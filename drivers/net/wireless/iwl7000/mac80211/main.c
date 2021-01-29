@@ -283,6 +283,7 @@ static void ieee80211_restart_work(struct work_struct *work)
 			 * Then we can have a race...
 			 */
 			cancel_work_sync(&sdata->u.mgd.csa_connection_drop_work);
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 			if (sdata->vif.csa_active) {
 				sdata_lock(sdata);
 				ieee80211_sta_connection_lost(sdata,
@@ -290,6 +291,12 @@ static void ieee80211_restart_work(struct work_struct *work)
 							      WLAN_REASON_UNSPECIFIED, false);
 				sdata_unlock(sdata);
 			}
+=======
+			if (sdata->vif.csa_active)
+				ieee80211_sta_connection_lost(sdata,
+							      sdata->u.mgd.associated->bssid,
+							      WLAN_REASON_UNSPECIFIED, false);
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 		}
 		flush_delayed_work(&sdata->dec_tailroom_needed_wk);
 	}

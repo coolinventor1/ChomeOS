@@ -2451,11 +2451,14 @@ static inline bool nl80211_is_s1ghz_width(enum nl80211_chan_width w1,
 	return false;
 }
 #else /* CFG80211_VERSION < 5.9.0 */
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 static inline bool nl80211_is_s1ghz(enum nl80211_band band)
 {
 	return band == NL80211_BAND_S1GHZ;
 }
 
+=======
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 static inline bool nl80211_is_s1ghz_width(enum nl80211_chan_width w1,
 					  enum nl80211_chan_width w2)
 {

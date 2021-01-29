@@ -227,9 +227,18 @@ static void iwl_pcie_txq_unmap(struct iwl_trans *trans, int txq_id)
 		iwl_txq_free_tfd(trans, txq);
 		txq->read_ptr = iwl_txq_inc_wrap(trans, txq->read_ptr);
 
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 		if (txq->read_ptr == txq->write_ptr &&
 		    txq_id == trans->txqs.cmd.q_id)
 			iwl_pcie_clear_cmd_in_flight(trans);
+=======
+		if (txq->read_ptr == txq->write_ptr) {
+			spin_lock(&trans_pcie->reg_lock);
+			if (txq_id == trans->txqs.cmd.q_id)
+				iwl_pcie_clear_cmd_in_flight(trans);
+			spin_unlock(&trans_pcie->reg_lock);
+		}
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 	}
 
 	while (!skb_queue_empty(&txq->overflow_q)) {
@@ -698,8 +707,19 @@ static void iwl_pcie_cmdq_reclaim(struct iwl_trans *trans, int txq_id, int idx)
 		}
 	}
 
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 	if (txq->read_ptr == txq->write_ptr)
+=======
+	if (txq->read_ptr == txq->write_ptr) {
+		/* BHs are also disabled due to txq->lock */
+		spin_lock(&trans_pcie->reg_lock);
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 		iwl_pcie_clear_cmd_in_flight(trans);
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
+=======
+		spin_unlock(&trans_pcie->reg_lock);
+	}
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 
 	iwl_txq_progress(txq);
 }
@@ -1148,16 +1168,29 @@ int iwl_pcie_enqueue_hcmd(struct iwl_trans *trans,
 	if (txq->read_ptr == txq->write_ptr && txq->wd_timeout)
 		mod_timer(&txq->stuck_timer, jiffies + txq->wd_timeout);
 
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
+=======
+	spin_lock(&trans_pcie->reg_lock);
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 	ret = iwl_pcie_set_cmd_in_flight(trans, cmd);
 	if (ret < 0) {
 		idx = ret;
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
 		goto out;
+=======
+		goto unlock_reg;
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
 	}
 
 	/* Increment and update queue's write index */
 	txq->write_ptr = iwl_txq_inc_wrap(trans, txq->write_ptr);
 	iwl_pcie_txq_inc_wr_ptr(trans, txq);
 
+<<<<<<< HEAD   (64fa61 CHROMIUM: iwl7000: support 6GHz starting from kernel 5.11)
+=======
+ unlock_reg:
+	spin_unlock(&trans_pcie->reg_lock);
+>>>>>>> BRANCH (b7a7ab FIXUP: FROMLIST: power: supply: PCHG: Peripheral device char)
  out:
 	spin_unlock_bh(&txq->lock);
  free_dup_buf:

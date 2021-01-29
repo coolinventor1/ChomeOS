@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd50549_3f96ad18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T02:46:00Z",
+      "side": 1,
+      "message": "Have no idea what it is.  Should be always fine to pick upstream patch.",
+      "revId": "7ecb9400c0081e879a36bed8ebd6f0156d239ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

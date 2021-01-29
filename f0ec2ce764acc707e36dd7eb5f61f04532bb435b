@@ -157,6 +157,24 @@
       "parentUuid": "4529c486_5a69456c",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d528d4c_62065b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T06:45:40Z",
+      "side": 1,
+      "message": "Oh there was a rename after that. You can apply the change in CL:2655815 to mt8192-asurada.dts in  CL:2219615.",
+      "parentUuid": "8188b59b_3e3321de",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

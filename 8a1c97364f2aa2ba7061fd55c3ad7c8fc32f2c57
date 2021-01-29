@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cc9258_805cb7dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:18:36Z",
+      "side": 1,
+      "message": "Need DT bindings document for adding new compatible string.",
+      "revId": "8a1c97364f2aa2ba7061fd55c3ad7c8fc32f2c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

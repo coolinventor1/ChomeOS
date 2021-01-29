@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294b6a40_ed0767ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180364
+      },
+      "writtenOn": "2021-01-29T11:23:31Z",
+      "side": 1,
+      "message": "ODM validated this patch PASS to fix GPU hang on JSL Boten. https://partnerissuetracker.corp.google.com/u/0/issues/178021060",
+      "revId": "c4349732b0a48ab835098332924ae5d72c95b35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

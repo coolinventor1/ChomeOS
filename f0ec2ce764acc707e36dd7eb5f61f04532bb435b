@@ -103,6 +103,24 @@
       "message": "Yidi, sorry, the IOMMU stuff is a ",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ecb265_657ad367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T03:10:32Z",
+      "side": 1,
+      "message": "Okay, easier for you. Please rebase on top of https://crrev.com/c/2340456/9 and drop the IOMMU squash completely.",
+      "parentUuid": "3b0032df_bdff0e7e",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

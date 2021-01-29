@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51e9aff4_a6393789",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T08:00:56Z",
+      "side": 1,
+      "message": "Ideally, header inclusion shouldn\u0027t have dependency.  Sounds like it needs another fix (to me).",
+      "parentUuid": "66e4c181_5a6c47d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c60b878_18566e52",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 22
@@ -383,6 +407,24 @@
       "side": 1,
       "message": "currently, all codec provide this callback implementation\nI\u0027d better keep this function because client may use this callback\u0027s result",
       "parentUuid": "6f14a657_e8692638",
+      "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cc9e34_3ffa1c98",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T08:00:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b0b6b71_0666e5b6",
       "revId": "e13631769c1d5e533f2261c24357f64312c4349e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

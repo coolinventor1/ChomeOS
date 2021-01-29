@@ -16,6 +16,24 @@
       "message": "Please review~ Thanks!",
       "revId": "650c07965c7c664a100107bab53ff69a2b531d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305ee8be_5bc5cc60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-29T05:04:54Z",
+      "side": 1,
+      "message": "It\u0027s CP\u0027d from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2644777",
+      "parentUuid": "5da3af66_7b48be6e",
+      "revId": "650c07965c7c664a100107bab53ff69a2b531d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

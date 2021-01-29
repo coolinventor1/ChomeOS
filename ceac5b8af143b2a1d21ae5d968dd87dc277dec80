@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844e2757_ba76e307",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:36:15Z",
+      "side": 1,
+      "message": "Why need to change to `ret \u003c 0`?",
+      "revId": "ceac5b8af143b2a1d21ae5d968dd87dc277dec80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d25ce6d_09e533fd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:36:15Z",
+      "side": 1,
+      "message": "ret is always \u003c\u003d 0 since vdec_if_decode() returns \u003c\u003d 0.",
+      "revId": "ceac5b8af143b2a1d21ae5d968dd87dc277dec80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -68,6 +68,41 @@
       "message": "Hi Yidi, could you help \n1) fixup https://crrev.com/c/2638997 into https://crrev.com/c/2635466\nand\n2) fixup https://crrev.com/c/2655815 into https://crrev.com/c/2219615?\nThanks!",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0032df_bdff0e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T02:26:58Z",
+      "side": 1,
+      "message": "Yidi: Sorry, this is a bit of a mess, the IOMMU patches will not compile properly so we\u0027ll need to figure out how to resolve the conflicts with Claire\u0027s DMA patches.\n\nFor now, rebasing on https://crrev.com/c/2624200 should be fine (need to drop the FROMGIT patches from the IOMMU ToT squash)",
+      "parentUuid": "42c7d235_0983b0b7",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21757116_b4a95290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-29T02:26:58Z",
+      "side": 1,
+      "message": "Yidi, sorry, the IOMMU stuff is a ",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Yong: Stubbed for now, I\u0027ll push this series soon.",
       "revId": "31f2b57c5c3ec3185223c7f9b0f6932f75c1dd86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc53365_fc542b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-01-29T03:00:02Z",
+      "side": 1,
+      "message": "Thanks..\n\nIf merge this, Do we need a anther patch to restore it back? or ask the vcodec remove the dma-ranges in DTSI?(If they remove that property, their code here may be different with the upstream version.)",
+      "parentUuid": "b7695c91_bd9a1aec",
+      "revId": "31f2b57c5c3ec3185223c7f9b0f6932f75c1dd86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

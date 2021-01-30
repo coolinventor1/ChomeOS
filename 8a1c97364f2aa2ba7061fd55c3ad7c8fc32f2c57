@@ -16,6 +16,24 @@
       "message": "Need DT bindings document for adding new compatible string.",
       "revId": "8a1c97364f2aa2ba7061fd55c3ad7c8fc32f2c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241fb781_e9b401fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:40Z",
+      "side": 1,
+      "message": "Add in forword patch.",
+      "parentUuid": "b9cc9258_805cb7dc",
+      "revId": "8a1c97364f2aa2ba7061fd55c3ad7c8fc32f2c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

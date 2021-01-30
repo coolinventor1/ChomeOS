@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acb069d4_b2ce94dd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:57Z",
+      "side": 1,
+      "message": "ret value won\u0027t much bigger than 0 is mt8183:\nret \u003d 0 is decode ok\nret \u003c 0 is decode fail\n\nBut in mt8192:\nret \u003c 0 is decode fail\nret \u003d 0 is decode ok\nret \u003e 0 mean need to decode current buffer again.",
+      "parentUuid": "844e2757_ba76e307",
+      "revId": "ceac5b8af143b2a1d21ae5d968dd87dc277dec80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d25ce6d_09e533fd",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-29T05:36:15Z",
       "side": 1,
       "message": "ret is always \u003c\u003d 0 since vdec_if_decode() returns \u003c\u003d 0.",
+      "revId": "ceac5b8af143b2a1d21ae5d968dd87dc277dec80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67374e8e_4edf2366",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:57Z",
+      "side": 1,
+      "message": "reg \u003c\u003d 0 mean decode ok or decode fail, \u003e 0 mean need to decode again using current buffer",
+      "parentUuid": "5d25ce6d_09e533fd",
       "revId": "ceac5b8af143b2a1d21ae5d968dd87dc277dec80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

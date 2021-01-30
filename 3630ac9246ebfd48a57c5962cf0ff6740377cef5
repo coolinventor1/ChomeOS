@@ -766,6 +766,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6c1e8cd_1ef0b2b5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Fix it",
+      "parentUuid": "ea61d2cb_70065ff9",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea26d982_95a37550",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
         "patchSetId": 5
@@ -801,6 +825,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ea26d982_95a37550",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "3630ac9246ebfd48a57c5962cf0ff6740377cef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9227114c_a3618ae5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Fix it.",
+      "parentUuid": "5b39434e_35841e68",
       "range": {
         "startLine": 112,
         "startChar": 33,

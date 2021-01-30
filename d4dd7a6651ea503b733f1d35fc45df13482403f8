@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e39240_d86a9455",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f4d350_874528a3",
+      "revId": "d4dd7a6651ea503b733f1d35fc45df13482403f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56c87a09_26dfb1cd",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-29T04:47:07Z",
       "side": 1,
       "message": "Insert a blank line at line 104.",
+      "revId": "d4dd7a6651ea503b733f1d35fc45df13482403f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca551ff9_24f60888",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c87a09_26dfb1cd",
       "revId": "d4dd7a6651ea503b733f1d35fc45df13482403f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a700a340_3aaad496",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ab9098_17723b49",
+      "revId": "d4dd7a6651ea503b733f1d35fc45df13482403f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d9af32_fd330f0f",
@@ -65,6 +119,30 @@
       "writtenOn": "2021-01-29T04:47:07Z",
       "side": 1,
       "message": "As leave in another comment, this block looks strange.\n\nif (!hw_dev) {\n  ...\n  return ERR_PTR();\n}\n\ndev-\u003ehw_dev[hw_dev-\u003ecomp_idx] \u003d hw_dev;",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "d4dd7a6651ea503b733f1d35fc45df13482403f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994aa1b7_f6eaa4e6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:01Z",
+      "side": 1,
+      "message": "Yes you are right.",
+      "parentUuid": "19d9af32_fd330f0f",
       "range": {
         "startLine": 111,
         "startChar": 0,

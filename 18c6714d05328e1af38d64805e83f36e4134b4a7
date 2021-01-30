@@ -927,6 +927,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ca4dd50_f204e7e7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:21:11Z",
+      "side": 1,
+      "message": "Fix with mtk_vcodec_msg_wait_lat_buf_full().",
+      "parentUuid": "b98dc065_22cd45b6",
+      "revId": "18c6714d05328e1af38d64805e83f36e4134b4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b12a12f_3360a89d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
         "patchSetId": 5

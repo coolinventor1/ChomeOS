@@ -16,6 +16,23 @@
       "message": "Context conflicts",
       "revId": "b47b3ca9bbe8d0d38ba31bd3a22c1f608cd09fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eb5fa4_3636bc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-31T23:26:44Z",
+      "side": 1,
+      "message": "Build error:\n\nmodemmanager-next-1.15.0-r379: ERROR: \u0027IT_PROG_INTLTOOL\u0027 must appear in configure.ac for intltool to work.\n",
+      "revId": "b47b3ca9bbe8d0d38ba31bd3a22c1f608cd09fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Should we config it for all anx7625 projects (all jacuzzis)?\nIf yes, please config it in mt8183-kukui-jacuzzi.dtsi?",
       "revId": "006b4842d32816ed6dd026975c49bf48a331cee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3feaf0_d0414583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-01T10:45:49Z",
+      "side": 1,
+      "message": "Yes, for all jacuzzis.\n\nHi Wentao Qin, please move changes to mt8183-kukui-jacuzzi.dtsi.",
+      "parentUuid": "7c06b306_8f1a8176",
+      "revId": "006b4842d32816ed6dd026975c49bf48a331cee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

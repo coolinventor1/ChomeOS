@@ -16,6 +16,23 @@
       "message": "v28 base on mtktot 314.(only have 2 valid patches)\n\nHi Yidi,\n\nCould you help squash this iommu patches and put in the mtk-tot?",
       "revId": "2c41fb955d0ba22621b0de2dada446adf601dcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b4d620_45902808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-01T08:42:59Z",
+      "side": 1,
+      "message": "Since it\u0027s only 2 patches, we can carry them directly (no need to resquash them).",
+      "revId": "2c41fb955d0ba22621b0de2dada446adf601dcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

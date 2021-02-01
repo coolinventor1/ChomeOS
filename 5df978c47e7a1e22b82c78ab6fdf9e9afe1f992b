@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcd9600_7e7739c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-01T06:25:07Z",
+      "side": 1,
+      "message": "Pick CL:2658543 (WIP: apusys/mediatek: modify uid/kid log)",
+      "revId": "5df978c47e7a1e22b82c78ab6fdf9e9afe1f992b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

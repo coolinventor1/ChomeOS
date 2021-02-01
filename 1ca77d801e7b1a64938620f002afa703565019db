@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccbf925_18f3c377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-02-01T10:28:14Z",
+      "side": 1,
+      "message": "Hi @jixin,@jitao\nwe need you to respond to chentsung\u0027s question.\nwe have moved the modification to jacuzzi.dtsi, which corresponds to the updated log. \n-----------------------------------\n2021-02-01T09:53:50.115057Z INFO kernel: [    1.543390] (NULL device *): dsi-\u003eda_trail_delta \u003d 9\n2021-02-01T09:54:16.354735Z INFO kernel: [   29.273926] (NULL device *): dsi-\u003eda_trail_delta \u003d 9\n-----------------------------------",
+      "revId": "1ca77d801e7b1a64938620f002afa703565019db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

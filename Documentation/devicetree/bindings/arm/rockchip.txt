@@ -125,7 +125,7 @@ Rockchip platforms device tree bindings
 		     "google,veyron-mickey-rev6", "google,veyron-mickey-rev5",
 		     "google,veyron-mickey-rev4", "google,veyron-mickey-rev3",
 		     "google,veyron-mickey-rev2", "google,veyron-mickey-rev1",
-		     "google,veyron-mickey-rev0", "google,veyron-mickey",
+		     "google,veyron-mickey-rev0", "google,veyron-mickpey",
 		     "google,veyron", "rockchip,rk3288";
 
 - Google Minnie (Asus Chromebook Flip C100P):
@@ -139,6 +139,13 @@ Rockchip platforms device tree bindings
     Required root node properties:
       - compatible = "google,veyron-pinky-rev2", "google,veyron-pinky",
 		     "google,veyron", "rockchip,rk3288";
+
+- Google Rialto:
+    Required root node properties:
+	compatible = "google,veyron-rialto-rev7", "google,veyron-rialto-rev8",
+		     "google,veyron-rialto-rev6", "google,veyron-rialto-rev5",
+		     "google,veyron-rialto-rev4", "google,veyron-rialto-rev3",
+		     "google,veyron-rialto", "google,veyron", "rockchip,rk3288";
 
 - Google Speedy (Asus C201 Chromebook):
     Required root node properties:

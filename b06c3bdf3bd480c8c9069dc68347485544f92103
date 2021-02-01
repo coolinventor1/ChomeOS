@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d16ed5_6dd1262a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-01T18:19:40Z",
+      "side": 1,
+      "message": "Hi Rad,\n\nSome platforms do not use i2c probing. I have seen some logs where I could hardly see any logs from the touchpad and I believe it would be better to fail explicitly, if this is the place after we stop setting up the driver.\n\nRegards,\nAngela",
+      "revId": "b06c3bdf3bd480c8c9069dc68347485544f92103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

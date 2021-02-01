@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d511a7_585e2976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 145
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-01T05:02:36Z",
+      "side": 1,
+      "message": "This looks like a CHROMIUM/WIP patch.",
+      "revId": "731966686af8264403de9e8fbcdb40987fd38c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

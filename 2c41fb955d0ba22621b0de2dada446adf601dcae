@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dff4a5c_aef32ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-02-01T08:38:54Z",
+      "side": 1,
+      "message": "v28 base on mtktot 314.(only have 2 valid patches)\n\nHi Yidi,\n\nCould you help squash this iommu patches and put in the mtk-tot?",
+      "revId": "2c41fb955d0ba22621b0de2dada446adf601dcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

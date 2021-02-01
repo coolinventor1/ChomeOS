@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0d5fee_b59912ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-01T18:19:44Z",
+      "side": 1,
+      "message": "Hi Radek,\n\nthe situation is as previous, the probing may happen in this layer for the first time, if \"linux,probed\" property is not specified in ACPI/DTS.\nI would like to check if retries help us to diminish the number of reports where users complain about the touchpad.\n\nRegards,\nAngela",
+      "revId": "4265b679a86c49a3c78be5da80924c4f136f62df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

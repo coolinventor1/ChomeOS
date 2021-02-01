@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d04e4d_5f5d1861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-01T18:19:57Z",
+      "side": 1,
+      "message": "Hi Rad,\n\nthis is probing with retries as I have shown you before, I just moved it up one layer as it seemed that i2c_new_probed_device() may be issued from another places in kernel, for instance chrome os laptop driver, which seems to have a mechanism of retires of its own.\n\nRegards,\nAngle",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

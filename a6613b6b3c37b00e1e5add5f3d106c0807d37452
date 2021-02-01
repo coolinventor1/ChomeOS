@@ -33,6 +33,24 @@
       "message": "Yidi: Landing CL:2662022 MT6359 PMIC driver (so you could rebase on top of that, if you wanted). You will need to pick CL:2662023 to fixup MT6315.",
       "revId": "a6613b6b3c37b00e1e5add5f3d106c0807d37452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5607a05_d1790185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 314
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-01T05:20:29Z",
+      "side": 1,
+      "message": "3 more CLs I could easily carve out ToT, so please rebase on CL:2228105.",
+      "parentUuid": "739be4b3_f1e922a9",
+      "revId": "a6613b6b3c37b00e1e5add5f3d106c0807d37452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d69183d_13fbd59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 315
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-01T14:06:45Z",
+      "side": 1,
+      "message": "Rebased onto CL:2531889 PS54\n\nPick:\n  CL:2662022 FROMLIST: arm64: dts: mt6359: add PMIC MT6359 related nodes\n  CL:2662023 FIXUP: DO-NOT-SUBMIT: Snapshot of PMIC MT6315 patches\n  CL:2624206 BACKPORT: FROMLIST: of/device: Move dma_range_map before of_iommu_configure\n  CL:2662455 WIP: iommu/mediatek: Restore get_domain_id\n  CL:2317130 FROMLIST: soc: mediatek: pwrap: use BIT() macro\n  CL:2317131 FROMLIST: soc: mediatek: pwrap: add arbiter capability\n  CL:2195346 FROMLIST: dt-bindings: mediatek: add compatible for MT6873/8192 pwrap\n  CL:2158211 FROMLIST: soc: mediatek: pwrap: add pwrap driver for MT6873/8192 SoCs\n\nDrop:\n  CL:2230079 DO-NOT-SUBMIT: Snapshot of PMIC MT6359 patches\n",
+      "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

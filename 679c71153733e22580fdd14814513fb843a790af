@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97642807_4c38836f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 146
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-02T06:22:46Z",
+      "side": 1,
+      "message": "This node will be provided by CL:2666868 instead.",
+      "revId": "679c71153733e22580fdd14814513fb843a790af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

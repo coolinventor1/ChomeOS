@@ -56,6 +56,24 @@
       "message": "1. Please refer to https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#Upstream-development and update the commit message.\n\n2. Please revert the relation chain. FIXUP K value first, then enable EOTP.",
       "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff19646_1c35e56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-02T06:05:41Z",
+      "side": 1,
+      "message": "Hi Chen-Tsung, do I need abandon these two patch and re-commit again? Or there have some command to revert the relation chain?\nThanks,\nXin",
+      "parentUuid": "f06bb044_76ea667e",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

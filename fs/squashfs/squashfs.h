@@ -80,6 +80,7 @@ extern ssize_t squashfs_listxattr(struct dentry *, char *, size_t);
 
 /* dir.c */
 extern const struct file_operations squashfs_dir_ops;
+extern const struct file_operations squashfs_file_ops;
 
 /* export.c */
 extern const struct export_operations squashfs_export_ops;

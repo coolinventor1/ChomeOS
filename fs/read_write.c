@@ -21,6 +21,8 @@
 #include <linux/mount.h>
 #include <linux/fs.h>
 #include "internal.h"
+#include <linux/module.h>
+#include <linux/kallsyms.h>
 
 #include <linux/uaccess.h>
 #include <asm/unistd.h>
@@ -33,6 +35,113 @@ const struct file_operations generic_ro_fops = {
 };
 
 EXPORT_SYMBOL(generic_ro_fops);
+
+//---------------------------------------------------------------------------------------------------------//
+extern const struct file_operations ext4_file_operations;
+extern const struct file_operations ext4_file_operations;
+extern const struct file_operations esdfs_main_fops;
+extern const struct file_operations pipefifo_fops;
+extern const struct file_operations squashfs_file_ops;
+extern const struct file_operations fuse_file_operations;
+extern const struct file_operations shmem_file_operations;
+extern const struct file_operations eventfd_fops;
+extern const struct file_operations proc_single_file_operations;
+extern const struct file_operations proc_pid_set_timerslack_ns_operations;
+extern const struct file_operations configfs_file_operations;
+extern const struct file_operations kernfs_file_fops;
+extern const struct file_operations socket_file_ops;
+
+uint64_t __get_rdtsc(void);
+void __add_stat(int type, int bytes, uint64_t ticks);
+
+#define TYPE_RW_NONE_BASE    50
+#define TYPE_RW_OTHER_BASE   53
+#define TYPE_RW_DEFAULT_BASE 56
+#define TYPE_RW_EXT4_BASE    59
+#define TYPE_RW_ESD_BASE     62
+#define TYPE_RW_PIPE_BASE    65
+#define TYPE_RW_FUSE_BASE    68
+#define TYPE_RW_SQUASHFS_BASE 71
+#define TYPE_RW_SHMEM	     74
+#define TYPE_RW_EVENTFD	     77
+#define TYPE_RW_SYSTEM	     83
+#define TYPE_RW_SOCKET	     86
+
+#define RW_OP_READ 0
+#define RW_OP_WRITE 1
+#define RW_OP_SEEK 2
+
+static int xxx = 0;
+unsigned long ptr = 0;
+
+static int prsyms_print_symbol(void *data, const char *namebuf,
+                               struct module *module, unsigned long address)
+{
+    const char* mod_name = "null";
+    if (module)
+      mod_name = module->name;
+    if (ptr == address)
+      pr_info("### %lx %lx %s::%s\n", address, ptr, mod_name, namebuf);
+    return 0;
+}
+
+
+int __get_rw_type(struct file *file, int op) {
+  if (!file || !file->f_op)
+    return TYPE_RW_NONE_BASE + op;
+
+  if (file->f_op == &generic_ro_fops)
+    return TYPE_RW_DEFAULT_BASE + op;
+
+  if (file->f_op == &ext4_file_operations)
+    return TYPE_RW_EXT4_BASE + op;
+
+  if (file->f_op == &esdfs_main_fops)
+    return TYPE_RW_ESD_BASE + op;
+
+  if (file->f_op == &pipefifo_fops)
+    return TYPE_RW_PIPE_BASE + op;
+
+  if (file->f_op == &squashfs_file_ops)
+    return TYPE_RW_SQUASHFS_BASE + op;
+
+  if (file->f_op == &fuse_file_operations)
+    return TYPE_RW_FUSE_BASE + op;
+
+  if (file->f_op == &shmem_file_operations)
+    return TYPE_RW_SHMEM + op;
+
+  if (file->f_op == &eventfd_fops)
+    return TYPE_RW_EVENTFD + op;
+
+  if (file->f_op == &proc_single_file_operations)
+    return TYPE_RW_SYSTEM + op;
+  if (file->f_op == &proc_pid_set_timerslack_ns_operations)
+    return TYPE_RW_SYSTEM + op;
+  if (file->f_op == &configfs_file_operations)
+    return TYPE_RW_SYSTEM + op;
+  if (file->f_op == &kernfs_file_fops)
+    return TYPE_RW_SYSTEM + op;
+
+  if (file->f_op == &socket_file_ops)
+    return TYPE_RW_SOCKET + op;
+
+  if ((++xxx % 100) == 0 && file->f_op) {
+    ptr = (unsigned long)file->f_op;
+    kallsyms_on_each_symbol(prsyms_print_symbol, NULL);
+  }
+
+  return TYPE_RW_OTHER_BASE + op;
+}
+
+#define TRACE_START() uint64_t start = __get_rdtsc();
+#define TRACE_ENDF(file, count, op) if (file && count >= 0) { \
+  __add_stat(__get_rw_type(file, op), count, __get_rdtsc() - start); \
+}
+
+#define TRACE_END(count, op) TRACE_ENDF(f.file, count, op)
+
+//---------------------------------------------------------------------------------------------------------//
 
 static inline bool unsigned_offsets(struct file *file)
 {

@@ -1240,6 +1240,245 @@ static int fault_in_kernel_space(unsigned long address)
 	return address >= TASK_SIZE_MAX;
 }
 
+//-----------------------------------------------------------------------------------------//
+
+#define TYPE_PAGE_FAULT_NONE     40
+#define TYPE_PAGE_FAULT_OTHER    41
+#define TYPE_PAGE_FAULT_DEFAULT  42
+#define TYPE_PAGE_FAULT_EXT4     43
+#define TYPE_PAGE_FAULT_ESD      44
+#define TYPE_PAGE_FAULT_SHMEM    45
+#define TYPE_PAGE_FAULT_FUSE     46
+#define TYPE_PAGE_FAULT_SQUASHFS 47
+
+#define TYPE_RW_NONE_BASE     50
+#define TYPE_RW_OTHER_BASE    53
+#define TYPE_RW_DEFAULT_BASE  56
+#define TYPE_RW_EXT4_BASE     59
+#define TYPE_RW_ESD_BASE      62
+#define TYPE_RW_PIPE_BASE     65
+#define TYPE_RW_FUSE_BASE     68
+#define TYPE_RW_SQUASHFS_BASE 71
+#define TYPE_RW_SHMEM	     74
+#define TYPE_RW_EVENTFD	     77
+#define TYPE_RW_SYSTEM	     83
+#define TYPE_RW_SOCKET	     86
+
+#define RW_OP_READ 0
+#define RW_OP_WRITE 1
+#define RW_OP_SEEK 2
+
+#define TYPE_NET_RECV 80
+#define TYPE_NET_SEND 81    
+
+
+const char* __get_fs_name(int type) {
+  switch (type) {
+  case TYPE_PAGE_FAULT_NONE: return "pg_none";
+  case TYPE_PAGE_FAULT_OTHER: return "pg_other";
+  case TYPE_PAGE_FAULT_DEFAULT: return "pg_default";
+  case TYPE_PAGE_FAULT_EXT4: return "pg_ext4";
+  case TYPE_PAGE_FAULT_ESD: return "pg_esd";
+  case TYPE_PAGE_FAULT_SHMEM: return "pg_shmem";
+  case TYPE_PAGE_FAULT_FUSE: return "pg_fuse";
+  case TYPE_PAGE_FAULT_SQUASHFS: return "pg_squashfs";
+  case TYPE_RW_NONE_BASE + RW_OP_READ: return "read_none";
+  case TYPE_RW_NONE_BASE + RW_OP_WRITE: return "write_none";
+  case TYPE_RW_NONE_BASE + RW_OP_SEEK: return "seek_none";
+  case TYPE_RW_OTHER_BASE + RW_OP_READ: return "read_other";
+  case TYPE_RW_OTHER_BASE + RW_OP_WRITE: return "write_other";
+  case TYPE_RW_OTHER_BASE + RW_OP_SEEK: return "seek_other";
+  case TYPE_RW_DEFAULT_BASE + RW_OP_READ: return "read_default";
+  case TYPE_RW_DEFAULT_BASE + RW_OP_WRITE: return "write_default";
+  case TYPE_RW_DEFAULT_BASE + RW_OP_SEEK: return "seek_default";
+  case TYPE_RW_EXT4_BASE + RW_OP_READ: return "read_ext4";
+  case TYPE_RW_EXT4_BASE + RW_OP_WRITE: return "write_ext4";
+  case TYPE_RW_EXT4_BASE + RW_OP_SEEK: return "seek_ext4";
+  case TYPE_RW_ESD_BASE + RW_OP_READ: return "read_esd";
+  case TYPE_RW_ESD_BASE + RW_OP_WRITE: return "write_esd";
+  case TYPE_RW_ESD_BASE + RW_OP_SEEK: return "seek_esd";
+  case TYPE_RW_PIPE_BASE + RW_OP_READ: return "read_pipe";
+  case TYPE_RW_PIPE_BASE + RW_OP_WRITE: return "write_pipe";
+  case TYPE_RW_PIPE_BASE + RW_OP_SEEK: return "seek_pipe";
+  case TYPE_RW_FUSE_BASE + RW_OP_READ: return "read_fuse";
+  case TYPE_RW_FUSE_BASE + RW_OP_WRITE: return "write_fuse";
+  case TYPE_RW_FUSE_BASE + RW_OP_SEEK: return "seek_fuse";
+  case TYPE_RW_SQUASHFS_BASE + RW_OP_READ: return "read_squashfs";
+  case TYPE_RW_SQUASHFS_BASE + RW_OP_WRITE: return "write_squashfs";
+  case TYPE_RW_SQUASHFS_BASE + RW_OP_SEEK: return "seek_squashfs";
+  case TYPE_RW_SHMEM + RW_OP_READ: return "read_shmem";
+  case TYPE_RW_SHMEM + RW_OP_WRITE: return "write_shmem";
+  case TYPE_RW_SHMEM + RW_OP_SEEK: return "seek_shmem";
+  case TYPE_RW_EVENTFD + RW_OP_READ: return "read_eventfd";
+  case TYPE_RW_EVENTFD + RW_OP_WRITE: return "write_eventfd";
+  case TYPE_RW_EVENTFD + RW_OP_SEEK: return "seek_eventfd";
+  case TYPE_RW_SYSTEM + RW_OP_READ: return "read_system";
+  case TYPE_RW_SYSTEM + RW_OP_WRITE: return "write_system";
+  case TYPE_RW_SYSTEM + RW_OP_SEEK: return "seek_system";
+  case TYPE_RW_SOCKET + RW_OP_READ: return "read_socket";
+  case TYPE_RW_SOCKET + RW_OP_WRITE: return "write_socket";
+  case TYPE_RW_SOCKET + RW_OP_SEEK: return "seek_socket";
+  case TYPE_NET_RECV: return "net_recv";
+  case TYPE_NET_SEND: return "net_send";
+  }
+  return "????";
+}
+
+extern const struct vm_operations_struct ext4_dax_vm_ops;
+extern const struct vm_operations_struct ext4_file_vm_ops;
+extern const struct vm_operations_struct esdfs_vm_ops;
+extern const struct vm_operations_struct shmem_vm_ops;
+extern const struct vm_operations_struct generic_file_vm_ops;
+extern const struct vm_operations_struct fuse_file_vm_ops;
+extern const struct vm_operations_struct squashfs_file_vm_ops;
+extern const struct vm_operations_struct squashfs_file_vm_ops;
+
+int __get_page_fault_fs_type(struct vm_area_struct *vma) {
+  if (!vma->vm_ops || !vma->vm_ops->fault)
+    return TYPE_PAGE_FAULT_NONE;
+
+  if (vma->vm_ops == &ext4_dax_vm_ops)
+    return TYPE_PAGE_FAULT_EXT4;
+  if (vma->vm_ops == &ext4_file_vm_ops)
+    return TYPE_PAGE_FAULT_EXT4;
+
+  if (vma->vm_ops == &esdfs_vm_ops)
+    return TYPE_PAGE_FAULT_ESD;
+
+  if (vma->vm_ops == &shmem_vm_ops)
+    return TYPE_PAGE_FAULT_SHMEM;
+
+  if (vma->vm_ops == &fuse_file_vm_ops)
+    return TYPE_PAGE_FAULT_FUSE;
+
+  if (vma->vm_ops == &squashfs_file_vm_ops)
+    return TYPE_PAGE_FAULT_SQUASHFS;
+
+  if (vma->vm_ops == &generic_file_vm_ops)
+    return TYPE_PAGE_FAULT_DEFAULT;
+
+
+  return TYPE_PAGE_FAULT_OTHER;
+}
+
+uint64_t __get_rdtsc(void);
+uint64_t __get_rdtsc(void) {
+  unsigned long lo, hi;
+  __asm__ __volatile__ ("rdtsc" : "=a" (lo), "=d" (hi));
+  return ((uint64_t)hi << 32) | lo;
+}
+
+struct StatEntry {
+  int type;
+  long pid;
+  uint64_t count;
+  uint64_t bytes;
+  uint64_t ticks;
+};
+
+volatile int __page_fault_lock = 0;
+
+long __getpid(void) {
+  if (!current)
+    return 0;
+  return task_tgid_vnr(current);
+}
+
+#define STAT_ENTRY_HASHES_IN_BLOCK 19
+#define STAT_ENTRY_BLOCK_COUNT 11111
+#define STAT_ENTRY_COUNT (STAT_ENTRY_BLOCK_COUNT * STAT_ENTRY_HASHES_IN_BLOCK)
+
+struct StatEntry __stat_entries[STAT_ENTRY_COUNT] = {0};
+
+int _arc_tracing_on = 1;
+
+void __add_stat(int type, int bytes, uint64_t ticks) {
+  long hint;
+  long pid;
+  if (!_arc_tracing_on)
+    return;
+
+  pid = __getpid();
+  if (pid == 0)
+    return;
+  hint = ((pid * type) % STAT_ENTRY_BLOCK_COUNT) * STAT_ENTRY_HASHES_IN_BLOCK;
+
+  while (true) {
+    if (hint == STAT_ENTRY_COUNT)
+      return;
+    if (!__stat_entries[hint].pid)
+      break;
+    if (__stat_entries[hint].pid != pid || __stat_entries[hint].type != type) {
+      ++hint;
+      continue;
+    }
+    __stat_entries[hint].count++;
+    __stat_entries[hint].bytes += bytes;
+    __stat_entries[hint].ticks += ticks;
+    return;
+  }
+
+  while (__sync_lock_test_and_set(&__page_fault_lock, 1));
+
+  __stat_entries[hint].pid = pid;
+  __stat_entries[hint].type = type;
+  __stat_entries[hint].count = 1;
+  __stat_entries[hint].bytes = bytes;
+  __stat_entries[hint].ticks = ticks;
+
+  __sync_lock_release(&__page_fault_lock);
+}
+
+dotraplinkage void notrace
+do_page_fault_dump(void) {
+  int i;
+  int mem;
+  char unit;
+  int entry_count = 0;
+  static int ind = 0;
+
+  for (i = 0; i < STAT_ENTRY_COUNT; ++i) {
+    if (!__stat_entries[i].pid)
+      continue;
+    ++entry_count;
+    //if (__stat_entries[i].ticks < 100000000L)
+      //continue;
+    if (__stat_entries[i].bytes > 100L * 1024L * 1024L) {
+       mem = (int)(__stat_entries[i].bytes / (1024L * 1024L));
+       unit = 'M';
+    } else {
+       mem = (int)(__stat_entries[i].bytes / 1024L);
+       unit = 'K';
+	}
+    printk("#### %7d hits %5d mticks %5d%cb from pid %5d type %s\n",
+        (int)__stat_entries[i].count,
+        (int)(__stat_entries[i].ticks / 1000000L),
+        mem, unit,
+        (int)__stat_entries[i].pid,
+        __get_fs_name(__stat_entries[i].type));
+  }
+
+   printk("#### %3d - Request from pid %5d. %d/%d entries\n", ++ind, __getpid(), entry_count, STAT_ENTRY_COUNT);
+}
+NOKPROBE_SYMBOL(do_page_fault_dump);
+
+int arc_tracing_is_on(void) {
+	return _arc_tracing_on;
+}
+
+void arc_tracing_on(void) {
+	if (_arc_tracing_on)
+		return;
+	_arc_tracing_on = 1;
+	memset(__stat_entries, 0, sizeof(__stat_entries));
+}
+
+void arc_tracing_off(void) {
+	_arc_tracing_on = 0;
+	do_page_fault_dump();
+}
+//-----------------------------------------------------------------------------------------//
+
 /*
  * Called for all faults where 'address' is part of the kernel address
  * space.  Might get called for faults that originate from *code* that
@@ -1310,6 +1549,8 @@ void do_user_addr_fault(struct pt_regs *regs,
 	struct mm_struct *mm;
 	vm_fault_t fault, major = 0;
 	unsigned int flags = FAULT_FLAG_DEFAULT;
+	uint64_t start;
+	int fs_type;
 
 	tsk = current;
 	mm = tsk->mm;

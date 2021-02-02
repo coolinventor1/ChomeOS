@@ -446,6 +446,7 @@ static int squashfs_readpage_sparse(struct page *page, int expected)
 
 static int squashfs_readpage(struct file *file, struct page *page)
 {
+
 	struct inode *inode = page->mapping->host;
 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
 	int index = page->index >> (msblk->block_log - PAGE_SHIFT);
@@ -455,6 +456,7 @@ static int squashfs_readpage(struct file *file, struct page *page)
 			 msblk->block_size;
 	int res;
 	void *pageaddr;
+
 
 	TRACE("Entered squashfs_readpage, page index %lx, start block %llx\n",
 				page->index, squashfs_i(inode)->start);
@@ -498,3 +500,30 @@ out:
 const struct address_space_operations squashfs_aops = {
 	.readpage = squashfs_readpage
 };
+
+
+const struct vm_operations_struct squashfs_file_vm_ops = {
+	.fault		= filemap_fault,
+	.map_pages	= filemap_map_pages,
+	.page_mkwrite	= filemap_page_mkwrite,
+};
+
+int cnt = 0;
+
+static int squashfs_file_readonly_mmap(struct file *file, struct vm_area_struct *vma)
+{
+	int ret;
+	ret = generic_file_mmap(file, vma);
+	if (!ret)
+	    vma->vm_ops = &squashfs_file_vm_ops;
+	return ret;
+}
+
+
+const struct file_operations squashfs_file_ops = {
+	.llseek		= generic_file_llseek,
+	.read_iter	= generic_file_read_iter,
+	.mmap		= squashfs_file_readonly_mmap,
+	.splice_read	= generic_file_splice_read,
+};
+

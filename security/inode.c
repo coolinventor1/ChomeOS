@@ -322,7 +322,7 @@ static ssize_t lsm_read(struct file *filp, char __user *buf, size_t count,
 		strlen(lsm_names));
 }
 
-static const struct file_operations lsm_ops = {
+const struct file_operations lsm_ops = {
 	.read = lsm_read,
 	.llseek = generic_file_llseek,
 };

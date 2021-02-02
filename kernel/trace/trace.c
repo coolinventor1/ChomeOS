@@ -8267,10 +8267,57 @@ rb_simple_write(struct file *filp, const char __user *ubuf,
 	return cnt;
 }
 
+int arc_tracing_is_on(void);
+void arc_tracing_on(void);
+void arc_tracing_off(void);
+
+static ssize_t
+rb_simple_arc_read(struct file *filp, char __user *ubuf,
+	       size_t cnt, loff_t *ppos)
+{
+	char buf[64];
+	int r;
+
+	r = arc_tracing_is_on();
+	r = sprintf(buf, "%d\n", r);
+
+	return simple_read_from_buffer(ubuf, cnt, ppos, buf, r);
+}
+
+static ssize_t
+rb_simple_arc_write(struct file *filp, const char __user *ubuf,
+		size_t cnt, loff_t *ppos)
+{
+	unsigned long val;
+	int ret;
+
+	ret = kstrtoul_from_user(ubuf, cnt, 10, &val);
+	if (ret)
+		return ret;
+
+	if (val) {
+		arc_tracing_on();
+	} else {
+		arc_tracing_off();
+	}
+
+	(*ppos)++;
+
+	return cnt;
+}
+
 static const struct file_operations rb_simple_fops = {
 	.open		= tracing_open_generic_tr,
 	.read		= rb_simple_read,
 	.write		= rb_simple_write,
+	.release	= tracing_release_generic_tr,
+	.llseek		= default_llseek,
+};
+
+static const struct file_operations rb_simple_arc_fops = {
+	.open		= tracing_open_generic_tr,
+	.read		= rb_simple_arc_read,
+	.write		= rb_simple_arc_write,
 	.release	= tracing_release_generic_tr,
 	.llseek		= default_llseek,
 };
@@ -8717,6 +8764,8 @@ init_tracer_tracefs(struct trace_array *tr, struct dentry *d_tracer)
 
 	trace_create_file("tracing_on", 0644, d_tracer,
 			  tr, &rb_simple_fops);
+	trace_create_file("tracing_arc_on", 0644, d_tracer,
+			  tr, &rb_simple_arc_fops);
 
 	trace_create_file("timestamp_mode", 0444, d_tracer, tr,
 			  &trace_time_stamp_mode_fops);

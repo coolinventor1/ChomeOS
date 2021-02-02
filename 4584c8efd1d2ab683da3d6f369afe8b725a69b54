@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26ffa9d_6a811d7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-02T02:22:04Z",
+      "side": 1,
+      "message": "FROMLIST: drm/bridge: anx7625:enable DSI EOTP",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8014a0_c3b35e50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-02T02:22:04Z",
+      "side": 1,
+      "message": "(am from https://lore.kernel.org/patchwork/patch/1372462/)",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06bb044_76ea667e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-02T02:22:04Z",
+      "side": 1,
+      "message": "1. Please refer to https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#Upstream-development and update the commit message.\n\n2. Please revert the relation chain. FIXUP K value first, then enable EOTP.",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

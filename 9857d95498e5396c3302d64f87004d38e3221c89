@@ -33,6 +33,24 @@
       "message": "Thanks! Next round. Please rebase on CL:2666868 (pwrap series). Note that CL:2666868 replaces some of the content of CL:2369046.\n\nThis is not urgent (we can just wait for all those patches to land unless there\u0027s other changes to do in ToT).",
       "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a09459_9fb2d9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 315
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-02T07:56:55Z",
+      "side": 1,
+      "message": "You can also drop CL:2610534 and CL:2610535, they serve no purpose on 8192.",
+      "parentUuid": "db566d4d_e4f109e9",
+      "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

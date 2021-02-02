@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2418b8c2_7c3b7014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-02T07:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26ffa9d_6a811d7b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b8014a0_c3b35e50",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-02-02T02:22:04Z",
       "side": 1,
       "message": "(am from https://lore.kernel.org/patchwork/patch/1372462/)",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7a81c1_d2ec4499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-02T07:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8014a0_c3b35e50",
       "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +132,42 @@
       "side": 1,
       "message": "You don\u0027t have to abandon them.\nCherry-pick them in the right order and repo upload again.",
       "parentUuid": "dff19646_1c35e56a",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfd7de6_17b0fa99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-02T07:15:19Z",
+      "side": 1,
+      "message": "OK, thanks, uploaded patchset #5.",
+      "parentUuid": "569a8feb_71bebec6",
+      "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ca4522_a4404d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-02T07:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569a8feb_71bebec6",
       "revId": "4584c8efd1d2ab683da3d6f369afe8b725a69b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

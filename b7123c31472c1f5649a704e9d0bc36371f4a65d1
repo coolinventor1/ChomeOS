@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e607f42c_4b7cc39b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-02T16:39:27Z",
+      "side": 1,
+      "message": "This patch on its own gives me a crash at bootup.  \n\n  [   18.445790] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008\n  [   18.455312] Mem abort info:\n  [   18.458308]   ESR \u003d 0x96000046\n  [   18.461568]   EC \u003d 0x25: DABT (current EL), IL \u003d 32 bits\n  [   18.467151]   SET \u003d 0, FnV \u003d 0\n  [   18.470626]   EA \u003d 0, S1PTW \u003d 0\n  [   18.474783] Data abort info:\n  [   18.478412]   ISV \u003d 0, ISS \u003d 0x00000046\n  [   18.482937]   CM \u003d 0, WnR \u003d 1\n  [   18.486533] user pgtable: 4k pages, 39-bit VAs, pgdp\u003d00000001e63d2000\n  [   18.493684] [0000000000000008] pgd\u003d00000001e63d3003, pud\u003d00000001e63d3003, pmd\u003d0000000000000000\n  [   18.504270] Internal error: Oops: 96000046 [#1] PREEMPT SMP\n  \n  Entering kdb (current\u003d0xffffff81a5c23ac0, pid 2210) on processor 2 Oops: (null)\n  due to oops @ 0xffffffd010947c78\n  CPU: 2 PID: 2210 Comm: udevd Not tainted 5.4.93 #8\n  Hardware name: Google Lazor (rev1 - 2) with LTE (DT)\n  pstate: 60400009 (nZCv daif +PAN -UAO)\n  pc : snd_soc_del_component_unlocked+0x64/0x7c\n  lr : snd_soc_add_component+0x22c/0x250\n  sp : ffffff816c07f7f0\n  x29: ffffff816c07f7f0 x28: ffffffd008f62290 \n  x27: ffffffd008f62000 x26: 0000000000000020 \n  x25: ffffffd008f62330 x24: 00000000000000e0 \n  x23: 0000000000000003 x22: 0000000000000006 \n  x21: ffffffd008f62540 x20: dead000000000100 \n  x19: ffffff81a668e480 x18: 0000000000000000 \n  x17: ffffffd011653000 x16: 0000000000000037 \n  x15: ffffffd01053ba9c x14: ffffffd0122bea05 \n  x13: 0000000000000000 x12: 0000000000000000 \n  x11: 0000000000000001 x10: dead000000000122 \n  x9 : 0000000000000000 x8 : 0000000000000000 \n  x7 : ffffffd010173a24 x6 : 0000000000000000 \n  x5 : 0000000000000080 x4 : 0000000000000001 \n  x3 : ffffffd01050655c x2 : 0000000000000001 \n  x1 : 0000000000000008 x0 : 0000000000000000 \n  Call trace:\n   snd_soc_del_component_unlocked+0x64/0x7c\n   snd_soc_add_component+0x22c/0x250\n   snd_soc_register_component+0x60/0x7c\n   devm_snd_soc_register_component+0x64/0xa8\n   asoc_qcom_lpass_cpu_platform_probe+0x904/0x9f8 [snd_soc_lpass_cpu]\n   platform_drv_probe+0x90/0xb0\n   really_probe+0x130/0x2fc\n   driver_probe_device+0x64/0xfc\n   device_driver_attach+0x4c/0x6c\n   __driver_attach+0xb0/0xc4\n   bus_for_each_dev+0x8c/0xd4\n   driver_attach+0x2c/0x38\n   bus_add_driver+0xfc/0x1d0\n   driver_register+0x64/0xf0\n   __platform_driver_register+0x4c/0x58\n   init_module+0x20/0x1000 [snd_soc_lpass_sc7180]\n   do_one_initcall+0x1d8/0x414\n   do_init_module+0x84/0x228\n   load_module+0xd84/0xecc\n   __arm64_sys_finit_module+0xcc/0xe0\n   el0_svc_common+0xa8/0x178\n   el0_svc_compat_handler+0x2c/0x40\n   el0_svc_compat+0x8/0x10\n  \n---\n\nThis crash together with the next one doesn\u0027t crash but audio doesn\u0027t work at all.",
+      "revId": "b7123c31472c1f5649a704e9d0bc36371f4a65d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

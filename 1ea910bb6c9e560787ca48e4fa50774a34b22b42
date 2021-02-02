@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e89f873_4cbfa58b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-02T16:54:57Z",
+      "side": 1,
+      "message": "Just a note that if you\u0027d like us to commit this into our tree, we\u0027ll need to know more about where this patch came from. If this is just for testing/experimentation, feel free to ignore.\n\nPlease take a look at the kernel development guide starting from this section:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream-development",
+      "revId": "1ea910bb6c9e560787ca48e4fa50774a34b22b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

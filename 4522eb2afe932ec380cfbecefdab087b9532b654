@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb6d364_d54aadf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-02-02T16:40:32Z",
+      "side": 1,
+      "message": "Hi Alex/Stephane, Please help to do CR+2. Thx",
+      "revId": "4522eb2afe932ec380cfbecefdab087b9532b654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

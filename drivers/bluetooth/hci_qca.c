@@ -1723,10 +1723,10 @@ retry:
 		qca_debugfs_init(hdev);
 		hu->hdev->hw_error = qca_hw_error;
 		hu->hdev->cmd_timeout = qca_cmd_timeout;
-	} else if (ret == -ENOENT) {
+	} else if (ret == -ENOENT && soc_type < QCA_WCN3990) {
 		/* No patch/nvm-config found, run with original fw/config */
 		ret = 0;
-	} else if (ret == -EAGAIN) {
+	} else if (ret == -EAGAIN && soc_type < QCA_WCN3990) {
 		/*
 		 * Userspace firmware loader will return -EAGAIN in case no
 		 * patch/nvm-config is found, so run with original fw/config.
@@ -1748,6 +1748,9 @@ out:
 		}
 		retries++;
 		goto retry;
+	} else if(ret) {
+		/* As retry logic also failed, turn off the regulators */
+		qca_power_shutdown(hu);
 	}
 
 	/* Setup bdaddr */

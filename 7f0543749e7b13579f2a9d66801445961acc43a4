@@ -1,0 +1,392 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4614c298_18562b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "I need another extra pass for the CL.  Got distracted when reviewing the CL.",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3eec611_bb5e401f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Can we have a unify prefix for every functions, variables, and also the file name?\n\nGood candidates:\n\n- vdec_vp9_slice_XXX\n- vdec_vp9_slice_lat_XXX",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13737569_c12be350",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Can join to previous line.",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cc8db5_6b426a49",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "ret",
+      "range": {
+        "startLine": 462,
+        "startChar": 8,
+        "endLine": 462,
+        "endChar": 9
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f7d953_1a63bccc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "I am wondering if the magic numbers here can be MACROs  (to make it readable to people to know the meaning).",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e98e29a_a784020b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "I have no idea what the calculation for.  I will pass the function and let others (in upstream) for reviewing it.",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c66ccfc_de4925c3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "I can roughly understand the implementation.  But generally, `i` for function parameter is not a good idea.\n\nI would use `idx` or if you have better idea.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 5,
+        "endLine": 1131,
+        "endChar": 6
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a60f7e5_4af6614f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "This is parent right?  I feel `i / 2` is better.",
+      "range": {
+        "startLine": 1156,
+        "startChar": 7,
+        "endLine": 1156,
+        "endChar": 13
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4915b6_9b92a3b8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "I am not sure, but do you need to check the `vq`?",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112b0865_59a96ee0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Does it always find?\n\nDo you need:\n\nif (i \u003e\u003d vq-\u003enum_buffers)\n  ...;",
+      "range": {
+        "startLine": 1498,
+        "startChar": 1,
+        "endLine": 1504,
+        "endChar": 2
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd39ef57_cdc04414",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Need to set `err`.  -EINVAL maybe?",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6a6e19_d0942778",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Need to set `err`.  -EINVAL maybe?",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a03d32_8db97510",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Join to line 1638.",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5aa558_c1458ec6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1727,
+        "startChar": 33,
+        "endLine": 1727,
+        "endChar": 40
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96380fc_332eae43",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Join to line 1729.",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5cb5e3_1b25d03e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Need a comment for this usage.  (I saw some similar in VP8 CL.)",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d97068_0339cda2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "If you don\u0027t check the `ret`, do you still need to assign it?",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99cfe510_b35694b9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1824,
+        "startChar": 30,
+        "endLine": 1824,
+        "endChar": 37
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61776dcf_36b0f1b8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 30,
+        "endLine": 1825,
+        "endChar": 37
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b52353_69116225",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T11:05:21Z",
+      "side": 1,
+      "message": "Same here, if you don\u0027t check `ret`, do you need to assign it?",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

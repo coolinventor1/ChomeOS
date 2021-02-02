@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da2b932_360e1d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347775
+      },
+      "writtenOn": "2021-02-02T20:44:29Z",
+      "side": 1,
+      "message": "Wait, based on this CL it looks like the DMA test wasn\u0027t enabled before on the factory branch. Is that true?",
+      "revId": "50a72b80bfe265f24ae12037f504e411fda73e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

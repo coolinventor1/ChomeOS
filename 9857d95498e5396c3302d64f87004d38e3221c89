@@ -51,6 +51,24 @@
       "parentUuid": "db566d4d_e4f109e9",
       "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee410de_84b9c144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 315
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-02T08:32:47Z",
+      "side": 1,
+      "message": "Err wait, we can\u0027t just simply drop them, need a dts change too.",
+      "parentUuid": "e3a09459_9fb2d9f6",
+      "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

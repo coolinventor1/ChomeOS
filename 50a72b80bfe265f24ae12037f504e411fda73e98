@@ -34,6 +34,24 @@
       "parentUuid": "3da2b932_360e1d41",
       "revId": "50a72b80bfe265f24ae12037f504e411fda73e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba50e12d_fafd7f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347775
+      },
+      "writtenOn": "2021-02-03T03:18:57Z",
+      "side": 1,
+      "message": "Ah I see, I was following b/156447982 and it had CONFIG_USB4_DMA_TRAFFIC_TEST set to enable the DMA test, maybe it isn\u0027t needed. Prashant might know which are correct.",
+      "parentUuid": "d2d82789_418e1881",
+      "revId": "50a72b80bfe265f24ae12037f504e411fda73e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

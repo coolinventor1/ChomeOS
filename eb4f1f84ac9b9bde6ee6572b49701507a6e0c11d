@@ -16,6 +16,24 @@
       "message": "FWIW, the use of priv_lane is messy; the pointer to the lane configuration should have been stored in struct ov8856 instead. One can only hope that there will never be more than one OV8856 in a given system.\n",
       "revId": "eb4f1f84ac9b9bde6ee6572b49701507a6e0c11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1aafe5_bec0ee35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-02-03T08:00:35Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll work with Intel on this. Thank you.",
+      "parentUuid": "2a440aab_bfbb175e",
+      "revId": "eb4f1f84ac9b9bde6ee6572b49701507a6e0c11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

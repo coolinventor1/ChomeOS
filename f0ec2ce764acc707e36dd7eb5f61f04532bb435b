@@ -193,6 +193,24 @@
       "parentUuid": "53c979fa_c2754d37",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c7675b_6a3d3562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-03T06:30:35Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,\n\nSeveral patches in ToT are merged and closed.\nCan you rebase the patch chain ending at CL:2649805 to latest head ?\nThen I can refresh ToT based on CL:2649805.",
+      "parentUuid": "d67878f0_dc201247",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

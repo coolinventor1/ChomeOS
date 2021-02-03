@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0a8593_2c6bc2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-02-03T03:17:48Z",
+      "side": 1,
+      "message": "Hi Reviewers,\nSince we have verified the code submitted so far, \nplease refer to comment#24 for details\nhttps://partnerissuetracker.corp.google.com/issues/172067020\n\nSo Mark verified +1 ",
+      "revId": "d62a488aa6dc124b2d94d9efb4761b18f70e7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

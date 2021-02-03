@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1c6d7b_f447ba62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443168
+      },
+      "writtenOn": "2021-02-03T19:20:19Z",
+      "side": 1,
+      "message": "vulkaninfo and vkcube are triggering venus context creation but crash shortly after. This CL series may be WIP until that is resolved, unless this is expected at present.",
+      "revId": "3444276ffeadf18dd06d8d5491a09088aece3ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

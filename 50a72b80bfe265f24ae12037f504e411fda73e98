@@ -16,6 +16,24 @@
       "message": "Wait, based on this CL it looks like the DMA test wasn\u0027t enabled before on the factory branch. Is that true?",
       "revId": "50a72b80bfe265f24ae12037f504e411fda73e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d82789_418e1881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2021-02-03T02:17:04Z",
+      "side": 1,
+      "message": "I believe the DMA module is enabled by using CONFIG_USB4_DMA_TEST\u003dm. Didn\u0027t know the difference between CONFIG_USB4_DMA_TEST and CONFIG_USB4_DMA_TRAFFIC_TEST.",
+      "parentUuid": "3da2b932_360e1d41",
+      "revId": "50a72b80bfe265f24ae12037f504e411fda73e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

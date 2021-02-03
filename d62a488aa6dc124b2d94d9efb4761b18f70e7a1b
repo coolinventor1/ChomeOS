@@ -33,6 +33,23 @@
       "message": "Hi Nicolas,\nCould you help review this code and trigger CQ ",
       "revId": "d62a488aa6dc124b2d94d9efb4761b18f70e7a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b01959_e6118c8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-03T07:15:05Z",
+      "side": 1,
+      "message": "This should be stacked on top of the CL that enables hs_da_trail.",
+      "revId": "d62a488aa6dc124b2d94d9efb4761b18f70e7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

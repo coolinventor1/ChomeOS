@@ -339,7 +339,7 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 static int mtk_pcie_set_affinity(struct irq_data *data,
 				 const struct cpumask *mask, bool force)
 {
-	return -EINVAL;
+	return 0;
 }
 
 static struct irq_chip mtk_msi_irq_chip = {

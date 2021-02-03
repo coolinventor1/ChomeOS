@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99c37177_dfaff861",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-03T02:18:06Z",
+      "side": 1,
+      "message": "This patch series is \u003e 1 year old, so I consider it obsolete. I will just abandon it.",
+      "parentUuid": "175fe447_c33dc8ca",
+      "revId": "a64340ebc20311f2c793d1d5e401a9e674c986c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cdb9b34_59731516",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2021-02-03T02:15:40Z",
       "side": 1,
       "message": "Not all callers were using malloc before calling cros_ec_cmd_xfer_status.\nIf cros_ec_send_cmd_msg fully replaces cros_ec_cmd_xfer_status (by marking this function static), we introduce unnecessary CPU load.",
+      "revId": "a64340ebc20311f2c793d1d5e401a9e674c986c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3853a1_e82d0902",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-03T02:18:06Z",
+      "side": 1,
+      "message": "Ack\n\nIn any case, I don\u0027t find a need to carry this forward at the moment, so happy to abandon.",
+      "parentUuid": "8cdb9b34_59731516",
       "revId": "a64340ebc20311f2c793d1d5e401a9e674c986c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

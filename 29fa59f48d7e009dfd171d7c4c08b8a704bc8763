@@ -16,6 +16,24 @@
       "message": "See seanbot\u0027s reply, missing \"am from\" line.",
       "revId": "29fa59f48d7e009dfd171d7c4c08b8a704bc8763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0087c3c2_496abbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-02-03T10:51:30Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "dbd922a3_3d89b45a",
+      "revId": "29fa59f48d7e009dfd171d7c4c08b8a704bc8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

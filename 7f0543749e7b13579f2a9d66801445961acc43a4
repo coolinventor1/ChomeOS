@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dccc25a_4c5ca383",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T05:42:57Z",
+      "side": 1,
+      "message": "To neat, tab",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3eec611_bb5e401f",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 32
@@ -66,6 +89,24 @@
       "side": 1,
       "message": "could we ignore 80-character limit ?",
       "parentUuid": "13737569_c12be350",
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4458e132_23a88c26",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T05:42:57Z",
+      "side": 1,
+      "message": "It won\u0027t over 80-col.  You can leave NACK and check \"Resolved\" next time.",
+      "parentUuid": "5b66d855_571654d5",
       "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

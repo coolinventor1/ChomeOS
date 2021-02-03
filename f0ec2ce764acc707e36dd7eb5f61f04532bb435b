@@ -175,6 +175,24 @@
       "parentUuid": "8188b59b_3e3321de",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67878f0_dc201247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-03T05:42:08Z",
+      "side": 1,
+      "message": "Hi Yidi, you can drop those reverts and following patches:\n\nFROMLIST: drm/mediatek: add support for mediatek SOC MT8192\nFROMLIST: drm/mediatek: add DDP support for MT8192\nFROMLIST: drm/mediatek: add matrix bits private data for ccorr\nFROMLIST: drm/mediatek: separate ccorr module\nFROMLIST: drm/mediatek: fix aal size config\nFROMLIST: drm/mediatek: Add pm runtime support for color\nFROMLIST: drm/mediatek: Add pm runtime support for gamma\nFROMLIST: drm/mediatek: enable OVL_LAYER_SMI_ID_EN for multi-layer usecase\nFROMLIST: drm/mediatek: add component RDMA4\nFROMLIST: drm/mediatek: add component POSTMASK\nFROMLIST: drm/mediatek: add component OVL_2L2\nFROMLIST: This patch add support for mediatek SOC MT8183\nFROMLIST: drm/mediatek: add DDP support for MT8183\nFROMLIST: drm/mediatek: enable dither function\nFROMLIST: drm/mediatek: add has_dither private data for gamma\nFROMLIST: drm/mediatek: separate gamma module\nFROMLIST: drm/mediatek: add fifo_size into rdma private data\n\n\nthey are refreshed here: CL:2649805. So you can put the whole asurada ToT on top of this stack.\n\nThen apply these:\nFROMLIST: drm/mediatek: add RDMA fifo size error handle\nFROMLIST: drm/mediatek: Add pm runtime support for color\nFROMLIST: drm/mediatek: Add pm runtime support for gamma\nBACKPORT: FROMLIST: drm/mediatek: Add pm runtime support for ovl and rdma\nBACKPORT: FROMLIST: drm/mediatek: Get rid of mtk_smi_larb_get/put\n\nthe last 2 has more conflicts so needs to be backport again. Here\u0027s my sandbox backport for the last 2:\n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/6e1b5472bb7e46137f222e558eee497996b9d93f\n- https://chromium.googlesource.com/chromiumos/third_party/kernel/+/4cd494b5f9a7598585800a22a12f1431fc7491e5 \n\nthanks",
+      "parentUuid": "53c979fa_c2754d37",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -88,6 +88,24 @@
       "parentUuid": "b410e95f_28580fe3",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c20520_6a6f2889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2021-02-04T23:48:13Z",
+      "side": 1,
+      "message": "With 13722 CPFE OS, I see improvements after disabling serial console. Across 5 attempts, I see a mean of 7.71 seconds with a max of 8.22 seconds.\n\nThe same OS with serial console messages clocked 13.79 seconds. So serial console has an impact of nearly 6 seconds. Thanks for re-checking.",
+      "parentUuid": "d709fe03_22479656",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

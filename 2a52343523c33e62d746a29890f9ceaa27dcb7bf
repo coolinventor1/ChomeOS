@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9239694e_1f830c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 316
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-04T07:38:05Z",
+      "side": 1,
+      "message": "Rebased onto CL:2649805.\n\nFix the conflicts in\n  FROMLIST: drm/mediatek: Add pm runtime support for color\n  FROMLIST: drm/mediatek: Add pm runtime support for gamma\n  BACKPORT: FROMLIST: drm/mediatek: Add pm runtime support for ovl and rdma\n  BACKPORT: FROMLIST: drm/mediatek: Get rid of mtk_smi_larb_get/put\n\nRevert:\n  \"arm64: mm: use single quantity to represent the PA to VA translation\"\n   (conflict with \"TEST-ONLY: restricted DMA squash\")\n  \"FROMGIT: soc: mediatek: pm-domains: Add domain regulator supply\"\n   (Kernel hangs at Mali driver even I add \".caps \u003d MTK_SCPD_DOMAIN_SUPPLY,\"\n    to \"MT8192_POWER_DOMAIN_MFG0\" in mt8192-pm-domains.h)\n\n@Clare and @Hsin-Yi, could you take a look at the revert changes ?",
+      "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

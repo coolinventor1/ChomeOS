@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce1eb4f_7be10aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-02-04T16:03:06Z",
+      "side": 1,
+      "message": "Looks like the Sean bot is angry.\nCan you use src/platform/dev/contrib/fromupstream.py when pulling CLs, it does all the formatting for you.",
+      "revId": "efd5e45ef5a28cdf69e5c767332d900e9a2b1913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

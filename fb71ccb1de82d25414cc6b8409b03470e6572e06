@@ -16,6 +16,24 @@
       "message": "is this a regression ?\nif so when was it introduced ?",
       "revId": "fb71ccb1de82d25414cc6b8409b03470e6572e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5403c8ae_422e9bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-04T18:52:14Z",
+      "side": 1,
+      "message": "This was not caused by any regression, there was no driver support at all. Earlier the support was only provided for configuring through experimental feature.",
+      "parentUuid": "23693f55_08e6e33f",
+      "revId": "fb71ccb1de82d25414cc6b8409b03470e6572e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

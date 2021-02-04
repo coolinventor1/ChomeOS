@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e1354f_bdfde5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-04T07:45:55Z",
+      "side": 1,
+      "message": "update CL:2608090 (WIP: apusys: power: Add power interface for uP)",
+      "revId": "689e0b6a4fcd8bcb8283cc3fc7e31761d0e3db3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

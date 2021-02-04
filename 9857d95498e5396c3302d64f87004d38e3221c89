@@ -69,6 +69,24 @@
       "parentUuid": "e3a09459_9fb2d9f6",
       "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3875f109_04eac564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 315
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-04T23:35:07Z",
+      "side": 1,
+      "message": "Fixup: Please drop CL:2610534 and CL:2610535, add/squash CL:2667290. Thanks!",
+      "parentUuid": "6ee410de_84b9c144",
+      "revId": "9857d95498e5396c3302d64f87004d38e3221c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

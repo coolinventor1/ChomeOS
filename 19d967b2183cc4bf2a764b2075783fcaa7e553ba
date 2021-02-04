@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc0c97a_beb044b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-04T23:28:23Z",
+      "side": 1,
+      "message": "Looks good, all 4 patches except the sdm845 dt change we don\u0027t need. https://www.spinics.net/lists/netdev/msg715687.html",
+      "revId": "19d967b2183cc4bf2a764b2075783fcaa7e553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

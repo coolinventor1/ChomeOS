@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337725bf_1707ff84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-04T01:36:55Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this approach:\n\n- How do we synchronize this 15 seconds with when fwupd will run (it is currently not running as a daemon)?\n\n- How has this been verified ? I don\u0027t know how fwupd (which will deliver the firmware updates) interacts with this solution, so we really don\u0027t know about its efficacy. \"Regular\" BKC validation is not sufficient here.\n\n- Regarding the question raised earlier at the sync (something along the lines of: what if cros-ec-typec driver doesn\u0027t enumerate in 15 seconds?). The answer to that is: Since the EC has to be functional the minute we boot, if the cros-ec-typec driver has not enumerated within 15 seconds, it is not going to enumerate in the future and we require a reboot.\n\nThis kind of issue suggests to me that it is better to just expose a sysfs node to trigger this, and let fwupd or userspace do it. If there is a DA scenario, then one can just return an error. That is the better solution both for upstream and for whatever interim solution which is being planned.",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

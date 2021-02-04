@@ -68,6 +68,24 @@
       "parentUuid": "f6b01959_e6118c8a",
       "revId": "d62a488aa6dc124b2d94d9efb4761b18f70e7a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec09f6a2_445f7f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-04T01:38:58Z",
+      "side": 1,
+      "message": "It means you should cherry-pick this CL based on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2645271 and upload them together.\nBut, I think we are OK to commit this since CL:2645271 is merged now.",
+      "parentUuid": "e081e439_fb0467ea",
+      "revId": "d62a488aa6dc124b2d94d9efb4761b18f70e7a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "57f764b1_37bcd405",
       "revId": "0c5c8089d8607e50f734d8b0ba29f7d071a21d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1e33bd_9148369b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-02-04T17:18:26Z",
+      "side": 1,
+      "message": "This is bitblt feature. Looks like this caused a regression on Vento. Please check with Vento team if the regression affects Mistral too ?",
+      "parentUuid": "fd56b5d0_b38a477d",
+      "revId": "0c5c8089d8607e50f734d8b0ba29f7d071a21d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

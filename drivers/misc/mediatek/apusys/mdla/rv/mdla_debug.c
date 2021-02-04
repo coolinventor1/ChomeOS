@@ -11,9 +11,7 @@
 #include <linux/string.h>
 
 #include "mdla_debug.h"
-#include <apu_ipi_id.h>
 #include <apu_ctrl_rpmsg.h>
-#include <apu_mbox.h>
 
 #define MDLA_PMU_COUNT_NUMBER 15
 

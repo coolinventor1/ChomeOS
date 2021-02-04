@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23693f55_08e6e33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-02-04T18:42:51Z",
+      "side": 1,
+      "message": "is this a regression ?\nif so when was it introduced ?",
+      "revId": "fb71ccb1de82d25414cc6b8409b03470e6572e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

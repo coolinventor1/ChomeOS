@@ -46,6 +46,53 @@
       },
       "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed77f318_22fbcfb8",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-04T09:44:02Z",
+      "side": 1,
+      "message": "Got it. Thanks for confirming.\n\nOne final question: Have you normalized the configs after making these modifications?\n\n(In case you don\u0027t already know) To run normalization, use the following recipe (from chroot) to modify your configs:\n\n cat \u003c\u003cEND | tee -a \\\n \tchromeos/config/x86_64/chromeos-intel-pineview.flavour.config\n CONFIG_FOO\u003dy\n END\n \n ./chromeos/scripts/kernelconfig olddefconfig",
+      "parentUuid": "f7e7f280_1c004265",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa379c7a_8ea69c1b",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-04T09:44:02Z",
+      "side": 1,
+      "message": "I think this shouldn\u0027t be needed. If you\u0027re able to run the lane margining tests, it suggests DEBUG_FS is already enabled, right?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

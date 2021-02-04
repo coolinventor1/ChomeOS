@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d5cab_0201bf38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-04T03:17:11Z",
+      "side": 1,
+      "message": "Refresh FROMGIT please:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/log/?h\u003dmediatek-drm-next",
+      "revId": "7b71ccd74ed9207fb3523dde3d4fbd69e9e6b929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

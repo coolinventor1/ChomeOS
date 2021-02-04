@@ -16,6 +16,24 @@
       "message": "Do you know why there are conflicts? Is there a change or two missing? Or is it a lot?",
       "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbfa93c_d11e9bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-02-04T23:54:37Z",
+      "side": 1,
+      "message": "It was a very minor conflict and occurred due to an additional line just below the change. https://www.spinics.net/lists/netdev/msg709805.html is the only change missing in our tree which causes conflict.",
+      "parentUuid": "1d14d3dc_254c02a9",
+      "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "337725bf_1707ff84",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1de32f_2f1c745b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-04T04:05:28Z",
+      "side": 1,
+      "message": "\u003e Cros EC driver is not going to be available until 12+ seconds into OS boot. So we are limited by this timing constraint, in all cases.\n\u003e Let\u0027s discuss this with Daniel / Diego about the timings of fwupd / retimer fw update.\n\nSure. It would be good to get some telemetry / detailed timing data for the above assertion. That number seems significantly longer than other Cros EC drivers.\nIf nothing else it will help inform future driver design.\n\n\u003e \n\u003e Mika has reservations about the sysfs node / trigger via user space approach, as he sees it having an impact on the user experience and a consistent driver behavior, based on our earlier / internal discussion on this idea.\n\nRight, but I don\u0027t see it as any different than a delayed work queue; the only difference is in 1 case it\u0027s being triggered by the driver itself, and in the other case it\u0027s a sysfs knob.",
+      "parentUuid": "ea2f82b5_2aa35257",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

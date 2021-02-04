@@ -16,6 +16,24 @@
       "message": "Is it replaced by CL:2661151 ?",
       "revId": "9c947d5134fa114695d9cd930b321b306ebf9c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a152924c_b2e7f3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-04T04:12:05Z",
+      "side": 1,
+      "message": "Yes! And dts also needs to be changed like CL:2662597",
+      "parentUuid": "0ffc4d4a_5243befb",
+      "revId": "9c947d5134fa114695d9cd930b321b306ebf9c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d14d3dc_254c02a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-04T23:28:03Z",
+      "side": 1,
+      "message": "Do you know why there are conflicts? Is there a change or two missing? Or is it a lot?",
+      "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

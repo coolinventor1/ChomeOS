@@ -70,6 +70,24 @@
       "parentUuid": "ba1de32f_2f1c745b",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d709fe03_22479656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2021-02-04T19:06:35Z",
+      "side": 1,
+      "message": "I did the same thing with 12+ seconds across 10+ measurements.\nI removed rootfs verification and had some kernel cmdline changes (for serial messages). Let me try with the latest CPFE + this message.",
+      "parentUuid": "b410e95f_28580fe3",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

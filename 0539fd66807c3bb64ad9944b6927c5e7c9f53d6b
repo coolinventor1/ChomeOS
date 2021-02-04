@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1747cac2_c0cb72ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-02-04T22:45:49Z",
+      "side": 1,
+      "message": "Didn\u0027t stable pick this up for stable/5.10.y? Does CrOS auto sync from there?",
+      "revId": "0539fd66807c3bb64ad9944b6927c5e7c9f53d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "ea2f82b5_2aa35257",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b410e95f_28580fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-04T04:31:40Z",
+      "side": 1,
+      "message": "\u003e \u003e Cros EC driver is not going to be available until 12+ seconds into OS boot. So we are limited by this timing constraint, in all cases.\n\u003e \u003e Let\u0027s discuss this with Daniel / Diego about the timings of fwupd / retimer fw update.\n\u003e \n\u003e Sure. It would be good to get some telemetry / detailed timing data for the above assertion. That number seems significantly longer than other Cros EC drivers.\n\u003e If nothing else it will help inform future driver design.\n\nFYI, I just did a quick measurement on Voxel (basically a print at the end of a successful cros-ec-typec probe):\n```\ndiff --git a/drivers/platform/chrome/cros_ec_typec.c b/drivers/platform/chrome/cros_ec_typec.c\nindex 7b93dfd02999..501b2da3f10d 100644\n--- a/drivers/platform/chrome/cros_ec_typec.c\n+++ b/drivers/platform/chrome/cros_ec_typec.c\n@@ -1118,6 +1118,7 @@ static int cros_typec_probe(struct platform_device *pdev)\n        if (ret \u003c 0)\n                goto unregister_ports;\n \n+       dev_info(dev, \"PROBE DONE\\n\");\n        return 0;\n \n unregister_ports:\n```\n\nAcross 5 measurements, I found a mean timestamp of 6.4126146 seconds, with a max of 6.5009 seconds (this includes a couple of iterations performing cold reboots)\n\nSo 12+ seconds seems like it\u0027s off of where it should be.",
+      "parentUuid": "ba1de32f_2f1c745b",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

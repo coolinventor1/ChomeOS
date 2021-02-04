@@ -2156,16 +2156,6 @@
 			#iommu-cells = <1>;
 		};
 
-		apu_mailbox {
-			compatible = "mediatek,apu_mailbox";
-			reg = <0 0x19000000 0 0x1000>;
-			reg-names = "mbox_reg";
-			interrupts = <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH>,
-				     <GIC_SPI 405 IRQ_TYPE_LEVEL_HIGH>;
-			interrupt-names = "mbox0_irq",
-					  "mbox1_irq";
-		};
-
 		apusys_rv@19001000 {
 			compatible = "mediatek,apusys_rv";
 			reg = <0 0x19000000 0 0x1000>,
@@ -2182,8 +2172,10 @@
 				    "md32_tcm";
 			mediatek,apusys_power = <&apusys_power>;
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
-			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "apu_wdt";
+			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_wdt",
+					  "mbox0_irq";
 			apu_ctrl {
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";

@@ -11,7 +11,6 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/reviser/2.0/common
 
 ccflags-y += -I$(srctree)/drivers/rpmsg/
 
-obj-y += apu_mbox.o
 obj-y += apu_ctrl_rpmsg.o
 obj-y += apusys_core.o
 obj-y += mtk_apu_rpmsg.o

@@ -23,9 +23,7 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_core.h"
 
-#include <apu_ipi_id.h>
 #include <apu_ctrl_rpmsg.h>
-#include <apu_mbox.h>
 
 #define LOCAL_DEBUG		(1)
 #define WAIT_REMOTE_TIMEOUT	(200 * 1000) // 200 ms
@@ -364,17 +362,6 @@ int power_wrapper_send(struct power_cmd_AP *pcmd,
 
 	// call uninit in remove time
 	// power_wrapper_uninit();
-	return ret;
-}
-
-int power_wrapper_wakeup_rpc(void)
-{
-	int ret = 0;
-
-	apu_mailbox_write_inbox_dummy(APU_IPI_POWER_ON_DUMMY);
-	// MUST do this delay
-	udelay(50);
-
 	return ret;
 }
 

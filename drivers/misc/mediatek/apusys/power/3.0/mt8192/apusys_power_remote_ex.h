@@ -97,7 +97,6 @@ int power_wrapper_init(struct apusys_core_info *info);
 void power_wrapper_uninit(void);
 int power_wrapper_send(struct power_cmd_AP *pcmd,
 			uint32_t *data0, uint32_t *data1);
-int power_wrapper_wakeup_rpc(void);
 void debug_power_wrapper(uint8_t start);
 void sync_stat_from_uP(void);
 int get_uP_boot_state(void);

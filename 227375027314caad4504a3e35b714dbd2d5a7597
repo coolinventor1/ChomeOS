@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a46fd5_e19814fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-05T19:56:12Z",
+      "side": 1,
+      "message": "Got all 4 patches from https://www.spinics.net/lists/netdev/msg718691.html",
+      "revId": "227375027314caad4504a3e35b714dbd2d5a7597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

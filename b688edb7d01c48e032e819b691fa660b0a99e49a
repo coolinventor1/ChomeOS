@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9589174_2451d104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-05T23:40:05Z",
+      "side": 1,
+      "message": "I\u0027d like another set of eyes.",
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a2b380_d8d04246",
@@ -102,6 +119,30 @@
       "writtenOn": "2021-02-05T23:35:06Z",
       "side": 1,
       "message": "Yes, that is where I got the idea for this hack.",
+      "parentUuid": "75736331_1c74e8b9",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7164a7d2_f82fab07",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-05T23:40:05Z",
+      "side": 1,
+      "message": "\u003e Seems like people in that thread may be baking a similar solution to this.\n\nActually, I\u0027m not sure. It was mentioned in this branch:\nhttps://lore.kernel.org/lkml/20210205191105.128c6e48@coco.lan/\n\nbut nobody posted or agreed to a patch. Maybe we should post this.",
       "parentUuid": "75736331_1c74e8b9",
       "range": {
         "startLine": 1107,

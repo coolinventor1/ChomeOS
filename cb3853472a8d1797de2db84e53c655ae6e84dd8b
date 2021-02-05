@@ -16,6 +16,24 @@
       "message": "hmm, doesn\u0027t this depend on [1]?\n\n[1] 7690aa1cdf7c netlink: limit recursion depth in policy validation",
       "revId": "cb3853472a8d1797de2db84e53c655ae6e84dd8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce38da3c_0442a752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2021-02-05T08:10:00Z",
+      "side": 1,
+      "message": "Yes! Otherwise, userspace can create a message that will recurse as long as the message is. Since there isn\u0027t really much of a message size limit, you could recurse pretty deeply and quite likely overrun the stack.",
+      "parentUuid": "4dd71486_adce3db3",
+      "revId": "cb3853472a8d1797de2db84e53c655ae6e84dd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

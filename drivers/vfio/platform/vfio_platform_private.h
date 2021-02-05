@@ -9,6 +9,7 @@
 
 #include <linux/types.h>
 #include <linux/interrupt.h>
+#include <linux/vfio.h>
 
 #define VFIO_PLATFORM_OFFSET_SHIFT   40
 #define VFIO_PLATFORM_OFFSET_MASK (((u64)(1) << VFIO_PLATFORM_OFFSET_SHIFT) - 1)
@@ -73,11 +74,47 @@ struct pinctrl_devres {
 	int				num_gpio_func;
 };
 
+struct vfio_platform_ext_irq {
+	u32				type;
+	u32				subtype;
+	u32				flags;
+	struct eventfd_ctx		*trigger;
+};
+
+struct vfio_platform_device;
+struct vfio_platform_ext_region;
+
+struct vfio_platform_regops {
+	size_t	(*rw)(struct vfio_platform_device *vdev, char __user *buf,
+		      size_t count, loff_t *ppos, bool iswrite);
+	void	(*release)(struct vfio_platform_device *vdev,
+			   struct vfio_platform_ext_region *region);
+	int	(*mmap)(struct vfio_platform_device *vdev,
+			struct vfio_platform_ext_region *region,
+			struct vm_area_struct *vma);
+	int	(*add_capability)(struct vfio_platform_device *vdev,
+				  struct vfio_platform_ext_region *region,
+				  struct vfio_info_cap *caps);
+};
+
+struct vfio_platform_ext_region {
+	u32				type;
+	u32				subtype;
+	const struct vfio_platform_regops *ops;
+	void				*data;
+	size_t				size;
+	u32				flags;
+};
+
 struct vfio_platform_device {
 	struct vfio_platform_region	*regions;
 	u32				num_regions;
+	struct vfio_platform_ext_region	*ext_region;
+	int				num_ext_regions;
 	struct vfio_platform_irq	*irqs;
 	u32				num_irqs;
+	struct vfio_platform_ext_irq	*ext_irqs;
+	int				num_ext_irqs;
 	int				refcnt;
 	struct mutex			igate;
 	struct module			*parent_module;
@@ -91,6 +128,8 @@ struct vfio_platform_device {
 	struct intercon_devres		intercon_res;
 	struct phy_devres		phy_res;
 	struct pinctrl_devres		pinctrl_res;
+	u8				*fault_pages;
+	struct mutex			fault_queue_lock;
 
 	/*
 	 * These fields should be filled by the bus specific binder
@@ -128,6 +167,12 @@ extern int vfio_platform_set_irqs_ioctl(struct vfio_platform_device *vdev,
 					uint32_t flags, unsigned index,
 					unsigned start, unsigned count,
 					void *data);
+
+int vfio_platform_get_ext_irq_index(struct vfio_platform_device *vdev,
+			       unsigned int type, unsigned int subtype);
+int vfio_platform_register_irq(struct vfio_platform_device *vdev,
+			  unsigned int type, unsigned int subtype,
+			  u32 flags);
 
 struct vfio_vhost_req;
 extern int vfio_platform_clk_init(struct vfio_platform_device *vdev);

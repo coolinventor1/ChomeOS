@@ -175,6 +175,24 @@
       "parentUuid": "64508a8f_2724fd8f",
       "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e525b2e3_a5db5214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T06:07:40Z",
+      "side": 1,
+      "message": "NACK.",
+      "parentUuid": "1500dfa4_16ec5c63",
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

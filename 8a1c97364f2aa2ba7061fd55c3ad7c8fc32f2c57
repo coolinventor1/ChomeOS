@@ -34,6 +34,24 @@
       "parentUuid": "b9cc9258_805cb7dc",
       "revId": "8a1c97364f2aa2ba7061fd55c3ad7c8fc32f2c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa6fe85_a1786fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T06:07:40Z",
+      "side": 1,
+      "message": "NACK.\n\nI didn\u0027t see \"mediatek,mt8192-vcodec-dec\" it in Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt.  And you shouldn\u0027t merge them.\n\nYou need a separate patch for adding new compatible string (to emphasize \"this is a new DT binding\").",
+      "parentUuid": "241fb781_e9b401fc",
+      "revId": "8a1c97364f2aa2ba7061fd55c3ad7c8fc32f2c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

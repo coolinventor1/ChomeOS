@@ -34,6 +34,24 @@
       "parentUuid": "4dd71486_adce3db3",
       "revId": "cb3853472a8d1797de2db84e53c655ae6e84dd8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd38a59_6eb8f8fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-02-05T21:07:53Z",
+      "side": 1,
+      "message": "Ack. Pulling the other patch as well.",
+      "parentUuid": "ce38da3c_0442a752",
+      "revId": "cb3853472a8d1797de2db84e53c655ae6e84dd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

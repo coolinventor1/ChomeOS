@@ -979,6 +979,51 @@ void cam_eeprom_shutdown(struct cam_eeprom_ctrl_t *e_ctrl)
 	e_ctrl->cam_eeprom_state = CAM_EEPROM_INIT;
 }
 
+int cam_eeprom_nvmem_read(struct cam_eeprom_ctrl_t *e_ctrl, unsigned int off,
+			  void *val, size_t count)
+{
+	struct cam_eeprom_soc_private *soc_private;
+	struct cam_eeprom_memory_map_t map = {
+		.mem = {
+			.addr = off,
+			.addr_type = CAMERA_SENSOR_I2C_TYPE_WORD,
+			.data_type = CAMERA_SENSOR_I2C_TYPE_BYTE,
+			.valid_size = count,
+		},
+	};
+	struct cam_eeprom_memory_block_t block = {
+		.num_map = 1,
+		.map = &map,
+		.mapdata = val,
+	};
+	int rc;
+
+	mutex_lock(&e_ctrl->eeprom_mutex);
+
+	soc_private =
+		(struct cam_eeprom_soc_private *)e_ctrl->soc_info.soc_private;
+	rc = cam_eeprom_power_up(e_ctrl, &soc_private->power_info);
+	if (rc) {
+		CAM_ERR(CAM_EEPROM, "failed rc %d", rc);
+		goto unlock;
+	}
+
+	rc = cam_eeprom_read_memory(e_ctrl, &block);
+	if (rc) {
+		CAM_ERR(CAM_EEPROM,
+			"read_eeprom_memory failed");
+		goto power_down;
+	}
+
+power_down:
+	cam_eeprom_power_down(e_ctrl);
+
+unlock:
+	mutex_unlock(&e_ctrl->eeprom_mutex);
+
+	return rc;
+}
+
 /**
  * cam_eeprom_driver_cmd - Handle eeprom cmds
  * @e_ctrl:     ctrl structure

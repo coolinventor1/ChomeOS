@@ -11,6 +11,9 @@
  * GNU General Public License for more details.
  */
 
+#include "linux/mutex.h"
+#include <linux/nvmem-provider.h>
+
 #include "cam_eeprom_dev.h"
 #include "cam_req_mgr_dev.h"
 #include "cam_eeprom_soc.h"
@@ -135,8 +138,17 @@ static struct v4l2_subdev_ops cam_eeprom_subdev_ops = {
 	.core = &cam_eeprom_subdev_core_ops,
 };
 
+static int cam_eeprom_read(void *priv, unsigned int off, void *val,
+			   size_t count)
+{
+	struct cam_eeprom_ctrl_t *e_ctrl = priv;
+
+	return cam_eeprom_nvmem_read(e_ctrl, off, val, count);
+}
+
 static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 {
+	struct nvmem_config nvmem_config = { };
 	int rc = 0;
 
 	e_ctrl->v4l2_dev_str.internal_ops = &cam_eeprom_internal_ops;
@@ -153,6 +165,24 @@ static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 	if (rc)
 		CAM_ERR(CAM_SENSOR, "Fail with cam_register_subdev");
 
+	nvmem_config.name = e_ctrl->device_name;
+	nvmem_config.dev = e_ctrl->soc_info.dev;
+	nvmem_config.read_only = true;
+	nvmem_config.root_only = false;
+	nvmem_config.owner = THIS_MODULE;
+	nvmem_config.compat = true;
+	nvmem_config.base_dev = e_ctrl->soc_info.dev;
+	nvmem_config.reg_read = cam_eeprom_read;
+	nvmem_config.priv = e_ctrl;
+	nvmem_config.stride = 1;
+	nvmem_config.word_size = 1;
+	/* FIXME: Get a real size. */
+	nvmem_config.size = 16384;
+
+	e_ctrl->nvmem = devm_nvmem_register(e_ctrl->soc_info.dev,
+					    &nvmem_config);
+	if (IS_ERR(e_ctrl->nvmem))
+		return PTR_ERR(e_ctrl->nvmem);
 	return rc;
 }
 

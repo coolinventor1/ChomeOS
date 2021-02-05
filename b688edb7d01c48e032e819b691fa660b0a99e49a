@@ -39,6 +39,30 @@
       },
       "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93092c8a_e7974670",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-05T23:29:06Z",
+      "side": 1,
+      "message": "Unfortunately there is both userspace and in-kernel code which takes LINUX_VERSION_CODE apart and assumes 8-bit spacing. There was some discussion upstream about it, including an attempt in -next to make it 16 bit. AFAIK that had to be abandoned.\nSee https://lore.kernel.org/lkml/7pR0YCctzN9phpuEChlL7_SS6auHOM80bZBcGBTZPuMkc6XjKw7HUXf9vZUPi-IaV2gTtsRVXgywQbja8xpzjGRDGWJsVYSGQN5sNuX1yaQ\u003d@protonmail.com/#r for the discussion of the problem.",
+      "parentUuid": "57a2b380_d8d04246",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

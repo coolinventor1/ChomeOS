@@ -11,6 +11,9 @@
  * GNU General Public License for more details.
  */
 
+#include "linux/mutex.h"
+#include <linux/nvmem-provider.h>
+
 #include "cam_eeprom_dev.h"
 #include "cam_req_mgr_dev.h"
 #include "cam_eeprom_soc.h"
@@ -135,8 +138,17 @@ static struct v4l2_subdev_ops cam_eeprom_subdev_ops = {
 	.core = &cam_eeprom_subdev_core_ops,
 };
 
+static int cam_eeprom_read(void *priv, unsigned int off, void *val,
+			   size_t count)
+{
+	struct cam_eeprom_ctrl_t *e_ctrl = priv;
+
+	return cam_eeprom_nvmem_read(e_ctrl, off, val, count);
+}
+
 static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 {
+	struct nvmem_config nvmem_config = { };
 	int rc = 0;
 
 	e_ctrl->v4l2_dev_str.internal_ops = &cam_eeprom_internal_ops;
@@ -150,10 +162,29 @@ static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 	e_ctrl->v4l2_dev_str.token = e_ctrl;
 
 	rc = cam_register_subdev(&(e_ctrl->v4l2_dev_str));
-	if (rc)
+	if (rc) {
 		CAM_ERR(CAM_SENSOR, "Fail with cam_register_subdev");
+		return rc;
+	}
 
-	return rc;
+	nvmem_config.name = e_ctrl->device_name;
+	nvmem_config.dev = e_ctrl->soc_info.dev;
+	nvmem_config.read_only = true;
+	nvmem_config.root_only = false;
+	nvmem_config.owner = THIS_MODULE;
+	nvmem_config.compat = true;
+	nvmem_config.base_dev = e_ctrl->soc_info.dev;
+	nvmem_config.reg_read = cam_eeprom_read;
+	nvmem_config.priv = e_ctrl;
+	nvmem_config.stride = 1;
+	nvmem_config.word_size = 1;
+	/* FIXME: Get a real size. */
+	nvmem_config.size = 16384;
+
+	e_ctrl->nvmem = nvmem_register(&nvmem_config);
+	if (IS_ERR(e_ctrl->nvmem))
+		return PTR_ERR(e_ctrl->nvmem);
+	return 0;
 }
 
 static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
@@ -249,6 +280,8 @@ static int cam_eeprom_i2c_driver_remove(struct i2c_client *client)
 		CAM_ERR(CAM_EEPROM, "eeprom device is NULL");
 		return -EINVAL;
 	}
+
+	nvmem_unregister(e_ctrl->nvmem);
 
 	soc_private =
 		(struct cam_eeprom_soc_private *)e_ctrl->soc_info.soc_private;
@@ -388,6 +421,8 @@ static int cam_eeprom_spi_driver_remove(struct spi_device *sdev)
 		return -EINVAL;
 	}
 
+	nvmem_unregister(e_ctrl->nvmem);
+
 	soc_info = &e_ctrl->soc_info;
 	for (i = 0; i < soc_info->num_clk; i++)
 		devm_clk_put(soc_info->dev, soc_info->clk[i]);
@@ -498,6 +533,8 @@ static int cam_eeprom_platform_driver_remove(struct platform_device *pdev)
 
 	CAM_INFO(CAM_EEPROM, "Platform driver remove invoked");
 	soc_info = &e_ctrl->soc_info;
+
+	nvmem_unregister(e_ctrl->nvmem);
 
 	for (i = 0; i < soc_info->num_clk; i++)
 		devm_clk_put(soc_info->dev, soc_info->clk[i]);

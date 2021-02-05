@@ -229,6 +229,24 @@
       "parentUuid": "f2c7675b_6a3d3562",
       "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f78495_1692f356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 312
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-05T04:43:38Z",
+      "side": 1,
+      "message": "We are merging stacks below CL:2649805, so don\u0027t rebase them again, thanks!",
+      "parentUuid": "ccc1a4e3_5664fb51",
+      "revId": "f0ec2ce764acc707e36dd7eb5f61f04532bb435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

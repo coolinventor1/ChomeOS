@@ -16,6 +16,23 @@
       "message": "LGTM Since this is only being enabled on the factory testing branch.",
       "revId": "449bab363eeecfa45cb1129f606b01a5e08f66b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae9d125_d219e222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-05T07:44:05Z",
+      "side": 1,
+      "message": "ALso, please confirm (just for the record), that this branch is not going to be shipped.\n\nThanks!",
+      "revId": "449bab363eeecfa45cb1129f606b01a5e08f66b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

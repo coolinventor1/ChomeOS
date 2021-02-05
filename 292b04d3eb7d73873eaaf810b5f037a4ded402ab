@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41261851_27859007",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T06:04:11Z",
+      "side": 1,
+      "message": "There are 2 mt8173.  And you shouldn\u0027t put mt8192-vcodec-dec here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "292b04d3eb7d73873eaaf810b5f037a4ded402ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af6597b_6e476a9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T04:54:26Z",
+      "side": 1,
+      "message": "enum mtk_vdec_hw_arch {\n\tMTK_VDEC_PURE_SIN_CORE,\n\tMTK_VDEC_LAT_SIN_CORE,\n\tMTK_VDEC_LAT_DUAL_CORE,\n};\n\nIf they are 1-to-1 mapping, I failed to map PURE_SIN_CORE to lat_core (because it looks like no lat).",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "469cba79f08c112c36af9648b32817c4abe7177d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7788c3a_fb103e08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T04:54:26Z",
+      "side": 1,
+      "message": "Everything looks good, except one question on the commit message.",
+      "revId": "469cba79f08c112c36af9648b32817c4abe7177d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

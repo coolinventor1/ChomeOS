@@ -68,6 +68,24 @@
       "message": "Hi Yidi, could you help squash https://crrev.com/c/2219615, https://crrev.com/c/2336416, https://crrev.com/c/2635466 and https://crrev.com/c/2655815? Thanks.",
       "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be58e101_931ba50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 316
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-05T11:02:28Z",
+      "side": 1,
+      "message": "Do you mean\nfixup\nCL:2655815 FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: Add BT UART node\ninto\nCL:2219615 CHROMIUM: arm64: dts: mt8192: asurada: Add BT UART node\nand\nfixup\nCL:2638997 FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: support wake on bluetooth\ninto\nCL:2635466 CHROMIUM: arm64: dts: mt8192: asurada: support wake on bluetooth\n\n?",
+      "parentUuid": "72759870_f6539bb5",
+      "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "4fbfa93c_d11e9bd2",
       "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b35fdc_37441357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-02-05T02:30:55Z",
+      "side": 1,
+      "message": "Sure. No hurry. This series is not urgent. \n\nActually missing patch that matters is https://www.spinics.net/lists/netdev/msg709354.html. \nThis patch touches 46 files and it creates many conflicts if I pull it in our tree.  So I guess it would be easy to just BACKPORT this patch. Conflict  resolution was very minor as this CL removes block of code.",
+      "parentUuid": "c6c9deea_d6e087de",
+      "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "c6c9deea_d6e087de",
       "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6451e52_a0fcaa6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-05T17:08:33Z",
+      "side": 1,
+      "message": "BACKPORT sounds good then. Thanks.",
+      "parentUuid": "86b35fdc_37441357",
+      "revId": "6911839133f571eca14ead1db120f8d5d97440f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

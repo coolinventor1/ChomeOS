@@ -133,9 +133,11 @@ enum arm_smmu_cbar_type {
 #define ARM_SMMU_CBAR_S1_MEMATTR_WB	0xf
 #define ARM_SMMU_CBAR_S1_BPSHCFG	GENMASK(9, 8)
 #define ARM_SMMU_CBAR_S1_BPSHCFG_NSH	3
+#define ARM_SMMU_CBAR_S12_CBNDX		GENMASK(15, 8)
 #define ARM_SMMU_CBAR_VMID		GENMASK(7, 0)
 
 #define ARM_SMMU_GR1_CBFRSYNRA(n)	(0x400 + ((n) << 2))
+#define ARM_SMMU_CBFRSYNRA_SID		GENMASK(15, 0)
 
 #define ARM_SMMU_GR1_CBA2R(n)		(0x800 + ((n) << 2))
 #define ARM_SMMU_CBA2R_VMID16		GENMASK(31, 16)
@@ -222,6 +224,7 @@ enum arm_smmu_cbar_type {
 #define ARM_SMMU_CB_FAR			0x60
 
 #define ARM_SMMU_CB_FSYNR0		0x68
+#define ARM_SMMU_FSYNR0_ATOF		BIT(9)
 #define ARM_SMMU_FSYNR0_WNR		BIT(4)
 
 #define ARM_SMMU_CB_S1_TLBIVA		0x600
@@ -337,6 +340,7 @@ enum arm_smmu_context_fmt {
 
 struct arm_smmu_cfg {
 	u8				cbndx;
+	u8				cbndx_s2;
 	u8				irptndx;
 	union {
 		u16			asid;
@@ -367,17 +371,25 @@ struct arm_smmu_domain {
 	struct arm_smmu_device		*smmu;
 	struct io_pgtable_ops		*pgtbl_ops;
 	const struct iommu_flush_ops	*flush_ops;
+	const struct iommu_flush_ops	*flush_ops_s1;
 	struct arm_smmu_cfg		cfg;
+	struct arm_smmu_cfg		cfg_s1;
 	enum arm_smmu_domain_stage	stage;
 	bool				non_strict;
+	bool				abort;
+	bool				bypass;
 	struct mutex			init_mutex; /* Protects smmu pointer */
 	spinlock_t			cb_lock; /* Serialises ATS1* ops and TLB syncs */
 	struct iommu_domain		domain;
 	bool				sys_cache;
+	struct list_head		devices;
+	spinlock_t			devices_lock;
 };
 
 struct arm_smmu_master_cfg {
 	struct arm_smmu_device		*smmu;
+	struct device			*dev;
+	struct list_head		domain_head;
 	s16				smendx[];
 };
 

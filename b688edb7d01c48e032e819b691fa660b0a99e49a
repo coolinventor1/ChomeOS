@@ -16,6 +16,29 @@
       "message": "This is a substantial change, so I am adding a lot of people to the CL for feedback. Please feel free to remove yourself or add others as you see fit. In general you may see yourself added if you signed  or reviewed a patch introducing something like \u0027#if (LINUX_VERSION_CODE \u003e\u003d KERNEL_VERSION(4, 5, 0))\u0027.\n\nNote that we can\u0027t just ignore the problem because the merge of v4.4.256 into chromeos-4.4 doesn\u0027t build without this (or a similar) change. If anyone has a better idea on how to solve the problem, please let me know.\n",
       "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a2b380_d8d04246",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-05T23:19:55Z",
+      "side": 1,
+      "message": "is there something saying this has to stick to 8 bits? Is this part of the user-space API anywhere?",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

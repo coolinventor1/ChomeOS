@@ -103,6 +103,24 @@
       "message": "Rebased onto CL:2649805.\n\nMove following patches to the head of the chain.\n  CL:2172367 BACKPORT: FROMLIST: drm/mediatek: add mt8183 dpi dual edge support\n  CL:2172366 FROMLIST: drm/mediatek: dpi dual edge support\n  CL:2675944 UPSTREAM: drm/mediatek: add mt8183 dpi clock factor\n\nPick:\n  CL:2671585 XHCI: fix usb can\u0027t recognize issue\n  CL:2675521 CHROMIUM: PCI: mediatek: PCIe host driver for set affinity",
       "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335370cb_5b81156f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 316
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-05T12:12:26Z",
+      "side": 1,
+      "message": "Just squash the CLs into one. Otherwise it might be a little bit messy.",
+      "parentUuid": "be58e101_931ba50c",
+      "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141feb17_d9191178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-05T23:01:57Z",
+      "side": 1,
+      "message": "This is a substantial change, so I am adding a lot of people to the CL for feedback. Please feel free to remove yourself or add others as you see fit. In general you may see yourself added if you signed  or reviewed a patch introducing something like \u0027#if (LINUX_VERSION_CODE \u003e\u003d KERNEL_VERSION(4, 5, 0))\u0027.\n\nNote that we can\u0027t just ignore the problem because the merge of v4.4.256 into chromeos-4.4 doesn\u0027t build without this (or a similar) change. If anyone has a better idea on how to solve the problem, please let me know.\n",
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

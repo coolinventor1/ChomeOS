@@ -56,6 +56,9 @@ static int qcom_adreno_smmu_set_ttbr0_cfg(const void *cookie,
 	struct io_pgtable *pgtable = io_pgtable_ops_to_pgtable(smmu_domain->pgtbl_ops);
 	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
 	struct arm_smmu_cb *cb = &smmu_domain->smmu->cbs[cfg->cbndx];
+	struct arm_smmu_master_cfg *cfg_dev;
+	struct iommu_fwspec *fwspec;
+	unsigned long flags;
 
 	/* The domain must have split pagetables already enabled */
 	if (cb->tcr[0] & ARM_SMMU_TCR_EPD1)
@@ -86,6 +89,13 @@ static int qcom_adreno_smmu_set_ttbr0_cfg(const void *cookie,
 	}
 
 	arm_smmu_write_context_bank(smmu_domain->smmu, cb->cfg->cbndx);
+
+	spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+	list_for_each_entry(cfg_dev, &smmu_domain->devices, domain_head) {
+		fwspec = dev_iommu_fwspec_get(cfg_dev->dev);
+		arm_smmu_domain_add_master_raw(smmu_domain, cfg_dev, fwspec);
+	}
+	spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
 
 	return 0;
 }

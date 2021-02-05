@@ -8,11 +8,14 @@
 
 #include <linux/device.h>
 #include <linux/acpi.h>
+#include <linux/circ_buf.h>
+#include <linux/eventfd.h>
 #include <linux/iommu.h>
 #include <linux/gpio/consumer.h>
 #include <linux/gpio/driver.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/nospec.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
@@ -208,6 +211,13 @@ static void vfio_platform_regions_cleanup(struct vfio_platform_device *vdev)
 
 	vdev->num_regions = 0;
 	kfree(vdev->regions);
+
+	for (i = 0; i < vdev->num_ext_regions; i++)
+		vdev->ext_region[i].ops->release(vdev, &vdev->ext_region[i]);
+
+	vdev->num_regions = 0;
+	kfree(vdev->ext_region);
+	vdev->ext_region = NULL; /* don't krealloc a freed pointer */
 }
 
 static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
@@ -223,6 +233,273 @@ static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
 
 	dev_warn(vdev->device, "no reset function found!\n");
 	return -EINVAL;
+}
+
+static int vfio_platform_register_dev_region(struct vfio_platform_device *vdev,
+				 unsigned int type, unsigned int subtype,
+				 const struct vfio_platform_regops *ops,
+				 size_t size, u32 flags, void *data)
+{
+	struct vfio_platform_ext_region *region;
+
+	region = krealloc(vdev->ext_region,
+			  (vdev->num_ext_regions + 1) * sizeof(*region),
+			  GFP_KERNEL);
+	if (!region)
+		return -ENOMEM;
+
+	vdev->ext_region = region;
+	vdev->ext_region[vdev->num_ext_regions].type = type;
+	vdev->ext_region[vdev->num_ext_regions].subtype = subtype;
+	vdev->ext_region[vdev->num_ext_regions].ops = ops;
+	vdev->ext_region[vdev->num_ext_regions].size = size;
+	vdev->ext_region[vdev->num_ext_regions].flags = flags;
+	vdev->ext_region[vdev->num_ext_regions].data = data;
+
+	vdev->num_ext_regions++;
+
+	return 0;
+}
+
+size_t vfio_platform_dma_fault_rw(struct vfio_platform_device *vdev,
+				  char __user *buf, size_t count, loff_t *ppos,
+				  bool iswrite)
+{
+	unsigned int i = VFIO_PLATFORM_OFFSET_TO_INDEX(*ppos) - vdev->num_regions;
+	loff_t pos = *ppos & VFIO_PLATFORM_OFFSET_MASK;
+	void *base = vdev->ext_region[i].data;
+	int ret = -EFAULT;
+
+	if (pos >= vdev->ext_region[i].size)
+		return -EINVAL;
+
+	count = min(count, (size_t)(vdev->ext_region[i].size - pos));
+
+	mutex_lock(&vdev->fault_queue_lock);
+
+	if (iswrite) {
+		struct vfio_region_dma_fault *header =
+			(struct vfio_region_dma_fault *)base;
+		u32 new_tail;
+
+		if (pos != 0 || count != 4) {
+			ret = -EINVAL;
+			goto unlock;
+		}
+
+		if (copy_from_user((void *)&new_tail, buf, count))
+			goto unlock;
+
+		if (new_tail > header->nb_entries) {
+			ret = -EINVAL;
+			goto unlock;
+		}
+		header->tail = new_tail;
+	} else {
+		if (copy_to_user(buf, base + pos, count))
+			goto unlock;
+	}
+	*ppos += count;
+	ret = count;
+unlock:
+	mutex_unlock(&vdev->fault_queue_lock);
+	return ret;
+}
+
+static void vfio_platform_dma_fault_release(struct vfio_platform_device *vdev,
+					    struct vfio_platform_ext_region *region)
+{
+	kfree(vdev->fault_pages);
+}
+
+static int vfio_platform_dma_fault_mmap(struct vfio_platform_device *vdev,
+					struct vfio_platform_ext_region *region,
+					struct vm_area_struct *vma)
+{
+	u64 phys_len, req_len, pgoff, req_start;
+	unsigned long long addr;
+	unsigned int ret;
+
+	phys_len = region->size;
+
+	req_len = vma->vm_end - vma->vm_start;
+	pgoff = vma->vm_pgoff &
+		((1U << (VFIO_PLATFORM_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
+	req_start = pgoff << PAGE_SHIFT;
+
+	/* only the second page of the producer fault region is mmappable */
+	if (req_start < PAGE_SIZE)
+		return -EINVAL;
+
+	if (req_start + req_len > phys_len)
+		return -EINVAL;
+
+	addr = virt_to_phys(vdev->fault_pages);
+	vma->vm_private_data = vdev;
+	vma->vm_pgoff = (addr >> PAGE_SHIFT) + pgoff;
+
+	ret = remap_pfn_range(vma, vma->vm_start, vma->vm_pgoff,
+			      req_len, vma->vm_page_prot);
+	return ret;
+}
+
+static int vfio_platform_dma_fault_add_capability(struct vfio_platform_device *vdev,
+						  struct vfio_platform_ext_region *region,
+						  struct vfio_info_cap *caps)
+{
+	struct vfio_region_info_cap_sparse_mmap *sparse = NULL;
+	struct vfio_region_info_cap_fault cap = {
+		.header.id = VFIO_REGION_INFO_CAP_DMA_FAULT,
+		.header.version = 1,
+		.version = 1,
+	};
+	size_t size = sizeof(*sparse) + sizeof(*sparse->areas);
+	int ret;
+
+	ret = vfio_info_add_capability(caps, &cap.header, sizeof(cap));
+	if (ret)
+		return ret;
+
+	sparse = kzalloc(size, GFP_KERNEL);
+	if (!sparse)
+		return -ENOMEM;
+
+	sparse->header.id = VFIO_REGION_INFO_CAP_SPARSE_MMAP;
+	sparse->header.version = 1;
+	sparse->nr_areas = 1;
+	sparse->areas[0].offset = PAGE_SIZE;
+	sparse->areas[0].size = region->size - PAGE_SIZE;
+
+	ret = vfio_info_add_capability(caps, &sparse->header, size);
+	if (ret)
+		kfree(sparse);
+
+	return ret;
+}
+
+static const struct vfio_platform_regops vfio_platform_dma_fault_regops = {
+	.rw		= vfio_platform_dma_fault_rw,
+	.release	= vfio_platform_dma_fault_release,
+	.mmap		= vfio_platform_dma_fault_mmap,
+	.add_capability = vfio_platform_dma_fault_add_capability,
+};
+
+int vfio_platform_iommu_dev_fault_handler(struct iommu_fault *fault, void *data)
+{
+	struct vfio_platform_device *vdev = (struct vfio_platform_device *)data;
+	struct vfio_region_dma_fault *reg =
+		(struct vfio_region_dma_fault *)vdev->fault_pages;
+	int head, tail, size, ext_irq_index;
+	struct iommu_fault *new;
+	int ret = 0;
+
+	if (WARN_ON(!reg))
+		return -ENOENT;
+
+	new = (struct iommu_fault *)(vdev->fault_pages + reg->offset +
+				     reg->head * reg->entry_size);
+
+	if (fault->type != IOMMU_FAULT_DMA_UNRECOV)
+		return -ENOENT;
+
+	mutex_lock(&vdev->fault_queue_lock);
+
+	head = reg->head;
+	tail = reg->tail;
+	size = reg->nb_entries;
+
+	if (CIRC_SPACE(head, tail, size) < 1) {
+		ret = -ENOSPC;
+		goto unlock;
+	}
+
+	*new = *fault;
+	reg->head = (head + 1) % size;
+unlock:
+	mutex_unlock(&vdev->fault_queue_lock);
+	if (ret)
+		return ret;
+
+	ext_irq_index = vfio_platform_get_ext_irq_index(vdev, VFIO_IRQ_TYPE_NESTED,
+						   VFIO_IRQ_SUBTYPE_DMA_FAULT);
+	if (ext_irq_index < 0)
+		return -EINVAL;
+
+	mutex_lock(&vdev->igate);
+	if (vdev->ext_irqs[ext_irq_index].trigger)
+		eventfd_signal(vdev->ext_irqs[ext_irq_index].trigger, 1);
+	mutex_unlock(&vdev->igate);
+	return 0;
+}
+
+#define DMA_FAULT_RING_LENGTH 512
+
+__maybe_unused
+static int vfio_platform_dma_fault_init(struct vfio_platform_device *vdev)
+{
+	struct vfio_region_dma_fault *header;
+	struct iommu_domain *domain;
+	size_t size;
+	bool nested;
+	int ret;
+
+	/* noiommu group has not domain initialized */
+	domain = iommu_get_domain_for_dev(vdev->device);
+	if (!domain) {
+		dev_err(vdev->device, "%s NOIOMMU group, skipping...\n", __func__);
+		return 0;
+	}
+
+	ret = iommu_domain_get_attr(domain, DOMAIN_ATTR_NESTING, &nested);
+	if (ret || !nested)
+		return ret;
+
+	dev_err(vdev->device, "%s NESTED domain detected\n", __func__);
+
+	mutex_init(&vdev->fault_queue_lock);
+
+	/*
+	 * We provision 1 page for the header and space for
+	 * DMA_FAULT_RING_LENGTH fault records in the ring buffer.
+	 */
+	size = ALIGN(sizeof(struct iommu_fault) *
+		     DMA_FAULT_RING_LENGTH, PAGE_SIZE) + PAGE_SIZE;
+
+	vdev->fault_pages = kzalloc(size, GFP_KERNEL);
+	if (!vdev->fault_pages)
+		return -ENOMEM;
+
+	ret = vfio_platform_register_dev_region(vdev,
+		VFIO_REGION_TYPE_NESTED,
+		VFIO_REGION_SUBTYPE_NESTED_DMA_FAULT,
+		&vfio_platform_dma_fault_regops, size,
+		VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
+		VFIO_REGION_INFO_FLAG_MMAP,
+		vdev->fault_pages);
+	if (ret)
+		goto out;
+
+	header = (struct vfio_region_dma_fault *)vdev->fault_pages;
+	header->entry_size = sizeof(struct iommu_fault);
+	header->nb_entries = DMA_FAULT_RING_LENGTH;
+	header->offset = PAGE_SIZE;
+
+	ret = iommu_register_device_fault_handler(vdev->device,
+					vfio_platform_iommu_dev_fault_handler,
+					vdev);
+	if (ret)
+		goto out;
+
+	ret = vfio_platform_register_irq(vdev, VFIO_IRQ_TYPE_NESTED,
+				    VFIO_IRQ_SUBTYPE_DMA_FAULT,
+				    VFIO_IRQ_INFO_EVENTFD);
+	if (ret)
+		goto out;
+
+	return 0;
+out:
+	kfree(vdev->fault_pages);
+	return ret;
 }
 
 static void vfio_platform_release(void *device_data)
@@ -302,6 +579,10 @@ static int vfio_platform_open(void *device_data)
 				if (ret < 0)
 					goto err_rst;
 
+		ret = vfio_platform_dma_fault_init(vdev);
+		if (ret)
+			goto err_rst;
+
 		ret = vfio_platform_call_reset(vdev, &extra_dbg);
 		if (ret && vdev->reset_required) {
 			dev_warn(vdev->device, "reset driver is required and reset call failed in open (%d) %s\n",
@@ -335,13 +616,16 @@ static long vfio_platform_ioctl(void *device_data,
 	if (cmd == VFIO_DEVICE_GET_INFO) {
 		struct vfio_device_info info;
 
-		minsz = offsetofend(struct vfio_device_info, num_gpio);
+		minsz = offsetofend(struct vfio_device_info, num_ext_regions);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
 			return -EFAULT;
 
-		if (info.argsz < minsz)
+		if (info.argsz < minsz) {
+			dev_err(vdev->device, "info.argsz %d < minsz %d",
+					info.argsz, minsz);
 			return -EINVAL;
+		}
 
 		if (vfio_platform_has_reset(vdev))
 			vdev->flags |= VFIO_DEVICE_FLAGS_RESET;
@@ -354,6 +638,8 @@ static long vfio_platform_ioctl(void *device_data,
 		info.num_phys = vdev->phy_res.num_phy;
 		info.num_pctrl_states = vdev->pinctrl_res.num_pinctrl;
 		info.num_gpio = vdev->pinctrl_res.num_gpio_func;
+		info.num_ext_irqs = vdev->num_ext_irqs;
+		info.num_ext_regions = vdev->num_ext_regions;
 
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
@@ -369,36 +655,147 @@ static long vfio_platform_ioctl(void *device_data,
 		if (info.argsz < minsz)
 			return -EINVAL;
 
-		if (info.index >= vdev->num_regions)
-			return -EINVAL;
+		if (info.index < vdev->num_regions) {
+			/* map offset to the physical address  */
+			info.offset = VFIO_PLATFORM_INDEX_TO_OFFSET(info.index);
+			info.size = vdev->regions[info.index].size;
+			info.flags = vdev->regions[info.index].flags;
 
-		/* map offset to the physical address  */
-		info.offset = VFIO_PLATFORM_INDEX_TO_OFFSET(info.index);
-		info.size = vdev->regions[info.index].size;
-		info.flags = vdev->regions[info.index].flags;
+			return copy_to_user((void __user *)arg, &info, minsz) ?
+				-EFAULT : 0;
+		} else {
+			struct vfio_info_cap caps = { .buf = NULL, .size = 0 };
+			struct vfio_region_info_cap_type cap_type = {
+					.header.id = VFIO_REGION_INFO_CAP_TYPE,
+					.header.version = 1 };
+			int ret, i;
 
-		return copy_to_user((void __user *)arg, &info, minsz) ?
-			-EFAULT : 0;
+			if (info.index >=
+				vdev->num_ext_regions + vdev->num_regions)
+				return -EINVAL;
+			info.index = array_index_nospec(info.index,
+							vdev->num_ext_regions +
+							vdev->num_regions);
+
+			i = info.index - vdev->num_regions;
+
+			info.offset = VFIO_PLATFORM_INDEX_TO_OFFSET(info.index);
+			info.size = vdev->ext_region[i].size;
+			info.flags = vdev->ext_region[i].flags;
+
+			cap_type.type = vdev->ext_region[i].type;
+			cap_type.subtype = vdev->ext_region[i].subtype;
+
+			ret = vfio_info_add_capability(&caps, &cap_type.header,
+						       sizeof(cap_type));
+			if (ret)
+				return ret;
+
+			if (vdev->ext_region[i].ops->add_capability) {
+				ret = vdev->ext_region[i].ops->add_capability(vdev,
+						&vdev->ext_region[i], &caps);
+				if (ret)
+					return ret;
+			}
+
+			if (caps.size) {
+				info.flags |= VFIO_REGION_INFO_FLAG_CAPS;
+				if (info.argsz < sizeof(info) + caps.size) {
+					info.argsz = sizeof(info) + caps.size;
+					info.cap_offset = 0;
+				} else {
+					vfio_info_cap_shift(&caps, sizeof(info));
+					if (copy_to_user((void __user *)arg +
+							  sizeof(info), caps.buf,
+							  caps.size)) {
+						kfree(caps.buf);
+						return -EFAULT;
+					}
+					info.cap_offset = sizeof(info);
+				}
+
+				kfree(caps.buf);
+			}
+
+			return copy_to_user((void __user *)arg, &info, minsz) ?
+				-EFAULT : 0;
+		}
+
 
 	} else if (cmd == VFIO_DEVICE_GET_IRQ_INFO) {
 		struct vfio_irq_info info;
+		unsigned long capsz;
 
 		minsz = offsetofend(struct vfio_irq_info, count);
+
+		/* For backward compatibility, cannot require this */
+		capsz = offsetofend(struct vfio_irq_info, cap_offset);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
 			return -EFAULT;
 
-		if (info.argsz < minsz)
+		if (info.argsz < minsz ||
+			info.index >= vdev->num_irqs + vdev->num_ext_irqs)
 			return -EINVAL;
 
-		if (info.index >= vdev->num_irqs)
-			return -EINVAL;
+		if (info.argsz >= capsz)
+			minsz = capsz;
 
-		info.flags = vdev->irqs[info.index].flags;
-		info.count = vdev->irqs[info.index].count;
 
-		return copy_to_user((void __user *)arg, &info, minsz) ?
-			-EFAULT : 0;
+		if (info.index < vdev->num_irqs) {
+			info.flags = vdev->irqs[info.index].flags;
+			info.count = vdev->irqs[info.index].count;
+
+			return copy_to_user((void __user *)arg, &info, minsz) ?
+				-EFAULT : 0;
+		} else {
+			struct vfio_info_cap caps = { .buf = NULL, .size = 0 };
+			struct vfio_irq_info_cap_type cap_type = {
+				.header.id = VFIO_IRQ_INFO_CAP_TYPE,
+				.header.version = 1 };
+			int ret, i;
+
+			info.index = array_index_nospec(info.index,
+							vdev->num_irqs  +
+							vdev->num_ext_irqs);
+
+			i = info.index - vdev->num_irqs;
+
+			info.flags = vdev->ext_irqs[i].flags;
+			cap_type.type = vdev->ext_irqs[i].type;
+			cap_type.subtype = vdev->ext_irqs[i].subtype;
+
+			ret = vfio_info_add_capability(&caps,
+					&cap_type.header,
+					sizeof(cap_type));
+			if (ret)
+				return ret;
+
+			info.count = 1;
+			if (caps.size) {
+				info.flags |= VFIO_IRQ_INFO_FLAG_CAPS;
+				if (info.argsz < sizeof(info) + caps.size) {
+					info.argsz = sizeof(info) + caps.size;
+					info.cap_offset = 0;
+				} else {
+					vfio_info_cap_shift(&caps, sizeof(info));
+					if (copy_to_user((void __user *)arg +
+							  sizeof(info), caps.buf,
+							  caps.size)) {
+						kfree(caps.buf);
+						return -EFAULT;
+					}
+					info.cap_offset = sizeof(info);
+				}
+
+				kfree(caps.buf);
+			}
+
+			ret = copy_to_user((void __user *)arg, &info, minsz) ?
+					-EFAULT : 0;
+			return ret;
+		}
+
 
 	} else if (cmd == VFIO_DEVICE_SET_IRQS) {
 		struct vfio_irq_set hdr;
@@ -411,8 +808,9 @@ static long vfio_platform_ioctl(void *device_data,
 		if (copy_from_user(&hdr, (void __user *)arg, minsz))
 			return -EFAULT;
 
-		ret = vfio_set_irqs_validate_and_prepare(&hdr, vdev->num_irqs,
-						 vdev->num_irqs, &data_size);
+		ret = vfio_set_irqs_validate_and_prepare(&hdr, 1,
+					 vdev->num_irqs + vdev->num_ext_irqs,
+					 &data_size);
 		if (ret)
 			return ret;
 
@@ -721,8 +1119,20 @@ static int vfio_platform_mmap(void *device_data, struct vm_area_struct *vma)
 		return -EINVAL;
 	if (!(vma->vm_flags & VM_SHARED))
 		return -EINVAL;
-	if (index >= vdev->num_regions)
+	if (index >= vdev->num_regions + vdev->num_ext_regions)
 		return -EINVAL;
+
+	if (index >= vdev->num_regions &&
+	    index < vdev->num_regions + vdev->num_ext_regions) {
+		int regnum = index - vdev->num_regions;
+		struct vfio_platform_ext_region *region = vdev->ext_region + regnum;
+
+		if (region && region->ops && region->ops->mmap &&
+		    (region->flags & VFIO_REGION_INFO_FLAG_MMAP))
+			return region->ops->mmap(vdev, region, vma);
+		return -EINVAL;
+	}
+
 	if (vma->vm_start & ~PAGE_MASK)
 		return -EINVAL;
 	if (vma->vm_end & ~PAGE_MASK)
@@ -913,6 +1323,7 @@ struct vfio_platform_device *vfio_platform_remove_common(struct device *dev)
 		pm_runtime_disable(vdev->device);
 		vfio_platform_put_reset(vdev);
 		vfio_iommu_group_put(dev->iommu_group, dev);
+		kfree(vdev->ext_region);
 	}
 
 	return vdev;

@@ -152,6 +152,30 @@
       },
       "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cab7c6_bfea7ca1",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-05T23:45:22Z",
+      "side": 1,
+      "message": "I asked as response to the 4.4.256 announcement if anyone has a better solution. We\u0027ll see if I get any feedback. Submitting it upstream might make sense, though I really think it is a bit hackish. Let\u0027s see if Greg KH has a comment.",
+      "parentUuid": "7164a7d2_f82fab07",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

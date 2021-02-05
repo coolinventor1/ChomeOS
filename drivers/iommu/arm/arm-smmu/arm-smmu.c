@@ -266,6 +266,19 @@ static void arm_smmu_tlb_inv_context_s1(void *cookie)
 	arm_smmu_tlb_sync_context(smmu_domain);
 }
 
+static void arm_smmu_tlb_inv_context_s1_nested(void *cookie)
+{
+	struct arm_smmu_domain *smmu_domain = cookie;
+	/*
+	 * The TLBI write may be relaxed, so ensure that PTEs cleared by the
+	 * current CPU are visible beforehand.
+	 */
+	wmb();
+	arm_smmu_cb_write(smmu_domain->smmu, smmu_domain->cfg_s1.cbndx,
+			  ARM_SMMU_CB_S1_TLBIASID, smmu_domain->cfg_s1.asid);
+	arm_smmu_tlb_sync_context(smmu_domain);
+}
+
 static void arm_smmu_tlb_inv_context_s2(void *cookie)
 {
 	struct arm_smmu_domain *smmu_domain = cookie;
@@ -399,6 +412,133 @@ static const struct iommu_flush_ops arm_smmu_s2_tlb_ops_v1 = {
 	.tlb_flush_walk	= arm_smmu_tlb_inv_walk_s2_v1,
 	.tlb_add_page	= arm_smmu_tlb_add_page_s2_v1,
 };
+
+static struct arm_smmu_master_cfg *
+arm_smmu_find_master(struct arm_smmu_domain *smmu_domain, u32 sid)
+{
+	struct arm_smmu_master_cfg *cfg_dev = NULL, *cfg;
+	struct iommu_fwspec *fwspec;
+	unsigned long flags;
+	int i;
+
+	spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+	list_for_each_entry(cfg, &smmu_domain->devices, domain_head) {
+		fwspec = dev_iommu_fwspec_get(cfg->dev);
+
+		for (i = 0; i < fwspec->num_ids; i++) {
+			u16 id = FIELD_GET(ARM_SMMU_SMR_ID, fwspec->ids[i]);
+			u16 mask = FIELD_GET(ARM_SMMU_SMR_MASK, fwspec->ids[i]);
+
+			if ((~mask & id) == (~mask & sid)) {
+				cfg_dev = cfg;
+				goto found;
+			}
+		}
+	}
+	spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+found:
+	return cfg_dev;
+}
+
+__maybe_unused
+static int arm_smmu_report_nested_fault(struct iommu_domain *domain, int idx)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu = smmu_domain->smmu;
+	struct iommu_fault_event event = {};
+	u32 cbfrsynra, sid;
+//	u32 fsynr, cbfrsynra, sid;
+	struct arm_smmu_master_cfg *cfg;
+
+	/* CBFRSYNRA.SID is not valid if we get ATOF */
+//	fsynr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSYNR0);
+//	if (FIELD_GET(ARM_SMMU_FSYNR0_ATOF, fsynr)) {
+//		struct arm_smmu_master_cfg *cfg;
+//		unsigned long flags;
+//
+//		/*
+//		 * No option other than sending fault to all devices
+//		 * associated with the domain
+//		 */
+//		event.fault.type = IOMMU_FAULT_DMA_UNRECOV;
+//
+//		spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+//		list_for_each_entry(cfg, &smmu_domain->devices, domain_head)
+//			iommu_report_device_fault(cfg->dev, &event);
+//		spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+//
+//	}
+
+	cbfrsynra = arm_smmu_gr1_read(smmu, ARM_SMMU_GR1_CBFRSYNRA(idx));
+	sid = FIELD_GET(ARM_SMMU_CBFRSYNRA_SID, cbfrsynra);
+	cfg = arm_smmu_find_master(smmu_domain, sid);
+	if (!cfg || !cfg->dev)
+		return -1;
+
+	event.fault.type = IOMMU_FAULT_DMA_UNRECOV;
+	iommu_report_device_fault(cfg->dev, &event);
+	return 0;
+}
+
+static irqreturn_t arm_smmu_context_fault_s1(int irq, void *dev)
+{
+	u32 fsr, fsynr, cbfrsynra;
+	unsigned long iova;
+	struct iommu_domain *domain = dev;
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu = smmu_domain->smmu;
+//	int ret, idx = smmu_domain->cfg_s1.cbndx;
+	int idx = smmu_domain->cfg_s1.cbndx;
+
+	fsr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSR);
+	if (!(fsr & ARM_SMMU_FSR_FAULT))
+		return IRQ_NONE;
+
+	fsynr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSYNR0);
+	iova = arm_smmu_cb_readq(smmu, idx, ARM_SMMU_CB_FAR);
+	cbfrsynra = arm_smmu_gr1_read(smmu, ARM_SMMU_GR1_CBFRSYNRA(idx));
+	dev_err(smmu->dev,
+	"Nested S1 context fault: fsr=0x%x, iova=0x%08lx, fsynr=0x%x, cbfrsynra=0x%x, cb=%d\n",
+		fsr, iova, fsynr, cbfrsynra, idx);
+
+//	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+//		ret = arm_smmu_report_nested_fault(domain, idx);
+//		if (!ret)
+//			return IRQ_HANDLED;
+//	}
+//
+//	dev_err_ratelimited(smmu->dev,
+//	"Unhandled nested S1 context fault: fsr=0x%x, iova=0x%08lx, fsynr=0x%x, cbfrsynra=0x%x, cb=%d\n",
+//			    fsr, iova, fsynr, cbfrsynra, idx);
+
+	arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_FSR, fsr);
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t arm_smmu_context_fault_s2(int irq, void *dev)
+{
+	u32 fsr, fsynr, cbfrsynra;
+	unsigned long iova;
+	struct iommu_domain *domain = dev;
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu = smmu_domain->smmu;
+	int idx = smmu_domain->cfg.cbndx;
+
+	fsr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSR);
+	if (!(fsr & ARM_SMMU_FSR_FAULT))
+		return IRQ_NONE;
+
+	fsynr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSYNR0);
+	iova = arm_smmu_cb_readq(smmu, idx, ARM_SMMU_CB_FAR);
+	cbfrsynra = arm_smmu_gr1_read(smmu, ARM_SMMU_GR1_CBFRSYNRA(idx));
+
+	dev_err_ratelimited(smmu->dev,
+	"Unhandled nested S2 context fault: fsr=0x%x, iova=0x%08lx, fsynr=0x%x, cbfrsynra=0x%x, cb=%d\n",
+			    fsr, iova, fsynr, cbfrsynra, idx);
+
+	arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_FSR, fsr);
+	return IRQ_HANDLED;
+}
 
 static irqreturn_t arm_smmu_context_fault(int irq, void *dev)
 {
@@ -604,6 +744,173 @@ void arm_smmu_write_context_bank(struct arm_smmu_device *smmu, int idx)
 	arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_SCTLR, reg);
 }
 
+static void arm_smmu_init_context_bank_nested(struct arm_smmu_domain *smmu_domain,
+					      struct io_pgtable_cfg *pgtbl_cfg)
+{
+	struct arm_smmu_cfg *cfg_s1 = &smmu_domain->cfg_s1;
+	struct arm_smmu_cfg *cfg_s2 = &smmu_domain->cfg;
+	struct arm_smmu_cb *cb_s1 = &smmu_domain->smmu->cbs[cfg_s1->cbndx];
+	struct arm_smmu_cb *cb_s2 = &smmu_domain->smmu->cbs[cfg_s2->cbndx];
+
+	cb_s1->cfg = cfg_s1;
+	cb_s2->cfg = cfg_s2;
+
+	cb_s2->tcr[0] = arm_smmu_lpae_vtcr(pgtbl_cfg);
+	cb_s2->ttbr[0] = pgtbl_cfg->arm_lpae_s2_cfg.vttbr;
+}
+
+void arm_smmu_write_context_bank_nested(struct arm_smmu_device *smmu,
+					int idx_s1, bool en_s1)
+{
+	struct arm_smmu_cb *cb_s1 = &smmu->cbs[idx_s1];
+	struct arm_smmu_cfg *cfg_s1 = cb_s1->cfg;
+	int idx_s2 = cfg_s1->cbndx_s2;
+	struct arm_smmu_cb *cb_s2 = &smmu->cbs[idx_s2];
+	struct arm_smmu_cfg *cfg_s2 = cb_s2->cfg;
+	u32 reg, reg_s1, reg_s2;
+
+	/* Unassigned context banks only need disabling */
+	if (!cfg_s1) {
+		arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_SCTLR, 0);
+		return;
+	}
+
+	/* CBA2R */
+	if (smmu->version > ARM_SMMU_V1) {
+		if (cfg_s1->fmt == ARM_SMMU_CTX_FMT_AARCH64)
+			reg = ARM_SMMU_CBA2R_VA64;
+		else
+			reg = 0;
+		/* 16-bit VMIDs live in CBA2R */
+		if (smmu->features & ARM_SMMU_FEAT_VMID16)
+			reg |= FIELD_PREP(ARM_SMMU_CBA2R_VMID16, cfg_s1->vmid);
+
+		/* CBA2R looks the same for S1&2 */
+		arm_smmu_gr1_write(smmu, ARM_SMMU_GR1_CBA2R(idx_s1), reg);
+		arm_smmu_gr1_write(smmu, ARM_SMMU_GR1_CBA2R(idx_s2), reg);
+	}
+
+	/* CBAR for S1 */
+	reg = FIELD_PREP(ARM_SMMU_CBAR_TYPE, cfg_s1->cbar);
+	if (smmu->version < ARM_SMMU_V2)
+		reg |= FIELD_PREP(ARM_SMMU_CBAR_IRPTNDX, cfg_s1->irptndx);
+
+	if (!(smmu->features & ARM_SMMU_FEAT_VMID16)) {
+		/* 8-bit VMIDs live in CBAR */
+		reg |= FIELD_PREP(ARM_SMMU_CBAR_VMID, cfg_s1->vmid);
+	}
+	/* S1 CBAR points to S2 CBAR */
+	reg |= FIELD_PREP(ARM_SMMU_CBAR_S12_CBNDX, cfg_s1->cbndx_s2);
+	arm_smmu_gr1_write(smmu, ARM_SMMU_GR1_CBAR(idx_s1), reg);
+
+	/* CBAR for S2 */
+	reg = FIELD_PREP(ARM_SMMU_CBAR_TYPE, cfg_s2->cbar);
+	if (smmu->version < ARM_SMMU_V2)
+		reg |= FIELD_PREP(ARM_SMMU_CBAR_IRPTNDX, cfg_s2->irptndx);
+
+	if (!(smmu->features & ARM_SMMU_FEAT_VMID16)) {
+		/* 8-bit VMIDs live in CBAR */
+		reg |= FIELD_PREP(ARM_SMMU_CBAR_VMID, cfg_s2->vmid);
+	}
+	arm_smmu_gr1_write(smmu, ARM_SMMU_GR1_CBAR(idx_s2), reg);
+
+	/*
+	 * TCR
+	 * We must write this before the TTBRs, since it determines the
+	 * access behaviour of some fields (in particular, ASID[15:8]).
+	 */
+	if (smmu->version > ARM_SMMU_V1) {
+		arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_TCR2, cb_s1->tcr[1]);
+	}
+	arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_TCR, cb_s1->tcr[0]);
+	arm_smmu_cb_write(smmu, idx_s2, ARM_SMMU_CB_TCR, cb_s2->tcr[0]);
+
+	/* TTBRs */
+	if (cfg_s1->fmt == ARM_SMMU_CTX_FMT_AARCH32_S) {
+		arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_CONTEXTIDR, cfg_s1->asid);
+		arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_TTBR0, cb_s1->ttbr[0]);
+		arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_TTBR1, cb_s1->ttbr[1]);
+
+		arm_smmu_cb_write(smmu, idx_s2, ARM_SMMU_CB_TTBR0, cb_s2->ttbr[0]);
+	} else {
+		arm_smmu_cb_writeq(smmu, idx_s1, ARM_SMMU_CB_TTBR0, cb_s1->ttbr[0]);
+		arm_smmu_cb_writeq(smmu, idx_s1, ARM_SMMU_CB_TTBR1, cb_s1->ttbr[1]);
+
+		arm_smmu_cb_writeq(smmu, idx_s2, ARM_SMMU_CB_TTBR0, cb_s2->ttbr[0]);
+	}
+
+	/* MAIRs (stage-1 only) */
+	arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_S1_MAIR0, cb_s1->mair[0]);
+	arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_S1_MAIR1, cb_s1->mair[1]);
+
+	/* SCTLR */
+	reg = ARM_SMMU_SCTLR_CFIE | ARM_SMMU_SCTLR_CFRE | ARM_SMMU_SCTLR_AFE |
+	      ARM_SMMU_SCTLR_TRE | ARM_SMMU_SCTLR_M;
+	if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
+		reg |= ARM_SMMU_SCTLR_E;
+
+	reg_s1 = reg | ARM_SMMU_SCTLR_S1_ASIDPNE;
+	if (!en_s1)
+		reg_s1 &= ~ARM_SMMU_SCTLR_M;
+	reg_s1 |= cfg_s1->sctlr_set;
+	reg_s1 &= ~cfg_s1->sctlr_clr;
+	arm_smmu_cb_write(smmu, idx_s1, ARM_SMMU_CB_SCTLR, reg_s1);
+
+	/* In case of fault keep translate of subsequent transactions */
+	reg_s2 = reg;
+	reg_s2 |= cfg_s2->sctlr_set;
+	reg_s2 &= ~cfg_s2->sctlr_clr;
+	arm_smmu_cb_write(smmu, idx_s2, ARM_SMMU_CB_SCTLR, reg_s2);
+}
+
+static bool arm_smmu_share_msi_domain(struct iommu_domain *domain,
+				      struct device *dev)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct irq_domain *irqd = dev_get_msi_domain(dev);
+	struct arm_smmu_master_cfg *cfg;
+	unsigned long flags;
+	bool share = false;
+
+	if (!irqd)
+		return true;
+
+	spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+	list_for_each_entry(cfg, &smmu_domain->devices, domain_head) {
+		struct irq_domain *d = dev_get_msi_domain(cfg->dev);
+
+		if (!d)
+			continue;
+		if (irqd != d) {
+			dev_info(dev, "Nested mode forbids to attach devices "
+				 "using different physical MSI doorbells "
+				 "to the same iommu_domain");
+			goto unlock;
+		}
+	}
+	share = true;
+unlock:
+	spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+	return share;
+}
+
+static bool arm_smmu_has_hw_msi_resv_region(struct device *dev)
+{
+	struct iommu_resv_region *region;
+	bool has_msi_resv_region = false;
+	LIST_HEAD(resv_regions);
+
+	iommu_get_resv_regions(dev, &resv_regions);
+	list_for_each_entry(region, &resv_regions, list) {
+		if (region->type == IOMMU_RESV_MSI) {
+			has_msi_resv_region = true;
+			break;
+		}
+	}
+	iommu_put_resv_regions(dev, &resv_regions);
+	return has_msi_resv_region;
+}
+
 static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 					struct arm_smmu_device *smmu,
 					struct device *dev)
@@ -615,6 +922,7 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 	enum io_pgtable_fmt fmt;
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
+	struct arm_smmu_cfg *cfg_s1 = &smmu_domain->cfg_s1;
 	irqreturn_t (*context_fault)(int irq, void *dev);
 
 	mutex_lock(&smmu_domain->init_mutex);
@@ -625,6 +933,14 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 		smmu_domain->stage = ARM_SMMU_DOMAIN_BYPASS;
 		smmu_domain->smmu = smmu;
 		goto out_unlock;
+	}
+
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED &&
+	    (!(smmu->features & ARM_SMMU_FEAT_TRANS_S1) ||
+	     !(smmu->features & ARM_SMMU_FEAT_TRANS_S2))) {
+		dev_info(smmu_domain->smmu->dev,
+			 "does not implement two stages\n");
+		return -EINVAL;
 	}
 
 	/*
@@ -696,10 +1012,8 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 		smmu_domain->flush_ops = &arm_smmu_s1_tlb_ops;
 		break;
 	case ARM_SMMU_DOMAIN_NESTED:
-		/*
-		 * We will likely want to change this if/when KVM gets
-		 * involved.
-		 */
+		smmu_domain->flush_ops_s1 = &arm_smmu_s1_tlb_ops;
+		/* Fallthrough */
 	case ARM_SMMU_DOMAIN_S2:
 		cfg->cbar = CBAR_TYPE_S2_TRANS;
 		start = 0;
@@ -746,7 +1060,26 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 
 	if (smmu_domain->stage == ARM_SMMU_DOMAIN_S2)
 		cfg->vmid = cfg->cbndx + 1;
-	else
+	else if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+		cfg_s1->cbar = CBAR_TYPE_S1_TRANS_S2_TRANS;
+		/* S1 and S2 must have the same VMID */
+		cfg->vmid = cfg_s1->vmid = cfg->cbndx + 1;
+
+		ret = arm_smmu_alloc_cbndx(smmu_domain, dev, start);
+		if (ret < 0) {
+			smmu_domain->smmu = NULL;
+			goto out_unlock;
+		}
+		cfg_s1->cbndx = ret;
+
+		if (smmu->version < ARM_SMMU_V2) {
+			cfg_s1->irptndx = atomic_inc_return(&smmu->irptndx);
+			cfg_s1->irptndx %= smmu->num_context_irqs;
+		} else {
+			cfg_s1->irptndx = cfg_s1->cbndx;
+		}
+		cfg_s1->cbndx_s2 = cfg->cbndx;
+	} else
 		cfg->asid = cfg->cbndx;
 
 	pgtbl_cfg = (struct io_pgtable_cfg) {
@@ -788,27 +1121,67 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 
 	domain->geometry.force_aperture = true;
 
+	/*
+	 * In nested mode we must check all devices belonging to the
+	 * domain share the same physical MSI doorbell. Otherwise nested
+	 * stage MSI binding is not supported. Also nested mode is not
+	 * compatible with MSI HW reserved regions.
+	 */
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED &&
+		(!arm_smmu_share_msi_domain(domain, dev) ||
+		 arm_smmu_has_hw_msi_resv_region(dev))) {
+		ret = -EINVAL;
+		goto out_clear_smmu;
+	}
+
 	/* Initialise the context bank with our page table cfg */
-	arm_smmu_init_context_bank(smmu_domain, &pgtbl_cfg);
-	arm_smmu_write_context_bank(smmu, cfg->cbndx);
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+		arm_smmu_init_context_bank_nested(smmu_domain, &pgtbl_cfg);
+		arm_smmu_write_context_bank_nested(smmu, cfg_s1->cbndx, false);
+	} else {
+		arm_smmu_init_context_bank(smmu_domain, &pgtbl_cfg);
+		arm_smmu_write_context_bank(smmu, cfg->cbndx);
+	}
 
 	/*
 	 * Request context fault interrupt. Do this last to avoid the
 	 * handler seeing a half-initialised domain state.
 	 */
-	irq = smmu->irqs[smmu->num_global_irqs + cfg->irptndx];
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+		struct arm_smmu_cfg *cfg_s2 = cfg;
 
-	if (smmu->impl && smmu->impl->context_fault)
-		context_fault = smmu->impl->context_fault;
-	else
-		context_fault = arm_smmu_context_fault;
+		irq = smmu->irqs[smmu->num_global_irqs + cfg_s1->irptndx];
+		ret = devm_request_irq(smmu->dev, irq, arm_smmu_context_fault_s1,
+				       IRQF_SHARED, "arm-smmu-context-fault-s1", domain);
+		if (ret < 0) {
+			dev_err(smmu->dev, "failed to request S1 context IRQ %d (%u)\n",
+				cfg_s1->irptndx, irq);
+			cfg_s1->irptndx = ARM_SMMU_INVALID_IRPTNDX;
+		}
 
-	ret = devm_request_irq(smmu->dev, irq, context_fault,
-			       IRQF_SHARED, "arm-smmu-context-fault", domain);
-	if (ret < 0) {
-		dev_err(smmu->dev, "failed to request context IRQ %d (%u)\n",
-			cfg->irptndx, irq);
-		cfg->irptndx = ARM_SMMU_INVALID_IRPTNDX;
+		irq = smmu->irqs[smmu->num_global_irqs + cfg_s2->irptndx];
+		ret = devm_request_irq(smmu->dev, irq, arm_smmu_context_fault_s2,
+				       IRQF_SHARED, "arm-smmu-context-fault-s2", domain);
+		if (ret < 0) {
+			dev_err(smmu->dev, "failed to request S2 context IRQ %d (%u)\n",
+				cfg_s2->irptndx, irq);
+			cfg_s2->irptndx = ARM_SMMU_INVALID_IRPTNDX;
+		}
+	} else {
+		irq = smmu->irqs[smmu->num_global_irqs + cfg->irptndx];
+
+		if (smmu->impl && smmu->impl->context_fault)
+			context_fault = smmu->impl->context_fault;
+		else
+			context_fault = arm_smmu_context_fault;
+
+		ret = devm_request_irq(smmu->dev, irq, context_fault,
+				       IRQF_SHARED, "arm-smmu-context-fault", domain);
+		if (ret < 0) {
+			dev_err(smmu->dev, "failed to request context IRQ %d (%u)\n",
+				cfg->irptndx, irq);
+			cfg->irptndx = ARM_SMMU_INVALID_IRPTNDX;
+		}
 	}
 
 	mutex_unlock(&smmu_domain->init_mutex);
@@ -829,6 +1202,7 @@ static void arm_smmu_destroy_domain_context(struct iommu_domain *domain)
 {
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
+	struct arm_smmu_cfg *cfg_s1 = &smmu_domain->cfg_s1;
 	struct arm_smmu_cfg *cfg = &smmu_domain->cfg;
 	int ret, irq;
 
@@ -843,6 +1217,10 @@ static void arm_smmu_destroy_domain_context(struct iommu_domain *domain)
 	 * Disable the context bank and free the page tables before freeing
 	 * it.
 	 */
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+		smmu->cbs[cfg_s1->cbndx].cfg = NULL;
+		arm_smmu_write_context_bank_nested(smmu, cfg_s1->cbndx, false);
+	}
 	smmu->cbs[cfg->cbndx].cfg = NULL;
 	arm_smmu_write_context_bank(smmu, cfg->cbndx);
 
@@ -853,6 +1231,8 @@ static void arm_smmu_destroy_domain_context(struct iommu_domain *domain)
 
 	free_io_pgtable_ops(smmu_domain->pgtbl_ops);
 	__arm_smmu_free_bitmap(smmu->context_map, cfg->cbndx);
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED)
+		__arm_smmu_free_bitmap(smmu->context_map, cfg_s1->cbndx);
 
 	arm_smmu_rpm_put(smmu);
 }
@@ -882,6 +1262,8 @@ static struct iommu_domain *arm_smmu_domain_alloc(unsigned type)
 
 	mutex_init(&smmu_domain->init_mutex);
 	spin_lock_init(&smmu_domain->cb_lock);
+	INIT_LIST_HEAD(&smmu_domain->devices);
+	spin_lock_init(&smmu_domain->devices_lock);
 
 	return &smmu_domain->domain;
 }
@@ -1094,12 +1476,16 @@ static int arm_smmu_domain_add_master(struct arm_smmu_domain *smmu_domain,
 {
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
 	struct arm_smmu_s2cr *s2cr = smmu->s2crs;
-	u8 cbndx = smmu_domain->cfg.cbndx;
+	u8 cbndx = smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED ?
+			smmu_domain->cfg_s1.cbndx : smmu_domain->cfg.cbndx;
 	enum arm_smmu_s2cr_type type;
 	int i, idx;
 
 	if (smmu_domain->stage == ARM_SMMU_DOMAIN_BYPASS)
 		type = S2CR_TYPE_BYPASS;
+	else if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED &&
+		 smmu_domain->abort)
+		type = S2CR_TYPE_FAULT;
 	else
 		type = S2CR_TYPE_TRANS;
 
@@ -1121,6 +1507,7 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev)
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	struct arm_smmu_master_cfg *cfg;
 	struct arm_smmu_device *smmu;
+	unsigned long flags;
 	int ret;
 
 	if (!fwspec || fwspec->ops != &arm_smmu_ops) {
@@ -1164,6 +1551,11 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev)
 
 	/* Looks ok, so add the device to the domain */
 	ret = arm_smmu_domain_add_master(smmu_domain, cfg, fwspec);
+	if (!ret) {
+		spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+		list_add(&cfg->domain_head, &smmu_domain->devices);
+		spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+	}
 
 	/*
 	 * Setup an autosuspend delay to avoid bouncing runpm state.
@@ -1388,6 +1780,7 @@ static struct iommu_device *arm_smmu_probe_device(struct device *dev)
 		goto out_free;
 
 	cfg->smmu = smmu;
+	cfg->dev = dev;
 	dev_iommu_priv_set(dev, cfg);
 	while (i--)
 		cfg->smendx[i] = INVALID_SMENDX;
@@ -1602,6 +1995,227 @@ static int arm_smmu_def_domain_type(struct device *dev)
 	return 0;
 }
 
+
+static int
+arm_smmu_bind_guest_msi(struct iommu_domain *domain,
+			dma_addr_t giova, phys_addr_t gpa, size_t size)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu;
+	int ret = -EINVAL;
+
+	mutex_lock(&smmu_domain->init_mutex);
+	smmu = smmu_domain->smmu;
+	if (!smmu)
+		goto out;
+
+	if (smmu_domain->stage != ARM_SMMU_DOMAIN_NESTED)
+		goto out;
+
+	ret = iommu_dma_bind_guest_msi(domain, giova, gpa, size);
+out:
+	mutex_unlock(&smmu_domain->init_mutex);
+	return ret;
+}
+
+static void
+arm_smmu_unbind_guest_msi(struct iommu_domain *domain, dma_addr_t giova)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu;
+
+	mutex_lock(&smmu_domain->init_mutex);
+	smmu = smmu_domain->smmu;
+	if (!smmu)
+		goto unlock;
+
+	if (smmu_domain->stage != ARM_SMMU_DOMAIN_NESTED)
+		goto unlock;
+
+	iommu_dma_unbind_guest_msi(domain, giova);
+unlock:
+	mutex_unlock(&smmu_domain->init_mutex);
+}
+
+static int arm_smmu_attach_pasid_table(struct iommu_domain *domain,
+				       struct iommu_pasid_table_config *cfg)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_master_cfg *cfg_dev;
+	struct iommu_fwspec *fwspec;
+	struct arm_smmu_device *smmu;
+	struct arm_smmu_cfg *cfg_s1;
+	struct arm_smmu_cb *cb_s1;
+	unsigned long flags;
+	int ret = -EINVAL;
+
+	if (cfg->format != IOMMU_PASID_FORMAT_SMMUV2)
+		return -EINVAL;
+
+	if (cfg->version != PASID_TABLE_CFG_VERSION_1 ||
+	    cfg->smmuv2.version != PASID_TABLE_SMMUV2_CFG_VERSION_1)
+		return -EINVAL;
+
+	mutex_lock(&smmu_domain->init_mutex);
+
+	smmu = smmu_domain->smmu;
+	if (!smmu)
+		goto out;
+
+	if (smmu_domain->stage != ARM_SMMU_DOMAIN_NESTED)
+		goto out;
+
+	switch (cfg->config) {
+	case IOMMU_PASID_CONFIG_ABORT:
+		smmu_domain->abort = true;
+		smmu_domain->bypass = false;
+		break;
+	case IOMMU_PASID_CONFIG_BYPASS:
+		/*
+		 * we currently support a single CD so s1fmt and s1dss
+		 * fields are also ignored
+		 */
+		if (cfg->pasid_bits)
+			goto out;
+
+		cfg_s1 = &smmu_domain->cfg_s1;
+		cb_s1 = &smmu->cbs[cfg_s1->cbndx];
+
+		cfg_s1->asid = cfg->smmuv2.asid;
+		cfg_s1->fmt = cfg->smmuv2.s1fmt;
+		cb_s1->ttbr[0] = cfg->smmuv2.ttbr[0];
+		cb_s1->ttbr[1] = cfg->smmuv2.ttbr[1];
+		cb_s1->tcr[0] = cfg->smmuv2.tcr[0];
+		cb_s1->tcr[1] = cfg->smmuv2.tcr[1];
+		cb_s1->mair[0] = cfg->smmuv2.mair[0];
+		cb_s1->mair[1] = cfg->smmuv2.mair[1];
+		smmu_domain->abort = false;
+		smmu_domain->bypass = true;
+
+		arm_smmu_write_context_bank_nested(smmu, cfg_s1->cbndx, false);
+		break;
+	case IOMMU_PASID_CONFIG_TRANSLATE:
+		/*
+		 * we currently support a single CD so s1fmt and s1dss
+		 * fields are also ignored
+		 */
+		if (cfg->pasid_bits)
+			goto out;
+
+		cfg_s1 = &smmu_domain->cfg_s1;
+		cb_s1 = &smmu->cbs[cfg_s1->cbndx];
+
+		cfg_s1->asid = cfg->smmuv2.asid;
+		cfg_s1->fmt = cfg->smmuv2.s1fmt;
+		cb_s1->ttbr[0] = cfg->smmuv2.ttbr[0];
+		cb_s1->ttbr[1] = cfg->smmuv2.ttbr[1];
+		cb_s1->tcr[0] = cfg->smmuv2.tcr[0];
+		cb_s1->tcr[1] = cfg->smmuv2.tcr[1];
+		cb_s1->mair[0] = cfg->smmuv2.mair[0];
+		cb_s1->mair[1] = cfg->smmuv2.mair[1];
+		smmu_domain->abort = false;
+		smmu_domain->bypass = false;
+
+		arm_smmu_write_context_bank_nested(smmu, cfg_s1->cbndx, true);
+		break;
+	default:
+		goto out;
+	}
+
+	mutex_unlock(&smmu_domain->init_mutex);
+
+	spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+	list_for_each_entry(cfg_dev, &smmu_domain->devices, domain_head) {
+		fwspec = dev_iommu_fwspec_get(cfg_dev->dev);
+		arm_smmu_domain_add_master(smmu_domain, cfg_dev, fwspec);
+	}
+	spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+
+	return 0;
+out:
+	mutex_unlock(&smmu_domain->init_mutex);
+	return ret;
+}
+
+static void arm_smmu_detach_pasid_table(struct iommu_domain *domain)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_master_cfg *cfg_dev;
+	struct iommu_fwspec *fwspec;
+	struct arm_smmu_device *smmu;
+	struct arm_smmu_cfg *cfg_s1;
+	unsigned long flags;
+
+	mutex_lock(&smmu_domain->init_mutex);
+
+	smmu = smmu_domain->smmu;
+	if (!smmu)
+		goto unlock;
+
+	if (smmu_domain->stage != ARM_SMMU_DOMAIN_NESTED)
+		goto unlock;
+
+	smmu_domain->abort = true;
+	cfg_s1 = &smmu_domain->cfg_s1;
+	smmu->cbs[cfg_s1->cbndx].cfg = NULL;
+	arm_smmu_write_context_bank_nested(smmu, cfg_s1->cbndx, false);
+
+	spin_lock_irqsave(&smmu_domain->devices_lock, flags);
+	list_for_each_entry(cfg_dev, &smmu_domain->devices, domain_head) {
+		fwspec = dev_iommu_fwspec_get(cfg_dev->dev);
+		arm_smmu_domain_add_master(smmu_domain, cfg_dev, fwspec);
+	}
+	spin_unlock_irqrestore(&smmu_domain->devices_lock, flags);
+
+unlock:
+	mutex_unlock(&smmu_domain->init_mutex);
+}
+
+static int
+arm_smmu_cache_invalidate(struct iommu_domain *domain, struct device *dev,
+			  struct iommu_cache_invalidate_info *inv_info)
+{
+	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+	struct arm_smmu_device *smmu = smmu_domain->smmu;
+
+	if (smmu_domain->stage != ARM_SMMU_DOMAIN_NESTED)
+		return -EINVAL;
+
+	if (!smmu)
+		return -EINVAL;
+
+	if (inv_info->version != IOMMU_CACHE_INVALIDATE_INFO_VERSION_1)
+		return -EINVAL;
+
+	if (inv_info->cache & IOMMU_CACHE_INV_TYPE_IOTLB) {
+		if (inv_info->granularity == IOMMU_INV_GRANU_PASID) {
+			struct iommu_inv_pasid_info *info =
+				&inv_info->pasid_info;
+
+			if (!(info->flags & IOMMU_INV_PASID_FLAGS_ARCHID) ||
+			     (info->flags & IOMMU_INV_PASID_FLAGS_PASID))
+				return -EINVAL;
+
+			arm_smmu_tlb_inv_context_s1_nested(smmu_domain);
+		} else if (inv_info->granularity == IOMMU_INV_GRANU_ADDR) {
+			struct iommu_inv_addr_info *info = &inv_info->addr_info;
+
+			if (!(info->flags & IOMMU_INV_ADDR_FLAGS_ARCHID) ||
+			     (info->flags & IOMMU_INV_ADDR_FLAGS_PASID))
+				return -EINVAL;
+
+			arm_smmu_tlb_inv_context_s1_nested(smmu_domain);
+		} else {
+			return -EINVAL;
+		}
+	}
+	if ((inv_info->cache & IOMMU_CACHE_INV_TYPE_PASID) ||
+	    (inv_info->cache & IOMMU_CACHE_INV_TYPE_DEV_IOTLB)) {
+		return -ENOENT;
+	}
+	return 0;
+}
+
 static struct iommu_ops arm_smmu_ops = {
 	.capable		= arm_smmu_capable,
 	.domain_alloc		= arm_smmu_domain_alloc,
@@ -1621,6 +2235,11 @@ static struct iommu_ops arm_smmu_ops = {
 	.get_resv_regions	= arm_smmu_get_resv_regions,
 	.put_resv_regions	= generic_iommu_put_resv_regions,
 	.def_domain_type	= arm_smmu_def_domain_type,
+	.attach_pasid_table	= arm_smmu_attach_pasid_table,
+	.detach_pasid_table	= arm_smmu_detach_pasid_table,
+	.cache_invalidate	= arm_smmu_cache_invalidate,
+	.bind_guest_msi		= arm_smmu_bind_guest_msi,
+	.unbind_guest_msi	= arm_smmu_unbind_guest_msi,
 	.pgsize_bitmap		= -1UL, /* Restricted during device attach */
 };
 

@@ -51,6 +51,23 @@
       "message": "Applied 1 UPSTREAM, and rebased 2 FROMLIST: CL:2172367 (we\u0027re not going to land these FROMLIST just yet, but we can land the UPSTREAM patch)",
       "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72759870_f6539bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 316
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-05T09:04:18Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help squash https://crrev.com/c/2219615, https://crrev.com/c/2336416, https://crrev.com/c/2635466 and https://crrev.com/c/2655815? Thanks.",
+      "revId": "2a52343523c33e62d746a29890f9ceaa27dcb7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -3083,6 +3083,9 @@ enum v4l2_scene_mode -
     value down. A value of zero stops the motion if one is in progress
     and has no effect otherwise.
 
+``V4L2_CID_REGION_OF_INTEREST_CONTROLS (integer menu)``
+    This determines which, if any, on board features should track to the
+    region of interest (as per UVC 1.5 Specification).
 
 .. _fm-tx-controls:
 

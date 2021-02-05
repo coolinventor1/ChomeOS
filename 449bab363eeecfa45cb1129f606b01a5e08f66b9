@@ -33,6 +33,24 @@
       "message": "ALso, please confirm (just for the record), that this branch is not going to be shipped.\n\nThanks!",
       "revId": "449bab363eeecfa45cb1129f606b01a5e08f66b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5f8ad7_5c2ac882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2021-02-05T08:18:58Z",
+      "side": 1,
+      "message": "Yes, this branch is not going to be shipped. We wipe the factory test image after the factory process. The first boot after battery cutoff boot to FSI (Factory shipped image).",
+      "parentUuid": "3ae9d125_d219e222",
+      "revId": "449bab363eeecfa45cb1129f606b01a5e08f66b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

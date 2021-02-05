@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b37c440e_4d47577b",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2021-02-05T05:53:07Z",
+      "side": 1,
+      "message": "Those configs still are removed after normalization without adding anything.\n\nOnly add CONFIG_USB4_DEBUGFS_WRITE\u003dy in patch set 5.",
+      "parentUuid": "e7722f30_dba12d35",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa379c7a_8ea69c1b",
         "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 3

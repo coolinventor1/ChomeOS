@@ -1101,8 +1101,10 @@ endef
 
 define filechk_version.h
 	(echo \#define LINUX_VERSION_CODE $(shell                         \
-	expr $(VERSION) \* 65536 + 0$(PATCHLEVEL) \* 256 + 0$(SUBLEVEL)); \
-	echo '#define KERNEL_VERSION(a,b,c) (((a) << 16) + ((b) << 8) + (c))';)
+	if [ 0$(SUBLEVEL) -lt 256 ]; then                                 \
+	expr $(VERSION) \* 65536 + 0$(PATCHLEVEL) \* 256 + 0$(SUBLEVEL);  \
+	else expr $(VERSION) \* 65536 + 0$(PATCHLEVEL) \* 256 + 255; fi); \
+	echo '#define KERNEL_VERSION(a,b,c) (((a) << 16) + ((b) << 8) + ((c) < 256 ? (c) : 255))';)
 endef
 
 $(version_h): $(srctree)/Makefile FORCE

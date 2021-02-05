@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8530e7e2_b5449eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-05T21:27:04Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nice if Gerrit would automatically add Signed-off-by: tags ?\n",
+      "revId": "f36e999966c9dcb9968d1bd01d53b269d287cf08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

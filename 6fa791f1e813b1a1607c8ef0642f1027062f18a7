@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2d209c_49542478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184736
+      },
+      "writtenOn": "2021-02-05T03:03:52Z",
+      "side": 1,
+      "message": "Can you please hold reverting these patches for R88 and beyond please?  We want to keep mutex and other patches. Thank you!",
+      "revId": "6fa791f1e813b1a1607c8ef0642f1027062f18a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

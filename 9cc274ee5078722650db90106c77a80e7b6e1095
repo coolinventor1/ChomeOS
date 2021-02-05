@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2e4df5_1135b614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-05T03:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaebfb0_b48cd3d3",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 83
+      },
+      "revId": "9cc274ee5078722650db90106c77a80e7b6e1095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf6d1af1_a442553e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-04T05:05:03Z",
       "side": 1,
       "message": "Generalizes power and clock on/off interfaces to support different hardware.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "9cc274ee5078722650db90106c77a80e7b6e1095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7de57b_1995f333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-05T03:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6d1af1_a442553e",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e965f6e_d64a3be6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-05T03:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0275abcf_dde3be49",
+      "range": {
+        "startLine": 102,
+        "startChar": 16,
+        "endLine": 102,
+        "endChar": 23
+      },
+      "revId": "9cc274ee5078722650db90106c77a80e7b6e1095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15097b35_f337e47c",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5105cb2c_b155af95",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-05T03:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15097b35_f337e47c",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 6
+      },
+      "revId": "9cc274ee5078722650db90106c77a80e7b6e1095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f11e042e_ed18883d",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-02-04T05:05:03Z",
       "side": 1,
       "message": "NULL\n\n(is the easy way)\n\nOr you need to use IS_ERR_OR_NULL() on everywhere.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "9cc274ee5078722650db90106c77a80e7b6e1095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae7f3bd_263b4aee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-05T03:23:51Z",
+      "side": 1,
+      "message": "return NULL is ok.",
+      "parentUuid": "f11e042e_ed18883d",
       "range": {
         "startLine": 114,
         "startChar": 9,

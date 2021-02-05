@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfe370c_21cb6032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-05T09:28:05Z",
+      "side": 1,
+      "message": "squash to CL:\nCL:2587116 (WIP: arm64: dts: mt8192: Add apusys_rv/sw_logger nodes)\nCL:2594597 (WIP: apusys: enable ipi/rpmsg driver)",
+      "revId": "b66e0e1646be037fcae34bd5f7f87bc351eb15b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

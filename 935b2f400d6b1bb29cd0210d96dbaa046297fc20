@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c58bd306_a5c8314b",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2021-02-05T04:43:11Z",
+      "side": 1,
+      "message": "Thanks for telling me this. I have no idea that I have to normalize the config.\n\nIn my experiment, `make ARCH\u003dx86_64 mrproper` is required before `./chromeos/scripts/kernelconfig olddefconfig`.\n\nSome other configs are modified after normalization. Not sure what they may affect.",
+      "parentUuid": "ed77f318_22fbcfb8",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa379c7a_8ea69c1b",
         "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "writtenOn": "2021-02-04T09:44:02Z",
       "side": 1,
       "message": "I think this shouldn\u0027t be needed. If you\u0027re able to run the lane margining tests, it suggests DEBUG_FS is already enabled, right?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c55e93_eefbc8d1",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2021-02-05T04:43:11Z",
+      "side": 1,
+      "message": "Yes, you are right. Thanks.",
+      "parentUuid": "fa379c7a_8ea69c1b",
       "range": {
         "startLine": 126,
         "startChar": 0,

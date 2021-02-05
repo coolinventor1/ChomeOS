@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0333dbdd_b09c6e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-05T09:33:21Z",
+      "side": 1,
+      "message": "1. move mbox driver into apusys_rv\n2. break down mdw device mutex and add enhance logs \n3. modify power opp status register to mbox6_dummy",
+      "revId": "9fc6829400e123b5977f07a479d6c638f043015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

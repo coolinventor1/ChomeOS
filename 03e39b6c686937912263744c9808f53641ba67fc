@@ -124,6 +124,23 @@
       "parentUuid": "f2c20520_6a6f2889",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad2a9f9_9180e46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-05T20:09:01Z",
+      "side": 1,
+      "message": "Can we kindly get some feedback from MikaW (thunderbolt maintainer) regarding whether this is the solution which will be posted upstream later? If not, we should have a proposal for how this going to be resolved when posted upstream.",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

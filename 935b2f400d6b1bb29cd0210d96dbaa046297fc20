@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7722f30_dba12d35",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-05T05:13:55Z",
+      "side": 1,
+      "message": "Hmm. Can you try normalizing it without adding anything?\n\n\nSince this is the factory branch, if normalizing makes too much of a diff, I\u0027d think it\u0027s better to just add the DEBUGFS_WRITE config alone and forget about the normalizing (since I don\u0027t really know what all the other configs do, but they look non-trivial)",
+      "parentUuid": "c58bd306_a5c8314b",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "935b2f400d6b1bb29cd0210d96dbaa046297fc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa379c7a_8ea69c1b",
         "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 3

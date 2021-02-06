@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dc4eb0_e713d39b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-06T06:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7179cd18_3663935a",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "e0af510d1eddd0f9c7243bb93e82353c9fa3278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b204ca4_0e1ff28f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-05T05:18:37Z",
       "side": 1,
       "message": "Lock, power, and clock are highly coupled operations.  Adds vdec enable/disable hardware helpers and uses them.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "e0af510d1eddd0f9c7243bb93e82353c9fa3278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818ceb7e_613ed132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-06T06:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b204ca4_0e1ff28f",
       "range": {
         "startLine": 9,
         "startChar": 0,

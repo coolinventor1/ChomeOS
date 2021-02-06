@@ -193,6 +193,24 @@
       "parentUuid": "1500dfa4_16ec5c63",
       "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cac7272_f163a36e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-06T06:27:06Z",
+      "side": 1,
+      "message": "Whether like this is ok? \n- compatible : \"mediatek,mtxxxx-vcodec-dec\" for MTxxxx decoder\n  \"mediatek,mt8173-vcodec-dec\" for MT8173 decoder.\n  \"mediatek,mt8183-vcodec-dec\" for MT8183 decoder.\n  \"mediatek,mt8192-vcodec-dec\" for MT8192 decoder.",
+      "parentUuid": "e525b2e3_a5db5214",
+      "revId": "cbc821eb45c4151d213c812831a812aac40b2acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

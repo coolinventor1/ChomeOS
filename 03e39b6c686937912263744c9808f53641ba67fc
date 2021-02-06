@@ -141,6 +141,24 @@
       "message": "Can we kindly get some feedback from MikaW (thunderbolt maintainer) regarding whether this is the solution which will be posted upstream later? If not, we should have a proposal for how this going to be resolved when posted upstream.",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14139ed6_33083161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2021-02-06T00:52:07Z",
+      "side": 1,
+      "message": "Yes. I am still waiting to hear from Mika, who I think got distracted with pciguard stuff. Will ping him again for a feedback.",
+      "parentUuid": "7ad2a9f9_9180e46d",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

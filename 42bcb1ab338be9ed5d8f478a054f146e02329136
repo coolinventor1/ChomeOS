@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd52667_a69374d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-06T01:19:51Z",
+      "side": 1,
+      "message": "Why not refresh FROMGIT, and port to chromeos-5.10 too? This is the big sin of cros-ec: to let older branches get ahead of the newer branches.\n\nOtherwise, LGTM",
+      "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e1a983_1851becc",
+        "filename": "drivers/platform/chrome/cros_ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-06T01:19:51Z",
+      "side": 1,
+      "message": "kinda feels like it would have made sense to export this with:\n(a) no \u0027irq\u0027 param, since no one else provides it, and we don\u0027t use it and\n(b) a type (struct cros_ec_device *?) instead of void*, so callers make sure to get it right\n\nBut it\u0027s upstream, so we should take it as-is I guess.",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

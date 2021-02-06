@@ -200,6 +200,30 @@
       },
       "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7148db88_ca8643e7",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-06T00:07:53Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t notice you meant \"let\u0027s see if Greg has a comment [here on Gerrit]\". Does he even touch such unholy tools? :D",
+      "parentUuid": "a03ac7f0_f655466f",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

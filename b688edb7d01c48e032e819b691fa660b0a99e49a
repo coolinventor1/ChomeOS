@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e1e62a_5a391f94",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-08T23:13:04Z",
+      "side": 1,
+      "message": "Presumably we\u0027ll get the \"real\" fix after it was applied upstream. I took the minimal change to avoid deviation from v4.4.y.",
+      "parentUuid": "87532147_b79ca5ad",
+      "range": {
+        "startLine": 1104,
+        "startChar": 0,
+        "endLine": 1104,
+        "endChar": 68
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a2b380_d8d04246",

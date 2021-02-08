@@ -46,6 +46,30 @@
       },
       "revId": "4e3bb8e65224f919da8c2c3c3e9c3e76fcba2ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104d1894_09fbce53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-08T16:35:33Z",
+      "side": 1,
+      "message": "\u003e This would also result in chromeos/ config file changes\n\nIt would?  It\u0027s not like the changes from \"select\" to \"depends on\" though.  In this case we are merely removing the dependency on cros_ec (which we already have enabled) and then downgrading the \"select\" to an \"imply\".  It would also be really easy to just run \"./chromeos/scripts/kernelconfig genconfig\" before and after the picks to confirm that no changes were made.  The 5.4 tree is still sorta \"young\" and I could sorta imagine that we might do more picks around this area, so keeping things cleaner with regards to upstream is nice...",
+      "parentUuid": "e9788385_0c684165",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "4e3bb8e65224f919da8c2c3c3e9c3e76fcba2ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

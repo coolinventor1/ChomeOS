@@ -44,10 +44,22 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 			     0x00000000, 0x00000001);
 #endif
 	/* Reset RDMA */
+	pr_info("%s rdma reset 0x%08x MON_STA_1 0x%08x\n",
+		__func__,
+		readl(ctx->comp->regs + MDP_RDMA_RESET),
+		readl(ctx->comp->regs + MDP_RDMA_MON_STA_1));
+
+	MDP_REG_SET32((void *)(ctx->comp->regs + MDP_RDMA_RESET), 0x1);
+	pr_info("%s rdma reset 0x%08x MON_STA_1 0x%08x\n",
+		__func__,
+		readl(ctx->comp->regs + MDP_RDMA_RESET),
+		readl(ctx->comp->regs + MDP_RDMA_MON_STA_1));
+	MDP_REG_SET32((void *)(ctx->comp->regs + MDP_RDMA_RESET), 0x0);
+
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000001,
 		     0x00000001);
-	MM_REG_POLL_S(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00000100,
-		    0x00000100);
+	MM_REG_POLL_S(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00600100,
+		    0x00600100);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000000,
 		     0x00000001);
 	return 0;
@@ -1043,12 +1055,9 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
 	int i, err;
 
+	pr_info("[mdp] %s 0x%x\n", __func__, comp->reg_base);
+
 	if (comp->larb_dev) {
-	    err = pm_runtime_get_sync(comp->larb_dev);
-	    if (err < 0)
-			dev_err(dev,
-				"Failed to try get larb once, err %d. type:%d id:%d\n",
-				err, comp->type, comp->id);
 		err = pm_runtime_get_sync(comp->larb_dev);
 		if (err < 0)
 			dev_err(dev,
@@ -1070,6 +1079,9 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 {
 	int i;
+
+	pr_info("[mdp] %s do not clock off\n", __func__);
+	return;
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		if (IS_ERR(comp->clks[i]))
@@ -1141,6 +1153,7 @@ static int mdp_mm_init(struct mdp_dev *mdp,
 {
 	struct device_node *node;
 	struct device *dev = &mdp->pdev->dev;
+	int i;
 
 	node = of_parse_phandle(dev->of_node, ref_name, 0);
 	if (!node) {
@@ -1154,6 +1167,13 @@ static int mdp_mm_init(struct mdp_dev *mdp,
 	if (!comp->reg_base) {
 		dev_err(dev, "Failed to init %s base\n", ref_name);
 		return -EINVAL;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+		comp->clks[i] = of_clk_get(node, i);
+		pr_info("[mdp] %s get clk[%d] 0x%px\n", ref_name, i, comp->clks[i]);
+		if (IS_ERR(comp->clks[i]))
+			break;
 	}
 	return 0;
 }

@@ -8,6 +8,8 @@
 #include <linux/irq.h>
 #include <linux/wait.h>
 #include <linux/lockdep.h>
+#include <linux/time64.h>
+#include <linux/kernel.h>
 
 #include "apu.h"
 #include "apu_config.h"
@@ -71,10 +73,13 @@ static uint32_t calculate_csum(void *data, uint32_t len)
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms)
 {
+	struct timespec64 ts, te;
 	struct device *dev;
 	struct apu_mbox_hdr hdr;
 	unsigned long timeout;
 	int ret = 0;
+
+	ktime_get_ts64(&ts);
 
 	if ((!apu) || (id <= APU_IPI_INIT) ||
 	    (id >= APU_IPI_MAX) || (id == APU_IPI_NS_SERVICE) ||
@@ -131,11 +136,14 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 unlock_mutex:
 	mutex_unlock(&apu->send_lock);
 
+	ktime_get_ts64(&te);
+	ts = timespec64_sub(te, ts);
+
 	dev_info(apu->dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, "
-		 "rpmsg_id=%d, rpmsg_len=%d unlocked\n", __func__,
+		 "rpmsg_id=%d, rpmsg_len=%d elapse=%lld\n", __func__,
 		 id, len, hdr.csum, hdr.serial_no, ((unsigned int *)data)[0],
-		 ((unsigned int *)data)[1]);
+		 ((unsigned int *)data)[1], timespec64_to_ns(&ts));
 
 	return ret;
 }
@@ -193,12 +201,15 @@ static void apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 
 static irqreturn_t apu_ipi_handler(int irq, void *priv)
 {
+	struct timespec64 ts, te;
 	struct mtk_apu *apu = priv;
 	struct apu_mbox_hdr hdr;
 	struct mtk_share_obj *recv_obj = apu->recv_buf;
 	ipi_handler_t handler;
 	u32 id, len, calc_csum;
 	u32 temp_buf[APU_SHARE_BUFFER_SIZE / 4];
+
+	ktime_get_ts64(&ts);
 
 	apu_mbox_read_outbox(apu, &hdr);
 	id = hdr.id;
@@ -231,11 +242,6 @@ static irqreturn_t apu_ipi_handler(int irq, void *priv)
 
 	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
 
-	dev_info(apu->dev,
-		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d,"
-		 "rpmsg_id=%d, rpmsg_len=%d\n", __func__,
-		 id, len, hdr.csum, hdr.serial_no, temp_buf[0], temp_buf[1]);
-
 	calc_csum = calculate_csum(temp_buf, len);
 	if (calc_csum != hdr.csum) {
 		dev_err(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n",
@@ -251,10 +257,15 @@ static irqreturn_t apu_ipi_handler(int irq, void *priv)
 
 ack_irq:
 	apu_mbox_ack_outbox(apu);
+
+	ktime_get_ts64(&te);
+	ts = timespec64_sub(te, ts);
+
 	dev_info(apu->dev,
-		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d,"
-		 "rpmsg_id=%d, rpmsg_len=%d acked\n", __func__,
-		 id, len, hdr.csum, hdr.serial_no, temp_buf[0], temp_buf[1]);
+		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, "
+		 "rpmsg_id=%d, rpmsg_len=%d elapse=%lld\n", __func__,
+		 id, len, hdr.csum, hdr.serial_no, temp_buf[0], temp_buf[1],
+		 timespec64_to_ns(&ts));
 
 	return IRQ_HANDLED;
 }

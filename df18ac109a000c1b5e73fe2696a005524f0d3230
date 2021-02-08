@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d83633_95ee3c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-08T18:38:14Z",
+      "side": 1,
+      "message": "BTW, I\u0027m not sure I want to throw noise into the upstream conversations, but:\n\nhttps://lore.kernel.org/linux-kbuild/2c2c207cbece49ea9813e6069b4d73bf@AcuMS.aculab.com/\n\"I know you (personally) don\u0027t care about OOT mudules, but a lot of\npeople do.\nThey will contain comparisons of KERNEL_VERSION against LINUX_VERSION_CODE.\nThey almost certainly don\u0027t care about the SUBLEVEL, but using different\nencodings will break things.\"\n\nActually, our OOT modules (like iwl7000) do use SUBLEVEL too... but hopefully after x.y.255, the APIs getting backported to older kernels have slowed to a trickle. And if not, that\u0027s Intel\u0027s problem; we can just fix the #if and move on in our tree, b/c we only care about a single 4.4.{0,...,infinity} version at a time.",
+      "revId": "df18ac109a000c1b5e73fe2696a005524f0d3230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

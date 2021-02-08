@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87532147_b79ca5ad",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-08T18:38:14Z",
+      "side": 1,
+      "message": "for the record, Guenter seems to have taken a smaller 4.4.y-only smaller bandaid that was applies to linux-stable-rc, not the patch that actually landed in upstream. I\u0027m good with either.",
+      "parentUuid": "89033b48_2ea5776a",
+      "range": {
+        "startLine": 1104,
+        "startChar": 0,
+        "endLine": 1104,
+        "endChar": 68
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a2b380_d8d04246",
@@ -304,6 +328,30 @@
       "side": 1,
       "message": "Hah, I wish I didn\u0027t have to touch gerrit, but this proves otherwise:  https://android-review.googlesource.com/q/owner:gregkh%2540google.com",
       "parentUuid": "7148db88_ca8643e7",
+      "range": {
+        "startLine": 1107,
+        "startChar": 60,
+        "endLine": 1107,
+        "endChar": 61
+      },
+      "revId": "b688edb7d01c48e032e819b691fa660b0a99e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62efe951_6cbac148",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-08T18:38:14Z",
+      "side": 1,
+      "message": "Ah, right, money corrupts :) Belated welcome to the dark side!",
+      "parentUuid": "6517a766_73881993",
       "range": {
         "startLine": 1107,
         "startChar": 60,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284c6315_1d552762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-02-08T06:33:16Z",
+      "side": 1,
+      "message": "Leave +2 to Abhishek for final approvement.",
+      "revId": "4da82c382764c559bf3167ed0abe0e0f3864498a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

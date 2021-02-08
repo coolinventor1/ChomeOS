@@ -69,7 +69,7 @@ static void cmdq_client_timeout(struct timer_list *t)
 {
 	struct cmdq_client *client = from_timer(client, t, timer);
 
-	dev_err(client->client.dev, "cmdq timeout!\n");
+	dev_err(client->client.dev, "%s cmdq timeout!\n", __func__);
 }
 
 struct cmdq_client *cmdq_mbox_create(struct device *dev, int index, u32 timeout)
@@ -474,15 +474,37 @@ static void cmdq_pkt_flush_cb(struct cmdq_cb_data data)
 	else
 		cmplt->err = false;
 	complete(&cmplt->cmplt);
+
+	pr_info("[cmdq] %s err %d\n", __func__, cmplt->err);
+}
+
+void cmdq_pkt_dump(struct cmdq_pkt *pkt)
+{
+	u32 i, *tmp;
+	dma_addr_t	pa_base;
+
+	pr_info("%s pkt va %px, pa 0x%x cmd_buf_size %d\n",
+		__func__, pkt->va_base, pkt->pa_base, pkt->cmd_buf_size);
+
+	tmp = (u32 *)pkt->va_base;
+	pa_base = pkt->pa_base;
+	for (i = 0; i < pkt->cmd_buf_size/16; i++) {;
+		pr_info("[cmdq] 0x%08x 0x%08x 0x%08x%08x\n",
+			i, (pa_base + i), *(tmp + 1), *tmp);
+		tmp += 2;
+	}
 }
 
 int cmdq_pkt_flush(struct cmdq_pkt *pkt)
 {
-	struct cmdq_flush_completion cmplt;
+	struct cmdq_flush_completion cmplt = {0};
 	int err;
 	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
 
 	init_completion(&cmplt.cmplt);
+
+	pr_info("[cmdq] %s %d\n", __func__, cmplt.err);
+
 	err = cmdq_pkt_flush_async(pkt, cmdq_pkt_flush_cb, &cmplt);
 	if (err < 0) {
 		pr_err("cmdq flush async error\n");
@@ -494,6 +516,9 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt)
 	WARN(err == 0, "cmdq pkt %d %d err %d flush timed out!\n",
 			client->pkt_cnt,
 			client->timeout_ms, cmplt.err);
+
+	if (err == 0)
+		cmdq_pkt_dump(pkt);
 
 	return ((cmplt.err || err == 0) ? -EFAULT : 0);
 }

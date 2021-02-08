@@ -880,6 +880,16 @@
 			clock-names = "gce";
 		};
 
+		cmdq-test {
+			compatible = "mediatek,cmdq-test";
+			mediatek,gce = <&gce>;
+			mboxes = <&gce 21 CMDQ_THR_PRIO_1 1>,
+				 <&gce 22 CMDQ_THR_PRIO_1 1>,
+				 <&gce 10 CMDQ_THR_PRIO_1 1>;
+			token_user0 = /bits/ 16 <CMDQ_SYNC_TOKEN_USER_0>;
+			token_gpr_set4 = /bits/ 16 <CMDQ_SYNC_TOKEN_GPR_SET_4>;
+		};
+
 		emicen: emicen@10219000 {
 			compatible = "mediatek,mt6873-emicen",
 				     "mediatek,common-emicen";

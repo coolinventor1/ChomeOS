@@ -741,10 +741,6 @@ static void of_lpass_cpu_parse_dai_data(struct device *dev,
 
 	for_each_child_of_node(dev->of_node, node) {
 		ret = of_property_read_u32(node, "reg", &id);
-		if (ret || id < 0 || id >= data->variant->num_dai) {
-			dev_err(dev, "valid dai id not found: %d\n", ret);
-			continue;
-		}
 		if (id == LPASS_DP_RX) {
 			data->hdmi_port_enable = 1;
 		} else {

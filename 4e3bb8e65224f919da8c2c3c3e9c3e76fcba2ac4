@@ -22,6 +22,30 @@
       },
       "revId": "4e3bb8e65224f919da8c2c3c3e9c3e76fcba2ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9788385_0c684165",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-08T16:32:11Z",
+      "side": 1,
+      "message": "Theoretically yes, but I have seen problems with \"imply\" before and I don\u0027t know if those have been fixed in v5.4.y. This would also result in chromeos/ config file changes which I\u0027d rather avoid. Overall, leaving it alone seemed to be less risky.",
+      "parentUuid": "a68ae279_59a871fb",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "4e3bb8e65224f919da8c2c3c3e9c3e76fcba2ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -288,6 +288,12 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		if (curr_pa >= task->pa_base && curr_pa < task_end_pa)
 			curr_task = task;
 
+		if (err) {
+			pr_err("%s task va 0x%px pa 0x%x size %d pa 0x%x curr_pa 0x%x\n",
+			       __func__, task->pkt->va_base, task->pkt->pa_base, task->pkt->cmd_buf_size,
+			       task->pa_base,curr_pa);
+		}
+
 		if (!curr_task || curr_pa == task_end_pa - CMDQ_INST_SIZE) {
 			cmdq_task_exec_done(task, CMDQ_CB_NORMAL);
 			kfree(task);

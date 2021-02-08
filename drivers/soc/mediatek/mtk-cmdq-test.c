@@ -81,8 +81,8 @@ void cmdq_test_mbox_polling(struct cmdq_test *test)
 	size_t			buf_size = PAGE_SIZE; /* real buffer size */
 	struct device *dev;
 
-	const u32	pttn = 0xdada1818;
-	const u32	mask = 0xff00ff00;
+	const u32	pttn = 0x600100;
+	const u32	mask = 0x600100;
 
 	struct cmdq_client		*clt = test->clt;
 	struct cmdq_pkt			*pkt;
@@ -97,17 +97,6 @@ void cmdq_test_mbox_polling(struct cmdq_test *test)
 	pr_info("%s: va:%#lx pa:%#lx",
 		__func__, va_base, pa_base);
 
-#if 0
-	if (clk_prepare_enable(test->gce.clk)) {
-		pr_info("clk fail");
-		return;
-	}
-
-	if (clk_prepare_enable(test->gce.clk_timer)) {
-		pr_info("clk fail");
-		return;
-	}
-#endif
 	writel(0xffffffff, (void *)va_base);
 	val = readl((void *)va_base);
 	pr_info("pttn:%#x mask:%#x val %x", pttn, mask, val);
@@ -119,7 +108,7 @@ void cmdq_test_mbox_polling(struct cmdq_test *test)
 	cmdq_pkt_assign(pkt, CMDQ_THR_SPR_0, CMDQ_ADDR_HIGH(pa_base));
 	cmdq_pkt_write_s_mask_value(pkt, CMDQ_THR_SPR_0, CMDQ_ADDR_LOW(pa_base), pttn, mask);
 
-	cmdq_pkt_poll_addr(pkt, (pttn & mask), pa_base, mask, CMDQ_GPR_DEBUG_TIMER);
+	cmdq_pkt_poll_addr(pkt, (pttn & 0x100), pa_base, 0x100, CMDQ_GPR_DEBUG_TIMER);
 
 	ret = cmdq_pkt_flush(pkt);
 	if (ret) {

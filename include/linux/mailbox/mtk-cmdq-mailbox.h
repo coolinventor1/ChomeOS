@@ -60,8 +60,13 @@ enum cmdq_code {
 	CMDQ_CODE_JUMP = 0x10,
 	CMDQ_CODE_WFE = 0x20,
 	CMDQ_CODE_EOC = 0x40,
+	CMDQ_CODE_READ_S = 0x80,
+	CMDQ_CODE_WRITE_S = 0x90,
 	CMDQ_CODE_WRITE_S_MASK = 0x91,
+	CMDQ_CODE_WRITE_S_W_MASK = 0x91,
 	CMDQ_CODE_LOGIC = 0xa0,
+	CMDQ_CODE_JUMP_C_ABSOLUTE = 0xb0,
+	CMDQ_CODE_JUMP_C_RELATIVE = 0xb1,
 };
 
 enum cmdq_cb_status {
@@ -92,5 +97,8 @@ struct cmdq_pkt {
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
+
+extern void cmdq_buf_cmd_parse(u64 *buf, u32 cmd_nr, dma_addr_t buf_pa,
+	dma_addr_t cur_pa, const char *info);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

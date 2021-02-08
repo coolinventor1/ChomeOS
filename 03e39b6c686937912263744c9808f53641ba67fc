@@ -159,6 +159,24 @@
       "parentUuid": "7ad2a9f9_9180e46d",
       "revId": "03e39b6c686937912263744c9808f53641ba67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd9bdde_6ac946a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-08T19:42:09Z",
+      "side": 1,
+      "message": "Mika has no objections for having this solution merged in Chrome OS kernel.\nFor upstream, we need to come up with a solution that works even when the Cros EC driver loads a bit later.\nAs of now, I am providing the details of the necessity of Cros EC driver for BB retimer communication to work successfully, along with the flows.",
+      "parentUuid": "14139ed6_33083161",
+      "revId": "03e39b6c686937912263744c9808f53641ba67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

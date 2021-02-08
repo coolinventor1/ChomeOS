@@ -245,6 +245,7 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
 	struct cmdq *cmdq = task->cmdq;
 
 	dev_err(cmdq->mbox.dev, "task 0x%p error\n", task);
+	pr_err("[cmdq] task 0x%p error\n", task);
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 	next_task = list_first_entry_or_null(&thread->task_busy_list,
 			struct cmdq_task, list_entry);
@@ -287,6 +288,18 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		task_end_pa = task->pa_base + task->pkt->cmd_buf_size;
 		if (curr_pa >= task->pa_base && curr_pa < task_end_pa)
 			curr_task = task;
+
+		if (err) {
+			pr_err("%s task va 0x%px pa 0x%x size %d pa 0x%x curr_pa 0x%x\n",
+			       __func__, task->pkt->va_base, task->pkt->pa_base, task->pkt->cmd_buf_size,
+			       task->pa_base, curr_pa);
+
+			cmdq_buf_cmd_parse(task->pkt->va_base,
+					   CMDQ_NUM_CMD(task->pkt),
+					   task->pkt->pa_base,
+					   curr_pa,
+					   NULL);
+		}
 
 		if (!curr_task || curr_pa == task_end_pa - CMDQ_INST_SIZE) {
 			cmdq_task_exec_done(task, CMDQ_CB_NORMAL);

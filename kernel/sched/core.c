@@ -2608,6 +2608,8 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
 #endif
 
 	init_numa_balancing(clone_flags, p);
+
+	p->may_boost = p->boost = 0;
 }
 
 DEFINE_STATIC_KEY_FALSE(sched_numa_balancing);
@@ -4477,6 +4479,22 @@ static void __sched notrace __schedule(bool preempt)
 
 	if (sched_feat(HRTICK))
 		hrtick_clear(rq);
+
+	/* XXX only boost when next is RT */
+	if (prev->may_boost && prev->state == TASK_RUNNING &&
+	    prev->sched_class != &rt_sched_class) {
+		if (prev->boost++ < 5) {
+			clear_tsk_need_resched(prev);
+			clear_preempt_need_resched();
+			trace_printk("boosting %s %p count %d\n",
+			    prev->comm, prev->pid, prev->boost);
+			return;
+		} else {
+			trace_printk("overboosted %s %p count %d\n",
+			    prev->comm, prev->pid, prev->boost);
+			prev->boost = 0;
+		}
+	}
 
 	local_irq_disable();
 	rcu_note_context_switch(preempt);

@@ -10694,6 +10694,8 @@ static void vmx_update_hv_timer(struct kvm_vcpu *vcpu)
 	vmx->loaded_vmcs->hv_timer_armed = false;
 }
 
+int kvm_vcpu_dont_preempt(struct kvm_vcpu *vcpu);
+
 static void __noclone vmx_vcpu_run(struct kvm_vcpu *vcpu)
 {
 	struct vcpu_vmx *vmx = to_vmx(vcpu);
@@ -11002,6 +11004,24 @@ static void __noclone vmx_vcpu_run(struct kvm_vcpu *vcpu)
 	vmx->exit_reason = vmx->fail ? 0xdead : vmcs_read32(VM_EXIT_REASON);
 	if ((u16)vmx->exit_reason == EXIT_REASON_MCE_DURING_VMENTRY)
 		kvm_machine_check();
+
+	current->may_boost = 0;
+	if (vmx->exit_reason == EXIT_REASON_EXTERNAL_INTERRUPT ||
+	    vmx->exit_reason == EXIT_REASON_PREEMPTION_TIMER ||
+	    vmx->exit_reason == EXIT_REASON_MSR_WRITE) {
+		/*
+		 * XXX Boost when MSR write when sending IPI for function call,
+		 * otherwise the sending cpu might not be able to release lock.
+		 * This still has potential issues for functions that actually
+		 * need to rendezvous.
+		 */
+		if (kvm_vcpu_dont_preempt(vcpu))
+			current->may_boost = 1;
+		else
+			current->boost = 0;
+	} else if (vmx->exit_reason == EXIT_REASON_HLT || vmx->exit_reason ==
+	    EXIT_REASON_PAUSE_INSTRUCTION)
+		current->boost = 0;
 
 	if (vmx->fail || (vmx->exit_reason & VMX_EXIT_REASONS_FAILED_VMENTRY))
 		return;

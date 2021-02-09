@@ -712,6 +712,10 @@ struct kvm_vcpu_arch {
 		struct gfn_to_hva_cache data;
 	} pv_eoi;
 
+	bool preempt_count_enabled;
+	bool was_boosted;
+	struct gfn_to_hva_cache preempt_count_g2h;
+
 	/*
 	 * Indicate whether the access faults on its page table in guest
 	 * which is set when fix page fault and used to detect unhandeable

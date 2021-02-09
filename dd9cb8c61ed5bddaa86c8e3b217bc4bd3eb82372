@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25fe4b4_c51bd324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-09T19:32:48Z",
+      "side": 1,
+      "message": "Looks like Seanbot doesn\u0027t understand \"Revert\".",
+      "revId": "dd9cb8c61ed5bddaa86c8e3b217bc4bd3eb82372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

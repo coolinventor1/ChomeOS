@@ -16,6 +16,23 @@
       "message": "Leave +2 to Abhishek for final approvement.",
       "revId": "4da82c382764c559bf3167ed0abe0e0f3864498a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bea46e8_8c57ff0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-02-09T00:03:54Z",
+      "side": 1,
+      "message": "Build failure in arm-generic-kernel-v5_4 was in xfs_inode and seems unrelated to this change. The test failure in dedede was due to INFRA failures. Both seem unrelated to this patch series.\n\nRequeuing this to CQ.",
+      "revId": "4da82c382764c559bf3167ed0abe0e0f3864498a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

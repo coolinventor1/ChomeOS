@@ -1669,6 +1669,28 @@ void timekeeping_inject_sleeptime64(const struct timespec64 *delta)
 }
 #endif
 
+int timekeeping_adjust_boottime(const struct timespec64 *delta) {
+  struct timekeeper *tk = &tk_core.timekeeper;
+	unsigned long flags;
+
+  raw_spin_lock_irqsave(&timekeeper_lock, flags);
+  write_seqcount_begin(&tk_core.seq);
+
+  if (timespec64_valid_strict(delta)) {
+    tk_update_sleep_time(tk, timespec64_to_ktime(*delta));
+  } else {
+    printk_deferred(KERN_WARNING
+        "__timekeeping_inject_sleeptime: Invalid "
+        "sleep delta value!\n");
+    return -EINVAL;
+  }
+	timekeeping_update(tk, TK_CLEAR_NTP | TK_MIRROR | TK_CLOCK_WAS_SET);
+
+  write_seqcount_end(&tk_core.seq);
+  raw_spin_unlock_irqrestore(&timekeeper_lock, flags);
+  return 0;
+}
+
 /**
  * timekeeping_resume - Resumes the generic timekeeping subsystem.
  */

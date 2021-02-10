@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c90f32_902ff62e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-10T09:57:26Z",
+      "side": 1,
+      "message": "nit: This should go below the (cherry picked...) line.",
+      "revId": "ac3ab4c10661feabcf9906a2f097094f742c96f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ad98f2_745c7c7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-10T09:57:26Z",
+      "side": 1,
+      "message": "Would be nice to mention what kind of changes was needed.",
+      "revId": "ac3ab4c10661feabcf9906a2f097094f742c96f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

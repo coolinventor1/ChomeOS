@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7815bb3_e9fe89be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-10T23:18:25Z",
+      "side": 1,
+      "message": "It sounds like this isn\u0027t going to actually deliver an update in M89. Since the whole implementation is stop-gap, can we just move this to a sysfs node call? I\u0027d much rather we not have this deferred work run on systems unnecessarily.",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

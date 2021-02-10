@@ -419,7 +419,7 @@ static int cros_typec_usb_safe_state(struct cros_typec_port *port)
  */
 static int cros_typec_enable_tbt(struct cros_typec_data *typec,
 				 int port_num,
-				 struct ec_response_usb_pd_control_v2 *pd_ctrl)
+				 struct ec_response_usb_pd_mux_info_v1 *mux_info)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct typec_thunderbolt_data data;
@@ -434,25 +434,25 @@ static int cros_typec_enable_tbt(struct cros_typec_data *typec,
 	/* Device Discover Mode VDO */
 	data.device_mode = TBT_MODE;
 
-	if (pd_ctrl->control_flags & USB_PD_CTRL_TBT_LEGACY_ADAPTER)
+	if (mux_info->control_flags & USB_PD_CTRL_TBT_LEGACY_ADAPTER)
 		data.device_mode = TBT_SET_ADAPTER(TBT_ADAPTER_TBT3);
 
 	/* Cable Discover Mode VDO */
 	data.cable_mode = TBT_MODE;
-	data.cable_mode |= TBT_SET_CABLE_SPEED(pd_ctrl->cable_speed);
+	data.cable_mode |= TBT_SET_CABLE_SPEED(mux_info->cable_speed);
 
-	if (pd_ctrl->control_flags & USB_PD_CTRL_OPTICAL_CABLE)
+	if (mux_info->control_flags & USB_PD_CTRL_OPTICAL_CABLE)
 		data.cable_mode |= TBT_CABLE_OPTICAL;
 
-	if (pd_ctrl->control_flags & USB_PD_CTRL_ACTIVE_LINK_UNIDIR)
+	if (mux_info->control_flags & USB_PD_CTRL_ACTIVE_LINK_UNIDIR)
 		data.cable_mode |= TBT_CABLE_LINK_TRAINING;
 
-	data.cable_mode |= TBT_SET_CABLE_ROUNDED(pd_ctrl->cable_gen);
+	data.cable_mode |= TBT_SET_CABLE_ROUNDED(mux_info->cable_gen);
 
 	/* Enter Mode VDO */
-	data.enter_vdo = TBT_SET_CABLE_SPEED(pd_ctrl->cable_speed);
+	data.enter_vdo = TBT_SET_CABLE_SPEED(mux_info->cable_speed);
 
-	if (pd_ctrl->control_flags & USB_PD_CTRL_ACTIVE_CABLE)
+	if (mux_info->control_flags & USB_PD_CTRL_ACTIVE_CABLE)
 		data.enter_vdo |= TBT_ENTER_MODE_ACTIVE_CABLE;
 
 	if (!port->state.alt) {
@@ -507,7 +507,7 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 
 static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 				  int port_num,
-				  struct ec_response_usb_pd_control_v2 *pd_ctrl)
+				  struct ec_response_usb_pd_mux_info_v1 *mux_info)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct enter_usb_data data;
@@ -515,15 +515,15 @@ static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 	data.eudo = EUDO_USB_MODE_USB4 << EUDO_USB_MODE_SHIFT;
 
 	/* Cable Speed */
-	data.eudo |= pd_ctrl->cable_speed << EUDO_CABLE_SPEED_SHIFT;
+	data.eudo |= mux_info->cable_speed << EUDO_CABLE_SPEED_SHIFT;
 
 	/* Cable Type */
-	if (pd_ctrl->control_flags & USB_PD_CTRL_OPTICAL_CABLE)
+	if (mux_info->control_flags & USB_PD_CTRL_OPTICAL_CABLE)
 		data.eudo |= EUDO_CABLE_TYPE_OPTICAL << EUDO_CABLE_TYPE_SHIFT;
-	else if (pd_ctrl->control_flags & USB_PD_CTRL_ACTIVE_CABLE)
+	else if (mux_info->control_flags & USB_PD_CTRL_ACTIVE_CABLE)
 		data.eudo |= EUDO_CABLE_TYPE_RE_TIMER << EUDO_CABLE_TYPE_SHIFT;
 
-	data.active_link_training = !!(pd_ctrl->control_flags &
+	data.active_link_training = !!(mux_info->control_flags &
 				       USB_PD_CTRL_ACTIVE_LINK_UNIDIR);
 
 	port->state.alt = NULL;
@@ -534,13 +534,14 @@ static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 }
 
 static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
-				uint8_t mux_flags,
+				struct ec_response_usb_pd_mux_info_v1 *mux_info,
 				struct ec_response_usb_pd_control_v2 *pd_ctrl)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct ec_params_usb_pd_mux_ack mux_ack;
 	enum typec_orientation orientation;
 	int ret;
+	uint8_t mux_flags = mux_info->flags;
 
 	if (mux_flags == USB_PD_MUX_NONE) {
 		ret = cros_typec_usb_disconnect_state(port);
@@ -563,9 +564,9 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 		return ret;
 
 	if (mux_flags & USB_PD_MUX_USB4_ENABLED) {
-		ret = cros_typec_enable_usb4(typec, port_num, pd_ctrl);
+		ret = cros_typec_enable_usb4(typec, port_num, mux_info);
 	} else if (mux_flags & USB_PD_MUX_TBT_COMPAT_ENABLED) {
-		ret = cros_typec_enable_tbt(typec, port_num, pd_ctrl);
+		ret = cros_typec_enable_tbt(typec, port_num, mux_info);
 	} else if (mux_flags & USB_PD_MUX_DP_ENABLED) {
 		ret = cros_typec_enable_dp(typec, port_num, pd_ctrl);
 	} else if (mux_flags & USB_PD_MUX_SAFE_MODE) {
@@ -657,13 +658,13 @@ static void cros_typec_set_port_params_v1(struct cros_typec_data *typec,
 }
 
 static int cros_typec_get_mux_info(struct cros_typec_data *typec, int port_num,
-				   struct ec_response_usb_pd_mux_info *resp)
+				   struct ec_response_usb_pd_mux_info_v1 *resp)
 {
 	struct ec_params_usb_pd_mux_info req = {
 		.port = port_num,
 	};
 
-	return cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_INFO, &req,
+	return cros_typec_ec_command(typec, 1, EC_CMD_USB_PD_MUX_INFO, &req,
 				     sizeof(req), resp, sizeof(*resp));
 }
 
@@ -928,7 +929,7 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 {
 	struct ec_params_usb_pd_control req;
 	struct ec_response_usb_pd_control_v2 resp;
-	struct ec_response_usb_pd_mux_info mux_resp;
+	struct ec_response_usb_pd_mux_info_v1 mux_resp;
 	int ret;
 
 	if (port_num < 0 || port_num >= typec->num_ports) {
@@ -977,7 +978,7 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 		return 0;
 
 	typec->ports[port_num]->mux_flags = mux_resp.flags;
-	ret = cros_typec_configure_mux(typec, port_num, mux_resp.flags, &resp);
+	ret = cros_typec_configure_mux(typec, port_num, &mux_resp, &resp);
 	if (ret)
 		dev_warn(typec->dev, "Configure muxes failed, err = %d\n", ret);
 

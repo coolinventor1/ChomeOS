@@ -22,6 +22,30 @@
       },
       "revId": "8cd146dabc63cdbe5923d2e9184318f1d47ab7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422c8f48_064b7c12",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-02-10T05:20:51Z",
+      "side": 1,
+      "message": "I think we want to remove this entire section, and not just the warning.",
+      "parentUuid": "a0ed4e7b_8b8890dd",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 17
+      },
+      "revId": "8cd146dabc63cdbe5923d2e9184318f1d47ab7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

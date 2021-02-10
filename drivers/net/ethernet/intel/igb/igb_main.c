@@ -3067,7 +3067,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
 
 	netdev->netdev_ops = &igb_netdev_ops;
 	igb_set_ethtool_ops(netdev);
-	netdev->watchdog_timeo = 5 * HZ;
+	netdev->watchdog_timeo = 100 * HZ;
 
 	strncpy(netdev->name, pci_name(pdev), sizeof(netdev->name) - 1);
 
@@ -5297,13 +5297,14 @@ static void igb_watchdog_task(struct work_struct *work)
 				netdev_info(netdev, "The network adapter link speed was downshifted because it overheated\n");
 
 			/* adjust timeout factor according to speed/duplex */
-			adapter->tx_timeout_factor = 1;
 			switch (adapter->link_speed) {
-			case SPEED_10:
-				adapter->tx_timeout_factor = 14;
-				break;
+			//case SPEED_10:
+				//adapter->tx_timeout_factor = 14;
+				//break;
+            default:
 			case SPEED_100:
 				/* maybe add some timeout factor ? */
+    			adapter->tx_timeout_factor = 100;
 				break;
 			}
 
@@ -8328,9 +8329,15 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		}
 
 		rx_desc = IGB_RX_DESC(rx_ring, rx_ring->next_to_clean);
+
+        harness_start(0x13371500, rx_desc, sizeof(*rx_desc));
+
 		size = le16_to_cpu(rx_desc->wb.upper.length);
 		if (!size)
+        {
+            harness_stop();
 			break;
+        }
 
 		/* This memory barrier is needed to keep us from reading
 		 * any other fields out of the rx_desc until we know the
@@ -8353,6 +8360,7 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		if (!skb) {
 			rx_ring->rx_stats.alloc_failed++;
 			rx_buffer->pagecnt_bias++;
+            harness_stop();
 			break;
 		}
 
@@ -8361,11 +8369,15 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 
 		/* fetch next buffer in frame if non-eop */
 		if (igb_is_non_eop(rx_ring, rx_desc))
+        {
+            harness_stop();
 			continue;
+        }
 
 		/* verify the packet layout is correct */
 		if (igb_cleanup_headers(rx_ring, rx_desc, skb)) {
 			skb = NULL;
+            harness_stop();
 			continue;
 		}
 
@@ -8376,6 +8388,8 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		igb_process_skb_fields(rx_ring, rx_desc, skb);
 
 		napi_gro_receive(&q_vector->napi, skb);
+
+        harness_stop();
 
 		/* reset skb pointer */
 		skb = NULL;

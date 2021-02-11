@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820f8329_5bd1ea1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2021-02-11T17:02:31Z",
+      "side": 1,
+      "message": "Verified DMIC recording on soraka board",
+      "revId": "3e4238de38e2796c3bcea8e4fbc1451035ee7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

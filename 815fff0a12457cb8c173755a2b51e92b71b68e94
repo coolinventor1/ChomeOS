@@ -52,6 +52,24 @@
       "parentUuid": "53052db1_ee685f9d",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a87a0b_13f2f012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-11T19:18:19Z",
+      "side": 1,
+      "message": "1) It needs some time to go through the flows and isolate the code to be ready for \"sysfs trigger\". Couple of days to isolate the code flows and a few more days of regression testing, which will take us to mid/late next week, assuming no surprisees.\nAt the same time, we don\u0027t want to be late for M90 feature freeze , which is tomorrow.\n\nSo, I guess we can proceed with the following steps to achieve the above.\n\n1) Add Verified+1 to this series, backed by the validation data. For regression(s) found, have crosbugs filed.\n2) Get working to have the changes merged by 2/12 / tomorrow to meet M90\n3) Get the \"sysfs trigger\" code up for review by early/mid next week\n4) Get the \"sysfs trigger\" code merged by mid/late next week, after review, backed up validation data.\n\nCurrently I am working on 1).",
+      "parentUuid": "fa912194_f00c730c",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fbbed9_004980ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2021-02-11T05:41:39Z",
+      "side": 1,
+      "message": "BUG\u003db:179950730 \n\nI reckon",
+      "revId": "fa15eeeb2e86769abbe5cd9ba5f991b6e2ba20fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

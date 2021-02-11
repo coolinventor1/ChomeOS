@@ -16,6 +16,24 @@
       "message": "It sounds like this isn\u0027t going to actually deliver an update in M89. Since the whole implementation is stop-gap, can we just move this to a sysfs node call? I\u0027d much rather we not have this deferred work run on systems unnecessarily.",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53052db1_ee685f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-11T02:10:36Z",
+      "side": 1,
+      "message": "Sure Prashant.\nI think we should take this in 2 steps.\n1) Since 2/12 is the feature freeze for M90, we need to take the current implementation to get the retimer firmware support for nda.\n2) Work on isolating the retimer enumeration for nda cases, so that the interference in the normal code is close to zero. This needs some time, as I need to go through the entire flow to carve out the \"nda only\" code.\nLet me know what you think.",
+      "parentUuid": "d7815bb3_e9fe89be",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

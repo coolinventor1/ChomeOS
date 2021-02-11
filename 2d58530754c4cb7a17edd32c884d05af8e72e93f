@@ -16,6 +16,23 @@
       "message": "Hi Vishnu, we found that these patches broke audio when we didn\u0027t update the firmware. Is it possible to fix it? Thanks.",
       "revId": "2d58530754c4cb7a17edd32c884d05af8e72e93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7734c0_5c84532d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456082
+      },
+      "writtenOn": "2021-02-11T03:16:35Z",
+      "side": 1,
+      "message": "Hi Vishnu, could you answer Yu-Hsuan\u0027s question? thanks.",
+      "revId": "2d58530754c4cb7a17edd32c884d05af8e72e93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

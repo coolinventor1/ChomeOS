@@ -34,6 +34,24 @@
       "parentUuid": "d7815bb3_e9fe89be",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa912194_f00c730c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-11T04:00:16Z",
+      "side": 1,
+      "message": "Hey Raj,\n\n\u003e Sure Prashant.\n\u003e I think we should take this in 2 steps.\n\u003e 1) Since 2/12 is the feature freeze for M90, we need to take the current implementation to get the retimer firmware support for nda.\nSure, but since this is all CHROMIUM, what is the risk of putting the deferred work stuff into something triggered by sysfs? It seems like low hanging fruit to de-risk the rest of the system.\n\n\u003e 2) Work on isolating the retimer enumeration for nda cases, so that the interference in the normal code is close to zero. This needs some time, as I need to go through the entire flow to carve out the \"nda only\" code.\n\u003e Let me know what you think.\n\nLGTM. I think the what you\u0027re suggesting and what I\u0027m proposing are mutually compatible.",
+      "parentUuid": "53052db1_ee685f9d",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

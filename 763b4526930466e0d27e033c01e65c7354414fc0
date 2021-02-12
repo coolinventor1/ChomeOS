@@ -16,6 +16,24 @@
       "message": "Nathan, to make sure this isn\u0027t compiled with iwlwifi, please add \n\n\t# IWL7000 conflicts but must have precedence\n\tdepends on PCI \u0026\u0026 HAS_IOMEM \u0026\u0026 CFG80211 \u0026\u0026 IWL7000\u003dn\n\nto src/third_party/kernel/v5.10/drivers/net/wireless/intel/iwlwifi/Kconfig",
       "revId": "763b4526930466e0d27e033c01e65c7354414fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86daffa_035225a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186719
+      },
+      "writtenOn": "2021-02-12T19:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89725111_3c486a2c",
+      "revId": "763b4526930466e0d27e033c01e65c7354414fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

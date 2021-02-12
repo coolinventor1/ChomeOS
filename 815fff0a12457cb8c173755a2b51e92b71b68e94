@@ -88,6 +88,24 @@
       "parentUuid": "c3a87a0b_13f2f012",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72a27bb_1179f6ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T21:52:43Z",
+      "side": 1,
+      "message": "The retimers remain enumerated forever, just like the thunderbolt host router. In effect, the retimer sysfs entries are there. The retimer sysfs entries do not disappear, even when a device is connected to that USB4 port.\n\nAs part of enumerating and communicating to the retimer, at stop_io(), force power is turned off. So, retimer is powered on only for the duration of enumeration / scan and then it is turned off. So, there is no power impact.",
+      "parentUuid": "c71d74fb_4cb89ede",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada26614_deba196b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-02-12T04:03:56Z",
+      "side": 1,
+      "message": "eizan@ PTAL. Gerrit seems to have forgotten the +2 you have earlier",
+      "revId": "84d6fa0e934829491bb2641648b9ac32b1450be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

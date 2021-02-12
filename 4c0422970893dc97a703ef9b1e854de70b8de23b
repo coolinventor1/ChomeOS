@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0c0809_2ecb56d4",
+        "filename": "drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-12T12:54:29Z",
+      "side": 1,
+      "message": "Is this change intended?",
+      "revId": "4c0422970893dc97a703ef9b1e854de70b8de23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c096f29b_fd60f81b",
+        "filename": "drivers/media/platform/rockchip/rkisp1/rkisp1-params.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-12T12:54:29Z",
+      "side": 1,
+      "message": "Ditto. (And other changes in this file.)",
+      "revId": "4c0422970893dc97a703ef9b1e854de70b8de23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fa7456_5f5f1b80",
+        "filename": "drivers/media/platform/rockchip/rkisp1/rkisp1-resizer.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-12T12:54:29Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "4c0422970893dc97a703ef9b1e854de70b8de23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

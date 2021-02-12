@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc7b07a_404f0423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T10:06:51Z",
+      "side": 1,
+      "message": "Can we avoid the BACKPORT? If we\u0027re pushing a ~30 CL series, might as well pull in the other ones causing the conflict.",
+      "revId": "b620e0a7cbf2f12382ae29667316237bf11b2bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

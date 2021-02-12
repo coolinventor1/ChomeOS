@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b91dd33c_b77bc3b6",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:16:07Z",
+      "side": 1,
+      "message": "In fact, this is already taken care in this CL.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2657917",
+      "parentUuid": "00d66980_6adaba9b",
+      "range": {
+        "startLine": 885,
+        "startChar": 0,
+        "endLine": 888,
+        "endChar": 2
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7056ce22_353615d2",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 13

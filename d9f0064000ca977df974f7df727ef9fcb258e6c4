@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49315ad5_574fcb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T22:13:57Z",
+      "side": 1,
+      "message": "Hi Prashant,\nI am done with addressing your comments.\nAfter lunch, will go through my own regression tests followed by the team.\n\nI see that updating commit messages results in loss of the +2s. Not sure what I missed.",
+      "revId": "d9f0064000ca977df974f7df727ef9fcb258e6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e484fd_368ff9d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T08:24:18Z",
+      "side": 1,
+      "message": "not needed. please remove.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad90c0ea_8d04e5a3",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T08:24:18Z",
+      "side": 1,
+      "message": "Let\u0027s keep only 1 function exit point, to keep things more easy to follow:\n\nif (ret)\n    goto out_retimer_stop_io;",
+      "range": {
+        "startLine": 885,
+        "startChar": 0,
+        "endLine": 888,
+        "endChar": 2
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7056ce22_353615d2",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T08:24:18Z",
+      "side": 1,
+      "message": "if your intention is to return 0 here, do the following instead:\n\n if (ret \u0026\u0026 ret !\u003d -EOPNOTSUPP) {\n     ret \u003d 0;\n     goto out_retimer_stop_io;\n }",
+      "range": {
+        "startLine": 929,
+        "startChar": 4,
+        "endLine": 929,
+        "endChar": 29
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3216cd83_544a1408",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T08:24:18Z",
+      "side": 1,
+      "message": "return ret",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 10
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

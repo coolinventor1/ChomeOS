@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236ffbf8_97b1db3b",
+        "filename": "drivers/media/platform/rockchip/rkisp1/rkisp1-isp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-12T13:39:10Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d3502bdf_8c845941",
+      "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47449fc7_432f0ffc",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-12T12:54:29Z",
       "side": 0,
       "message": "Isn\u0027t this the header for the legacy driver? Should we rename it in an earlier patch first?",
+      "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc7faff_caabe85d",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-12T13:39:10Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "47449fc7_432f0ffc",
       "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

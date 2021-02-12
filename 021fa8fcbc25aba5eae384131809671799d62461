@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38fb601_36c8fcd9",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2021-02-12T02:10:52Z",
+      "side": 1,
+      "message": "I\u0027m OK with this given that in our usage it can be argued\nwe will never want to enable bypass_mode\u003d2 with the\nmark to match set to the default value.  However I will\nharp on it one more time (as I did in the open comment\nstill remaining in CL\nhttps://chrome-internal-review.googlesource.com/c/chromeos/ap-daemons/+/3188376)\nI still think it poor idea to enable bypass_mode\u003d2\nwhen the bypass_mark value has not been explicitly set.\nThis behavior being patched around is exactly what\nI complained about in that other CL review.\n\n\u003e\u003e Danny Mitzel  Patchset 12 Jan 15\n\u003e\u003e Maybe I need to do some experiment, but to me it seems\n\u003e\u003e as though immediately after `bypass_mode` is set to 2\n\u003e\u003e that feature becomes enabled.  Without explicitly setting\n\u003e\u003e `bypass_mark` I expect it to default to zero, and I\n\u003e\u003e expect skb-\u003emark defaults to zero, therefore my worry\n\u003e\u003e is that every packet is going to hit bypass:\n\u003e\u003e \n\u003e\u003e static int sfe_cm_recv(struct sk_buff *skb)\n\u003e\u003e {\n\u003e\u003e ...\n\u003e\u003e \tif (unlikely(sfe_bypass_mode \u003d\u003d 2 \u0026\u0026 skb-\u003emark(0) \u003d\u003d sfe_bypass_mark(0)))\n\u003e\u003e \t\treturn 0;",
+      "revId": "021fa8fcbc25aba5eae384131809671799d62461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

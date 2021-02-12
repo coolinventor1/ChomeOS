@@ -22,6 +22,30 @@
       },
       "revId": "8b55ac68d3ff6ae04f3d7ecb4009bbcd57bf3c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6749ba5a_c1b05122",
+        "filename": "Documentation/ABI/testing/sysfs-bus-thunderbolt",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-02-12T17:12:05Z",
+      "side": 1,
+      "message": "They were not there before; in upstream, they were introduced in:\n34433332841d docs: ABI: testing: make the files compatible with ReST output\n\nWhich touches 74 Documentation files.\n\nSo, if we want to bring that in, we can, but we\u0027ll have to decide whether we want to take in any changes from patches in other places that affect the documentation changes.",
+      "parentUuid": "ba7b107b_548cd32a",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "8b55ac68d3ff6ae04f3d7ecb4009bbcd57bf3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

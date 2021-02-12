@@ -70,6 +70,24 @@
       "parentUuid": "fa912194_f00c730c",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71d74fb_4cb89ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:33Z",
+      "side": 1,
+      "message": "I still don\u0027t understand 1 thing here. Once the deferred work runs, do the retimers remain enumerated forever? till a device is plugged in? If they remain pwoered until a device is plugged in, what is the power impact?",
+      "parentUuid": "c3a87a0b_13f2f012",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

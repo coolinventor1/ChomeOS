@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce367c13_447821a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38e484fd_368ff9d9",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad90c0ea_8d04e5a3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-12T08:24:18Z",
       "side": 1,
       "message": "Let\u0027s keep only 1 function exit point, to keep things more easy to follow:\n\nif (ret)\n    goto out_retimer_stop_io;",
+      "range": {
+        "startLine": 885,
+        "startChar": 0,
+        "endLine": 888,
+        "endChar": 2
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d66980_6adaba9b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:07:39Z",
+      "side": 1,
+      "message": "Originally when I had return ret; here, there was no special processing needed as it was a simple exit. Down the line, this stop_io() came in and I didn\u0027t take advantage of goto.\nAck",
+      "parentUuid": "ad90c0ea_8d04e5a3",
       "range": {
         "startLine": 885,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ff8a47_ca7968ca",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:07:39Z",
+      "side": 1,
+      "message": "The intention is to return ret;\nAddressing your comment on line 935 should take care of this.",
+      "parentUuid": "7056ce22_353615d2",
+      "range": {
+        "startLine": 929,
+        "startChar": 4,
+        "endLine": 929,
+        "endChar": 29
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3216cd83_544a1408",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 13
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-12T08:24:18Z",
       "side": 1,
       "message": "return ret",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 10
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525f555a_aab3d192",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3216cd83_544a1408",
       "range": {
         "startLine": 935,
         "startChar": 0,

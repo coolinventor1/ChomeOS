@@ -45,6 +45,54 @@
       },
       "revId": "bb8f9ba9b3253595eb7b61fe79d31dd3d1440c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1253dac7_22ae6841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:52:36Z",
+      "side": 1,
+      "message": "Ack\nHaving \"drivers: \" additionally in the commit message, didn\u0027t give much freedom to add descriptive comments.",
+      "parentUuid": "a9a1b97e_46bb2a0a",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "bb8f9ba9b3253595eb7b61fe79d31dd3d1440c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9f0ed3_be003e63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:52:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc3d8eb5_deb9cfe0",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "bb8f9ba9b3253595eb7b61fe79d31dd3d1440c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

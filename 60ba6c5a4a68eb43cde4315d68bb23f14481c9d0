@@ -211,6 +211,30 @@
       },
       "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21767727_04501816",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-12T19:56:12Z",
+      "side": 1,
+      "message": "To reduce conflict resolution and changes on rebasing, I plan to have this comment addressed as part of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2657917.\nLet me know if you see any concerns.",
+      "parentUuid": "525f555a_aab3d192",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 10
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

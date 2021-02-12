@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7b107b_548cd32a",
+        "filename": "Documentation/ABI/testing/sysfs-bus-thunderbolt",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T10:02:01Z",
+      "side": 1,
+      "message": "where did the \u0027\u003d\u0027 separators go?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "8b55ac68d3ff6ae04f3d7ecb4009bbcd57bf3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

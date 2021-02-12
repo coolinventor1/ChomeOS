@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f34c51_2c699b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53613b88_a89edabb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "Why are we including the CL when it can\u0027t even be tested?",
+      "range": {
+        "startLine": 15,
+        "startChar": 61,
+        "endLine": 17,
+        "endChar": 65
+      },
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7a2c39_4180bf45",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "since you are adding another statement on the very next line, please add a period at the end of this line, or add a newline between the two clauses.",
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ac1673_4d1dbff8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "charger connector? just charger should be fine.",
+      "range": {
+        "startLine": 375,
+        "startChar": 28,
+        "endLine": 375,
+        "endChar": 37
+      },
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e93b889_9ef0df12",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "this statement is confusing. When I read it, it tells me that when a Type C charger is connected in revertse, both USB_PD_MUX_POLARITY_INVERTED as well as USB_PD_MUX_NONE are set.\n\nIs that what you mean? The statement in the parenthesis is confusing.\n\nPlease clarify by clearly stating what is the expected mux state when the charger is connected",
+      "range": {
+        "startLine": 376,
+        "startChar": 49,
+        "endLine": 377,
+        "endChar": 32
+      },
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0aef5d_5cc9751b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:46:22Z",
+      "side": 1,
+      "message": "Looks like you handled my comment from the earlier CL here.",
+      "range": {
+        "startLine": 374,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 47
+      },
+      "revId": "1d12a80db297a6c8ccce853ddf9ef41026d41061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

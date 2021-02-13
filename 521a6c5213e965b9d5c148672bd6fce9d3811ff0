@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725eff40_8e4d0590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-13T17:26:25Z",
+      "side": 1,
+      "message": "dianders@ for conflict resolutions:\n\ndrivers/remoteproc/qcom_q6v5_mss.c:\n  stable:\n    96bc573dc889 (\"remoteproc: qcom_q6v5_mss: Validate modem blob firmware size before load\")\n  chromeos-4.19:\n    4a802342abcb3 (\"FROMGIT: remoteproc: qcom: Add support for parsing fw dt bindings\")\n  Align with upstream code\n\ndrivers/regulator/core.c:\n  stable:\n    9dcaae42b61d regulator: Fix lockdep warning resolving supplies\n    45f9c1b2e57c regulator: core: Clean enabling always-on regulators + their supplies\n    cb19da4d5ccf regulator: core: enable power when setting up constraints\n    1d915c56268f regulator: core: avoid regulator_resolve_supply() race condition\n  chromeos-4.19:\n    368518908c68e (\"FROMGIT: regulator: core: Apply system load even if no consumer loads\")\n    8ea3a51ceb25d (\"FROMGIT: regulator: core: Clean enabling always-on regulators + their supplies\")\n  Align with upstream code\n",
+      "revId": "521a6c5213e965b9d5c148672bd6fce9d3811ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

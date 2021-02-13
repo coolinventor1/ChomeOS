@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eee4d76_a44b7248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 321
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-13T13:33:39Z",
+      "side": 1,
+      "message": "Refreshed thermal to latest FROMLIST: CL:2351570 .\n\nAlso split out SVS config (that got squashed into the thermal config, possibly by accident?): CL:2694292 .",
+      "revId": "d745366c9e9fae006d2ae4784ba98f2146168802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

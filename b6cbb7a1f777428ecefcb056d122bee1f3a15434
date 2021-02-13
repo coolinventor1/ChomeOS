@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76be4453_d1a5da45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 320
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-13T13:02:58Z",
+      "side": 1,
+      "message": "Refreshed cmdq patches FROMLIST: CL:2601978, rebased on that, swapped CL:2417795 with FROMLIST version.\n\nNo change between 321 and 320 (empty git diff).",
+      "revId": "b6cbb7a1f777428ecefcb056d122bee1f3a15434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

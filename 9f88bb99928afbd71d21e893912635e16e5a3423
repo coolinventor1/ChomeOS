@@ -33,6 +33,24 @@
       "message": "No rebase (use 6381ac6b0a980d923fa897e38386611e55250700), refreshed the SPMI/MT6315 to the bottom of the stack (CL:2229019 is top of refresh)\n\nWill then squash CL:2694290 and CL:2694291 into the relevant patches.",
       "revId": "9f88bb99928afbd71d21e893912635e16e5a3423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b046a6d3_b57a7e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 318
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-13T11:07:34Z",
+      "side": 1,
+      "message": "Squashed CL:2694290 and CL:2694291 (no diff between 318 and 319).",
+      "parentUuid": "92036521_70c33039",
+      "revId": "9f88bb99928afbd71d21e893912635e16e5a3423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

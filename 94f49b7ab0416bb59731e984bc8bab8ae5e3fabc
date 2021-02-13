@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c621083_70ed379c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 322
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-13T14:02:16Z",
+      "side": 1,
+      "message": "Rebase on top of refreshed SVS changes (CL:2556998). Updated the dts change to include FROMLIST tag: CL:2558129.\n\nIdentical to ToT #322.",
+      "revId": "94f49b7ab0416bb59731e984bc8bab8ae5e3fabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

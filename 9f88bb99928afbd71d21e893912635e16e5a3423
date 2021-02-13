@@ -16,6 +16,23 @@
       "message": "Reorganize dts node for BT and reset controller.",
       "revId": "9f88bb99928afbd71d21e893912635e16e5a3423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92036521_70c33039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 318
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-13T10:57:10Z",
+      "side": 1,
+      "message": "No rebase (use 6381ac6b0a980d923fa897e38386611e55250700), refreshed the SPMI/MT6315 to the bottom of the stack (CL:2229019 is top of refresh)\n\nWill then squash CL:2694290 and CL:2694291 into the relevant patches.",
+      "revId": "9f88bb99928afbd71d21e893912635e16e5a3423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

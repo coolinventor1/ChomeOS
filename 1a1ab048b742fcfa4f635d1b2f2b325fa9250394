@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d7fffc_03646e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 323
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-14T03:11:04Z",
+      "side": 1,
+      "message": "Added FIXUP for thermal lvts compile error on arm: CL:2694626.\n\nReplaced CL:2605177 by 4 patches (FROMLIST, 2xCHROMIUM, 1xWIP).\n\nIdentical to #323 (apart from the fixup in thermal)",
+      "revId": "1a1ab048b742fcfa4f635d1b2f2b325fa9250394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

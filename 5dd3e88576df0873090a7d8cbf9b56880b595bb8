@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ff72def_fd712a1c",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1303453
+      },
+      "writtenOn": "2021-02-14T16:50:44Z",
+      "side": 1,
+      "message": "is it ok to have firmware request 2 times, 1 at line 363 and 2nd time at line 374 ?",
+      "range": {
+        "startLine": 374,
+        "startChar": 3,
+        "endLine": 374,
+        "endChar": 59
+      },
+      "revId": "5dd3e88576df0873090a7d8cbf9b56880b595bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7557086_6a85664c",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 2

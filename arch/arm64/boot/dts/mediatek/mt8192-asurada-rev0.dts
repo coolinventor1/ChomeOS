@@ -11,8 +11,6 @@
 	compatible = "google,asurada-rev0";
 };
 
-/* M.2 connector changes */
-
 &anx7625_dp_pins {
 	pins2 {
 		pinmux = <PINMUX_GPIO0__FUNC_GPIO0>;
@@ -33,20 +31,20 @@
 	output-low;
 };
 
-&pp1000_dpbrdg_en {
-	pins1 {
-			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
-		};
+&pcie_en_pp3300_wlan {
+	/* TODO: Model as a regulator */
+	pinmux = <PINMUX_GPIO130__FUNC_GPIO130>;
+	output-high;
 };
 
 &pp1000_dpbrdg {
 	gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
 };
 
-&pcie_en_pp3300_wlan {
-	/* TODO: Model as a regulator */
-	pinmux = <PINMUX_GPIO130__FUNC_GPIO130>;
-	output-high;
+&pp1000_dpbrdg_en {
+	pins1 {
+		pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+	};
 };
 
 /* TODO: Split and implement. */

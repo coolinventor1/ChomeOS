@@ -64,7 +64,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
-			capacity-dmips-mhz = <530>;
+			capacity-dmips-mhz = <768>;
 		};
 
 		cpu1: cpu@100 {
@@ -75,7 +75,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
-			capacity-dmips-mhz = <530>;
+			capacity-dmips-mhz = <768>;
 		};
 
 		cpu2: cpu@200 {
@@ -86,7 +86,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
-			capacity-dmips-mhz = <530>;
+			capacity-dmips-mhz = <768>;
 		};
 
 		cpu3: cpu@300 {
@@ -97,7 +97,7 @@
 			clock-frequency = <1701000000>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			next-level-cache = <&l2_0>;
-			capacity-dmips-mhz = <530>;
+			capacity-dmips-mhz = <768>;
 		};
 
 		cpu4: cpu@400 {

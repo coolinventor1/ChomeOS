@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567a9017_375cd418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 324
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-14T04:31:12Z",
+      "side": 1,
+      "message": "Re-arranged the dts for mt8192, no delta vs 324.",
+      "revId": "29c2810f35fee6598731a54472a5da610fc54c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

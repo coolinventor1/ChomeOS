@@ -16,6 +16,24 @@
       "message": "Did you miss https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003ddf22026aebd863745efd753371f46f6ab28a2617 ?",
       "revId": "f8a99cf66df33099afeff4de64b27b783c70cf73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730f7df9_c94ffd83",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-15T10:38:48Z",
+      "side": 0,
+      "message": "It is already merged:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/846565",
+      "parentUuid": "8f9d667d_de3d7b68",
+      "revId": "f8a99cf66df33099afeff4de64b27b783c70cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

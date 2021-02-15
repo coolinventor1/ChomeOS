@@ -87,6 +87,24 @@
       "parentUuid": "cdc7faff_caabe85d",
       "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863b2eaa_62f99f82",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-15T05:51:48Z",
+      "side": 0,
+      "message": "This is weird... I did upload it:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2690645\n\nLet me push everything again",
+      "parentUuid": "29398df8_3d1260ad",
+      "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

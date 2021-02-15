@@ -69,6 +69,24 @@
       "parentUuid": "47449fc7_432f0ffc",
       "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29398df8_3d1260ad",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-15T04:56:30Z",
+      "side": 0,
+      "message": "Hmm, I don\u0027t see any change regarding this in current revision.",
+      "parentUuid": "cdc7faff_caabe85d",
+      "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

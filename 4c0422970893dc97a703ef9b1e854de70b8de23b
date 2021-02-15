@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cd8d90_433c2837",
+        "filename": "drivers/media/platform/rockchip/rkisp1/rkisp1-dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-15T04:56:30Z",
+      "side": 1,
+      "message": "Okay. Sorry, should have checked the upstream commit.",
+      "parentUuid": "dad816a0_967ce838",
+      "revId": "4c0422970893dc97a703ef9b1e854de70b8de23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c096f29b_fd60f81b",

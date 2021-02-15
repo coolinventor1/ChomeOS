@@ -34,6 +34,24 @@
       "parentUuid": "8f9d667d_de3d7b68",
       "revId": "f8a99cf66df33099afeff4de64b27b783c70cf73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74514b3a_b07509a9",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-15T12:34:15Z",
+      "side": 0,
+      "message": "Could we pick it again as a BACKPORT to sync up with upstream version and get the changes under staging/?",
+      "parentUuid": "730f7df9_c94ffd83",
+      "revId": "f8a99cf66df33099afeff4de64b27b783c70cf73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

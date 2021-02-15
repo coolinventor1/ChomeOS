@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a869ba_055bb30e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-15T17:19:05Z",
+      "side": 1,
+      "message": "Thanks,  please refer to issue ID in commit message https://partnerissuetracker.corp.google.com/issues/180035141 ",
+      "revId": "0cbd6a531a44276aedc677d26d1e8a2994e5a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

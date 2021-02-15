@@ -872,6 +872,7 @@ void tb_retimer_scan_delayed(struct work_struct *work)
 	pm_runtime_get_sync(&port->sw->tb->dev);
 
 	mutex_lock(&port->sw->tb->lock);
+	tb_switch_get(port->sw);
 
 	pm_runtime_get_sync(&port->sw->dev);
 

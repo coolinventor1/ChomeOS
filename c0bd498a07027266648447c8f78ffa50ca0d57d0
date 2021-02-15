@@ -105,6 +105,24 @@
       "parentUuid": "29398df8_3d1260ad",
       "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aacd106_4899712e",
+        "filename": "include/uapi/linux/rkisp1-config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-15T05:59:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "863b2eaa_62f99f82",
+      "revId": "c0bd498a07027266648447c8f78ffa50ca0d57d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "parentUuid": "d79db237_c28f8452",
       "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e77b95_5ef65a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-16T23:34:26Z",
+      "side": 1,
+      "message": "Also, please provide details of the validation in the partner issue tracker (what test cases were run, how many iterations etc.). We need to record as much detail as possible regarding regression testing, since this code series touches many critical paths for USB4.",
+      "parentUuid": "9fdaa2c6_eb5aa61d",
+      "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

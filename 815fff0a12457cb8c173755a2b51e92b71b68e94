@@ -142,6 +142,24 @@
       "parentUuid": "c165731e_35b6b96c",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3c9e96_1ec9ab6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-16T18:40:32Z",
+      "side": 1,
+      "message": "For reading nvm version, retimer will not be powered up. For firmware updates, the retimer will be powered on for the duration of the firmware update.\nFor the firmware update itself, yes, the retimer needs to be powered on. It gets powered down as part of call to tb_retimer_stop_io() in nvm_authenticate_store().",
+      "parentUuid": "516c3628_8f89d73a",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

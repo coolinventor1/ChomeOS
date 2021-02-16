@@ -241,12 +241,60 @@ struct sta_ampdu_mlme {
  * latency range. when disabled it is NULL.
  * @bin_count: amount of bins.
  */
+<<<<<<< HEAD   (64ade1 Revert "CHROMIUM: mesh: Update mesh metric calculation to up)
 struct ieee80211_tx_latency_stat {
 	u32 max;
 	u32 sum;
 	u32 counter;
 	u32 *bins;
 	u32 bin_count;
+=======
+#define IEEE80211_FRAGMENT_MAX 4
+
+struct ieee80211_fragment_entry {
+	struct sk_buff_head skb_list;
+	unsigned long first_frag_time;
+	u16 seq;
+	u16 extra_len;
+	u16 last_frag;
+	u8 rx_queue;
+	u8 check_sequential_pn:1, /* needed for CCMP/GCMP */
+	   is_protected:1;
+	u8 last_pn[6]; /* PN of the last fragment if CCMP was used */
+	unsigned int key_color;
+};
+
+struct ieee80211_fragment_cache {
+	struct ieee80211_fragment_entry	entries[IEEE80211_FRAGMENT_MAX];
+	unsigned int next;
+};
+
+/**
+ * The bandwidth threshold below which the per-station CoDel parameters will be
+ * scaled to be more lenient (to prevent starvation of slow stations). This
+ * value will be scaled by the number of active stations when it is being
+ * applied.
+ */
+#define STA_SLOW_THRESHOLD 6000 /* 6 Mbps */
+
+/* To collect multicast broadcast stats */
+struct mc_bc_stats {
+	u64 mc_pkts;
+	u64 mc_bytes;
+	u64 bc_pkts;
+	u64 bc_bytes;
+};
+
+struct rx_rate_limit {
+	/* token count */
+	s64 tokens;
+	/* The burst limit in ns */
+	s64 burst_size;
+	/* last RX timestamp */
+	u64 t_c;
+	/* The receive rate limit */
+	u32 rate;
+>>>>>>> CHANGE (8b19ba CHROMIUM: mac80211: prevent attacks on TKIP/WEP as well)
 };
 
 /**

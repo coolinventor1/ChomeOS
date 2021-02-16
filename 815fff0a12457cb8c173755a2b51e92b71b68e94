@@ -124,6 +124,24 @@
       "parentUuid": "f72a27bb_1179f6ed",
       "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516c3628_8f89d73a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-16T17:52:23Z",
+      "side": 1,
+      "message": "\u003e The retimers remain enumerated forever, just like the thunderbolt host router. In effect, the retimer sysfs entries are there. The retimer sysfs entries do not disappear, even when a device is connected to that USB4 port.\n\nWhat happens if userspace tries to read the sysfs nodes inside the retimer directory later on (~30 mins, 1hr etc?) in the boot lifetime? Is the implication here that such sysfs reads will not power the retimer up again?\n\n\u003e As part of enumerating and communicating to the retimer, at stop_io(), force power is turned off. So, retimer is powered on only for the duration of enumeration / scan and then it is turned off. So, there is no power impact.\n\nWhat about the update itself then? What occurs when fwupdtool (or any other process for that matter) starts the retimer firmware update? Does it get re-powered? If so, when/where does it get powered-down after the update?",
+      "parentUuid": "c165731e_35b6b96c",
+      "revId": "815fff0a12457cb8c173755a2b51e92b71b68e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

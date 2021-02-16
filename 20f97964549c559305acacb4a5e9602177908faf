@@ -34,6 +34,24 @@
       "parentUuid": "e61e71ef_15cea2ed",
       "revId": "20f97964549c559305acacb4a5e9602177908faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0449e488_9b405dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-16T21:54:23Z",
+      "side": 1,
+      "message": "Ok. This looks to be an outdated version of the patch from list. If not FROMGIT please use https://lore.kernel.org/lkml/20201211184633.3213045-6-samitolvanen@google.com/",
+      "parentUuid": "b3e7288a_9ed2a1db",
+      "revId": "20f97964549c559305acacb4a5e9602177908faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

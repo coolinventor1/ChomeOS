@@ -16,6 +16,24 @@
       "message": "dianders@ for conflict resolutions:\n\ndrivers/remoteproc/qcom_q6v5_mss.c:\n  stable:\n    96bc573dc889 (\"remoteproc: qcom_q6v5_mss: Validate modem blob firmware size before load\")\n  chromeos-4.19:\n    4a802342abcb3 (\"FROMGIT: remoteproc: qcom: Add support for parsing fw dt bindings\")\n  Align with upstream code\n\ndrivers/regulator/core.c:\n  stable:\n    9dcaae42b61d regulator: Fix lockdep warning resolving supplies\n    45f9c1b2e57c regulator: core: Clean enabling always-on regulators + their supplies\n    cb19da4d5ccf regulator: core: enable power when setting up constraints\n    1d915c56268f regulator: core: avoid regulator_resolve_supply() race condition\n  chromeos-4.19:\n    368518908c68e (\"FROMGIT: regulator: core: Apply system load even if no consumer loads\")\n    8ea3a51ceb25d (\"FROMGIT: regulator: core: Clean enabling always-on regulators + their supplies\")\n  Align with upstream code\n",
       "revId": "521a6c5213e965b9d5c148672bd6fce9d3811ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dacd2d_8d0f3576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-16T17:15:18Z",
+      "side": 1,
+      "message": "\u003e dianders@ for conflict resolutions:\n\u003e \n\u003e drivers/remoteproc/qcom_q6v5_mss.c:\n\u003e   stable:\n\u003e     96bc573dc889 (\"remoteproc: qcom_q6v5_mss: Validate modem blob firmware size before load\")\n\u003e   chromeos-4.19:\n\u003e     4a802342abcb3 (\"FROMGIT: remoteproc: qcom: Add support for parsing fw dt bindings\")\n\u003e   Align with upstream code\n\nPicking from upstream instead of stable tree is clean.  Comparing.  Two patches are actually touching the file which was renamed (drivers/remoteproc/qcom_q6v5_mss.c vs drivers/remoteproc/qcom_q6v5_pil.c)\n\nStable:\n\n 4f12385298d4 remoteproc: qcom_q6v5_mss: Validate MBA firmware size before load\n 96bc573dc889 remoteproc: qcom_q6v5_mss: Validate modem blob firmware size before load\n\nUpstream:\n\n 135b9e8d1cd8 remoteproc: qcom_q6v5_mss: Validate modem blob firmware size before load\n e013f455d95a remoteproc: qcom_q6v5_mss: Validate MBA firmware size before load\n\n git checkout m/master\n git cherry-pick e013f455d95a~..135b9e8d1cd8\n git diff 521a6c5213e965b9d5c148672bd6fce9d3811ff0 -- \\\n    drivers/remoteproc/qcom_q6v5_mss.c\n\nNo diffs so good.\n\n\n\u003e drivers/regulator/core.c:\n\u003e   stable:\n\u003e     9dcaae42b61d regulator: Fix lockdep warning resolving supplies\n\u003e     45f9c1b2e57c regulator: core: Clean enabling always-on regulators + their supplies\n\u003e     cb19da4d5ccf regulator: core: enable power when setting up constraints\n\u003e     1d915c56268f regulator: core: avoid regulator_resolve_supply() race condition\n\u003e   chromeos-4.19:\n\u003e     368518908c68e (\"FROMGIT: regulator: core: Apply system load even if no consumer loads\")\n\u003e     8ea3a51ceb25d (\"FROMGIT: regulator: core: Clean enabling always-on regulators + their supplies\")\n\u003e   Align with upstream code\n\nPick the two that were missing in our tree direct from upstream and no conflicts:\n\n  eaa7995c529b regulator: core: avoid regulator_resolve_supply() race condition\n  14a71d509ac8 regulator: Fix lockdep warning resolving supplies\n\n git checkout m/master\n git cherry-pick eaa7995c529b\n git cherry-pick 14a71d509ac8\n git diff 521a6c5213e965b9d5c148672bd6fce9d3811ff0 -- \\\n    drivers/regulator/core.c\n\nNo diffs so good.",
+      "parentUuid": "725eff40_8e4d0590",
+      "revId": "521a6c5213e965b9d5c148672bd6fce9d3811ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

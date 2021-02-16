@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad82a9f2_872e4920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2021-02-16T11:20:27Z",
+      "side": 1,
+      "message": "actualy -\u003e actually",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93d04e4d_5f5d1861",
@@ -14,6 +31,40 @@
       "writtenOn": "2021-02-01T18:19:57Z",
       "side": 1,
       "message": "Hi Rad,\n\nthis is probing with retries as I have shown you before, I just moved it up one layer as it seemed that i2c_new_probed_device() may be issued from another places in kernel, for instance chrome os laptop driver, which seems to have a mechanism of retires of its own.\n\nRegards,\nAngle",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e2e336_d8a33339",
+        "filename": "drivers/i2c/i2c-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2021-02-16T11:20:27Z",
+      "side": 1,
+      "message": "Remove \"the\". \"the\" is already at the end of the above comment line",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce991bff_f59ac193",
+        "filename": "drivers/i2c/i2c-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2021-02-16T11:20:27Z",
+      "side": 1,
+      "message": "Consider use \"if (client)\" notation as this convention is applied in this file",
       "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

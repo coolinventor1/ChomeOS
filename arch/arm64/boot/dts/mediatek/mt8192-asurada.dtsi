@@ -468,7 +468,7 @@
 };
 
 &mfg0 {
-	mfg-supply = <&mt6315_7_vbuck1>;
+	domain-supply = <&mt6315_7_vbuck1>;
 };
 
 &mipi_tx0 {

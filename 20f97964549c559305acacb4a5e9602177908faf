@@ -52,6 +52,23 @@
       "parentUuid": "b3e7288a_9ed2a1db",
       "revId": "20f97964549c559305acacb4a5e9602177908faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d743a83d_a49cf30c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-16T22:33:21Z",
+      "side": 1,
+      "message": "I don\u0027t find the latest version of this patch in patchwork, and attempts to find the git repository where it is coming from were unsuccessful so far (it doesn\u0027t seem to originate from kbuild). I may just wait for the end of the commit window and pick the patch from upstream instead of wasting more time on it.\n",
+      "revId": "20f97964549c559305acacb4a5e9602177908faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

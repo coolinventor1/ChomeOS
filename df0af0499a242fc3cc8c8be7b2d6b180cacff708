@@ -16,6 +16,23 @@
       "message": "is there mutex_init() somewhere?",
       "revId": "df0af0499a242fc3cc8c8be7b2d6b180cacff708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b548ec8_b8a66598",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-02-16T08:45:29Z",
+      "side": 1,
+      "message": "I think it needs to be around the whole loop?",
+      "revId": "df0af0499a242fc3cc8c8be7b2d6b180cacff708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

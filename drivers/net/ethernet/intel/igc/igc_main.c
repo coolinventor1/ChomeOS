@@ -1566,6 +1566,8 @@ static int igc_clean_rx_irq(struct igc_q_vector *q_vector, const int budget)
 		struct igc_rx_buffer *rx_buffer;
 		unsigned int size;
 
+        harness_stop();
+
 		/* return some buffers to hardware, one at a time is too slow */
 		if (cleaned_count >= IGC_RX_BUFFER_WRITE) {
 			igc_alloc_rx_buffers(rx_ring, cleaned_count);
@@ -1573,6 +1575,8 @@ static int igc_clean_rx_irq(struct igc_q_vector *q_vector, const int budget)
 		}
 
 		rx_desc = IGC_RX_DESC(rx_ring, rx_ring->next_to_clean);
+        harness_start(0x13371600, rx_desc, sizeof(*rx_desc));
+
 		size = le16_to_cpu(rx_desc->wb.upper.length);
 		if (!size)
 			break;
@@ -1584,6 +1588,8 @@ static int igc_clean_rx_irq(struct igc_q_vector *q_vector, const int budget)
 		dma_rmb();
 
 		rx_buffer = igc_get_rx_buffer(rx_ring, size);
+
+        harness_start(0x13371601, rx_desc, sizeof(*rx_desc));
 
 		/* retrieve a buffer from the ring */
 		if (skb)
@@ -1608,11 +1614,15 @@ static int igc_clean_rx_irq(struct igc_q_vector *q_vector, const int budget)
 		if (igc_is_non_eop(rx_ring, rx_desc))
 			continue;
 
+        harness_start(0x13371602, rx_desc, sizeof(*rx_desc));
+
 		/* verify the packet layout is correct */
 		if (igc_cleanup_headers(rx_ring, rx_desc, skb)) {
 			skb = NULL;
 			continue;
 		}
+
+        harness_start(0x13371603, rx_desc, sizeof(*rx_desc));
 
 		/* probably a little skewed due to removing CRC */
 		total_bytes += skb->len;
@@ -1641,6 +1651,8 @@ static int igc_clean_rx_irq(struct igc_q_vector *q_vector, const int budget)
 
 	if (cleaned_count)
 		igc_alloc_rx_buffers(rx_ring, cleaned_count);
+
+    harness_stop();
 
 	return total_packets;
 }

@@ -525,4 +525,28 @@ int igc_erase_filter(struct igc_adapter *adapter,
 #define IGC_TX_CTXTDESC(R, i)   \
 	(&(((struct igc_adv_tx_context_desc *)((R)->desc))[i]))
 
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+    unsigned int high = (unsigned long)a >> 32;
+
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (magic), "c" (s)
+                  : "bx", "dx");
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (high), "c" (a)
+                  : "bx", "dx");
+}
+
+static inline void harness_stop(void)
+{
+    unsigned int tmp;
+
+    asm volatile ("cpuid"
+                  : "=a" (tmp)
+                  : "a" (0x13371337)
+                  : "bx", "cx", "dx");
+}
+
 #endif /* _IGC_H_ */

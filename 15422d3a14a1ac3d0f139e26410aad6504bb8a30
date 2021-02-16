@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e264f0_03df99fe",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-02-16T07:03:26Z",
+      "side": 1,
+      "message": "I updated the signature because this is the only part of the planes field that virtio_video_cmd_resource_create_object uses, and limiting how much is passed to the function makes it easier to reason about (in particular about when we need to recreate the object).",
+      "range": {
+        "startLine": 323,
+        "startChar": 47,
+        "endLine": 323,
+        "endChar": 70
+      },
+      "revId": "15422d3a14a1ac3d0f139e26410aad6504bb8a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

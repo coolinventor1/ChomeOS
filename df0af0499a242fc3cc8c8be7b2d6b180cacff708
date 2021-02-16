@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c693324_349aa76d",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-02-16T08:37:43Z",
+      "side": 1,
+      "message": "is there mutex_init() somewhere?",
+      "revId": "df0af0499a242fc3cc8c8be7b2d6b180cacff708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

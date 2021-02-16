@@ -70,6 +70,30 @@
       },
       "revId": "8b55ac68d3ff6ae04f3d7ecb4009bbcd57bf3c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a2a876_acc3a90a",
+        "filename": "Documentation/ABI/testing/sysfs-bus-thunderbolt",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-02-16T18:25:37Z",
+      "side": 1,
+      "message": "Just as an FYI, at the bare minimum to resolve this list of TBT patches without a BACKPORT patch, it would require 10 patches (one of which would, ironically, need to be labeled as BACKPORT):\n\nACPI: Let ACPI know we support Generic Initiator Affinity Structures\ndocs: ABI: testing: make the files compatible with ReST output\nleds: add LED driver for EL15203000 board\nblock: add iostat counters for flush requests\nBACKPORT: UPSTREAM: IMA: Add support to limit measuring keys\nIMA: Define an IMA hook to measure keys\nima: Make process_buffer_measurement() generic\nIMA: Add KEY_CHECK func to measure keys\nima: Check against blacklisted hashes for files with modsig\nusb: gadget: configfs: Add max_speed setting",
+      "parentUuid": "644e1112_d221c8f6",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "8b55ac68d3ff6ae04f3d7ecb4009bbcd57bf3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

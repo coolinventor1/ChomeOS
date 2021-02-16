@@ -235,6 +235,30 @@
       },
       "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aae124d_f386ae3c",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-16T18:06:27Z",
+      "side": 1,
+      "message": "Normally, the preference is to have this fixed here itself.\n\nSince Intel is saying this is a temporary solution, I\u0027m fine with resolving it later since this is going to go in atomically (and get reverted later).",
+      "parentUuid": "21767727_04501816",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 10
+      },
+      "revId": "60ba6c5a4a68eb43cde4315d68bb23f14481c9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

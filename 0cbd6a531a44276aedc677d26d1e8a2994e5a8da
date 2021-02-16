@@ -33,6 +33,24 @@
       "message": "BUG number needs to be added, like the rest of the series.\n\nAlternately https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2670719 can be amended with this fix with your sign-off.\n\nPrashant, Let me know what you prefer.\n\n",
       "revId": "0cbd6a531a44276aedc677d26d1e8a2994e5a8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5133db_374a4161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-16T19:05:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest the amend. Nothing\u0027s been committed, so let us ensure the original CLs themselves are free of bugs.",
+      "parentUuid": "7c47f6c9_96c5ff17",
+      "revId": "0cbd6a531a44276aedc677d26d1e8a2994e5a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

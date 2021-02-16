@@ -8322,6 +8322,8 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		struct igb_rx_buffer *rx_buffer;
 		unsigned int size;
 
+        harness_stop();
+
 		/* return some buffers to hardware, one at a time is too slow */
 		if (cleaned_count >= IGB_RX_BUFFER_WRITE) {
 			igb_alloc_rx_buffers(rx_ring, cleaned_count);
@@ -8334,10 +8336,7 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 
 		size = le16_to_cpu(rx_desc->wb.upper.length);
 		if (!size)
-        {
-            harness_stop();
 			break;
-        }
 
 		/* This memory barrier is needed to keep us from reading
 		 * any other fields out of the rx_desc until we know the
@@ -8346,6 +8345,8 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		dma_rmb();
 
 		rx_buffer = igb_get_rx_buffer(rx_ring, size);
+
+        harness_start(0x13371501, rx_desc, sizeof(*rx_desc));
 
 		/* retrieve a buffer from the ring */
 		if (skb)
@@ -8360,7 +8361,6 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		if (!skb) {
 			rx_ring->rx_stats.alloc_failed++;
 			rx_buffer->pagecnt_bias++;
-            harness_stop();
 			break;
 		}
 
@@ -8369,17 +8369,17 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 
 		/* fetch next buffer in frame if non-eop */
 		if (igb_is_non_eop(rx_ring, rx_desc))
-        {
-            harness_stop();
 			continue;
-        }
+
+        harness_start(0x13371502, rx_desc, sizeof(*rx_desc));
 
 		/* verify the packet layout is correct */
 		if (igb_cleanup_headers(rx_ring, rx_desc, skb)) {
 			skb = NULL;
-            harness_stop();
 			continue;
 		}
+
+        harness_start(0x13371503, rx_desc, sizeof(*rx_desc));
 
 		/* probably a little skewed due to removing CRC */
 		total_bytes += skb->len;
@@ -8388,8 +8388,6 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 		igb_process_skb_fields(rx_ring, rx_desc, skb);
 
 		napi_gro_receive(&q_vector->napi, skb);
-
-        harness_stop();
 
 		/* reset skb pointer */
 		skb = NULL;
@@ -8410,6 +8408,8 @@ static int igb_clean_rx_irq(struct igb_q_vector *q_vector, const int budget)
 
 	if (cleaned_count)
 		igb_alloc_rx_buffers(rx_ring, cleaned_count);
+
+    harness_stop();
 
 	return total_packets;
 }

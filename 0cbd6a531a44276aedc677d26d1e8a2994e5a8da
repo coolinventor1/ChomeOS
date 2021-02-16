@@ -69,6 +69,23 @@
       "parentUuid": "8e5133db_374a4161",
       "revId": "0cbd6a531a44276aedc677d26d1e8a2994e5a8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e034af99_a4b39707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-16T23:28:21Z",
+      "side": 1,
+      "message": "Thanks, please abandon this CL if it is no longer applicable.",
+      "revId": "0cbd6a531a44276aedc677d26d1e8a2994e5a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

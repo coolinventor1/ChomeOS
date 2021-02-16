@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d484b637_c943edc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-02-16T12:52:01Z",
+      "side": 1,
+      "message": "It\u0027s because the offsets are sometimes used to skip headers for bitstream as described in CL:2692676, isn\u0027t it?\nIf so, can you describe it in this CL\u0027s description as well. It\u0027ll be helpful when we work on the next-gen virtio-video driver later.",
+      "parentUuid": "ab661e58_be812202",
+      "revId": "15422d3a14a1ac3d0f139e26410aad6504bb8a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cec86782_8f188ced",
         "filename": "drivers/media/virtio/virtio_video.h",
         "patchSetId": 1

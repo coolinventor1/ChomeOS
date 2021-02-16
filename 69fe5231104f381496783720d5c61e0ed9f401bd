@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afc51dc_56e3a243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-02-16T22:30:39Z",
+      "side": 1,
+      "message": "Ricky, you got feedback from Sean Paul, are you planning to address it?",
+      "revId": "69fe5231104f381496783720d5c61e0ed9f401bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

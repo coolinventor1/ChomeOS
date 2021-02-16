@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fa9033_9e0a76b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-02-16T19:52:07Z",
+      "side": 1,
+      "message": "This is a big list, CR-1. Resolutions were to apply i915_vma_offset(), i915_vma_size(), i915_ggtt_offset() as in Chris\u0027s original patch.",
+      "revId": "c4b675e756a1bcbfa0cacfe7ad28253a7b1f9e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

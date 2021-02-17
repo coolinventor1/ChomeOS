@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13438c7a_58c279cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-17T15:43:05Z",
+      "side": 1,
+      "message": "This whole overriding thing seems so awkward.  I\u0027m curious, would anything really bad happen if we just called this \"proximity-wifi-lte\" even on systems that didn\u0027t have LTE?  I\u0027d view it like this:\n* If you have one proximity sensor then it\u0027s the \"everything\" sensor.\n* If you have more that one then you could split it up.  That\u0027s where it\u0027s important to say \"this sensor is only used for LTE\" or \"this sensor is only used for WiFi\".",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

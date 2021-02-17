@@ -104,6 +104,24 @@
       "message": "Good suggestion from Alex.\n\nCan you *also* add the following TOREVERT tag line (so that we have the tracking bug for the reverts also listed?)\n\n\"TOREVERT\u003db:180449562\"",
       "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a23c034_74882a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-17T01:53:50Z",
+      "side": 1,
+      "message": "I think the CR+2 should be sticky, but if it isn\u0027t, I\u0027ll do another pass through the CLs in the evening.",
+      "parentUuid": "92c9de10_03f8787d",
+      "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

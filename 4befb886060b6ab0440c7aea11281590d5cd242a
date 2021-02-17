@@ -16,6 +16,24 @@
       "message": "327: Small update to CL:2345878 so that we can potentially push some of the asurada dts already. ToT identical to 326.\n\nI tried to follow hsinyi\u0027s instructions for the pm-domains thing and that resulted in a unbootable board:\n - Update CL:2551902\n - Drop CL:2605183 and CL:2673356\n - Context conflict in CL:2605945 addressed.\n(lost remote access to the device, so I didn\u0027t attempt to debug)\n\nStack is available at CL:2694982.",
       "revId": "4befb886060b6ab0440c7aea11281590d5cd242a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43baa06_fef1562c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 327
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-17T05:03:35Z",
+      "side": 1,
+      "message": "Okay, fixed with CL:2699573.\n\nYidi: Can you help pull in these patches in the stack? (assuming you\u0027re back to work, don\u0027t want to conflict with your changes)",
+      "parentUuid": "2bb3d3ec_8c66d0fc",
+      "revId": "4befb886060b6ab0440c7aea11281590d5cd242a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -46,6 +46,30 @@
       },
       "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b9b0c6_50734fd3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-17T18:15:14Z",
+      "side": 1,
+      "message": "Why would it require a change?  On a WiFi only device it sees a \"proximity-wifi-lte\".  It sees that value change, so it\n* finds the WiFi and adjusts the WiFi.\n* looks for the LTE and can\u0027t find it, so doesn\u0027t so anything.\n\nDoes it cause something catastrophic to happen if it looks for the LTE device and can\u0027t find it?  If so that seems bad.  What if there\u0027s some error and LTE fails to probe?  It won\u0027t just fall back do working in WiFi only mode?",
+      "parentUuid": "31b6eae9_3d1b6822",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

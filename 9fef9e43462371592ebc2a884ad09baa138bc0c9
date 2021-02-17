@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2a3e5c_fa3d8e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 329
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-17T13:18:57Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2628812 WIP: drm/mediatek: mtk_dpi: Add check for max clock rate in mode_valid\n  CL:2651931 WIP: drm/mediatek: mtk_dpi: Add dpi config for mt8192\n  CL:2651932 WIP: arm64: dts: mt8192: Change dpi0 to use mt8192-dpi",
+      "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

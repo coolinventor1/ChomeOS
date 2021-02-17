@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ee9c47_1b6d365b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-17T17:43:38Z",
+      "side": 1,
+      "message": "Looks like a one-off patch here: https://lore.kernel.org/linux-acpi/20200915231814.408117-1-srinivas.pandruvada@linux.intel.com/T/",
+      "revId": "ad87902e60af2a2f58f509637e0677f94ce327ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

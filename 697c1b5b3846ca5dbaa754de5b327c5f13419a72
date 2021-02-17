@@ -16,6 +16,24 @@
       "message": "Should we just disable this on all ARM64 archs for now?",
       "revId": "697c1b5b3846ca5dbaa754de5b327c5f13419a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d388a6_b326d662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-17T15:00:41Z",
+      "side": 1,
+      "message": "Sounds good to me.  I assume you\u0027ll spin to make this on all arm64?\n\nI kinda wish we would file some sort of bug so we don\u0027t forget this in the future, but it seems like SoC vendors aren\u0027t in a hurry to make CPUs with the newer ARM instructions.  We should probably at least give a heads up to folks on our security and/or toolchain teams?",
+      "parentUuid": "1e8858e0_decce08c",
+      "revId": "697c1b5b3846ca5dbaa754de5b327c5f13419a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

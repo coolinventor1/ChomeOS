@@ -122,6 +122,24 @@
       "parentUuid": "92c9de10_03f8787d",
       "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a770340d_d56530c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-17T01:56:31Z",
+      "side": 1,
+      "message": "Ack. That\u0027s what I was concerned about.\n\nSo we will have two TOREVERT lines, just for this CL (1. existing one 2. TOREVERT\u003db:180449562). Right?",
+      "parentUuid": "5a23c034_74882a30",
+      "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

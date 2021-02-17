@@ -22,6 +22,30 @@
       },
       "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b6eae9_3d1b6822",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-17T17:31:31Z",
+      "side": 1,
+      "message": "That would require changing power_manager code. It looks for a device node named proximity-{wifi,wifi-lte,lte} and uses that to decide if it should control wifi power, wifi and lte power, or just lte power based on the proximity reported by this device. It\u0027s not the best design but it\u0027s what we have. We could probably change the design to use cros config and have it point at some particular device or syspath instead, but that\u0027s a larger change that I don\u0027t want to make.",
+      "parentUuid": "13438c7a_58c279cd",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

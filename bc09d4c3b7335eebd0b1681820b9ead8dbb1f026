@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67939dbb_98800512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-17T17:46:07Z",
+      "side": 1,
+      "message": "Looks like a 2-patch series, we have both patches: https://lore.kernel.org/linux-acpi/20201016082323.GA8588@zn.tnic/T/",
+      "revId": "bc09d4c3b7335eebd0b1681820b9ead8dbb1f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

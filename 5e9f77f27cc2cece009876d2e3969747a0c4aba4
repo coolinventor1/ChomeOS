@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2024e9dd_990f4149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-17T15:48:31Z",
+      "side": 1,
+      "message": "I haven\u0027t personally reviewed this in any detail, but:\n* Jonathan (upstream) seems OK w/ this in \u003chttps://lore.kernel.org/r/20210214124809.4abfa363@archlinux\u003e.\n* Gwendal\u0027s comments seem minor enough that there shouldn\u0027t be problems landing.\n* I see the bug filed at b:180459332 to track landing this upstream and updating after.\n\n+2 from my end to get this landed.  Not autosubmitting since I had a small question on the devicetree bits and because I\u0027d rather give Gwendal at least a few hours to scream if he objects to this landing as-is for now (we can always revert if he screams after it lands).",
+      "revId": "5e9f77f27cc2cece009876d2e3969747a0c4aba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

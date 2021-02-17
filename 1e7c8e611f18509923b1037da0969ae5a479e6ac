@@ -94,6 +94,30 @@
       },
       "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a3e12c_ccdc59b6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-17T21:54:41Z",
+      "side": 1,
+      "message": "\u003e I need to check the power_manager code. My understanding is that if LTE isn\u0027t there we\u0027ll spin up libqmi and stuff because we see LTE in the proximity device name and then try to send messages to the modem to control the power. If it doesn\u0027t crash but leaves a bunch of warnings/errors in the logs is that OK? I would find it annoying as a power dev, but I\u0027m not really a power dev anyway 😊\n\nYeah, that seems bad.\n\n\n\u003e I understand that having to differentiate here in DT between wifi and LTE sku is a little annoying but it doesn\u0027t feel like we should say this device has proximity for LTE when it doesn\u0027t have LTE. Having it be called /dev/proximity may work, but again power_manager needs changes to assume that means \"all possible roles like wifi/lte\" and then not blow up on failure.\n\nI guess it just feels awkward to me.  The proximity sensor isn\u0027t any different for WiFi or LTE SKUs.  It\u0027s just _THE_ proximity sensor on this hardware.  Encoding in device tree like this feels weird.  It feels like powerd should have some other way to figure out if a modem is present.\n\n\nIn any case, it seems like we don\u0027t need to block landing this.  I don\u0027t want warnings spewed, so let\u0027s just land this and then we can fire off a bug to make make it smarter.  I\u0027ll create it and add a link here.",
+      "parentUuid": "0ad20426_72adb371",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "1e7c8e611f18509923b1037da0969ae5a479e6ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

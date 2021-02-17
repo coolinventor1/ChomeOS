@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5853385e_089f01f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-02-17T00:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d484b637_c943edc9",
+      "revId": "15422d3a14a1ac3d0f139e26410aad6504bb8a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec86782_8f188ced",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-02-16T12:41:56Z",
       "side": 1,
       "message": "nits: I think \"plane_offsets\" is a bit better name for this array (and similar ones below) because these values are offsets where each plane starts with.\n\nActually, we\u0027re *abusing* data_offset for this purpose due to the lack of the V4L2 specification as described in http://crbug.com/901264. \nSo, that\u0027s why the field name in struct virtio_video_resource_create is not data_offsets but plane_offsets.",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 22
+      },
+      "revId": "15422d3a14a1ac3d0f139e26410aad6504bb8a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759289bd_9007ca8b",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-02-17T00:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec86782_8f188ced",
       "range": {
         "startLine": 223,
         "startChar": 10,

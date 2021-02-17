@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674823a9_6e161745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 328
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-17T08:23:14Z",
+      "side": 1,
+      "message": "Same base as PS327.\n\n- Fixsup CL:2694982 into CL:2605179.\n- Drop and Pick pm-domain patches fixed by Nicolas.\n\nI tried to rebase ToT onto lasted head. But conflict happened at drivers/usb/host/xhci-mtk-sch.c.\nI will consult with Chunfeng to solve the conflict once he is back to work.",
+      "revId": "21157cd8c6a70aeb9afa1552b9c197630e6a97d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

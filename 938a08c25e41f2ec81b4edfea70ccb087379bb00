@@ -103,6 +103,24 @@
       "parentUuid": "4f4cd252_69037de1",
       "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b960c7ac_a7fc69f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-02-18T05:32:22Z",
+      "side": 1,
+      "message": "Once in_panic is set, it should trigger WDT reset. The BARK interrupt may have something to do with TZ. We will need QCOM\u0027s comment here.",
+      "parentUuid": "8416266a_79c31a26",
+      "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

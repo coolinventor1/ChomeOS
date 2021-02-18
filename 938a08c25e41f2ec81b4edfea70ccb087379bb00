@@ -85,6 +85,24 @@
       "parentUuid": "427497b2_ef7919bb",
       "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8416266a_79c31a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-18T03:29:46Z",
+      "side": 1,
+      "message": "What Grant said.\n\n\u003e I vaguely remember that reset needs to notify TZ, so rebooting via WDT may be the proper way.\n\nI\u0027m not quite sure what you mean here. Do you mean that panic-reset should be notifying TZ? Or that watchdog reset should be notifying TZ? Because the former isn\u0027t happening before or after my CL, except maybe by accident (because panic-reboot instead hits a busy loop that eventually triggers WDT?? I\u0027m not sure).",
+      "parentUuid": "4f4cd252_69037de1",
+      "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

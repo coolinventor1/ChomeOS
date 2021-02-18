@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17c0640_b86355f4",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:06:02Z",
+      "side": 1,
+      "message": "Usually, this is guarded by:\n\n#if defined(CONFIG_OF)\n\n\n\nOr there should be some bots of complaining (e.g. randconfig).",
+      "revId": "d288dc5ae5c4fc3bba4683a8ee72641e2cc80477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

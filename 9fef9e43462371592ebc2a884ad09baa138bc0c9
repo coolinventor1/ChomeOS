@@ -51,6 +51,23 @@
       "parentUuid": "1c27ec0d_bf17cfb3",
       "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a79aa5_eb631378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 329
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-18T04:01:17Z",
+      "side": 1,
+      "message": "Pick following patches to the top of CL:2556998.\n  CL:2552333 UPSTREAM: remoteproc/mediatek: change MT8192 CFG register base\n  CL:2651930 FROMGIT: remoteproc/mediatek: acknowledge watchdog IRQ after handled\n  CL:2617719 FROMGIT: remoteproc/mediatek: use devm_platform_ioremap_resource_byname\n  CL:2560176 FROMGIT: remoteproc/mediatek: enable MPU for all memory regions in MT8192 SCP\n  CL:2592618 FROMGIT: dt-bindings: remoteproc: mediatek: add L1TCM memory region\n  CL:2552334 FROMGIT: remoteproc/mediatek: support L1TCM\n\nSquash CL:2552335 into CL:2413727 CHROMIUM: arm64: dts: mt8192: Add SCP node\n",
+      "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

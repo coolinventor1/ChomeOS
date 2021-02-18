@@ -121,6 +121,24 @@
       "parentUuid": "8416266a_79c31a26",
       "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6436ca71_15f6a6a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-18T17:12:52Z",
+      "side": 1,
+      "message": "\u003e Once in_panic is set, it should trigger WDT reset.\n\nI\u0027m not quite sure how that\u0027s supposed to happen. panic_prep_restart() doesn\u0027t do anything to that effect; and the only other function that touches in_panic (qcom_wdt_restart()) is only called if we are already *in* a lockup. So like I mentioned, I believe this could only be doing something useful if we\u0027re *forcing* a lockup.\n\n\u003e We will need QCOM\u0027s comment here.\n\nOK, sure.",
+      "parentUuid": "b960c7ac_a7fc69f7",
+      "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -139,6 +139,24 @@
       "parentUuid": "b960c7ac_a7fc69f7",
       "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf6dd1d_847ffba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-02-18T17:55:56Z",
+      "side": 1,
+      "message": "What the current version of panic_prep_restart() does is to ensure the reboot triggered by panic is done via WDT, which should be the right behavior. If it doesn\u0027t work with older versions of BIOS, then we should try to update the BIOS.",
+      "parentUuid": "6436ca71_15f6a6a6",
+      "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

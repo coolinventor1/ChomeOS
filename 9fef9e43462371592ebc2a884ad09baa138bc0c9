@@ -33,6 +33,24 @@
       "message": "Yidi,\n\nPlease pick the following CLs to the bottom of stack for merging.\n\nCL:2552333 UPSTREAM: remoteproc/mediatek: change MT8192 CFG register base\nCL:2651930 FROMGIT: remoteproc/mediatek: acknowledge watchdog IRQ after handled\nCL:2617719 FROMGIT: remoteproc/mediatek: use devm_platform_ioremap_resource_byname\nCL:2560176 FROMGIT: remoteproc/mediatek: enable MPU for all memory regions in MT8192 SCP\nCL:2592618 FROMGIT: dt-bindings: remoteproc: mediatek: add L1TCM memory region\nCL:2552334 FROMGIT: remoteproc/mediatek: support L1TCM\n\n\nAnd squash the following CL to CL:2469649\nCL:2552335 FIXUP: arm64: dts: mt8192: enable L1TCM\n",
       "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad1b015_5c80863b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 329
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-18T02:52:58Z",
+      "side": 1,
+      "message": "(Yidi: please do not rebase anything below CL:2556998, I think we can merge those first -- you can rebase Tzung-Bi\u0027s patches on top of those though).",
+      "parentUuid": "1c27ec0d_bf17cfb3",
+      "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

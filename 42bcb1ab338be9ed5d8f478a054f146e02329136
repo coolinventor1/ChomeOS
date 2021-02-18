@@ -63,6 +63,30 @@
       },
       "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e10dda_606b8755",
+        "filename": "drivers/platform/chrome/cros_ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-18T00:41:36Z",
+      "side": 1,
+      "message": "Understood, but that\u0027s internal to cros_ec.c. Other handlers (like drivers/platform/chrome/cros_ec_ishtp.c) could use type safety and aren\u0027t constrained by the IRQ calling convention.\n\nAnyway, no point arguing that here.",
+      "parentUuid": "10293be7_844dc708",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

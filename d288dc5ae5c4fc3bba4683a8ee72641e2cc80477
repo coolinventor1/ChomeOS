@@ -16,6 +16,24 @@
       "message": "Usually, this is guarded by:\n\n#if defined(CONFIG_OF)\n\n\n\nOr there should be some bots of complaining (e.g. randconfig).",
       "revId": "d288dc5ae5c4fc3bba4683a8ee72641e2cc80477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51677297_e977964d",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-18T03:07:36Z",
+      "side": 1,
+      "message": "ha, good question, I didn\u0027t see it yet? Let\u0027s just merge and react when the bots complain, thanks for the heads up ,-)",
+      "parentUuid": "c17c0640_b86355f4",
+      "revId": "d288dc5ae5c4fc3bba4683a8ee72641e2cc80477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

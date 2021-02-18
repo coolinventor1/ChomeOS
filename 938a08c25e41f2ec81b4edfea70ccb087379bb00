@@ -50,6 +50,23 @@
       "message": "(adding Kan\u0027s other personality -- looks like he uploads stuff with one, and reviews with another?)",
       "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427497b2_ef7919bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-02-18T03:03:02Z",
+      "side": 1,
+      "message": "I vaguely remember that reset needs to notify TZ, so rebooting via WDT may be the proper way.\n\nThe watchdog timer works fine with newer version of coreboot. Do you mind try update BIOS to 8281.45.0?\n",
+      "revId": "938a08c25e41f2ec81b4edfea70ccb087379bb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

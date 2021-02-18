@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2628812 WIP: drm/mediatek: mtk_dpi: Add check for max clock rate in mode_valid\n  CL:2651931 WIP: drm/mediatek: mtk_dpi: Add dpi config for mt8192\n  CL:2651932 WIP: arm64: dts: mt8192: Change dpi0 to use mt8192-dpi",
       "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c27ec0d_bf17cfb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 329
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T02:48:42Z",
+      "side": 1,
+      "message": "Yidi,\n\nPlease pick the following CLs to the bottom of stack for merging.\n\nCL:2552333 UPSTREAM: remoteproc/mediatek: change MT8192 CFG register base\nCL:2651930 FROMGIT: remoteproc/mediatek: acknowledge watchdog IRQ after handled\nCL:2617719 FROMGIT: remoteproc/mediatek: use devm_platform_ioremap_resource_byname\nCL:2560176 FROMGIT: remoteproc/mediatek: enable MPU for all memory regions in MT8192 SCP\nCL:2592618 FROMGIT: dt-bindings: remoteproc: mediatek: add L1TCM memory region\nCL:2552334 FROMGIT: remoteproc/mediatek: support L1TCM\n\n\nAnd squash the following CL to CL:2469649\nCL:2552335 FIXUP: arm64: dts: mt8192: enable L1TCM\n",
+      "revId": "9fef9e43462371592ebc2a884ad09baa138bc0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

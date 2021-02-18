@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e062b4d_d933c611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-18T15:21:14Z",
+      "side": 1,
+      "message": "No, I don\u0027t want to retry. The bot does not understand that the file was moved. Can\u0027t help it there.\n",
+      "revId": "2c3e67c88f669b8763ba3794da6c6e931ae6d6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

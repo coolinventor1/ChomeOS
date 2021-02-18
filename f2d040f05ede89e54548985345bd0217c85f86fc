@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd056a8_eba94d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 330
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-18T04:51:42Z",
+      "side": 1,
+      "message": "Please drop CL:2692430.",
+      "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

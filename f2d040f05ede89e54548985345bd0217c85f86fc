@@ -16,6 +16,23 @@
       "message": "Please drop CL:2692430.",
       "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cc0115_db91984c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 330
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-19T02:25:50Z",
+      "side": 1,
+      "message": "Yidi: Looks like it\u0027s going to be quite painful to rebase the restricted DMA squash on m/master, so I guess we can keep the current base for a while longer while Claire figures it out.",
+      "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

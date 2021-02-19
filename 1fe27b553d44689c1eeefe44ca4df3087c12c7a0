@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a24d0fb_f74ffa79",
+        "filename": "drivers/gpu/drm/i915/gt/uc/intel_uc_fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-02-19T21:05:10Z",
+      "side": 1,
+      "message": "Hey Juston, I believe we still need \n\n    fw_def(JASPERLAKE,  0, guc_def(ehl, 49, 0, 1), huc_def(ehl,  9, 0, 0)) \\\n\nabove ELKHARTLAKE.",
+      "revId": "1fe27b553d44689c1eeefe44ca4df3087c12c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "647ddca1_33f3b59a",
       "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a33e91_4b8c6206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-19T23:46:13Z",
+      "side": 1,
+      "message": "\u003e Added in arm64.flavour.config. Just curious, why do we need it in generic? It worked when I only enabled the config in qualcomm flavour.\n\nIn theory the \"arm64.flavour.config\" is supposed to be the superset of config options of all the other boards with the idea that you could build a single kernel that would support a wide variety of boards.  It\u0027s not really used much for this but that\u0027s the idea.",
+      "parentUuid": "faa6375c_6fb1cbba",
+      "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

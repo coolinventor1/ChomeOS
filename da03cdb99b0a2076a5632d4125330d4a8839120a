@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df6f92e_bb535960",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2021-02-19T06:20:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"ret \u003d\u003d 0\"?",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "da03cdb99b0a2076a5632d4125330d4a8839120a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8628f547_4f35fc64",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2021-02-19T06:20:02Z",
+      "side": 1,
+      "message": "Why it still return -EIO?",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "da03cdb99b0a2076a5632d4125330d4a8839120a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

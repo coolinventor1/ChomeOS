@@ -1959,6 +1959,7 @@ struct qcom_qmp {
 
 	struct clk_bulk_data *clks;
 	struct reset_control **resets;
+	bool no_reset;
 	struct regulator_bulk_data *vregs;
 
 	struct qmp_phy **phys;
@@ -2929,6 +2930,7 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 		goto err_reg_enable;
 	}
 
+	if (!qmp->no_reset) {
 	for (i = 0; i < cfg->num_resets; i++) {
 		ret = reset_control_assert(qmp->resets[i]);
 		if (ret) {
@@ -2945,6 +2947,7 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 				qphy->cfg->reset_list[i]);
 			goto err_rst;
 		}
+	}
 	}
 
 	ret = clk_bulk_prepare_enable(cfg->num_clks, qmp->clks);
@@ -2994,8 +2997,10 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 	return 0;
 
 err_rst:
+	if (cfg->num_resets > 0) {
 	while (++i < cfg->num_resets)
 		reset_control_assert(qmp->resets[i]);
+	}
 err_rst_assert:
 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
 err_reg_enable:
@@ -3027,7 +3032,7 @@ static int qcom_qmp_phy_com_exit(struct qmp_phy *qphy)
 			     SW_PWRDN);
 	}
 
-	while (--i >= 0)
+	while (--i >= 0 && !qmp->no_reset)
 		reset_control_assert(qmp->resets[i]);
 
 	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
@@ -3411,10 +3416,14 @@ static int qcom_qmp_phy_reset_init(struct device *dev, const struct qmp_phy_cfg 
 		rst = devm_reset_control_get(dev, name);
 		if (IS_ERR(rst)) {
 			dev_err(dev, "failed to get %s reset\n", name);
-			return PTR_ERR(rst);
+//			return PTR_ERR(rst);
+			qmp->no_reset = true;
+			return 0;
 		}
 		qmp->resets[i] = rst;
 	}
+
+	qmp->no_reset = false;
 
 	return 0;
 }

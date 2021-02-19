@@ -22,6 +22,30 @@
       },
       "revId": "c3f947ab2270348c129c1ac68710087afa7ec6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edf2564_940812f6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 230
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-19T04:51:42Z",
+      "side": 1,
+      "message": "yeah, I think this maybe be added back in a future CL, we can keep as-is for now.",
+      "parentUuid": "73034882_66f5dd1d",
+      "range": {
+        "startLine": 950,
+        "startChar": 3,
+        "endLine": 951,
+        "endChar": 45
+      },
+      "revId": "c3f947ab2270348c129c1ac68710087afa7ec6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

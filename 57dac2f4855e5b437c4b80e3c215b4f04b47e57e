@@ -158,6 +158,24 @@
       "parentUuid": "a770340d_d56530c8",
       "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9272dc0_950f6395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-19T02:57:58Z",
+      "side": 1,
+      "message": "Ack. Just completed this with patchset 11.\nIs it a new gerrit behavior that votes will go away if there is a rebase and/or a commit message change?",
+      "parentUuid": "7c40ce22_cac9f132",
+      "revId": "57dac2f4855e5b437c4b80e3c215b4f04b47e57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

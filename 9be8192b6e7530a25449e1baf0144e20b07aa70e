@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a19e97_acc1dd7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-19T21:14:40Z",
+      "side": 1,
+      "message": "Usually we put reproduction steps here:\n\n    cat \u003c\u003cEOF | tee -a \\\n       chromeos/config/arm64/chromiumos-qualcomm.flavour.config\n    \n    CONFIG_EXCLUDE_KERNEL_HW_ITRACE\u003dy\n    EOF\n    \n    ./chromeos/scripts/kernelconfig -F olddefconfig\n\ndid you run this?",
+      "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

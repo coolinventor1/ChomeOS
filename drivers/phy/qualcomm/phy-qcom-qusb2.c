@@ -660,6 +660,7 @@ static int qusb2_phy_init(struct phy *phy)
 		goto disable_iface_clk;
 	}
 
+	if (!IS_ERR(qphy->phy_reset)) {
 	/* Perform phy reset */
 	ret = reset_control_assert(qphy->phy_reset);
 	if (ret) {
@@ -674,6 +675,7 @@ static int qusb2_phy_init(struct phy *phy)
 	if (ret) {
 		dev_err(&phy->dev, "failed to de-assert phy_reset, %d\n", ret);
 		goto disable_ahb_clk;
+	}
 	}
 
 	/* Disable the PHY */
@@ -767,6 +769,7 @@ disable_ref_clk:
 	if (!qphy->has_se_clk_scheme)
 		clk_disable_unprepare(qphy->ref_clk);
 assert_phy_reset:
+	if (!IS_ERR(qphy->phy_reset))
 	reset_control_assert(qphy->phy_reset);
 disable_ahb_clk:
 	clk_disable_unprepare(qphy->cfg_ahb_clk);
@@ -880,7 +883,7 @@ static int qusb2_phy_probe(struct platform_device *pdev)
 	qphy->phy_reset = devm_reset_control_get_by_index(&pdev->dev, 0);
 	if (IS_ERR(qphy->phy_reset)) {
 		dev_err(dev, "failed to get phy core reset\n");
-		return PTR_ERR(qphy->phy_reset);
+//		return PTR_ERR(qphy->phy_reset);
 	}
 
 	num = ARRAY_SIZE(qphy->vregs);

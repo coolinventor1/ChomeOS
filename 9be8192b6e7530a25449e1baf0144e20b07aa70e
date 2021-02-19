@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf7f68ee_1a65c975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-02-19T23:42:47Z",
+      "side": 1,
+      "message": "Added the steps into description.\nI did run it.",
+      "parentUuid": "d9a19e97_acc1dd7d",
+      "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "647ddca1_33f3b59a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-19T22:00:23Z",
       "side": 1,
       "message": "Should also do this on the \"arm64-generic\" config AKA `chromeos/config/arm64/chromiumos-arm64.flavour.config`.  Also: after this lands we should make sure to pick to 5.10 so we don\u0027t forget later...",
+      "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa6375c_6fb1cbba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-02-19T23:42:47Z",
+      "side": 1,
+      "message": "Added in arm64.flavour.config. Just curious, why do we need it in generic? It worked when I only enabled the config in qualcomm flavour.\n\nCreated a bug for 5.10 porting: b/180756981.",
+      "parentUuid": "647ddca1_33f3b59a",
       "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

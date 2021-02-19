@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06c4088_ab765254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 331
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-19T02:36:29Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2692430: WIP: arm64: dts: mt8192: Fixup little cores capacity\n\nPick:\n  CL:2671582: WIP: systimer: mediatek: clear any irq-pending when shutdown",
+      "revId": "3bfc12c943d8683dec23456528b49b0aed8ee5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

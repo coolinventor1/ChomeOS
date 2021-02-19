@@ -16,6 +16,23 @@
       "message": "Pushing chain ending at CL:2172923, so let\u0027s rebase on that, next time. Thanks!",
       "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bcc952_c9b7e254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 332
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-19T08:54:52Z",
+      "side": 1,
+      "message": "Let\u0027s drop CL:2339056, CL:2339014, and CL:2368694.",
+      "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

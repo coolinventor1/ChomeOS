@@ -13,6 +13,7 @@
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/i2c.h>
+#include <linux/irq.h>
 #include <linux/list.h>
 #include <linux/module.h>
 #include <linux/slab.h>
@@ -123,6 +124,7 @@ static int i2c_acpi_get_info(struct acpi_device *adev,
 	struct list_head resource_list;
 	struct resource_entry *entry;
 	struct i2c_acpi_lookup lookup;
+	struct irq_data *irqd;
 	int ret;
 
 	memset(&lookup, 0, sizeof(lookup));
@@ -161,6 +163,9 @@ static int i2c_acpi_get_info(struct acpi_device *adev,
 	resource_list_for_each_entry(entry, &resource_list) {
 		if (resource_type(entry->res) == IORESOURCE_IRQ) {
 			info->irq = entry->res->start;
+			irqd = irq_get_irq_data(entry->res->start);
+			irqd_set_trigger_type(irqd, entry->res->flags &
+					      IORESOURCE_BITS);
 			break;
 		}
 	}

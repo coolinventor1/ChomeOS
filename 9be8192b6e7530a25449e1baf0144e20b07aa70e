@@ -16,6 +16,23 @@
       "message": "Usually we put reproduction steps here:\n\n    cat \u003c\u003cEOF | tee -a \\\n       chromeos/config/arm64/chromiumos-qualcomm.flavour.config\n    \n    CONFIG_EXCLUDE_KERNEL_HW_ITRACE\u003dy\n    EOF\n    \n    ./chromeos/scripts/kernelconfig -F olddefconfig\n\ndid you run this?",
       "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647ddca1_33f3b59a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-19T22:00:23Z",
+      "side": 1,
+      "message": "Should also do this on the \"arm64-generic\" config AKA `chromeos/config/arm64/chromiumos-arm64.flavour.config`.  Also: after this lands we should make sure to pick to 5.10 so we don\u0027t forget later...",
+      "revId": "9be8192b6e7530a25449e1baf0144e20b07aa70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

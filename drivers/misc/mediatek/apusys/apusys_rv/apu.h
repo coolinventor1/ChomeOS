@@ -51,7 +51,7 @@ struct mtk_apu {
 	struct mtk_share_obj *send_buf;
 
 	struct rproc_subdev *rpmsg_subdev;
-	struct platform_device *apupower_pdev;
+	struct device *power_dev;
 };
 
 #define TCM_SIZE            (128UL * 1024UL)

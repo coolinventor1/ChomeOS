@@ -12,6 +12,7 @@
 #include <linux/rpmsg.h>
 
 #include "apu_ctrl_rpmsg.h"
+#include "apu_deep_idle.h"
 #include "apusys_core.h"
 
 enum {
@@ -162,6 +163,9 @@ int apu_ctrl_send_msg(u32 ch_id, void *data, unsigned int len,
 	memcpy(msg.data, data, len);
 
 	mutex_lock(&ctldev->send_lock);
+
+	if (ch_id != DEEP_IDLE_ID && ch_id != SYSTEM_SUSPEND_ID)
+		apu_dpidle_power_on_aputop();
 
 	reinit_completion(&ch->comp);
 
@@ -365,6 +369,8 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	ctldev = ctrl_dev;
 	initialized = true;
 
+	apu_dpidle_init(rpdev);
+
 	apu_ctrl_rpmsg_test();
 	apu_timesync_init();
 
@@ -387,6 +393,8 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 
 	apusys_post_exit();
 
+	apu_dpidle_exit();
+
 	apu_timesync_remove();
 
 	ctldev = NULL;
@@ -394,6 +402,25 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 
 	rpmsg_destroy_ept(ctrl_rpmsg->ept);
 }
+
+static int apu_ctrl_rpmsg_force_suspend(struct device *dev)
+{
+	pr_info("%s:  enter\n", __func__);
+
+	return apu_dpidle_suspend();
+}
+
+static int apu_ctrl_rpmsg_force_resume(struct device *dev)
+{
+	pr_info("%s:  enter\n", __func__);
+
+	return apu_dpidle_resume();
+}
+
+static const struct dev_pm_ops apu_ctrl_rpmsg_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(apu_ctrl_rpmsg_force_suspend,
+				apu_ctrl_rpmsg_force_resume)
+};
 
 static const struct of_device_id apu_ctrl_rpmsg_of_match[] = {
 	{ .compatible = "mediatek,apu-ctrl-rpmsg", },
@@ -405,6 +432,7 @@ static struct rpmsg_driver apu_ctrl_rpmsg_driver = {
 	.drv	= {
 		.name	= "apu-ctrl-rpmsg",
 		.of_match_table = apu_ctrl_rpmsg_of_match,
+		.pm = &apu_ctrl_rpmsg_pm_ops,
 	},
 	.probe	= apu_ctrl_rpmsg_probe,
 	.remove	= apu_ctrl_rpmsg_remove,

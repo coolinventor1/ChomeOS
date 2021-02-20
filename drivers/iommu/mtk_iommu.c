@@ -1029,6 +1029,9 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
 	struct mtk_iommu_suspend_reg *reg = &data->reg;
 	void __iomem *base = data->base;
 
+	if (data->plat_data->is_apu)
+		dev_info(dev, "%s: apu enter\n", __func__);
+
 	reg->wr_len_ctrl = readl_relaxed(base + REG_MMU_WR_LEN_CTRL);
 	reg->misc_ctrl = readl_relaxed(base + REG_MMU_MISC_CTRL);
 	reg->dcm_dis = readl_relaxed(base + REG_MMU_DCM_DIS);
@@ -1048,6 +1051,9 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	struct mtk_iommu_domain *m4u_dom = data->m4u_dom;
 	void __iomem *base = data->base;
 	int ret;
+
+	if (data->plat_data->is_apu)
+		dev_info(dev, "%s: apu enter\n", __func__);
 
 	/* Avoid first resume to affect the default value of registers below. */
 	if (!m4u_dom)

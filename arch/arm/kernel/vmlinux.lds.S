@@ -27,6 +27,10 @@ jiffies = jiffies_64;
 jiffies = jiffies_64 + 4;
 #endif
 
+#define SLS_TEXT							\
+		ALIGN_FUNCTION();					\
+		*(.text.__llvm_slsblr_thunk_*)
+
 SECTIONS
 {
 	/*
@@ -61,6 +65,7 @@ SECTIONS
 	.text : {			/* Real text segment		*/
 		_stext = .;		/* Text and read-only data	*/
 		ARM_TEXT
+		SLS_TEXT
 	}
 
 #ifdef CONFIG_DEBUG_ALIGN_RODATA

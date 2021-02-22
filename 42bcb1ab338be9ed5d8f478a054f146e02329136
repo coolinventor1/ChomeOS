@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d24575_affbc29f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-02-22T19:14:09Z",
+      "side": 1,
+      "message": "This just got merged to linus\u0027s tree about an hour ago, so feel free to make this UPSTREAM:, gwendal.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d24c69043be1725606e876b47d496a0f9f87d176a",
+      "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e1a983_1851becc",

@@ -16,6 +16,24 @@
       "message": "Thank you Guenter for that fixups.\n\nThere is just one issue with itf_token.\n\nSpeaking about unnecessary variables initializations, is there a rule in kernel not do it?\nPersonally I prefer to have it initialized since it is easier to eye-catch null pointer dereference then uninitialized pointer. But if this is linux style then I will comply in future.",
       "revId": "fd2c5eaa32739d441349685746bc2b810f156308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7746b85d_1453f862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-22T16:41:48Z",
+      "side": 1,
+      "message": "it creates the impression that it is needed. An accidental uninitialized use of a variable should be caught by the compiler with -Wuninitialized. The tendency of developers to ignore such warnings is not a valid argument for adding unnecessary initializations. On the contrary, it is much worse since it _hides_ uninitialized variable use from the compiler.",
+      "parentUuid": "4078a868_5191ee31",
+      "revId": "fd2c5eaa32739d441349685746bc2b810f156308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

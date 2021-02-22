@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5356949_bfb3d053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-02-22T22:07:02Z",
+      "side": 1,
+      "message": "commit message updated. Confirmed there are no changes between upstream and patch 2.",
+      "parentUuid": "89d24575_affbc29f",
+      "revId": "42bcb1ab338be9ed5d8f478a054f146e02329136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e1a983_1851becc",

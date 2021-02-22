@@ -45,6 +45,23 @@
       },
       "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4088acbf_774ab9bf",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-02-22T18:03:08Z",
+      "side": 1,
+      "message": "Is this needed now?  are there situations where the 0 -\u003e num_invalid entries may be 0x20?  from num_invalid -\u003e 32 are now 0x20 and the loop now ends at num_invalid.",
+      "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

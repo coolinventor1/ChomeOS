@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d743506e_206a325c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-22T20:16:04Z",
+      "side": 1,
+      "message": "It\u0027s usually quite helpful to reviewers if you can explain the conflict.  Why did it conflict?  Why did you resolve it this way?  Since you don\u0027t have that, I have to figure it out myself.\n\n...so, looking at why we have a conflict.  I believe it\u0027s because we don\u0027t have:\n\n  096dcfb9cd6f coresight: etm4x: Ensure default perf settings filter user/kernel\n\nThere\u0027s always the question: should we be picking the commit to avoid the conflict or is it better to resolve the conflict.  Usually if it\u0027s a small/contained change it\u0027s better to pick an extra conflict than the have to resolve conflicts.  We maintain kernels a long time and it\u0027s likely that we\u0027ll pick more patches.  Conflicts get harder to resolve the more of them that pile up.\n\nIn this case, I think it\u0027s quite clear that we should pick an extra patch instead of resolving the conflict.  Why?  That patch says:\n\n  Fixes: ae2041510d5d (\"coresight: etmv4: Update default filter and initialisation\")\n\n...and that\u0027s a patch we picked (so we should get the fix).  Specifically, see:\n\n  3cf968041451 FROMGIT: coresight: etmv4: Update default filter and initialisation",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "0ce4d3635458f087334fd3d9f4f3be77bf891929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7d02224_6cee37a4",
@@ -14,6 +37,41 @@
       "writtenOn": "2021-02-22T17:43:04Z",
       "side": 1,
       "message": "Doug, PTAL.",
+      "revId": "0ce4d3635458f087334fd3d9f4f3be77bf891929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041868c5_b4c2c32c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-22T20:16:04Z",
+      "side": 1,
+      "message": "\u003e Doug, PTAL.\n\nSince Stephen had been pretty involved with all the ETM stuff I had assumed he was taking the lead on the review.  Sorry and thanks for the ping!",
+      "parentUuid": "e7d02224_6cee37a4",
+      "revId": "0ce4d3635458f087334fd3d9f4f3be77bf891929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa91131_eeb1f7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-22T20:16:04Z",
+      "side": 1,
+      "message": "-1 for the missing patch to avoid the BACKPORT and I also had some questions about this patch upstream that should probably be addressed since I think they mean some parts of this patch might not be doing what we think?",
       "revId": "0ce4d3635458f087334fd3d9f4f3be77bf891929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

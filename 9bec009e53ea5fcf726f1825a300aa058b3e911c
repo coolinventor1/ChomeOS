@@ -68,6 +68,23 @@
       "parentUuid": "72bcc952_c9b7e254",
       "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc777c9c_4da89d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 332
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-22T07:54:10Z",
+      "side": 1,
+      "message": "I have to rebase to latest head due to CL:2639414 is merged.\nI will wait CL:2606901\u0027s CQ result and update ToT.",
+      "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

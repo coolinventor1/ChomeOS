@@ -69,6 +69,24 @@
       "parentUuid": "93dec997_9dd02c89",
       "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ceaf5e7_06a35a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 330
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-22T09:12:51Z",
+      "side": 1,
+      "message": "Actually, as an alternative, you could now rebase on cros/chromeos-5.4 by applying https://crrev.com/c/2673355/17 (reverting a large number of patches that should have no strong consequence). The DMA squash will apply cleanly after that.",
+      "parentUuid": "c4f0688c_9b054127",
+      "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

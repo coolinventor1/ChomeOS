@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3399b164_f3065e0e",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2021-02-22T07:15:38Z",
+      "side": 0,
+      "message": "strsep has side effect of putting \u0027\\0\u0027 character in place of found delimiter.\n\ne.g lets have such input tmp_path\u003d\"usb:2-2.1:4\"\n\nWithout this instruction usb_token from line above will be like:\n2-2.1:4\nAnd should be:\n2-2.1\n\nPlease just remove itf_token variable.",
+      "revId": "f3d7a8fde5e5a602bc8ad4dea8a44a3232ea54e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

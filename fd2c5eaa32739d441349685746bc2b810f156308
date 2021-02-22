@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4078a868_5191ee31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2021-02-22T07:15:38Z",
+      "side": 1,
+      "message": "Thank you Guenter for that fixups.\n\nThere is just one issue with itf_token.\n\nSpeaking about unnecessary variables initializations, is there a rule in kernel not do it?\nPersonally I prefer to have it initialized since it is easier to eye-catch null pointer dereference then uninitialized pointer. But if this is linux style then I will comply in future.",
+      "revId": "fd2c5eaa32739d441349685746bc2b810f156308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

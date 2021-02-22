@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d58fa5_3d40c19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-22T15:53:58Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_10-5.10.17-r118: /build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.17-r118/work/chromeos-kernel-5_10-5.10.17/drivers/regulator/mt6315-regulator.c:292:3: error: field designator \u0027shutdown\u0027 does not refer to any field in type \u0027struct spmi_driver\u0027\nchromeos-kernel-5_10-5.10.17-r118:         .shutdown \u003d mt6315_regulator_shutdown,\nchromeos-kernel-5_10-5.10.17-r118:          ^\n\n\nStill need \"d40c2d4ed62d spmi: Add driver shutdown support\".",
+      "revId": "68161dff3134d7e2cb418112551eb7d1202efc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

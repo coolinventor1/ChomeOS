@@ -16,6 +16,23 @@
       "message": "Hi Alex,\n\nI think Intel has added the TOREVERT tag with the revert-tracking bug on all the CLs.\n\nCould you kindly provide a sign-off if we\u0027re ready to proceed?\n\nI\u0027ve +2ed all the CLs in the stack save this one.\n\nThanks!",
       "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131281eb_84f8114b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-22T20:01:29Z",
+      "side": 1,
+      "message": "we repeated the same tests mentioned in https://partnerissuetracker.corp.google.com/issues/175045931#comment26 with R89 FW: ChromeOS-firmware-R89-13672.64.0 \n\nBased on the validation data am marking V+1 for series.",
+      "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

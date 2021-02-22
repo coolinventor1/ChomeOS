@@ -33,6 +33,23 @@
       "message": "Let\u0027s drop CL:2339056, CL:2339014, and CL:2368694.",
       "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8006233e_72f23c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 332
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-22T05:24:21Z",
+      "side": 1,
+      "message": "Yidi,\n\nPlease squash CL:2531091 into CL:2469649.",
+      "revId": "9bec009e53ea5fcf726f1825a300aa058b3e911c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

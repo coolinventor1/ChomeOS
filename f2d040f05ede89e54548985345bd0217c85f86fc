@@ -33,6 +33,24 @@
       "message": "Yidi: Looks like it\u0027s going to be quite painful to rebase the restricted DMA squash on m/master, so I guess we can keep the current base for a while longer while Claire figures it out.",
       "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93dec997_9dd02c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 330
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-22T08:50:37Z",
+      "side": 1,
+      "message": "Several the conflicts happen in mm/memory.c.\n\nCan I just create new Change-ID for the patches which are merged (ex: CL:2639414) and update the ToT without rebasing ? I drop those patches when the conflicts are resolved.",
+      "parentUuid": "59cc0115_db91984c",
+      "revId": "f2d040f05ede89e54548985345bd0217c85f86fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

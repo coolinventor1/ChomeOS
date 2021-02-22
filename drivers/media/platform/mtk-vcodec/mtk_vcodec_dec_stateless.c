@@ -81,11 +81,6 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.num_planes = 1,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_MM21,
-		.type = MTK_FMT_FRAME,
-		.num_planes = 2,
-	},
-	{
 		.fourcc = V4L2_PIX_FMT_MT21C,
 		.type = MTK_FMT_FRAME,
 		.num_planes = 2,
@@ -109,11 +104,6 @@ static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 	},
 	{
 		.fourcc	= V4L2_PIX_FMT_VP8_FRAME,
-		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
-				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
-	},
-	{
-		.fourcc	= V4L2_PIX_FMT_MM21,
 		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
 				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
 	},

@@ -83,9 +83,13 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
 		return -EIO;
 
 	mtk_vcodec_dec_enable_hardware(ctx, ctx->hw_id);
+	if (ctx->hw_id == MTK_VDEC_CORE)
+		mtk_vcodec_dec_enable_hardware(ctx, MTK_VDEC_LAT0);
 	mtk_vcodec_set_curr_ctx(ctx->dev, ctx, ctx->hw_id);
 	ret = ctx->dec_if->decode(ctx->drv_handle, bs, fb, res_chg);
 	mtk_vcodec_set_curr_ctx(ctx->dev, NULL, ctx->hw_id);
+	if (ctx->hw_id == MTK_VDEC_CORE)
+		mtk_vcodec_dec_disable_hardware(ctx, MTK_VDEC_LAT0);
 	mtk_vcodec_dec_disable_hardware(ctx, ctx->hw_id);
 
 	return ret;

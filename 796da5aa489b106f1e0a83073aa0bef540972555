@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "383c7154_bb1988f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-22T23:08:22Z",
+      "side": 1,
+      "message": "Fixed the subject line and tested.  Tested DP, builtin audio, and headset.\n\nI don\u0027t know _tons_ about these numbers and how all the audio config happens, but I guess this is fine now?",
+      "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

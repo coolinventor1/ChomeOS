@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b99c27_71eaca78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 333
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-22T09:24:06Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2339056, CL:2339014, and CL:2368694\n\nSquash:\n  Squash CL:2531091 into CL:2469649.\n\n",
+      "revId": "b57c5fc2142dfd78804c260137d0486db3db4867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

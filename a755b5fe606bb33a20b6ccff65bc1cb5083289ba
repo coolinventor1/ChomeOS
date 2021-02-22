@@ -51,6 +51,23 @@
       "parentUuid": "131281eb_84f8114b",
       "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3530b01f_bfe88999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-22T21:00:09Z",
+      "side": 1,
+      "message": "Hi Raj, I had a question (shouldn\u0027t block this CL, but it pertains to mode switching).\n\nWhen the retimer is enumerated (when the deferred work runs), does it cause a partner to be registered in /sys/class/typec (i.e through cros-ec-typec) ? In other words, does force-powering the retimer lead to a PD_CTRL_RESP_ENABLED_CONNECTED bit to be set in the PD_CONTROL host command response?\n\nI want to make sure the retimer enumeration stuff doesn\u0027t conflict with the mode switching logic.",
+      "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

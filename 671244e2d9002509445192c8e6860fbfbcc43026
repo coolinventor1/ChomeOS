@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8093317c_82a611a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 334
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-22T13:16:04Z",
+      "side": 1,
+      "message": "Rebased onto 419c2a5af4882.\n\nDrop:\n  CL:2602210 FROMLIST: usb: xhci-mtk: improve bandwidth scheduling with multi-TT\n\nPick:\n  CL:2673355 HACK: Revert mm patches\n  CL:2712166 usb: xhci-mtk: improve bandwidth scheduling with TT",
+      "revId": "671244e2d9002509445192c8e6860fbfbcc43026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

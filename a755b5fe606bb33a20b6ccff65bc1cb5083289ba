@@ -33,6 +33,24 @@
       "message": "we repeated the same tests mentioned in https://partnerissuetracker.corp.google.com/issues/175045931#comment26 with R89 FW: ChromeOS-firmware-R89-13672.64.0 \n\nBased on the validation data am marking V+1 for series.",
       "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70518945_1cb05b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-22T20:14:43Z",
+      "side": 1,
+      "message": "also updated the same on https://partnerissuetracker.corp.google.com/issues/180449562",
+      "parentUuid": "131281eb_84f8114b",
+      "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

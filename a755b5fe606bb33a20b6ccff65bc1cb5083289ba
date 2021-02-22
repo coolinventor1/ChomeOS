@@ -68,6 +68,24 @@
       "message": "Hi Raj, I had a question (shouldn\u0027t block this CL, but it pertains to mode switching).\n\nWhen the retimer is enumerated (when the deferred work runs), does it cause a partner to be registered in /sys/class/typec (i.e through cros-ec-typec) ? In other words, does force-powering the retimer lead to a PD_CTRL_RESP_ENABLED_CONNECTED bit to be set in the PD_CONTROL host command response?\n\nI want to make sure the retimer enumeration stuff doesn\u0027t conflict with the mode switching logic.",
       "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131ed6a6_57880bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-22T21:28:44Z",
+      "side": 1,
+      "message": "Hi Prashant,\nI don\u0027t think it causes a partner to be registered.\n\nThat is why I had to come up with this CL to support Disconnect events without port partners.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2639103/7",
+      "parentUuid": "3530b01f_bfe88999",
+      "revId": "a755b5fe606bb33a20b6ccff65bc1cb5083289ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

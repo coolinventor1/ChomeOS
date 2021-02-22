@@ -16,6 +16,23 @@
       "message": "same notes as parent CL: why not FROMGIT, and port to 5.10 too?",
       "revId": "4923a34b44e273f06d70f8d6c69b884467ea55a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684cf628_38fe5d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-02-22T19:15:04Z",
+      "side": 1,
+      "message": "This is now UPSTREAM: as linus has accepted chrome-platform\u0027s PR. Please update with UPSTREAM:, and yes, pick to 5.10 as well.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d4daeb395f1754340927d8d58269593e4e3b6afcd",
+      "revId": "4923a34b44e273f06d70f8d6c69b884467ea55a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

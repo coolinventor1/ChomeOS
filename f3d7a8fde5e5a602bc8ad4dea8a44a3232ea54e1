@@ -34,6 +34,24 @@
       "parentUuid": "3399b164_f3065e0e",
       "revId": "f3d7a8fde5e5a602bc8ad4dea8a44a3232ea54e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97287ce_8600faef",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-23T05:29:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "28423315_c40ad93f",
+      "revId": "f3d7a8fde5e5a602bc8ad4dea8a44a3232ea54e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

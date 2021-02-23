@@ -54,6 +54,7 @@ static irqreturn_t kbase_job_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "JOB IRQ handler\n");
 		return IRQ_NONE;
 	}
 
@@ -92,6 +93,7 @@ static irqreturn_t kbase_mmu_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "MMU IRQ handler\n");
 		return IRQ_NONE;
 	}
 
@@ -131,6 +133,7 @@ static irqreturn_t kbase_gpu_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "GPU IRQ handler\n");
 		return IRQ_NONE;
 	}
 

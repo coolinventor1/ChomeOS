@@ -51,6 +51,24 @@
       "parentUuid": "99a28199_679dc129",
       "revId": "df9f8cb7288d2c6f95ce92fcfc822d88c03b158f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472f8db3_603d6473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-23T00:55:34Z",
+      "side": 1,
+      "message": "Okay.\nCertain CLs (e.g https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2639107) do not give me an option to submit to CQ (likely due to Merge Conflicts seen by Gerrit). So, for now, I am just trying to see if CQ+2 goes through for this CL and CLs upto 106 and then try CQ+1 followed by CQ+2.\n\nThis one is going on for 90 mins now.",
+      "parentUuid": "ab05bad9_f1f39e97",
+      "revId": "df9f8cb7288d2c6f95ce92fcfc822d88c03b158f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

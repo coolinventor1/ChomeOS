@@ -52,6 +52,24 @@
       "parentUuid": "04a05737_e5dcaa3e",
       "revId": "9591199a854f73b2f3e9741e4250cb42b6ce9ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc6c120_70ef6c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-02-23T21:08:53Z",
+      "side": 1,
+      "message": "No problem, that\u0027s why we have the reviews. 😄\n\nBy the way, I did a quick check a while back for making the documentation patches apply cleanly and found that the following patches were needed from upstream at the very least:\n\ndocs: ABI: testing: make the files compatible with ReST output\nleds: add LED driver for EL15203000 board\nblock: add iostat counters for flush requests\nBACKPORT: UPSTREAM: IMA: Add support to limit measuring keys\nIMA: Define an IMA hook to measure keys\nima: Make process_buffer_measurement() generic\nIMA: Add KEY_CHECK func to measure keys\nima: Check against blacklisted hashes for files with modsig\nusb: gadget: configfs: Add max_speed setting\n\nIn the list:\nBACKPORT: UPSTREAM: IMA: Add support to limit measuring keys\nneeds to be a backport because we had a dependency on:\nima: ima/lsm policy rule loading logic bug fixes\n\nThough, for these, I\u0027m not sure if they need further patches in order for their respective features to work, nor do I know if we care about them.\n\nDo we make it work with just these patches or do we check for the entire possible series?\nIn this case, what is your opinion?",
+      "parentUuid": "95a100c9_ad7e16ad",
+      "revId": "9591199a854f73b2f3e9741e4250cb42b6ce9ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

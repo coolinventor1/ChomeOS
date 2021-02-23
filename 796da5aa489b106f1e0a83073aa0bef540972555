@@ -51,6 +51,23 @@
       "parentUuid": "722ececd_f7a182b6",
       "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32b667a_2aac2a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-23T23:52:49Z",
+      "side": 1,
+      "message": "FYI, this fixes audio for me on v5.10 kernels once I pick it over.",
+      "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

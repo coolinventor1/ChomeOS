@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb3b3f3_c4e7bc16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2021-02-23T08:42:04Z",
+      "side": 1,
+      "message": "This patch should be merged to set fake temperature for debugging.",
+      "revId": "cb3036561ed43e5914b335e4c8587ea3b4ade7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

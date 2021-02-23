@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732064ca_07020ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 247
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T01:43:17Z",
+      "side": 1,
+      "message": "Yidi/ikjn: Can we check what to do with these parameters that are commented out?",
+      "revId": "6b732f1182f13335b8b7736f5db8939994d4b09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

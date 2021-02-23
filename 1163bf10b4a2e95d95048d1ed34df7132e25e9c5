@@ -22,6 +22,30 @@
       },
       "revId": "1163bf10b4a2e95d95048d1ed34df7132e25e9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5e09aa_44a73955",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-02-23T01:26:49Z",
+      "side": 1,
+      "message": "I see from the previous CL that they are allocated with `32`, no #define",
+      "parentUuid": "9f6fa789_df4b5f4a",
+      "range": {
+        "startLine": 461,
+        "startChar": 36,
+        "endLine": 461,
+        "endChar": 38
+      },
+      "revId": "1163bf10b4a2e95d95048d1ed34df7132e25e9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

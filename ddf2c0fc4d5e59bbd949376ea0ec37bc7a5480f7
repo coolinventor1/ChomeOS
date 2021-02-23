@@ -22,6 +22,30 @@
       },
       "revId": "ddf2c0fc4d5e59bbd949376ea0ec37bc7a5480f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277820a5_fe26fa48",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 238
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T04:50:28Z",
+      "side": 1,
+      "message": "cool, let\u0027s merge then. Thanks!",
+      "parentUuid": "c8c4d3b3_ffb119fe",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 60
+      },
+      "revId": "ddf2c0fc4d5e59bbd949376ea0ec37bc7a5480f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

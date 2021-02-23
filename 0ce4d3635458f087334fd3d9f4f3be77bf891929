@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0bac9fa_3c02536d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-02-23T03:03:40Z",
+      "side": 1,
+      "message": "Thank you Doug for elaborating on the conflict! It was very helpful. I missed that we had \"coresight: etmv4: Update default filter and initialisation\" patch. Next time I should be more clear about the intention.\nI have updated the change.",
+      "parentUuid": "d743506e_206a325c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "0ce4d3635458f087334fd3d9f4f3be77bf891929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e7d02224_6cee37a4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d85322_44396859",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-23T01:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2805b700_acb02974",
+      "range": {
+        "startLine": 457,
+        "startChar": 37,
+        "endLine": 457,
+        "endChar": 39
+      },
+      "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa8d7b3_082df740",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-23T01:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312cb73e_4dfa5b58",
+      "range": {
+        "startLine": 457,
+        "startChar": 17,
+        "endLine": 457,
+        "endChar": 19
+      },
+      "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4088acbf_774ab9bf",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-02-22T18:03:08Z",
       "side": 1,
       "message": "Is this needed now?  are there situations where the 0 -\u003e num_invalid entries may be 0x20?  from num_invalid -\u003e 32 are now 0x20 and the loop now ends at num_invalid.",
+      "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bf62ba_c8fe6135",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-23T01:01:49Z",
+      "side": 1,
+      "message": "Probably not indeed. I wanted to keep it as an extra safety but if this happens we have a problem with the list anyway. On the other hand we would be accessing translation_table out of bounds, something we definitely don\u0027t want to happen in kernel context.\n\nSo let me keep that check - actually let me reinforce it to check not just against that precise value, but any value bigger than the size of translation_table (and emit a warning when that happens).",
+      "parentUuid": "4088acbf_774ab9bf",
       "revId": "a1f41895d3e2844168c1ad41c00516eb16dc6300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

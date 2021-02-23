@@ -69,6 +69,24 @@
       "parentUuid": "6bb8db7e_1a3dfd2f",
       "revId": "671244e2d9002509445192c8e6860fbfbcc43026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005342bb_a3ed96d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 334
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T09:47:06Z",
+      "side": 1,
+      "message": "Also picked CL:2486425, pushing everything below that.",
+      "parentUuid": "4526023f_70c0699d",
+      "revId": "671244e2d9002509445192c8e6860fbfbcc43026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

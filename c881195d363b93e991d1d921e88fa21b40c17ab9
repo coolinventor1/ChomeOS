@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ff7442_31372f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-23T14:21:14Z",
+      "side": 1,
+      "message": "Verified this CL with the 10.4-3.9.0.2-00139-S-1\n\nFunctionality test:\nlocalhost ~ # echo 0x40000 \u003e /sys/kernel/debug/ieee80211/phy1/ath10k/htt_stats_mask\nlocalhost ~ # cat /sys/kernel/debug/ieee80211/phy1/ath10k/dump_htt_stats\n \n           DPD calibration stats\n             \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n               Status flags : 0x3f\n               Last cal time:       6994\n               Cal Failure count: 0\n\nSanity test passed:\n- STA connect/disconnect on 5GHz(100 times)\n- Mesh connectivity with the Root Gale\n- Bi-directional TCP iperf on 5GHz(traffic between the Gale Root backed and 5G wireless STA connected to Mistral)",
+      "revId": "c881195d363b93e991d1d921e88fa21b40c17ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

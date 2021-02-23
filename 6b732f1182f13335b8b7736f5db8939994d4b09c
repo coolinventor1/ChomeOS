@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5980d5ab_024feb1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 247
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T04:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ef5cf2_fc17c627",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 1
+      },
+      "revId": "6b732f1182f13335b8b7736f5db8939994d4b09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53eed3a6_621c1a3f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2d52ed_6d5bc497",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 247
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T04:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53eed3a6_621c1a3f",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 1
+      },
+      "revId": "6b732f1182f13335b8b7736f5db8939994d4b09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e40b49_e59d050b",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-23T03:00:20Z",
       "side": 1,
       "message": "can be removed",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 1
+      },
+      "revId": "6b732f1182f13335b8b7736f5db8939994d4b09c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e19bff6_99933fc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 247
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-23T04:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e40b49_e59d050b",
       "range": {
         "startLine": 752,
         "startChar": 0,

@@ -33,6 +33,24 @@
       "message": "Prashant,\nIt seems CQ bot expects a +2 from you on CL 2670719.\n\n\"CQ can\u0027t continue processing your CL:\n\n * this CL\u0027s CQ+2 does not match CQ+1 of chromium-review.googlesource.com/2670719\"",
       "revId": "df9f8cb7288d2c6f95ce92fcfc822d88c03b158f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab05bad9_f1f39e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-23T00:48:26Z",
+      "side": 1,
+      "message": "That just means that CL was CQ+1ed instead of CQ+2ed.",
+      "parentUuid": "99a28199_679dc129",
+      "revId": "df9f8cb7288d2c6f95ce92fcfc822d88c03b158f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

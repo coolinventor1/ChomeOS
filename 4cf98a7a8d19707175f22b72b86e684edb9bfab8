@@ -33,6 +33,23 @@
       "message": "Seems ok to me. Adding norvez@ to take a look, or if we don\u0027t hear anything in a day or so I can upgrade to a +2 and send it in.",
       "revId": "4cf98a7a8d19707175f22b72b86e684edb9bfab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2268a3_eb1b3e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-02-23T19:12:52Z",
+      "side": 1,
+      "message": "LGTM.\n\nI got very confused for a while (it looked like it was the incorrect config structure) then remembered the hack to switch |iwl_ax201_cfg_qu_hr| to |iwl_ax201_cfg_quz_hr| at https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.4/drivers/net/wireless/iwl7000/iwlwifi/pcie/drv.c#1037",
+      "revId": "4cf98a7a8d19707175f22b72b86e684edb9bfab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

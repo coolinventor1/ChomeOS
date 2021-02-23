@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c8bec3c_25891dc2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:27:35Z",
+      "side": 1,
+      "message": "Yes, if you see other .fourcc, they are followed by a tab (not space).",
+      "parentUuid": "ba050326_9c0cc15d",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3eec611_bb5e401f",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 32
@@ -285,6 +309,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ddf9461d_71716cf7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:27:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "752d1ffe_39a618cd",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 2
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e98e29a_a784020b",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 32
@@ -484,6 +532,30 @@
       "side": 1,
       "message": "check vq/vb pointer\nvb is one item in vq-\u003ebufs, maybe no need to check",
       "parentUuid": "112b0865_59a96ee0",
+      "range": {
+        "startLine": 1498,
+        "startChar": 1,
+        "endLine": 1504,
+        "endChar": 2
+      },
+      "revId": "7f0543749e7b13579f2a9d66801445961acc43a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21f87bc_205ca6b3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:27:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad42f790_d6c46eba",
       "range": {
         "startLine": 1498,
         "startChar": 1,

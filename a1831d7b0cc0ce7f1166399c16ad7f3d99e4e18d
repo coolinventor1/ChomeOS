@@ -70,6 +70,24 @@
       "parentUuid": "94469abe_6fe6ada4",
       "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e624ae_fa8a41f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-02-23T06:48:21Z",
+      "side": 1,
+      "message": "Sorry for first, I may not aware every kernel CLs, so if there is another way to probe it (rather than i2c read), please file an issue to kerker@, than I can modify the probe function. Thanks!",
+      "parentUuid": "42b5a637_e0abaf60",
+      "revId": "a1831d7b0cc0ce7f1166399c16ad7f3d99e4e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a54f9f_1f1b08b3",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T02:46:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a simple rebase. why has this change been made in the CL?\n\nIt\u0027s a little challenging to discern if there have been actual changes in each CL, if some Gerrit comment has not been left.",
+      "range": {
+        "startLine": 735,
+        "startChar": 45,
+        "endLine": 735,
+        "endChar": 50
+      },
+      "revId": "ee3848807d87805699467897de83686691370342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

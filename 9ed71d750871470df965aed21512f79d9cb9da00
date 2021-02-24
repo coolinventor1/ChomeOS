@@ -16,6 +16,24 @@
       "message": "Maharaja, Is this the right CL? seems Abandoned. PLease direct us to right CL.",
       "revId": "9ed71d750871470df965aed21512f79d9cb9da00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ed379e_4cfb0d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-02-24T04:06:47Z",
+      "side": 1,
+      "message": "Please ignore this CL as we don\u0027t have this support for Gale.",
+      "parentUuid": "95e0579a_73979045",
+      "revId": "9ed71d750871470df965aed21512f79d9cb9da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,23 @@
       "parentUuid": "28e7dcfe_bd134abd",
       "revId": "c59604466654d23388105f6d46d52a1b9b505c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf184b1_6c45858c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T18:57:36Z",
+      "side": 1,
+      "message": "Discussed at the sync; consensus: this is OK for the temporary solution.",
+      "revId": "c59604466654d23388105f6d46d52a1b9b505c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

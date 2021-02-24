@@ -86,6 +86,24 @@
       "parentUuid": "44b0d214_44a6515a",
       "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a327cc43_8dc990c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-24T16:40:53Z",
+      "side": 1,
+      "message": "I saw the same crash when connecting a DP type-c hub on the right port of the device. This was on v5.10, where only this last patch applies. I\u0027m not sure if something else is broken on v5.10 though.",
+      "parentUuid": "ec8fdb6e_d247a067",
+      "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

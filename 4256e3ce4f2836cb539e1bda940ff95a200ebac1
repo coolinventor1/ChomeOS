@@ -51,6 +51,23 @@
       "parentUuid": "d02289ad_1d04e9cd",
       "revId": "4256e3ce4f2836cb539e1bda940ff95a200ebac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a537b91_853a9e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-02-24T19:32:37Z",
+      "side": 1,
+      "message": "This was brought up in BT sync with Qualcomm, the next step is for Rocky to identify the missing patches and resolve the conflict by the end of this week.",
+      "revId": "4256e3ce4f2836cb539e1bda940ff95a200ebac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

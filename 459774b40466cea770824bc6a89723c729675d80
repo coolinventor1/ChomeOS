@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b8b6f6_e5ea5273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-02-24T01:21:29Z",
+      "side": 1,
+      "message": "Hi Reviewers,\n\nThe owner of R89 has approved to merge into R89, please check comment#59 \n\nMany thanks.",
+      "revId": "459774b40466cea770824bc6a89723c729675d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

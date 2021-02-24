@@ -52,6 +52,24 @@
       "parentUuid": "500ac87b_a08b33f3",
       "revId": "3e57a476bf72ba926e56739aca566435480f8c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff527170_4ec6d6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-24T16:29:08Z",
+      "side": 1,
+      "message": "Sure. The timings I mentioned are the base case ones, which are part of the optimization part, which I am currently working on. Lets align in today\u0027s meeting on this.\nAck.",
+      "parentUuid": "757fc80e_b52f15a2",
+      "revId": "3e57a476bf72ba926e56739aca566435480f8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

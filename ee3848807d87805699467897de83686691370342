@@ -22,6 +22,30 @@
       },
       "revId": "ee3848807d87805699467897de83686691370342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51427b20_0ac04f29",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-24T02:58:10Z",
+      "side": 1,
+      "message": "It isn\u0027t. This time around I was making sure each and every patch is building to prevent CQ bot issues. Should have added a note in the previous patchset.\nWill add a comment in the previous patchset.",
+      "parentUuid": "65a54f9f_1f1b08b3",
+      "range": {
+        "startLine": 735,
+        "startChar": 45,
+        "endLine": 735,
+        "endChar": 50
+      },
+      "revId": "ee3848807d87805699467897de83686691370342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

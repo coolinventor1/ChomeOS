@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500ac87b_a08b33f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T04:35:23Z",
+      "side": 1,
+      "message": "Are we still using this approach? I\u0027m sorry, but I don\u0027t know the latest approach here:\n\n1. are we going to apply the update on the next reboot? (that is what I *thought* is the current consensus)\n\u003cor\u003e \n2. are we going with the update on logout option?\n\nIf it is 1.) I don\u0027t see how this CL is necessary; You\u0027d just need to run the init on boot like it was earlier.",
+      "revId": "3e57a476bf72ba926e56739aca566435480f8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

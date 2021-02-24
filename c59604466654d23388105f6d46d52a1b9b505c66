@@ -16,6 +16,23 @@
       "message": "Sorry, but I\u0027m going to have to -2 this until this delay question is resolved especially if we\u0027re relying on next boot to update. I\u0027ve added Daniel to the CC list for this CL.",
       "revId": "c59604466654d23388105f6d46d52a1b9b505c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e7dcfe_bd134abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T07:56:30Z",
+      "side": 1,
+      "message": "I think everything *but* this CL have been +2 ed and can be merged.\n\nThe 15 second delay needs to be considered again. It might have been fine earlier when the interactions with fwupd weren\u0027t clear, but now that those interactions are clearer, please let us align on what the solution is, especially since the \"5 second\" value was being discussed in the meetings, which this doesn\u0027t reflect.",
+      "revId": "c59604466654d23388105f6d46d52a1b9b505c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

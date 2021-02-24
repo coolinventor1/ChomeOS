@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16b312f_fc33311a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T07:33:36Z",
+      "side": 1,
+      "message": "Sorry, but I\u0027m going to have to -2 this until this delay question is resolved especially if we\u0027re relying on next boot to update. I\u0027ve added Daniel to the CC list for this CL.",
+      "revId": "c59604466654d23388105f6d46d52a1b9b505c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

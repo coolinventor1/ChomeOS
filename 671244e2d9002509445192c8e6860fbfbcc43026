@@ -122,6 +122,24 @@
       "message": "Picked 2 more patches (that we can\u0027t immediately push): CL:2699573 . With that, we can boot asurada without squash.",
       "revId": "671244e2d9002509445192c8e6860fbfbcc43026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ee6f0b_420bca5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 334
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-24T07:22:38Z",
+      "side": 1,
+      "message": "Refreshed PCI-e patches under CL:2699573, feel free to rebase anytime on that.",
+      "parentUuid": "b82c7a6c_73344e3f",
+      "revId": "671244e2d9002509445192c8e6860fbfbcc43026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

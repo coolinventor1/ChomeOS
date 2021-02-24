@@ -2722,11 +2722,17 @@ static void ath10k_wmi_event_chan_info_unpaired(struct ath10k *ar,
 
 	memset(survey, 0, sizeof(*survey));
 
-	survey->noise = params->noise_floor;
 	survey->time = (params->cycle_count / params->mac_clk_mhz) / 1000;
 	survey->time_busy = (params->rx_clear_count / params->mac_clk_mhz) / 1000;
-	survey->filled |= SURVEY_INFO_NOISE_DBM | SURVEY_INFO_TIME |
-			  SURVEY_INFO_TIME_BUSY;
+	survey->filled |= SURVEY_INFO_TIME | SURVEY_INFO_TIME_BUSY;
+
+	/* Sanity check the noise floor before accepting it.
+	 * FW returns 0 if it can not retrieve noise floor from HW.
+	 */
+	if (params->noise_floor != 0) {
+		survey->noise = params->noise_floor;
+		survey->filled |= SURVEY_INFO_NOISE_DBM;
+	}
 }
 
 /*
@@ -2749,8 +2755,15 @@ static void ath10k_wmi_event_chan_info_paired(struct ath10k *ar,
 	if (params->cmd_flags & WMI_CHAN_INFO_FLAG_COMPLETE) {
 		if (ar->ch_info_can_report_survey) {
 			survey = &ar->survey[idx];
-			survey->noise = params->noise_floor;
-			survey->filled = SURVEY_INFO_NOISE_DBM;
+
+			/* Sanity check the noise floor before accepting it.
+			 * FW returns 0 if it can not retrieve noise floor from
+			 * HW.
+			 */
+			if (params->noise_floor != 0) {
+				survey->noise = params->noise_floor;
+				survey->filled = SURVEY_INFO_NOISE_DBM;
+			}
 
 			ath10k_hw_fill_survey_time(ar,
 						   survey,
@@ -5993,16 +6006,22 @@ int ath10k_wmi_event_pdev_bss_chan_info(struct ath10k *ar,
 
 	survey = &ar->survey[idx];
 
-	survey->noise     = noise_floor;
 	survey->time      = div_u64(total, cc_freq_hz);
 	survey->time_busy = div_u64(busy, cc_freq_hz);
 	survey->time_rx   = div_u64(rx_bss, cc_freq_hz);
 	survey->time_tx   = div_u64(tx, cc_freq_hz);
-	survey->filled   |= (SURVEY_INFO_NOISE_DBM |
-			     SURVEY_INFO_TIME |
+	survey->filled   |= (SURVEY_INFO_TIME |
 			     SURVEY_INFO_TIME_BUSY |
 			     SURVEY_INFO_TIME_RX |
 			     SURVEY_INFO_TIME_TX);
+
+	/* Sanity check the noise floor before accepting it.
+	 * FW returns 0 if it can not retrieve noise floor from HW.
+	 */
+	if (noise_floor != 0) {
+		survey->noise = noise_floor;
+		survey->filled |= SURVEY_INFO_NOISE_DBM;
+	}
 exit:
 	spin_unlock_bh(&ar->data_lock);
 	complete(&ar->bss_survey_done);

@@ -16,6 +16,24 @@
       "message": "wait what? the upstream patch has so many changes, what has happened here?",
       "revId": "59b6d99f844810191faa636f86c387ea278a9ac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27796da8_ee28550c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460324
+      },
+      "writtenOn": "2021-02-24T02:39:12Z",
+      "side": 1,
+      "message": "Hi Alex,\n\nthis definition pushed together with supporting new chip rts5228 at that time, \nothers code is for support new chip rts5228, but this issue only need add this definition",
+      "parentUuid": "e2e486b2_658c6c15",
+      "revId": "59b6d99f844810191faa636f86c387ea278a9ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,24 @@
       "message": "nit: blank space after.",
       "revId": "f8b97d2c221b27d6f2052b487411012dc246a303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b66310_6c6a7277",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2119,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-24T07:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5224cd0_c6547b7a",
+      "revId": "f8b97d2c221b27d6f2052b487411012dc246a303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

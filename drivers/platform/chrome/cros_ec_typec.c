@@ -68,6 +68,7 @@ struct cros_typec_port {
 	struct ec_response_typec_discovery *disc_data;
 	struct list_head partner_mode_list;
 	struct list_head plug_mode_list;
+	bool typec_do_init;
 };
 
 /* Platform-specific data for the Chrome OS EC Type C controller. */
@@ -547,6 +548,7 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 		goto mux_ack;
 	}
 
+retry:
 	if (mux_flags & USB_PD_MUX_POLARITY_INVERTED)
 		orientation = TYPEC_ORIENTATION_REVERSE;
 	else
@@ -561,6 +563,13 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 					? USB_ROLE_HOST : USB_ROLE_DEVICE);
 	if (ret)
 		return ret;
+
+	if (port->typec_do_init) {
+		port->typec_do_init = false;
+		ret = cros_typec_usb_safe_state(port);
+		ret = cros_typec_usb_disconnect_state(port);
+		goto retry;
+	}
 
 	if (mux_flags & USB_PD_MUX_USB4_ENABLED) {
 		ret = cros_typec_enable_usb4(typec, port_num, pd_ctrl);
@@ -975,6 +984,11 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	/* No change needs to be made, let's exit early. */
 	if (typec->ports[port_num]->mux_flags == mux_resp.flags)
 		return 0;
+
+	/* previous mode is disconnect and current mode is not disconnect */
+	if ((typec->ports[port_num]->mux_flags &
+	    ~USB_PD_MUX_POLARITY_INVERTED) == USB_PD_MUX_NONE)
+		typec->ports[port_num]->typec_do_init = true;
 
 	typec->ports[port_num]->mux_flags = mux_resp.flags;
 	ret = cros_typec_configure_mux(typec, port_num, mux_resp.flags, &resp);

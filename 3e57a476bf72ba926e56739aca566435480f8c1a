@@ -34,6 +34,24 @@
       "parentUuid": "500ac87b_a08b33f3",
       "revId": "3e57a476bf72ba926e56739aca566435480f8c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757fc80e_b52f15a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-24T07:35:20Z",
+      "side": 1,
+      "message": "\u003e It is 1).\n\n\u003e So we need this CL to keep the thunderbolt driver load early as well as to have the retimer enumeration taken care.\n\nRight; but 15 seconds is not going to be acceptable if (1), and is not the number which was being mentioned in the table which we\u0027re using for discussions (in fact it is written as 2 seconds there initially and is now 5 seconds https://docs.google.com/presentation/d/10wvy2171yi5Nu5KQgH3d1F203Ky0XYpnQ_1cqdiuX_E/edit?resourcekey\u003d0-97QpNpO56Kx3aX7rpB3imA#slide\u003did.gbf8d5c5b1b_0_13).\n\n\u003e Without this CL, the thunderbolt driver needs to add a dependency on Cros EC driver. If added, pciguard / minijail issues surface up, if the thunderbolt driver does not load early and produce sysfs entries.\n\nSo we still can\u0027t keep that dependency. It\u0027ll just have to be that the thunderbolt driver runs the enumeration at boot, and waits till the cros-ec driver enumerates (which hopefully happens on some other thread) before proceeding with it\u0027s enumeration *during probe itself*, or in some other way cuts down that delay value.\n\nWith the solution (1), I fail to see how we can tolerate a 15 second delay for fwupd.",
+      "parentUuid": "500ac87b_a08b33f3",
+      "revId": "3e57a476bf72ba926e56739aca566435480f8c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

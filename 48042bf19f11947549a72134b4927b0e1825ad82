@@ -16,6 +16,23 @@
       "message": "Is this really the only way? Can we not get an exception?",
       "revId": "48042bf19f11947549a72134b4927b0e1825ad82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87bc277_e395fd3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2021-02-24T02:50:05Z",
+      "side": 1,
+      "message": "FYI: After CL:2703053, this workaround wouldn\u0027t affect our performance measurements.",
+      "revId": "48042bf19f11947549a72134b4927b0e1825ad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

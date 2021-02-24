@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2a23cdd1_ef2e5ad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-24T14:19:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad82a9f2_872e4920",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93d04e4d_5f5d1861",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc79201_e4768fd8",
+        "filename": "drivers/i2c/i2c-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-24T14:19:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05e2e336_d8a33339",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce991bff_f59ac193",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-02-16T11:20:27Z",
       "side": 1,
       "message": "Consider use \"if (client)\" notation as this convention is applied in this file",
+      "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a5f229_78ad485b",
+        "filename": "drivers/i2c/i2c-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-24T14:19:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce991bff_f59ac193",
       "revId": "f46f9d489f5988e511a2b2c21eff0e5714bfa043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbdb60a_e197ce53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-24T22:34:07Z",
+      "side": 1,
+      "message": "I assume you tested this when you posted it, so setting V+1.",
+      "revId": "82b4dc94964ba54270b20f8cfdda56aa19637094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

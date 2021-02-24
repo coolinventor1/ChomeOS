@@ -68,6 +68,24 @@
       "message": "FYI, this fixes audio for me on v5.10 kernels once I pick it over.",
       "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8fdb6e_d247a067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-02-24T09:02:17Z",
+      "side": 1,
+      "message": "The patchset 3 can fix the crash, and I have tested that speaker, DP and headphone worked.\nHowever, the Qualcomm folks want to do more verify on changing the reg to 5.",
+      "parentUuid": "44b0d214_44a6515a",
+      "revId": "796da5aa489b106f1e0a83073aa0bef540972555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

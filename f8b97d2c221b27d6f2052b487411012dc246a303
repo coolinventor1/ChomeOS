@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0e0005_0bf2df37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-02-24T05:47:10Z",
+      "side": 1,
+      "message": "Test it on my DUT and it works. Thanks hsinyi@ for the help!\n\nI think we can pick this CL into the tot stack and wait the next image build?",
+      "revId": "f8b97d2c221b27d6f2052b487411012dc246a303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

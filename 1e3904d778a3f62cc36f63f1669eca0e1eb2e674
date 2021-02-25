@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8200e6_b8908fd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-25T01:23:05Z",
+      "side": 1,
+      "message": "I think it\u0027s fine (i.e not worth pulling in so many more patches).\n\nThank you for investigating it.",
+      "revId": "1e3904d778a3f62cc36f63f1669eca0e1eb2e674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

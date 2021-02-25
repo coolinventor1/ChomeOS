@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd15a484_e0651822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 335
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-25T06:52:46Z",
+      "side": 1,
+      "message": "Rebased onto CL:2699573\n\nPick:\n  CL:2717943 CHROMIUM: PCI: mediatek: PCIe host driver for set affinity\n  CL:2716601 CHROMIUM: PCI: mediatek: PCIe host driver for v8\n  CL:2639065 CHROMIUM: arm64: dts: mt8192: asurada: support audio over DP\n  CL:2626934 WIP: drm/bridge: anx7625: Add anx7625 audio hdmi-codec support\n  CL:2626987 CHROMIUM: arm64: dts: mt8192: asurada: update necessary regulator property\n  CL:2626988 CHROMIUM: arm64: dts: mt8192: asurada: Update scp_vreq gpio mode\n\nRefresh:\n  CL:2462955/102 TEST-ONLY: memory: Add emi mpu/bwm.\n  CL:2671582/8 WIP: systimer: mediatek: clear any irq-pending when shutdown\n\nDrop:\n  CL:2392603 CHROMIUM: config: Add ARM_MEDIATEK_MCUPM_CPUFREQ config",
+      "revId": "0b73e8286cc9ff63d1ee4e660aefcf3704ea750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

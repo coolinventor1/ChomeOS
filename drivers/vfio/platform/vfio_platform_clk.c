@@ -9,11 +9,15 @@
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/notifier.h>
+#include <linux/pm_domain.h>
+#include <linux/pm_runtime.h>
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/vfio.h>
 #include <linux/vhost_vfio.h>
 #include <linux/virtio_vfio.h>
+
+#include <uapi/linux/virtio_ids.h>
 
 #include "vfio_platform_private.h"
 
@@ -50,7 +54,7 @@ static int vfio_platform_clk_notifier_cb(struct notifier_block *nb,
 	return vhost_pipe_send_evt(vhost, &evt, sizeof(evt));
 }
 
-int vfio_platform_clk_init(struct vfio_platform_device *vdev)
+int clk_init(struct vfio_platform_device *vdev)
 {
 	struct device *dev = vdev->device;
 	struct clk_devres *clk_res = &vdev->clk_res;
@@ -72,6 +76,54 @@ int vfio_platform_clk_init(struct vfio_platform_device *vdev)
 		return -ENOMEM;
 
 	vdev->clk_nb.notifier_call = vfio_platform_clk_notifier_cb;
+
+	return 0;
+}
+
+static int pm_init(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	struct clk_devres *clk_res = &vdev->clk_res;
+	unsigned int i;
+	int num_domains;
+
+	num_domains = of_count_phandle_with_args(dev->of_node, "power-domains",
+						 "#power-domain-cells");
+	clk_res->num_pm = num_domains;
+	if (num_domains <= 0)
+		return 0;
+
+	clk_res->pm_devs = devm_kcalloc(dev, num_domains,
+				     sizeof(clk_res->pm_devs), GFP_KERNEL);
+	if (!clk_res->pm_devs)
+		return -ENOMEM;
+
+	/*
+	 * Just one is already probed by:
+	 * platform_drv_probe()->dev_pm_domain_attach()
+	 */
+	if (num_domains == 1) {
+		clk_res->pm_devs[0] = dev;
+		return 0;
+	}
+
+	for (i = 0; i < num_domains; i++) {
+		clk_res->pm_devs[i] = genpd_dev_pm_attach_by_id(dev, i);
+		if (IS_ERR_OR_NULL(clk_res->pm_devs[i])) {
+			dev_err(dev, "%s -> failed to attach to pm for i = %d\n",
+				__func__, i);
+			return -ENXIO;
+		}
+	}
+
+	return 0;
+}
+
+int vfio_platform_clk_init(struct vfio_platform_device *vdev)
+{
+
+	if (clk_init(vdev) || pm_init(vdev))
+		return -ENXIO;
 
 	return 0;
 }
@@ -132,6 +184,14 @@ void vfio_platform_clk_cleanup(struct vfio_platform_device *vdev)
 					&vdev->clk_nb);
 		clk_res->vdev[i] = NULL;
 	}
+
+	if (clk_res->num_pm == 1)
+		return;
+
+	for (i = 0; i < clk_res->num_pm; i++) {
+		pm_runtime_disable(clk_res->pm_devs[i]);
+		dev_pm_domain_detach(clk_res->pm_devs[i], false);
+	}
 }
 
 static int vfio_platform_clk_resp(struct vfio_vhost_req *req, int errno,
@@ -148,8 +208,8 @@ static int vfio_platform_clk_resp(struct vfio_vhost_req *req, int errno,
 	return errno;
 }
 
-int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
-				 struct vfio_vhost_req *req)
+static int clk_handle_req(struct vfio_platform_device *vdev,
+			  struct vfio_vhost_req *req)
 {
 	struct virtio_vfio_req *req_msg = (struct virtio_vfio_req *)req->vq_req;
 	struct virtio_vfio_req_hdr *req_hdr =
@@ -226,4 +286,51 @@ int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
 
 	return vfio_platform_clk_resp(req, ret,
 				      ret ? VIRTIO_VFIO_S_IOERR : 0);
+}
+
+static int pm_handle_req(struct vfio_platform_device *vdev,
+			     struct vfio_vhost_req *req)
+{
+	struct virtio_vfio_req *req_msg = (struct virtio_vfio_req *)req->vq_req;
+	struct virtio_vfio_req_hdr *req_hdr =
+					(struct virtio_vfio_req_hdr *)req_msg;
+	struct device **devs = vdev->clk_res.pm_devs;
+	uint32_t index = req->dev_idx;
+	int ret = 0;
+
+	if (index > vdev->clk_res.num_pm - 1) {
+		dev_err(vdev->device, "%s: Index out of PM range\n", __func__);
+		return vfio_platform_clk_resp(req, -EINVAL,
+					      VIRTIO_VFIO_S_INVAL);
+	}
+
+	switch (req_hdr->req_type) {
+	case VIRTIO_VFIO_REQ_DOMAIN_ENABLE:
+		ret = pm_runtime_get_sync(devs[index]);
+		break;
+	case VIRTIO_VFIO_REQ_DOMAIN_DISABLE:
+		ret = pm_runtime_put_sync(devs[index]);
+		break;
+	default:
+		ret = -ENOSYS;
+		break;
+	}
+
+	return vfio_platform_clk_resp(req, ret,
+				      ret ? VIRTIO_VFIO_S_IOERR : 0);
+}
+
+int vfio_platform_clk_handle_req(unsigned int dev_type,
+				 struct vfio_platform_device *vdev,
+				 struct vfio_vhost_req *req)
+{
+
+	switch (dev_type) {
+	case VIRTIO_ID_CLK:
+		return clk_handle_req(vdev, req);
+	case VIRTIO_ID_PM:
+		return pm_handle_req(vdev, req);
+	}
+
+	return -EINVAL;
 }

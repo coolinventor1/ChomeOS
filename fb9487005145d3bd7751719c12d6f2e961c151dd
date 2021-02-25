@@ -16,6 +16,23 @@
       "message": "not sure why this has fixes tags unless the series needed it.",
       "revId": "fb9487005145d3bd7751719c12d6f2e961c151dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda87865_d8e0d2ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-02-25T01:01:26Z",
+      "side": 1,
+      "message": "I am working on similar backport where I have already backported series: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2717094. I think we need entire series according to Bard.",
+      "revId": "fb9487005145d3bd7751719c12d6f2e961c151dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

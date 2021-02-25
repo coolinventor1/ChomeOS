@@ -46,6 +46,30 @@
       },
       "revId": "221196b4c2ffef02f05c58097e9ab85133aa86a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b52da1_912e0a90",
+        "filename": "sound/soc/qcom/lpass-cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-02-25T07:22:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "deee2b15_83c21de6",
+      "range": {
+        "startLine": 744,
+        "startChar": 6,
+        "endLine": 744,
+        "endChar": 9
+      },
+      "revId": "221196b4c2ffef02f05c58097e9ab85133aa86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

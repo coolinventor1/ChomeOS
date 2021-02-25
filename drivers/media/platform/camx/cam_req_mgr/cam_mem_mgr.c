@@ -893,6 +893,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	out->mem_handle = mem_handle;
 	out->len = inp->size;
 	out->region = region;
+	out->dmabuf = buf;
 
 	return rc;
 slot_fail:

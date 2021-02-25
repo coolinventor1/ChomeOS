@@ -45,10 +45,10 @@ struct cam_mem_mgr_request_desc {
  */
 struct cam_mem_mgr_memory_desc {
 	uintptr_t kva;
-	uint32_t iova;
+	dma_addr_t iova;
 	int32_t smmu_hdl;
 	uint32_t mem_handle;
-	uint64_t len;
+	size_t len;
 	enum cam_smmu_region_id region;
 };
 

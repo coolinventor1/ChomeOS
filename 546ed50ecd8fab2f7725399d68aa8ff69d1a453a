@@ -87,6 +87,24 @@
       "parentUuid": "4cee562d_b5495f73",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a9a91e_95a48dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-25T23:18:27Z",
+      "side": 1,
+      "message": "13800 is not the latest. All of the retimer CLs have landed after then, so please confirm your result on 13814 + this CL (since your observation is not lining up with what I\u0027m observing on my voxel EVT).\n\nAlso, please confirm that the feature works with the AP mode switching feature turned on (i.e using EC build voxel_apmodeentry from the firmware image bundles).\n\nWe have two major and related features landing simultaneously, so let us make sure 1 doesn\u0027t break the other.",
+      "parentUuid": "080a9574_4f0f9a37",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

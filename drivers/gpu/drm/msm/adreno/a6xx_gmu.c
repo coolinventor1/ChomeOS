@@ -1206,6 +1206,20 @@ static unsigned int a6xx_gmu_get_arc_level(struct device *dev,
 	return val;
 }
 
+static u8 gfx_lvl[] = { 0x00, 0x00, 0x10, 0x00, 0x40, 0x00, 0x80, 0x00, 0xc0, 0x00,
+			0x0, 0x001, 0x4, 0x001, 0x8, 0x001, 0xa0, 0x01, 0x00, 0x00,
+			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+			0x00, 0x00 };
+static u8 cx_lvl[] = { 0x00, 0x00, 0x10, 0x00, 0x40, 0x00, 0x80, 0x00, 0xc0, 0x00,
+		       0x00, 0x01, 0x80, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		       0x00, 0x00 };
+
+static u8 mx_lvl[] = { 0x00, 0x00, 0x10, 0x00, 0x00, 0x01, 0x80, 0x01, 0x00, 0x00,
+		       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		       0x00, 0x00 };
+
 static int a6xx_gmu_rpmh_arc_votes_init(struct device *dev, u32 *votes,
 		unsigned long *freqs, int freqs_count, const char *id)
 {
@@ -1213,24 +1227,35 @@ static int a6xx_gmu_rpmh_arc_votes_init(struct device *dev, u32 *votes,
 	const u16 *pri, *sec;
 	size_t pri_count, sec_count;
 
-	pri = cmd_db_read_aux_data(id, &pri_count);
-	if (IS_ERR(pri))
-		return PTR_ERR(pri);
+//	pri = cmd_db_read_aux_data(id, &pri_count);
+//	if (IS_ERR(pri))
+//		return PTR_ERR(pri);
+
+	if (!strcmp(id, "gfx.lvl"))
+		pri = (const u16 *)gfx_lvl;
+	else if (!strcmp(id, "cx.lvl"))
+		pri = (const u16 *)cx_lvl;
+
 	/*
 	 * The data comes back as an array of unsigned shorts so adjust the
 	 * count accordingly
 	 */
-	pri_count >>= 1;
-	if (!pri_count)
-		return -EINVAL;
+//	pri_count >>= 1;
+//	if (!pri_count)
+//		return -EINVAL;
+	pri_count = 16;
 
-	sec = cmd_db_read_aux_data("mx.lvl", &sec_count);
-	if (IS_ERR(sec))
-		return PTR_ERR(sec);
 
-	sec_count >>= 1;
-	if (!sec_count)
-		return -EINVAL;
+//	sec = cmd_db_read_aux_data("mx.lvl", &sec_count);
+//	if (IS_ERR(sec))
+//		return PTR_ERR(sec);
+	sec = (const u16 *)mx_lvl;
+
+//	sec_count >>= 1;
+//	if (!sec_count)
+//		return -EINVAL;
+
+	sec_count = 16;
 
 	/* Construct a vote for each frequency */
 	for (i = 0; i < freqs_count; i++) {

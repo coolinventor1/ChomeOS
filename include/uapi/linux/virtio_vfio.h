@@ -47,6 +47,8 @@ struct virtio_vfio_resp_status {
 #define VIRTIO_VFIO_REQ_CLK_RECALC_RATE		0x06
 #define VIRTIO_VFIO_REQ_CLK_GET_FLAGS		0x07
 #define VIRTIO_VFIO_REQ_CLK_ROUND_RATE		0x08
+#define VIRTIO_VFIO_REQ_DOMAIN_ENABLE		0x09
+#define VIRTIO_VFIO_REQ_DOMAIN_DISABLE		0x0a
 
 struct virtio_vfio_clk_prepare {
 	struct virtio_vfio_req_hdr	hdr;
@@ -92,6 +94,11 @@ struct virtio_vfio_clk_event {
 	unsigned long			msg;
 	unsigned long			old_rate;
 	unsigned long			new_rate;
+} __attribute__((packed));
+
+struct virtio_vfio_domain_msg {
+	struct virtio_vfio_req_hdr	hdr;
+	struct virtio_vfio_resp_status	resp;
 } __attribute__((packed));
 
 /* Regulators */

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30a39e6_aea0fcee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299948
+      },
+      "writtenOn": "2021-02-25T10:07:34Z",
+      "side": 1,
+      "message": "Hi Hikaru, can you take a look? I cherry-picked from aosp/1281323 and we need it to pass the mentioned CTS test.",
+      "revId": "deef1e6bb0e8bdf2d2db2e8a9d59d0a5348bac6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

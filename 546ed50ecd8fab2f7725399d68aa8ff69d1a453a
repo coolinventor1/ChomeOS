@@ -105,6 +105,24 @@
       "parentUuid": "080a9574_4f0f9a37",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5069c55d_a2cc6b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-25T23:34:31Z",
+      "side": 1,
+      "message": "I have picked TOT M90 OS and applied this patch , with R89 TOT CB 13672.77\n\nlocalhost ~ # ectool version\nRO version:    voxel_1.1.9999-d76b862\nRW version:    voxel_v2.0.7366-b8e1cf9d5\nFirmware copy: RW\nBuild info:    voxel_v2.0.7366-b8e1cf9d5 2021-02-23 21:44:39 @chromeos-ci-factory-us-central2-c-x32-1-l1jy\nTool version:  v2.0.7630-325741e09 2021-02-25 01:04:39 @chromeos-ci-legacy-us-central1-b-x32-23-mq7o\n\nlocalhost ~ # cat /sys/bus/thunderbolt/devices/\n0-0/     0-0:1.1/ 0-0:3.1/ domain0/",
+      "parentUuid": "4cee562d_b5495f73",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

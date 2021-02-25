@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948ba7ac_6c648a71",
+        "filename": "sound/soc/qcom/lpass-cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-25T02:26:31Z",
+      "side": 0,
+      "message": "You should still check the ret.",
+      "range": {
+        "startLine": 744,
+        "startChar": 6,
+        "endLine": 744,
+        "endChar": 9
+      },
+      "revId": "221196b4c2ffef02f05c58097e9ab85133aa86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

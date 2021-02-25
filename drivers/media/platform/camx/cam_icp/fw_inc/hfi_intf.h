@@ -15,20 +15,12 @@
 #define _HFI_INTF_H_
 
 #include <linux/types.h>
+#include "cam_mem_mgr_api.h"
 
 /**
  * struct hfi_mem
- * @len: length of memory
- * @kva: kernel virtual address
- * @iova: IO virtual address
- * @reserved: reserved field
  */
-struct hfi_mem {
-	uint64_t  len;
-	uintptr_t kva;
-	uint32_t  iova;
-	uint32_t  reserved;
-};
+#define hfi_mem cam_mem_mgr_memory_desc
 
 /**
  * struct hfi_mem_info
@@ -52,6 +44,7 @@ struct hfi_mem_info {
 	struct hfi_mem shmem;
 	struct hfi_mem qdss;
 	struct hfi_mem io_mem;
+	struct hfi_mem fw_buf;
 	void __iomem *icp_base;
 };
 

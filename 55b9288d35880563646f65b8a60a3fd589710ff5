@@ -16,6 +16,23 @@
       "message": "Hi Nicolas, \nI checkout CL:2699573, and patch 2716601/2717943.\nLocal test PCIe \u0026 Wi-Fi work well.",
       "revId": "55b9288d35880563646f65b8a60a3fd589710ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5368fad6_d4e56baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-02-25T03:19:07Z",
+      "side": 1,
+      "message": "Nicolas, \ngit revert PCIe v7 in TOT (CL:2717130、CL:2717131、CL:2717132、CL:2717133、CL:2717134、CL:2717135、CL:2717136、CL:2717137、CL:2717138). And upload patch CL:2716601, CL:2717943 for v8.\n\nCan pick CL:2699573 under TOT?",
+      "revId": "55b9288d35880563646f65b8a60a3fd589710ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

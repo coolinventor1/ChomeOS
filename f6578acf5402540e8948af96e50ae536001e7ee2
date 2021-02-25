@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6882da69_7fa1ca89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-25T01:07:32Z",
+      "side": 1,
+      "message": "So, I\u0027m not 100% sure, but I think I managed to get rid of this patch, then rebase the whole stack on top (dropped some more backports that conflicted, and could fix conflicts in your FROMLIST)",
+      "revId": "f6578acf5402540e8948af96e50ae536001e7ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

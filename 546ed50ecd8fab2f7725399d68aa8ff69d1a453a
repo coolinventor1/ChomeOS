@@ -69,6 +69,24 @@
       "parentUuid": "3e5b4738_2fe21773",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080a9574_4f0f9a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-25T23:10:30Z",
+      "side": 1,
+      "message": "I just installed the latest R90 13800 OS and I see both retimers appear within 21 seconds of boot, for NDA with Coreboot and EC version from Google_Voxel.13672.64.0.",
+      "parentUuid": "4cee562d_b5495f73",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

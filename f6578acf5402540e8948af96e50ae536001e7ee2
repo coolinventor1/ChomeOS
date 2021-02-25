@@ -34,6 +34,24 @@
       "parentUuid": "6882da69_7fa1ca89",
       "revId": "f6578acf5402540e8948af96e50ae536001e7ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e86e52_67be3358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-25T07:54:36Z",
+      "side": 1,
+      "message": "Changed my mind and dropped this.",
+      "parentUuid": "093d44b4_cbab5cfa",
+      "revId": "f6578acf5402540e8948af96e50ae536001e7ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

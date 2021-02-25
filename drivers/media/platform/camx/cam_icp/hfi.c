@@ -140,6 +140,15 @@ int hfi_write_cmd(void *cmd_ptr)
 		goto err;
 	}
 
+	/* sync from the device to main memory */
+	rc = dma_buf_begin_cpu_access(g_hfi->map.qtbl.dmabuf, DMA_FROM_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "qtbl begin access failed rc:%d", rc);
+
+	rc = dma_buf_begin_cpu_access(g_hfi->map.cmd_q.dmabuf, DMA_FROM_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "cmd_q begin access failed rc:%d", rc);
+
 	read_idx = q->qhdr_read_idx;
 	empty_space = (q->qhdr_write_idx >= read_idx) ?
 		(q->qhdr_q_size - (q->qhdr_write_idx - read_idx)) :
@@ -172,6 +181,15 @@ int hfi_write_cmd(void *cmd_ptr)
 	wmb();
 
 	q->qhdr_write_idx = new_write_idx;
+
+	/* from main memory to the device */
+	rc = dma_buf_end_cpu_access(g_hfi->map.qtbl.dmabuf, DMA_TO_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "qtbl end access failed rc:%d", rc);
+
+	rc = dma_buf_end_cpu_access(g_hfi->map.cmd_q.dmabuf, DMA_TO_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "cmd_q end access failed rc:%d", rc);
 
 	/*
 	 * Before raising interrupt make sure command data is ready for
@@ -220,6 +238,11 @@ int hfi_read_message(uint32_t *pmsg, uint8_t q_id,
 		goto err;
 	}
 
+	/* Sync from the device to main memory */
+	rc = dma_buf_begin_cpu_access(g_hfi->map.qtbl.dmabuf, DMA_FROM_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "qtbl begin access failed rc:%d", rc);
+
 	q_tbl_ptr = (struct hfi_qtbl *)g_hfi->map.qtbl.kva;
 	q = &q_tbl_ptr->q_hdr[q_id];
 
@@ -233,9 +256,19 @@ int hfi_read_message(uint32_t *pmsg, uint8_t q_id,
 	if (q_id == Q_MSG) {
 		read_q = (uint32_t *)g_hfi->map.msg_q.kva;
 		size_upper_bound = ICP_HFI_MAX_PKT_SIZE_MSGQ_IN_WORDS;
+		/* Sync from the device to main memory */
+		rc = dma_buf_begin_cpu_access(g_hfi->map.msg_q.dmabuf,
+					      DMA_FROM_DEVICE);
+		if (rc)
+			CAM_ERR(CAM_HFI, "msg_q begin access failed rc:%d", rc);
 	} else {
 		read_q = (uint32_t *)g_hfi->map.dbg_q.kva;
 		size_upper_bound = ICP_HFI_MAX_PKT_SIZE_IN_WORDS;
+		/* Sync from the device to main memory */
+		rc = dma_buf_begin_cpu_access(g_hfi->map.dbg_q.dmabuf,
+					      DMA_FROM_DEVICE);
+		if (rc)
+			CAM_ERR(CAM_HFI, "dbg_q begin access failed rc:%d", rc);
 	}
 
 	read_ptr = (uint32_t *)(read_q + q->qhdr_read_idx);
@@ -275,7 +308,26 @@ int hfi_read_message(uint32_t *pmsg, uint8_t q_id,
 	}
 
 	q->qhdr_read_idx = new_read_idx;
+
+	/* Sync from main memory to the device */
+	rc = dma_buf_end_cpu_access(g_hfi->map.qtbl.dmabuf, DMA_TO_DEVICE);
+	if (rc)
+		CAM_ERR(CAM_HFI, "qtbl end access failed rc:%d", rc);
+
+	if (q_id == Q_MSG) {
+		rc = dma_buf_end_cpu_access(g_hfi->map.msg_q.dmabuf,
+					    DMA_TO_DEVICE);
+		if (rc)
+			CAM_ERR(CAM_HFI, "msg_q end access failed rc:%d", rc);
+	} else {
+		rc = dma_buf_end_cpu_access(g_hfi->map.dbg_q.dmabuf,
+					    DMA_TO_DEVICE);
+		if (rc)
+			CAM_ERR(CAM_HFI, "dbg_q end access failed rc:%d", rc);
+	}
+
 	*words_read = size_in_words;
+
 	/* Memory Barrier to make sure message
 	 * queue parameters are updated after read
 	 */

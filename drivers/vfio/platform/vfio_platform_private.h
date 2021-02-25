@@ -46,6 +46,8 @@ struct clk_devres {
 	struct clk_bulk_data		*clk_bulk;
 	struct vhost_dev 		**vdev;
 	int				num_clks;
+	struct device			**pm_devs;
+	int				num_pm;
 };
 
 struct regulator_devres {
@@ -180,7 +182,8 @@ extern void vfio_platform_clk_cleanup(struct vfio_platform_device *vdev);
 extern int vfio_platform_clk_register_vhost(struct vfio_platform_device *vdev,
 					    struct vhost_dev *dev,
 					    int index, bool add);
-extern int vfio_platform_clk_handle_req(struct vfio_platform_device *vdev,
+extern int vfio_platform_clk_handle_req(unsigned int dev_type,
+					struct vfio_platform_device *vdev,
 					struct vfio_vhost_req *req);
 
 int vfio_platform_regulator_init(struct vfio_platform_device *vdev);

@@ -14,6 +14,7 @@
 #ifndef _CAM_MEM_MGR_API_H_
 #define _CAM_MEM_MGR_API_H_
 
+#include <linux/dma-buf.h>
 #include <media/cam_req_mgr.h>
 #include "cam_smmu_api.h"
 
@@ -51,6 +52,7 @@ struct cam_mem_mgr_memory_desc {
 	uint32_t mem_handle;
 	size_t len;
 	enum cam_smmu_region_id region;
+	struct dma_buf *dmabuf;
 };
 
 /**

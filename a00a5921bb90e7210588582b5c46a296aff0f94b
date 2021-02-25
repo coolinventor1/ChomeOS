@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa96d16_47f932d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-25T05:16:56Z",
+      "side": 1,
+      "message": "Further removal of our Chrome-specific hacks that diverged us from upstream. PTAL!",
+      "revId": "a00a5921bb90e7210588582b5c46a296aff0f94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

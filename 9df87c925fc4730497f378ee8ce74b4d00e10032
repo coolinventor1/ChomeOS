@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be87a19_db765740",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-25T01:58:02Z",
+      "side": 1,
+      "message": "Please add a CQ depends to the top of the chain or the replacement CL.",
+      "revId": "9df87c925fc4730497f378ee8ce74b4d00e10032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

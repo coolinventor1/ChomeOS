@@ -51,6 +51,24 @@
       "parentUuid": "dda87865_d8e0d2ec",
       "revId": "fb9487005145d3bd7751719c12d6f2e961c151dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5755f068_cde2bfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-02-25T18:20:59Z",
+      "side": 1,
+      "message": "For Chrome we can drop this patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2719128 as we don\u0027t have that particular codecs SKUs. However for better clean backport in future - we can merge it.\n\nFYI. this patch is independent of the series I am working on so we can merge it via bot.",
+      "parentUuid": "7ec4de2e_686bc9d1",
+      "revId": "fb9487005145d3bd7751719c12d6f2e961c151dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

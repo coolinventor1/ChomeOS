@@ -70,6 +70,30 @@
       },
       "revId": "221196b4c2ffef02f05c58097e9ab85133aa86a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64cbd2e4_f40e9df8",
+        "filename": "sound/soc/qcom/lpass-cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-25T22:52:43Z",
+      "side": 0,
+      "message": "This code change:\n* Shouldn\u0027t be in the same patch as a device tree patch.\n* Needs to be posted upstream and picked back.\n\nPlease do that and remove from this patch.\n\nAlso: I Cced you guys on my attempt to post trogdor device trees upstream.  After that lands, maybe one of you guys can take an attempt at resolving audio there?",
+      "parentUuid": "c7b52da1_912e0a90",
+      "range": {
+        "startLine": 744,
+        "startChar": 6,
+        "endLine": 744,
+        "endChar": 9
+      },
+      "revId": "221196b4c2ffef02f05c58097e9ab85133aa86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

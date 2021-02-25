@@ -70,6 +70,24 @@
       "parentUuid": "95a100c9_ad7e16ad",
       "revId": "9591199a854f73b2f3e9741e4250cb42b6ce9ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85db031_0f926466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-25T01:25:38Z",
+      "side": 1,
+      "message": "Yeah, mentioned in the other comment, but will re-iterate here:\nI agree that it\u0027s not worth it, now that you\u0027ve listed the additional dependencies.\n\nThanks for investigating the issue further.",
+      "parentUuid": "8dc6c120_70ef6c64",
+      "revId": "9591199a854f73b2f3e9741e4250cb42b6ce9ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -10,6 +10,7 @@
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/module.h>
+#include <linux/pm_domain.h>
 #include <linux/virtio.h>
 #include <linux/virtio_config.h>
 #include <linux/virtio_ids.h>
@@ -21,9 +22,11 @@ struct vfio_clk_dev {
 	struct virtio_device	*vdev;
 	struct virtio_trans	*virtio_trans;
 	struct clk_hw		hw;
+	struct generic_pm_domain pd;
 };
 
 #define to_virtio_clk(_hw) container_of(_hw, struct vfio_clk_dev, hw)
+#define domain_to_clk(_d) container_of(_d, struct vfio_clk_dev, pd)
 
 static int virtio_clk_prepare(struct clk_hw *hw)
 {
@@ -194,7 +197,7 @@ static void virtio_clk_evt_handler(struct virtqueue *vq)
 	virtqueue_kick(vq);
 }
 
-static int virtio_clk_probe(struct virtio_device *vdev)
+static int clk_probe(struct virtio_device *vdev)
 {
 	struct device *dev = &vdev->dev;
 	struct device_node *node = dev->parent->of_node;
@@ -267,6 +270,121 @@ err:
 	return ret;
 }
 
+static int virtio_domain_enable(struct generic_pm_domain *domain)
+{
+	struct vfio_clk_dev *clk = domain_to_clk(domain);
+	struct virtio_vfio_domain_msg msg = {
+			.hdr.dev_type = VIRTIO_ID_PM,
+			.hdr.req_type = VIRTIO_VFIO_REQ_DOMAIN_ENABLE,
+			.hdr.req_len = 0,
+			.hdr.resp_len = sizeof(struct virtio_vfio_resp_status),
+	};
+
+	return WARN_ON(virtio_transport_send_req_sync(clk->virtio_trans, &msg,
+						      sizeof(msg)));
+}
+
+static int virtio_domain_disable(struct generic_pm_domain *domain)
+{
+	struct vfio_clk_dev *clk = domain_to_clk(domain);
+	struct virtio_vfio_domain_msg msg = {
+			.hdr.dev_type = VIRTIO_ID_PM,
+			.hdr.req_type = VIRTIO_VFIO_REQ_DOMAIN_DISABLE,
+			.hdr.req_len = 0,
+			.hdr.resp_len = sizeof(struct virtio_vfio_resp_status),
+	};
+
+	return WARN_ON(virtio_transport_send_req_sync(clk->virtio_trans, &msg,
+						      sizeof(msg)));
+}
+
+void virtio_clk_add_domain(struct device_node *np,
+			   struct generic_pm_domain *pd)
+{
+	u32 ncells;
+
+	if (of_property_read_u32(np, "#power-domain-cells", &ncells)) {
+		pr_warn("%pOF lacks #power-domain-cells\n", np);
+		return;
+	}
+
+	pd->name = np->name;
+//	pd->flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_ALWAYS_ON |
+//		    GENPD_FLAG_ACTIVE_WAKEUP;
+	pd->power_on = virtio_domain_enable;
+	pd->power_off = virtio_domain_disable;
+	pm_genpd_init(pd, NULL, true);
+
+	of_genpd_add_provider_simple(np, pd);
+}
+
+static void virtio_pm_evt_handler(struct virtqueue *vq)
+{
+	struct vfio_clk_dev *clk_dev = vq->vdev->priv;
+	struct scatterlist top_sg, bottom_sg;
+	struct scatterlist *sg[2] = { &top_sg, &bottom_sg };
+	struct virtio_vfio_clk_event *evt;
+	unsigned int len;
+	uint32_t *status;
+	uint8_t *buf;
+	int ret;
+
+	if (!clk_dev)
+		return;
+
+	while ((buf = virtqueue_get_buf(vq, &len)) != NULL) {
+		status = (uint32_t *)buf;
+
+		dev_err(clk_dev->dev, "get unexpected event !!!\n");
+		*status = 0;
+
+		sg_init_one(&top_sg, buf, sizeof(*status));
+		sg_init_one(&bottom_sg, buf + sizeof(*status), sizeof(*evt));
+		ret = virtqueue_add_sgs(vq, sg, 1, 1, buf, GFP_ATOMIC);
+		if (ret)
+			dev_err(clk_dev->dev, "could not add event buffer\n");
+	}
+
+	virtqueue_kick(vq);
+}
+
+static int pm_probe(struct virtio_device *vdev)
+{
+	struct device *dev = &vdev->dev;
+	struct vfio_clk_dev *clk;
+	size_t evt_sz, evt_status_sz;
+
+	clk = devm_kzalloc(dev, sizeof(*clk), GFP_KERNEL);
+	if (!clk)
+		return -ENOMEM;
+
+	clk->vdev = vdev;
+	clk->dev = dev;
+	evt_sz = sizeof(struct virtio_vfio_clk_event);
+	evt_status_sz = sizeof(uint32_t);
+	clk->virtio_trans = virtio_transport_init(vdev,
+						  virtio_pm_evt_handler,
+						  evt_sz, evt_status_sz);
+	if (IS_ERR(clk->virtio_trans))
+		return PTR_ERR(clk->virtio_trans);
+
+	virtio_clk_add_domain(dev->parent->of_node, &clk->pd);
+	vdev->priv = clk;
+	return 0;
+}
+
+static int virtio_clk_probe(struct virtio_device *vdev)
+{
+
+	if (vdev->id.device == VIRTIO_ID_CLK)
+		return clk_probe(vdev);
+	else if (vdev->id.device == VIRTIO_ID_PM)
+		return pm_probe(vdev);
+
+	return -EINVAL;
+
+}
+
 static void virtio_clk_remove(struct virtio_device *vdev)
 {
 	virtio_transport_deinit(vdev);
@@ -279,6 +397,7 @@ static void virtio_clk_config_changed(struct virtio_device *vdev)
 
 static struct virtio_device_id id_table[] = {
 	{ VIRTIO_ID_CLK, VIRTIO_DEV_ANY_ID },
+	{ VIRTIO_ID_PM, VIRTIO_DEV_ANY_ID },
 	{ 0 },
 };
 

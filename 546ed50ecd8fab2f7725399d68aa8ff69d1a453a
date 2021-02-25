@@ -51,6 +51,24 @@
       "parentUuid": "6aa161cc_db84fc48",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cee562d_b5495f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-25T22:58:28Z",
+      "side": 1,
+      "message": "My current OS is R89\n13729.24.0\n\nCoreboot and EC version from Google_Voxel.13672.64.0:\n\nectool version:\n\nRO version:    voxel_v2.0.7350-686100881\nRW version:    voxel_v2.0.7350-686100881\nFirmware copy: RW\nBuild info:    voxel_v2.0.7350-686100881 2021-02-16 18:19:59 @chromeos-ci-factory-us-central2-c-x32-2-fdyd\nTool version:  v2.0.6937-6b59de881 2021-01-15 05:43:52 @chromeos-ci-legacy-us-central2-d-x32-91-h973\n\nWill have Kranthi get back here with the R90 OS info.",
+      "parentUuid": "3e5b4738_2fe21773",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

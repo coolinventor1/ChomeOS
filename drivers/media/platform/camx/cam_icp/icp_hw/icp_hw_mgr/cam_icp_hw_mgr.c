@@ -2305,9 +2305,9 @@ static int cam_icp_allocate_qdss_mem(void)
 	if (rc)
 		return rc;
 
-	icp_hw_mgr.hfi_mem.qdss_buf.len = len;
-	icp_hw_mgr.hfi_mem.qdss_buf.iova = iova;
-	icp_hw_mgr.hfi_mem.qdss_buf.smmu_hdl = icp_hw_mgr.iommu_hdl;
+	icp_hw_mgr.hfi_mem.qdss.len = len;
+	icp_hw_mgr.hfi_mem.qdss.iova = iova;
+	icp_hw_mgr.hfi_mem.qdss.smmu_hdl = icp_hw_mgr.iommu_hdl;
 
 	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu", iova, len);
 
@@ -2325,8 +2325,8 @@ static int cam_icp_get_io_mem_info(void)
 	if (rc)
 		return rc;
 
-	icp_hw_mgr.hfi_mem.io_mem.iova_len = len;
-	icp_hw_mgr.hfi_mem.io_mem.iova_start = iova;
+	icp_hw_mgr.hfi_mem.io_mem.len = len;
+	icp_hw_mgr.hfi_mem.io_mem.iova = iova;
 
 	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu", iova, len);
 
@@ -2335,15 +2335,22 @@ static int cam_icp_get_io_mem_info(void)
 
 static int cam_icp_allocate_hfi_mem(void)
 {
+	struct cam_smmu_region_info info;
 	int rc;
 
+	info.iova_start = icp_hw_mgr.hfi_mem.shmem.iova;
+	info.iova_len   = icp_hw_mgr.hfi_mem.shmem.len;
+
 	rc = cam_smmu_get_region_info(icp_hw_mgr.iommu_hdl,
-		CAM_SMMU_REGION_SHARED,
-		&icp_hw_mgr.hfi_mem.shmem);
+				      CAM_SMMU_REGION_SHARED, &info);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "Unable to get shared memory info");
 		return rc;
 	}
+
+	icp_hw_mgr.hfi_mem.shmem.iova   = info.iova_start;
+	icp_hw_mgr.hfi_mem.shmem.len    = info.iova_len;
+	icp_hw_mgr.hfi_mem.shmem.region = CAM_SMMU_REGION_SHARED;
 
 	rc = cam_icp_allocate_fw_mem();
 	if (rc) {
@@ -2571,7 +2578,7 @@ static int cam_icp_mgr_hfi_resume(struct cam_icp_hw_mgr *hw_mgr)
 {
 	struct cam_hw_intf *a5_dev_intf = NULL;
 	struct cam_hw_info *a5_dev = NULL;
-	struct hfi_mem_info hfi_mem;
+	struct hfi_mem_info *hfi_mem = &icp_hw_mgr.hfi_mem;
 
 	a5_dev_intf = hw_mgr->a5_dev_intf;
 	if (!a5_dev_intf) {
@@ -2580,55 +2587,31 @@ static int cam_icp_mgr_hfi_resume(struct cam_icp_hw_mgr *hw_mgr)
 	}
 	a5_dev = (struct cam_hw_info *)a5_dev_intf->hw_priv;
 
-	hfi_mem.qtbl.kva = icp_hw_mgr.hfi_mem.qtbl.kva;
-	hfi_mem.qtbl.iova = icp_hw_mgr.hfi_mem.qtbl.iova;
-	hfi_mem.qtbl.len = icp_hw_mgr.hfi_mem.qtbl.len;
-	 CAM_DBG(CAM_ICP, "qtbl kva = %llX IOVA = %X length = %lld\n",
-		hfi_mem.qtbl.kva, hfi_mem.qtbl.iova, hfi_mem.qtbl.len);
+	CAM_DBG(CAM_ICP, "qtbl kva = %llX IOVA = %X length = %lld\n",
+		hfi_mem->qtbl.kva, hfi_mem->qtbl.iova,
+		hfi_mem->qtbl.len);
 
-	hfi_mem.cmd_q.kva = icp_hw_mgr.hfi_mem.cmd_q.kva;
-	hfi_mem.cmd_q.iova = icp_hw_mgr.hfi_mem.cmd_q.iova;
-	hfi_mem.cmd_q.len = icp_hw_mgr.hfi_mem.cmd_q.len;
 	CAM_DBG(CAM_ICP, "cmd_q kva = %llX IOVA = %X length = %lld\n",
-		hfi_mem.cmd_q.kva, hfi_mem.cmd_q.iova, hfi_mem.cmd_q.len);
+		hfi_mem->cmd_q.kva, hfi_mem->cmd_q.iova,
+		hfi_mem->cmd_q.len);
 
-	hfi_mem.msg_q.kva = icp_hw_mgr.hfi_mem.msg_q.kva;
-	hfi_mem.msg_q.iova = icp_hw_mgr.hfi_mem.msg_q.iova;
-	hfi_mem.msg_q.len = icp_hw_mgr.hfi_mem.msg_q.len;
 	CAM_DBG(CAM_ICP, "msg_q kva = %llX IOVA = %X length = %lld\n",
-		hfi_mem.msg_q.kva, hfi_mem.msg_q.iova, hfi_mem.msg_q.len);
+		hfi_mem->msg_q.kva, hfi_mem->msg_q.iova,
+		hfi_mem->msg_q.len);
 
-	hfi_mem.dbg_q.kva = icp_hw_mgr.hfi_mem.dbg_q.kva;
-	hfi_mem.dbg_q.iova = icp_hw_mgr.hfi_mem.dbg_q.iova;
-	hfi_mem.dbg_q.len = icp_hw_mgr.hfi_mem.dbg_q.len;
 	CAM_DBG(CAM_ICP, "dbg_q kva = %llX IOVA = %X length = %lld\n",
-		hfi_mem.dbg_q.kva, hfi_mem.dbg_q.iova, hfi_mem.dbg_q.len);
+		hfi_mem->dbg_q.kva, hfi_mem->dbg_q.iova,
+		hfi_mem->dbg_q.len);
 
-	hfi_mem.sfr_buf.kva = icp_hw_mgr.hfi_mem.sfr_buf.kva;
-	hfi_mem.sfr_buf.iova = icp_hw_mgr.hfi_mem.sfr_buf.iova;
-	hfi_mem.sfr_buf.len = icp_hw_mgr.hfi_mem.sfr_buf.len;
 	CAM_DBG(CAM_ICP, "sfr kva = %llX IOVA = %X length = %lld\n",
-		hfi_mem.sfr_buf.kva, hfi_mem.sfr_buf.iova,
-		hfi_mem.sfr_buf.len);
-
-	hfi_mem.sec_heap.kva = icp_hw_mgr.hfi_mem.sec_heap.kva;
-	hfi_mem.sec_heap.iova = icp_hw_mgr.hfi_mem.sec_heap.iova;
-	hfi_mem.sec_heap.len = icp_hw_mgr.hfi_mem.sec_heap.len;
-
-	hfi_mem.shmem.iova = icp_hw_mgr.hfi_mem.shmem.iova_start;
-	hfi_mem.shmem.len = icp_hw_mgr.hfi_mem.shmem.iova_len;
-
-	hfi_mem.qdss.iova = icp_hw_mgr.hfi_mem.qdss_buf.iova;
-	hfi_mem.qdss.len = icp_hw_mgr.hfi_mem.qdss_buf.len;
-
-	hfi_mem.io_mem.iova = icp_hw_mgr.hfi_mem.io_mem.iova_start;
-	hfi_mem.io_mem.len = icp_hw_mgr.hfi_mem.io_mem.iova_len;
+		hfi_mem->sfr_buf.kva, hfi_mem->sfr_buf.iova,
+		hfi_mem->sfr_buf.len);
 
 	CAM_DBG(CAM_ICP, "IO region IOVA = %X length = %lld",
-			hfi_mem.io_mem.iova,
-			hfi_mem.io_mem.len);
+			hfi_mem->io_mem.iova,
+			hfi_mem->io_mem.len);
 
-	return cam_hfi_resume(&hfi_mem,
+	return cam_hfi_resume(hfi_mem,
 		a5_dev->soc_info.reg_map[A5_SIERRA_BASE].mem_base,
 		hw_mgr->a5_jtag_debug);
 }
@@ -3052,7 +3035,7 @@ static int cam_icp_mgr_hfi_init(struct cam_icp_hw_mgr *hw_mgr)
 {
 	struct cam_hw_intf *a5_dev_intf = NULL;
 	struct cam_hw_info *a5_dev = NULL;
-	struct hfi_mem_info hfi_mem;
+	struct hfi_mem_info *hfi_mem = &icp_hw_mgr.hfi_mem;
 
 	a5_dev_intf = hw_mgr->a5_dev_intf;
 	if (!a5_dev_intf) {
@@ -3061,40 +3044,7 @@ static int cam_icp_mgr_hfi_init(struct cam_icp_hw_mgr *hw_mgr)
 	}
 	a5_dev = (struct cam_hw_info *)a5_dev_intf->hw_priv;
 
-	hfi_mem.qtbl.kva = icp_hw_mgr.hfi_mem.qtbl.kva;
-	hfi_mem.qtbl.iova = icp_hw_mgr.hfi_mem.qtbl.iova;
-	hfi_mem.qtbl.len = icp_hw_mgr.hfi_mem.qtbl.len;
-
-	hfi_mem.cmd_q.kva = icp_hw_mgr.hfi_mem.cmd_q.kva;
-	hfi_mem.cmd_q.iova = icp_hw_mgr.hfi_mem.cmd_q.iova;
-	hfi_mem.cmd_q.len = icp_hw_mgr.hfi_mem.cmd_q.len;
-
-	hfi_mem.msg_q.kva = icp_hw_mgr.hfi_mem.msg_q.kva;
-	hfi_mem.msg_q.iova = icp_hw_mgr.hfi_mem.msg_q.iova;
-	hfi_mem.msg_q.len = icp_hw_mgr.hfi_mem.msg_q.len;
-
-	hfi_mem.dbg_q.kva = icp_hw_mgr.hfi_mem.dbg_q.kva;
-	hfi_mem.dbg_q.iova = icp_hw_mgr.hfi_mem.dbg_q.iova;
-	hfi_mem.dbg_q.len = icp_hw_mgr.hfi_mem.dbg_q.len;
-
-	hfi_mem.sfr_buf.kva = icp_hw_mgr.hfi_mem.sfr_buf.kva;
-	hfi_mem.sfr_buf.iova = icp_hw_mgr.hfi_mem.sfr_buf.iova;
-	hfi_mem.sfr_buf.len = icp_hw_mgr.hfi_mem.sfr_buf.len;
-
-	hfi_mem.sec_heap.kva = icp_hw_mgr.hfi_mem.sec_heap.kva;
-	hfi_mem.sec_heap.iova = icp_hw_mgr.hfi_mem.sec_heap.iova;
-	hfi_mem.sec_heap.len = icp_hw_mgr.hfi_mem.sec_heap.len;
-
-	hfi_mem.shmem.iova = icp_hw_mgr.hfi_mem.shmem.iova_start;
-	hfi_mem.shmem.len = icp_hw_mgr.hfi_mem.shmem.iova_len;
-
-	hfi_mem.qdss.iova = icp_hw_mgr.hfi_mem.qdss_buf.iova;
-	hfi_mem.qdss.len = icp_hw_mgr.hfi_mem.qdss_buf.len;
-
-	hfi_mem.io_mem.iova = icp_hw_mgr.hfi_mem.io_mem.iova_start;
-	hfi_mem.io_mem.len = icp_hw_mgr.hfi_mem.io_mem.iova_len;
-
-	return cam_hfi_init(0, &hfi_mem,
+	return cam_hfi_init(0, hfi_mem,
 		a5_dev->soc_info.reg_map[A5_SIERRA_BASE].mem_base,
 		hw_mgr->a5_jtag_debug);
 }

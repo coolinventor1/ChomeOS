@@ -27,6 +27,7 @@
 #include "cam_smmu_api.h"
 #include "cam_soc_util.h"
 #include "cam_req_mgr_timer.h"
+#include "hfi_intf.h"
 
 #define CAM_ICP_ROLE_PARENT     1
 #define CAM_ICP_ROLE_CHILD      2
@@ -79,29 +80,8 @@
 
 /**
  * struct icp_hfi_mem_info
- * @qtbl: Memory info of queue table
- * @cmd_q: Memory info of command queue
- * @msg_q: Memory info of message queue
- * @dbg_q: Memory info of debug queue
- * @sec_heap: Memory info of secondary heap
- * @fw_buf: Memory info of firmware
- * @qdss_buf: Memory info of qdss
- * @sfr_buf: Memory info for sfr buffer
- * @shmem: Memory info for shared region
- * @io_mem: Memory info for io region
  */
-struct icp_hfi_mem_info {
-	struct cam_mem_mgr_memory_desc qtbl;
-	struct cam_mem_mgr_memory_desc cmd_q;
-	struct cam_mem_mgr_memory_desc msg_q;
-	struct cam_mem_mgr_memory_desc dbg_q;
-	struct cam_mem_mgr_memory_desc sec_heap;
-	struct cam_mem_mgr_memory_desc fw_buf;
-	struct cam_mem_mgr_memory_desc qdss_buf;
-	struct cam_mem_mgr_memory_desc sfr_buf;
-	struct cam_smmu_region_info shmem;
-	struct cam_smmu_region_info io_mem;
-};
+#define icp_hfi_mem_info hfi_mem_info
 
 /**
  * struct hfi_cmd_work_data

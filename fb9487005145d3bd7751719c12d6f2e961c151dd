@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ead22e3_c7dbe829",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-02-25T00:55:34Z",
+      "side": 1,
+      "message": "not sure why this has fixes tags unless the series needed it.",
+      "revId": "fb9487005145d3bd7751719c12d6f2e961c151dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

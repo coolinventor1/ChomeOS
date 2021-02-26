@@ -99,7 +99,6 @@ int power_wrapper_send(struct power_cmd_AP *pcmd,
 			uint32_t *data0, uint32_t *data1);
 void debug_power_wrapper(uint8_t start);
 void sync_stat_from_uP(void);
-int get_uP_boot_state(void);
 void change_log_level_remote(int level);
 
 void update_fixed_opp_by_reg(struct apusys_power_device *apusys_power,

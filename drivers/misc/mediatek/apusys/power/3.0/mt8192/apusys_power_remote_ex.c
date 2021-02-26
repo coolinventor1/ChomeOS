@@ -35,7 +35,6 @@ static struct mutex power_ipi_mtx;
 static struct power_ipi_cmd_uP ipi_cmd_recv; // receive remote cmd
 static struct power_ipi_cmd_reply ipi_cmd_compl_reply; // remote reply msg
 static int wrapper_initialized;
-static int uP_boot_state = -1;
 
 static void d_work_power_res_ctl_func(struct work_struct *work)
 {
@@ -112,12 +111,8 @@ static void d_work_power_res_ctl_func(struct work_struct *work)
 				__func__, data1, cmd_sn);
 		break;
 	case SYNC_STAT_UP_POWER:
-		/*
-		 * received_data.data0 : uP system state is 1:ON , 0:OFF
-		 */
-		uP_boot_state = (int)data0;
-		LOG_WRN("%s op uP_boot_state:%d (cmd_sn:0x%08x)\n",
-			__func__, uP_boot_state, cmd_sn);
+		LOG_WRN("%s do not use this deprecated cmd anymore !\n",
+								__func__);
 		break;
 	case SYNC_STAT_DEV_POWER:
 // using power task to polling rpc status instead of sync up by IPI.
@@ -171,14 +166,6 @@ static void d_work_power_res_ctl_func(struct work_struct *work)
 	ret |= apu_ctrl_send_msg(PWR_RECV_CMD_COMPL_ID, &reply_data,
 				 sizeof(reply_data), 0);
 
-#if 0
-	// FIXME: call power off by middleware
-	// special case, you have to send reply cmd back to uP then power off
-	if (uP_boot_state == 0) {
-		LOG_WRN("%s trigger power off\n", __func__);
-		aputop_power_off();
-	}
-#endif
 }
 
 static int power_ipi_recv_handler(unsigned int id, void *prdata, void *data,
@@ -310,9 +297,9 @@ int power_wrapper_send(struct power_cmd_AP *pcmd,
 	int ret = 0;
 	int retry = 0;
 
-	if (!wrapper_initialized || uP_boot_state != 1) {
-		LOG_ERR("%s power_wrapper_init:%d, uP_boot_state:%d\n",
-				__func__, wrapper_initialized, uP_boot_state);
+	if (!wrapper_initialized) {
+		LOG_ERR("%s power_wrapper_init:%d\n",
+				__func__, wrapper_initialized);
 		return -1;
 	}
 
@@ -477,11 +464,6 @@ void sync_stat_from_uP(void)
 					__func__, pwr_cmd, data0, data1);
 	dump_apusys_dvfs_opps_st();
 #endif
-}
-
-int get_uP_boot_state(void)
-{
-	return uP_boot_state;
 }
 
 void debug_power_wrapper(uint8_t start)

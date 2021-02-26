@@ -45,7 +45,6 @@ struct apu_power_info {
 	unsigned int power_lock;
 	unsigned int type;
 	unsigned int force_print;
-	int uP_boot_stat;
 	unsigned long long id;
 };
 

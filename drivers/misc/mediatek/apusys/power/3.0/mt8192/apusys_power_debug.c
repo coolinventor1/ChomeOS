@@ -168,9 +168,6 @@ void get_current_power_info(struct apusys_power_device *apusys_power,
 	mdla_0 = (apu_get_power_on_status(MDLA0)) ? info->dsp5_freq : 0;
 	rem_nsec = do_div(info->id, 1000000000);
 
-	// to know uP power state
-	info->uP_boot_stat = get_uP_boot_state();
-
 	if (info->type == 1) {
 		// including APUsys pwr related reg
 		apusys_power_reg_dump(apusys_power, info);
@@ -270,8 +267,8 @@ int apu_power_dump_curr_status(struct seq_file *s, int oneline_str)
 	seq_puts(s, "\n");
 
 	seq_printf(s,
-	"rpc_intf_rdy:0x%x, spm_wakeup:0x%x, uP_boot_stat:%d\nvcore_cg_con:0x%x, conn_cg_con:0x%x\nvpu0_cg_con:0x%x, vpu1_cg_con:0x%x, mdla0_cg_con:0x%x\n",
-		info.rpc_intf_rdy, info.spm_wakeup, info.uP_boot_stat,
+	"rpc_intf_rdy:0x%x, spm_wakeup:0x%x, \nvcore_cg_con:0x%x, conn_cg_con:0x%x\nvpu0_cg_con:0x%x, vpu1_cg_con:0x%x, mdla0_cg_con:0x%x\n",
+		info.rpc_intf_rdy, info.spm_wakeup,
 		info.vcore_cg_stat, info.conn_cg_stat,
 		info.vpu0_cg_stat, info.vpu1_cg_stat,
 		info.mdla0_cg_stat);

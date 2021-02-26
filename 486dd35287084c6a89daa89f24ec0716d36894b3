@@ -16,6 +16,23 @@
       "message": "Oops, didn\u0027t mean to rebase the whole stack. Anyway, just moved patches around so that we can push them, no difference. (if rebase, please do so on CL:2699573)",
       "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b0b014_05407185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 336
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-26T10:26:17Z",
+      "side": 1,
+      "message": "Hi Yidi/Nicolas:\nAfter CL:2717990 is merged, please drop CL:2448719 and CL:2564844. thanks!\nThere might be some conflicts (mostly header files) in anx driver when doing rebase. ",
+      "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

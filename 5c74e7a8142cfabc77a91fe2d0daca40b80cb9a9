@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb98acd_e54fbe5c",
+        "filename": "drivers/media/platform/camx/cam_icp/fw_inc/hfi_intf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1446308
+      },
+      "writtenOn": "2021-02-26T06:24:43Z",
+      "side": 1,
+      "message": "add shmem",
+      "revId": "5c74e7a8142cfabc77a91fe2d0daca40b80cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60a7fcc_4585e1f4",
+        "filename": "drivers/media/platform/camx/cam_icp/fw_inc/hfi_intf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1446308
+      },
+      "writtenOn": "2021-02-26T06:24:43Z",
+      "side": 1,
+      "message": "add fw_buf",
+      "revId": "5c74e7a8142cfabc77a91fe2d0daca40b80cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cc57ff_4c48cb7a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1446308
+      },
+      "writtenOn": "2021-02-26T06:24:43Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "5c74e7a8142cfabc77a91fe2d0daca40b80cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

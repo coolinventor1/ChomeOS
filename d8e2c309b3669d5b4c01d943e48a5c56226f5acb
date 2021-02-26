@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d64a7c3_dc32386f",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-himax8279d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-26T04:46:22Z",
+      "side": 1,
+      "message": "remove 1 tab",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 1
+      },
+      "revId": "d8e2c309b3669d5b4c01d943e48a5c56226f5acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

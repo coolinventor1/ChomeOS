@@ -159,6 +159,24 @@
       "parentUuid": "dee462fc_5115dc30",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9572d57_4da7b428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-26T01:52:38Z",
+      "side": 1,
+      "message": "My EC build is broken. Have also asked Li to check out retimer enumeration in NDA for both regular and AP mode EC builds.\nFor some reason, this is not an issue with M89 EC build.",
+      "parentUuid": "955c22bc_34267d14",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

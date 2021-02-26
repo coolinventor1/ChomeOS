@@ -195,6 +195,24 @@
       "parentUuid": "f9572d57_4da7b428",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5895c7_287522ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-26T03:01:36Z",
+      "side": 1,
+      "message": "Like we listed earlier, the validation was done with M90 OS and M89 coreboot/EC. When using M90 coreboot/EC, we ran into b:180573726.\nWith my now fixed EC build setup, I can verify that retimers in NDA enumerate fine with a local EC build on EC main branch + CL https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2709560.\nI just don\u0027t know how to build AP mode EC build. Once I figure out, Kranthi or I can try out the same.",
+      "parentUuid": "795c7718_0fbfcb10",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

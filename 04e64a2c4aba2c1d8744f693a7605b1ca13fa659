@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58650250_6de66619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-26T09:45:10Z",
+      "side": 1,
+      "message": "Pick:\nCL:2721680 (WIP: apusys: power: remove status info from uP)\nCL:2714404 (WIP: arm64: dts: mt8192: update clk in top power domain)\nCL:2714405 (WIP: apusys: power: update top on/off clock setup)",
+      "revId": "04e64a2c4aba2c1d8744f693a7605b1ca13fa659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

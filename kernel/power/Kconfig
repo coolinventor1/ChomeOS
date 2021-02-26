@@ -134,7 +134,6 @@ config PM_AUTOSLEEP
 
 config PM_WAKELOCKS
 	bool "User space wakeup sources interface"
-	depends on PM_SLEEP
 	default n
 	---help---
 	Allow user space to create, activate and deactivate wakeup source

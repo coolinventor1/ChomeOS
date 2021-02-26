@@ -141,6 +141,24 @@
       "parentUuid": "5069c55d_a2cc6b5a",
       "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955c22bc_34267d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-26T01:45:02Z",
+      "side": 1,
+      "message": "Hi Prashant,\nI am able to reproduce the issue 13814 regular EC build itself. Quick debug indicates the suspending the PD results in a timeout error. So, I believe we are running into b:180573726 on M90 EC only.\n\nLi has a fix for this issue with https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2709560 this change, which is under review. We need to check this out with this fix.\n\nIf you or Kranthi can try out the above EC fix with regular as well as AP mode builds, that would be nice.\n\nLet me update the above bug, with this info.",
+      "parentUuid": "dee462fc_5115dc30",
+      "revId": "546ed50ecd8fab2f7725399d68aa8ff69d1a453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

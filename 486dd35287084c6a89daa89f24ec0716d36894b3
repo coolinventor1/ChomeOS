@@ -33,6 +33,23 @@
       "message": "Hi Yidi/Nicolas:\nAfter CL:2717990 is merged, please drop CL:2448719 and CL:2564844. thanks!\nThere might be some conflicts (mostly header files) in anx driver when doing rebase. ",
       "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3728cfce_46a8a5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 336
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-27T02:20:12Z",
+      "side": 1,
+      "message": "Landing 2 patches ending at CL:2230078, we can rebase after this.\n\nAlso, this means that asurada should be able to boot on chromeos-5.4 now.",
+      "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

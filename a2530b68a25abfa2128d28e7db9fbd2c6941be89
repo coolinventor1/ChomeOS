@@ -16,6 +16,24 @@
       "message": "Seanbot is not able to use this?\n\nPlease use fromupstream.py script with a patchwork link, so that seanbot can do the comparison work for us.",
       "revId": "a2530b68a25abfa2128d28e7db9fbd2c6941be89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdb2028_55ba5964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-27T12:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924f208d_4fbb25ee",
+      "revId": "a2530b68a25abfa2128d28e7db9fbd2c6941be89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

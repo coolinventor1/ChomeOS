@@ -482,6 +482,8 @@ static int tb_retimer_nvm_read(void *priv, unsigned int offset, void *val,
 {
 	struct tb_nvm *nvm = priv;
 	struct tb_retimer *rt = tb_to_retimer(nvm->dev);
+	u8 port_index = 0;
+	u32 mux_mode = 0;
 	int ret;
 
 	pm_runtime_get_sync(&rt->dev);
@@ -491,7 +493,11 @@ static int tb_retimer_nvm_read(void *priv, unsigned int offset, void *val,
 		goto out;
 	}
 
+	/* Prepare the retimer for IO */
+	tb_retimer_scan(rt->port, false, &mux_mode, &port_index);
 	ret = usb4_port_retimer_nvm_read(rt->port, rt->index, offset, val, bytes);
+	tb_retimer_stop_io(rt->port->sw, mux_mode, port_index, rt->port);
+
 	mutex_unlock(&rt->tb->lock);
 
 out:

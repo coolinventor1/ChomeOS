@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124bf92e_5c96776b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-28T04:29:48Z",
+      "side": 1,
+      "message": "super nit: https://crrev.com/c/2667300 otherwise the link is broken",
+      "revId": "8b653a186e948df78b2afa25246c09904ffb80d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

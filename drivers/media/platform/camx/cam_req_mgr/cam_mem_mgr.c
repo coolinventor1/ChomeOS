@@ -11,7 +11,7 @@
  * GNU General Public License for more details.
  */
 
-#include <uapi/linux/dma-buf.h>
+#include <linux/dma-buf.h>
 #include <linux/module.h>
 #include <linux/types.h>
 #include <linux/mutex.h>

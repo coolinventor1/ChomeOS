@@ -437,6 +437,9 @@ static int __maybe_unused tb_retimer_stop_io(struct tb_switch *sw, u32 mux_mode,
 	    mux_mode != USB_PD_MUX_POLARITY_INVERTED)
 		return 0;
 
+	if (!port->rt_io_started)
+		return 0;
+
 	for (i = 1; i <= TB_MAX_RETIMER_INDEX; i++)
 		usb4_port_set_inbound_sbtx(port, i, false);
 
@@ -451,7 +454,12 @@ static int __maybe_unused tb_retimer_stop_io(struct tb_switch *sw, u32 mux_mode,
 	if (ret)
 		return ret;
 
-	return tb_retimer_acpi_dsm_force_power(sw, false);
+	ret = tb_retimer_acpi_dsm_force_power(sw, false);
+	if (ret)
+		return ret;
+
+	port->rt_io_started = false;
+	return ret;
 }
 
 #else
@@ -935,7 +943,6 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 	u32 status[TB_MAX_RETIMER_INDEX] = {}, result = 0;
 	u32 mode = USB_RETIMER_FW_UPDATE_INVALID_MUX;
 	int ret, i, j = 0, last_idx = 0;
-	bool io_started = false;
 
 	if (!port->cap_usb4)
 		return 0;
@@ -962,7 +969,9 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 		if (typec_port_index)
 			*typec_port_index = j;
 
-		io_started = !tb_retimer_start_io(port->sw, &mode, j);
+		if (!port->rt_io_started)
+			port->rt_io_started = !tb_retimer_start_io(port->sw,
+								   &mode, j);
 		if (mux_mode)
 			*mux_mode = mode;
 
@@ -1032,7 +1041,7 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 	}
 
 out_retimer_stop_io:
-	if (io_started)
+	if (port->rt_io_started)
 		tb_retimer_stop_io(port->sw, mode, j, port);
 out:
 	return ret;

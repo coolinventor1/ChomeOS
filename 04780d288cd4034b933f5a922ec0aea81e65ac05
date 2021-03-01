@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7ba6d2_8c92e2d3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-01T22:20:47Z",
+      "side": 1,
+      "message": "as func name doesn\u0027t mention \"stateful\", adding comment about \"stateful\" might be helpful.",
+      "revId": "04780d288cd4034b933f5a922ec0aea81e65ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

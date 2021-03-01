@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5215b67_3cd005cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2021-03-01T06:35:27Z",
+      "side": 1,
+      "message": "Thanks for quickly reviewing.\nSadly, CR+2 is gone. Can you mark again and submit?\nThanks!",
+      "revId": "e41cbfba17da42a3f7437b9c5aa3bac5cc43b99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

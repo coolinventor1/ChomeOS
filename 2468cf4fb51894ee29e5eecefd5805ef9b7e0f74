@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1d6aa8_53f2a614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-03-01T22:03:28Z",
+      "side": 1,
+      "message": "cherry-picked to R89 for generating tryjob image. Marked V-1 before verification done on JSL",
+      "revId": "2468cf4fb51894ee29e5eecefd5805ef9b7e0f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

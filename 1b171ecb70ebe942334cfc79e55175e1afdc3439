@@ -33,6 +33,24 @@
       "message": "i am pretty sure we landed the i2c equivalent of this",
       "revId": "1b171ecb70ebe942334cfc79e55175e1afdc3439",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fcb984_6ca12564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2021-03-01T20:47:20Z",
+      "side": 1,
+      "message": "This one is not in my series. We can land it through bot.",
+      "parentUuid": "3d7d9fdf_fb726ce8",
+      "revId": "1b171ecb70ebe942334cfc79e55175e1afdc3439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

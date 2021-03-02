@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6246794b_83c9ec7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-02T22:01:08Z",
+      "side": 1,
+      "message": "Double remove -\u003e Removing twice ?",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5925f0_46c1bd2c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-02T22:01:08Z",
+      "side": 1,
+      "message": "could we use meaning variable names other than b \u0026 n?",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccdc0cc_9e1121d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-02T22:01:08Z",
+      "side": 1,
+      "message": "why do we have brackets here?",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f73df4_8ac9c9ba",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-02T22:01:08Z",
+      "side": 1,
+      "message": "purpose of `break` here?",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

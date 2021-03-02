@@ -34,6 +34,24 @@
       "parentUuid": "22fc3820_e6d75dc8",
       "revId": "dca3d29778a1d283fe3962ad7f996cbaa5d3dfe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411b3c2a_497cce2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-03-02T21:11:45Z",
+      "side": 1,
+      "message": "That said, there should be a (cherry picked from \u003chash\u003e \u003cremote\u003e \u003cbranch\u003e) line which fromupstream.py adds, I don\u0027t see that here.",
+      "parentUuid": "c8f97aca_1816895d",
+      "revId": "dca3d29778a1d283fe3962ad7f996cbaa5d3dfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

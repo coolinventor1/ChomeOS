@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2cc9d92_23eecc75",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-02T21:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ea32f8_6267bfc8",
+      "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3aa8aa98_eba1e1a4",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
         "patchSetId": 4
@@ -71,6 +89,30 @@
       "writtenOn": "2021-03-02T21:20:20Z",
       "side": 1,
       "message": "I think this is supposed to be EN_FP_RAILS, just that Jim forgot to update the motherboard schematic net name.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38412d07_145b8d14",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-02T21:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab179bfb_e0238f65",
       "range": {
         "startLine": 147,
         "startChar": 6,

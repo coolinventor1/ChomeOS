@@ -116,6 +116,21 @@ int vfio_platform_geni_i2c_reset(struct vfio_platform_device *vdev)
 }
 module_vfio_reset_handler("qcom,geni-i2c", vfio_platform_geni_i2c_reset);
 
+/* bluetooth + UART */
+int vfio_platform_geni_bluetooth_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("qcom,wcn3991-bt", vfio_platform_geni_bluetooth_reset);
+
+/* GENIQUP UART */
+
+int vfio_platform_geni_uart_reset(struct vfio_platform_device *vdev)
+{
+	return devm_of_platform_populate(vdev->device);
+}
+module_vfio_reset_handler("qcom,geni-uart", vfio_platform_geni_uart_reset);
+
 /* GENIQUP BUS */
 
 int vfio_platform_qcom_geniqup_reset(struct vfio_platform_device *vdev)

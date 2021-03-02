@@ -601,6 +601,7 @@ static int tb_retimer_nvm_validate_and_write(struct tb_retimer *rt)
 	unsigned int image_size, hdr_size;
 	const u8 *buf = rt->nvm->buf;
 	u16 ds_size, device;
+	int ret;
 
 	image_size = rt->nvm->buf_data_size;
 	if (image_size < NVM_MIN_SIZE || image_size > NVM_MAX_SIZE)
@@ -638,8 +639,12 @@ static int tb_retimer_nvm_validate_and_write(struct tb_retimer *rt)
 	buf += hdr_size;
 	image_size -= hdr_size;
 
-	return usb4_port_retimer_nvm_write(rt->port, rt->index, 0, buf,
-					   image_size);
+	ret = usb4_port_retimer_nvm_write(rt->port, rt->index, 0, buf,
+					  image_size);
+	if (!ret)
+		rt->nvm->flushed = true;
+
+	return ret;
 }
 
 static ssize_t device_show(struct device *dev, struct device_attribute *attr,
@@ -675,9 +680,8 @@ static ssize_t nvm_authenticate_store(struct device *dev,
 {
 	struct tb_retimer *rt = tb_to_retimer(dev);
 	u8 port_index = 0;
-	bool val;
 	u32 mux_mode = 0;
-	int ret;
+	int ret, val;
 
 	pm_runtime_get_sync(&rt->dev);
 
@@ -691,31 +695,40 @@ static ssize_t nvm_authenticate_store(struct device *dev,
 		goto exit_unlock;
 	}
 
-	ret = kstrtobool(buf, &val);
+	ret = kstrtoint(buf, 10, &val);
 	if (ret)
 		goto exit_unlock;
 
 	/* Always clear status */
 	rt->auth_status = 0;
 
-	if (val) {
-		if (!rt->nvm->buf) {
-			ret = -EINVAL;
-			goto exit_unlock;
-		}
-
-		tb_retimer_scan(rt->port, false, &mux_mode, &port_index);
-		ret = tb_retimer_nvm_validate_and_write(rt);
-		if (ret)
-			goto exit_stop_io;
-
-		ret = usb4_port_retimer_nvm_authenticate(rt->port, rt->index);
-		if (ret)
-			goto exit_stop_io;
-
-		tb_retimer_nvm_read_version(rt);
+	if (val <= 0 || val > WRITE_ONLY || !rt->nvm->buf) {
+		ret = -EINVAL;
+		goto exit_unlock;
 	}
 
+	if ((val == WRITE_ONLY && rt->nvm->flushed) ||
+	    (val == WRITE_AND_AUTHENTICATE && rt->nvm->authenticating))
+		goto exit_unlock;
+
+	tb_retimer_scan(rt->port, false, &mux_mode, &port_index);
+
+	if (!rt->nvm->flushed)
+		ret = tb_retimer_nvm_validate_and_write(rt);
+
+	if (ret || val == WRITE_ONLY)
+		goto exit_stop_io;
+
+	rt->nvm->authenticating = true;
+	ret = usb4_port_retimer_nvm_authenticate(rt->port, rt->index);
+	if (ret)
+		goto exit_stop_io;
+
+	tb_retimer_nvm_read_version(rt);
+
+	/* Reset these flags after an authentication */
+	rt->nvm->flushed = false;
+	rt->nvm->authenticating = false;
 exit_stop_io:
 	tb_retimer_stop_io(rt->port->sw, mux_mode, port_index, rt->port);
 exit_unlock:

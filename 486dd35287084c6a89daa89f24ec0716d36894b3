@@ -137,6 +137,24 @@
       "parentUuid": "2dd2dbf6_90262abb",
       "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5084396_901457dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 336
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-03-02T06:27:55Z",
+      "side": 1,
+      "message": "yeah, after you rebase, hsinyi@ can do some modification on that CL. Maybe you can pick it in after hsinyi is done, which may be easier for you.",
+      "parentUuid": "83e020b3_5f0f682b",
+      "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -75,6 +75,10 @@ extern int of_platform_populate(struct device_node *root,
 				const struct of_device_id *matches,
 				const struct of_dev_auxdata *lookup,
 				struct device *parent);
+extern int of_platform_populate_fake_dev(struct device_node *root,
+					 const struct of_device_id *matches,
+					 const struct of_dev_auxdata *lookup,
+					 struct device *parent);
 extern int of_platform_default_populate(struct device_node *root,
 					const struct of_dev_auxdata *lookup,
 					struct device *parent);
@@ -91,6 +95,15 @@ static inline int of_platform_populate(struct device_node *root,
 {
 	return -ENODEV;
 }
+
+static inline int of_platform_populate_fake_dev(struct device_node *root,
+						const struct of_device_id *matches,
+						const struct of_dev_auxdata *lookup,
+						struct device *parent)
+{
+	return -ENODEV;
+}
+
 static inline int of_platform_default_populate(struct device_node *root,
 					       const struct of_dev_auxdata *lookup,
 					       struct device *parent)

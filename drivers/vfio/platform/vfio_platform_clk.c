@@ -60,10 +60,47 @@ int clk_init(struct vfio_platform_device *vdev)
 	struct clk_devres *clk_res = &vdev->clk_res;
 	int ret;
 
-	ret = devm_clk_bulk_get_all(dev, &clk_res->clk_bulk);
-	if (ret < 0) {
-		dev_err(dev, "failed to get clocks %d\n", ret);
-		return ret;
+	if (!strcmp(dev_name(vdev->device), "af00000.clock-controller")) {
+		ret = devm_clk_get_idx(dev, &clk_res->clk_bulk, 0, 2);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks[0] %d\n", ret);
+			return ret;
+		} else {
+			dev_err(dev, "get clocks[0] ret=%d\n", ret);
+		}
+	} else if (!strcmp(dev_name(vdev->device), "ae00000.mdss")) {
+		ret = devm_clk_get_idx(dev, &clk_res->clk_bulk, 0, 1);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks[0] %d\n", ret);
+			return ret;
+		}
+	} else if (!strcmp(dev_name(vdev->device), "ae01000.mdp")) {
+		ret = devm_clk_get_idx(dev, &clk_res->clk_bulk, 0, 1);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks[0] %d\n", ret);
+			return ret;
+		}
+	} else if (!strcmp(dev_name(vdev->device), "ae94000.dsi")) {
+		ret = devm_clk_get_idx(dev, &clk_res->clk_bulk, 5, 1);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks[5] %d\n", ret);
+			return ret;
+		}
+	} else if (!strcmp(dev_name(vdev->device), "ae94400.dsi-phy")) {
+		ret = devm_clk_get_idx(dev, &clk_res->clk_bulk, 1, 1);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks[1] %d\n", ret);
+			return ret;
+		}
+	} else if (!strcmp(dev_name(vdev->device), "ae90000.displayport-controller")) {
+		clk_res->num_clks = 0;
+		return 0;
+	} else {
+		ret = devm_clk_bulk_get_all(dev, &clk_res->clk_bulk);
+		if (ret < 0) {
+			dev_err(dev, "failed to get clocks %d\n", ret);
+			return ret;
+		}
 	}
 	clk_res->num_clks = ret;
 

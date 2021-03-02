@@ -46,6 +46,12 @@ static int gpio_init(struct vfio_platform_device *vdev)
 	struct pinctrl_devres *pinctrl_res = &vdev->pinctrl_res;
 	int ret;
 
+	if (!strcmp(dev_name(vdev->device), "panel")) {
+		dev_err(dev, "gpiolib: skipped for dev %s\n", dev_name(vdev->device));
+		pinctrl_res->num_gpio_func = 0;
+		return 0;
+	}
+
 	ret = devm_gpiod_bulk_get_all(dev, &pinctrl_res->gpio_bulk);
 	if (ret < 0) {
 		dev_err(dev, "failed to get GPIO %d\n", ret);

@@ -405,6 +405,36 @@ static int of_platform_bus_create(struct device_node *bus,
 	return rc;
 }
 
+static int of_platform_add_compatible_property(struct device_node *np)
+{
+	struct property *prop;
+
+	prop = kzalloc(sizeof(*prop), GFP_KERNEL);
+	if (!prop)
+		return -ENOMEM;
+
+	prop->name = "compatible";
+	prop->value = (void *)np->name;
+	prop->length = strlen(prop->value) + 1;
+
+	return of_add_property(np, prop);
+}
+
+int of_platform_bus_create_fake_dev(struct device_node *bus,
+				  const struct of_device_id *matches,
+				  const struct of_dev_auxdata *lookup,
+				  struct device *parent, bool strict)
+{
+	int error;
+
+	error = of_platform_add_compatible_property(bus);
+	if (error)
+		pr_err("%s() - %pOF, cannot add compatible property: error = %d\n",
+			__func__, bus, error);
+
+	return of_platform_bus_create(bus, matches, lookup, parent, strict);
+}
+
 /**
  * of_platform_bus_probe() - Probe the device-tree for platform buses
  * @root: parent of the first level to probe or NULL for the root of the tree
@@ -493,6 +523,36 @@ int of_platform_populate(struct device_node *root,
 	return rc;
 }
 EXPORT_SYMBOL_GPL(of_platform_populate);
+
+int of_platform_populate_fake_dev(struct device_node *root,
+			const struct of_device_id *matches,
+			const struct of_dev_auxdata *lookup,
+			struct device *parent)
+{
+	struct device_node *child;
+	int rc = 0;
+
+	root = root ? of_node_get(root) : of_find_node_by_path("/");
+	if (!root)
+		return -EINVAL;
+
+	pr_debug("%s()\n", __func__);
+	pr_debug(" starting at: %pOF\n", root);
+
+	for_each_child_of_node(root, child) {
+		rc = of_platform_bus_create_fake_dev(child, matches, lookup,
+						     parent, true);
+		if (rc) {
+			of_node_put(child);
+			break;
+		}
+	}
+	of_node_set_flag(root, OF_POPULATED_BUS);
+
+	of_node_put(root);
+	return rc;
+}
+EXPORT_SYMBOL_GPL(of_platform_populate_fake_dev);
 
 int of_platform_default_populate(struct device_node *root,
 				 const struct of_dev_auxdata *lookup,

@@ -34,6 +34,24 @@
       "parentUuid": "9e7ba6d2_8c92e2d3",
       "revId": "04780d288cd4034b933f5a922ec0aea81e65ac05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8aa61c_8df5e155",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-02T21:35:19Z",
+      "side": 1,
+      "message": "yes, that makes sense. just suggesting comment instead if relevant.",
+      "parentUuid": "46d992a0_de7cbe41",
+      "revId": "04780d288cd4034b933f5a922ec0aea81e65ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

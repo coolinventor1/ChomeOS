@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65872da4_5f7ff0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-03-02T04:05:07Z",
+      "side": 1,
+      "message": "Prashant Malani\n\nWhen DUT reboots, the probe function initializes typeC structure, it means typec-\u003eports[port_num]-\u003emux_flags \u003d 0 (disconnect mode). this variable is set to 0 without checking the IOM port status (Mux state). Is it correct without checking the port status and setting the above variable to 0? \nplease correct me if my understanding is wrong.\n\nNow Depthcharge code (another patch:https://chromium-review.googlesource.com/c/chromiumos/platform/depthcharge/+/2724959) is initializing the Mux to disconnect mode. \n\n",
+      "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

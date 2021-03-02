@@ -23,3 +23,13 @@ config VFIO_PLATFORM_BCMFLEXRM_RESET
 	  Enables the VFIO platform driver to handle reset for Broadcom FlexRM
 
 	  If you don't know what to do here, say N.
+
+
+	  If you don't know what to do here, say N.
+
+config VFIO_PLATFORM_QCOM_TROGDOR_RESET
+	tristate "VFIO support for Qualcomm Trogdor reset hooks"
+	depends on VFIO_PLATFORM
+	help
+	  Enables the VFIO platform driver to handle Qualcomm Trogdor related reset
+	  hooks

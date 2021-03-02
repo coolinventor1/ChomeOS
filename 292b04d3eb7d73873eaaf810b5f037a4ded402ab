@@ -22,6 +22,30 @@
       },
       "revId": "292b04d3eb7d73873eaaf810b5f037a4ded402ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048ec1a5_85053fc0",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-02T07:48:26Z",
+      "side": 1,
+      "message": "Just separate encode and decoder dt-bindings. Add mt8192 is not reasonable.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2631667/16/Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt#8",
+      "parentUuid": "41261851_27859007",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "292b04d3eb7d73873eaaf810b5f037a4ded402ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1815,7 +1815,8 @@ static int dsi_host_get_id(struct msm_dsi_host *msm_host)
 			return i;
 	}
 
-	return -EINVAL;
+	return 0;
+//	return -EINVAL;
 }
 
 int msm_dsi_host_init(struct msm_dsi *msm_dsi)

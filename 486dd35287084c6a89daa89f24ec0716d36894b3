@@ -67,6 +67,23 @@
       "message": "Hi Yidi, \n\nCan you pick this change in CL 2728295?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2728295\nThank you.",
       "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1215d62e_6b360b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 336
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-03-02T03:10:20Z",
+      "side": 1,
+      "message": "Hi yidi,\n\nPlease help to do the following things today if possible, since we need to provide the latest image for ODM for factory build.\n\nThat\u0027ll cover external display related patches:\n1. rebase this tot\n2. pick CL:2717563 and CL:2564844",
+      "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

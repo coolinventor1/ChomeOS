@@ -69,6 +69,23 @@
       "parentUuid": "925d0149_f6075e13",
       "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742d6677_1ffb2d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-03-02T16:00:03Z",
+      "side": 1,
+      "message": "Thanks for the comments. I will share another patch with the changes in intel_pmc_mux",
+      "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

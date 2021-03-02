@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3685e45a_a1c2840c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-02T21:05:04Z",
+      "side": 1,
+      "message": "It applied cleanly for me.  Why BACKPORT?\n\n...normally when I see BACKPORT I expect to see a Conflicts section and then something explaining why there were conflicts and why this was the best way to resolve it.  In this case, I don\u0027t think there were conflicts (once you picked the parent patch).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fc868e_db589af4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-02T21:05:04Z",
+      "side": 1,
+      "message": "I just don\u0027t know this driver well enough to know if this is truly race-free at shutdown time.  Assuming we\u0027re convinced of that then this seems fine to take.\n\nNOTE: I don\u0027t _think_ this is urgent, is it?  Without the previous (upstream) patch then things are fast enough and we haven\u0027t seen evidence of the previous patch being all that important.  The shutdown callback is supposed to make sure that we stop DMA transactions before the IOMMUs get shut off and I don\u0027t think we\u0027re seeing that, are we?  If this isn\u0027t urgent I\u0027d prefer to wait until it actually lands upstream and we can take it FROMGIT.  \n\nNOTE: in 5.10 it _would_ be more urgent because we\u0027d have the (previous) patch that made the shutdown super slow.  ...but nothing is actively running 5.10 so we have a bit of time.",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

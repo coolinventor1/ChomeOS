@@ -98,6 +98,39 @@ int vfio_platform_qcom_xhci_reset(struct vfio_platform_device *vdev)
 
 module_vfio_reset_handler("snps,dwc3", vfio_platform_qcom_xhci_reset);
 
+/****************************************************************/
+/* GENIQUP */
+
+/* touchscreen + I2C */
+int vfio_platform_geni_touchscreen_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("hid-over-i2c", vfio_platform_geni_touchscreen_reset);
+
+/* GENIQUP I2C */
+
+int vfio_platform_geni_i2c_reset(struct vfio_platform_device *vdev)
+{
+	return devm_of_platform_populate(vdev->device);
+}
+module_vfio_reset_handler("qcom,geni-i2c", vfio_platform_geni_i2c_reset);
+
+/* GENIQUP BUS */
+
+int vfio_platform_qcom_geniqup_reset(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	int ret;
+
+	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
+	if (ret)
+		dev_err(dev, "failed to populate - %d\n", ret);
+
+	return 0;
+}
+
+module_vfio_reset_handler("qcom,geni-se-qup", vfio_platform_qcom_geniqup_reset);
 MODULE_VERSION(DRIVER_VERSION);
 MODULE_LICENSE("GPL v2");
 MODULE_AUTHOR(DRIVER_AUTHOR);

@@ -34,6 +34,13 @@ int vfio_platform_qcom_wcn3990_wifi_reset(struct vfio_platform_device *vdev)
 module_vfio_reset_handler("qcom,wcn3990-wifi",
 			  vfio_platform_qcom_wcn3990_wifi_reset);
 
+int vfio_platform_qcom_sdhci_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+
+module_vfio_reset_handler("qcom,sc7180-sdhci", vfio_platform_qcom_sdhci_reset);
+
 MODULE_VERSION(DRIVER_VERSION);
 MODULE_LICENSE("GPL v2");
 MODULE_AUTHOR(DRIVER_AUTHOR);

@@ -86,6 +86,23 @@
       "message": "Thanks for the comments. I will share another patch with the changes in intel_pmc_mux",
       "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb134dc_da95b204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-03-02T18:01:59Z",
+      "side": 1,
+      "message": "Made code changes in intel_pmc_mux side, please refer the following new patch\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2727899",
+      "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

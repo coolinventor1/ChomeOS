@@ -22,9 +22,23 @@ int vfio_platform_phy_init(struct vfio_platform_device *vdev)
 	struct phy_devres *phy_res = &vdev->phy_res;
 	int ret;
 
+	if(!strcmp(dev_name(vdev->device), "ae94000.dsi")) {
+		dev_err(dev, "phy: skipped for dev %s\n", dev_name(vdev->device));
+		phy_res->num_phy = 0;
+		return 0;
+	} else if(!strcmp(dev_name(vdev->device), "ae90000.displayport-controller")) {
+		dev_err(dev, "phy: skipped for dev %s\n", dev_name(vdev->device));
+		phy_res->num_phy = 0;
+		return 0;
+	} else if(!strcmp(dev_name(vdev->device), "a600000.dwc3")) {
+		dev_err(dev, "phy: skipped for dev %s\n", dev_name(vdev->device));
+		phy_res->num_phy = 0;
+		return 0;
+	}
+
 	ret = devm_phy_bulk_get_all(dev, &phy_res->phy_bulk);
 	if (ret < 0) {
-		dev_err(dev, "failed to get interconnect %d\n", ret);
+		dev_err(dev, "failed to get phy %d\n", ret);
 		return ret;
 	}
 	phy_res->num_phy = ret;

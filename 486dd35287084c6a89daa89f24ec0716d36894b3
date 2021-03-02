@@ -173,6 +173,24 @@
       "parentUuid": "c5084396_901457dc",
       "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e334e9d_cc1faa68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 336
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-02T07:03:11Z",
+      "side": 1,
+      "message": "Hi Yilin \u0026 Hsin-Yi,\n\nI will simply drop the CLs which conflict after rebased and list them in next patchset.\nI will pick them back once you refresh those CLs.",
+      "parentUuid": "c5084396_901457dc",
+      "revId": "486dd35287084c6a89daa89f24ec0716d36894b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f6f366_6a17af8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 337
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-02T07:03:11Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2728295 Asurada: vdec: VP9 validate-function in v4l2-ctrls.c blocks some normal bitstream\n\nUpdate:\n  CL:2671582/11 WIP: systimer: mediatek: clear any irq-pending when shutdown\n\nDrop:\n  CL:2113599 HACK: arm64: dts: mt8192: Add Mediatek SoC MT8192 dts chosen\n\nThe CLs that do not pull in ToT #337\n  CL:2564844 WIP: drm/bridge: anx7625: support low power mode for dpi\n  CL:2717563 CHROMIUM: drm/bridge: anx7625: Add attr for manually control power supplies\n  CL:2448719 DO-NOT-SUBMIT: External display ToT squash\n  CL:2551861 DO-NOT-SUBMIT: Snapshot of anx7625 port switching patches\n  Following CL depends the CLs on above\n  CL:2626934 WIP: drm/bridge: anx7625: Add anx7625 audio hdmi-codec support",
+      "revId": "58c62a88666f2af674763d17d684f5c5360c5840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

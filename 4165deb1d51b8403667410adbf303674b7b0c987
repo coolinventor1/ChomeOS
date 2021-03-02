@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40115b7_2ffe571c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-02T07:07:58Z",
+      "side": 1,
+      "message": "Please enable on the generic arm64 config too.",
+      "revId": "4165deb1d51b8403667410adbf303674b7b0c987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

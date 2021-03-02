@@ -51,6 +51,24 @@
       "message": "I will simplify this patch, that help for easy check-in",
       "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afe9918_57c55c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-02T07:34:38Z",
+      "side": 1,
+      "message": "Madhusudanarao Amara,\n\nThis change should not occur in cros-ec-typec. If it is a TCSS-specific initialization, it goes in intel_pmc_mux (if you need to expose additional functions to help you by ACPI, please do so.)",
+      "parentUuid": "925d0149_f6075e13",
+      "revId": "f20f826600d49ba4bb2c97b60af8c300d2fdeb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c34777_58d85f03",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-03-02T08:43:18Z",
+      "side": 1,
+      "message": "Do we need dual_edge here?",
+      "revId": "c54eda10008842ac974fa6fdaa4af1d8c402548b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

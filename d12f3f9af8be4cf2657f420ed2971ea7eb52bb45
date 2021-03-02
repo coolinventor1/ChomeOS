@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3821cf24_6cd2fba7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-02T09:04:34Z",
+      "side": 1,
+      "message": "s/handle/handling",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "d12f3f9af8be4cf2657f420ed2971ea7eb52bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d455ed_323a5215",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-02T09:04:34Z",
+      "side": 1,
+      "message": "This patch should probably be split into smaller ones doing only one of these things each.",
+      "revId": "d12f3f9af8be4cf2657f420ed2971ea7eb52bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a713454_f1021528",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-02T09:04:34Z",
+      "side": 1,
+      "message": "This \"for (i \u003d 0; ....) mdp_comp_clock_on/off()\" pattern is repeated many times in this patch. Can you write dedicated functions mdp_comp_clocks_on()/mdp_comp_clocks_off() to simplify things a bit?",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 28
+      },
+      "revId": "d12f3f9af8be4cf2657f420ed2971ea7eb52bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

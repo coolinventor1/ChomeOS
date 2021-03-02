@@ -16,6 +16,69 @@
       "message": "Ready for review, I think.",
       "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ea32f8_6267bfc8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-03-02T21:20:20Z",
+      "side": 1,
+      "message": "Might be worth adding:\n\n\u0026ap_spi_fp {\n\tstatus \u003d \"okay\";\n};\n\nI hear this should work now, but my comment further down makes me doubt some things.",
+      "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa8aa98_eba1e1a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-03-02T21:20:20Z",
+      "side": 1,
+      "message": "These are great!",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab179bfb_e0238f65",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r2.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-03-02T21:20:20Z",
+      "side": 1,
+      "message": "I think this is supposed to be EN_FP_RAILS, just that Jim forgot to update the motherboard schematic net name.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 15
+      },
+      "revId": "06fde3583768ec5b6044ffed09d685f1599a6e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

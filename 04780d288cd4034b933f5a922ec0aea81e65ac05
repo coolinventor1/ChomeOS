@@ -16,6 +16,24 @@
       "message": "as func name doesn\u0027t mention \"stateful\", adding comment about \"stateful\" might be helpful.",
       "revId": "04780d288cd4034b933f5a922ec0aea81e65ac05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d992a0_de7cbe41",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-02T09:05:52Z",
+      "side": 1,
+      "message": "This is a public function of the M2M framework, unfortunately I cannot change its name.",
+      "parentUuid": "9e7ba6d2_8c92e2d3",
+      "revId": "04780d288cd4034b933f5a922ec0aea81e65ac05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

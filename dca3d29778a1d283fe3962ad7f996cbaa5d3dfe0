@@ -16,6 +16,24 @@
       "message": "Hey Sean, I actually used  fromupstream.py to get those patches cherry picked (followed https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#How-do-I-backport-an-upstream-patch)\n\nhowever, when i do git log locally, i don\u0027t see the hash commits matching. like for this commit, it\u0027s dca3d29778a1d283fe3962ad7f996cbaa5d3dfe0 locally but 967ec8affaa0efe8cc4b230fa7b99aec5e72d247 on gitlab.freedesktop.org/agd5f/linux/-/commit/967ec8affaa0efe8cc4b230fa7b99aec5e72d247\n\ni feel something is off, right?",
       "revId": "dca3d29778a1d283fe3962ad7f996cbaa5d3dfe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f97aca_1816895d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-03-02T21:10:57Z",
+      "side": 1,
+      "message": "That\u0027s expected since you\u0027re cherry-picking, not merging. Cherry-picking changes the base of the patch, so it necessarily changes the hash.",
+      "parentUuid": "22fc3820_e6d75dc8",
+      "revId": "dca3d29778a1d283fe3962ad7f996cbaa5d3dfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "!!retry-bot-review!!",
       "revId": "a6c35156769c9b24f94631f5dcd2d62ddebc1df5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d411ee87_28ccdc59",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_fb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-03-02T21:30:33Z",
+      "side": 1,
+      "message": "The upstream version has gobj on a separate line (that\u0027s what the bot is complaining about). If you move this down to match upstream, you can probably remove the BACKPORT label.",
+      "revId": "a6c35156769c9b24f94631f5dcd2d62ddebc1df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

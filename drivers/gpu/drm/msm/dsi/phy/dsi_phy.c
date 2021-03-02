@@ -618,7 +618,8 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
 			return i;
 	}
 
-	return -EINVAL;
+	return 0;
+//	return -EINVAL;
 }
 
 static int dsi_phy_driver_probe(struct platform_device *pdev)

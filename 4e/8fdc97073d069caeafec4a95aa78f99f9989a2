@@ -51,6 +51,23 @@
       "message": "Yidi, for xhci-mtk bandwidth issues, CL:2728957 is landed. Please drop CL:2602210 when you rebase the ToT. Thanks!",
       "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62c5809_669eee92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 338
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-03T05:01:15Z",
+      "side": 1,
+      "message": "Pushing 3 more patches, ending here: CL:2720030.",
+      "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

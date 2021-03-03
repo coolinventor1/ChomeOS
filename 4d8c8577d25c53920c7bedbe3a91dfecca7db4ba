@@ -92,6 +92,24 @@
       "parentUuid": "c8548b43_68b098da",
       "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c4332f_cecb979b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-03T15:38:31Z",
+      "side": 1,
+      "message": "\u003e Would we get some kind of abort \n\nIt spouts some iommu stuff on the logs, something akin to this (an iommu error in a different instance):\n\n```arm-smmu 15000000.iommu: Unhandled context fault: fsr\u003d0x402, iova\u003d0x00000000, fsynr\u003d0x590001, cbfrsynra\u003d0xc20, cb\u003d8```\n\n\n\u003e (which would restart the system anyway, which is probably usually \"OK\"...)?\n\nFor us it\u0027s probably not a huge deal, but as I understand it we got into all this mess of complexity because:\n* kexec() is a thing\n* To support kexec() you need to shut off iommus beforehand.\n* Everyone using iommus needs to stop their work before that happens\n\nSo (assuming I understand the motivation correctly) all drivers need to handle a bunch of added complexity because some people want to be able to do kexec().",
+      "parentUuid": "b57ac55e_adf4917d",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -313,6 +313,18 @@ KernelVersion:	v5.9
 Contact:	Mika Westerberg <mika.westerberg@linux.intel.com>
 Description:	Holds retimer NVM version number. Format: %x.%x, major.minor.
 
+What:		/sys/bus/thunderbolt/devices/<device>:<port>.<index>/nvm_authenticate_on_disconnect
+Date:		Mar 2021
+KernelVersion:	v5.13
+Contact:	Mika Westerberg <mika.westerberg@linux.intel.com>
+Description:	Provides the ability to split the flush the new retimer image
+		to the SPI and the authentication in two steps as below.
+
+		This file will accept writing values "1" or "2"
+		- Writing "1" will flush the image to the storage area and
+		authenticate the new retimer firmware image.
+		- Writing "2" will only flush the image to the storage area.
+
 What:		/sys/bus/thunderbolt/devices/<device>:<port>.<index>/vendor
 Date:		Oct 2020
 KernelVersion:	v5.9

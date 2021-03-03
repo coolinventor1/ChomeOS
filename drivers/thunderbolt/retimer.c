@@ -675,8 +675,8 @@ static ssize_t nvm_authenticate_show(struct device *dev,
 	return ret;
 }
 
-static ssize_t nvm_authenticate_store(struct device *dev,
-	struct device_attribute *attr, const char *buf, size_t count)
+static ssize_t nvm_authenticate_sysfs(struct device *dev, const char *buf,
+				      bool disconnect)
 {
 	struct tb_retimer *rt = tb_to_retimer(dev);
 	u8 port_index = 0;
@@ -722,6 +722,9 @@ static ssize_t nvm_authenticate_store(struct device *dev,
 	if (ret || val == WRITE_ONLY)
 		goto exit_stop_io;
 
+	if (disconnect)
+		goto exit_stop_io;
+
 	rt->nvm->authenticating = true;
 	ret = usb4_port_retimer_nvm_authenticate(rt->port, rt->index);
 	if (ret)
@@ -737,11 +740,35 @@ exit_rpm:
 	pm_runtime_mark_last_busy(&rt->dev);
 	pm_runtime_put_autosuspend(&rt->dev);
 
-	if (ret)
-		return ret;
-	return count;
+	return ret;
+}
+
+static ssize_t nvm_authenticate_store(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	size_t ret = nvm_authenticate_sysfs(dev, buf, false);
+
+	return ret ? ret : count;
 }
 static DEVICE_ATTR_RW(nvm_authenticate);
+
+static ssize_t nvm_authenticate_on_disconnect_show(struct device *dev,
+						   struct device_attribute *attr,
+						   char *buf)
+{
+	return nvm_authenticate_show(dev, attr, buf);
+}
+
+static ssize_t nvm_authenticate_on_disconnect_store(struct device *dev,
+						    struct device_attribute *attr,
+						    const char *buf, size_t count)
+{
+	ssize_t ret = nvm_authenticate_sysfs(dev, buf, true);
+
+	return ret ? ret : count;
+}
+static DEVICE_ATTR_RW(nvm_authenticate_on_disconnect);
 
 static ssize_t nvm_version_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
@@ -774,6 +801,7 @@ static DEVICE_ATTR_RO(vendor);
 static struct attribute *retimer_attrs[] = {
 	&dev_attr_device.attr,
 	&dev_attr_nvm_authenticate.attr,
+	&dev_attr_nvm_authenticate_on_disconnect.attr,
 	&dev_attr_nvm_version.attr,
 	&dev_attr_vendor.attr,
 	NULL

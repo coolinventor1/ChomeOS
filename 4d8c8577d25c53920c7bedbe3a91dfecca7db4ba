@@ -39,6 +39,41 @@
       "message": "I just don\u0027t know this driver well enough to know if this is truly race-free at shutdown time.  Assuming we\u0027re convinced of that then this seems fine to take.\n\nNOTE: I don\u0027t _think_ this is urgent, is it?  Without the previous (upstream) patch then things are fast enough and we haven\u0027t seen evidence of the previous patch being all that important.  The shutdown callback is supposed to make sure that we stop DMA transactions before the IOMMUs get shut off and I don\u0027t think we\u0027re seeing that, are we?  If this isn\u0027t urgent I\u0027d prefer to wait until it actually lands upstream and we can take it FROMGIT.  \n\nNOTE: in 5.10 it _would_ be more urgent because we\u0027d have the (previous) patch that made the shutdown super slow.  ...but nothing is actively running 5.10 so we have a bit of time.",
       "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8548b43_68b098da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-03T00:52:55Z",
+      "side": 1,
+      "message": "\u003e I just don\u0027t know this driver well enough to know if this is truly race-free at shutdown time.  Assuming we\u0027re convinced of that then this seems fine to take.\n\nI did some analysis of that, and I think I was convinced this is OK. (Maybe I should have also provided my Reviewed-by upstream.)\n\n@Abhishek: if you want some more confidence here, you might build with one or more debug options (e.g., USE\u003ddebug (turns on lots of stuff), or USE\u003dkasan) and play with \u0027rmmod\u0027 and/or reboot tests, to see if the kernel complains about any sorts of teardown issues.\n\nYou might also try simulating a firmware crash while doing that (/sys/kernel/debug/ieee80211/phy0/ath10k/simulate_fw_crash).\n\nBut based on code inspection, this looks right. (The wait+timeout on remove() is still a little odd to me, but that\u0027s not the main concern here.)\n\n\u003e The shutdown callback is supposed to make sure that we stop DMA transactions before the IOMMUs get shut off and I don\u0027t think we\u0027re seeing that, are we?\n\nI don\u0027t know how to figure that out. Would we get some kind of abort (which would restart the system anyway, which is probably usually \"OK\"...)? Or a hang? Something else? I really don\u0027t know.\n\n\u003e If this isn\u0027t urgent I\u0027d prefer to wait until it actually lands upstream and we can take it FROMGIT.\n\nIt looks to be Under Review on patchwork and isn\u0027t that old. I\u0027d be happy to wait a bit to see how that turns out. (If it somehow helps to cater to your backlog, Abhishek, you might use bugjuggler to revisit in X days.)",
+      "parentUuid": "c3fc868e_db589af4",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd33e1c0_5eee0de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-03T00:52:55Z",
+      "side": 1,
+      "message": "Can upgrade to CR+2, depending on consensus for \"wait for upstream\" or not",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

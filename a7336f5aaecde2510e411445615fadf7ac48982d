@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73244e8a_f96addae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f0753c_1e1213ab",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 80
+      },
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b03ecd58_beb07609",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-23T05:32:52Z",
       "side": 1,
       "message": "Adds",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d119423_c31d901b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03ecd58_beb07609",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4148d7_4a905602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd4bb35_cb521758",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55421344_4c962f12",
@@ -83,6 +155,42 @@
       "writtenOn": "2021-02-23T05:32:52Z",
       "side": 1,
       "message": "This looks like another independent patch.",
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2812d5f5_58c41ae0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:25:48Z",
+      "side": 1,
+      "message": "In order to align with: mtk_lat_sig_core_pdata, so add this line.",
+      "parentUuid": "55421344_4c962f12",
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cb28a2_3f8dba34",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:25:48Z",
+      "side": 1,
+      "message": "Need to add private data: mtk_lat_sig_core_pdata for mt8192.\nAdd param \u0027.hw_arch \u003d MTK_VDEC_LAT_SIN_CORE\u0027 in mtk_lat_sig_core_pdata,\nin order to align with \u0027mtk_lat_sig_core_pdata\u0027, so add this line.",
+      "parentUuid": "55421344_4c962f12",
       "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

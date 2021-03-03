@@ -16,6 +16,24 @@
       "message": "Pick:\n  CL:2725679 FIXUP: FROMLIST: drm/mediatek: mtk_dpi: Add dpi config for mt8192\n  CL:2564844 WIP: drm/bridge: anx7625: support low power mode for dpi\n  CL:2717563 CHROMIUM: drm/bridge: anx7625: Add attr for manually control power supplies\n  CL:2551861 DO-NOT-SUBMIT: Snapshot of anx7625 port switching patches\n  CL:2721344 FROMLIST: i2c: mediatek: Get device clock-stretch time via dts\n  CL:2720030 CHROMIUM: arm64: dts: mt8192: asurada: modify i2c driving and tSU,STO\n\nUpdate:\n  CL:2626934 WIP: drm/bridge: anx7625: Add anx7625 audio hdmi-codec support\n  (Fix conflict and build failure)",
       "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f60068_94838b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 338
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-03-03T01:54:08Z",
+      "side": 1,
+      "message": "Thanks yidi, I\u0027ve tested tot#338 and external display works. I\u0027ll repack kernel for the next factory build. Thanks!",
+      "parentUuid": "8bc7d045_779fe9bb",
+      "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

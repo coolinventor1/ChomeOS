@@ -20,6 +20,7 @@
 #include "../vdec_msg_queue.h"
 #include "../vdec_vpu_if.h"
 
+static int poc = 0;
 /**
  * enum vdec_h264_dec_err_type  - core decode error type
  */
@@ -195,6 +196,26 @@ static void vdec_h264_slice_fill_decode_reflist(
 	struct v4l2_ctrl_h264_decode_params fixed_params = *dec_params;
 	struct v4l2_h264_dpb_entry dpb[16];
 
+	mtk_v4l2_debug(0, "cur poc src = %d %d\n", dec_params->top_field_order_cnt,
+		dec_params->bottom_field_order_cnt);
+
+	if (poc == 0) {
+		dec_params->top_field_order_cnt = 0;
+		dec_params->bottom_field_order_cnt = 0;
+	} else if (poc != 0 && poc % 2 == 0) {
+		dec_params->top_field_order_cnt = 2 * (poc - 1);
+		dec_params->bottom_field_order_cnt = 2 * (poc - 1);
+	} else {
+		dec_params->top_field_order_cnt = 4 * (poc / 2 + 1);
+		dec_params->bottom_field_order_cnt = 4 * (poc / 2 + 1);
+	}
+	mtk_v4l2_debug(0, "cur poc = %d %d\n", dec_params->top_field_order_cnt,
+			dec_params->bottom_field_order_cnt);
+
+	poc++;
+	if (poc == 63)
+		poc = 0;
+
 	mtk_vdec_h264_update_dpb(dec_params, dpb);
 	memcpy(fixed_params.dpb, dpb, sizeof(dpb));
 
@@ -331,7 +352,7 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 		mtk_vcodec_err(inst, "vdec_h264 init err=%d", err);
 		goto error_free_inst;
 	}
-
+	poc = 0;
 	vsi_size = round_up(sizeof(struct vdec_h264_slice_vsi), 64);
 	inst->vsi = inst->vpu.vsi;
 	inst->vsi_core =
@@ -465,7 +486,6 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 		inst->vsi_core->dec.crc[5],
 		inst->vsi_core->dec.crc[6],
 		inst->vsi_core->dec.crc[7]);
-
 vdec_dec_end:
 	vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue,
 		inst->vsi_core->trans_end);

@@ -12,6 +12,8 @@
 #include <linux/mod_devicetable.h>
 #include <linux/nvmem-provider.h>
 #include <linux/platform_device.h>
+#include <linux/pm_domain.h>
+#include <linux/pm_runtime.h>
 #include <linux/property.h>
 #include <linux/regulator/consumer.h>
 
@@ -149,6 +151,11 @@ static void qfprom_disable_fuse_blowing(const struct qfprom_priv *priv,
 	if (ret)
 		dev_warn(priv->dev, "Failed to set 0 voltage (ignoring)\n");
 
+	if (priv->dev->pm_domain) {
+		dev_pm_genpd_set_performance_state(priv->dev, 0);
+		pm_runtime_put_noidle(priv->dev);
+	}
+
 	ret = regulator_disable(priv->vcc);
 	if (ret)
 		dev_warn(priv->dev, "Failed to disable regulator (ignoring)\n");
@@ -210,6 +217,17 @@ static int qfprom_enable_fuse_blowing(const struct qfprom_priv *priv,
 	if (ret) {
 		dev_err(priv->dev, "Failed to enable regulator\n");
 		goto err_clk_rate_set;
+	}
+
+	if (priv->dev->pm_domain) {
+		ret = pm_runtime_get_sync(priv->dev);
+		if (ret < 0) {
+			pm_runtime_put_noidle(priv->dev);
+			dev_err(priv->dev, "Failed to enable power-domain\n");
+			goto err_clk_rate_set;
+		}
+
+		dev_pm_genpd_set_performance_state(priv->dev, INT_MAX);
 	}
 
 	old->timer_val = readl(priv->qfpconf + QFPROM_BLOW_TIMER_OFFSET);
@@ -419,6 +437,9 @@ static int qfprom_probe(struct platform_device *pdev)
 		if (priv->soc_data)
 			econfig.reg_write = qfprom_reg_write;
 	}
+
+	if (dev->pm_domain)
+		pm_runtime_enable(dev);
 
 	nvmem = devm_nvmem_register(dev, &econfig);
 

@@ -34,6 +34,23 @@
       "parentUuid": "8bc7d045_779fe9bb",
       "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c65762_7df6f75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 338
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-03-03T03:43:06Z",
+      "side": 1,
+      "message": "Yidi, for xhci-mtk bandwidth issues, CL:2728957 is landed. Please drop CL:2602210 when you rebase the ToT. Thanks!",
+      "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

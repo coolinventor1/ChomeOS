@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b57bc2d6_58de43d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:21:14Z",
+      "side": 1,
+      "message": "For mt8192, need to add lat and core at the same time.",
+      "parentUuid": "8979f4ff_f886daaf",
+      "revId": "16a83531e0a71ce37a08f72ccc3edca3d73b073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91981883_4f319038",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
         "patchSetId": 16
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-23T03:58:48Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 62
+      },
+      "revId": "16a83531e0a71ce37a08f72ccc3edca3d73b073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8977b1d8_60f26635",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-03T01:21:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91981883_4f319038",
       "range": {
         "startLine": 8,
         "startChar": 14,

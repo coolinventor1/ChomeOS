@@ -54,8 +54,8 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
 
-static struct mtk_video_fmt mtk_video_formats[2];
-static struct mtk_codec_framesizes mtk_vdec_framesizes[2];
+static struct mtk_video_fmt mtk_video_formats[3];
+static struct mtk_codec_framesizes mtk_vdec_framesizes[3];
 
 struct mtk_video_fmt default_out_format;
 struct mtk_video_fmt default_cap_format;
@@ -67,6 +67,15 @@ struct v4l2_frmsize_stepwise stepwise_fhd =	{
 	.max_width = MTK_VDEC_MAX_W,
 	.step_width = 16,
 	.min_height = MTK_VDEC_MIN_H,
+	.max_height = MTK_VDEC_MAX_H,
+	.step_height = 16
+};
+
+struct v4l2_frmsize_stepwise stepwise_4k = {
+	.min_width = MTK_VDEC_MIN_W,
+	.max_width = VCODEC_DEC_4K_CODED_WIDTH,
+	.step_width = 16,
+	.min_height = VCODEC_DEC_4K_CODED_HEIGHT,
 	.max_height = MTK_VDEC_MAX_H,
 	.step_height = 16
 };
@@ -434,6 +443,16 @@ static void mtk_vcodec_add_formats(unsigned int fourcc,
 		mtk_vdec_framesizes[count_framesizes].stepwise = stepwise_fhd;
 		num_framesizes++;
 		break;
+	case V4L2_PIX_FMT_MT21C:
+		mtk_video_formats[count_formats].fourcc = V4L2_PIX_FMT_MT21C;
+		mtk_video_formats[count_formats].type = MTK_FMT_FRAME;
+		mtk_video_formats[count_formats].num_planes = 2;
+		num_formats++;
+
+		mtk_vdec_framesizes[count_framesizes].fourcc = V4L2_PIX_FMT_MT21C;
+		mtk_vdec_framesizes[count_framesizes].stepwise = stepwise_4k;
+		num_framesizes++;
+		break;
 	case V4L2_PIX_FMT_MM21:
 		mtk_video_formats[count_formats].fourcc = V4L2_PIX_FMT_MM21;
 		mtk_video_formats[count_formats].type = MTK_FMT_FRAME;
@@ -462,6 +481,10 @@ static void mtk_vcodec_get_supported_formats(struct mtk_vcodec_ctx *ctx)
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MM21) {
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_MM21, ctx);
 		cap_format_count++;
+	}
+	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_MT21C) {
+		mtk_vcodec_add_formats(V4L2_PIX_FMT_MT21C, ctx);
+		out_format_count++;
 	}
 	if (ctx->dev->dec_capability & MTK_VDEC_FORMAT_H264_SLICE) {
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_H264_SLICE, ctx);

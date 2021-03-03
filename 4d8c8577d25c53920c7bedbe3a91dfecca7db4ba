@@ -74,6 +74,24 @@
       "message": "Can upgrade to CR+2, depending on consensus for \"wait for upstream\" or not",
       "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57ac55e_adf4917d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-03T02:24:05Z",
+      "side": 1,
+      "message": "\u003e @Abhishek: if you want some more confidence here, you might build with one or more debug options (e.g., USE\u003ddebug (turns on lots of stuff), or USE\u003dkasan) and play with \u0027rmmod\u0027 and/or reboot tests, to see if the kernel complains about any sorts of teardown issues.\n\u003e \n\u003e You might also try simulating a firmware crash while doing that (/sys/kernel/debug/ieee80211/phy0/ath10k/simulate_fw_crash).\n\nI did test different scenarios, reboot, FW crashes, rmmod and I do not see any red flag and all the test passes.\n\n\u003e \n\u003e It looks to be Under Review on patchwork and isn\u0027t that old. I\u0027d be happy to wait a bit to see how that turns out. (If it somehow helps to cater to your backlog, Abhishek, you might use bugjuggler to revisit in X days.)\n\nSure, I will put this to bugjuggler and revisit after 15 days.",
+      "parentUuid": "c8548b43_68b098da",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

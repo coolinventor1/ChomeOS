@@ -1000,7 +1000,7 @@ static struct snd_soc_dai_link mt8192_mt6359_dai_links[] = {
 		.name = "TDM",
 		.no_pcm = 1,
 		.dai_fmt = SND_SOC_DAIFMT_DSP_A |
-			   SND_SOC_DAIFMT_IB_NF |
+			   SND_SOC_DAIFMT_NB_NF |
 			   SND_SOC_DAIFMT_CBM_CFM,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,

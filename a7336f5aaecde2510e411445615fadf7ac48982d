@@ -193,6 +193,24 @@
       "parentUuid": "55421344_4c962f12",
       "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad458629_11d8cd48",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-03T02:30:26Z",
+      "side": 1,
+      "message": "No.  The change is not related to \"Support MT8192\".\n\nYou can have a separate patch for adding the flag to mt8183_pdata after \"WIP: media: mtk-vcodec: Add irq interface for core hardware\".  But not with \"Support MT8192\".",
+      "parentUuid": "2812d5f5_58c41ae0",
+      "revId": "a7336f5aaecde2510e411445615fadf7ac48982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Verified with a candy DUT.",
       "revId": "1318536ab38101c709eb5fd39022937100b6fe45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ac2d35_e186a634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-03-03T08:47:56Z",
+      "side": 1,
+      "message": "The build failure in system_api seems unrelated. Retry CQ.",
+      "revId": "1318536ab38101c709eb5fd39022937100b6fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

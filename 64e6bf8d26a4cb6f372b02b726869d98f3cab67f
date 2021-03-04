@@ -70,6 +70,24 @@
       "parentUuid": "84a49563_567c6132",
       "revId": "64e6bf8d26a4cb6f372b02b726869d98f3cab67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479f6b1e_429fd1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-03-04T23:41:51Z",
+      "side": 1,
+      "message": "Yeah, it might be due to the missing coverage.\n\nAlso, it looks like there are lots of bluetooth tests which run very sporadically, and seem to be NOT_RUN a lot of the time:\nhttps://stainless.corp.google.com/search?view\u003dmatrix\u0026row\u003dtest\u0026col\u003dbuild\u0026first_date\u003d2021-02-19\u0026last_date\u003d2021-03-04\u0026test\u003dbluetooth\u0026build\u003dR90\u0026board\u003d%5Egrunt%5C-kernelnext%24\u0026exclude_cts\u003dtrue\u0026exclude_not_run\u003dfalse\u0026exclude_non_release\u003dtrue\u0026exclude_au\u003dtrue\u0026exclude_acts\u003dtrue\u0026exclude_retried\u003dfalse\u0026exclude_non_production\u003dfalse\n\nThere are some test results, but it looks like we\u0027re getting ~1/week test runs.",
+      "parentUuid": "ec35fae1_fc5b63e1",
+      "revId": "64e6bf8d26a4cb6f372b02b726869d98f3cab67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

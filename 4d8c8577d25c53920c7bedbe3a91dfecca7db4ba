@@ -110,6 +110,24 @@
       "parentUuid": "b57ac55e_adf4917d",
       "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f7f18b_30b62923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-04T02:19:07Z",
+      "side": 1,
+      "message": "Ah, that\u0027s familiar. I recall some ARM folks complaining about the same sorts of things on other chips -- few SoC vendors were actually testing shutdown-\u003ekexec.\n\n(Side note: this means ath10k_pci has the same problem, right? No shutdown hook means DMA *could* still be active. But at least for PCI, there\u0027s no modem/QMI subsystem sitting underneath trying to initiate recovery... and so normal shill/wpa_supplicant teardown will usually quiesce anything that could be in flight.)\n\nAnd agreed, this isn\u0027t really urgent then.",
+      "parentUuid": "b6c4332f_cecb979b",
+      "revId": "4d8c8577d25c53920c7bedbe3a91dfecca7db4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

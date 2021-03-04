@@ -16,6 +16,24 @@
       "message": "Please enable on the generic arm64 config too.",
       "revId": "4165deb1d51b8403667410adbf303674b7b0c987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52aa982e_8f73524b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-04T04:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40115b7_2ffe571c",
+      "revId": "4165deb1d51b8403667410adbf303674b7b0c987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

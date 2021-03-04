@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b36eaf3f_ddc74da4",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-03-04T09:28:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure about SVS, but on 4.19, this part is changed to this due to cci shared voltage with small cpu issue. See this 4.19 CL:1708113\n\nset is also need for cci dvfs.",
+      "parentUuid": "16df33b4_d9b02868",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "01235b48e9a56c561692b3ce240fefa099286506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795ddf5f_f9f6d65b",
         "filename": "drivers/cpufreq/mediatek-cpufreq.c",
         "patchSetId": 1

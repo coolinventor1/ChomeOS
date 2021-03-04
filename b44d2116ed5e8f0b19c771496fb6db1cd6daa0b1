@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3790573_7abf5a59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T06:05:08Z",
+      "side": 1,
+      "message": "My fault in previous review comment, you don\u0027t need \"s\" here.\n\nThat is: \"Add vdec enable/disable hardware helpers\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "b44d2116ed5e8f0b19c771496fb6db1cd6daa0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

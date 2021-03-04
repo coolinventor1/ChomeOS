@@ -68,6 +68,23 @@
       "message": "Pushing 3 more patches, ending here: CL:2720030.",
       "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f58f1a_ed3e560e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 338
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-04T04:17:12Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help rebase on latest chromeos-5.4 (9add5038663 needs to be included), drop CL:2613849 (\"TEST-ONLY: restricted DMA squash\") and then pick up CL:2675537 (\"CHROMIUM: config: mediatek: enable CONFIG_DMA_RESTRICTED_POOL\") and CL:2559936 (\"CHROMIUM: arm64: dts: mt8192: asurada: enable restricted DMA\")? Thanks!",
+      "revId": "4e8fdc97073d069caeafec4a95aa78f99f9989a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

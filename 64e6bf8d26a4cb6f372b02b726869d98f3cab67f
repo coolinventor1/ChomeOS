@@ -16,6 +16,24 @@
       "message": "Hi Daniel, I saw that you replaced this series of patches with their upstream versions on 4.19 and 5.4. I\u0027ve just done the same on 5.10 in order to fix some bluetooth_AdapterAdvHealth failures on grunt-kernelnext.",
       "revId": "64e6bf8d26a4cb6f372b02b726869d98f3cab67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa42a0a_503103dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-04T17:31:02Z",
+      "side": 1,
+      "message": "Hi Reka, thanks for bringing it to my attention! I wasn\u0027t aware that grunt-kernelnext had started using 5.10. I\u0027d be happy to investigate the remaining failures, but I don\u0027t see grunt-kernelnext in our dashboard.",
+      "parentUuid": "699e90b7_6e9d5244",
+      "revId": "64e6bf8d26a4cb6f372b02b726869d98f3cab67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

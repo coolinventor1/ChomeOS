@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634e5af1_d13069fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 340
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-04T11:44:23Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2694628 HACK: arm64: dts: mt8192: Restore pp3300_panel to always on\n  CL:2671582 WIP: systimer: mediatek: clear any irq-pending when shutdown\n  \nPick:\n  CL:2735154 FROMLIST: clocksource/drivers/timer-mediatek: optimize systimer irq clear flow on Mediatek Socs",
+      "revId": "d6b46449233b269a2878986e5606bbcae06cdb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

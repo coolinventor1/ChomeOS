@@ -16,6 +16,23 @@
       "message": "Note that this revert takes care of the conflict. No functional changes were made.",
       "revId": "6011322fe250930d478e49bb1045a700a75372cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f00d217_2337b7ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-03-04T21:45:43Z",
+      "side": 1,
+      "message": "@Prashant, would you be able to review this re-landing patch and the initial revert?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2728298",
+      "revId": "6011322fe250930d478e49bb1045a700a75372cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

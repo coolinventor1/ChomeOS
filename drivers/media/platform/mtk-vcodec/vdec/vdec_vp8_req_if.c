@@ -5,9 +5,9 @@
  */
 
 #include <linux/slab.h>
+#include <linux/v4l2-controls.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
-#include <media/vp8-ctrls.h>
 
 #include "../mtk_vcodec_dec.h"
 #include "../mtk_vcodec_intr.h"
@@ -232,7 +232,7 @@ static void vdec_vp8_slice_get_decode_parameters(
 {
 	const struct v4l2_ctrl_vp8_frame *frame =
 		vdec_vp8_slice_get_ctrl_ptr(inst->ctx,
-			V4L2_CID_MPEG_VIDEO_VP8_FRAME);
+			V4L2_CID_STATELESS_VP8_FRAME);
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
 	struct vb2_queue *vq;
 	struct vb2_buffer *vb;
@@ -244,7 +244,7 @@ static void vdec_vp8_slice_get_decode_parameters(
 		referenct_ts = vdec_vp8_slice_get_ref_by_ts(frame, index);
 		vb2_index = vb2_find_timestamp(vq, referenct_ts, 0);
 		if (vb2_index < 0) {
-			if (!VP8_FRAME_IS_KEY_FRAME(frame))
+			if (!V4L2_VP8_FRAME_IS_KEY_FRAME(frame))
 				mtk_vcodec_err(inst, "reference invalid: index(%d) ts(%lld)",
 					index, referenct_ts);
 			inst->vsi->vp8_dpb_info[index].reference_flag = 0;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f4540c_606ec0a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-05T04:09:36Z",
+      "side": 1,
+      "message": "Looks like some important config will be disappear.  PTAL if anything we should fix.",
+      "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

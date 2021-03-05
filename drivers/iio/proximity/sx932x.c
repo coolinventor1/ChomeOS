@@ -1260,7 +1260,7 @@ static int sx932x_init_device(struct iio_dev *indio_dev)
 		return -ENODEV;
 	}
 
-	ret = regmap_write(data->regmap, SX932X_REG_IRQ_MSK, 0);
+	ret = regmap_write(data->regmap, SX932X_REG_IRQ_MSK, 0x60);
 	if (ret < 0)
 		return ret;
 

@@ -271,6 +271,16 @@ static inline PVRSRV_ERROR _ValidateParams(IMG_UINT32 ui32NumPhysChunks,
 	IMG_BOOL bIsSparse = (ui32NumVirtChunks != ui32NumPhysChunks ||
 			ui32NumVirtChunks > 1) ? IMG_TRUE : IMG_FALSE;
 
+	if (ui32NumPhysChunks == 0 && ui32NumVirtChunks == 0)
+	{
+		PVR_DPF((PVR_DBG_ERROR,
+			 "%s: Number of physical chunks and number of virtual chunks "
+			 "cannot be both 0",
+			 __func__));
+
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
 	/* Protect against ridiculous page sizes */
 	if (uiLog2AllocPageSize > RGX_HEAP_2MB_PAGE_SHIFT)
 	{
@@ -418,7 +428,20 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
 		psDevNode->psDevConfig->pfnCheckMemAllocSize;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
-	PVR_UNREFERENCED_PARAMETER(uiAnnotationLength);
+
+	if (!uiAnnotationLength)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s invalid in %s()",
+			 "uiAnnotationLength", __func__));
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
+	if (!pszAnnotation)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s invalid in %s()",
+			 "pszAnnotation", __func__));
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
 
 	eError = _ValidateParams(ui32NumPhysChunks,
 	                         ui32NumVirtChunks,

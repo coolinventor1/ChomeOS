@@ -567,6 +567,13 @@ PMRCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
 	PMR *psPMR = NULL;
 	PVRSRV_ERROR eError;
 
+	if (!pszAnnotation)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s invalid in %s()",
+			 pszAnnotation, __func__));
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
 	eError = _PMRCreate(uiLogicalSize,
 	                    uiChunkSize,
 	                    ui32NumPhysChunks,

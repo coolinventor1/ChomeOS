@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0619a2_ecc45163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-05T16:33:04Z",
+      "side": 1,
+      "message": "At least one of these configs seems wrong. See comment about the IOMMU one. Also note that:\n* dts changes and config changes shouldn\u0027t be together in one CL.\n* When you add a config, you should be normalizing it or else you add work for someone else.  See CL:2735734",
+      "revId": "24bda15aae235b30cce9c72e25292e876d7aaa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1ede8e_25699c2c",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 61
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-05T16:33:04Z",
+      "side": 1,
+      "message": "It\u0027s really hard to believe that you need to turn this on and it\u0027s a sign that something is wrong somewhere. This config should _only_ be enabling an iommu driver that\u0027s supports the compatible string \"qcom,msm-iommu-v1\" and a grep shows that only on \"msm8916.dtsi\".",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "24bda15aae235b30cce9c72e25292e876d7aaa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

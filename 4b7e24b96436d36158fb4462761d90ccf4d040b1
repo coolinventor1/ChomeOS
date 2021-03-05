@@ -24,6 +24,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63ea452_a2ba71cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-05T22:18:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4b7e24b96436d36158fb4462761d90ccf4d040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d76d4c8_7f7367b2",
+        "filename": "drivers/media/common/cx2341x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-05T22:18:27Z",
+      "side": 1,
+      "message": "don\u0027t know the history here. \nbut thought only changing this one to \"CODEC\" looked strange to me.",
+      "revId": "4b7e24b96436d36158fb4462761d90ccf4d040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8a5b78_3a2b7bec",

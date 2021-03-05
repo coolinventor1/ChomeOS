@@ -1493,10 +1493,6 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 
 	anx7625_usb_two_ports_update(ctx);
 
-	// dp off, power off last
-	if (atomic_read(&ctx->power_status) > 1 && !data->has_dp)
-		anx7625_chip_control(ctx, data->has_dp);
-
 	ctx->power_handled = true;
 	wake_up(&ctx->queue);
 
@@ -1956,7 +1952,8 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm enable\n");
 
-	anx7625_low_power_mode_check(ctx, 1);
+	if (!atomic_read(&ctx->power_status))
+		anx7625_low_power_mode_check(ctx, 1);
 
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;

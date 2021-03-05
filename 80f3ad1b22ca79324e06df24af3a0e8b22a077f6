@@ -16,6 +16,23 @@
       "message": "So you dropped these changes, SGTM (but would have been nice to explain)",
       "revId": "80f3ad1b22ca79324e06df24af3a0e8b22a077f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416a49f2_f1b6af38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-05T22:24:54Z",
+      "side": 1,
+      "message": "If Asurada is stateless, can we test this stateful change with Asurada?",
+      "revId": "80f3ad1b22ca79324e06df24af3a0e8b22a077f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

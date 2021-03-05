@@ -33,6 +33,24 @@
       "message": "@Prashant, would you be able to review this re-landing patch and the initial revert?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2728298",
       "revId": "6011322fe250930d478e49bb1045a700a75372cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0aea23_81390eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-05T03:38:08Z",
+      "side": 1,
+      "message": "Sure Casey.\nI think we may want to hold off on this series till the retimer stuff is settled (there are still a few pending bugs regarding it\u0027s enablement, so I\u0027d prefer all that pending code to land).",
+      "parentUuid": "3f00d217_2337b7ea",
+      "revId": "6011322fe250930d478e49bb1045a700a75372cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

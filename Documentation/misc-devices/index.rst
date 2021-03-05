@@ -15,6 +15,7 @@ fit into other categories.
    :maxdepth: 2
 
    eeprom
+   gna
    ibmvmc
    ics932s401
    isl29003

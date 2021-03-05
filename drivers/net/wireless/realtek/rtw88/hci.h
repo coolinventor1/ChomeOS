@@ -27,6 +27,7 @@ struct rtw_hci_ops {
 	void (*write8)(struct rtw_dev *rtwdev, u32 addr, u8 val);
 	void (*write16)(struct rtw_dev *rtwdev, u32 addr, u16 val);
 	void (*write32)(struct rtw_dev *rtwdev, u32 addr, u32 val);
+	void (*flush)(struct rtw_dev *rtwdev);
 };
 
 static inline int rtw_hci_tx_write(struct rtw_dev *rtwdev,
@@ -256,6 +257,12 @@ rtw_write8_mask(struct rtw_dev *rtwdev, u32 addr, u32 mask, u8 data)
 static inline enum rtw_hci_type rtw_hci_type(struct rtw_dev *rtwdev)
 {
 	return rtwdev->hci.type;
+}
+
+static inline void rtw_hci_flush(struct rtw_dev *rtwdev)
+{
+	if (rtwdev->hci.ops->flush)
+		rtwdev->hci.ops->flush(rtwdev);
 }
 
 #endif

@@ -727,6 +727,37 @@ static void rtw_pci_dma_check(struct rtw_dev *rtwdev,
 	rtwpci->rx_tag = (rtwpci->rx_tag + 1) % RX_TAG_MAX;
 }
 
+static void rtw_pci_flush_queue(struct rtw_dev *rtwdev, u8 queue)
+{
+	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
+	struct rtw_pci_tx_ring *ring = &rtwpci->tx_rings[queue];
+	u32 bd_idx_addr = rtw_pci_tx_queue_idx_addr[queue];
+	u32 bd_idx, cur_rp;
+	u8 i;
+
+	for (i = 0; i < 20; i++) {
+		bd_idx = rtw_read32(rtwdev, bd_idx_addr);
+		cur_rp = bd_idx >> 16;
+		cur_rp &= TRX_BD_IDX_MASK;
+
+		if (ring->r.wp == cur_rp)
+			return;
+
+		udelay(1);
+	}
+
+	rtw_warn(rtwdev, "timed out to flush pci ring[%d]\n", queue);
+}
+
+static void rtw_pci_flush(struct rtw_dev *rtwdev)
+{
+	u8 queue;
+
+	for (queue = 0; queue < RTK_MAX_TX_QUEUE_NUM; queue++)
+		if (queue != RTW_TX_QUEUE_BCN)
+			rtw_pci_flush_queue(rtwdev, queue);
+}
+
 static void rtw_pci_tx_kick_off_queue(struct rtw_dev *rtwdev, u8 queue)
 {
 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
@@ -1503,6 +1534,7 @@ static struct rtw_hci_ops rtw_pci_ops = {
 	.write32 = rtw_pci_write32,
 	.write_data_rsvd_page = rtw_pci_write_data_rsvd_page,
 	.write_data_h2c = rtw_pci_write_data_h2c,
+	.flush = rtw_pci_flush,
 };
 
 static int rtw_pci_request_irq(struct rtw_dev *rtwdev, struct pci_dev *pdev)

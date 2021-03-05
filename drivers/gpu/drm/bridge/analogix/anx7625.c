@@ -1451,6 +1451,7 @@ static int anx7625_get_swing_setting(struct device *dev,
 static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
 					  enum typec_orientation orientation)
 {
+	usleep_range(10000, 11000);
 	if (orientation == TYPEC_ORIENTATION_NORMAL) {
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
 				  SW_SEL1_SSRX_B10_B11 | SW_SEL1_ML0_A10_A11);
@@ -1462,6 +1463,7 @@ static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
 				  SW_SEL2_SSTX_B2_B3 | SW_SEL2_ML1_A2_A3);
 	}
+	usleep_range(10000, 11000);
 }
 
 static void anx7625_usb_two_ports_update(struct anx7625_data *ctx)

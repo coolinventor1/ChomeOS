@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d05aa3b_0bf0b20a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391582
+      },
+      "writtenOn": "2021-03-05T04:34:39Z",
+      "side": 1,
+      "message": "There are some code still use -EIO when cros_ec_motion_send_host_cmd() failed.\n```\n$ grep -nr -A2 \"if (cros_ec_motion_send_host_cmd\"\ncros_ec_sensors.c:69:           if (cros_ec_motion_send_host_cmd(\u0026st-\u003ecore, 0)) {\ncros_ec_sensors.c-70-                   ret \u003d -EIO;\ncros_ec_sensors.c-71-                   break;\n--\ncros_ec_sensors.c:86:           if (cros_ec_motion_send_host_cmd(\u0026st-\u003ecore, 0)) {\ncros_ec_sensors.c-87-                   ret \u003d -EIO;\ncros_ec_sensors.c-88-                   break;\n--\ncros_ec_sensors.c:157:          if (cros_ec_motion_send_host_cmd(\u0026st-\u003ecore, 0))\ncros_ec_sensors.c-158-                  ret \u003d -EIO;\ncros_ec_sensors.c-159-          break;\n--\ncros_ec_sensors.c:171:          if (cros_ec_motion_send_host_cmd(\u0026st-\u003ecore, 0)) {\ncros_ec_sensors.c-172-                  ret \u003d -EIO;\ncros_ec_sensors.c-173-          } else {\n--\ncros_ec_sensors_core.c:330:             if (cros_ec_motion_send_host_cmd(state, 0)) {\ncros_ec_sensors_core.c-331-                     dev_warn(dev, \"Can not access sensor info\\n\");\ncros_ec_sensors_core.c-332-                     return -EIO;\n--\ncros_ec_sensors_core.c:797:             if (cros_ec_motion_send_host_cmd(st, 0))\ncros_ec_sensors_core.c-798-                     ret \u003d -EIO;\ncros_ec_sensors_core.c-799-             break;\n```\nAre you going to modify them, too?",
+      "revId": "1e5b1cc9a50423328443bb89bb05747b2647bada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ef5533_064f4fce",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-05T00:57:07Z",
+      "side": 1,
+      "message": "sorry, I did not cherry-pick properly.",
+      "parentUuid": "5df6f92e_bb535960",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "da03cdb99b0a2076a5632d4125330d4a8839120a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8628f547_4f35fc64",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-19T06:20:02Z",
       "side": 1,
       "message": "Why it still return -EIO?",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "da03cdb99b0a2076a5632d4125330d4a8839120a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f21f4f9_0cae01b0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-05T00:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8628f547_4f35fc64",
       "range": {
         "startLine": 98,
         "startChar": 3,

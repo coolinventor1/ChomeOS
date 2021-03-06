@@ -89,6 +89,7 @@ static int gna_dev_init(struct gna_private *gna_priv, struct pci_dev *pcidev,
 			const struct pci_device_id *pci_id)
 {
 	u32 bld_reg;
+	int ret;
 
 	pci_set_drvdata(pcidev, gna_priv);
 
@@ -102,7 +103,9 @@ static int gna_dev_init(struct gna_private *gna_priv, struct pci_dev *pcidev,
 
 	if (gna_mmu_alloc(gna_priv)) {
 		dev_err(&gna_priv->dev, "gna mmu allocation failed\n");
-		return -EFAULT;
+		ret = -EFAULT;
+		goto err_pci_drvdata_unset;
+
 	}
 	dev_dbg(&pcidev->dev, "maximum memory size %llu num pd %d\n",
 		gna_priv->info.max_hw_mem, gna_priv->info.num_pagetables);
@@ -111,6 +114,7 @@ static int gna_dev_init(struct gna_private *gna_priv, struct pci_dev *pcidev,
 		gna_priv->info.desc_info.mmu_info.vamax_size);
 
 	mutex_init(&gna_priv->mmu_lock);
+	init_waitqueue_head(&gna_priv->busy_waitq);
 
 	mutex_init(&gna_priv->filelist_lock);
 	INIT_LIST_HEAD(&gna_priv->file_list);
@@ -119,15 +123,30 @@ static int gna_dev_init(struct gna_private *gna_priv, struct pci_dev *pcidev,
 
 	idr_init(&gna_priv->memory_idr);
 	mutex_init(&gna_priv->memidr_lock);
+
+	gna_priv->request_wq = create_singlethread_workqueue("gna_request_wq");
+	if (!gna_priv->request_wq) {
+		dev_err(&pcidev->dev, "could not create wq for gna device\n");
+		ret = -EFAULT;
+		goto err_pci_drvdata_unset;
+	}
 	mutex_init(&gna_priv->reqlist_lock);
 	INIT_LIST_HEAD(&gna_priv->request_list);
 
 	return 0;
+
+err_pci_drvdata_unset:
+	pci_set_drvdata(pcidev, NULL);
+
+	return ret;
 }
 
 /* Reverse gna_dev_init() */
 static void gna_dev_deinit(struct gna_private *gna_priv)
 {
+	flush_workqueue(gna_priv->request_wq);
+	destroy_workqueue(gna_priv->request_wq);
+
 	idr_destroy(&gna_priv->memory_idr);
 	gna_mmu_free(gna_priv);
 	pci_set_drvdata(gna_priv->pdev, NULL);

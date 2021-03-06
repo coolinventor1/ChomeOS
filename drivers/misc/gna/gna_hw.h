@@ -71,6 +71,7 @@ struct gna_private;
 struct gna_compute_cfg;
 
 void gna_abort_hw(struct gna_private *gna_priv);
+bool gna_hw_perf_enabled(struct gna_private *gna_priv);
 int gna_parse_hw_status(struct gna_private *gna_priv, u32 hw_status);
 void gna_print_error_status(struct gna_private *gna_priv, u32 hw_status);
 void gna_start_scoring(struct gna_private *gna_priv, void __iomem *addr,

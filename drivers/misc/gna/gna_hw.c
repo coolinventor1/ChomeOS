@@ -49,6 +49,14 @@ void gna_print_error_status(struct gna_private *gna_priv, u32 hw_status)
 		dev_dbg(&gna_priv->dev, "GNA error: Saturation Reached !\n");
 }
 
+bool gna_hw_perf_enabled(struct gna_private *gna_priv)
+{
+	void __iomem *addr = gna_priv->bar0.mem_addr;
+	u32 ctrl = gna_reg_read(addr, GNA_MMIO_CTRL);
+
+	return FIELD_GET(GNA_CTRL_COMP_STATS_EN, ctrl) ? true : false;
+}
+
 void gna_start_scoring(struct gna_private *gna_priv, void __iomem *addr,
 		       struct gna_compute_cfg *compute_cfg)
 {

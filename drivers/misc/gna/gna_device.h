@@ -46,6 +46,8 @@ struct gna_private {
 	struct device dev;
 	struct cdev cdev;
 
+	u32 hw_status;
+
 	/* device related resources */
 	struct gna_pci_bar bar0;
 	struct gna_drv_info info;
@@ -55,9 +57,15 @@ struct gna_private {
 	/* lock protecting mmu structure */
 	struct mutex mmu_lock;
 
+	/* device busy indicator */
+	bool busy;
+
+	struct wait_queue_head busy_waitq;
+
 	/* requests */
 	struct list_head request_list;
 	struct mutex reqlist_lock;	/* protects request_list */
+	struct workqueue_struct *request_wq;
 	atomic_t request_count;
 
 	/* memory objects */

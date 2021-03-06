@@ -50,6 +50,8 @@ enum venc_start_opt {
  * @VENC_SET_PARAM_SKIP_FRAME: set H264 skip one frame
  * @VENC_SET_PARAM_PREPEND_HEADER: set H264 prepend SPS/PPS before IDR
  * @VENC_SET_PARAM_TS_MODE: set VP8 temporal scalability mode
+ * @VENC_SET_PARAM_MAX_QP: set Max quantization parameter
+ * @VENC_SET_PARAM_MIN_QP: set Min quantization parameter
  */
 enum venc_set_param_type {
 	VENC_SET_PARAM_ENC,
@@ -61,6 +63,8 @@ enum venc_set_param_type {
 	VENC_SET_PARAM_SKIP_FRAME,
 	VENC_SET_PARAM_PREPEND_HEADER,
 	VENC_SET_PARAM_TS_MODE,
+	VENC_SET_PARAM_MAX_QP,
+	VENC_SET_PARAM_MIN_QP,
 };
 
 /*
@@ -77,6 +81,8 @@ enum venc_set_param_type {
  * @intra_period: intra frame period
  * @bitrate: target bitrate in bps
  * @gop_size: group of picture size
+ * @h264_max_qp: Max value for H.264 quantization parameter
+ * @h264_min_qp: Min value for H.264 quantization parameter
  */
 struct venc_enc_param {
 	enum venc_yuv_fmt input_yuv_fmt;
@@ -90,6 +96,8 @@ struct venc_enc_param {
 	unsigned int intra_period;
 	unsigned int bitrate;
 	unsigned int gop_size;
+	unsigned int h264_max_qp;
+	unsigned int h264_min_qp;
 };
 
 /**

@@ -64,9 +64,14 @@ static int vidioc_venc_s_ctrl(struct v4l2_ctrl *ctrl)
 		p->rc_frame = ctrl->val;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_MAX_QP:
-		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_H264_MAX_QP val = %d",
-			       ctrl->val);
+		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_H264_MAX_QP val = %d\n",ctrl->val);
 		p->h264_max_qp = ctrl->val;
+		ctx->param_change |= MTK_ENCODE_PARAM_MAX_QP;
+		break;
+	case V4L2_CID_MPEG_VIDEO_H264_MIN_QP:
+		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_H264_MIN_QP val = %d\n",ctrl->val);
+		p->h264_min_qp = ctrl->val;
+		ctx->param_change |= MTK_ENCODE_PARAM_MIN_QP;
 		break;
 	case V4L2_CID_MPEG_VIDEO_HEADER_MODE:
 		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_HEADER_MODE val = %d",
@@ -389,6 +394,8 @@ static void mtk_venc_set_param(struct mtk_vcodec_ctx *ctx,
 	param->intra_period = enc_params->intra_period;
 	param->gop_size = enc_params->gop_size;
 	param->bitrate = enc_params->bitrate;
+	param->h264_max_qp = enc_params->h264_max_qp;
+	param->h264_min_qp = enc_params->h264_min_qp;
 
 	mtk_v4l2_debug(0,
 		"fmt 0x%x, P/L %d/%d, w/h %d/%d, buf %d/%d, fps/bps %d/%d, gop %d, i_period %d",
@@ -1165,6 +1172,24 @@ static int mtk_venc_param_change(struct mtk_vcodec_ctx *ctx)
 						 NULL);
 	}
 
+	if (!ret && mtk_buf->param_change & MTK_ENCODE_PARAM_MAX_QP) {
+		enc_prm.h264_max_qp = mtk_buf->enc_params.h264_max_qp;
+		mtk_v4l2_debug(1,"[%d], change param max qp=%d",
+				ctx->id, enc_prm.h264_max_qp);
+		ret |= venc_if_set_param(ctx,
+					VENC_SET_PARAM_MAX_QP,
+					&enc_prm);
+	}
+
+	if (!ret && mtk_buf->param_change & MTK_ENCODE_PARAM_MIN_QP) {
+		enc_prm.h264_min_qp = mtk_buf->enc_params.h264_min_qp;
+		mtk_v4l2_debug(1,"[%d], change param min qp=%d",
+				ctx->id, enc_prm.h264_min_qp);
+		ret |= venc_if_set_param(ctx,
+					VENC_SET_PARAM_MIN_QP,
+					&enc_prm);
+	}
+
 	mtk_buf->param_change = MTK_ENCODE_PARAM_NONE;
 
 	if (ret) {
@@ -1399,6 +1424,8 @@ int mtk_vcodec_enc_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 			0, 1, 1, 1);
 	v4l2_ctrl_new_std(handler, ops, V4L2_CID_MPEG_VIDEO_H264_MAX_QP,
 			0, 51, 1, 51);
+	v4l2_ctrl_new_std(handler, ops, V4L2_CID_MPEG_VIDEO_H264_MIN_QP,
+			0, 51, 1, 0);
 	v4l2_ctrl_new_std(handler, ops, V4L2_CID_MPEG_VIDEO_H264_I_PERIOD,
 			0, 65535, 1, 0);
 	v4l2_ctrl_new_std(handler, ops, V4L2_CID_MPEG_VIDEO_GOP_SIZE,

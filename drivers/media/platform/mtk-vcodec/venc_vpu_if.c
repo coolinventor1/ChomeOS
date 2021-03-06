@@ -175,12 +175,14 @@ int vpu_enc_set_param(struct venc_vpu_inst *vpu,
 	switch (id) {
 	case VENC_SET_PARAM_ENC:
 		if (is_ext) {
-			out.base.data_item = 3;
+			out.base.data_item = 5;
 			out.base.data[0] =
 				venc_enc_param_crop_right(vpu, enc_param);
 			out.base.data[1] =
 				venc_enc_param_crop_bottom(enc_param);
 			out.base.data[2] = venc_enc_param_num_mb(enc_param);
+			out.base.data[3] = enc_param->h264_max_qp;
+			out.base.data[4] = enc_param->h264_min_qp;
 		} else {
 			out.base.data_item = 0;
 		}
@@ -206,6 +208,14 @@ int vpu_enc_set_param(struct venc_vpu_inst *vpu,
 		break;
 	case VENC_SET_PARAM_SKIP_FRAME:
 		out.base.data_item = 0;
+		break;
+	case VENC_SET_PARAM_MAX_QP:
+		out.base.data_item = 1;
+		out.base.data[0] = enc_param->h264_max_qp;
+		break;
+	case VENC_SET_PARAM_MIN_QP:
+		out.base.data_item = 1;
+		out.base.data[0] = enc_param->h264_min_qp;
 		break;
 	default:
 		mtk_vcodec_err(vpu, "id %d not supported", id);

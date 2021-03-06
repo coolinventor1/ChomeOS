@@ -89,6 +89,8 @@ enum mtk_encode_param {
 	MTK_ENCODE_PARAM_INTRA_PERIOD = (1 << 2),
 	MTK_ENCODE_PARAM_FORCE_INTRA = (1 << 3),
 	MTK_ENCODE_PARAM_GOP_SIZE = (1 << 4),
+	MTK_ENCODE_PARAM_MAX_QP = (1 << 5),
+	MTK_ENCODE_PARAM_MIN_QP = (1 << 6),
 };
 
 enum mtk_fmt_type {
@@ -153,6 +155,7 @@ struct mtk_q_data {
  * @framerate_denom: frame rate denominator. ex: framerate_num=30 and
  *		     framerate_denom=1 means FPS is 30
  * @h264_max_qp: Max value for H.264 quantization parameter
+ * @h264_min_qp: Min value for H.264 quantization parameter
  * @h264_profile: V4L2 defined H.264 profile
  * @h264_level: V4L2 defined H.264 level
  * @force_intra: force/insert intra frame
@@ -168,6 +171,7 @@ struct mtk_enc_params {
 	unsigned int	framerate_num;
 	unsigned int	framerate_denom;
 	unsigned int	h264_max_qp;
+	unsigned int	h264_min_qp;
 	unsigned int	h264_profile;
 	unsigned int	h264_level;
 	unsigned int	force_intra;

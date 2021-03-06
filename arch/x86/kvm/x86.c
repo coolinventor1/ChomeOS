@@ -212,6 +212,11 @@ struct kvm_stats_debugfs_item debugfs_entries[] = {
 	{ "nx_largepages_splitted", VM_STAT(nx_lpage_splits, .mode = 0444) },
 	{ "max_mmu_page_hash_collisions",
 		VM_STAT(max_mmu_page_hash_collisions) },
+
+	{ "pause_exit", VCPU_STAT(pause_exit) },
+	{ "pause_exit_preempt", VCPU_STAT(pause_exit_preempt) },
+	{ "pause_exit_preempt__nested", VCPU_STAT(pause_exit_preempt_nested) },
+
 	{ NULL }
 };
 
@@ -7931,25 +7936,14 @@ static inline bool kvm_vcpu_running(struct kvm_vcpu *vcpu)
 	if (is_guest_mode(vcpu) && kvm_x86_ops->check_nested_events)
 		kvm_x86_ops->check_nested_events(vcpu);
 
-	return (vcpu->arch.mp_state == KVM_MP_STATE_RUNNABLE &&
-		!vcpu->arch.apf.halted);
-}
+	if (vcpu->arch.mp_state == KVM_MP_STATE_RUNNABLE) {
+		if (!vcpu->arch.apf.halted)
+			return true;
+		//if (vcpu->arch.boost_vcpu)
+		//	return true;
+	}
 
-static int
-kvm_vcpu_preempt_count(struct kvm_vcpu *vcpu)
-{
-	int count, ret;
-
-	if (!vcpu->arch.preempt_count_enabled)
-		return 0;
-
-	pagefault_disable();
-	ret = kvm_read_guest_cached(vcpu->kvm, &vcpu->arch.preempt_count_g2h,
-	    &count, sizeof(int));
-	pagefault_enable();
-	if (likely(!ret))
-		return count & ~0x80000000;
-	return 0;
+	return false;
 }
 
 static int vcpu_run(struct kvm_vcpu *vcpu)
@@ -7965,7 +7959,7 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 			r = vcpu_enter_guest(vcpu);
 		} else {
 			r = vcpu_block(kvm, vcpu);
-			vcpu->arch.was_boosted = 0;
+			vcpu->arch.boost_vcpu = false;
 		}
 
 		if (r <= 0)
@@ -7992,25 +7986,17 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 			break;
 		}
 		if (need_resched()) {
-			int count;
-			if (!vcpu->arch.was_boosted && (count =
-			    kvm_vcpu_preempt_count(vcpu)) != 0) {
-				trace_printk("boosting count %lx\n", count);
-				vcpu->arch.was_boosted = 1;
+			if (vcpu->arch.boost_vcpu)
 				continue;
-			} else if (vcpu->arch.was_boosted)
-				trace_printk("not boosting again count"
-				    " %lx\n", count);
+
 			srcu_read_unlock(&kvm->srcu, vcpu->srcu_idx);
 			cond_resched();
 			vcpu->srcu_idx = srcu_read_lock(&kvm->srcu);
-		} else
-			vcpu->arch.was_boosted = 0;
+		}
 	}
 
 	srcu_read_unlock(&kvm->srcu, vcpu->srcu_idx);
-	vcpu->arch.was_boosted = 0;
-
+	vcpu->arch.boost_vcpu = false;
 	return r;
 }
 
@@ -9056,6 +9042,8 @@ int kvm_arch_vcpu_init(struct kvm_vcpu *vcpu)
 	vcpu->arch.pending_external_vector = -1;
 	vcpu->arch.preempted_in_kernel = false;
 
+	ratelimit_state_init(&vcpu->arch.boost_rs, HZ / 200, 42 >> 3);
+	vcpu->arch.boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
 	kvm_hv_vcpu_init(vcpu);
 
 	return 0;

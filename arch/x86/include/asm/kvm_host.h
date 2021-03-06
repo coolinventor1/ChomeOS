@@ -36,6 +36,7 @@
 #include <asm/asm.h>
 #include <asm/kvm_page_track.h>
 #include <asm/hyperv-tlfs.h>
+#include <linux/ratelimit.h>
 
 #define KVM_MAX_VCPUS 288
 #define KVM_SOFT_MAX_VCPUS 240
@@ -712,9 +713,10 @@ struct kvm_vcpu_arch {
 		struct gfn_to_hva_cache data;
 	} pv_eoi;
 
-	bool preempt_count_enabled;
-	bool was_boosted;
-	struct gfn_to_hva_cache preempt_count_g2h;
+	bool				preempt_count_enabled;
+	bool				boost_vcpu;
+	struct ratelimit_state		boost_rs;
+	struct gfn_to_hva_cache		preempt_count_g2h;
 
 	/*
 	 * Indicate whether the access faults on its page table in guest
@@ -940,6 +942,10 @@ struct kvm_vcpu_stat {
 	u64 irq_injections;
 	u64 nmi_injections;
 	u64 req_event;
+
+	u64 pause_exit;
+	u64 pause_exit_preempt;
+	u64 pause_exit_preempt_nested;
 };
 
 struct x86_instruction_info;

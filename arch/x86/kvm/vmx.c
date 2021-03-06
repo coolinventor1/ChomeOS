@@ -8018,6 +8018,46 @@ static __exit void hardware_unsetup(void)
 	free_kvm_area();
 }
 
+static int vcpu_preempt_count(struct kvm_vcpu *vcpu)
+{
+	int count, ret;
+
+	if (!vcpu->arch.preempt_count_enabled)
+		return 0;
+
+	pagefault_disable();
+	ret = kvm_read_guest_cached(vcpu->kvm, &vcpu->arch.preempt_count_g2h,
+				    &count, sizeof(int));
+	pagefault_enable();
+
+	if (likely(!ret))
+		return count & ~0x80000000;
+
+	return 0;
+}
+
+static bool should_boost_vcpu(struct kvm_vcpu *vcpu)
+{
+	int pc = vcpu_preempt_count(vcpu);
+
+	++vcpu->stat.pause_exit;
+
+	if (pc) {
+		if (vcpu->arch.boost_vcpu)
+			++vcpu->stat.pause_exit_preempt_nested;
+		else
+			++vcpu->stat.pause_exit_preempt;
+
+		if (__ratelimit(&vcpu->arch.boost_rs)) {
+			vcpu->arch.boost_vcpu = true;
+			return true;
+		}
+	}
+
+	vcpu->arch.boost_vcpu = false;
+	return false;
+}
+
 /*
  * Indicate a busy-waiting vcpu in spinlock. We do not enable the PAUSE
  * exiting, so only get here on cpu with PAUSE-Loop-Exiting.
@@ -8027,13 +8067,15 @@ static int handle_pause(struct kvm_vcpu *vcpu)
 	if (!kvm_pause_in_guest(vcpu->kvm))
 		grow_ple_window(vcpu);
 
-	/*
-	 * Intel sdm vol3 ch-25.1.3 says: The "PAUSE-loop exiting"
-	 * VM-execution control is ignored if CPL > 0. OTOH, KVM
-	 * never set PAUSE_EXITING and just set PLE if supported,
-	 * so the vcpu must be CPL=0 if it gets a PAUSE exit.
-	 */
-	kvm_vcpu_on_spin(vcpu, true);
+	if (!should_boost_vcpu(vcpu)) {
+		/*
+		 * Intel sdm vol3 ch-25.1.3 says: The "PAUSE-loop exiting"
+		 * VM-execution control is ignored if CPL > 0. OTOH, KVM
+		 * never set PAUSE_EXITING and just set PLE if supported,
+		 * so the vcpu must be CPL=0 if it gets a PAUSE exit.
+		 */
+		kvm_vcpu_on_spin(vcpu, true);
+	}
 	return kvm_skip_emulated_instruction(vcpu);
 }
 

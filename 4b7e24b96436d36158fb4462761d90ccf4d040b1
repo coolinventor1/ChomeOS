@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fe63feb_3b21f510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-08T09:45:53Z",
+      "side": 1,
+      "message": "Yes, this is a codec used for testing purposes only that was not merged in 4.19.",
+      "parentUuid": "dab78aaa_5c775885",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "4b7e24b96436d36158fb4462761d90ccf4d040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b63ea452_a2ba71cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c986d1_0eb47016",
+        "filename": "drivers/media/common/cx2341x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-08T09:45:53Z",
+      "side": 1,
+      "message": "I agree that looks weird, but that\u0027s correct re: upstream and this driver is not used in Chromium OS anyway.",
+      "parentUuid": "9d76d4c8_7f7367b2",
+      "revId": "4b7e24b96436d36158fb4462761d90ccf4d040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8a5b78_3a2b7bec",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-05T08:14:57Z",
       "side": 1,
       "message": "this should stay DECODING_MODE I believe.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "4b7e24b96436d36158fb4462761d90ccf4d040b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9755995_ba3be107",
+        "filename": "include/media/h264-ctrls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-08T09:45:53Z",
+      "side": 1,
+      "message": "Oh, nice catch. I don\u0027t know why this one diverged in our tree, but the following CL reconciles with upstream anyway.",
+      "parentUuid": "8c8a5b78_3a2b7bec",
       "range": {
         "startLine": 35,
         "startChar": 8,

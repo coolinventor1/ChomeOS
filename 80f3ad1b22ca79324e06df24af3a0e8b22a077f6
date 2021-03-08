@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9e7c76a8_eeccbeaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-08T09:35:16Z",
+      "side": 1,
+      "message": "HEVC headers were not present in 5.4 and I don\u0027t think we are interested in having them.",
+      "parentUuid": "40753dd1_b735b924",
+      "revId": "80f3ad1b22ca79324e06df24af3a0e8b22a077f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "416a49f2_f1b6af38",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-05T22:27:53Z",
       "side": 1,
       "message": "do we need similar Documentation change for kernel 4.19?",
+      "revId": "80f3ad1b22ca79324e06df24af3a0e8b22a077f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980918c0_3b4c67ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-08T09:35:16Z",
+      "side": 1,
+      "message": "No, but the point of taking this patch is to avoid further conflicts with the following ones.",
+      "parentUuid": "416a49f2_f1b6af38",
       "revId": "80f3ad1b22ca79324e06df24af3a0e8b22a077f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

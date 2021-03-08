@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "46211342_f0a3800e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-03-08T05:12:27Z",
+      "side": 1,
+      "message": "Good catch. Supposed to be typo. It is rectified.",
+      "parentUuid": "52e81c81_2bc1a8f9",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "b2b088e6f52b5dd21f9510b742ae302410c6e163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5455a84b_307a2745",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4

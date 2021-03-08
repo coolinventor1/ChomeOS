@@ -51,6 +51,23 @@
       "parentUuid": "34dbb4a8_95df28a0",
       "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0136f3_8ccab974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-08T21:04:11Z",
+      "side": 1,
+      "message": "Let\u0027s wait a minute.  This will conflict with CL:2743679",
+      "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

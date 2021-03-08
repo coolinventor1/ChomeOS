@@ -33,6 +33,24 @@
       "message": "This is just the fun of \"defconfig\".  If something is \"select\"ed by another driver then it falls out of the defconfig.  It\u0027s still there, but implicit.  This can certainly cause problems later if something changes but there\u0027s not much we can do about it.  Spot checking:\n* I2C_QCOM_GENI - selected by a driver in CL:2320596\n* INTERCONNECT_QCOM_SC7180 - selected by a driver in CL:2320596\n* QCOM_CLK_RPMH - selected by a driver in CL:2320596\n* SC_CAMCC_7180 - selected by a driver in CL:2320596\n* SPI_QCOM_GENI - selected by a driver in CL:2320596\n* SPI_QCOM_QSPI - selected by a driver in CL:2320596 (though that makes no sense!)\n* Most of the other things are just movement of configs because the person who added them just jammed them at the end and didn\u0027t normalize. A few newly added configs went away but given that it seems like the person adding them didn\u0027t really understand our config system I\u0027ll assume that they weren\u0027t needed (maybe they were selected by something else or otherwise default).\n\nNOTES from looking at all that:\n* Probably that CL should have been \"depending\" on rather than selecting. I guess it\u0027d be nice to fix that, but the CL that did this was a beast\n* Wow those camx CLs scare me.\n\n+1 to give Tomasz time to look at this.  Any way we can change the code to just depend on rather than selecting some of this stuff?",
       "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e2ef5a_5f1133a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-08T14:27:30Z",
+      "side": 1,
+      "message": "Yeah, CL:2320596 is really a beast.  Thanks for looking at these.",
+      "parentUuid": "34dbb4a8_95df28a0",
+      "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

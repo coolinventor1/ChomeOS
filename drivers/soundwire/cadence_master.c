@@ -483,11 +483,19 @@ cdns_fill_msg_resp(struct sdw_cdns *cdns,
 	for (i = 0; i < count; i++) {
 		if (!(cdns->response_buf[i] & CDNS_MCP_RESP_ACK)) {
 			no_ack = 1;
+<<<<<<< HEAD   (907096 UPSTREAM: net: ipa: initialize all resources)
 			dev_vdbg(cdns->dev, "Msg Ack not received, cmd %d\n", i);
 		}
 		if (cdns->response_buf[i] & CDNS_MCP_RESP_NACK) {
 			nack = 1;
 			dev_err_ratelimited(cdns->dev, "Msg NACK received, cmd %d\n", i);
+=======
+			dev_dbg_ratelimited(cdns->dev, "Msg Ack not received\n");
+		}
+		if (cdns->response_buf[i] & CDNS_MCP_RESP_NACK) {
+			nack = 1;
+			dev_err_ratelimited(cdns->dev, "Msg NACK received\n");
+>>>>>>> BRANCH (c4ca46 Linux 5.4.103)
 		}
 	}
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2f5f80_0d17caec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-03-08T21:26:33Z",
+      "side": 1,
+      "message": "This chunk of patches was mostly for platform telemetry experiments (SoCWatch type info). If you are interested in Crashlog capabilities we can try that as well.",
+      "revId": "ce81e9d281d2318c0ab558b6018556486aea3845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

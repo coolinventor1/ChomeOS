@@ -911,6 +911,21 @@ static bool arm_smmu_has_hw_msi_resv_region(struct device *dev)
 	return has_msi_resv_region;
 }
 
+static int arm_smmu_alloc_cbndx(struct arm_smmu_domain *smmu_domain,
+				struct device *dev, int start,
+				enum arm_smmu_cbar_type cbndx_type)
+{
+	struct arm_smmu_device *smmu = smmu_domain->smmu;
+
+	if (smmu->impl && smmu->impl->alloc_context_bank)
+		return smmu->impl->alloc_context_bank(smmu_domain, dev,
+				start, smmu->num_context_banks,
+				cbndx_type);
+	else
+		return __arm_smmu_alloc_bitmap(smmu->context_map, start,
+				      smmu->num_context_banks);
+}
+
 static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 					struct arm_smmu_device *smmu,
 					struct device *dev)
@@ -1037,14 +1052,7 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 	}
 
 	smmu_domain->smmu = smmu;
-
-	if (smmu->impl && smmu->impl->alloc_context_bank)
-		ret = smmu->impl->alloc_context_bank(smmu_domain, dev,
-				start, smmu->num_context_banks);
-	else
-		ret = __arm_smmu_alloc_bitmap(smmu->context_map, start,
-				      smmu->num_context_banks);
-
+	ret = arm_smmu_alloc_cbndx(smmu_domain, dev, start, cfg->cbar);
 	if (ret < 0) {
 		smmu_domain->smmu = NULL;
 		goto out_unlock;
@@ -1065,7 +1073,8 @@ static int arm_smmu_init_domain_context(struct iommu_domain *domain,
 		/* S1 and S2 must have the same VMID */
 		cfg->vmid = cfg_s1->vmid = cfg->cbndx + 1;
 
-		ret = arm_smmu_alloc_cbndx(smmu_domain, dev, start);
+		ret = arm_smmu_alloc_cbndx(smmu_domain, dev, start,
+					   cfg_s1->cbar);
 		if (ret < 0) {
 			smmu_domain->smmu = NULL;
 			goto out_unlock;

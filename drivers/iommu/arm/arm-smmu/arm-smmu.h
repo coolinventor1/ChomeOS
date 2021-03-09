@@ -450,7 +450,8 @@ struct arm_smmu_impl {
 	irqreturn_t (*global_fault)(int irq, void *dev);
 	irqreturn_t (*context_fault)(int irq, void *dev);
 	int (*alloc_context_bank)(struct arm_smmu_domain *smmu_domain,
-			struct device *dev, int start, int max);
+			struct device *dev, int start, int max,
+			enum arm_smmu_cbar_type cbndx_type);
 };
 
 #define INVALID_SMENDX			-1

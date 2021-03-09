@@ -69,6 +69,24 @@
       "parentUuid": "1ba643ce_6303b23b",
       "revId": "228328aed43452efd48301521562c1dadcff27c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12137ce_2d5fd392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T18:24:54Z",
+      "side": 1,
+      "message": "The same rule applies as for upstream stable releases: If pulling another patch, even if unrelated, prevents a conflict, it should be applied as well. A clean backport means that regressions and subsequent conflicts are less likely to occur in the future.",
+      "parentUuid": "1200ea43_3a1fa000",
+      "revId": "228328aed43452efd48301521562c1dadcff27c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

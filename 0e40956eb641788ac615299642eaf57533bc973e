@@ -16,6 +16,23 @@
       "message": "Ben can you check a 4.19 with an rt5682? I don\u0027t have one.",
       "revId": "0e40956eb641788ac615299642eaf57533bc973e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d69ef67_934586c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-03-09T20:04:42Z",
+      "side": 1,
+      "message": "actually nevermind, I will asked Michael to check",
+      "revId": "0e40956eb641788ac615299642eaf57533bc973e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

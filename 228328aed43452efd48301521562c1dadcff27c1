@@ -51,6 +51,24 @@
       "parentUuid": "71ff8d01_c6af30d4",
       "revId": "228328aed43452efd48301521562c1dadcff27c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1200ea43_3a1fa000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T18:16:08Z",
+      "side": 1,
+      "message": "I did not apply the patch as it was not related to S/G feature and thus \nHowever, I get your point that \"clean backport is always preferrable\" and additionally \"It fixes a performance regression\", which makes it valid to be backported. Let me push it and share details.",
+      "parentUuid": "1ba643ce_6303b23b",
+      "revId": "228328aed43452efd48301521562c1dadcff27c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

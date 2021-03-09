@@ -52,6 +52,24 @@
       "parentUuid": "6886a00a_8264cb3a",
       "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99aff5b5_bdc49e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T17:21:35Z",
+      "side": 1,
+      "message": "Yes, I understand it now.\nAs this patch only enables Scatter/Gather, but not adding any code around \"dc_setup_system_context\" function, I was mainly concerned about the failure reported in this CL too. I understand that it was due to the Relation Chain created by me.\nThis patch had no direct dependency to enable S/G. However, other patches are required to fix white screen issue and an additional side effect of S/G.\nThank you again for looking into it. Apologies for any inconvenience caused.",
+      "parentUuid": "9a7ce0c9_6e836b55",
+      "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

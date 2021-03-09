@@ -91,15 +91,18 @@ static int qcom_adreno_smmu_set_ttbr0_cfg(const void *cookie,
 }
 
 static int qcom_adreno_smmu_alloc_context_bank(struct arm_smmu_domain *smmu_domain,
-		struct device *dev, int start, int count)
+		struct device *dev, int start, int count,
+		enum arm_smmu_cbar_type cbndx_type)
 {
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
 
 	/*
-	 * Assign context bank 0 to the GPU device so the GPU hardware can
-	 * switch pagetables
+	 * Assign context bank 0 (stage-1) to the GPU device so the GPU
+	 * hardware can switch pagetables
 	 */
-	if (qcom_adreno_smmu_is_gpu_device(dev)) {
+	if (qcom_adreno_smmu_is_gpu_device(dev) &&
+	    (cbndx_type == CBAR_TYPE_S1_TRANS_S2_BYPASS ||
+	     cbndx_type == CBAR_TYPE_S1_TRANS_S2_TRANS)) {
 		start = 0;
 		count = 1;
 	} else {
@@ -114,9 +117,25 @@ static int qcom_adreno_smmu_init_context(struct arm_smmu_domain *smmu_domain,
 {
 	struct adreno_smmu_priv *priv;
 
+	/* Leave split pagetable configuration to stage-1 */
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED)
+		return 0;
+
 	/* Only enable split pagetables for the GPU device (SID 0) */
 	if (!qcom_adreno_smmu_is_gpu_device(dev))
 		return 0;
+
+	/*
+	 * On the GPU device we want to process subsequent transactions after a
+	 * fault to keep the GPU from hanging (HUPCF==1 for stage-1).
+	 * Skip split pagetable configuration for nested case.
+	 */
+	if (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED) {
+		smmu_domain->cfg_s1.sctlr_set |= ARM_SMMU_SCTLR_HUPCF;
+		return 0;
+	} else {
+		smmu_domain->cfg.sctlr_set |= ARM_SMMU_SCTLR_HUPCF;
+	}
 
 	/*
 	 * All targets that use the qcom,adreno-smmu compatible string *should*
@@ -126,12 +145,6 @@ static int qcom_adreno_smmu_init_context(struct arm_smmu_domain *smmu_domain,
 	if ((smmu_domain->stage == ARM_SMMU_DOMAIN_S1) &&
 	    (smmu_domain->cfg.fmt == ARM_SMMU_CTX_FMT_AARCH64))
 		pgtbl_cfg->quirks |= IO_PGTABLE_QUIRK_ARM_TTBR1;
-
-	/*
-	 * On the GPU device we want to process subsequent transactions after a
-	 * fault to keep the GPU from hanging
-	 */
-	smmu_domain->cfg.sctlr_set |= ARM_SMMU_SCTLR_HUPCF;
 
 	/*
 	 * Initialize private interface with GPU:

@@ -1307,9 +1307,13 @@ static bool cpu_has_broken_dbm(void)
 	/* List of CPUs which have broken DBM support. */
 	static const struct midr_range cpus[] = {
 #ifdef CONFIG_ARM64_ERRATUM_1024718
+<<<<<<< HEAD   (29b06e CHROMIUM: arm64: dts: qcom: Fix sc7180 limozeen-nots primary)
 		MIDR_RANGE(MIDR_CORTEX_A55, 0, 0, 1, 0),  // A55 r0p0 -r1p0
 		/* Kryo4xx Silver (rdpe => r1p0) */
 		MIDR_REV(MIDR_QCOM_KRYO_4XX_SILVER, 0xd, 0xe),
+=======
+		MIDR_ALL_VERSIONS(MIDR_CORTEX_A55),
+>>>>>>> BRANCH (84d5d3 Linux 5.4.104)
 #endif
 		{},
 	};

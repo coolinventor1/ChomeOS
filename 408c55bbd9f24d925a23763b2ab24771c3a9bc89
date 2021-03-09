@@ -34,6 +34,24 @@
       "parentUuid": "740526ce_27ce2855",
       "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7ce0c9_6e836b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T16:37:32Z",
+      "side": 1,
+      "message": "All code still needs to pass build tests, and the function does not build for allmodconfig because that disables DRM_AMD_DC_DCN. The failure is caused by the next patch, which calls the function unconditionally. That is unacceptable; I\u0027ll mark that patch CR-2.",
+      "parentUuid": "6886a00a_8264cb3a",
+      "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

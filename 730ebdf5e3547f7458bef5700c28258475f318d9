@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c670af_e3d92a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-09T20:55:11Z",
+      "side": 1,
+      "message": "+2ed the series for v5.10 too.\n\nI removed the auto CQ+2, since I\u0027d prefer you explicitly submit these to CQ once when you\u0027re satisfied that they\u0027ve landed on the other kernels without regression.",
+      "revId": "730ebdf5e3547f7458bef5700c28258475f318d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -87,6 +87,24 @@
       "parentUuid": "1200ea43_3a1fa000",
       "revId": "228328aed43452efd48301521562c1dadcff27c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55376f81_6ad41af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T19:49:10Z",
+      "side": 1,
+      "message": "Agree. Thank you for sharing the information.\nAdded the patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2744847 as suggested, and now this patch could also apply cleanly.\nI will remember and try to follow the approach in future CLs too.\nKindly review the patch series. Thank you.",
+      "parentUuid": "e12137ce_2d5fd392",
+      "revId": "228328aed43452efd48301521562c1dadcff27c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

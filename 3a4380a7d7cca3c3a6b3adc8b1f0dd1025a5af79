@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa94f13a_0e1042c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-09T03:27:50Z",
+      "side": 1,
+      "message": "Verified pass on the devices within spherion-fw.13814.0 :\n\u003eBT/Wifi module: realtek \n\u003eAudio: speaker, ear phone\u0026mic, and d-mic\n\u003etouch-pad: elan\n\u003e14\" panel - no-touch\n\n",
+      "revId": "3a4380a7d7cca3c3a6b3adc8b1f0dd1025a5af79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

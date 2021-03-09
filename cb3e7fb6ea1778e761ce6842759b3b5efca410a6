@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1640eb9d_bbc20574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294890
+      },
+      "writtenOn": "2021-03-09T10:02:05Z",
+      "side": 1,
+      "message": "I am not a kernel perf impl expert, but this change looks safe to me.",
+      "revId": "cb3e7fb6ea1778e761ce6842759b3b5efca410a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

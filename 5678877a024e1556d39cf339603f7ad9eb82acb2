@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a983115_e469302d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-09T16:59:18Z",
+      "side": 1,
+      "message": "Don\u0027t waste the CQ\u0027s time. This can\u0027t land until audio team resolves things. See the last CL in the chain here.",
+      "revId": "5678877a024e1556d39cf339603f7ad9eb82acb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

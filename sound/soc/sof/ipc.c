@@ -227,6 +227,8 @@ static int tx_wait_done(struct snd_sof_ipc *ipc, struct snd_sof_ipc_msg *msg,
 	return ret;
 }
 
+extern void ipc_log_msg_data(struct snd_sof_dev *sdev, u8 *text, uint32_t cmd, void *msg_data);
+
 /* send IPC message from host to DSP */
 static int sof_ipc_tx_message_unlocked(struct snd_sof_ipc *ipc, u32 header,
 				       void *msg_data, size_t msg_bytes,
@@ -274,7 +276,7 @@ static int sof_ipc_tx_message_unlocked(struct snd_sof_ipc *ipc, u32 header,
 		return ret;
 	}
 
-	ipc_log_header(sdev->dev, "ipc tx", msg->header);
+	ipc_log_msg_data(sdev, "ipc tx", msg->header, msg_data);
 
 	/* now wait for completion */
 	if (!ret)

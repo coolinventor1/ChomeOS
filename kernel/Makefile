@@ -48,9 +48,13 @@ obj-y += livepatch/
 obj-y += dma/
 obj-y += entry/
 
+<<<<<<< HEAD   (e63561 UPSTREAM: drm/amd/display: add S/G support for Renoir)
 obj-$(CONFIG_ALT_SYSCALL) += alt-syscall.o
 
 obj-$(CONFIG_CHECKPOINT_RESTORE) += kcmp.o
+=======
+obj-$(CONFIG_KCMP) += kcmp.o
+>>>>>>> BRANCH (b67214 Linux 5.10.22)
 obj-$(CONFIG_FREEZER) += freezer.o
 obj-$(CONFIG_PROFILING) += profile.o
 obj-$(CONFIG_STACKTRACE) += stacktrace.o

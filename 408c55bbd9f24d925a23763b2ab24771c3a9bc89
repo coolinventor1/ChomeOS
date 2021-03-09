@@ -16,6 +16,24 @@
       "message": "This is failing with: chromeos-kernel-5_10-5.10.19-r149: ERROR: modpost: \"dc_setup_system_context\" [drivers/gpu/drm/amd/amdgpu/amdgpu.ko] undefined!\n",
       "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6886a00a_8264cb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T07:38:07Z",
+      "side": 1,
+      "message": "Thanks Raul for posting the error. We generally build for chromeos-amd-stoneyridge kernel config and that was verified to PASS. Looks like the function needs to explicitly enabled/disabled based on amd64/arm/arm64-generic config.\nThe code around \"dc_setup_system_context\" function call is not modified at all, not clear why bot reports failure.",
+      "parentUuid": "740526ce_27ce2855",
+      "revId": "408c55bbd9f24d925a23763b2ab24771c3a9bc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

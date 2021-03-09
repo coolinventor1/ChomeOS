@@ -34,6 +34,23 @@
       "parentUuid": "9723b757_6609b73f",
       "revId": "4f4dac9524ebe9423b7e590e721f5127a1ecac80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2aa4b1_4e568e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T18:16:05Z",
+      "side": 1,
+      "message": "Moving forward: v5.10.21 and v5.10.22 are already waiting to be merged.",
+      "revId": "4f4dac9524ebe9423b7e590e721f5127a1ecac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

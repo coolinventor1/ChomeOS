@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ff8d01_c6af30d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T17:31:23Z",
+      "side": 1,
+      "message": "Sean\u0027s automated comment is expected \"This patch differs from the source commit.\"\nSince, we have not backported commit which removes \"amdgpu_check_debugfs_connector_property_change\" function - https://github.com/torvalds/linux/commit/39a71459a032c5ec4862d4ea071431c90bc707b2\nSo, below difference is expected between chrome 5.10 repo vs upstream.\n@@ -894,6 +894,7 @@ static int dm_dmub_hw_init(struct amdgpu_device *adev)\n \treturn 0;\n }\n\nRequest to Review and provide comments. Thank you in advance.",
+      "revId": "228328aed43452efd48301521562c1dadcff27c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

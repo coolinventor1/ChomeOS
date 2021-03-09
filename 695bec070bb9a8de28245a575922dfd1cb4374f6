@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8984e1dd_1dc23cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T19:20:46Z",
+      "side": 1,
+      "message": "dianders@ for drivers/block/zram/zram_drv.c\n  Context conflict:\n    142c518ea0655 (\"BACKPORT: zram: extend zero pages to same element pages\")\n  against:\n    5cc4e064df23b (\"zsmalloc: account the number of compacted pages correctly\")\n  because commit 142c518ea0655 is not in v4.4.y.\n  Pick both sets of changes.\n\ntfiga@ for drivers/media/v4l2-core/v4l2-ioctl.c\n  Conflict:\n    d8a6732eaca27 (\"CHROMIUM: [media] v4l2-core: Use kvmalloc() for potentially big allocations\")\n  against:\n    432b08869893e (\"media: v4l: ioctl: Fix memory leak in video_usercopy\")\n  Pick both changes (use kvmalloc/kvfree)\n\nyuzhao@ for mm/zsmalloc.c\n  Conflicts:\n    210f9c7275de0 (\"BACKPORT: zsmalloc: introduce zspage structure\")\n    a13475fd4d306 (\"UPSTREAM: zsmalloc: separate free_zspage from putback_zspage\")\n  against:\n    5cc4e064df23b (\"zsmalloc: account the number of compacted pages correctly\")\n  Pick both sets of changes\n",
+      "revId": "695bec070bb9a8de28245a575922dfd1cb4374f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

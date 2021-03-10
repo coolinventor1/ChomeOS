@@ -33,6 +33,46 @@
       "message": "+1 for mm",
       "revId": "695bec070bb9a8de28245a575922dfd1cb4374f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e79916_0bc923c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-10T00:02:55Z",
+      "side": 1,
+      "message": "I manually picked the zsmalloc change from upsteram and resolved manually. My resolution was the same as yours except for a difference in whitepsace which seems to have come from the stable tree.  LGTM.",
+      "revId": "695bec070bb9a8de28245a575922dfd1cb4374f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14d0173_dcdccbec",
+        "filename": "mm/zsmalloc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-10T00:02:55Z",
+      "side": 1,
+      "message": "When I resolved this extra space wasn\u0027t there. Not sure where it came from. Oh, I see. It was introduced in the stable tree backport and I picked the original from upstream, so having the extra space matches the 4.4.y tree but not upstream.\n\nI guess it doesn\u0027t matter either way and I guess matching the stable tree is better in this case.",
+      "range": {
+        "startLine": 1732,
+        "startChar": 6,
+        "endLine": 1732,
+        "endChar": 7
+      },
+      "revId": "695bec070bb9a8de28245a575922dfd1cb4374f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

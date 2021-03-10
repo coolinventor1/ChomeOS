@@ -68,6 +68,23 @@
       "message": "Let\u0027s wait a minute.  This will conflict with CL:2743679",
       "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2442959e_7ea42eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-10T17:55:54Z",
+      "side": 1,
+      "message": "NOTE: the CL that enabled the cam configs has been reverted and thus this CL isn\u0027t needed. Abandon?\n\nHopefully when the cam configs are turned on again the CL that does it can normalize things. I\u0027ve also posted CL:2747261 to move many of the \"select\" to \"depends on\".",
+      "revId": "3b7476f29306377bdcf64e79b16a83d128e9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

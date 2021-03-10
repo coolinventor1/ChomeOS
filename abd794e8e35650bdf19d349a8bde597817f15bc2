@@ -16,6 +16,24 @@
       "message": "I will abandon this patch as Daniel confirmed that this particular sysfs entry is not needed for retimer fw update.",
       "revId": "abd794e8e35650bdf19d349a8bde597817f15bc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20259c0_27600a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2021-03-10T22:33:01Z",
+      "side": 1,
+      "message": "Correct!",
+      "parentUuid": "3262c8f2_ae2cc4d9",
+      "revId": "abd794e8e35650bdf19d349a8bde597817f15bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

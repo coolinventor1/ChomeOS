@@ -25,8 +25,6 @@ static int cam_ife_csid_get_dt_properties(struct cam_hw_soc_info *soc_info)
 	csid_soc_info = (struct csid_device_soc_info *)soc_info->soc_private;
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
-	if (rc)
-		return rc;
 
 	return rc;
 }
@@ -61,16 +59,14 @@ int cam_ife_csid_init_soc_resources(struct cam_hw_soc_info *soc_info,
 
 	rc = cam_ife_csid_get_dt_properties(soc_info);
 	if (rc < 0)
-		return rc;
+		goto free_soc_private;
 
 	/* Need to see if we want post process the clock list */
-
-	rc = cam_ife_csid_request_platform_resource(soc_info, csid_irq_handler,
-		irq_data);
+	rc = cam_ife_csid_request_platform_resource(soc_info, csid_irq_handler, irq_data);
 	if (rc < 0) {
 		CAM_ERR(CAM_ISP,
 			"Error Request platform resources failed rc=%d", rc);
-		goto free_soc_private;
+		goto release_dt_prop_resources;
 	}
 
 	memset(&cpas_register_param, 0, sizeof(cpas_register_param));
@@ -90,14 +86,16 @@ int cam_ife_csid_init_soc_resources(struct cam_hw_soc_info *soc_info,
 
 release_soc:
 	cam_soc_util_release_platform_resource(soc_info);
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
 free_soc_private:
 	kfree(soc_private);
+	soc_info->soc_private = NULL;
 
 	return rc;
 }
 
-int cam_ife_csid_deinit_soc_resources(
-	struct cam_hw_soc_info *soc_info)
+void cam_ife_csid_deinit_soc_resources(struct cam_hw_soc_info *soc_info)
 {
 	int rc = 0;
 	struct cam_csid_soc_private       *soc_private;
@@ -105,7 +103,7 @@ int cam_ife_csid_deinit_soc_resources(
 	soc_private = soc_info->soc_private;
 	if (!soc_private) {
 		CAM_ERR(CAM_ISP, "Error soc_private NULL");
-		return -ENODEV;
+		return;
 	}
 
 	rc = cam_cpas_unregister_client(soc_private->cpas_handle);
@@ -113,8 +111,13 @@ int cam_ife_csid_deinit_soc_resources(
 		CAM_ERR(CAM_ISP, "CPAS unregistration failed rc=%d", rc);
 
 	rc = cam_soc_util_release_platform_resource(soc_info);
+	if (rc)
+		CAM_ERR(CAM_ISP, "Release platform resources failed rc=%d", rc);
 
-	return rc;
+	cam_soc_util_release_dt_properties(soc_info);
+
+	kfree(soc_info->soc_private);
+	soc_info->soc_private = NULL;
 }
 
 int cam_ife_csid_enable_soc_resources(

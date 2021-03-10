@@ -4127,7 +4127,7 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 	}
 
 	csid_hw_info = (struct cam_hw_info  *) csid_hw_intf->hw_priv;
-	ife_csid_hw  = (struct cam_ife_csid_hw  *) csid_hw_info->core_info;
+	ife_csid_hw  = (struct cam_ife_csid_hw *) csid_hw_info->core_info;
 
 	ife_csid_hw->hw_intf = csid_hw_intf;
 	ife_csid_hw->hw_info = csid_hw_info;
@@ -4153,7 +4153,7 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 			cam_ife_csid_irq, ife_csid_hw);
 	if (rc < 0) {
 		CAM_ERR(CAM_ISP, "CSID:%d Failed to init_soc", csid_idx);
-		goto err;
+		goto hw_mutex_destroy;
 	}
 
 	ife_csid_hw->hw_intf->hw_ops.get_hw_caps = cam_ife_csid_get_hw_caps;
@@ -4168,75 +4168,78 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 	ife_csid_hw->hw_intf->hw_ops.write       = cam_ife_csid_write;
 	ife_csid_hw->hw_intf->hw_ops.process_cmd = cam_ife_csid_process_cmd;
 
+	/* Initialize the CID resource */
 	num_paths = ife_csid_hw->csid_info->csid_reg->cmn_reg->num_pix +
 		ife_csid_hw->csid_info->csid_reg->cmn_reg->num_rdis;
-	/* Initialize the CID resource */
-	for (i = 0; i < num_paths; i++) {
-		ife_csid_hw->cid_res[i].res_type = CAM_ISP_RESOURCE_CID;
-		ife_csid_hw->cid_res[i].res_id = i;
-		ife_csid_hw->cid_res[i].res_state  =
-					CAM_ISP_RESOURCE_STATE_AVAILABLE;
-		ife_csid_hw->cid_res[i].hw_intf = ife_csid_hw->hw_intf;
+	for (i = 0; i < CAM_IFE_CSID_CID_RES_MAX; i++) {
+		ife_csid_hw->cid_res[i].res_priv = NULL;
+		if (i < num_paths) {
+			ife_csid_hw->cid_res[i].res_type = CAM_ISP_RESOURCE_CID;
+			ife_csid_hw->cid_res[i].res_id = i;
+			ife_csid_hw->cid_res[i].res_state  =
+						CAM_ISP_RESOURCE_STATE_AVAILABLE;
+			ife_csid_hw->cid_res[i].hw_intf = ife_csid_hw->hw_intf;
 
-		cid_data = kzalloc(sizeof(struct cam_ife_csid_cid_data),
-					GFP_KERNEL);
-		if (!cid_data) {
-			rc = -ENOMEM;
-			goto err;
+			cid_data = kzalloc(sizeof(struct cam_ife_csid_cid_data), GFP_KERNEL);
+			if (!cid_data) {
+				rc = -ENOMEM;
+				goto free_cid_res;
+			}
+			ife_csid_hw->cid_res[i].res_priv = cid_data;
 		}
-		ife_csid_hw->cid_res[i].res_priv = cid_data;
 	}
 
 	/* Initialize the IPP resources */
+	ife_csid_hw->ipp_res.res_priv = NULL;
 	if (ife_csid_hw->csid_info->csid_reg->cmn_reg->num_pix) {
 		ife_csid_hw->ipp_res.res_type = CAM_ISP_RESOURCE_PIX_PATH;
 		ife_csid_hw->ipp_res.res_id = CAM_IFE_PIX_PATH_RES_IPP;
 		ife_csid_hw->ipp_res.res_state =
 			CAM_ISP_RESOURCE_STATE_AVAILABLE;
 		ife_csid_hw->ipp_res.hw_intf = ife_csid_hw->hw_intf;
-		path_data = kzalloc(sizeof(*path_data),
-					GFP_KERNEL);
+		path_data = kzalloc(sizeof(*path_data), GFP_KERNEL);
 		if (!path_data) {
 			rc = -ENOMEM;
-			goto err;
+			goto free_cid_res;
 		}
 		ife_csid_hw->ipp_res.res_priv = path_data;
 	}
 
 	/* Initialize PPP resource */
+	ife_csid_hw->ppp_res.res_priv = NULL;
 	if (ife_csid_hw->csid_info->csid_reg->cmn_reg->num_ppp) {
 		ife_csid_hw->ppp_res.res_type = CAM_ISP_RESOURCE_PIX_PATH;
 		ife_csid_hw->ppp_res.res_id = CAM_IFE_PIX_PATH_RES_PPP;
 		ife_csid_hw->ppp_res.res_state =
 			CAM_ISP_RESOURCE_STATE_AVAILABLE;
 		ife_csid_hw->ppp_res.hw_intf = ife_csid_hw->hw_intf;
-		path_data = kzalloc(sizeof(*path_data),
-					GFP_KERNEL);
+		path_data = kzalloc(sizeof(*path_data), GFP_KERNEL);
 		if (!path_data) {
 			rc = -ENOMEM;
-			goto err;
+			goto free_ipp_res;
 		}
 		ife_csid_hw->ppp_res.res_priv = path_data;
 	}
 
 	/* Initialize the RDI resource */
-	for (i = 0; i < ife_csid_hw->csid_info->csid_reg->cmn_reg->num_rdis;
-				i++) {
-		/* res type is from RDI 0 to RDI3 */
-		ife_csid_hw->rdi_res[i].res_type =
-			CAM_ISP_RESOURCE_PIX_PATH;
-		ife_csid_hw->rdi_res[i].res_id = i;
-		ife_csid_hw->rdi_res[i].res_state =
-			CAM_ISP_RESOURCE_STATE_AVAILABLE;
-		ife_csid_hw->rdi_res[i].hw_intf = ife_csid_hw->hw_intf;
-
-		path_data = kzalloc(sizeof(*path_data),
-			GFP_KERNEL);
-		if (!path_data) {
-			rc = -ENOMEM;
-			goto err;
+	num_paths = ife_csid_hw->csid_info->csid_reg->cmn_reg->num_rdis;
+	for (i = 0; i < CAM_IFE_CSID_RDI_MAX; i++) {
+		ife_csid_hw->rdi_res[i].res_priv = NULL;
+		if (i < num_paths) {
+			/* res type is from RDI 0 to RDI3 */
+			ife_csid_hw->rdi_res[i].res_type =
+				CAM_ISP_RESOURCE_PIX_PATH;
+			ife_csid_hw->rdi_res[i].res_id = i;
+			ife_csid_hw->rdi_res[i].res_state =
+				CAM_ISP_RESOURCE_STATE_AVAILABLE;
+			ife_csid_hw->rdi_res[i].hw_intf = ife_csid_hw->hw_intf;
+			path_data = kzalloc(sizeof(*path_data),	GFP_KERNEL);
+			if (!path_data) {
+				rc = -ENOMEM;
+				goto free_rdi_res;
+			}
+			ife_csid_hw->rdi_res[i].res_priv = path_data;
 		}
-		ife_csid_hw->rdi_res[i].res_priv = path_data;
 	}
 
 	ife_csid_hw->csid_debug = 0;
@@ -4256,7 +4259,7 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 
 	if (rc) {
 		CAM_ERR(CAM_ISP, "Unable to create a workq, rc=%d", rc);
-		goto err;
+		goto free_rdi_res;
 	}
 
 	for (i = 0; i < CAM_CSID_WORKQ_NUM_TASK; i++)
@@ -4277,49 +4280,59 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 		rc = cam_csid_ppi_hw_init(&ife_csid_hw->ppi_hw_intf[i], i);
 		if (rc < 0) {
 			CAM_ERR(CAM_ISP, "PPI init failed for PPI %d", i);
-			break;
+			goto workq_destroy;
 		}
 	}
-err:
-	if (rc) {
-		kfree(ife_csid_hw->ipp_res.res_priv);
-		kfree(ife_csid_hw->ppp_res.res_priv);
-		for (i = 0; i <
-			ife_csid_hw->csid_info->csid_reg->cmn_reg->num_rdis;
-			i++)
+
+	return 0;
+
+workq_destroy:
+	cam_req_mgr_workq_destroy(&ife_csid_hw->work);
+free_rdi_res:
+	for (i = 0; i < CAM_IFE_CSID_RDI_MAX; i++)
+		if (ife_csid_hw->rdi_res[i].res_priv)
 			kfree(ife_csid_hw->rdi_res[i].res_priv);
-
-		for (i = 0; i < CAM_IFE_CSID_CID_RES_MAX; i++)
+	if (ife_csid_hw->ppp_res.res_priv)
+		kfree(ife_csid_hw->ppp_res.res_priv);
+free_ipp_res:
+	if (ife_csid_hw->ipp_res.res_priv)
+		kfree(ife_csid_hw->ipp_res.res_priv);
+free_cid_res:
+	for (i = 0; i < CAM_IFE_CSID_CID_RES_MAX; i++)
+		if (ife_csid_hw->cid_res[i].res_priv)
 			kfree(ife_csid_hw->cid_res[i].res_priv);
-
-	}
+	cam_ife_csid_deinit_soc_resources(&csid_hw_info->soc_info);
+hw_mutex_destroy:
+	mutex_destroy(&ife_csid_hw->hw_info->hw_mutex);
 
 	return rc;
 }
 
 
-int cam_ife_csid_hw_deinit(struct cam_ife_csid_hw *ife_csid_hw)
+void cam_ife_csid_hw_deinit(struct cam_ife_csid_hw *ife_csid_hw)
 {
-	int rc = -EINVAL;
 	uint32_t i;
 
 	if (!ife_csid_hw) {
 		CAM_ERR(CAM_ISP, "Invalid param");
-		return rc;
+		return;
 	}
+
+	cam_req_mgr_workq_destroy(&ife_csid_hw->work);
 
 	/* release the privdate data memory from resources */
-	kfree(ife_csid_hw->ipp_res.res_priv);
-	kfree(ife_csid_hw->ppp_res.res_priv);
-	for (i = 0; i <
-		ife_csid_hw->csid_info->csid_reg->cmn_reg->num_rdis;
-		i++) {
-		kfree(ife_csid_hw->rdi_res[i].res_priv);
-	}
+	for (i = 0; i < CAM_IFE_CSID_RDI_MAX; i++)
+		if (ife_csid_hw->rdi_res[i].res_priv)
+			kfree(ife_csid_hw->rdi_res[i].res_priv);
+	if (ife_csid_hw->ppp_res.res_priv)
+		kfree(ife_csid_hw->ppp_res.res_priv);
+	if (ife_csid_hw->ipp_res.res_priv)
+		kfree(ife_csid_hw->ipp_res.res_priv);
 	for (i = 0; i < CAM_IFE_CSID_CID_RES_MAX; i++)
-		kfree(ife_csid_hw->cid_res[i].res_priv);
+		if (ife_csid_hw->cid_res[i].res_priv)
+			kfree(ife_csid_hw->cid_res[i].res_priv);
 
 	cam_ife_csid_deinit_soc_resources(&ife_csid_hw->hw_info->soc_info);
-	cam_req_mgr_workq_destroy(&ife_csid_hw->work);
-	return 0;
+
+	mutex_destroy(&ife_csid_hw->hw_info->hw_mutex);
 }

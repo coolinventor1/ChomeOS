@@ -61,7 +61,7 @@ int cam_ife_csid_init_soc_resources(struct cam_hw_soc_info *soc_info,
  * @soc_info:              soc info structure pointer
  *
  */
-int cam_ife_csid_deinit_soc_resources(struct cam_hw_soc_info *soc_info);
+void cam_ife_csid_deinit_soc_resources(struct cam_hw_soc_info *soc_info);
 
 /**
  * cam_ife_csid_enable_soc_resources()

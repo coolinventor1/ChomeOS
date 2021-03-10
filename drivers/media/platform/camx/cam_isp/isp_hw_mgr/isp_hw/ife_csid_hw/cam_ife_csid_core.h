@@ -583,6 +583,6 @@ struct cam_ife_csid_hw {
 int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 	uint32_t csid_idx);
 
-int cam_ife_csid_hw_deinit(struct cam_ife_csid_hw *ife_csid_hw);
+void cam_ife_csid_hw_deinit(struct cam_ife_csid_hw *ife_csid_hw);
 
 #endif /* _CAM_IFE_CSID_HW_H_ */

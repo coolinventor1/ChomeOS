@@ -16,6 +16,24 @@
       "message": "Hmm I\u0027m confused now since the use of those typec functions are all surrounded by `#if IS_ENABLED(CONFIG_TYPEC)`. Won\u0027t that prevent the errors when TYPEC config is not enabled?",
       "revId": "ef678cd132528fe51752d7c0ce0015071b5149f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ce89bb_eadc04a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-10T15:30:32Z",
+      "side": 1,
+      "message": "The problem is that TYPEC can be and sometimes is built as module.\n\nchromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_TYPEC\u003dy\nchromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_TYPEC\u003dy\nchromeos/config/arm64/chromiumos-qualcomm.flavour.config:CONFIG_TYPEC\u003dm\nchromeos/config/x86_64/common.config:CONFIG_TYPEC\u003dm\n\nHowever, DRM_ANALOGIX_ANX7625 is always built into the kernel.\n\nchromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_DRM_ANALOGIX_ANX7625\u003dy\nchromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_DRM_ANALOGIX_ANX7625\u003dy\n\nThe problem is seen if CONFIG_TYPEC\u003dm and CONFIG_DRM_ANALOGIX_ANX7625\u003dy.\nAlternative solutions would be to use IS_REACHABLE instead of IS_ENABLED for the ifdefs, or to make the dependency \"depends on !TYPEC || TYPEC\" which would enforce CONFIG_DRM_ANALOGIX_ANX7625\u003dm if CONFIG_TYPEC\u003dm. I can not decide which one would be more appropriate; fact is that you can not have CONFIG_TYPEC\u003dm and CONFIG_DRM_ANALOGIX_ANX7625\u003dy and expect typec to work.",
+      "parentUuid": "d0b215ea_31da611a",
+      "revId": "ef678cd132528fe51752d7c0ce0015071b5149f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

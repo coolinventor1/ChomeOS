@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df45fe55_671992cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-03-10T21:32:20Z",
+      "side": 1,
+      "message": "Replace with upstream patch.",
+      "revId": "df3ec3cac1c2e313cd98d4c19e1456e94c16fdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

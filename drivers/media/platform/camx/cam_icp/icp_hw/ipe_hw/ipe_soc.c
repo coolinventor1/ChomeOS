@@ -95,6 +95,22 @@ static int cam_ipe_request_platform_resource(
 	return rc;
 }
 
+void cam_ipe_deinit_soc_resources(struct cam_hw_soc_info *soc_info)
+{
+	int rc;
+
+	if (!soc_info) {
+		CAM_ERR(CAM_ICP, "SoC info is NULL!");
+		return;
+	}
+
+	rc = cam_soc_util_release_platform_resource(soc_info);
+	if (rc)
+		CAM_ERR(CAM_ICP, "Error on releasing platform resources rc=%d!", rc);
+
+	cam_soc_util_release_dt_properties(soc_info);
+}
+
 int cam_ipe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t ipe_irq_handler, void *irq_data)
 {
@@ -107,7 +123,7 @@ int cam_ipe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	rc = cam_ipe_request_platform_resource(soc_info, ipe_irq_handler,
 		irq_data);
 	if (rc < 0)
-		return rc;
+		cam_soc_util_release_dt_properties(soc_info);
 
 	return rc;
 }

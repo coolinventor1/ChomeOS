@@ -167,6 +167,7 @@ int cam_ipe_probe(struct platform_device *pdev)
 	rc = cam_ipe_register_cpas(&ipe_dev->soc_info,
 		core_info, ipe_dev_intf->hw_idx);
 	if (rc < 0) {
+		cam_ipe_deinit_soc_resources(&ipe_dev->soc_info);
 		kfree(ipe_dev->core_info);
 		kfree(ipe_dev);
 		kfree(ipe_dev_intf);

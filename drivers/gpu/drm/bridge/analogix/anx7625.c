@@ -1145,34 +1145,6 @@ static void anx7625_power_on_init(struct anx7625_data *ctx)
 	}
 }
 
-static void anx7625_chip_control(struct anx7625_data *ctx, int state)
-{
-	struct device *dev = &ctx->client->dev;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "before set, power_state(%d).\n",
-			     atomic_read(&ctx->power_status));
-
-	if (!ctx->pdata.low_power_mode)
-		return;
-
-	if (state) {
-		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
-		if (atomic_inc_return(&ctx->power_status) == 1) {
-			DRM_DEV_DEBUG_DRIVER(dev, "power on");
-			anx7625_power_on_init(ctx);
-		}
-	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
-		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
-			DRM_DEV_DEBUG_DRIVER(dev, "power off");
-			anx7625_power_standby(ctx);
-		}
-	}
-
-	DRM_DEV_DEBUG_DRIVER(dev, "after set, power_state(%d).\n",
-			     atomic_read(&ctx->power_status));
-}
-
 static void anx7625_init_gpio(struct anx7625_data *platform)
 {
 	struct device *dev = &platform->client->dev;
@@ -1265,6 +1237,7 @@ static void anx7625_hpd_polling(struct anx7625_data *ctx)
 				 5000 * 100);
 	if (ret) {
 		DRM_DEV_ERROR(dev, "HPD polling timeout!\n");
+		return;
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "HPD raise up.\n");
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
@@ -1274,6 +1247,50 @@ static void anx7625_hpd_polling(struct anx7625_data *ctx)
 	}
 
 	anx7625_start_dp_work(ctx);
+}
+
+static void anx7625_check_hpd_on_power_on(struct anx7625_data *ctx)
+{
+	int val;
+
+	val = anx7625_read_hpd_status_p0(ctx);
+	if (val < 0 || !(val & HPD_STATUS))
+		return;
+
+	anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
+			INTR_ALERT_1, 0xFF);
+	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+			INTERFACE_CHANGE_INT, 0);
+	anx7625_start_dp_work(ctx);
+}
+
+static void anx7625_chip_control(struct anx7625_data *ctx, int state)
+{
+	struct device *dev = &ctx->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "before set, power_state(%d).\n",
+			     atomic_read(&ctx->power_status));
+
+	if (!ctx->pdata.low_power_mode)
+		return;
+
+	if (state) {
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
+		if (atomic_inc_return(&ctx->power_status) == 1) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power on");
+			anx7625_power_on_init(ctx);
+			anx7625_check_hpd_on_power_on(ctx);
+		}
+	} else {
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
+		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power off");
+			anx7625_power_standby(ctx);
+		}
+	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "after set, power_state(%d).\n",
+			     atomic_read(&ctx->power_status));
 }
 
 static void anx7625_disconnect_check(struct anx7625_data *ctx)

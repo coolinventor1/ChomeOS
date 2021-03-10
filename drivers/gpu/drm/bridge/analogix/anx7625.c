@@ -2346,6 +2346,11 @@ static int __maybe_unused anx7625_resume(struct device *dev)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "resume");
 
+	if (ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp) {
+		anx7625_chip_control(ctx, true);
+		anx7625_usb_two_ports_update(ctx);
+	}
+
 	return 0;
 }
 
@@ -2358,15 +2363,8 @@ static int __maybe_unused anx7625_suspend(struct device *dev)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "suspend");
 
-	/*
-	 * power off if typec is inserted before suspend
-	 * We also clear the has_dp flag, since cros_ec_typec refresh all port
-	 * status on resume.
-	 */
+	/* power off if typec is inserted before suspend */
 	if (ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp) {
-		ctx->typec_ports[0].has_dp = false;
-		ctx->typec_ports[1].has_dp = false;
-
 		dp_hpd_change_handler(ctx, false);
 		anx7625_chip_control(ctx, false);
 	}

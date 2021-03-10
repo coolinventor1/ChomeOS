@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09f3794_43f6ecef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 342
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-10T13:36:15Z",
+      "side": 1,
+      "message": "Rebased on CL:2735154.\n\nMove USB patches ending at CL:2745306 to the head of the chain.",
+      "revId": "c4dc987e7b2f199b2dc1745d2843e75af9ce63fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

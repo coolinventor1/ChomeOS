@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b215ea_31da611a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-10T09:14:17Z",
+      "side": 1,
+      "message": "Hmm I\u0027m confused now since the use of those typec functions are all surrounded by `#if IS_ENABLED(CONFIG_TYPEC)`. Won\u0027t that prevent the errors when TYPEC config is not enabled?",
+      "revId": "ef678cd132528fe51752d7c0ce0015071b5149f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

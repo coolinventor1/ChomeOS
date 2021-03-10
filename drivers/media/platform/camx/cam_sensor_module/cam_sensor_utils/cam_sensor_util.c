@@ -1088,6 +1088,19 @@ free_power_settings:
 	return rc;
 }
 
+void cam_release_dt_power_setting_data(struct cam_sensor_power_ctrl_t *power_info)
+{
+	if (!power_info) {
+		CAM_ERR(CAM_SENSOR, "Power info is NULL!");
+		return;
+	}
+
+	kfree(power_info->power_down_setting);
+	power_info->power_down_setting = NULL;
+	kfree(power_info->power_setting);
+	power_info->power_setting = NULL;
+}
+
 int cam_get_dt_power_setting_data(struct device_node *of_node,
 	struct cam_hw_soc_info *soc_info,
 	struct cam_sensor_power_ctrl_t *power_info)
@@ -1113,7 +1126,6 @@ int cam_get_dt_power_setting_data(struct device_node *of_node,
 	ps = kcalloc(count, sizeof(*ps), GFP_KERNEL);
 	if (!ps)
 		return -ENOMEM;
-	power_info->power_setting = ps;
 
 	for (i = 0; i < count; i++) {
 		rc = of_property_read_string_index(of_node,
@@ -1187,12 +1199,25 @@ int cam_get_dt_power_setting_data(struct device_node *of_node,
 		power_info->power_down_setting[c] = ps[end];
 		end--;
 	}
-	return rc;
+
+	power_info->power_setting = ps;
+
+	return 0;
+
 ERROR2:
 	kfree(array);
 ERROR1:
 	kfree(ps);
 	return rc;
+}
+
+void cam_sensor_util_release_gpio_pin_tbl(struct msm_camera_gpio_num_info *gpio_num_info)
+{
+	if (!gpio_num_info) {
+		CAM_ERR(CAM_SENSOR, "GPIO info is NULL");
+		return;
+	}
+	kfree(gpio_num_info);
 }
 
 int cam_sensor_util_init_gpio_pin_tbl(
@@ -1230,11 +1255,10 @@ int cam_sensor_util_init_gpio_pin_tbl(
 		return -EINVAL;
 	}
 
-	*pgpio_num_info = kzalloc(sizeof(struct msm_camera_gpio_num_info),
+	gpio_num_info = kzalloc(sizeof(struct msm_camera_gpio_num_info),
 		GFP_KERNEL);
-	if (!*pgpio_num_info)
+	if (!gpio_num_info)
 		return -ENOMEM;
-	gpio_num_info = *pgpio_num_info;
 
 	rc = of_property_read_u32(of_node, "gpio-vana", &val);
 	if (rc != -EINVAL) {
@@ -1403,11 +1427,11 @@ int cam_sensor_util_init_gpio_pin_tbl(
 		rc = 0;
 	}
 
+	*pgpio_num_info = gpio_num_info;
 	return rc;
 
 free_gpio_info:
 	kfree(gpio_num_info);
-	gpio_num_info = NULL;
 	return rc;
 }
 

@@ -284,6 +284,18 @@ int cam_soc_util_get_level_from_string(const char *string,
 	enum cam_vote_level *level);
 
 /**
+ * cam_soc_util_release_dt_properties()
+ *
+ * @brief:              Releases all of the resources aquired during parsing the DT
+ *                      and populating the common properties
+ *
+ * @soc_info:           Device soc struct to be populated
+ *
+ * @return:             None
+ */
+void cam_soc_util_release_dt_properties(struct cam_hw_soc_info *soc_info);
+
+/**
  * cam_soc_util_get_dt_properties()
  *
  * @brief:              Parse the DT and populate the common properties that

@@ -29,6 +29,8 @@
 
 #define INVALID_VREG 100
 
+void cam_release_dt_power_setting_data(struct cam_sensor_power_ctrl_t *power_info);
+
 int cam_get_dt_power_setting_data(struct device_node *of_node,
 	struct cam_hw_soc_info *soc_info,
 	struct cam_sensor_power_ctrl_t *power_info);
@@ -46,6 +48,8 @@ int cam_sensor_util_i2c_apply_setting(struct camera_io_master *io_master_info,
 int32_t delete_request(struct i2c_settings_array *i2c_array);
 int cam_sensor_util_request_gpio_table(
 	struct cam_hw_soc_info *soc_info, int gpio_en);
+
+void cam_sensor_util_release_gpio_pin_tbl(struct msm_camera_gpio_num_info *gpio_num_info);
 
 int cam_sensor_util_init_gpio_pin_tbl(
 	struct cam_hw_soc_info *soc_info,

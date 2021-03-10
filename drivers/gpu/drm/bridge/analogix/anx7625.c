@@ -1145,7 +1145,7 @@ static void anx7625_power_on_init(struct anx7625_data *ctx)
 	}
 }
 
-static void anx7625_chip_control(struct anx7625_data *ctx, int state)
+static void anx7625_chip_control(struct anx7625_data *ctx, bool state)
 {
 	struct device *dev = &ctx->client->dev;
 
@@ -1156,16 +1156,16 @@ static void anx7625_chip_control(struct anx7625_data *ctx, int state)
 		return;
 
 	if (state) {
-		atomic_inc(&ctx->power_status);
-		if (atomic_read(&ctx->power_status) == 1) {
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
+		if (atomic_inc_return(&ctx->power_status) == 1) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power on");
 			anx7625_power_on_init(ctx);
 		}
 	} else {
-		if (atomic_read(&ctx->power_status)) {
-			atomic_dec(&ctx->power_status);
-
-			if (atomic_read(&ctx->power_status) == 0)
-				anx7625_power_standby(ctx);
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
+		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power off");
+			anx7625_power_standby(ctx);
 		}
 	}
 
@@ -1253,7 +1253,7 @@ static void anx7625_hpd_polling(struct anx7625_data *ctx)
 	if (ctx->pdata.intp_irq)
 		return;
 
-	if (atomic_read(&ctx->power_status) != 1) {
+	if (!atomic_read(&ctx->power_status)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "No need to poling HPD status.\n");
 		return;
 	}
@@ -1468,6 +1468,12 @@ static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
 
 static void anx7625_usb_two_ports_update(struct anx7625_data *ctx)
 {
+	struct device *dev = &ctx->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "%s: state %d %d", __func__,
+			     ctx->typec_ports[0].has_dp,
+			     ctx->typec_ports[1].has_dp);
+
 	if (ctx->typec_ports[0].has_dp && ctx->typec_ports[1].has_dp)
 		/* Both port available, do nothing to retain the current one. */
 		return;
@@ -1482,20 +1488,30 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
 	struct anx7625_data *ctx = data->ctx;
+	struct device *dev = &ctx->client->dev;
+
+	bool old_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+	bool new_has_dp;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "old state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+	DRM_DEV_DEBUG_DRIVER(dev, "Setting port%d", data - ctx->typec_ports);
 
 	data->has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 			state->alt->mode == USB_TYPEC_DP_MODE);
 
+	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "new state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+
 	// dp on, power on first
-	if (!atomic_read(&ctx->power_status) && data->has_dp) {
-		anx7625_chip_control(ctx, data->has_dp);
-	}
+	if (!old_has_dp && new_has_dp)
+		anx7625_chip_control(ctx, true);
 
 	anx7625_usb_two_ports_update(ctx);
 
 	// dp off, power off last
-	if (atomic_read(&ctx->power_status) > 1 && !data->has_dp)
-		anx7625_chip_control(ctx, data->has_dp);
+	if (old_has_dp && !new_has_dp)
+		anx7625_chip_control(ctx, false);
 
 	ctx->power_handled = true;
 	wake_up(&ctx->queue);
@@ -2320,6 +2336,44 @@ static int anx7625_register_audio(struct device *dev, struct anx7625_data *ctx)
 	return 0;
 }
 
+
+static int __maybe_unused anx7625_resume(struct device *dev)
+{
+	struct anx7625_data *ctx = dev_get_drvdata(dev);
+
+	if (!ctx->pdata.intp_irq)
+		return 0;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "resume");
+
+	if (ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp) {
+		anx7625_chip_control(ctx, true);
+		anx7625_usb_two_ports_update(ctx);
+	}
+
+	return 0;
+}
+
+static int __maybe_unused anx7625_suspend(struct device *dev)
+{
+	struct anx7625_data *ctx = dev_get_drvdata(dev);
+
+	if (!ctx->pdata.intp_irq)
+		return 0;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "suspend");
+
+	/* power off if typec is inserted before suspend */
+	if (ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp) {
+		dp_hpd_change_handler(ctx, false);
+		anx7625_chip_control(ctx, false);
+	}
+
+	return 0;
+}
+
+static SIMPLE_DEV_PM_OPS(anx7625_pm_ops, anx7625_suspend, anx7625_resume);
+
 static int anx7625_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -2483,6 +2537,7 @@ static struct i2c_driver anx7625_driver = {
 	.driver = {
 		.name = "anx7625",
 		.of_match_table = anx_match_table,
+		.pm = &anx7625_pm_ops,
 	},
 	.probe = anx7625_i2c_probe,
 	.remove = anx7625_i2c_remove,

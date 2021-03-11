@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b59d84a_11884451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:25:40Z",
+      "side": 1,
+      "message": "LGTM. I am also familiar with \"loop_filter\" syntax, so I think this change is worth it. ",
+      "revId": "d924612d9733779e86c5dbd6df3aa40a4b5ec5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

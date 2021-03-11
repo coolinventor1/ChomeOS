@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fe3451_c454ae3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-11T19:02:18Z",
+      "side": 1,
+      "message": "Since intermediate changes will actually break things, please establish a circular dependency with:\n\n Cq-Depend: chromium:2681210\n\nThat will tell our CQ to either land all of the changes or none of them.",
+      "revId": "bedc3596395a9902f17100b9147a2db36a9f0f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

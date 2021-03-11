@@ -170,6 +170,11 @@ static void mtk_gpt_enable_irq(struct timer_of *to, u8 timer)
 	       timer_of_base(to) + GPT_IRQ_EN_REG);
 }
 
+static void mtk_gpt_resume(struct clock_event_device *)
+{
+	struct timer_of *to = to_timer_of(clk);
+	mtk_gpt_enable_irq(struct timer_of *to, u8 timer);
+}
 
 static void mtk_gpt_suspend(struct clock_event_device *clk)
 {
@@ -206,6 +211,7 @@ static int __init mtk_gpt_init(struct device_node *node)
 	to.clkevt.tick_resume = mtk_gpt_clkevt_shutdown;
 	to.clkevt.set_next_event = mtk_gpt_clkevt_next_event;
 	to.clkevt.suspend = mtk_gpt_suspend;
+	to.clkevt.resume = mtk_gpt_resume;
 	to.of_irq.handler = mtk_gpt_interrupt;
 
 	ret = timer_of_init(node, &to);

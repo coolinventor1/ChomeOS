@@ -92,14 +92,13 @@ ap_ts_pen_1v8: &i2c4 {
 &sound {
 	compatible = "google,sc7180-coachz";
 	model = "sc7180-adau7002-max98357a";
-	audio-routing =
-		"PDM_DAT", "DMIC";
+	audio-routing = "PDM_DAT", "DMIC";
 
 	dai-link@0 {
 		link-name = "MultiMedia0";
-		reg = <0>;
+		reg = <MI2S_PRIMARY>;
 		cpu {
-			sound-dai = <&lpass_cpu 0>;
+			sound-dai = <&lpass_cpu MI2S_PRIMARY>;
 		};
 
 		codec {

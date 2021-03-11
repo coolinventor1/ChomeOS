@@ -1423,9 +1423,25 @@ static bool increase_address_space(struct protection_domain *domain,
 {
 	struct domain_pgtable pgtable;
 	unsigned long flags;
+<<<<<<< HEAD   (2aadf7 BACKPORT: FROMLIST: drm/bridge: ti-sn65dsi86: Properly get t)
 	bool ret = true;
 	u64 *pte, root;
+=======
+	bool ret = false;
+	u64 *pte;
 
+	pte = (void *)get_zeroed_page(gfp);
+	if (!pte)
+		return false;
+
+	spin_lock_irqsave(&domain->lock, flags);
+
+	if (address <= PM_LEVEL_SIZE(domain->mode) ||
+	    WARN_ON_ONCE(domain->mode == PAGE_MODE_6_LEVEL))
+		goto out;
+>>>>>>> BRANCH (ce615a Linux 5.4.105)
+
+<<<<<<< HEAD   (2aadf7 BACKPORT: FROMLIST: drm/bridge: ti-sn65dsi86: Properly get t)
 	pte = (void *)get_zeroed_page(gfp);
 	if (!pte)
 		return false;
@@ -1440,7 +1456,14 @@ static bool increase_address_space(struct protection_domain *domain,
 	ret = false;
 	if (WARN_ON_ONCE(pgtable.mode == PAGE_MODE_6_LEVEL))
 		goto out;
+=======
+	*pte             = PM_LEVEL_PDE(domain->mode,
+					iommu_virt_to_phys(domain->pt_root));
+	domain->pt_root  = pte;
+	domain->mode    += 1;
+>>>>>>> BRANCH (ce615a Linux 5.4.105)
 
+<<<<<<< HEAD   (2aadf7 BACKPORT: FROMLIST: drm/bridge: ti-sn65dsi86: Properly get t)
 	*pte = PM_LEVEL_PDE(pgtable.mode, iommu_virt_to_phys(pgtable.root));
 
 	pgtable.root  = pte;
@@ -1455,6 +1478,8 @@ static bool increase_address_space(struct protection_domain *domain,
 	root = amd_iommu_domain_encode_pgtable(pte, pgtable.mode);
 	atomic64_set(&domain->pt_root, root);
 
+=======
+>>>>>>> BRANCH (ce615a Linux 5.4.105)
 	pte = NULL;
 	ret = true;
 

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b4b1051_257a26cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:40:10Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "c8e687b9c0124fc126fc0f8d7838408b6ec9fedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8397890_ac379356",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:40:10Z",
+      "side": 1,
+      "message": "alignment?",
+      "revId": "c8e687b9c0124fc126fc0f8d7838408b6ec9fedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb67360c_21595436",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:40:10Z",
+      "side": 1,
+      "message": "typo: quantizattion",
+      "revId": "c8e687b9c0124fc126fc0f8d7838408b6ec9fedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828be31d_0b7a5267",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:40:10Z",
+      "side": 1,
+      "message": "alignment?",
+      "revId": "c8e687b9c0124fc126fc0f8d7838408b6ec9fedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

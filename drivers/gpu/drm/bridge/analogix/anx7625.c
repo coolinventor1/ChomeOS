@@ -1326,6 +1326,9 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 	DRM_DEV_DEBUG_DRIVER(dev, "dp_hpd_change_default_func: %d\n",
 			     (u32)on);
 
+	if (on == ctx->hpd_status)
+		return;
+
 	if (on == 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD low\n");
 		anx7625_remove_edid(ctx);
@@ -1367,8 +1370,8 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 		return status;
 	}
 
-	if (!(intr_vector & HPD_STATUS_CHANGE))
-		return -ENOENT;
+	/* if (!(intr_vector & HPD_STATUS_CHANGE)) */
+	/*         return -ENOENT; */
 
 	status = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client,
 				  SYSTEM_STSTUS);
@@ -1378,7 +1381,7 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "0x7e:0x45=%x\n", status);
-	dp_hpd_change_handler(ctx, status & HPD_STATUS);
+	dp_hpd_change_handler(ctx, !!(status & HPD_STATUS));
 
 	return 0;
 }

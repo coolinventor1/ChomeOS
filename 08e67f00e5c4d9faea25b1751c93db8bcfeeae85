@@ -16,6 +16,23 @@
       "message": "the chrome build failure in CQ is unrelated to this patch",
       "revId": "08e67f00e5c4d9faea25b1751c93db8bcfeeae85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ea1b46_8e884c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-11T15:40:04Z",
+      "side": 1,
+      "message": "Error: /build/caroline/var/cache/portage/chromeos-base/crosvm/ecargo-test/x86_64-cros-linux-gnu/release/deps/boot-39788737012a38ab: failed with exit code 101\n\nUnrelated to this CL.",
+      "revId": "08e67f00e5c4d9faea25b1751c93db8bcfeeae85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

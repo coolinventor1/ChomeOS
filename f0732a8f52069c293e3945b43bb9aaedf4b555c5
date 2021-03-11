@@ -16,6 +16,24 @@
       "message": "Since Fam15h?  This should apply to Grunt (amistry) \u0026 MI (rrangel), too.",
       "revId": "f0732a8f52069c293e3945b43bb9aaedf4b555c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b881aa48_e0303d73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2021-03-11T08:46:54Z",
+      "side": 1,
+      "message": "Yes, the earliest AMD CPU supports AES-NI is Fam15h. Though not all models support it, it is still safe to enable the feature. Kernel checks CPUID for the AES instruction support bit before using AES-NI.",
+      "parentUuid": "b73ff74b_134576a6",
+      "revId": "f0732a8f52069c293e3945b43bb9aaedf4b555c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

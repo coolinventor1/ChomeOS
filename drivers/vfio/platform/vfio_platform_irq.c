@@ -90,9 +90,28 @@ static void vfio_platform_unmask(struct vfio_platform_irq *irq_ctx)
 	spin_unlock_irqrestore(&irq_ctx->lock, flags);
 }
 
+static struct vfio_platform_irq *blocked_irq;
+static bool unmasked_irq;
+
 static int vfio_platform_unmask_handler(void *opaque, void *unused)
 {
 	struct vfio_platform_irq *irq_ctx = opaque;
+
+	/*
+	 * XXX: VFIO platform IRQ handling assumes guest to take down
+	 * level-triggered IRQs (by sending event FD). On Qualcomm Trogdor
+	 * some IRQs are routed to msmgpio interrupt controller and may be
+	 * triggered before even guest's interrupt controller is initialized.
+	 * In that (for ARM vGIC specifically) IRQ may stay masked forever
+	 * since IC has no idea anything has happened behind out back.
+	 * Temporary workaround (one time operation) is to safe reference to
+	 * first level-sensitive IRQ and unmask it once guest's IC is up and
+	 * running.
+	 */
+	if (!unmasked_irq && blocked_irq) {
+		vfio_platform_unmask(blocked_irq);
+		unmasked_irq = true;
+	}
 
 	vfio_platform_unmask(irq_ctx);
 
@@ -109,6 +128,17 @@ static int vfio_platform_set_irq_unmask(struct vfio_platform_device *vdev,
 
 	if (!(vdev->irqs[index].flags & VFIO_IRQ_INFO_MASKABLE))
 		return -EINVAL;
+
+	/*
+	 * XXX: Devices with level-sensitive IRQ which may be triggered
+	 * before guest setup interrupts controller.
+	 * See vfio_platform_unmask_handler()
+	 */
+	if (strcmp(vdev->name, "a80000.spi:ec@0") == 0 ||
+	    strcmp(vdev->name, "888000.i2c:bridge@2d") == 0 ||
+	    strcmp(vdev->name, "890000.i2c:touchscreen@10") == 0) {
+		blocked_irq = &vdev->irqs[index];
+	}
 
 	if (flags & VFIO_IRQ_SET_DATA_EVENTFD) {
 		int32_t fd = *(int32_t *)data;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69866f41_64acf0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-11T20:01:47Z",
+      "side": 1,
+      "message": "Resolved to be closer to what was posted, but -1 since I had some comments on that. Hopefully Srinivasa can re-spin upstream and then we can make everything really match.",
+      "revId": "94e8733a996bd0a4ef8b708679dc58a62e906e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

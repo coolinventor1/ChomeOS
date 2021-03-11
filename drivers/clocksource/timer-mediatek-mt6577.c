@@ -188,7 +188,7 @@ static int __init mtk_gpt_init(struct device_node *node)
 {
 	int ret;
 
-	to.clkevt.features = CLOCK_EVT_FEAT_PERIODIC | CLOCK_EVT_FEAT_ONESHOT;
+	to.clkevt.features = CLOCK_EVT_FEAT_PERIODIC;
 	to.clkevt.set_state_shutdown = mtk_gpt_clkevt_shutdown;
 	to.clkevt.set_state_periodic = mtk_gpt_clkevt_set_periodic;
 	to.clkevt.tick_resume = mtk_gpt_clkevt_shutdown;

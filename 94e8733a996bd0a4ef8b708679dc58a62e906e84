@@ -16,6 +16,24 @@
       "message": "Resolved to be closer to what was posted, but -1 since I had some comments on that. Hopefully Srinivasa can re-spin upstream and then we can make everything really match.",
       "revId": "94e8733a996bd0a4ef8b708679dc58a62e906e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb142b00_e8b53a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-03-12T06:09:56Z",
+      "side": 1,
+      "message": "Thanks for your comment. I guess you want me to wait for Srinivasa\u0027s update of https://lore.kernel.org/patchwork/patch/1393668/ and backport it FromList or FromGit. \nPlease let me know if you want me to create a CHROMIUM first, thanks!",
+      "parentUuid": "69866f41_64acf0c8",
+      "revId": "94e8733a996bd0a4ef8b708679dc58a62e906e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

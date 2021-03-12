@@ -16,6 +16,24 @@
       "message": "There are rate limited bt_dbg statements -- could you use those?\n\nSee https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2122269",
       "revId": "51fb282bf8fb3426fa13413148eb3d6f155468a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454e5013_95025db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-03-12T22:42:52Z",
+      "side": 1,
+      "message": "How does the rate limit work? Will there be a message that is not printed because it\u0027s rate limited? If so, that is not suitable with my purpose, because timing here is important. The use case will be to match the time in the snoop where the LE Scan is unexpectedly stopped and the dmesg and we should see a correlation.",
+      "parentUuid": "b4a7edaa_542d4df4",
+      "revId": "51fb282bf8fb3426fa13413148eb3d6f155468a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

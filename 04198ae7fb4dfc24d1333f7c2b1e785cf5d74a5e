@@ -16,6 +16,24 @@
       "message": "rs-lgtm for simple merges, but please manually test the CL too.",
       "revId": "04198ae7fb4dfc24d1333f7c2b1e785cf5d74a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71866ca_1afca430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125794
+      },
+      "writtenOn": "2021-03-12T23:58:35Z",
+      "side": 1,
+      "message": "Run the tests locally. WAI.",
+      "parentUuid": "1d41d8a2_f2cd446f",
+      "revId": "04198ae7fb4dfc24d1333f7c2b1e785cf5d74a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

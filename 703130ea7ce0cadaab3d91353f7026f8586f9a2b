@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a96d56_73d7aff4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-12T05:53:57Z",
+      "side": 1,
+      "message": "Please also enable this for chromiumos-arm64 and run kernelconfig. Example: https://crrev.com/c/2721870.",
+      "revId": "703130ea7ce0cadaab3d91353f7026f8586f9a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -90,7 +90,6 @@ static void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
-	int ret;
 
 	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
@@ -98,9 +97,7 @@ static void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
 		return;
 	}
 	pm = &comp_dev->pm;
-	ret = pm_runtime_put_sync(pm->dev);
-	if (ret < 0)
-		mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
+	pm_runtime_put_sync(pm->dev);
 }
 
 static void mtk_vcodec_dec_clock_on(struct mtk_vcodec_dev *vdec_dev,

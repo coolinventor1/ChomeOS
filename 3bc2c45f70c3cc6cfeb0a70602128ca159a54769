@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0136c5e_c9c86ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-03-12T07:27:32Z",
+      "side": 1,
+      "message": "I got 4460 3DMark score at 866MHz on my board. (was ~4300 at 855MHz)",
+      "revId": "3bc2c45f70c3cc6cfeb0a70602128ca159a54769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

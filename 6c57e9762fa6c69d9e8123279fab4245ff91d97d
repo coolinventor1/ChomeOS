@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6464ac7b_f492e7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-03-12T12:45:49Z",
+      "side": 1,
+      "message": "Sorry for the lack of context.\nI updated the BUG/TEST fields.\nWe think this CL will help with b:179740409.",
+      "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

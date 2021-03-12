@@ -16,6 +16,23 @@
       "message": "CQ+2 ... rinse ... repeat",
       "revId": "ee3508677541358b66a3890cb81a7537f19fde29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4aaefa0_75f69f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-12T04:51:29Z",
+      "side": 1,
+      "message": "Same problem as seen with other CLs.",
+      "revId": "ee3508677541358b66a3890cb81a7537f19fde29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

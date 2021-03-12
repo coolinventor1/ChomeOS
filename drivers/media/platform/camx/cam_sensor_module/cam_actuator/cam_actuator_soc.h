@@ -19,6 +19,13 @@
 /**
  * @a_ctrl: Actuator ctrl structure
  *
+ * This API releases actuator device tree related resources
+ */
+void cam_actuator_release_dt_resources(struct cam_actuator_ctrl_t *a_ctrl);
+
+/**
+ * @a_ctrl: Actuator ctrl structure
+ *
  * This API parses actuator device tree
  */
 int cam_actuator_parse_dt(struct cam_actuator_ctrl_t *a_ctrl,

@@ -183,13 +183,13 @@ static int32_t cam_actuator_driver_i2c_probe(struct i2c_client *client,
 
 	rc = cam_actuator_parse_dt(a_ctrl, &client->dev);
 	if (rc < 0) {
-		CAM_ERR(CAM_ACTUATOR, "failed: cam_sensor_parse_dt rc %d", rc);
+		CAM_ERR(CAM_ACTUATOR, "failed: cam_actuator_parse_dt rc %d", rc);
 		goto free_soc;
 	}
 
 	rc = cam_actuator_init_subdev(a_ctrl);
 	if (rc)
-		goto free_soc;
+		goto release_actuator_dt_resources;
 
 	if (soc_private->i2c_info.slave_addr != 0)
 		a_ctrl->io_master_info.client->addr =
@@ -224,6 +224,8 @@ static int32_t cam_actuator_driver_i2c_probe(struct i2c_client *client,
 
 unreg_subdev:
 	cam_unregister_subdev(&(a_ctrl->v4l2_dev_str));
+release_actuator_dt_resources:
+	cam_actuator_release_dt_resources(a_ctrl);
 free_soc:
 	kfree(soc_private);
 free_ctrl:
@@ -366,7 +368,7 @@ static int32_t cam_actuator_driver_platform_probe(
 
 	rc = cam_actuator_init_subdev(a_ctrl);
 	if (rc)
-		goto free_mem;
+		goto release_actuator_dt_resources;
 
 	a_ctrl->bridge_intf.device_hdl = -1;
 	a_ctrl->bridge_intf.link_hdl = -1;
@@ -387,6 +389,8 @@ static int32_t cam_actuator_driver_platform_probe(
 
 	return rc;
 
+release_actuator_dt_resources:
+	cam_actuator_release_dt_resources(a_ctrl);
 free_mem:
 	kfree(a_ctrl->i2c_data.per_frame);
 free_soc:

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a7edaa_542d4df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-03-12T20:59:45Z",
+      "side": 1,
+      "message": "There are rate limited bt_dbg statements -- could you use those?\n\nSee https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2122269",
+      "revId": "51fb282bf8fb3426fa13413148eb3d6f155468a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

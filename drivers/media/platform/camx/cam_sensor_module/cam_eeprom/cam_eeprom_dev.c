@@ -166,6 +166,7 @@ static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
 
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
 		CAM_ERR(CAM_EEPROM, "i2c_check_functionality failed");
+		rc = -ENODEV;
 		goto probe_failure;
 	}
 
@@ -205,12 +206,12 @@ static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
 	rc = cam_eeprom_update_i2c_info(e_ctrl, &soc_private->i2c_info);
 	if (rc) {
 		CAM_ERR(CAM_EEPROM, "failed: to update i2c info rc %d", rc);
-		goto free_soc;
+		goto release_eeprom_dt_resources;
 	}
 
 	rc = cam_eeprom_init_subdev(e_ctrl);
 	if (rc)
-		goto free_soc;
+		goto release_eeprom_dt_resources;
 
 	if (soc_private->i2c_info.slave_addr != 0)
 		e_ctrl->io_master_info.client->addr =
@@ -223,7 +224,11 @@ static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
 	e_ctrl->cam_eeprom_state = CAM_EEPROM_INIT;
 
 	return rc;
+
+release_eeprom_dt_resources:
+	cam_eeprom_release_dt_resources(e_ctrl);
 free_soc:
+	mutex_destroy(&(e_ctrl->eeprom_mutex));
 	kfree(soc_private);
 ectrl_free:
 	kfree(e_ctrl);
@@ -331,12 +336,12 @@ static int cam_eeprom_spi_setup(struct spi_device *spi)
 	rc = cam_eeprom_spi_parse_of(spi_client);
 	if (rc) {
 		CAM_ERR(CAM_EEPROM, "Device tree parsing error");
-		goto board_free;
+		goto release_eeprom_dt_resources;
 	}
 
 	rc = cam_eeprom_init_subdev(e_ctrl);
 	if (rc)
-		goto board_free;
+		goto release_eeprom_dt_resources;
 
 	e_ctrl->bridge_intf.device_hdl = -1;
 	e_ctrl->bridge_intf.ops.get_dev_info = NULL;
@@ -344,9 +349,13 @@ static int cam_eeprom_spi_setup(struct spi_device *spi)
 	e_ctrl->bridge_intf.ops.apply_req = NULL;
 
 	v4l2_set_subdevdata(&e_ctrl->v4l2_dev_str.sd, e_ctrl);
+
 	return rc;
 
+release_eeprom_dt_resources:
+	cam_eeprom_release_dt_resources(e_ctrl);
 board_free:
+	mutex_destroy(&(e_ctrl->eeprom_mutex));
 	kfree(e_ctrl->soc_info.soc_private);
 spi_free:
 	kfree(spi_client);
@@ -459,12 +468,12 @@ static int32_t cam_eeprom_platform_driver_probe(
 	rc = cam_eeprom_update_i2c_info(e_ctrl, &soc_private->i2c_info);
 	if (rc) {
 		CAM_ERR(CAM_EEPROM, "failed: to update i2c info rc %d", rc);
-		goto free_soc;
+		goto release_eeprom_dt_resources;
 	}
 
 	rc = cam_eeprom_init_subdev(e_ctrl);
 	if (rc)
-		goto free_soc;
+		goto release_eeprom_dt_resources;
 
 	e_ctrl->bridge_intf.device_hdl = -1;
 	e_ctrl->bridge_intf.ops.get_dev_info = NULL;
@@ -474,7 +483,11 @@ static int32_t cam_eeprom_platform_driver_probe(
 	e_ctrl->cam_eeprom_state = CAM_EEPROM_INIT;
 
 	return rc;
+
+release_eeprom_dt_resources:
+	cam_eeprom_release_dt_resources(e_ctrl);
 free_soc:
+	mutex_destroy(&(e_ctrl->eeprom_mutex));
 	kfree(soc_private);
 free_cci_client:
 	kfree(e_ctrl->io_master_info.cci_client);

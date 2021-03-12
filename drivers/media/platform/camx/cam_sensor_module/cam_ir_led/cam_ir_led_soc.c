@@ -20,6 +20,15 @@
 #include "cam_ir_led_soc.h"
 #include "cam_res_mgr_api.h"
 
+void cam_ir_led_release_dt_data(struct cam_hw_soc_info *soc_info)
+{
+	if (!soc_info) {
+		CAM_ERR(CAM_IR_LED, "SoC info is NULL!");
+	}
+	cam_soc_util_release_dt_properties(soc_info);
+	kfree(soc_info->soc_private);
+}
+
 int cam_ir_led_get_dt_data(struct cam_ir_led_ctrl *ictrl,
 	struct cam_hw_soc_info *soc_info)
 {
@@ -41,23 +50,23 @@ int cam_ir_led_get_dt_data(struct cam_ir_led_ctrl *ictrl,
 	if (!soc_info->soc_private) {
 		CAM_ERR(CAM_IR_LED, "soc_info->soc_private is NULL");
 		rc = -ENOMEM;
-		goto release_soc_res;
+		goto release_dt_prop_resources;
 	}
 
 	if (of_property_read_bool(soc_info->dev->of_node, "pwms")) {
 #if defined(CONFIG_ARCH_SM6150)
 		ictrl->pwm_dev = of_pwm_get(ictrl->pdev->dev.of_node, NULL);
-#endif
 		if (ictrl->pwm_dev == NULL)
 			CAM_ERR(CAM_IR_LED, "Cannot get PWM device");
+#endif
 		ictrl->ir_led_driver_type = IR_LED_DRIVER_PMIC;
 	} else {
 		ictrl->ir_led_driver_type = IR_LED_DRIVER_GPIO;
 	}
 
-	return rc;
+	return 0;
 
-release_soc_res:
-	cam_soc_util_release_platform_resource(soc_info);
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
 	return rc;
 }

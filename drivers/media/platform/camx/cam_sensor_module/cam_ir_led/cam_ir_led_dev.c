@@ -539,12 +539,7 @@ static int32_t cam_ir_led_platform_probe(struct platform_device *pdev)
 	rc = cam_ir_led_get_dt_data(ictrl, &ictrl->soc_info);
 	if (rc) {
 		CAM_ERR(CAM_IR_LED, "cam_ir_led_get_dt_data failed rc=%d", rc);
-		if (ictrl->soc_info.soc_private != NULL) {
-			kfree(ictrl->soc_info.soc_private);
-			ictrl->soc_info.soc_private = NULL;
-		}
 		kfree(ictrl);
-		ictrl = NULL;
 		return -EINVAL;
 	}
 
@@ -560,6 +555,7 @@ static int32_t cam_ir_led_platform_probe(struct platform_device *pdev)
 	rc = cam_register_subdev(&(ictrl->v4l2_dev_str));
 	if (rc) {
 		CAM_ERR(CAM_IR_LED, "Fail to create subdev with %d", rc);
+		cam_ir_led_release_dt_data(&ictrl->soc_info)
 		kfree(ictrl);
 		return rc;
 	}

@@ -16,6 +16,8 @@
 
 #include "cam_ir_led_dev.h"
 
+void cam_ir_led_release_dt_data(struct cam_hw_soc_info *soc_info);
+
 int cam_ir_led_get_dt_data(struct cam_ir_led_ctrl *fctrl,
 	struct cam_hw_soc_info *soc_info);
 

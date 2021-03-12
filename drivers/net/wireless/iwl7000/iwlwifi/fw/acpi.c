@@ -86,12 +86,18 @@ static void *iwl_acpi_get_dsm_object(struct device *dev, int rev, int func,
 	return obj;
 }
 
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 /*
  * Generic function to evaluate a DSM with no arguments
  * and an integer return value,
  * (as an integer object or inside a buffer object),
  * verify and assign the value in the "value" parameter.
  * return 0 in success and the appropriate errno otherwise.
+=======
+/**
+ * Evaluate a DSM with no arguments and a single u8 return value,
+ * verify and return that value.
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
  */
 static int iwl_acpi_get_dsm_integer(struct device *dev, int rev, int func,
 				    const guid_t *guid, u64 *value,
@@ -108,6 +114,7 @@ static int iwl_acpi_get_dsm_integer(struct device *dev, int rev, int func,
 		return -ENOENT;
 	}
 
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	if (obj->type == ACPI_TYPE_INTEGER) {
 		*value = obj->integer.value;
 	} else if (obj->type == ACPI_TYPE_BUFFER) {
@@ -127,6 +134,9 @@ static int iwl_acpi_get_dsm_integer(struct device *dev, int rev, int func,
 		       min_t(size_t, expected_size, (size_t)obj->buffer.length));
 		*value = le64_to_cpu(le_value);
 	} else {
+=======
+	if (obj->type != ACPI_TYPE_INTEGER) {
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 		IWL_DEBUG_DEV_RADIO(dev,
 				    "ACPI: DSM method did not return a valid object, type=%d\n",
 				    obj->type);
@@ -134,6 +144,10 @@ static int iwl_acpi_get_dsm_integer(struct device *dev, int rev, int func,
 		goto out;
 	}
 
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
+=======
+	ret = obj->integer.value;
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 	IWL_DEBUG_DEV_RADIO(dev,
 			    "ACPI: DSM method evaluated: func=%d, ret=%d\n",
 			    func, ret);
@@ -202,13 +216,25 @@ union acpi_object *iwl_acpi_get_wifi_pkg(struct device *dev,
 	/*
 	 * We need at least two packages, one for the revision and one
 	 * for the data itself.  Also check that the revision is valid
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	 * (i.e. it is an integer (each caller has to check by itself
 	 * if the returned revision is supported)).
+=======
+	 * (i.e. it is an integer set to 0).
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 	 */
 	if (data->type != ACPI_TYPE_PACKAGE ||
 	    data->package.count < 2 ||
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	    data->package.elements[0].type != ACPI_TYPE_INTEGER) {
 		IWL_DEBUG_DEV_RADIO(dev, "Invalid packages structure\n");
+=======
+	    data->package.elements[0].type != ACPI_TYPE_INTEGER ||
+	    WARN_ONCE(data->package.elements[0].integer.value != 0,
+		      "invalid GEO SAR version %d",
+		      data->package.elements[0].integer.value)) {
+		IWL_DEBUG_DEV_RADIO(dev, "Unsupported packages structure\n");
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 		return ERR_PTR(-EINVAL);
 	}
 

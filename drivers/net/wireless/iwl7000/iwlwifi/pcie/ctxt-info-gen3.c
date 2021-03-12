@@ -195,10 +195,16 @@ int iwl_pcie_ctxt_info_gen3_init(struct iwl_trans *trans,
 	trans_pcie->prph_scratch = prph_scratch;
 
 	/* Allocate IML */
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	trans_pcie->iml = dma_alloc_coherent(trans->dev, trans->iml_len,
 					     &trans_pcie->iml_dma_addr,
 					     GFP_KERNEL);
 	if (!trans_pcie->iml) {
+=======
+	iml_img = dma_alloc_coherent(trans->dev, trans->iml_len,
+				     &trans_pcie->iml_dma_addr, GFP_KERNEL);
+	if (!iml_img) {
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 		ret = -ENOMEM;
 		goto err_free_ctxt_info;
 	}

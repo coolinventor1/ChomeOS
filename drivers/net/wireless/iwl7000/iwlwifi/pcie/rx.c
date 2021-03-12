@@ -1643,7 +1643,10 @@ irqreturn_t iwl_pcie_irq_rx_msix_handler(int irq, void *dev_id)
 		return IRQ_NONE;
 
 	lock_map_acquire(&trans->sync_cmd_lockdep_map);
+<<<<<<< HEAD   (0fef21 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	IWL_DEBUG_ISR(trans, "[%d] Got interrupt\n", entry->entry);
+=======
+>>>>>>> BRANCH (6edc10 CHROMIUM: media: camx: Change most "select" to "depends on")
 
 	local_bh_disable();
 	if (napi_schedule_prep(&rxq->napi))

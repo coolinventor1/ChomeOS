@@ -135,4 +135,6 @@ void vdec_msg_queue_deinit(
  */
 int vdec_msg_queue_core_thead(void *data);
 
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename);
+
 #endif

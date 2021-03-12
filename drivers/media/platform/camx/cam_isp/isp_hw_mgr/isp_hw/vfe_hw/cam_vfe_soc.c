@@ -114,7 +114,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	if (rc < 0) {
 		CAM_ERR(CAM_ISP,
 			"Error! Request platform resources failed rc=%d", rc);
-		goto free_soc_private;
+		goto release_dt_prop_resources;
 	}
 
 	memset(&cpas_register_param, 0, sizeof(cpas_register_param));
@@ -127,7 +127,7 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	rc = cam_cpas_get_cpas_hw_version(&soc_private->cpas_version);
 	if (rc) {
 		CAM_ERR(CAM_ISP, "Error! Invalid cpas version rc=%d", rc);
-		goto free_soc_private;
+		goto release_soc;
 	}
 
 	switch (soc_private->cpas_version) {
@@ -139,10 +139,8 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 			CAM_ERR(CAM_ISP, "rdi CPAS registration failed rc=%d",
 				rc);
 			goto release_soc;
-		} else {
-			soc_private->cpas_handle[0] =
-				cpas_register_param.client_handle;
 		}
+		soc_private->cpas_handle[0] = cpas_register_param.client_handle;
 
 		strlcpy(cpas_register_param.identifier, "ifenrdi",
 			CAM_HW_IDENTIFIER_LENGTH);
@@ -150,11 +148,9 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 		if (rc) {
 			CAM_ERR(CAM_ISP, "nrdi CPAS registration failed rc=%d",
 				rc);
-			goto release_soc;
-		} else {
-			soc_private->cpas_handle[1] =
-				cpas_register_param.client_handle;
+			goto unregister_client;
 		}
+		soc_private->cpas_handle[1] = cpas_register_param.client_handle;
 		break;
 	default:
 		strlcpy(cpas_register_param.identifier, "ife",
@@ -163,17 +159,21 @@ int cam_vfe_init_soc_resources(struct cam_hw_soc_info *soc_info,
 		if (rc) {
 			CAM_ERR(CAM_ISP, "CPAS registration failed rc=%d", rc);
 			goto release_soc;
-		} else {
-			soc_private->cpas_handle[0] =
-				cpas_register_param.client_handle;
 		}
+		soc_private->cpas_handle[0] = cpas_register_param.client_handle;
 	}
+
 	return rc;
 
+unregister_client:
+	cam_cpas_unregister_client(soc_private->cpas_handle[0]);
 release_soc:
-	cam_soc_util_release_platform_resource(soc_info);
+	cam_vfe_release_platform_resource(soc_info);
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
 free_soc_private:
 	kfree(soc_private);
+	soc_info->soc_private = NULL;
 
 	return rc;
 }
@@ -213,6 +213,8 @@ int cam_vfe_deinit_soc_resources(struct cam_hw_soc_info *soc_info)
 	if (rc < 0)
 		CAM_ERR(CAM_ISP,
 			"Error Put dsp clk failed rc=%d", rc);
+
+	cam_soc_util_release_dt_properties(soc_info);
 
 	kfree(soc_private);
 

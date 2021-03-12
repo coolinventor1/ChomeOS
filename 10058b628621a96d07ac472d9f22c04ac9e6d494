@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c670e30_3e3aa333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-12T07:32:32Z",
+      "side": 1,
+      "message": "Could you rebase to chromeos-5.4 so that we can merge it?",
+      "revId": "10058b628621a96d07ac472d9f22c04ac9e6d494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

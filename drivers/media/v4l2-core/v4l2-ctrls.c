@@ -4601,7 +4601,8 @@ void v4l2_ctrl_request_complete(struct media_request *req,
 
 		v4l2_ctrl_lock(ctrl);
 		if (ref->req) {
-			ptr_to_ptr(ctrl, ref->req->p_req, ref->p_req);
+			if (!ref->req->p_req.p)
+				ptr_to_ptr(ctrl, ref->req->p_req, ref->p_req);
 		} else {
 			ptr_to_ptr(ctrl, ctrl->p_cur, ref->p_req);
 			/*

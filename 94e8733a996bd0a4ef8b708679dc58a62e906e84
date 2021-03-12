@@ -34,6 +34,24 @@
       "parentUuid": "69866f41_64acf0c8",
       "revId": "94e8733a996bd0a4ef8b708679dc58a62e906e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f61ba4a_48335d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-12T16:34:07Z",
+      "side": 1,
+      "message": "\u003e Thanks for your comment. I guess you want me to wait for Srinivasa\u0027s update of https://lore.kernel.org/patchwork/patch/1393668/ \n\nYes.\n\n\u003e and backport it FromList or FromGit. \n\u003e Please let me know if you want me to create a CHROMIUM first, thanks!\n\nActually, you\u0027re going to be stuck with CHROMIUM because we already have pre-existing stuff that upstream doesn\u0027t have. \n\nAll I\u0027m saying is: there\u0027s a lot of benefit to reducing diffs (even whitespace diffs) compared to upstream. We should wait until we\u0027re fairly confident about what will land upstream before landing our change so that we can make it exactly the same. Since the upstream patch is still undergoing change we should wait before landing this one. If we don\u0027t wait we\u0027ll just need a later CHROMIUM patch to fixup the additional things.",
+      "parentUuid": "cb142b00_e8b53a7e",
+      "revId": "94e8733a996bd0a4ef8b708679dc58a62e906e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

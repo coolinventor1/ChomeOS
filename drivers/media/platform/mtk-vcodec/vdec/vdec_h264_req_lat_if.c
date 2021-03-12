@@ -205,7 +205,7 @@ static void vdec_h264_slice_fill_decode_reflist(
 
 	mtk_vdec_h264_copy_decode_params(&slice_param->decode_params, &fixed_params,
 		fixed_params.dpb);
-	mtk_v4l2_debug(3, "cur poc = %d\n", fixed_params.bottom_field_order_cnt);
+	mtk_v4l2_debug(0, "cur poc = %d\n", fixed_params.bottom_field_order_cnt);
 	mtk_vdec_h264_fill_dpb_info(ctx, &slice_param->decode_params,
 		slice_param->h264_dpb_info);
 

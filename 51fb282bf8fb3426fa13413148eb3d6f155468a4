@@ -34,6 +34,24 @@
       "parentUuid": "b4a7edaa_542d4df4",
       "revId": "51fb282bf8fb3426fa13413148eb3d6f155468a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e368d7cd_cc3cf3ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-03-13T00:29:55Z",
+      "side": 1,
+      "message": "I managed to reproduced the issue locally, so I can use this patch to inspect locally so we don\u0027t need this to be submitted. Sent out a fix, PTAL CL:2757014.",
+      "parentUuid": "454e5013_95025db0",
+      "revId": "51fb282bf8fb3426fa13413148eb3d6f155468a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -588,6 +588,43 @@ static u32 get_esit_boundary(struct mu3h_sch_ep_info *sch_ep)
 	return boundary;
 }
 
+static const char* eptype(unsigned int t)
+{
+	const char* types[] = {
+		"??",
+		"ISOC_OUT",
+		"BULK_OUT",
+		"INT_OUT ",
+		"CTRL",
+		"ISOC_IN ",
+		"BULK_IN ",
+		"INT_IN  ",
+	};
+	return types[t & 7];
+}
+static void dump_sch_tt(struct mu3h_sch_ep_info *sch_ep, int ret)
+{
+	struct mu3h_sch_tt *tt = sch_ep->sch_tt;
+	int i, s, uframes;
+
+	if (!tt)
+		return;
+
+	get_lowerbus_bw(sch_ep, sch_ep->offset, &s, &uframes);
+	pr_info("tt %p <-- ep %p: %s %s offset=%u lowstart=%u lowuframes=%u cs_count=%u cost_per_uframe=%u\n",
+			tt, sch_ep, ret ? "fail" : "okay",
+			eptype(sch_ep->ep_type),
+			sch_ep->offset, s, uframes,
+			sch_ep->cs_count,
+			sch_ep->bw_cost_per_microframe);
+
+	for (i = 0; i < XHCI_MTK_MAX_ESIT; i++) {
+		pr_cont("%4u ", tt->fs_bus_bw[i]);
+		if (!((i + 1) & 7))
+			pr_cont("\n");
+	}
+}
+
 static int check_sch_bw(struct mu3h_sch_bw_info *sch_bw,
 			struct mu3h_sch_ep_info *sch_ep)
 {
@@ -647,6 +684,7 @@ static int check_sch_bw(struct mu3h_sch_bw_info *sch_bw,
 		load_ep_bw(sch_bw, sch_ep, true);
 	}
 
+	dump_sch_tt(sch_ep, ret);
 	return ret;
 }
 

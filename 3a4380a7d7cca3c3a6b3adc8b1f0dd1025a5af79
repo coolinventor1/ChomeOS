@@ -16,6 +16,23 @@
       "message": "Verified pass on the devices within spherion-fw.13814.0 :\n\u003eBT/Wifi module: realtek \n\u003eAudio: speaker, ear phone\u0026mic, and d-mic\n\u003etouch-pad: elan\n\u003e14\" panel - no-touch\n\n",
       "revId": "3a4380a7d7cca3c3a6b3adc8b1f0dd1025a5af79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8366fd_76edd152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-03-15T01:42:15Z",
+      "side": 1,
+      "message": "I think we can start to merge this because Ren has tested on this.",
+      "revId": "3a4380a7d7cca3c3a6b3adc8b1f0dd1025a5af79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

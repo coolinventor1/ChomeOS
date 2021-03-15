@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0ef31d_a62ca6fc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "!bs",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af08172_a76a63fe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "Don\u0027t omit {  }.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced1fcb1_233cce41",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "Don\u0027t need to initialize.\n\nAnd,\nthe function don\u0027t use `cap_y_size` and `cap_c_size` at all?",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3c79b0_1a80b510",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "!fb",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7ee48f_e1cb62d3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "!vb2_v4l2",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f17c50_52763efe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "Don\u0027t need to initialize.",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c39df5_0c27349a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "Space:\n\nstruct vdec_fb *(*get_cap_buffer)",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 34
+      },
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f83b4eb_2253cf20",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-15T04:11:45Z",
+      "side": 1,
+      "message": "Add a newline.",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

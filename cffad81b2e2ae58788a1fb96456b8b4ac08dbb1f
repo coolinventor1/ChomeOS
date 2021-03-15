@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1904dfef_e9fefcf0",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-15T05:59:10Z",
+      "side": 0,
+      "message": "This one was not changed upstream.",
+      "range": {
+        "startLine": 2134,
+        "startChar": 0,
+        "endLine": 2134,
+        "endChar": 61
+      },
+      "revId": "cffad81b2e2ae58788a1fb96456b8b4ac08dbb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97689a3d_29558b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-03-15T17:49:50Z",
+      "side": 1,
+      "message": "In future, could you please expand on the conflicts encountered and why you chose BACKPORT over UPSTREAM?\n\nIt looks like both the conflicts are caused by `9d3dabef6cb48 (\"BACKPORT: drm/i915: Get rid of silly void* from MST code\")`. Which is a BACKPORT in part because `drm/dp_mst: Manually overwrite PBN divider for calculating timeslots` wasn\u0027t in our tree.\n\nI wonder if it\u0027d be better to revert that backport and then land everything in the right order (a la https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2760846) with the proper Cq-Depends?",
+      "revId": "ce297e6e8e2400d1917578a9a45b8cf24304b8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfa95a3_a00b103b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-16T11:58:50Z",
+      "side": 1,
+      "message": "Curious why this CL also cause the CQ error:\n(Does it imply current ToT build broken?)\n\nchromeos-kernel-5_4-5.4.105-r1954:   CC [M]  drivers/staging/media/sunxi/cedrus/cedrus_dec.o\nchromeos-kernel-5_4-5.4.105-r1954: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.105-r1954/work/chromeos-kernel-5_4-5.4.105/drivers/staging/media/sunxi/cedrus/cedrus_dec.c:51:4: error: use of undeclared identifier \u0027V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAMS\u0027; did you mean \u0027V4L2_CTRL_TYPE_H264_DECODE_PARAMS\u0027?\nchromeos-kernel-5_4-5.4.105-r1954:                         V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAMS);\nchromeos-kernel-5_4-5.4.105-r1954:                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nchromeos-kernel-5_4-5.4.105-r1954:                         V4L2_CTRL_TYPE_H264_DECODE_PARAMS\nchromeos-kernel-5_4-5.4.105-r1954: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.105-r1954/work/chromeos-kernel-5_4-5.4.105/include/uapi/linux/videodev2.h:1747:2: note: \u0027V4L2_CTRL_TYPE_H264_DECODE_PARAMS\u0027 declared here\nchromeos-kernel-5_4-5.4.105-r1954:         V4L2_CTRL_TYPE_H264_DECODE_PARAMS   \u003d 0x0204,\nchromeos-kernel-5_4-5.4.105-r1954:         ^",
+      "revId": "8bb0bfae7c84695933581c2a3f8666667118b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

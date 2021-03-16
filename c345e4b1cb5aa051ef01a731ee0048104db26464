@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bbc65f_81c9b93a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-16T06:51:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91298443_b4fbb625",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3c79b0_1a80b510",
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4f83b4eb_2253cf20",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a928e4_7f3cf27d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-16T06:51:02Z",
+      "side": 1,
+      "message": "No, you misunderstood.\n\nInsert a newline before the comment \"/* bs NULL means flush decoder */\".",
+      "parentUuid": "56cd2a93_c9e8cc90",
       "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

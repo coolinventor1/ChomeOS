@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "787a0f2b_dc2f6f77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-16T16:10:55Z",
+      "side": 1,
+      "message": "In the reproducer, it is crashed because the controller sends hci_disconn_loglink_complete_evt out of the blue, with the handle of the other connection which was created from l2cap_conn_add(). Had the controller behaves normally, this \u0027weird occurrence\u0027 should not happen in the first place.\n\nI can add extra explanation like \"The controller might mess up and send disconn_evt for the other channel which is created by l2cap_conn_add()\".",
+      "parentUuid": "1aa14804_4ba7534b",
+      "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "28ca9e0a_788b4422",

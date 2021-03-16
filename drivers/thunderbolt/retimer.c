@@ -1063,6 +1063,9 @@ void tb_retimer_remove_all(struct tb_port *port, struct tb_switch *sw)
 	if (!port || !port->sw || !sw)
 		return;
 
+	if (!tb_route(sw) && delayed_work_pending(&port->retimer_scan_work))
+		cancel_delayed_work_sync(&port->retimer_scan_work);
+
 	rt = tb_to_retimer(&port->sw->dev);
 
 	/*

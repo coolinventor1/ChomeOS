@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b3f897_b9b0d618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-03-16T07:14:51Z",
+      "side": 1,
+      "message": "Update:\nCL:2587117 (add debug information in apusys_rv)\nCL:2604756 (dts, update clk in top power domain)\nCL:2604757 (power_domain, update top on/off clock setup)\nCL:2608090 (apusys_power, remove status info from uP)",
+      "revId": "fde783e38ca2ccb32ab76476dea9f689fc528a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

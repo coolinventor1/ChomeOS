@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa14804_4ba7534b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-16T15:29:50Z",
+      "side": 1,
+      "message": "Presumably this other channel was created from l2cap_conn_add().\nUpstream may want to know what exactly the weird occurrence is. Otherwise this looks just like a hack around the real problem; after all, one might argue that the \u0027weird occurrence\" should not happen in the first place.\nFor example: Maybe two channels with the same handle exist, one created from hci_loglink_complete_evt() and one created from l2cap_conn_add(), and hci_chan_lookup_handle() returns the wrong one. If this is the case, the logical link associated that is supposed to be destroyed with amp_destroy_logical_link() would be left dangling.",
+      "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "28ca9e0a_788b4422",

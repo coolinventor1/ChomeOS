@@ -193,21 +193,14 @@ static int _cpas_vote_bus_bw(
 		if ((ib > 0) && (ib < min_camnoc_ib_bw))
 			ib = min_camnoc_ib_bw;
 	} else {
-		if ((ab > 0) && (ab < CAM_CPAS_AXI_MIN_MNOC_AB_BW))
-			ab = CAM_CPAS_AXI_MIN_MNOC_AB_BW;
-
-		if ((ib > 0) && (ib < CAM_CPAS_AXI_MIN_MNOC_IB_BW))
-			ib = CAM_CPAS_AXI_MIN_MNOC_IB_BW;
+			ab = 0;
+			ib = 0;
 	}
-
 
 	CAM_DBG(CAM_CPAS, "Bus client=[%s] :ab[%llu] ib[%llu]",
 		bus_client->name, ab, ib);
 
-	if (ab && ib)
-		return icc_set_bw(bus_client->path, ab, ib);
-
-	return 0;
+	return icc_set_bw(bus_client->path, ab, ib);
 }
 
 static int cam_cpas_util_register_bus_client(

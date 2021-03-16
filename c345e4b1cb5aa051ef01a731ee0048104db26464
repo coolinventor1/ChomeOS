@@ -339,6 +339,24 @@
       "parentUuid": "56cd2a93_c9e8cc90",
       "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573a93f3_6202de7f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-16T07:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a928e4_7f3cf27d",
+      "revId": "c345e4b1cb5aa051ef01a731ee0048104db26464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

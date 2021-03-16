@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3b9268_4d0e8145",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-03-16T06:59:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 1?\n\nReading where this changed (https://chromium.googlesource.com/chromiumos/third_party/kernel/+/206bbafe00dcacccf40e6f09e624329ec124201b), it looks like the original code capped the floor to 1:\n/*\n * PWM interperts 0 as 100% rather than 0% because of HW\n * limitation for level 0.  So limiting minimum brightness level\n * to 1.\n  */\nif (bd-\u003eprops.brightness \u003c 1)\n\tbrightness \u003d 0x101;",
+      "range": {
+        "startLine": 3000,
+        "startChar": 40,
+        "endLine": 3000,
+        "endChar": 41
+      },
+      "revId": "db06b44658dedbaa0635f1cfef7444a886631fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1043,8 +1043,10 @@ static int remove_retimer(struct device *dev, void *data)
 	struct tb_retimer *rt = tb_to_retimer(dev);
 	struct tb_port *port = data;
 
-	if (rt && rt->port == port)
+	if (rt && rt->port == port) {
+		cancel_delayed_work_sync(&rt->port->retimer_scan_work);
 		tb_retimer_remove(rt);
+	}
 	return 0;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95ccc6e_e7353156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-16T12:01:45Z",
+      "side": 1,
+      "message": "Hi, please review this CL, thanks~!\n\nNb. I don\u0027t know anything about AMP, but in short amp_destroy_logical_link removes hci_chan that is used for the usual l2cap purposes. The usual hci_chan is init\u0027d in l2cap_core.c:l2cap_conn_add().",
+      "revId": "60009e8cf7d6afcc40b061dd496bf6d89493baf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

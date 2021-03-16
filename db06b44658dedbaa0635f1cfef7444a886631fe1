@@ -22,6 +22,30 @@
       },
       "revId": "db06b44658dedbaa0635f1cfef7444a886631fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768698bb_2f27a67c",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2021-03-16T23:59:09Z",
+      "side": 1,
+      "message": "You are right, I did not check this. I am going to double check that the zork fix did not make the same mistake, and double check the behaviour on $oldkernel",
+      "parentUuid": "9e3b9268_4d0e8145",
+      "range": {
+        "startLine": 3000,
+        "startChar": 40,
+        "endLine": 3000,
+        "endChar": 41
+      },
+      "revId": "db06b44658dedbaa0635f1cfef7444a886631fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

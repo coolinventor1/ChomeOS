@@ -33,6 +33,42 @@
       "message": "This patch looks OK to me, but does it really fix the issue ? I did not see any update on the ticket mentioning that this was the root cause. Can you please add the root cause and how this CL fixes the issue and also if the test proves it ?\n",
       "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90b30a1_f7fc9c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-03-16T08:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6464ac7b_f492e7e7",
+      "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becd2fdb_b9d8ad0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-03-16T08:45:10Z",
+      "side": 1,
+      "message": "Hi Abhishek,\n\nKidman has helped describe the detail about this CL on b:179740409.",
+      "parentUuid": "2c859893_0ea480f3",
+      "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

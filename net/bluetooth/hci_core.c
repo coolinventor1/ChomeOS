@@ -4445,9 +4445,7 @@ void hci_send_acl(struct hci_chan *chan, struct sk_buff *skb, __u16 flags)
 	struct hci_dev *hdev = chan->conn->hdev;
 
 	BT_DBG("%s chan %p flags 0x%4.4x", hdev->name, chan, flags);
-
 	hci_queue_acl(chan, &chan->data_q, skb, flags);
-
 	queue_work(hdev->workqueue, &hdev->tx_work);
 }
 

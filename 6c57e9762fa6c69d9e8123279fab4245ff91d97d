@@ -69,6 +69,24 @@
       "parentUuid": "2c859893_0ea480f3",
       "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6d0282_fb69872f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-16T23:33:46Z",
+      "side": 1,
+      "message": "I went through the explanation on the bug. I am giving a +1 and if not urgent, we can wait for Upstream and refresh to UPSTREAM tag.\nBrian can have a second look, as he has worked closely on RTK driver.",
+      "parentUuid": "becd2fdb_b9d8ad0b",
+      "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

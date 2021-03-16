@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ca9e0a_788b4422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-03-16T13:27:26Z",
+      "side": 1,
+      "message": "This looks good.\n\nFWIW, AMP is being deprecated and it is expected that the BoD will approve it\u0027s removal from the specification within a few months.  With this context, I still think it is best to fix the issues like this rather than taking a more drastic approach of cleaning it up from the kernel as I\u0027m sure its complete removal from the linux kernel will be on a much larger timeline.",
+      "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

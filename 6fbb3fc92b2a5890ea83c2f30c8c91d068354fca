@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f47bc8_97113d30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:12:43Z",
+      "side": 1,
+      "message": "The conflicts are easy to avoid. Maybe you can just pick these two picks:\n\n```\na92df4f62fda dma-mapping: move the dma_declare_coherent_memory documentation\n728c1471b544 docs: move DMA kAPI to Documentation/core-api\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "6fbb3fc92b2a5890ea83c2f30c8c91d068354fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

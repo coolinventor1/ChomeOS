@@ -592,9 +592,9 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_DEBUG_DRIVER("%s %d %s\n", __func__, crtc->base.id, dev_name(comp->dev));
 
-	ret = pm_runtime_resume_and_get(comp->dev);
+	ret = pm_runtime_get_sync(comp->dev);
 	if (ret < 0)
 		DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n",
 			      ret);

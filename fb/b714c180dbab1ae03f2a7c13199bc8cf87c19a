@@ -16,6 +16,23 @@
       "message": "Rebased onto CL:276994.\n\nDrop:\n  CL:2626941 HACK: config: mediatek add MTK_SCP\n",
       "revId": "fbb714c180dbab1ae03f2a7c13199bc8cf87c19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7906b8_866c7f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 345
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-17T23:48:04Z",
+      "side": 1,
+      "message": "Hi Yidi, \n\nCan you pick this change in CL 2770785?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2770785\nThank you.",
+      "revId": "fbb714c180dbab1ae03f2a7c13199bc8cf87c19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

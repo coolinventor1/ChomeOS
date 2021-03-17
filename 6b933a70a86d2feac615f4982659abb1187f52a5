@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb3bd515_ac6d42aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162075
+      },
+      "writtenOn": "2021-03-17T16:37:17Z",
+      "side": 1,
+      "message": "These changes appear when I run \u0027chromeos/scripts/kernelconfig olddefconfig\u0027 that I should do according to https://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration#TOC-Alternative-Method-to-Edit-Config\n\nShould I not run the command then? Happy to update only my part.",
+      "parentUuid": "4daeab2f_cda9e47c",
+      "revId": "6b933a70a86d2feac615f4982659abb1187f52a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fed8489_35140fac",
         "filename": "chromeos/config/base.config",
         "patchSetId": 1

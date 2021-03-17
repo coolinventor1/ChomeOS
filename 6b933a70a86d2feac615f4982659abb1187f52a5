@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc5fd6a_e51fd078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162075
+      },
+      "writtenOn": "2021-03-17T20:25:22Z",
+      "side": 1,
+      "message": "Thanks! That\u0027s even simpler.",
+      "parentUuid": "79c3d99b_fa290a42",
+      "revId": "6b933a70a86d2feac615f4982659abb1187f52a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fed8489_35140fac",

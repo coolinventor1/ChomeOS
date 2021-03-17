@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c12b17_a217f509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 345
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-17T11:25:26Z",
+      "side": 1,
+      "message": "Rebased onto CL:276994.\n\nDrop:\n  CL:2626941 HACK: config: mediatek add MTK_SCP\n",
+      "revId": "fbb714c180dbab1ae03f2a7c13199bc8cf87c19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

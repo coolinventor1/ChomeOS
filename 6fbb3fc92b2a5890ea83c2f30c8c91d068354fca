@@ -22,6 +22,23 @@
       },
       "revId": "6fbb3fc92b2a5890ea83c2f30c8c91d068354fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc25626_8510cde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:39:31Z",
+      "side": 1,
+      "message": "NOTE also that this is patch #8 in the series. Agree that it doesn\u0027t seem to have any dependencies on the earlier patches in the series but, as per my comments in CL:2721965, I think we\u0027re going to want to pick those other patches. In that case it would be nice if they were in the same order in our tree as they went in upstream (just to make comparisons easier).",
+      "revId": "6fbb3fc92b2a5890ea83c2f30c8c91d068354fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

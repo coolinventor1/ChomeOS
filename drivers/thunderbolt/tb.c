@@ -751,7 +751,7 @@ static void tb_free_unplugged_children(struct tb_switch *sw)
 			continue;
 
 		if (port->remote->sw->is_unplugged) {
-			tb_retimer_remove_all(port, sw);
+			tb_retimer_remove_all(port, port->remote->sw);
 			tb_remove_dp_resources(port->remote->sw);
 			tb_switch_unconfigure_link(port->remote->sw);
 			tb_switch_lane_bonding_disable(port->remote->sw);
@@ -1183,7 +1183,13 @@ static void tb_handle_hotplug(struct work_struct *work)
 	pm_runtime_get_sync(&sw->dev);
 
 	if (ev->unplug) {
-		tb_retimer_remove_all(port, sw);
+		/*
+		 * Do not remove the retimers for the root switch. This
+		 * will be handled as part of tb_stop(), when the driver
+		 * is unloaded.
+		 */
+		if (tb_route(sw))
+			tb_retimer_remove_all(port, sw);
 
 		if (tb_port_has_remote(port)) {
 			tb_port_dbg(port, "switch unplugged\n");

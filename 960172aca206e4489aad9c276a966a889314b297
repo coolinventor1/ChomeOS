@@ -16,6 +16,24 @@
       "message": "nit: unnecessary change.",
       "revId": "960172aca206e4489aad9c276a966a889314b297",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e4b6e7_738eba4f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:42:39Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "2d25288a_4a0e86fd",
+      "revId": "960172aca206e4489aad9c276a966a889314b297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000494d8_da70d0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:42:39Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2726666/7/drivers/thunderbolt/retimer.c has the fixes re: io_started.\nIs there something else that I am missing here?",
+      "parentUuid": "7427fdfb_c18d26aa",
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf7090f_9417e8c3",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8422cdd8_0e7537b3",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:42:39Z",
+      "side": 1,
+      "message": "Ack.\nIt is taken care in line 1153.",
+      "parentUuid": "3cf7090f_9417e8c3",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 534,
+        "endChar": 1
+      },
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1232a2de_81a7b908",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-03-17T21:59:59Z",
       "side": 1,
       "message": "Please init when the retimer is instantiated.",
+      "range": {
+        "startLine": 565,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 34
+      },
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727ae649_01b7dff1",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:42:39Z",
+      "side": 1,
+      "message": "It is not common for the active retimer nvm to be read. So it makes sense to init only when needed. Also it helps to have this init done close to the first queue of this work.\nLet me know.",
+      "parentUuid": "1232a2de_81a7b908",
       "range": {
         "startLine": 565,
         "startChar": 2,

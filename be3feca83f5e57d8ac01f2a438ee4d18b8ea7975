@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7427fdfb_c18d26aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T21:59:59Z",
+      "side": 1,
+      "message": "Looks OK, but you need to incorporate the comments from earlier in the series (regarding io_started) which will affect how this CL looks.\n\nI can re-review this once those comments are addressed.",
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf7090f_9417e8c3",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T21:59:59Z",
+      "side": 1,
+      "message": "Are you sure you are checking for the same type of issues that resulted in b/182828088",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 534,
+        "endChar": 1
+      },
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1232a2de_81a7b908",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T21:59:59Z",
+      "side": 1,
+      "message": "Please init when the retimer is instantiated.",
+      "range": {
+        "startLine": 565,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 34
+      },
+      "revId": "be3feca83f5e57d8ac01f2a438ee4d18b8ea7975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

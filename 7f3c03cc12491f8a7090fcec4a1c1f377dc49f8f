@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a1afb42c_77c1be6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-17T06:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ac5923_855ef2ad",
+      "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "28ca9e0a_788b4422",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "It looks like \"Reported-by: syzbot\" is needed if syzbot found the issue on upstream branch, and \"Reported-by: syzbot+hash\" is needed if syzbot has sent an email upstream about this finding.\n\nSince none of the bugs I found is reported on upstream branch, and I cannot find an email sent by syzbot upstream regarding to this issue (there is one mentioned in b/162680802 but is not reproducible), I\u0027m not sure whether we need to add \"Reported-by: syzbot\"",
       "parentUuid": "f421264e_6e0f7277",
+      "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30d6be1_f7ff3781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-17T06:04:36Z",
+      "side": 1,
+      "message": "Actually on b/162680802, the syz reproducer works but the c reproducer doesn\u0027t (don\u0027t ask me why). I can confirm this CL can prevent that crash as well.\n\nSince it is on upstream branch and syzbot have sent a report to the kernel mailing list already, I added a \"Reported-by:\" section.",
+      "parentUuid": "330bd910_68cb6e29",
       "revId": "7f3c03cc12491f8a7090fcec4a1c1f377dc49f8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

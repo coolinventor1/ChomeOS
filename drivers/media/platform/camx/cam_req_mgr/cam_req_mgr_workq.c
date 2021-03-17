@@ -255,8 +255,14 @@ void cam_req_mgr_workq_destroy(struct cam_req_mgr_core_workq **crm_workq)
 {
 	unsigned long flags = 0;
 	struct workqueue_struct   *job;
+	struct cam_req_mgr_core_workq *crm_wq;
+	int i;
+
 	CAM_DBG(CAM_CRM, "destroy workque %pK", crm_workq);
 	if (*crm_workq) {
+		crm_wq = *crm_workq;
+		for (i = 0; i < crm_wq->task.num_task; i++)
+			cam_req_mgr_workq_get_task(crm_wq);
 		WORKQ_ACQUIRE_LOCK(*crm_workq, flags);
 		if ((*crm_workq)->job) {
 			job = (*crm_workq)->job;
@@ -268,7 +274,8 @@ void cam_req_mgr_workq_destroy(struct cam_req_mgr_core_workq **crm_workq)
 		}
 
 		/* Destroy workq payload data */
-		kfree((*crm_workq)->task.pool[0].payload);
+		if ((*crm_workq)->is_allocated)
+			kfree((*crm_workq)->task.pool[0].payload);
 		(*crm_workq)->task.pool[0].payload = NULL;
 		kfree((*crm_workq)->task.pool);
 		kfree(*crm_workq);

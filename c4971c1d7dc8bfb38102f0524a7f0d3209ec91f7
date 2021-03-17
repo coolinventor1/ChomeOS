@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a49e76_6b2d5cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2021-03-17T07:41:44Z",
+      "side": 1,
+      "message": "M90 revert approved on: b/171282557#comment83",
+      "revId": "c4971c1d7dc8bfb38102f0524a7f0d3209ec91f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

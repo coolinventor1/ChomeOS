@@ -55,7 +55,6 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/ram vmalloc=400M slub_debug=OFZPU swiotlb=noforce firmware_class.path=/vendor/firmware page_owner=on loop.max_part=7 loglevel=8";
 		kaslr-seed = <0 0>;
 	};
 
@@ -81,12 +80,11 @@
 			device_type = "cpu";
 			compatible = "arm,cortex-a55";
 			reg = <0x000>;
-			enable-method = "psci";
 			clock-frequency = <1700000000>;
 			next-level-cache = <&l2_0>;
 			capacity-dmips-mhz = <530>;
 		};
-
+#if 0
 		cpu1: cpu@100 {
 			device_type = "cpu";
 			compatible = "arm,cortex-a55";
@@ -156,12 +154,13 @@
 			next-level-cache = <&l2_1>;
 			capacity-dmips-mhz = <1024>;
 		};
-
+#endif
 		cpu-map {
 			cluster0 {
 				core0 {
 					cpu = <&cpu0>;
 				};
+#if 0
 				core1 {
 					cpu = <&cpu1>;
 				};
@@ -171,8 +170,9 @@
 				core3 {
 					cpu = <&cpu3>;
 				};
+#endif
 			};
-
+#if 0
 			cluster1 {
 				core0 {
 					cpu = <&cpu4>;
@@ -187,6 +187,7 @@
 					cpu = <&cpu7>;
 				};
 			};
+#endif
 		};
 
 		l2_0: l2-cache0 {
@@ -203,7 +204,7 @@
 			compatible = "cache";
 		};
 	};
-
+#if 0
 	pmu-a55 {
 		compatible = "arm,cortex-a55-pmu";
 		interrupt-parent = <&gic>;
@@ -220,6 +221,7 @@
 		compatible = "arm,psci-1.0";
 		method = "smc";
 	};
+#endif
 
 	cec: cec@10014000 {
 		compatible = "mediatek,mt8195-cec";
@@ -261,10 +263,7 @@
 
 			ppi-partitions {
 				ppi_cluster0: interrupt-partition-0 {
-					affinity = <&cpu0 &cpu1 &cpu2 &cpu3>;
-				};
-				ppi_cluster1: interrupt-partition-1 {
-					affinity = <&cpu4 &cpu5 &cpu6 &cpu7>;
+					affinity = <&cpu0>;
 				};
 			};
 		};
@@ -275,7 +274,7 @@
 			#clock-cells = <1>;
 		};
 
-		infracfg_ao: syscon@10001000 {
+		infracfg_ao: infracfg_ao@10001000 {
 			compatible = "mediatek,mt8195-infracfg_ao", "syscon", "simple-mfd";
 			reg = <0 0x10001000 0 0x1000>;
 			#clock-cells = <1>;
@@ -694,12 +693,12 @@
 				};
 			};
 		};
-
+#if 0
 		watchdog: watchdog@10007000 {
 			compatible = "mediatek,mt8195-wdt";
 			reg = <0 0x10007000 0 0x100>;
 		};
-
+#endif
 		apmixedsys: syscon@1000c000 {
 			compatible = "mediatek,mt8195-apmixedsys", "syscon";
 			reg = <0 0x1000c000 0 0x1000>;

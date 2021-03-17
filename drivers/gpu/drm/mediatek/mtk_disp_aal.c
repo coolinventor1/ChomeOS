@@ -20,7 +20,6 @@
 #define DISP_AAL_SIZE				0x0030
 #define DISP_AAL_OUTPUT_SIZE			0x04d8
 
-
 struct mtk_disp_aal_data {
 	bool has_gamma;
 };

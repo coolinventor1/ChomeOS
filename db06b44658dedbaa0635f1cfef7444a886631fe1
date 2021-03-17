@@ -46,6 +46,30 @@
       },
       "revId": "db06b44658dedbaa0635f1cfef7444a886631fe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2ea916_27078db7",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2021-03-17T00:33:44Z",
+      "side": 1,
+      "message": "The zork patch indeed also uses the (maybe incorrect?) value 1: https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/2373545",
+      "parentUuid": "768698bb_2f27a67c",
+      "range": {
+        "startLine": 3000,
+        "startChar": 40,
+        "endLine": 3000,
+        "endChar": 41
+      },
+      "revId": "db06b44658dedbaa0635f1cfef7444a886631fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

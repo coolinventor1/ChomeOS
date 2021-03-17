@@ -2320,6 +2320,42 @@ static int anx7625_register_audio(struct device *dev, struct anx7625_data *ctx)
 	return 0;
 }
 
+static int __maybe_unused anx7625_resume(struct device *dev)
+{
+	struct anx7625_data *ctx = dev_get_drvdata(dev);
+
+	if (!ctx->pdata.intp_irq)
+		return 0;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "resume");
+
+	if (ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp)
+		anx7625_chip_control(ctx, 1);
+
+	return 0;
+}
+
+static int __maybe_unused anx7625_suspend(struct device *dev)
+{
+	struct anx7625_data *ctx = dev_get_drvdata(dev);
+
+	if (!ctx->pdata.intp_irq)
+		return 0;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "suspend");
+
+	/* power off if typec is inserted before suspend */
+	if (atomic_read(&ctx->power_status)) {
+		dp_hpd_change_handler(ctx, false);
+		anx7625_chip_control(ctx, 0);
+	}
+
+	return 0;
+}
+
+static UNIVERSAL_DEV_PM_OPS(anx7625_pm_ops, anx7625_suspend, anx7625_resume,
+			    NULL);
+
 static int anx7625_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -2483,6 +2519,7 @@ static struct i2c_driver anx7625_driver = {
 	.driver = {
 		.name = "anx7625",
 		.of_match_table = anx_match_table,
+		.pm = &anx7625_pm_ops,
 	},
 	.probe = anx7625_i2c_probe,
 	.remove = anx7625_i2c_remove,

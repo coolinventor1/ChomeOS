@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5352013_1764a3e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:40:47Z",
+      "side": 1,
+      "message": "Would be nice to mention about the dma_map_ops change in dma-map-ops.h/dma-mapping.h.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "f4496c4038de796e1b0727025c0a7669e1e057a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c49eb4_e7f6ae43",
+        "filename": "Documentation/DMA-API.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:40:47Z",
+      "side": 1,
+      "message": "I think this one and the two /core-api/dma-attributes below don\u0027t belong to this change.",
+      "range": {
+        "startLine": 8,
+        "startChar": 38,
+        "endLine": 8,
+        "endChar": 68
+      },
+      "revId": "f4496c4038de796e1b0727025c0a7669e1e057a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ade3da_21b8ad07",
+        "filename": "Documentation/DMA-API.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:40:47Z",
+      "side": 1,
+      "message": "dma_need_sync here and the removal of dma_cache_sync and dma_declare_coherent_memory below don\u0027t belong to this change either?",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 14
+      },
+      "revId": "f4496c4038de796e1b0727025c0a7669e1e057a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caff17a_e192cb8d",
+        "filename": "Documentation/DMA-API.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:40:47Z",
+      "side": 1,
+      "message": "And also this one.",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 28
+      },
+      "revId": "f4496c4038de796e1b0727025c0a7669e1e057a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce67a310_644f5a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:18:18Z",
+      "side": 1,
+      "message": "- Easy to validate, so LGTM.\n- Could move up higher in the series and land, right? Right after the removal of the one user of it?\n- Upstream, landed in this group:\n\n```\n56fccf21d196 dma-direct: check return value when encrypting or decrypting memory\n96a539fa3bb7 dma-direct: re-encrypt memory if dma_direct_alloc_pages() fails\n633d5fce78a6 dma-direct: always align allocation size in dma_direct_alloc_pages()\n26749b3201ab dma-direct: mark __dma_direct_alloc_pages static\n1fbf57d05302 dma-direct: re-enable mmap for !CONFIG_MMU\n```\n\nPatch #1 in that group probably wouldn\u0027t hurt but seems like we don\u0027t really need it. Patch #3 in that gorup (\"dma-direct: always align allocation size in dma_direct_alloc_pages()\") actually looks relevant to us, though, but isn\u0027t in your series. Do you need it?",
+      "revId": "b93ab0460644fb64c577f95a2e76b2b991825811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
 / {
 	model = "MediaTek MT8195 evaluation board";
-	compatible = "mediatek,mt8195-evb", "mediatek,mt8195";
+	compatible = "google,cherry";
 
 	aliases {
 		serial0 = &uart0;
@@ -387,28 +387,28 @@
 };
 
 &xhci {
-	vusb33-supply = <&mt6359_vusb_ldo_reg>;
-	vbus-supply = <&usb_p0_vbus>;
+	//vusb33-supply = <&mt6359_vusb_ldo_reg>;
+	//vbus-supply = <&usb_p0_vbus>;
 	status = "okay";
 };
 
 &xhci1 {
-	vusb33-supply = <&mt6359_vusb_ldo_reg>;
-	vbus-supply = <&usb_p1_vbus>;
+	//vusb33-supply = <&mt6359_vusb_ldo_reg>;
+	//vbus-supply = <&usb_p1_vbus>;
 	mediatek,frame-cnt;
 	status = "okay";
 };
 
 &xhci2 {
-	vusb33-supply = <&mt6359_vusb_ldo_reg>;
-	vbus-supply = <&usb_p2_vbus>;
+	//vusb33-supply = <&mt6359_vusb_ldo_reg>;
+	//vbus-supply = <&usb_p2_vbus>;
 	mediatek,frame-cnt;
 	status = "okay";
 };
 
 &xhci3 {
-	vusb33-supply = <&mt6359_vusb_ldo_reg>;
-	vbus-supply = <&usb_p3_vbus>;
+	//vusb33-supply = <&mt6359_vusb_ldo_reg>;
+	//vbus-supply = <&usb_p3_vbus>;
 	mediatek,frame-cnt;
 	status = "okay";
 };

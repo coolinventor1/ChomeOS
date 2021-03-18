@@ -51,6 +51,24 @@
       "parentUuid": "bd7906b8_866c7f51",
       "revId": "fbb714c180dbab1ae03f2a7c13199bc8cf87c19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfcf024_62b7acf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 345
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-18T22:00:57Z",
+      "side": 1,
+      "message": "Thank you Yidi. I will format commit message according to the norm next time.",
+      "parentUuid": "5c2d1150_17f75ad4",
+      "revId": "fbb714c180dbab1ae03f2a7c13199bc8cf87c19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

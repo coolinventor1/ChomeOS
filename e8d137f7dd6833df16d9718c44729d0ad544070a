@@ -22,6 +22,53 @@
       },
       "revId": "e8d137f7dd6833df16d9718c44729d0ad544070a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ced910a_03fd6773",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T18:23:41Z",
+      "side": 1,
+      "message": "Nope.",
+      "parentUuid": "effca526_8d9a8e06",
+      "range": {
+        "startLine": 972,
+        "startChar": 58,
+        "endLine": 972,
+        "endChar": 71
+      },
+      "revId": "e8d137f7dd6833df16d9718c44729d0ad544070a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b33a6c_2ab1eb1e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T18:23:41Z",
+      "side": 1,
+      "message": "This is also not needed, since this goes into port struct.\nCan we take care of these two as part of refactoring work?",
+      "range": {
+        "startLine": 973,
+        "startChar": 6,
+        "endLine": 973,
+        "endChar": 26
+      },
+      "revId": "e8d137f7dd6833df16d9718c44729d0ad544070a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

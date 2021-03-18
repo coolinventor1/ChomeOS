@@ -16,6 +16,24 @@
       "message": "- Easy to validate, so LGTM.\n- Could move up higher in the series and land, right? Right after the removal of the one user of it?\n- Upstream, landed in this group:\n\n```\n56fccf21d196 dma-direct: check return value when encrypting or decrypting memory\n96a539fa3bb7 dma-direct: re-encrypt memory if dma_direct_alloc_pages() fails\n633d5fce78a6 dma-direct: always align allocation size in dma_direct_alloc_pages()\n26749b3201ab dma-direct: mark __dma_direct_alloc_pages static\n1fbf57d05302 dma-direct: re-enable mmap for !CONFIG_MMU\n```\n\nPatch #1 in that group probably wouldn\u0027t hurt but seems like we don\u0027t really need it. Patch #3 in that gorup (\"dma-direct: always align allocation size in dma_direct_alloc_pages()\") actually looks relevant to us, though, but isn\u0027t in your series. Do you need it?",
       "revId": "b93ab0460644fb64c577f95a2e76b2b991825811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26780f0_7f779a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-18T14:57:15Z",
+      "side": 1,
+      "message": "I only added this patch to avoid a BACKPORT, no functional change ;).\n\nI have also added the patch that you mention, just because the \n\n \n    This also fixes an issue when arch_dma_prep_coherent() is called on an\n    unaligned allocation size for dma_alloc_need_uncached() when\n    CONFIG_DMA_DIRECT_REMAP is disabled but CONFIG_ARCH_HAS_DMA_SET_UNCACHED\n    is enabled.\n\n\nseems a bit scary to not backport it.",
+      "parentUuid": "ce67a310_644f5a8d",
+      "revId": "b93ab0460644fb64c577f95a2e76b2b991825811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

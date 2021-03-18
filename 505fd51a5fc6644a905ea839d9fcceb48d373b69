@@ -22,6 +22,30 @@
       },
       "revId": "505fd51a5fc6644a905ea839d9fcceb48d373b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f5c84f_c38d124d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T18:20:51Z",
+      "side": 1,
+      "message": "We need to make the decision at L571 based on the value of rt_io_started at L566, before tb_retimer_scan() is called at L569, wherein rt_io_started gets modified.\nAlternately, we can move L569 inside the if check at L571, while checking for rt_io_started directly.",
+      "parentUuid": "4d7db568_ef130d4a",
+      "range": {
+        "startLine": 565,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 42
+      },
+      "revId": "505fd51a5fc6644a905ea839d9fcceb48d373b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

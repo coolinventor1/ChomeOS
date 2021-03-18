@@ -64,6 +64,7 @@
 
 #include "gt/intel_rps.h"
 
+#include "g4x_dp.h"
 #include "i915_drv.h"
 #include "i915_trace.h"
 #include "intel_acpi.h"

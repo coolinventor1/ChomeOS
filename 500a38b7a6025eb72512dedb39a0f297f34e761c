@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667a8096_3cedb316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-18T15:43:08Z",
+      "side": 1,
+      "message": "coreboot-0.0.1-r4275: error: pathspec \u00273rdparty/blobs\u0027 did not match any file(s) known to git\ncoreboot-0.0.1-r4275: error: pathspec \u00273rdparty/intel-microcode\u0027 did not match any file(s) known to git",
+      "revId": "500a38b7a6025eb72512dedb39a0f297f34e761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

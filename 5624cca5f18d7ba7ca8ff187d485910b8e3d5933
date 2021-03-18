@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cca41b_7aa4fd4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-18T15:23:37Z",
+      "side": 1,
+      "message": "Hi Sergey\n\nAny recommendations on how to test this patch? Which board can I use?\n\nThanks!",
+      "revId": "5624cca5f18d7ba7ca8ff187d485910b8e3d5933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

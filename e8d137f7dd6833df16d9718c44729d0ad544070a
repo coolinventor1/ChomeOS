@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effca526_8d9a8e06",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T17:42:50Z",
+      "side": 1,
+      "message": "Do we need this anymore? The mode is being stashed in the port struct now.",
+      "range": {
+        "startLine": 972,
+        "startChar": 58,
+        "endLine": 972,
+        "endChar": 71
+      },
+      "revId": "e8d137f7dd6833df16d9718c44729d0ad544070a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

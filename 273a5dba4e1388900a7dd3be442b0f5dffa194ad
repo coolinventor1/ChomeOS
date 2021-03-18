@@ -33,6 +33,24 @@
       "message": "libec-0.0.1-r1:  * ERROR: chromeos-base/libec-0.0.1-r1::chromiumos failed (unpack phase):\nlibec-0.0.1-r1:  *   File specified in CROS_WORKON_SUBTREE is missing: /mnt/host/source/src/platform2/libec",
       "revId": "273a5dba4e1388900a7dd3be442b0f5dffa194ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d778f8e7_c0909cb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-18T14:52:48Z",
+      "side": 1,
+      "message": "LGTM. Picking the upstream version of:\n```cc495be174661 usb: dwc3: qcom: Honor wakeup enabled/disabled state```\nhas no conflicts and matches your resolution.\n\n```\ngit checkout m/master\ngit cherry-pick f030e3c67791 # usb: dwc3: qcom: Add missing DWC3 OF node refcount decrement\ngit cherry-pick 2664deb09306 # usb: dwc3: qcom: Honor wakeup enabled/disabled state\ngit diff 273a5dba4e13 --  drivers/usb/dwc3/dwc3-qcom.c\n# No diffs\n```",
+      "parentUuid": "94645100_79127843",
+      "revId": "273a5dba4e1388900a7dd3be442b0f5dffa194ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

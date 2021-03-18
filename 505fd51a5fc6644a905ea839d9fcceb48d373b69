@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7db568_ef130d4a",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T17:59:50Z",
+      "side": 1,
+      "message": "This variable isn\u0027t necessary, just inline this into the if clause.",
+      "range": {
+        "startLine": 565,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 42
+      },
+      "revId": "505fd51a5fc6644a905ea839d9fcceb48d373b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

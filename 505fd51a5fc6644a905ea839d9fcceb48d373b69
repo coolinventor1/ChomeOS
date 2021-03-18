@@ -46,6 +46,30 @@
       },
       "revId": "505fd51a5fc6644a905ea839d9fcceb48d373b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d6cece_3d492a8e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T19:12:43Z",
+      "side": 1,
+      "message": "I assume you mean:\n\n if (!rt-\u003eport-\u003ert_io_started) {\n      tb_retimer_scan(...)\n      ...\n }\n\nBut, it is not necessary to check for this variable. You can instead solely check if the delayed work has been queued up already.\n\n tb_retimer_scan(...);\n if (!delayed_work_pending(...)) {\n   // Queue up the work.\n }\n\nThis would also be consistent with how you\u0027re handling the delayed work elsewhere in this function.",
+      "parentUuid": "d4f5c84f_c38d124d",
+      "range": {
+        "startLine": 565,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 42
+      },
+      "revId": "505fd51a5fc6644a905ea839d9fcceb48d373b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -741,7 +741,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	bool has_ctm = false;
 	uint gamma_lut_size = 0;
 
-	if (!path)
+	if (!path || !path_len)
 		return 0;
 
 	for (i = 0; i < path_len; i++) {

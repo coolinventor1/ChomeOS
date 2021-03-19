@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adb2729_dd3101b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-03-19T13:01:34Z",
+      "side": 1,
+      "message": "I\u0027ve merged MT7921E BT/WIFI build option, enabled them for chromiumos-arm64 too and run kernelconfig",
+      "revId": "8c56419f041b2f7149532a2df7a06a190a5aba8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

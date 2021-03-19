@@ -16,6 +16,24 @@
       "message": "Please also enable this for chromiumos-arm64 and run kernelconfig. Example: https://crrev.com/c/2721870.",
       "revId": "703130ea7ce0cadaab3d91353f7026f8586f9a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e4ef89_ff2d4902",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-03-19T13:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a96d56_73d7aff4",
+      "revId": "703130ea7ce0cadaab3d91353f7026f8586f9a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

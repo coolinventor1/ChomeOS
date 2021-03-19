@@ -34,6 +34,23 @@
       "parentUuid": "32cca41b_7aa4fd4e",
       "revId": "5624cca5f18d7ba7ca8ff187d485910b8e3d5933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95af9e3_89ecbb6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T00:02:23Z",
+      "side": 1,
+      "message": "I\u0027m not an expert but comments in other patches say that DMA_ATTR_NON_CONSISTENT was a no-op anyway. Maybe this was somehow required before the patch (\"dma-mapping: add (back) arch_dma_mark_clean for ia64\") and no longer is? \n\nHoping one of the people that was involved in landing the CHROMIUM patches can chime in and +2.",
+      "revId": "5624cca5f18d7ba7ca8ff187d485910b8e3d5933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

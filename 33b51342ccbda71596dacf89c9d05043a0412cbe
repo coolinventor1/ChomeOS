@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d97dfa_7cbe50f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T15:52:48Z",
+      "side": 1,
+      "message": "* Looks good and makes future picks cleaner.\n* As far as I can tell this wasn\u0027t part of any big series upstream.\n* It landed upstream just after 5.4 which is probably why it applies so cleanly. Nice!",
+      "revId": "33b51342ccbda71596dacf89c9d05043a0412cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

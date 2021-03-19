@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a1e16a_c11ff7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2021-03-19T05:39:00Z",
+      "side": 1,
+      "message": "Thanks Nick, please postpone to review this patch.",
+      "revId": "f99eb299be5beb9fe64b3eec116952f7f1a49432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

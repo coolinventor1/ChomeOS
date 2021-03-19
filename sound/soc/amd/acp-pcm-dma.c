@@ -414,7 +414,7 @@ static void acp_dma_cap_channel_disable(void __iomem *acp_mmio,
 static void acp_dma_start(void __iomem *acp_mmio, u16 ch_num, bool is_circular)
 {
 	u32 dma_ctrl;
-
+	pr_err("@@ DMA start!!! : %d\n", ch_num);
 	/* read the dma control register and disable the channel run field */
 	dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
 
@@ -453,10 +453,26 @@ static void acp_dma_start(void __iomem *acp_mmio, u16 ch_num, bool is_circular)
 static int acp_dma_stop(void __iomem *acp_mmio, u8 ch_num)
 {
 	u32 dma_ctrl;
-	u32 dma_ch_sts;
+	u32 dma_ch_sts, d8, d9, stat;
 	u32 count = ACP_DMA_RESET_TIME;
+	pr_err("@@ DMA stop!!! : %d\n", ch_num);
 
 	dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
+
+	d8 = acp_reg_read(acp_mmio, mmACP_DMA_CUR_TRANS_CNT_8);
+	d9 = acp_reg_read(acp_mmio, mmACP_DMA_CUR_TRANS_CNT_9);
+	pr_err("@@ ACP_DMA_CUR_TRANS_CNT_8: %x\n", d8);
+	pr_err("@@ ACP_DMA_CUR_TRANS_CNT_9: %x\n", d9);
+
+	stat = acp_reg_read(acp_mmio, mmACP_I2SBT_IER);
+	pr_err("@@ ACP_I2SBT_IER: %x\n", stat);
+	stat = acp_reg_read(acp_mmio, mmACP_I2SBT_ITER);
+	pr_err("@@ ACP_I2SBT_ITER: %x\n", stat);
+	stat = acp_reg_read(acp_mmio, mmACP_I2SBT_COMP_PARAM_1);
+	pr_err("@@ ACP_I2SBT_COMP_PARAM_1: %x\n", stat);
+	stat = acp_reg_read(acp_mmio, mmACP_I2SBT_TXDMA);
+	pr_err("@@ ACP_I2SBT_TXDMA: %x\n", stat);
+
 
 	/*
 	 * clear the dma control register fields before writing zero
@@ -492,7 +508,20 @@ static int acp_dma_stop(void __iomem *acp_mmio, u8 ch_num)
 			break;
 		}
 		if (--count == 0) {
-			pr_err("Failed to stop ACP DMA channel : %d\n", ch_num);
+			pr_err("@@ Failed to stop ACP DMA channel : %d\n", ch_num);
+			d8 = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_8);
+			d9 = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_9);
+			pr_err("@@ ACP_DMA_CNTL_8: %x\n", d8);
+			pr_err("@@ ACP_DMA_CNTL_9: %x\n", d9);
+			d8 = acp_reg_read(acp_mmio, mmACP_DMA_ERR_STS_8);
+			d9 = acp_reg_read(acp_mmio, mmACP_DMA_ERR_STS_9);
+			pr_err("@@ ACP_DMA_ERR_STS_8: %x\n", d8);
+			pr_err("@@ ACP_DMA_ERR_STS_9: %x\n", d9);
+	 		stat = acp_reg_read(acp_mmio, mmACP_EXTERNAL_INTR_STAT);
+			pr_err("@@ ACP_EXTERNAL_INTR_STAT: %x\n", stat);
+	 		stat = acp_reg_read(acp_mmio, mmACP_DMA_CH_STS);
+			pr_err("@@ ACP_DMA_CH_STS: %x\n", stat);
+
 			return -ETIMEDOUT;
 		}
 		udelay(100);
@@ -689,7 +718,7 @@ static int acp_deinit(void __iomem *acp_mmio)
 static irqreturn_t dma_irq_handler(int irq, void *arg)
 {
 	u16 dscr_idx;
-	u32 intr_flag, ext_intr_status;
+	u32 intr_flag, ext_intr_status, debug;
 	struct audio_drv_data *irq_data;
 	void __iomem *acp_mmio;
 	struct device *dev = arg;
@@ -702,7 +731,10 @@ static irqreturn_t dma_irq_handler(int irq, void *arg)
 	intr_flag = (((ext_intr_status &
 		      ACP_EXTERNAL_INTR_STAT__DMAIOCStat_MASK) >>
 		     ACP_EXTERNAL_INTR_STAT__DMAIOCStat__SHIFT));
-
+	debug = acp_reg_read(acp_mmio, mmACP_ERROR_SOURCE_STS);
+	pr_err("@@ dma_irq_handler!!!");
+	pr_err("@@ ACP_EXTERNAL_INTR_STAT: %x\n", ext_intr_status);
+	pr_err("@@ ACP_ERROR_SOURCE_STS: %x\n", debug);
 	if ((intr_flag & BIT(ACP_TO_I2S_DMA_CH_NUM)) != 0) {
 		valid_irq = true;
 		snd_pcm_period_elapsed(irq_data->play_i2ssp_stream);
@@ -1032,6 +1064,7 @@ static snd_pcm_uframes_t acp_dma_pointer(struct snd_soc_component *component,
 			bytescount -= rtd->bytescount;
 		pos = do_div(bytescount, buffersize);
 	}
+	pr_err("@@ acp_dma_pointer: %d\n", pos);
 	return bytes_to_frames(runtime, pos);
 }
 

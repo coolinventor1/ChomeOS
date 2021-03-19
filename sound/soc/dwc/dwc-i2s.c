@@ -105,6 +105,7 @@ static irqreturn_t i2s_irq_handler(int irq, void *dev_id)
 	u32 isr[4];
 	int i;
 
+	pr_err("@@ i2s_irq_handler!!! : %d\n", irq);
 	for (i = 0; i < 4; i++)
 		isr[i] = i2s_read_reg(dev->i2s_base, ISR(i));
 
@@ -154,6 +155,7 @@ static void i2s_start(struct dw_i2s_dev *dev,
 {
 	struct i2s_clk_config_data *config = &dev->config;
 
+	dev_err(dev->dev, "@@ i2s_start!!!\n");
 	i2s_write_reg(dev->i2s_base, IER, 1);
 	i2s_enable_irqs(dev, substream->stream, config->chan_nr);
 
@@ -169,6 +171,7 @@ static void i2s_stop(struct dw_i2s_dev *dev,
 		struct snd_pcm_substream *substream)
 {
 
+	dev_err(dev->dev, "@@ i2s_stop!!!\n");
 	i2s_clear_irqs(dev, substream->stream);
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
 		i2s_write_reg(dev->i2s_base, ITER, 0);

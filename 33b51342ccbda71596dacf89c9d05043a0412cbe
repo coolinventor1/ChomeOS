@@ -16,6 +16,23 @@
       "message": "* Looks good and makes future picks cleaner.\n* As far as I can tell this wasn\u0027t part of any big series upstream.\n* It landed upstream just after 5.4 which is probably why it applies so cleanly. Nice!",
       "revId": "33b51342ccbda71596dacf89c9d05043a0412cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d7e6b7_c3c61a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T15:57:25Z",
+      "side": 1,
+      "message": "I\u0027ll also note that it seems like we don\u0027t have any out of tree code that would need to be changed. I did a quick grep:\n\n```\ngit grep arch_sync_dma_for_.*dev[^i] \n```\n\n...and I get back no hits after this. That\u0027s not a 100% guarantee but feels like that plus the fact that this is clean plus the CQ is good enough.",
+      "revId": "33b51342ccbda71596dacf89c9d05043a0412cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

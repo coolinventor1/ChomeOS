@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b05b7c_dc009f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-03-19T04:26:24Z",
+      "side": 1,
+      "message": "Hi Chethan, I removed btintel_set_debug_features so that the debug feature is disabled by default. Please take a look if this is fine with you. Thanks.",
+      "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

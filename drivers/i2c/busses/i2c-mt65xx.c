@@ -399,7 +399,7 @@ static const struct mtk_i2c_compatible mt8192_compat = {
 	.auto_restart = 1,
 	.aux_len_reg = 1,
 	.timing_adjust = 1,
-	.dma_sync = 1,
+	.dma_sync = 0,
 	.ltiming_adjust = 1,
 	.apdma_sync = 1,
 	.max_dma_support = 36,
@@ -481,7 +481,7 @@ static void mtk_i2c_init_hw(struct mtk_i2c *i2c)
 {
 	u16 control_reg;
 
-	if (i2c->dev_comp->dma_sync) {
+	if (i2c->dev_comp->apdma_sync) {
 		writel(I2C_DMA_WARM_RST, i2c->pdmabase + OFFSET_RST);
 		udelay(10);
 		writel(I2C_DMA_CLR_FLAG, i2c->pdmabase + OFFSET_RST);

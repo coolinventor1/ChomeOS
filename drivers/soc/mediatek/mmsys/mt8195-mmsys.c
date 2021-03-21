@@ -188,11 +188,25 @@ static void mtk_mmsys_ddp_sout_sel(void __iomem *config_regs,
 				   enum mtk_ddp_comp_id cur,
 				   enum mtk_ddp_comp_id next)
 {
+	unsigned int reg = 0, value = 0;
+
 	if (cur == DDP_COMPONENT_DITHER &&
 		next == DDP_COMPONENT_DSI0) {
-		writel_relaxed(SOUT_DISP_DITHER0_TO_DSI0,
-			config_regs + MT8195_VDO0_SEL_OUT);
+		value = SOUT_DISP_DITHER0_TO_DSI0;
 	}
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+	else if (cur == DDP_COMPONENT_MERGE0 &&
+		next == DDP_COMPONENT_DP_INTF0) {
+		value = SOUT_VPP_MERGE_TO_DP_INTF0;
+	}
+#endif
+	else if (cur == DDP_COMPONENT_MERGE0 &&
+		next == DDP_COMPONENT_WDMA0) {
+		value = SOUT_VPP_MERGE_TO_DISP_WDMA0;
+	}
+	reg = readl_relaxed(config_regs + MT8195_VDO0_SEL_OUT);
+	reg |= value;
+	writel_relaxed(reg, config_regs + MT8195_VDO0_SEL_OUT);
 }
 struct mtk_mmsys_conn_funcs mt8195_mmsys_funcs = {
 	.mout_en = mtk_mmsys_ddp_mout_en,

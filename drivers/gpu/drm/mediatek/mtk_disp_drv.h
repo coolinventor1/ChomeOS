@@ -135,4 +135,9 @@ void mtk_mdp_rdma_config(void __iomem *base,
 			 struct cmdq_pkt *cmdq_pkt,
 			 struct cmdq_client_reg *cmdq_base);
 
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+void mtk_dpintf_start(struct device *dev);
+void mtk_dpintf_stop(struct device *dev);
+#endif
+
 #endif

@@ -109,7 +109,7 @@ static int clk_mt8195_vdo0_probe(struct platform_device *pdev)
 }
 
 static struct platform_driver clk_mt8195_vdo0_drv = {
-	.probe = mtk_clk_simple_probe,
+	.probe = clk_mt8195_vdo0_probe,
 	.driver = {
 		.name = "clk-mt8195-vdo0"
 	},

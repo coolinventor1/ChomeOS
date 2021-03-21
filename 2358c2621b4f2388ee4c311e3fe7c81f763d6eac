@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09e1f44_4a742bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2021-03-21T23:45:58Z",
+      "side": 1,
+      "message": "OK likely guenter has merged the patch now",
+      "revId": "2358c2621b4f2388ee4c311e3fe7c81f763d6eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

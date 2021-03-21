@@ -168,7 +168,27 @@ static void mtk_mmsys_ddp_sel_in(void __iomem *config_regs,
 {
 	unsigned int addr, value, reg;
 
-	if (cur == DDP_COMPONENT_DITHER &&
+	if (cur == DDP_COMPONENT_DSC0 &&
+		next == DDP_COMPONENT_MERGE0) {
+		addr = MT8195_VDO0_SEL_IN;
+		value = SEL_IN_VPP_MERGE_FROM_DSC_WRAP0_OUT;
+	} else if (cur == DDP_COMPONENT_DITHER &&
+		next == DDP_COMPONENT_DSC0) {
+		addr = MT8195_VDO0_SEL_IN;
+		value = SEL_IN_DSC_WRAP0_IN_FROM_DISP_DITHER0;
+	}
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+	else if (cur == DDP_COMPONENT_MERGE0 &&
+		next == DDP_COMPONENT_DP_INTF0) {
+		addr = MT8195_VDO0_SEL_IN;
+		value = SEL_IN_DP_INTF0_FROM_VPP_MERGE;
+	}
+#endif
+	else if (cur == DDP_COMPONENT_DSC0 &&
+		next == DDP_COMPONENT_DSI0) {
+		addr = MT8195_VDO0_SEL_IN;
+		value = SEL_IN_DSI0_FROM_DSC_WRAP0_OUT;
+	} else if (cur == DDP_COMPONENT_DITHER &&
 		next == DDP_COMPONENT_DSI0) {
 		addr = MT8195_VDO0_SEL_IN;
 		value = SEL_IN_DSI0_FROM_DISP_DITHER0;
@@ -203,6 +223,12 @@ static void mtk_mmsys_ddp_sout_sel(void __iomem *config_regs,
 	else if (cur == DDP_COMPONENT_MERGE0 &&
 		next == DDP_COMPONENT_WDMA0) {
 		value = SOUT_VPP_MERGE_TO_DISP_WDMA0;
+	} else if (cur == DDP_COMPONENT_DSC0 &&
+		next == DDP_COMPONENT_DSI0) {
+		value = SOUT_DSC_WRAP0_OUT_TO_DSI0;
+	} else if (cur == DDP_COMPONENT_DSC0 &&
+		next == DDP_COMPONENT_MERGE0) {
+		value = SOUT_DSC_WRAP0_OUT_TO_VPP_MERGE;
 	}
 	reg = readl_relaxed(config_regs + MT8195_VDO0_SEL_OUT);
 	reg |= value;

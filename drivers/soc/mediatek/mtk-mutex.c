@@ -485,6 +485,7 @@ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
 		break;
 	case DDP_COMPONENT_DP_INTF0:
 		sof_id = MUTEX_SOF_DP_INTF0;
+		break;
 	case DDP_COMPONENT_DP_INTF1:
 		sof_id = MUTEX_SOF_DP_INTF1;
 		break;

@@ -15,7 +15,6 @@ struct mmsys_cmdq_cmd {
         s32 *event;
 };
 
-
 enum mtk_ddp_comp_id;
 enum mtk_mdp_comp_id;
 struct device;
@@ -64,7 +63,6 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_ID_MAX,
 };
 
-<<<<<<< HEAD
 enum mtk_mdp_comp_id {
 	MDP_COMP_NONE = -1,	/* Invalid engine */
 

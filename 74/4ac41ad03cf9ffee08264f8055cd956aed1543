@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2770785",
       "revId": "744ac41ad03cf9ffee08264f8055cd956aed1543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34fdf36_dbe25991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 346
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-22T04:55:37Z",
+      "side": 1,
+      "message": "Hi Yidi,\nPlease help rebase to latest chromeos-5.4 and pick crrev.com/c/2747780/7, crrev.com/c/2741771/4 and crrev.com/c/2752606/3. Thanks.",
+      "revId": "744ac41ad03cf9ffee08264f8055cd956aed1543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,12 +18,3 @@
 		"google,lazor-rev5", "google,lazor-rev6", "google,lazor-rev7",
 		"google,lazor-rev8", "qcom,sc7180";
 };
-
-/*
- * Lazor is stuffed with a 47k NTC as charger thermistor which currently is
- * not supported by the PM6150 ADC driver. Disable the charger thermal zone
- * to avoid using bogus temperature values.
- */
-&charger_thermal {
-	status = "disabled";
-};

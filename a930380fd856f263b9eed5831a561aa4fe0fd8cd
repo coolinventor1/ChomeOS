@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "364f56f5_7127c817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161409
+      },
+      "writtenOn": "2021-03-22T13:45:54Z",
+      "side": 1,
+      "message": "Sure. Will send this patch to upstream.",
+      "parentUuid": "a3bf6a14_6e2716bf",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12df007a_74af0606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161409
+      },
+      "writtenOn": "2021-03-22T13:45:54Z",
+      "side": 1,
+      "message": "Hi Yu-Hsuan,\nIs it possible to merge this patch to chromeos-v4.14 only?\nThe ALSA maintainer doesn\u0027t apply this patch to upstream.\nPlease check the website and comments.\nhttps://patchwork.kernel.org/project/alsa-devel/patch/20210322124706.17303-1-derek.fang@realtek.com/\n\nAs the title from the issue tracker(due to MP shortage change audio codec to ALC5682I from DA7219), this patch follows the da7219 codec driver to create the same function.\nPlease check the patch from the da7219 driver (\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/71e6a8a729e74786dfeb01b5c7e9e1a56ac484dc%5E%21/#F1\n).\n\nFor using the same device property from CB, we need to get the mclk control in the codec driver.",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e899649_5429fe5b",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-03-22T09:07:48Z",
       "side": 1,
       "message": "indent",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d97babd_c5fee136",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1161409
+      },
+      "writtenOn": "2021-03-22T13:45:54Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "9e899649_5429fe5b",
       "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

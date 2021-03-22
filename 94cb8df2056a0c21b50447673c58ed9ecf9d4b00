@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fb65ed_51c136ea",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-22T10:47:19Z",
+      "side": 1,
+      "message": "\u003e why do we have brackets here?\n\nv4l2_m2m_for_each_src_buf_safe is a loop.",
+      "parentUuid": "1ccdc0cc_9e1121d1",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3f73df4_8ac9c9ba",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-02T22:01:08Z",
       "side": 1,
       "message": "purpose of `break` here?",
+      "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9108df85_f7e25c0f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-22T10:47:19Z",
+      "side": 1,
+      "message": "breaking from the v4l2_m2m_for_each_src_buf_safe loop.",
+      "parentUuid": "c3f73df4_8ac9c9ba",
       "revId": "94cb8df2056a0c21b50447673c58ed9ecf9d4b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

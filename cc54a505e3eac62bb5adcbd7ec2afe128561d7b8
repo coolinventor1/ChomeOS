@@ -16,6 +16,24 @@
       "message": "Hi Gwendal, is the bug id \"b:177660658\" of this CL correct? I don\u0027t think that this is related to \"test regression on tast.hardware.SensorActivity\". Maybe b/173341604 is the right one?",
       "revId": "cc54a505e3eac62bb5adcbd7ec2afe128561d7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a21bc80_e25ebb12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-22T06:11:10Z",
+      "side": 1,
+      "message": "You\u0027re right, I will fix it in the next patch(set), the change is now in 2 patches.",
+      "parentUuid": "24f97c1f_ec694fab",
+      "revId": "cc54a505e3eac62bb5adcbd7ec2afe128561d7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

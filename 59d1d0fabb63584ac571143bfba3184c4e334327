@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a24881a_2f86c0ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-03-22T16:23:47Z",
+      "side": 1,
+      "message": "!!retry-bot-review!!\n\nno need for sign off, was just a rebase through Gerrit UI",
+      "revId": "59d1d0fabb63584ac571143bfba3184c4e334327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

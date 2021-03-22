@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c294cd_6b223557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-22T16:44:06Z",
+      "side": 1,
+      "message": "Let\u0027s go for it. The next batch of releases is already pending.\n",
+      "revId": "78677dabda09f17d3cc82ebedbb927cf603ac2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5df97d4_2fdb0fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2021-03-22T09:40:45Z",
+      "side": 1,
+      "message": "Verified on Nautilus Device",
+      "revId": "65907de24d9e4b8e96fc269c6789b8100fb35195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076cf8ac_b893159e",
+        "filename": "drivers/clocksource/timer-mediatek-mt6765.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2021-03-22T06:22:36Z",
+      "side": 1,
+      "message": "@drinkcat I think this will fix the bug on this hardware. Driver is much simpler :) .\n\nI havent looked in the manual and I dont have a kukui to test on so... Let me know if think I should try or send this patch somewhere.",
+      "revId": "f75a0d4fceff0ba58d702be60dbcbda414508a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

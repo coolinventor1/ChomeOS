@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bf6a14_6e2716bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-22T09:07:48Z",
+      "side": 1,
+      "message": "Could you upstream this CL first? Thanks.",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e899649_5429fe5b",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-22T09:07:48Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

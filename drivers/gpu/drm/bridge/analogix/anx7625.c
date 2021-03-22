@@ -1234,12 +1234,17 @@ static void anx7625_chip_control(struct anx7625_data *ctx, bool state)
 		return;
 
 	if (state) {
-		if (atomic_inc_return(&ctx->power_status) == 1)
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
+		if (atomic_inc_return(&ctx->power_status) == 1) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power on");
 			anx7625_power_on_init(ctx);
-
+		}
 	} else {
-		if (atomic_dec_if_positive(&ctx->power_status) == 0)
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
+		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power off");
 			anx7625_power_standby(ctx);
+		}
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "after set, power_state(%d).\n",

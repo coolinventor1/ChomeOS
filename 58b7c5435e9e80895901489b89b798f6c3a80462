@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1916b5_e06f515b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345563
+      },
+      "writtenOn": "2021-03-22T08:38:39Z",
+      "side": 1,
+      "message": "dear Tzung B,\n\ncan you help review this patch?\n\nthanks,\nPo Xu",
+      "revId": "58b7c5435e9e80895901489b89b798f6c3a80462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

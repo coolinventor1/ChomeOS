@@ -420,7 +420,9 @@ static void mtk_fd_vb2_stop_streaming(struct vb2_queue *vq)
 	struct v4l2_m2m_ctx *m2m_ctx = ctx->fh.m2m_ctx;
 	struct v4l2_m2m_queue_ctx *queue_ctx;
 
-	mtk_fd_job_wait_finish(fd);
+	/* There is no job in the queue. */
+	if (fd->output)
+		mtk_fd_job_wait_finish(fd);
 	queue_ctx = V4L2_TYPE_IS_OUTPUT(vq->type) ?
 					&m2m_ctx->out_q_ctx :
 					&m2m_ctx->cap_q_ctx;

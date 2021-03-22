@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5359b94_bf94179a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-03-22T07:13:04Z",
+      "side": 1,
+      "message": "v20: add i2c runtime pm: https://patchwork.ozlabs.org/project/linux-i2c/cover/20210309133131.1585838-1-hsinyi@chromium.org/",
+      "revId": "b14a445b4661117cd415252294e727b8bfe5560f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

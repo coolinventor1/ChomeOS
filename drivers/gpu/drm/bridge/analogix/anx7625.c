@@ -1234,12 +1234,17 @@ static void anx7625_chip_control(struct anx7625_data *ctx, bool state)
 		return;
 
 	if (state) {
-		if (atomic_inc_return(&ctx->power_status) == 1)
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
+		if (atomic_inc_return(&ctx->power_status) == 1) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power on");
 			anx7625_power_on_init(ctx);
-
+		}
 	} else {
-		if (atomic_dec_if_positive(&ctx->power_status) == 0)
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
+		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power off");
 			anx7625_power_standby(ctx);
+		}
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "after set, power_state(%d).\n",
@@ -1564,6 +1569,12 @@ static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
 
 static void anx7625_usb_two_ports_update(struct anx7625_data *ctx)
 {
+	struct device *dev = &ctx->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "%s: state %d %d", __func__,
+			     ctx->typec_ports[0].has_dp,
+			     ctx->typec_ports[1].has_dp);
+
 	if (ctx->typec_ports[0].has_dp && ctx->typec_ports[1].has_dp)
 		/* Both port available, do nothing to retain the current one. */
 		return;
@@ -1578,16 +1589,22 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
 	struct anx7625_data *ctx = data->ctx;
+	struct device *dev = &ctx->client->dev;
 
 	bool old_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
 	bool new_has_dp;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "old state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+	DRM_DEV_DEBUG_DRIVER(dev, "Setting port%d", data - ctx->typec_ports);
 
 	data->has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 			state->alt->mode == USB_TYPEC_DP_MODE);
 
 	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
 
-	// dp on, power on first
+	DRM_DEV_DEBUG_DRIVER(dev, "new state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+
+	/* dp on, power on first */
 	if (!old_has_dp && new_has_dp) {
 		anx7625_chip_control(ctx, true);
 		anx7625_hpd_checking(ctx);

@@ -16,6 +16,23 @@
       "message": "IIUC, this a speculative(?) fix for http://issuetracker.google.com/175364711, correct?\n\nGoing through that bug, I see the same \"No beacon heard and the session protection is over already\" error reported as http://issuetracker.google.com/174676081, which was duped into http://issuetracker.google.com/130034903 at some point.\n\nDo we expect that those CLs would fix the \"no beacon heard\" issues?",
       "revId": "d96e3a236fbf2e98cc959b6ad184de1ade814012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19da186f_7ff88c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2021-03-23T15:24:36Z",
+      "side": 1,
+      "message": "So ... While we believe this is a valid change, the wording in the commit message \"it appears that\" was deliberately vague because we didn\u0027t _really_ understand entirely what was going on, but for a while we nonetheless thought it actually fixed the bug.\n\nThen the customer came back and said no it doesn\u0027t 😊\n\nA lot more debugging later, I finally realized that a few unrelated issues in a few places are actually causing the bug, but ultimately, a mismatch in the mac80211 TXQ system (txq-\u003eac !\u003d ieee80211_tid_to_ac(txq-\u003etid) for the mgmt TXQ) is causing the problem.\n\nI\u0027ve locally reproduced that stopping and then waking the queues causes the mgmt TXQ to get stuck due to this mismatch, and wrote a new (single line) patch that addresses that problem. I\u0027ll upload that other patch separately.\n\nThis change here is still correct for various other reasons and we\u0027ll be keeping it for the next core drops, but I believe that it\u0027s not required to fix the bug. You can decide whether you want to merge it or not, and if so where.",
+      "revId": "d96e3a236fbf2e98cc959b6ad184de1ade814012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

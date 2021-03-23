@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ae9b0f2_4e2f005b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-03-23T03:21:14Z",
+      "side": 1,
+      "message": "Hi Yu-Hsuan,\n\nWe found the above dialog patch had merged to chromium but not upstream kernel.\nSome discussion:\nhttps://www.mail-archive.com/search?l\u003dlinux-kernel@vger.kernel.org\u0026q\u003dsubject:%22Re%5C%3A+%5C%5BPATCH+v3%5C%5D+ASoC%5C%3A+da7219%5C%3A+read+fmw+property+to+get+mclk+for+non%5C-dts+systems%22\u0026o\u003dnewest\u0026f\u003d1\n\nThere is the same argument that DT and ACPI property be divided in codec driver is a problem.\nI think this patch will not be acceptable to maintainers.",
+      "parentUuid": "0b06d08d_1f234c62",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e899649_5429fe5b",
         "filename": "sound/soc/codecs/rt5682.c",
         "patchSetId": 3

@@ -433,6 +433,7 @@
 		vdd18-supply = <&pp1800_dpbrdg>;
 		vdd33-supply = <&pp3300_dpbrdg>;
 
+		anx,s0-always-on;
 		anx,tx-rx-to-two-ports;
 		#address-cells = <1>;
 		#size-cells = <0>;

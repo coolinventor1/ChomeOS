@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39e1a44d_fbae3f0c",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-23T06:34:25Z",
+      "side": 1,
+      "message": "What is the final decision here?",
+      "parentUuid": "39251c2c_cac7d042",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 10
+      },
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65ebc320_846fd4e0",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 1

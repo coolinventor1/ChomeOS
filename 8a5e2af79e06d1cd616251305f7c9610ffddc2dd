@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec664526_776dee1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2021-03-23T14:07:05Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nmt8192 SVS GPU probe fail because of GPU DVFS opp count change from 16 to 14 (detail as below) and I\u0027ve upstream svs v13 to fix this. Since SVS GPU patch has been merged into chromiumos, I submitted this patch as CHROMIUM to fix it in the easy way.\n\n#[v13,7/7] soc: mediatek: SVS: add mt8192 SVS GPU driver\nhttps://lore.kernel.org/patchwork/patch/1401124/\n\n#GPU DVFS opp count change from 16 to 14\nhttps://partnerissuetracker.corp.google.com/issues/165342949#comment62 \n\nNick Fan\u003cnick.fan@mediatek.corp-partner.google.com\u003e #62Mar 3, 2021 03:59PM \nMarked as fixed.\n@Fei I have checked with efuse owner.\nThe hardware efuse bond the maximum frequency to 870Mhz, the efuse bonding is working directly on the hardware.\nIf the clock setting higher than the maximum frequency, it will protect and did not set the clock speed to actual hardware.\nSo it shall stay on previous clock settings (Probably stay on lowest OPP).\n\nAnd it caused a poor performance on GPU benchmark tests.\nThat is the reason why the two highest OPP did not take effect.\nSo I removed them from the opp table to solve the problem. \n",
+      "revId": "8a5e2af79e06d1cd616251305f7c9610ffddc2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

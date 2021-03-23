@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f99499_021087fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-03-23T22:50:59Z",
+      "side": 1,
+      "message": "Per https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you I think it should be:\n\nBACKPORT: FROMLIST:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "dead2615070197df7fc271d3ec60ddeabbf5cded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05d283f_5a9de62c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-03-23T22:50:59Z",
+      "side": 1,
+      "message": "Missing a link to the upstream patch:\n\n(am from https://patchwork.kernel.org/patch/12159185)",
+      "revId": "dead2615070197df7fc271d3ec60ddeabbf5cded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8afbf28_f41c4e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-03-23T22:50:59Z",
+      "side": 1,
+      "message": "Just a few nits in the commit message to format as requested in https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n\nYou can see a complete example at https://crrev.com/c/2504583",
+      "revId": "dead2615070197df7fc271d3ec60ddeabbf5cded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

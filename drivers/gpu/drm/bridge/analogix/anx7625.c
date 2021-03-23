@@ -1628,6 +1628,9 @@ static int anx7625_parse_dt(struct device *dev,
 	pdata->tx_rx_to_two_ports =
 		of_property_read_bool(dev->of_node, "anx,tx-rx-to-two-ports");
 
+	pdata->s0_always_on =
+		of_property_read_bool(dev->of_node, "anx,s0-always-on");
+
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
 		if (ret == -ENODEV)
@@ -2465,6 +2468,8 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	if (!platform->pdata.low_power_mode) {
 		anx7625_disable_pd_protocol(platform);
+		pm_runtime_get_sync(dev);
+	} else if (platform->pdata.s0_always_on) {
 		pm_runtime_get_sync(dev);
 	}
 

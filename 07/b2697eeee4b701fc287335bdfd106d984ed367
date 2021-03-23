@@ -16,6 +16,23 @@
       "message": "Rebased onto 514cd2a79534b.\n\nPick:\n  CL:2747780 FIXUP: WIP: fix power control of anx7625\n  CL:2741771 FIXUP: CHROMIUM: arm64: dts: mt8192: asurada: Add device tree for anx7625 DP port switch\n  CL:2752606 HACK: anx7625: Ignore HPD_STATUS_CHANGE.\n",
       "revId": "07b2697eeee4b701fc287335bdfd106d984ed367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb5841d_67556501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 347
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-23T04:42:13Z",
+      "side": 1,
+      "message": "Hi Yidi, could you help pick CL:2780994 up? Thanks!",
+      "revId": "07b2697eeee4b701fc287335bdfd106d984ed367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

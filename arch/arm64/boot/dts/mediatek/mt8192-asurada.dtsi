@@ -279,8 +279,10 @@
 };
 
 &apuspm {
-	vvpu-supply = <&mt6359_vproc1_buck_reg>;
-	vsram_apu-supply = <&mt6359_vsram_md_ldo_reg>;
+	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
+	power-domain@MT8192_POWER_DOMAIN_APUSYS_TOP {
+		domain-supply = <&mt6359_vproc1_buck_reg>;
+	};
 };
 
 &mt6359_vufs_ldo_reg {

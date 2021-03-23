@@ -13,9 +13,9 @@
 #include <dt-bindings/pinctrl/mt8192-pinfunc.h>
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/power/mt8192-power.h>
+#include <dt-bindings/power/mt8192-apu-power.h>
 #include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/thermal/thermal.h>
-#include <dt-bindings/apusys/mt8192-apusys-power.h>
 
 / {
 	compatible = "mediatek,mt8192";
@@ -2230,11 +2230,17 @@
 			#clock-cells = <1>;
 		};
 
+		apu_mbox: apu_mbox@19000000 {
+			compatible = "mediatek,mt8192-apu_mbox", "syscon";
+			reg = <0 0x19000000 0 0x1000>;
+		};
+
 		apu_conn: apu_conn@19020000 {
 			compatible = "mediatek,mt8192-apu_conn", "syscon";
 			reg = <0 0x19020000 0 0x1000>;
 			#clock-cells = <1>;
 		};
+
 		apusys_reviser@19021000 {
 			compatible = "mediatek, mt8192-reviser";
 			reg = <0 0x19021000 0 0x1000>,		/* apu_sctrl_reviser  */
@@ -2247,6 +2253,7 @@
 			iommus = <&iommu_apu M4U_PORT_L22_APU_VLM>;
 			dma-ranges = <0 0x4000000 0 0x40000000 0 0x4000000>;
 		};
+
 		apu_vcore: apu_vcore@19029000 {
 			compatible = "mediatek,mt8192-apu_vcore", "syscon";
 			reg = <0 0x19029000 0 0x1000>;
@@ -2275,17 +2282,19 @@
 			compatible = "mediatek,rv";
 		};
 
-		apuspm: apusys-power-controller@0x190f0000 {
+		apuspm: power-domain@190f0000 {
+			compatible = "mediatek,mt8192-apu-pm", "syscon";
 			reg = <0 0x190f0000 0 0x1000>;
-			compatible = "mediatek,apusys-power-controller";
-			mediatek,scpsys = <&scpsys>;
-			mediatek,apu_conn = <&apu_conn>;
-			mediatek,apu_vcore = <&apu_vcore>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#power-domain-cells = <1>;
-			apusys_top@MT8192_POWER_DOMAIN_APUSYS_TOP {
+			mediatek,scpsys = <&scpsys>;
+			mediatek,apu_conn = <&apu_conn>;
+			mediatek,apu_vcore = <&apu_vcore>;
+
+			power-domain@MT8192_POWER_DOMAIN_APUSYS_TOP {
 				reg = <MT8192_POWER_DOMAIN_APUSYS_TOP>;
+				#power-domain-cells = <0>;
 				clocks = <&topckgen CLK_TOP_DSP_SEL>,
 					 <&topckgen CLK_TOP_IPU_IF_SEL>,
 					 <&clk26m>,

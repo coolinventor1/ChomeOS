@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5f791fd_b61bdee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-23T16:47:34Z",
+      "side": 1,
+      "message": "Got it. Thanks for the explanation. We can merge as the Chromium change.",
+      "parentUuid": "0ae9b0f2_4e2f005b",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e899649_5429fe5b",
         "filename": "sound/soc/codecs/rt5682.c",
         "patchSetId": 3

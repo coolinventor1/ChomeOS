@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f03501c_d2186dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 348
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-23T10:29:13Z",
+      "side": 1,
+      "message": "Pick:\n  CL:2780994 TEST-ONLY: MT7921 Squash",
+      "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

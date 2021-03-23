@@ -16,6 +16,23 @@
       "message": "I commented upstream, please also see my untested attempt at same fix: \n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2776857",
       "revId": "10e96dae194a2cde40edfc9316ee7c47a348d969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9f7def_ab8a69be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-23T02:08:50Z",
+      "side": 1,
+      "message": "Hi,\nPlease request to merge to R90 on the issue.",
+      "revId": "10e96dae194a2cde40edfc9316ee7c47a348d969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

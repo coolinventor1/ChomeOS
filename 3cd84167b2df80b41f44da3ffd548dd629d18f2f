@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "549b64f4_fafa9af4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 0,
+      "message": "Because it\u0027s not needed.",
+      "parentUuid": "dfe410c4_344cd309",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e485609d_e63f4c5b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2df0e2_2f3643b8",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 0,
+      "message": "Yes",
+      "parentUuid": "e485609d_e63f4c5b",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7670abb_000e1161",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-24T11:45:19Z",
       "side": 0,
       "message": "Ditto.",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5403f3f1_b6768053",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 0,
+      "message": "Ditto.",
+      "parentUuid": "a7670abb_000e1161",
       "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2021-03-24T11:45:19Z",
       "side": 0,
       "message": "Ditto.",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e469a2_b90dbc6d",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 0,
+      "message": "Ditto.",
+      "parentUuid": "f8d463d2_7e9bc73c",
       "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

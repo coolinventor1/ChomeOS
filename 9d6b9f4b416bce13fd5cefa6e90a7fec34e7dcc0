@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07aa2993_5ac26b64",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b93d76_cf130479",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8dd8e8_86a413d9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-24T11:45:19Z",
       "side": 1,
       "message": "Is this safe without holding table-\u003em_lock?",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f63e51_b67855e4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-24T13:54:26Z",
+      "side": 1,
+      "message": "The m_lock cannot be used because it will locked again in \"cam_mem_mgr_release\" which is public (used by other drivers). As you guess I have tried to fix it with minimal changes ...",
+      "parentUuid": "5a8dd8e8_86a413d9",
       "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

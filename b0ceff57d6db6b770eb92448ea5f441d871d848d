@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fc55064_28790ffc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-24T02:37:11Z",
+      "side": 1,
+      "message": "Explain _why_ not just what.",
+      "revId": "b0ceff57d6db6b770eb92448ea5f441d871d848d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36f3f19e_88d068ac",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 1

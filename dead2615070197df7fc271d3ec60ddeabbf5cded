@@ -59,6 +59,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be57759f_600ec9c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-03-24T15:46:50Z",
+      "side": 1,
+      "message": "\u003e Well, I posted it there just as Luca was pushing it out, so it\u0027s not really true that Luca took it FROMLIST, we both took it from our internal source and published it in different places (upstream list \u0026 here). Corner case? :)\n\n:-)\n\n\u003e However, I guess you might still prefer the link to the upstream submission?\n\nYes, please :-)\nThe FROMLIST tags and upstream links help us keep track of the out-of-tree patches that we carry (not great) compared to the ones that have been upstreamed (good)",
+      "parentUuid": "1eee4aa7_f8022e55",
+      "revId": "dead2615070197df7fc271d3ec60ddeabbf5cded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8afbf28_f41c4e7d",

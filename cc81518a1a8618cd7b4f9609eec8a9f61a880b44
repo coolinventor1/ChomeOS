@@ -16,6 +16,23 @@
       "message": "snd looks good",
       "revId": "cc81518a1a8618cd7b4f9609eec8a9f61a880b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e145a1a1_fc7808ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-24T23:28:39Z",
+      "side": 1,
+      "message": "tast-local-tests-cros-0.0.1-r5660: FAIL\ntast-local-tests-cros-0.0.1-r5660:  * ERROR: chromeos-base/tast-local-tests-cros-0.0.1-r5660::chromiumos failed\n\ncq+1 ... rinse .. .repeat",
+      "revId": "cc81518a1a8618cd7b4f9609eec8a9f61a880b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

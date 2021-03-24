@@ -16,6 +16,23 @@
       "message": "tast-cmd-0.0.1-r1036: src/chromiumos/tast/internal/bundle/bundle.go:346:88: undefined: cfg\ntast-cmd-0.0.1-r1036:  * ERROR: chromeos-base/tast-cmd-0.0.1-r1036::chromiumos failed (compile phase):\n\nOh well :-(\n",
       "revId": "46872cbf5d58c86fb7b894eb7f59e05e1f7695c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657c9b1d_da24a3b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-24T13:21:44Z",
+      "side": 1,
+      "message": "Mmm, I thought this was fixed by the follow-up patches, but if not then yes please feel free to merge.",
+      "revId": "46872cbf5d58c86fb7b894eb7f59e05e1f7695c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

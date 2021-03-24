@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b93d76_cf130479",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-24T11:45:19Z",
+      "side": 1,
+      "message": "Could you add lockdep_assert_held() here to verify that this is never called unlocked?",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8dd8e8_86a413d9",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-24T11:45:19Z",
+      "side": 1,
+      "message": "Is this safe without holding table-\u003em_lock?",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

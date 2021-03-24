@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/soc/mediatek,apu-pm.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Mediatek APU Power Domains
+
+maintainers:
+  - Flora Fu <flora.fu@mediatek.com>
+
+description: |
+  Mediatek AI Process Unit (APU) include support for power domains which can be
+  powered up/down by software.
+
+  APU subsys belonging to a power domain should contain a 'power-domains'
+  property that is a phandle for apuspm node representing the domain.
+
+properties:
+  $nodename:
+    const: power-domain
+
+  compatible:
+    enum:
+      - mediatek,mt8192-apu-pm
+
+  reg:
+    description: Address range of the APU power domain controller.
+    maxItems: 1
+
+  '#address-cells':
+    const: 1
+
+  '#size-cells':
+    const: 0
+
+  '#power-domain-cells':
+    const: 1
+    
+	vsram-supply:
+		 description: apu sram regulator supply.	
+
+  mediatek,scpsys:
+    description: phandle to the device containing the scpsys register range.
+
+  mediatek,conn:
+    description: phandle to the device containing the scpsys apu conn register range.
+
+  mediatek,conn1:
+    description: phandle to the device containing the scpsys apu conn1 register range.
+
+  mediatek,apu_vcore:
+    description: phandle to the device containing the scpsys apu vcore register range.
+
+patternProperties:
+  "^power-domain@[0-9a-f]+$":
+    type: object
+    description: |
+      Represents the power domains within the power controller node as documented
+      in Documentation/devicetree/bindings/power/power-domain.yaml.
+
+    properties:
+      reg:
+        description: |
+          Power domain index. Valid values are defined in:
+          "include/dt-bindings/power/mt8182-apu-power.h" - for MT8192 APU power domain.
+        maxItems: 1
+
+      '#power-domain-cells':
+        description:
+          Must be 0 for nodes representing a single PM domain and 1 for nodes
+          providing multiple PM.
+
+      clocks:
+        description: |
+          List of phandles of clocks list. Specify by order according to power-up sequence.
+
+      clock-names:
+        description: |
+          List of names of clocks. Specify by order according to power-up sequence.
+
+      assigned-clocks:
+        maxItems: 2
+
+      assigned-clock-parents:
+        maxItems: 2
+
+      domain-supply:
+        description: domain regulator supply.
+
+    required:
+      - reg
+
+    additionalProperties: false
+
+required:
+  - compatible
+  - reg
+  - power-domain-cells
+  - vsram-supply
+  - mediatek,scpsys
+  - mediatek,apu_conn
+  - mediatek,apu_vcore
+  
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/clock/mt8192-clk.h>
+    #include <dt-bindings/power/mt8192-apu-power.h>
+    apuspm: power-domain@0x190f0000 {
+        compatible = "mediatek,mt8192-apu-pm", "syscon";			
+        reg = <0 0x190f0000 0 0x1000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        #power-domain-cells = <1>;
+        vsram-supply = <&mt6359_vsram_md_ldo_reg>;
+        mediatek,scpsys = <&scpsys>;
+        mediatek,apu_conn = <&apu_conn>;
+        mediatek,apu_vcore = <&apu_vcore>;
+
+        apu_pm@MT8192_POWER_DOMAIN_APUSYS_TOP {
+        reg = <MT8192_POWER_DOMAIN_APUSYS_TOP>;
+        #power-domain-cells = <0>;
+        clocks = <&topckgen CLK_TOP_DSP_SEL>,
+                 <&topckgen CLK_TOP_IPU_IF_SEL>,
+                 <&clk26m>,
+                 <&topckgen CLK_TOP_UNIVPLL_D6_D2>;
+        clock-names = "clk_top_conn",
+                      "clk_top_ipu_if",
+                      "clk_off",
+                      "clk_on_default";
+        assigned-clocks = <&topckgen CLK_TOP_DSP_SEL>,
+                          <&topckgen CLK_TOP_IPU_IF_SEL>;
+        assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
+				  <&topckgen CLK_TOP_UNIVPLL_D6_D2>;
+        domain-supply = <&mt6359_vproc1_buck_reg>;
+        };
+    };
+

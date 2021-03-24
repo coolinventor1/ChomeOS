@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eee4aa7_f8022e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2021-03-24T08:07:08Z",
+      "side": 1,
+      "message": "Well, I posted it there just as Luca was pushing it out, so it\u0027s not really true that Luca took it FROMLIST, we both took it from our internal source and published it in different places (upstream list \u0026 here). Corner case? :)\n\nHowever, I guess you might still prefer the link to the upstream submission?",
+      "parentUuid": "b05d283f_5a9de62c",
+      "revId": "dead2615070197df7fc271d3ec60ddeabbf5cded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8afbf28_f41c4e7d",

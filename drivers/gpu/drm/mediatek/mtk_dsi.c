@@ -680,7 +680,9 @@ static int mtk_dsi_suspend(struct device *dev)
 	return 0;
 }
 
-UNIVERSAL_DEV_PM_OPS(mtk_dsi_pm_ops, mtk_dsi_suspend, mtk_dsi_resume, NULL);
+static const struct dev_pm_ops mtk_dsi_pm_ops = {
+	SET_RUNTIME_PM_OPS(mtk_dsi_suspend, mtk_dsi_resume, NULL)
+};
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {

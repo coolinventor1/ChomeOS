@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad80173_e6e49d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-24T18:50:18Z",
+      "side": 1,
+      "message": "Friendly ping. Stephane, are these OK to merge? We have the approval for M90 in the bug.",
+      "revId": "2ef8069c6e66e11e36c5b5cc997825fbf1684e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

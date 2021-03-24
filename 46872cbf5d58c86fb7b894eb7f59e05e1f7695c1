@@ -33,6 +33,24 @@
       "message": "Mmm, I thought this was fixed by the follow-up patches, but if not then yes please feel free to merge.",
       "revId": "46872cbf5d58c86fb7b894eb7f59e05e1f7695c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b3f5fc_dcc9fd6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-24T15:16:19Z",
+      "side": 1,
+      "message": "Are there still pending patches ? I rebased to the tip of chromeos-4.19, but the unused variable is still there, and this patch still removes it.",
+      "parentUuid": "657c9b1d_da24a3b6",
+      "revId": "46872cbf5d58c86fb7b894eb7f59e05e1f7695c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

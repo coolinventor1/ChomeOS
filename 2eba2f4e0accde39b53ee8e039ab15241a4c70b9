@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa86592b_77ebbaff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454622
+      },
+      "writtenOn": "2021-03-25T08:07:42Z",
+      "side": 1,
+      "message": "Dear Eric and Raul, so please kindly help approve it, we need test it based on R90 image version. Thanks a lot!",
+      "revId": "2eba2f4e0accde39b53ee8e039ab15241a4c70b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

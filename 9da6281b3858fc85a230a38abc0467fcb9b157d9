@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0499445f_82c19dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-25T07:29:47Z",
+      "side": 1,
+      "message": "Note: This is also what extcon-usbc-cros-ec does (https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-5.4/drivers/extcon/extcon-usbc-cros-ec.c#374).\n\nI\u0027m not sure if this would work on system that use ACPI though, since cros_usbpd seems to have some other handling for that. (I tested this on Asurada)",
+      "revId": "9da6281b3858fc85a230a38abc0467fcb9b157d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

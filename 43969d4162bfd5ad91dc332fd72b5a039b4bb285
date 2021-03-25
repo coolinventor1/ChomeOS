@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a16efe56_12e69847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-25T18:56:25Z",
+      "side": 1,
+      "message": "That\u0027s not the right approach either. cros-ec-typec shouldn\u0027t directly register with the overall ec_notifier. That\u0027s why the cros_usbpd_notifier was put in the first place. Why have two notifiers when the cros_usbpd_notifier is fetching the host event?\n\nYou\u0027re better off just filtering for the mux event in the cros_usbpd_notifier itself. Of course if you make such a change, you must verify with the coreboot team that the the USBPD ACPI device is also used for the EC_HOST_EVENT_USB_MUX event. This is mandatory since the behaviour of cros_usbpd_notifier needs to be consistent between ACPI and DT: if DT is going to deliver events for both PD_MCU and USB_MUX, then ACPI needs to be doing the same. Otherwise, the common driver (cros-ec-typec) will have variant behaviour between the two platform types, which we can\u0027t program for.",
+      "parentUuid": "23228e78_de7c4592",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96204da7_807229cd",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

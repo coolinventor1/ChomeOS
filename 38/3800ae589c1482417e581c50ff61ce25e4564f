@@ -33,6 +33,23 @@
       "message": "Please drop CL:2602211 and rebase to CL:2784483,\nChunfeng\u0027s USB patches were merged.",
       "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8707c434_244e832e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 348
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2021-03-25T06:13:10Z",
+      "side": 1,
+      "message": "Hi Yidi,\n Please include CL:2771062.",
+      "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

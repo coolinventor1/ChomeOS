@@ -33,6 +33,23 @@
       "message": "Nick may have a solution to update GPU DVFS opp from 14 to 16 so we won\u0027t need this patch probably.",
       "revId": "8a5e2af79e06d1cd616251305f7c9610ffddc2dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d670a2_0c9e7749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2021-03-25T05:16:32Z",
+      "side": 1,
+      "message": "GPU DVFS solution for this issue\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2773096",
+      "revId": "8a5e2af79e06d1cd616251305f7c9610ffddc2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Pick:\n  CL:2780994 TEST-ONLY: MT7921 Squash",
       "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0220c92a_8472ec10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 348
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-03-25T05:51:39Z",
+      "side": 1,
+      "message": "Please drop CL:2602211 and rebase to CL:2784483,\nChunfeng\u0027s USB patches were merged.",
+      "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

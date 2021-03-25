@@ -22,6 +22,30 @@
       },
       "revId": "b0b00f8d10edb02af334dea185723e45ca71fb34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c2e8da_1aa9e1b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1303686
+      },
+      "writtenOn": "2021-03-25T03:00:53Z",
+      "side": 1,
+      "message": "I mean the error check in the else case:\nif (param-\u003ewait)\nelse {\n    if (!cb_param)\n        return -ENOMEM;\n\n    if (!comps) {\n        ...\n        return -ENOMEM;\n    }\n}\n\nthere should be clock off in these two cases if we keep the original code.",
+      "parentUuid": "d67eb595_bf939869",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "b0b00f8d10edb02af334dea185723e45ca71fb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

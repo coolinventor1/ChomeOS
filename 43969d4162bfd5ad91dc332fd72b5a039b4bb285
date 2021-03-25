@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23228e78_de7c4592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-25T10:57:27Z",
+      "side": 1,
+      "message": "\u003e Would it work if we use both cros_usbpd_register_notify and register a notifier to typec-\u003eec-\u003eevent_notifier that only handles EC_HOST_EVENT_USB_MUX?\n\nPatchset 5 implements this.",
+      "parentUuid": "65d8cffa_c7c6d001",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96204da7_807229cd",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

@@ -79,6 +79,7 @@ struct cros_typec_data {
 	/* Array of ports, indexed by port number. */
 	struct cros_typec_port *ports[EC_USB_PD_MAX_PORTS];
 	struct notifier_block nb;
+	struct notifier_block nb_ec;
 	struct work_struct port_work;
 	bool typec_cmd_supported;
 	bool needs_mux_ack;
@@ -1042,8 +1043,8 @@ static void cros_typec_port_work(struct work_struct *work)
 	}
 }
 
-static int cros_ec_typec_event(struct notifier_block *nb,
-			       unsigned long host_event, void *_notify)
+static int cros_ec_typec_pd_event(struct notifier_block *nb,
+		unsigned long host_event, void *_notify)
 {
 	struct cros_typec_data *typec = container_of(nb, struct cros_typec_data, nb);
 
@@ -1051,6 +1052,29 @@ static int cros_ec_typec_event(struct notifier_block *nb,
 	schedule_work(&typec->port_work);
 
 	return NOTIFY_OK;
+}
+
+static int cros_ec_typec_mux_event(struct notifier_block *nb,
+			       unsigned long queued_during_suspend, void *data)
+{
+	struct cros_typec_data *typec =
+		container_of(nb, struct cros_typec_data, nb_ec);
+	struct cros_ec_device *ec_dev = (struct cros_ec_device *)data;
+	u32 host_event = cros_ec_get_host_event(ec_dev);
+
+	if (!host_event)
+		return NOTIFY_DONE;
+
+	printk(KERN_ERR "HERE %s host_event = %08x", __func__, host_event);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX)) {
+		printk(KERN_ERR "%s", __func__);
+
+		flush_work(&typec->port_work);
+		schedule_work(&typec->port_work);
+
+		return NOTIFY_OK;
+	}
+	return NOTIFY_DONE;
 }
 
 #ifdef CONFIG_ACPI
@@ -1124,12 +1148,25 @@ static int cros_typec_probe(struct platform_device *pdev)
 			goto unregister_ports;
 	}
 
-	typec->nb.notifier_call = cros_ec_typec_event;
-	ret = cros_usbpd_register_notify(&typec->nb);
+	typec->nb_ec.notifier_call = cros_ec_typec_mux_event;
+
+	ret = blocking_notifier_chain_register(&typec->ec->event_notifier,
+					       &typec->nb_ec);
 	if (ret < 0)
 		goto unregister_ports;
 
+	typec->nb.notifier_call = cros_ec_typec_pd_event;
+
+	ret = cros_usbpd_register_notify(&typec->nb);
+
+	if (ret < 0)
+		goto unregister_notifier;
+
 	return 0;
+
+unregister_notifier:
+	blocking_notifier_chain_unregister(&typec->ec->event_notifier,
+					   &typec->nb_ec);
 
 unregister_ports:
 	cros_unregister_ports(typec);

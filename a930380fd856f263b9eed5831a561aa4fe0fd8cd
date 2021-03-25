@@ -158,6 +158,24 @@
       "parentUuid": "6d97babd_c5fee136",
       "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bd40fb_4e1fa927",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-25T05:57:01Z",
+      "side": 1,
+      "message": "Thanks. Please change this CL to Chromium if you want to merge it as a Chromium change.",
+      "parentUuid": "7fbc15b0_c3f14083",
+      "revId": "a930380fd856f263b9eed5831a561aa4fe0fd8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

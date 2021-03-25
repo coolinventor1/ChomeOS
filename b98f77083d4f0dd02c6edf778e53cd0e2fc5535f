@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59779c3a_f7b56342",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-03-25T00:47:32Z",
+      "side": 1,
+      "message": "this is a 5.4 merge, but the bug is for guybrush, a 5.10 device. Do you want another bug here? Do you also want the same CL on 5.10?",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7003db5_b3872487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-03-25T00:47:32Z",
+      "side": 1,
+      "message": "do we need a factory branch cherry pick for this? (adding Bhanu)\nadding Sammc because I think this is really for a dalboz device. ",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52164409_6b3fd2c7",
+        "filename": "sound/soc/codecs/rt1015.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-03-25T00:47:32Z",
+      "side": 1,
+      "message": "I don\u0027t have a datasheet in front of me, but do you want to update the second item if the first one fails? If so - feel free to resolve.",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

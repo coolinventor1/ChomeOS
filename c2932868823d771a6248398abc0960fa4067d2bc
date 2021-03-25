@@ -16,6 +16,24 @@
       "message": "LGTM..\n\nTo find the related CLs I am not sure whats the best way. Personally, I try to find the CLs in the mailing list which has the relation chain ... like https://patchwork.kernel.org/project/linux-wireless/patch/1539206481-8798-3-git-send-email-jouni@codeaurora.org/ \nIf there is any other better way that you follow then please .. let me know.",
       "revId": "c2932868823d771a6248398abc0960fa4067d2bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f25537_52421d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-25T20:16:52Z",
+      "side": 1,
+      "message": "That\u0027s definitely a good start. (I\u0027ve done that, and a similar/equivalent approach of looking at the original git history before/after the change when it lands upstream.)\n\nOther things include:\n\n* git log\u0027ing the same files/functions, to see if anything relevant has changed since then.\n* performing similar analysis to what Sean-bot did above (or just reading the Sean-bot messages):\n\n\"This patch has been referenced in the Fixes: tag of another commit ...\"",
+      "parentUuid": "7f9d97a1_18bdfc4b",
+      "revId": "c2932868823d771a6248398abc0960fa4067d2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Hi Yu-Hsuan,\nI updated the patchset 5 already. Could you take a look?",
       "revId": "0d54e8f553bd16b16f80a003cd3f3015789ca7c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba4e7ff_815cd95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-25T07:02:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0d54e8f553bd16b16f80a003cd3f3015789ca7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

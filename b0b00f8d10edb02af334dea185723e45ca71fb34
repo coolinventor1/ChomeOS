@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67eb595_bf939869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-25T02:44:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand.\n\nI only see your code distribute _clock[s]_on into both if ... else ...\n\nBut I failed to see \"save some clock off code in error handling\" (which implies you can remove some code?).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "b0b00f8d10edb02af334dea185723e45ca71fb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

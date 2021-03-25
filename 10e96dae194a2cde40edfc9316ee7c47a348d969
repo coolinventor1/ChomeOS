@@ -87,6 +87,24 @@
       "parentUuid": "958a8096_86ef7023",
       "revId": "10e96dae194a2cde40edfc9316ee7c47a348d969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd973e11_eb8db193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2021-03-25T03:39:27Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, I had add your email in the issue tracker, please help confirm. Thanks!\nOur project had a issue, and MTK use this patch to fix this issue.",
+      "parentUuid": "a7d8097f_cab3db6a",
+      "revId": "10e96dae194a2cde40edfc9316ee7c47a348d969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

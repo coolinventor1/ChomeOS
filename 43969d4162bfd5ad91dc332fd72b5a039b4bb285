@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178b36f2_9b3b5444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-25T10:20:00Z",
+      "side": 1,
+      "message": "We can\u0027t do this, because on legacy systems, the USBPD notifier device is not a child of the EC device in ACPI, and so it can\u0027t actually grab the host event and sends 0 (even for PD_MCU events).\n\nSince this driver has to work for systems with older firmware, as well as devices that don\u0027t support TCPMv2, we have to continue to grab state whenever a PD notifier event occurs.",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

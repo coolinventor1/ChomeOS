@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e1928d_449dd0e9",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-25T09:02:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "328bab1b_ce2b6aab",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e485609d_e63f4c5b",
@@ -103,6 +121,24 @@
       "side": 0,
       "message": "Could you explain why you think it is safe? I can see the active field being accessed from multiple contexts and some do so without acquiring the lock. Wouldn\u0027t this lead to race conditions?",
       "parentUuid": "5f2df0e2_2f3643b8",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc33a1d_b3cebaa5",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-25T09:02:21Z",
+      "side": 0,
+      "message": "Would you clarify, where can be this race condition? The patch is verified and we couldn\u0027t observe issues. The access to the context is mostly from static functions and the m_lock already acquired.",
+      "parentUuid": "35ee393f_1ed5e744",
       "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

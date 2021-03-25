@@ -87,6 +87,24 @@
       "parentUuid": "11f63e51_b67855e4",
       "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a068ff3_e3b1d5d3",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-03-25T09:02:21Z",
+      "side": 1,
+      "message": "This is a working scheme, with minimal changes. As I mentioned before, the appropriate solution mean refactoring not just the locking sequences, but also rework of this unnecessarily complex slot table management.\n\nI\u0027m sorry, but probably because of my mental disabilities, I can\u0027t make this badly designed code, brilliant just with a few lines. If you have some concrete remarks, let me know, please!",
+      "parentUuid": "3e1d96cc_532326c9",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "328bab1b_ce2b6aab",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-25T05:50:29Z",
+      "side": 0,
+      "message": "The patch is for fixing resource management, so the change is unrelated. Please undo it.",
+      "parentUuid": "549b64f4_fafa9af4",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e485609d_e63f4c5b",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 0,
       "message": "Yes",
       "parentUuid": "e485609d_e63f4c5b",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ee393f_1ed5e744",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-25T05:50:29Z",
+      "side": 0,
+      "message": "Could you explain why you think it is safe? I can see the active field being accessed from multiple contexts and some do so without acquiring the lock. Wouldn\u0027t this lead to race conditions?",
+      "parentUuid": "5f2df0e2_2f3643b8",
       "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

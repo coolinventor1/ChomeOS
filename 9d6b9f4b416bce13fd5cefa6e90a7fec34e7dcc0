@@ -69,6 +69,24 @@
       "parentUuid": "5a8dd8e8_86a413d9",
       "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1d96cc_532326c9",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-25T05:50:29Z",
+      "side": 1,
+      "message": "Minimal changes doesn\u0027t mean that we can accept race conditions. Could we clarify what\u0027s the appropriate locking scheme here? Thanks.",
+      "parentUuid": "11f63e51_b67855e4",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2027,10 +2027,12 @@ const struct cpumask *sched_trace_rd_span(struct root_domain *rd);
 void sched_core_irq_enter(void);
 void sched_core_irq_exit(void);
 void sched_core_user_enter(void);
+extern void sched_core_free(struct task_struct *tsk);
 #else
 #define sched_core_irq_enter(void) do { } while (0)
 #define sched_core_irq_exit(void) do { } while (0)
 #define sched_core_user_enter(void) do { } while (0)
+static inline void sched_core_free(struct task_struct *tsk) { }
 #endif
 
 #endif

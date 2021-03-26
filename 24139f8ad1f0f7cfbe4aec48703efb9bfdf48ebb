@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a441c5e_a421410a",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-03-26T21:14:05Z",
+      "side": 1,
+      "message": "we need to add this one too to get sof logs:\n\nCONFIG_SND_SOC_SOF_DEVELOPER_SUPPORT\u003dy",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 25
+      },
+      "revId": "24139f8ad1f0f7cfbe4aec48703efb9bfdf48ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

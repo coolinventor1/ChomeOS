@@ -148,7 +148,7 @@ static inline bool __sched_core_less(struct task_struct *a, struct task_struct *
 	return false;
 }
 
-static void sched_core_enqueue(struct rq *rq, struct task_struct *p)
+void sched_core_enqueue(struct rq *rq, struct task_struct *p)
 {
 	struct rb_node *parent, **node;
 	struct task_struct *node_task;
@@ -175,7 +175,7 @@ static void sched_core_enqueue(struct rq *rq, struct task_struct *p)
 	rb_insert_color(&p->core_node, &rq->core_tree);
 }
 
-static void sched_core_dequeue(struct rq *rq, struct task_struct *p)
+void sched_core_dequeue(struct rq *rq, struct task_struct *p)
 {
 	rq->core->core_task_seq++;
 
@@ -285,7 +285,7 @@ static void __sched_core_disable(void)
 
 DEFINE_STATIC_KEY_TRUE(sched_coresched_supported);
 
-static void sched_core_get(void)
+void sched_core_get(void)
 {
 	if (!static_branch_likely(&sched_coresched_supported))
 		return;
@@ -295,7 +295,7 @@ static void sched_core_get(void)
 	mutex_unlock(&sched_core_mutex);
 }
 
-static void sched_core_put(void)
+void sched_core_put(void)
 {
 	if (!static_branch_likely(&sched_coresched_supported))
 		return;

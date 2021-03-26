@@ -34,6 +34,24 @@
       "parentUuid": "6be37ab9_d3ccdec5",
       "revId": "356ec3249200b2b6b22b660d5146a8d9d5902ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f09d4a9_f39e4120",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2791,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-26T01:12:40Z",
+      "side": 1,
+      "message": "thats a nice lwn article ....",
+      "parentUuid": "d45da7c7_b10dab60",
+      "revId": "356ec3249200b2b6b22b660d5146a8d9d5902ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

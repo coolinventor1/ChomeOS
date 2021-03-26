@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2faeefba_1dad5a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-03-26T06:05:03Z",
+      "side": 1,
+      "message": "Pick CL:2719251 WIP: mt8192: apusys: deep idle porting",
+      "revId": "d7b9f992b3c08305883b98d50236fef80eda9ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

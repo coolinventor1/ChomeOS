@@ -4744,7 +4744,11 @@ intel_dp_get_dpcd(struct intel_dp *intel_dp)
 {
 	int ret;
 
+<<<<<<< HEAD   (816aac FROMGIT: ASoC: rt1015p: add acpi device id for rt1015p)
 	if (drm_dp_read_dpcd_caps(&intel_dp->aux, intel_dp->dpcd))
+=======
+	if (intel_dp_init_lttpr_and_dprx_caps(intel_dp) < 0)
+>>>>>>> CHANGE (059bb0 UPSTREAM: drm/i915: Disable LTTPR support when the DPCD rev )
 		return false;
 
 	/*

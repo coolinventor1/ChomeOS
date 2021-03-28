@@ -11,6 +11,11 @@
 struct intel_crtc_state;
 struct intel_dp;
 
+<<<<<<< HEAD   (816aac FROMGIT: ASoC: rt1015p: add acpi device id for rt1015p)
+=======
+int intel_dp_init_lttpr_and_dprx_caps(struct intel_dp *intel_dp);
+
+>>>>>>> CHANGE (059bb0 UPSTREAM: drm/i915: Disable LTTPR support when the DPCD rev )
 void intel_dp_get_adjust_train(struct intel_dp *intel_dp,
 			       const struct intel_crtc_state *crtc_state,
 			       const u8 link_status[DP_LINK_STATUS_SIZE]);

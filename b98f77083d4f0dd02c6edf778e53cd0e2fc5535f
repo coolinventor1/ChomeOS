@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c557c2cd_6ed71117",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1434124
+      },
+      "writtenOn": "2021-03-29T07:22:50Z",
+      "side": 1,
+      "message": "Yes, we need the same solution on 5.10",
+      "parentUuid": "59779c3a_f7b56342",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7003db5_b3872487",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7be0e50_746f69ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434124
+      },
+      "writtenOn": "2021-03-29T07:22:50Z",
+      "side": 1,
+      "message": "It\u0027s a patch for all devices which uses rt1015. It\u0027s a patch for doing detection clk/dc and avoid speaker from being melt.",
+      "parentUuid": "e7003db5_b3872487",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52164409_6b3fd2c7",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-25T00:47:32Z",
       "side": 1,
       "message": "I don\u0027t have a datasheet in front of me, but do you want to update the second item if the first one fails? If so - feel free to resolve.",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c7bdf3_c8894c75",
+        "filename": "sound/soc/codecs/rt1015.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1434124
+      },
+      "writtenOn": "2021-03-29T07:22:50Z",
+      "side": 1,
+      "message": "Both registers need to be checked, and should be updated respectivelly if the bit isn\u0027t 1. These are mutual independent action.",
+      "parentUuid": "52164409_6b3fd2c7",
       "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

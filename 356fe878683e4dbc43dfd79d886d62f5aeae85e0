@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e62257_9a5a4ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-29T15:20:03Z",
+      "side": 1,
+      "message": "Hi Zong-Zhe,\n\nIt seems like this CL has been merged upstream. Could we change this to FROMGIT patch?\nIt looks good to me, waiting Brian\u0027s +2 approval.",
+      "revId": "356fe878683e4dbc43dfd79d886d62f5aeae85e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

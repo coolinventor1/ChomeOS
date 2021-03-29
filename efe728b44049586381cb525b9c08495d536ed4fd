@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8408a42f_13303b37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-29T18:10:29Z",
+      "side": 1,
+      "message": "BUG\u003db:182382092",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "efe728b44049586381cb525b9c08495d536ed4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

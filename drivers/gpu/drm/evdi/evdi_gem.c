@@ -166,14 +166,14 @@ int evdi_gem_vmap(struct evdi_gem_object *obj)
 {
 	int page_count = obj->base.size / PAGE_SIZE;
 	int ret;
-
+/*
 	if (obj->base.import_attach) {
 		obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf);
 		if (!obj->vmapping)
 			return -ENOMEM;
 		return 0;
 	}
-
+*/
 	ret = evdi_gem_get_pages(obj, GFP_KERNEL);
 	if (ret)
 		return ret;

@@ -10,6 +10,8 @@ int mktme_nr_keyids(void)
 	return __mktme_nr_keyids;
 }
 
+unsigned int mktme_algs;
+
 /*
  * Create the mask and shift helpers out-of-line
  * and EXPORT for use by IOMMU and KVM modules.

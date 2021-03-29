@@ -14,6 +14,7 @@ extern int __mktme_keyid_shift;
 extern int mktme_keyid_shift(void);
 extern phys_addr_t __mktme_keyid_mask;
 extern phys_addr_t mktme_keyid_mask(void);
+extern unsigned int mktme_algs;
 #else
 #define mktme_nr_keyids()      0
 #define mktme_keyid_shift()    0

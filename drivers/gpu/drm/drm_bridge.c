@@ -177,15 +177,19 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
 		      enum drm_bridge_attach_flags flags)
 {
 	int ret;
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 	if (!encoder || !bridge)
 		return -EINVAL;
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 	if (previous && (!previous->dev || previous->encoder != encoder))
 		return -EINVAL;
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 	if (bridge->dev)
 		return -EBUSY;
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 	bridge->dev = encoder->dev;
 	bridge->encoder = encoder;
@@ -196,6 +200,8 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
 		list_add(&bridge->chain_node, &encoder->bridge_chain);
 
 	if (bridge->funcs->attach) {
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
+pr_info("calling %pF", bridge->funcs->attach);
 		ret = bridge->funcs->attach(bridge, flags);
 		if (ret < 0)
 			goto err_reset_bridge;
@@ -203,9 +209,11 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
 
 	if (bridge->funcs->atomic_reset) {
 		struct drm_bridge_state *state;
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 		state = bridge->funcs->atomic_reset(bridge);
 		if (IS_ERR(state)) {
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 			ret = PTR_ERR(state);
 			goto err_detach_bridge;
 		}
@@ -214,6 +222,7 @@ int drm_bridge_attach(struct drm_encoder *encoder, struct drm_bridge *bridge,
 					    &state->base,
 					    &drm_bridge_priv_state_funcs);
 	}
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 
 	return 0;
 
@@ -225,6 +234,7 @@ err_reset_bridge:
 	bridge->dev = NULL;
 	bridge->encoder = NULL;
 	list_del(&bridge->chain_node);
+pr_info("%s @ %s:%d", __func__, __FILE__, __LINE__);
 	return ret;
 }
 EXPORT_SYMBOL(drm_bridge_attach);

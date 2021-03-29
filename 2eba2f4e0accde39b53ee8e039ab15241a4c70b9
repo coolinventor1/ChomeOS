@@ -16,6 +16,23 @@
       "message": "Dear Eric and Raul, so please kindly help approve it, we need test it based on R90 image version. Thanks a lot!",
       "revId": "2eba2f4e0accde39b53ee8e039ab15241a4c70b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9e5b48_b5877004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365538
+      },
+      "writtenOn": "2021-03-29T04:04:58Z",
+      "side": 1,
+      "message": "Approved in b/174538960#comment196, I\u0027ll left +2 for kernel people.",
+      "revId": "2eba2f4e0accde39b53ee8e039ab15241a4c70b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

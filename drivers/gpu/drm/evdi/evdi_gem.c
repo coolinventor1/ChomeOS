@@ -228,7 +228,7 @@ int evdi_gem_vmap(struct evdi_gem_object *obj)
 {
 	int page_count = obj->base.size / PAGE_SIZE;
 	int ret;
-
+/*
 	if (obj->base.import_attach) {
 #if KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE
 		struct dma_buf_map map;
@@ -244,7 +244,7 @@ int evdi_gem_vmap(struct evdi_gem_object *obj)
 #endif
 		return 0;
 	}
-
+*/
 	ret = evdi_gem_get_pages(obj, GFP_KERNEL);
 	if (ret)
 		return ret;

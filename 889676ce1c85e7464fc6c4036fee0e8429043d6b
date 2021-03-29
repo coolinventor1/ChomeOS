@@ -16,6 +16,23 @@
       "message": "please help to merge this CL",
       "revId": "889676ce1c85e7464fc6c4036fee0e8429043d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e7c1c0_35a38c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-03-29T06:48:29Z",
+      "side": 1,
+      "message": "hi chentsung, please help to review this",
+      "revId": "889676ce1c85e7464fc6c4036fee0e8429043d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

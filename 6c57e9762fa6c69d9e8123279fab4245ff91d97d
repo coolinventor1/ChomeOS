@@ -87,6 +87,23 @@
       "parentUuid": "becd2fdb_b9d8ad0b",
       "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d06dbe7_2b3a58f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-29T15:24:20Z",
+      "side": 1,
+      "message": "This has been merged to maintainers tree. Can we upgrade to FROMGIT patch? \nFROMGIT patches are acceptable to be merged while FROMLIST are not.\n\nStill needs Brian +2 approval though.",
+      "revId": "6c57e9762fa6c69d9e8123279fab4245ff91d97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

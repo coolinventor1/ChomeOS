@@ -44,6 +44,7 @@ static struct snd_soc_dai_driver sc7180_lpass_cpu_dai_driver[] = {
 		},
 		.probe	= &asoc_qcom_lpass_cpu_dai_probe,
 		.ops    = &asoc_qcom_lpass_cpu_dai_ops,
+		.pcm_new = lpass_cpu_pcm_new,
 	},
 
 	[MI2S_SECONDARY] = {
@@ -55,8 +56,8 @@ static struct snd_soc_dai_driver sc7180_lpass_cpu_dai_driver[] = {
 			.rates = SNDRV_PCM_RATE_48000,
 			.rate_min	= 48000,
 			.rate_max	= 48000,
-			.channels_min	= 2,
-			.channels_max	= 2,
+			.channels_min	= 4,
+			.channels_max	= 4,
 		},
 		.probe	= &asoc_qcom_lpass_cpu_dai_probe,
 		.ops    = &asoc_qcom_lpass_cpu_dai_ops,

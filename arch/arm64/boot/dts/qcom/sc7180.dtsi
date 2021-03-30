@@ -1849,7 +1849,7 @@
 
 			sec_mi2s_active: sec-mi2s-active {
 				pinmux {
-					pins = "gpio49", "gpio50", "gpio51";
+					pins = "gpio49", "gpio50", "gpio51", "gpio52";
 					function = "mi2s_1";
 				};
 			};

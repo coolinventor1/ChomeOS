@@ -22,6 +22,30 @@
       },
       "revId": "46074a66a83aac7c829b8be7cb1d2df6b316f62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb0b8e0_37e60195",
+        "filename": "Documentation/DMA-attributes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-30T05:58:43Z",
+      "side": 1,
+      "message": "HI Brian\n\nTo be honest I did not care too much about the content in Documentation, I just made sure that there was no conflict ther.",
+      "parentUuid": "00b4e181_99826113",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 68
+      },
+      "revId": "46074a66a83aac7c829b8be7cb1d2df6b316f62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

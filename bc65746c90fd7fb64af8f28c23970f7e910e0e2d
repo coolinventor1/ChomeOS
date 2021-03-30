@@ -22,6 +22,30 @@
       },
       "revId": "bc65746c90fd7fb64af8f28c23970f7e910e0e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5597e81a_0fd50de1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-30T05:58:36Z",
+      "side": 1,
+      "message": "I tried to avoid that reference as BACKPORT the content is quite different. We do not modify the unmap, just the map, and the dma_attr struct is quite different. \n\nBut maybe it was worth a reference in the commit message.\n\nThanks!",
+      "parentUuid": "6e34f5ef_8cbbfd8f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "bc65746c90fd7fb64af8f28c23970f7e910e0e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a8d644_68a0ac61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 350
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-30T07:13:47Z",
+      "side": 1,
+      "message": "Drop:\n  CL:2752606\n\nUpdate:\n  CL:2747780/9\n\nPick:\n  CL:2793115\n  CL:2793116",
+      "revId": "b26cc25c0d8a85a8f7ff6d507e308c6eaf6d59a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

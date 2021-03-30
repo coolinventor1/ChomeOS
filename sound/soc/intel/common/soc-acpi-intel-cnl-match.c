@@ -20,8 +20,13 @@ static struct snd_soc_acpi_codecs cml_codecs = {
 };
 
 static struct snd_soc_acpi_codecs cml_spk_codecs = {
-	.num_codecs = 2,
-	.codecs = {"MX98357A", "MX98390"}
+	.num_codecs = 1,
+	.codecs = {"MX98357A"}
+};
+
+static struct snd_soc_acpi_codecs cml_98390_codecs = {
+	.num_codecs = 1,
+	.codecs = {"MX98390"}
 };
 
 struct snd_soc_acpi_mach snd_soc_acpi_intel_cnl_machines[] = {
@@ -52,6 +57,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_cnl_machines[] = {
 		.quirk_data = &cml_spk_codecs,
 		.sof_fw_filename = "sof-cnl.ri",
 		.sof_tplg_filename = "sof-cml-da7219-max98357a.tplg",
+	},
+	{
+		.id = "DLGS7219",
+		.drv_name = "cml_da7219_max98357a",
+		.quirk_data = &cml_98390_codecs,
+		.sof_fw_filename = "sof-cnl.ri",
+		.sof_tplg_filename = "sof-cml-da7219-max98390.tplg",
 	},
 	{
 		.id = "10EC1015",

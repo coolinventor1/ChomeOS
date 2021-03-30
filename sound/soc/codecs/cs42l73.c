@@ -22,6 +22,7 @@
 #include <linux/i2c.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
+#include <linux/acpi.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -1379,6 +1380,14 @@ static const struct of_device_id cs42l73_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cs42l73_of_match);
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cs42l73_acpi_match[] = {
+	{"10134273", 0,},
+	{},
+};
+MODULE_DEVICE_TABLE(acpi, cs42l73_acpi_match);
+#endif
+
 static const struct i2c_device_id cs42l73_id[] = {
 	{"cs42l73", 0},
 	{}
@@ -1390,6 +1399,7 @@ static struct i2c_driver cs42l73_i2c_driver = {
 	.driver = {
 		   .name = "cs42l73",
 		   .of_match_table = cs42l73_of_match,
+		   .acpi_match_table = ACPI_PTR(cs42l73_acpi_match),
 		   },
 	.id_table = cs42l73_id,
 	.probe = cs42l73_i2c_probe,

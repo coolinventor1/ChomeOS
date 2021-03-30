@@ -22,6 +22,7 @@
 
 struct max98357a_priv {
 	struct gpio_desc *sdmode;
+	struct gpio_desc *ampen;
 	unsigned int sdmode_delay;
 	int sdmode_switch;
 };
@@ -33,7 +34,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 	struct max98357a_priv *max98357a =
 		snd_soc_component_get_drvdata(component);
 
-	if (!max98357a->sdmode)
+	if ((!max98357a->sdmode) && (!max98357a->ampen))
 		return 0;
 
 	switch (cmd) {
@@ -43,6 +44,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 		mdelay(max98357a->sdmode_delay);
 		if (max98357a->sdmode_switch) {
 			gpiod_set_value(max98357a->sdmode, 1);
+			gpiod_set_value(max98357a->ampen, 1);
 			dev_dbg(component->dev, "set sdmode to 1");
 		}
 		break;
@@ -50,6 +52,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 		gpiod_set_value(max98357a->sdmode, 0);
+		gpiod_set_value(max98357a->ampen, 0);
 		dev_dbg(component->dev, "set sdmode to 0");
 		break;
 	}
@@ -117,7 +120,7 @@ static struct snd_soc_dai_driver max98357a_dai_driver = {
 		.rate_min	= 8000,
 		.rate_max	= 96000,
 		.channels_min	= 1,
-		.channels_max	= 2,
+		.channels_max	= 4,
 	},
 	.ops    = &max98357a_dai_ops,
 };
@@ -135,6 +138,11 @@ static int max98357a_platform_probe(struct platform_device *pdev)
 				"sdmode", GPIOD_OUT_LOW);
 	if (IS_ERR(max98357a->sdmode))
 		return PTR_ERR(max98357a->sdmode);
+
+	max98357a->ampen = devm_gpiod_get_optional(&pdev->dev,
+				"ampen", GPIOD_OUT_LOW);
+	if (IS_ERR(max98357a->ampen))
+		return PTR_ERR(max98357a->ampen);
 
 	ret = device_property_read_u32(&pdev->dev, "sdmode-delay",
 					&max98357a->sdmode_delay);

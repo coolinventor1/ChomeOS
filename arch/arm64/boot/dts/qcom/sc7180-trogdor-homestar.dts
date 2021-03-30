@@ -53,6 +53,15 @@ ap_ts_pen_1v8: &i2c4 {
 	status = "okay";
 };
 
+&max98357a {
+	compatible = "maxim,max98357a";
+	pinctrl-names = "default";
+	pinctrl-0 = <&amp_en>,<&amp_en1>;
+	sdmode-gpios = <&tlmm 23 GPIO_ACTIVE_HIGH>;
+	ampen-gpios = <&tlmm 24 GPIO_ACTIVE_HIGH>;
+	#sound-dai-cells = <0>;
+};
+
 &panel {
 	compatible = "samsung,atna33xc20";
 
@@ -215,4 +224,16 @@ ap_ts_pen_1v8: &i2c4 {
 			  "AP_TS_PEN_I2C_SCL",
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL";
+
+	amp_en1: amp-en1 {
+			pinmux {
+				pins = "gpio24";
+				function = "gpio";
+			};
+
+			pinconf {
+				pins = "gpio24";
+				bias-pull-down;
+			};
+		};
 };

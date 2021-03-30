@@ -196,6 +196,9 @@ static void nbio_v7_0_update_medium_grain_clock_gating(struct amdgpu_device *ade
 static void nbio_v7_0_update_medium_grain_light_sleep(struct amdgpu_device *adev,
 						      bool enable)
 {
+	printk(KERN_ERR "%s:%d - %s()\n", __FILE__, __LINE__, __FUNCTION__);
+	return;
+#if 0
 	uint32_t def, data;
 
 	def = data = RREG32_PCIE(smnPCIE_CNTL2);
@@ -211,11 +214,15 @@ static void nbio_v7_0_update_medium_grain_light_sleep(struct amdgpu_device *adev
 
 	if (def != data)
 		WREG32_PCIE(smnPCIE_CNTL2, data);
+#endif
 }
 
 static void nbio_v7_0_get_clockgating_state(struct amdgpu_device *adev,
 					    u32 *flags)
 {
+	printk(KERN_ERR "%s:%d - %s()\n", __FILE__, __LINE__, __FUNCTION__);
+	return;
+#if 0
 	int data;
 
 	/* AMD_CG_SUPPORT_BIF_MGCG */
@@ -227,6 +234,7 @@ static void nbio_v7_0_get_clockgating_state(struct amdgpu_device *adev,
 	data = RREG32_PCIE(smnPCIE_CNTL2);
 	if (data & PCIE_CNTL2__SLV_MEM_LS_EN_MASK)
 		*flags |= AMD_CG_SUPPORT_BIF_LS;
+#endif
 }
 
 static void nbio_v7_0_ih_control(struct amdgpu_device *adev)

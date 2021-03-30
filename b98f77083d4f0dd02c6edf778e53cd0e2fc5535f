@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "893dec9f_7e4de647",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196184
+      },
+      "writtenOn": "2021-03-30T08:05:08Z",
+      "side": 1,
+      "message": "Hi Jack,\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you",
+      "parentUuid": "941fbda1_d99539a7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59779c3a_f7b56342",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

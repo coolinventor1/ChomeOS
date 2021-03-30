@@ -46,6 +46,30 @@
       },
       "revId": "46074a66a83aac7c829b8be7cb1d2df6b316f62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c075f497_04069b4d",
+        "filename": "Documentation/DMA-attributes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-30T17:46:38Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not actually worried about the documentation either. It just made me think we\u0027re missing important parts of the backport series. But then I reasoned that it\u0027s not actually important.\n\nMaybe it wasn\u0027t worth saying anything :)",
+      "parentUuid": "2cb0b8e0_37e60195",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 68
+      },
+      "revId": "46074a66a83aac7c829b8be7cb1d2df6b316f62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

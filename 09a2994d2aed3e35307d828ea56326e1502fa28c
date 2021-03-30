@@ -16,6 +16,23 @@
       "message": "Yen-lin will review and +2 if everything is fine.",
       "revId": "09a2994d2aed3e35307d828ea56326e1502fa28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748cef15_106f0f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-03-30T08:47:10Z",
+      "side": 1,
+      "message": "I run wifi_matfunc on a madoo DUT with this CL, and the result looks good, so this CL is likely safe. However, I cannot reproduce the $BUG locally so I haven\u0027t really verified that the CL will fix $BUG.\n\nI\u0027ll put sticky +2 and ask the question on bug.",
+      "revId": "09a2994d2aed3e35307d828ea56326e1502fa28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

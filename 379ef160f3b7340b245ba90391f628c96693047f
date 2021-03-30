@@ -34,6 +34,24 @@
       "parentUuid": "74813e9d_0112fa3e",
       "revId": "379ef160f3b7340b245ba90391f628c96693047f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0485b45_e94ff975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-30T14:02:50Z",
+      "side": 1,
+      "message": "Appreciated your effort.  But please also maintain the relation chain (for easier to review and merge).",
+      "parentUuid": "95e4afb3_f1c926dc",
+      "revId": "379ef160f3b7340b245ba90391f628c96693047f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

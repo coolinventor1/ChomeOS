@@ -4,6 +4,7 @@
  * datasheet: http://www.ti.com/lit/ds/symlink/sn65dsi86.pdf
  */
 
+#include <linux/backlight.h>
 #include <linux/bits.h>
 #include <linux/clk.h>
 #include <linux/debugfs.h>
@@ -127,6 +128,8 @@
  * @panel:        Our panel.
  * @enable_gpio:  The GPIO we toggle to enable the bridge.
  * @supplies:     Data for bulk enabling/disabling our regulators.
+ * @bl:           Backlight device.
+ * @bl_enabled:      True if backlight is enabled else fal
  * @dp_lanes:     Count of dp_lanes we're using.
  * @ln_assign:    Value to program to the LN_ASSIGN register.
  * @ln_polrs:     Value for the 4-bit LN_POLRS field of SN_ENH_FRAME_REG.
@@ -161,6 +164,8 @@ struct ti_sn_bridge {
 	struct drm_panel		*panel;
 	struct gpio_desc		*enable_gpio;
 	struct regulator_bulk_data	supplies[SN_REGULATOR_SUPPLY_NUM];
+	struct backlight_device	*bl;
+	bool				bl_enabled;
 	int				dp_lanes;
 	u8				ln_assign;
 	u8				ln_polrs;
@@ -268,6 +273,173 @@ static void ti_sn_debugfs_remove(struct ti_sn_bridge *pdata)
 {
 	debugfs_remove_recursive(pdata->debugfs);
 	pdata->debugfs = NULL;
+}
+
+static int ti_sn_bl_update_status(struct backlight_device *bl)
+{
+	struct ti_sn_bridge *pdata = dev_get_drvdata(&bl->dev);
+	u16 brightness = bl->props.brightness;
+	u8 val[2] = { 0x0 };
+	int ret = 0;
+	//printk("vince debug update brightness=%d\n",brightness);
+	if (!pdata->bl_enabled)
+		return 0;
+
+	if (bl->props.power != FB_BLANK_UNBLANK ||
+		bl->props.fb_blank != FB_BLANK_UNBLANK ||
+		bl->props.state & (BL_CORE_SUSPENDED | BL_CORE_FBBLANK))
+			brightness = 0;
+
+		val[0] = brightness >> 8;
+		val[1] = brightness & 0xff;
+
+	ret = drm_dp_dpcd_write(&pdata->aux, DP_EDP_BACKLIGHT_BRIGHTNESS_MSB,
+				val, sizeof(val));
+	if (ret < 0) {
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to write aux backlight level (%d)\n", ret);
+		return ret;
+	}
+
+	return ret;
+}
+
+static int ti_sn_bl_get_brightness(struct backlight_device *bl)
+{
+	struct ti_sn_bridge *pdata = dev_get_drvdata(&bl->dev);
+	u8 val[2] = { 0x0 };
+	int ret = 0;
+
+	if (!pdata->bl_enabled)
+		return 0;
+
+	ret = drm_dp_dpcd_read(&pdata->aux, DP_EDP_BACKLIGHT_BRIGHTNESS_MSB,
+			       &val, sizeof(val));
+	if (ret < 0) {
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to read aux backlight level (%d)\n", ret);
+		return ret;
+	}
+	return (val[0] << 8 | val[1]);
+}
+
+static const struct backlight_ops ti_sn_bl_ops = {
+	.update_status = ti_sn_bl_update_status,
+	.get_brightness = ti_sn_bl_get_brightness,
+};
+
+static void ti_sn_bl_enable(struct ti_sn_bridge *pdata)
+{
+	u8 val = 0;
+	int addr;
+	int ret;
+	dev_err(pdata->dev,
+	"ti_sn_bl_enable");
+	if (pdata->bl_enabled)
+		return;
+
+	/* Set backlight control mode */
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_EDP_BACKLIGHT_MODE_SET_REGISTER,
+				&val);
+	if (ret != 1) {
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to read dpcd register 0x%x (%d)\n",
+			      DP_EDP_BACKLIGHT_MODE_SET_REGISTER, ret);
+		return;
+	}
+	val &= ~DP_EDP_BACKLIGHT_CONTROL_MODE_MASK;
+	val |= DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD;
+	ret = drm_dp_dpcd_writeb(&pdata->aux, DP_EDP_BACKLIGHT_MODE_SET_REGISTER,
+				 val);
+	if (ret != 1)
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to write dpcd register 0x%x (%d)\n",
+			      DP_EDP_BACKLIGHT_MODE_SET_REGISTER, ret);
+
+	/* Enable backlight */
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_EDP_DISPLAY_CONTROL_REGISTER,
+				&val);
+	if (ret != 1) {
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to read dpcd register 0x%x (%d)\n",
+			      DP_EDP_DISPLAY_CONTROL_REGISTER, ret);
+		return;
+	}
+	val |= DP_EDP_BACKLIGHT_ENABLE;
+	ret = drm_dp_dpcd_writeb(&pdata->aux, DP_EDP_DISPLAY_CONTROL_REGISTER,
+				 val);
+	if (ret != 1)
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to write dpcd register 0x%x (%d)\n",
+			      DP_EDP_DISPLAY_CONTROL_REGISTER, ret);
+
+	ret = backlight_enable(pdata->bl);
+	if (ret < 0)
+		DRM_DEV_INFO(pdata->dev, "failed to enable backlight (%d)\n",
+			     ret);
+
+	pdata->bl_enabled = true;
+	 for (addr = 0x701; addr <= 0x728; addr++) {
+ 		drm_dp_dpcd_readb(&pdata->aux, addr, &val);
+	 }
+	dev_err(pdata->dev, "ti_sn_bl_enable exit\n");
+}
+
+static void ti_sn_bl_disable(struct ti_sn_bridge *pdata)
+{
+	u8 val = 0;
+	int ret;
+
+	if (!pdata->bl_enabled)
+		return;
+
+	ret = backlight_disable(pdata->bl);
+	if (ret < 0)
+		DRM_DEV_INFO(pdata->dev, "failed to disable backlight (%d)\n",
+			     ret);
+
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_EDP_DISPLAY_CONTROL_REGISTER,
+				&val);
+	if (ret != 1) {
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to read dpcd register 0x%x (%d)\n",
+			      DP_EDP_DISPLAY_CONTROL_REGISTER, ret);
+		return;
+	}
+	val &= ~DP_EDP_BACKLIGHT_ENABLE;
+	ret = drm_dp_dpcd_writeb(&pdata->aux, DP_EDP_DISPLAY_CONTROL_REGISTER,
+				 val);
+	if (ret != 1)
+		DRM_DEV_ERROR(pdata->dev,
+			      "Failed to write dpcd register 0x%x (%d)\n",
+			      DP_EDP_DISPLAY_CONTROL_REGISTER, ret);
+
+	pdata->bl_enabled = false;
+}
+
+static int ti_sn_bl_register(struct ti_sn_bridge *pdata)
+{
+	struct backlight_properties bl_props = { 0 };
+	int max_brightness;
+	int ret = 0;
+
+	max_brightness = 0xffff;
+
+	bl_props.type = BACKLIGHT_RAW;
+	bl_props.brightness = max_brightness;
+	bl_props.max_brightness = max_brightness;
+	pdata->bl = devm_backlight_device_register(pdata->dev, "ti-sn-backlight",
+						  pdata->dev, pdata, &ti_sn_bl_ops,
+						  &bl_props);
+	if (IS_ERR(pdata->bl)) {
+		ret = PTR_ERR(pdata->bl);
+		DRM_DEV_ERROR(pdata->dev,
+			      "failed to register backlight (%d)\n", ret);
+		pdata->bl = NULL;
+		return ret;
+	}
+
+	return ret;
 }
 
 /* Connector funcs */
@@ -606,6 +778,9 @@ static void ti_sn_bridge_disable(struct drm_bridge *bridge)
 {
 	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
 
+	if (pdata->bl)
+		ti_sn_bl_disable(pdata);
+
 	drm_panel_disable(pdata->panel);
 
 	/* disable video stream */
@@ -936,6 +1111,9 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 			   VSTREAM_ENABLE);
 
 	drm_panel_enable(pdata->panel);
+
+	if (pdata->bl)
+		ti_sn_bl_enable(pdata);
 }
 
 static const struct drm_bridge_funcs ti_sn_bridge_funcs = {
@@ -1365,6 +1543,15 @@ static int ti_sn_bridge_probe(struct i2c_client *client,
 	pdata->aux.dev = pdata->dev;
 	pdata->aux.transfer = ti_sn_aux_transfer;
 	drm_dp_aux_register(&pdata->aux);
+
+	//if (of_find_property(pdata->dev->of_node, "use-aux-ch-backlight", NULL)) {
+		ret = ti_sn_bl_register(pdata);
+		if (ret) {
+			pm_runtime_disable(pdata->dev);
+			return ret;
+		//}
+	}
+
 
 	pdata->bridge.funcs = &ti_sn_bridge_funcs;
 	pdata->bridge.of_node = client->dev.of_node;

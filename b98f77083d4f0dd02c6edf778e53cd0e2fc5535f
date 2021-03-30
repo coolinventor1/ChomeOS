@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dcf7736_bce26289",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-03-30T07:28:12Z",
+      "side": 1,
+      "message": "Please refer to this doc. https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n\nYou can use the fromupstream.py, which will do anything for you.",
+      "parentUuid": "b5cd6145_f47d8f0d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59779c3a_f7b56342",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

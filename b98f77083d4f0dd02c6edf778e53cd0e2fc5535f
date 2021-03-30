@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b94b2bc_bdb619eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-30T01:29:22Z",
+      "side": 1,
+      "message": "Needs a source tag:\n\nFROMGIT? FROMLIST? CHROMIUM?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59779c3a_f7b56342",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -32,6 +55,29 @@
       "side": 1,
       "message": "Yes, we need the same solution on 5.10",
       "parentUuid": "59779c3a_f7b56342",
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180513d8_60c771c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-30T01:29:22Z",
+      "side": 1,
+      "message": "For v5.4, should this be: b:180729450",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
       "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

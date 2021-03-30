@@ -9,7 +9,7 @@
 
 / {
 	model = "MediaTek MT8195 evaluation board";
-	compatible = "mediatek,mt8195-evb", "mediatek,mt8195";
+	compatible = "google,cherry";
 
 	aliases {
 		serial0 = &uart0;

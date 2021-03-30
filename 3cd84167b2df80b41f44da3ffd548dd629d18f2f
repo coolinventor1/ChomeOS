@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0dbc3fc_9a96698b",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-30T05:32:10Z",
+      "side": 0,
+      "message": "Let me give you an example:\n\n - thread A calls cam_mem_get_cpu_buf()\n    -\u003e mutex_lock(bufq[idx].qlock)\n       -\u003e access .active\n - thread B calls cam_mem_mgr_alloc_and_map()\n    -\u003e cam_mem_get_slot()\n       -\u003e mutex_lock(m_lock)\n          -\u003e access .active\n\nAs you can see, both threads would access .active, but both would hold a different mutex. What prevents them from accessing .active simultaneously?",
+      "parentUuid": "ffc33a1d_b3cebaa5",
+      "revId": "3cd84167b2df80b41f44da3ffd548dd629d18f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7670abb_000e1161",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
         "patchSetId": 2

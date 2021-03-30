@@ -105,6 +105,24 @@
       "parentUuid": "3e1d96cc_532326c9",
       "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd9cb6b_7a66ae62",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-30T05:32:10Z",
+      "side": 1,
+      "message": "In my previous comments I pointed out a few places where active is used without m_lock being held, at least not by the function that does the access. My concrete remark is that we need to ensure that this field is not accessed in parallel without appropriate synchronization.",
+      "parentUuid": "6a068ff3_e3b1d5d3",
+      "revId": "9d6b9f4b416bce13fd5cefa6e90a7fec34e7dcc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

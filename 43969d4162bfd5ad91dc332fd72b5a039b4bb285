@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "763e8128_156d3a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-30T04:35:20Z",
+      "side": 1,
+      "message": "Since cros_usbpd_register_notify is also used in cros_usbpd-charger / cros_ec_pd_update, and those drivers seems to not care about the USB_MUX event, is it fine that we\u0027ll have additional host commands from those drivers if we enable USB_MUX event in cros_usbpd_notifier?",
+      "parentUuid": "a16efe56_12e69847",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96204da7_807229cd",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

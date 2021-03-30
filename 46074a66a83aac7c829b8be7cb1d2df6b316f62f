@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b4e181_99826113",
+        "filename": "Documentation/DMA-attributes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-30T01:32:48Z",
+      "side": 1,
+      "message": "this part confused me at first; I guess it\u0027s fine to leave this out, since we don\u0027t care about PPC. And then we *do* care about the additional not-PPC-specific stuff in CL:2788145.",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 68
+      },
+      "revId": "46074a66a83aac7c829b8be7cb1d2df6b316f62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

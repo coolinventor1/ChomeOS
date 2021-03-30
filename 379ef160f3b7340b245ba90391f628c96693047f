@@ -16,6 +16,24 @@
       "message": "Hi, could you also cherry-pick the missing patches on sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c?",
       "revId": "379ef160f3b7340b245ba90391f628c96693047f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e4afb3_f1c926dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-30T11:33:23Z",
+      "side": 1,
+      "message": "OK,I will do it",
+      "parentUuid": "74813e9d_0112fa3e",
+      "revId": "379ef160f3b7340b245ba90391f628c96693047f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a35a8f_57f75129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2021-03-30T06:15:37Z",
+      "side": 1,
+      "message": "FYI only :)\n\nThis is not ready for review, but comments are happily accepted.",
+      "revId": "a359b0f7a13834873d06bdd9c70392aec3cccf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

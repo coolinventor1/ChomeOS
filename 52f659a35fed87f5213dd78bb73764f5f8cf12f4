@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8dc4cd7_63254b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2021-03-30T17:01:49Z",
+      "side": 1,
+      "message": "do we need to propagate the vm_raw_write_begin to all instances of vm_write_begin or is doing it in anon_unlink_vmas() enough?",
+      "revId": "52f659a35fed87f5213dd78bb73764f5f8cf12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4572c0c_2752664e",
+        "filename": "mm/memory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2021-03-30T17:01:49Z",
+      "side": 1,
+      "message": "do we need to also make this vm_raw_write_begin?",
+      "range": {
+        "startLine": 1250,
+        "startChar": 1,
+        "endLine": 1250,
+        "endChar": 15
+      },
+      "revId": "52f659a35fed87f5213dd78bb73764f5f8cf12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

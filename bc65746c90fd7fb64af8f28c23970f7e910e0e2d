@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e34f5ef_8cbbfd8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-30T01:32:49Z",
+      "side": 1,
+      "message": "might have helped to note that this was done upstream as part of:\n\n0443fa003fa1 swiotlb: Add support for DMA_ATTR_SKIP_CPU_SYNC\n\nNo worries now, as I tracked that down myself.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "bc65746c90fd7fb64af8f28c23970f7e910e0e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

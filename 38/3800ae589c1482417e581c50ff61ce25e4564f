@@ -67,6 +67,24 @@
       "message": "Hi Steve,\n\nPlease pick CL:2770785 to Asurada codec ToT (CL:2282451) ?\nThen I can fresh the squash patch (CL:2286184) and this ToT.",
       "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b92020d_d8cbcdcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 348
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-30T16:17:14Z",
+      "side": 1,
+      "message": "Checked with Yidi yesterday that this is taken care of. \nTold that nothing needed to be done from my side. \nLet me know if there is anything I need to follow up.",
+      "parentUuid": "14286769_cb90caee",
+      "revId": "383800ae589c1482417e581c50ff61ce25e4564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

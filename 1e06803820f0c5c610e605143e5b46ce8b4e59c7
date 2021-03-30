@@ -16,6 +16,23 @@
       "message": "Any takers ? If not, any suggestions for alternate reviewers ?\n",
       "revId": "1e06803820f0c5c610e605143e5b46ce8b4e59c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f536b7_06e743c3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-30T02:06:31Z",
+      "side": 1,
+      "message": "This one looks like the correct thing to do, but it can also potentially change the behavior of the caller. Let me try it on a real board first (or maybe let\u0027s split as the rest of the CL has no side-effects).",
+      "revId": "1e06803820f0c5c610e605143e5b46ce8b4e59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

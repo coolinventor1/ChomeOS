@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "941fbda1_d99539a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1434124
+      },
+      "writtenOn": "2021-03-30T05:59:29Z",
+      "side": 1,
+      "message": "It\u0027s a upstream patch, so the tag start from ASoC, what\u0027s the difference between FROMGIT / FROMLIST / CHROMIUM?",
+      "parentUuid": "0b94b2bc_bdb619eb",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59779c3a_f7b56342",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -72,6 +96,30 @@
       "writtenOn": "2021-03-30T01:29:22Z",
       "side": 1,
       "message": "For v5.4, should this be: b:180729450",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "b98f77083d4f0dd02c6edf778e53cd0e2fc5535f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e491ab2_5147457b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1434124
+      },
+      "writtenOn": "2021-03-30T05:59:29Z",
+      "side": 1,
+      "message": "Yes, the patch is to protect speaker from heating up.",
+      "parentUuid": "180513d8_60c771c5",
       "range": {
         "startLine": 11,
         "startChar": 0,

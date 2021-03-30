@@ -16,6 +16,24 @@
       "message": "Can you make an upstream tracking bug with go/trogdor:needsupstream",
       "revId": "87c31cae7cdc5d9de013d95b9fe6d80119d11cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae31e202_8a1066e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-03-30T20:21:07Z",
+      "side": 1,
+      "message": "Created b/184071662 to track upstream",
+      "parentUuid": "623ab541_7bab1d61",
+      "revId": "87c31cae7cdc5d9de013d95b9fe6d80119d11cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

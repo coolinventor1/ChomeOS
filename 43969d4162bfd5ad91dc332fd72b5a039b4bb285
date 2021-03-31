@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07cfa3c1_9d5f80d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-31T08:00:41Z",
+      "side": 1,
+      "message": "Do you mean how we notify kernel about mux state from EC? If so, cros-ec-typec is supposed to handle the mux states updates.",
+      "parentUuid": "fd95e237_197f3ef5",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96204da7_807229cd",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

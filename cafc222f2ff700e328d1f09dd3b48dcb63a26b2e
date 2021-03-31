@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361b9a23_99fae08c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-31T07:22:39Z",
+      "side": 1,
+      "message": "+cc coreboot related people\n\nSummary:\nSince cros-ec-typec (which use cros_usbpd_notify) should be monitoring the EC_HOST_EVENT_USB_MUX host event (on arm64 system) to correctly update the mux status on status change, we want to add this event to the list of events that cros_usbpd_notify checks, but need this to also behaves the same on ACPI systems.\n\nFor USB mux changes, what mechanism does system with ACPI use to notify AP?",
+      "revId": "cafc222f2ff700e328d1f09dd3b48dcb63a26b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

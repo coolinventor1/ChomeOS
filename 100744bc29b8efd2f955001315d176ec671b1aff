@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9765ea23_333f7244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T01:29:59Z",
+      "side": 1,
+      "message": "Wentao, I can\u0027t remove the work in progress tag.  Could you remove it and submit all CLs in the relation chain?",
+      "revId": "100744bc29b8efd2f955001315d176ec671b1aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

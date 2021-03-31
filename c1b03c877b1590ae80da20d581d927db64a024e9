@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b72a57_41228e53",
+        "filename": "drivers/gpu/drm/msm/msm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T16:26:20Z",
+      "side": 1,
+      "message": "What does this do?",
+      "range": {
+        "startLine": 678,
+        "startChar": 1,
+        "endLine": 678,
+        "endChar": 27
+      },
+      "revId": "c1b03c877b1590ae80da20d581d927db64a024e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5329f89_559aac22",
+        "filename": "drivers/gpu/drm/msm/msm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T16:26:20Z",
+      "side": 1,
+      "message": "Was this supposed to be prev_madv or something?",
+      "range": {
+        "startLine": 683,
+        "startChar": 8,
+        "endLine": 683,
+        "endChar": 21
+      },
+      "revId": "c1b03c877b1590ae80da20d581d927db64a024e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -11,6 +11,7 @@
  * published by the Free Software Foundation.
  */
 
+#include <linux/fs.h>
 #include "esdfs.h"
 
 static ssize_t esdfs_read(struct file *file, char __user *buf,
@@ -450,6 +451,8 @@ const struct file_operations esdfs_main_fops = {
 	.fasync		= esdfs_fasync,
 	.read_iter	= esdfs_read_iter,
 	.write_iter	= esdfs_write_iter,
+	.splice_read    = generic_file_splice_read,
+	.splice_write   = iter_file_splice_write,
 };
 
 /* trimmed directory options */

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2297099_87e75050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-31T19:01:23Z",
+      "side": 1,
+      "message": "Hi all, this change corrects the extended advertising HCI callbacks to always use the advertising handle from the request, rather than the centralized one stored in hdev. PTAL, thanks!",
+      "revId": "4bc679fd9ac44a90aa4c37b094b30326e8c87c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

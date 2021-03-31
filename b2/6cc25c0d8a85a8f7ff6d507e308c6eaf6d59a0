@@ -51,6 +51,23 @@
       "parentUuid": "b6c486d7_23aa6217",
       "revId": "b26cc25c0d8a85a8f7ff6d507e308c6eaf6d59a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca715fb_20cd5a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 350
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T05:56:34Z",
+      "side": 1,
+      "message": "Yidi and all,\n\nTo give you a heads-up, we\u0027re going to eliminate this ToT.  We\u0027ll only leave TEST-ONLY related CLs under the ToT.\n\nPihsun is going to arrange the following ANX7625-related CLs soon (and probably ask ANX to send to mailing list):\n\nHACK: anx7625: downstream into standby while bridge disconnected\nHACK: anx7625: check HPD status after ANX7625 power on\nFIXUP: WIP: fix power control of anx7625\nFIXUP: CHROMIUM: arm64: dts: mt8192: asurada: Add device tree for anx7625 DP port switch\nHACK: sleep before / after switching port\nWIP: drm/bridge: anx7625: support low power mode for dpi\n\n\n\nHave asked ANX to refresh the following CLs (see http://issuetracker.google.com/issues/158721285#comment112) and then we shall merge them:\n\nWIP: drm/bridge: anx7625: Add anx7625 audio hdmi-codec support\nCHROMIUM: arm64: dts: mt8192: asurada: support audio over DP",
+      "revId": "b26cc25c0d8a85a8f7ff6d507e308c6eaf6d59a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

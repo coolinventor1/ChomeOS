@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c22845_ca7b9a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2021-03-31T11:24:21Z",
+      "side": 1,
+      "message": "Trying to submit patch by patch to determine which patch is causing build issue.",
+      "revId": "97f27fbf4e3b1a979870ee03e26a65911dbbbdfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

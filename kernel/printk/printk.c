@@ -2221,7 +2221,7 @@ MODULE_PARM_DESC(console_suspend, "suspend console during suspend"
  */
 void suspend_console(void)
 {
-	if (!console_suspend_enabled)
+	if (!console_suspend_enabled || true)
 		return;
 	pr_info("Suspending console(s) (use no_console_suspend to debug)\n");
 	console_lock();

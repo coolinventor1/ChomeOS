@@ -1673,6 +1673,34 @@ void timekeeping_inject_sleeptime64(const struct timespec64 *delta)
 }
 #endif
 
+#include <linux/console.h>
+static void hikalium_timekeeping_hack_resume(void) {
+	struct console *con;
+	int i = 0;
+	int ret = 0;
+	pr_notice("hikalium: %s", __func__);
+	if (!console_drivers) {
+		pr_notice("hikalium: %s console_drives is null", __func__);
+		return;
+	}
+	for_each_console(con) {
+		pr_notice("hikalium: %s con[%d] = %s \n", __func__, i,
+		con->name);
+
+		if(strcmp(con->name, "ttyS") == 0) {
+			pr_notice("hikalium: %s found ttyS. Try initializing again...\n", __func__);
+			if(!con->setup) {
+				pr_notice("hikalium: %s con->setup is NULL.\n", __func__);
+				break;
+			}
+			ret = con->setup(con, "115200n8");
+			pr_notice("hikalium: %s con->setup() done\n", __func__);
+			break;
+		}
+		i++;
+	}
+}
+
 /**
  * timekeeping_resume - Resumes the generic timekeeping subsystem.
  */
@@ -1684,6 +1712,8 @@ void timekeeping_resume(void)
 	struct timespec64 ts_new, ts_delta;
 	u64 cycle_now, nsec;
 	bool inject_sleeptime = false;
+	
+	hikalium_timekeeping_hack_resume();
 
 	read_persistent_clock64(&ts_new);
 
@@ -1734,6 +1764,7 @@ void timekeeping_resume(void)
 
 	tick_resume();
 	hrtimers_resume();
+
 }
 
 int timekeeping_suspend(void)

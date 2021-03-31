@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb7073e_c45fbf60",
+        "filename": "drivers/gpu/drm/msm/msm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T22:09:28Z",
+      "side": 1,
+      "message": "If you changed the order maybe you could make shrinkable_count \"unsigned long\" to match the shrinker API?\n\n new_shrinkable \u003d msm_obj-\u003ebase.size \u003e\u003e PAGE_SHIFT;\n WARN_ON(new_shrinkable \u003e priv-\u003eshrinkable_count);\n priv-\u003eshrinkable_count -\u003d new_shrinkable",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 37
+      },
+      "revId": "8eb3ecaff9a3f95cbe39ba0679adf584bd2ee0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

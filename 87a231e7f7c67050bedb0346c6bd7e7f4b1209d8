@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3e5f86_4e9b65ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-03-31T03:19:42Z",
+      "side": 1,
+      "message": "In conversing with ecgh, djkurtz, khwon, and Julian:\n\nWe don\u0027t fully understand this. The quirk was made to fix issues with HCE/SRE in commit 2600a131e1f619769bb6970a5d73474466f1c78d\n\nWhile this should improve things, it is not the IP vendor recommended solution. It may not fix the 320ns window of concern. We don\u0027t know what new failure modes it might introduce. And finally, we have 3 other options we need to explore. I\u0027m hitting -1 until we can sort out those questions. \n\nWe think we should get more information over the next few days before we make a final decision here. ",
+      "revId": "87a231e7f7c67050bedb0346c6bd7e7f4b1209d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

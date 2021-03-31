@@ -33,6 +33,23 @@
       "message": "Hi Tzung,\n\nIn comment#20, Cindy has approved to merge into R90 ",
       "revId": "d3895ca8438d029ac3502b30160df04fd294f2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751f2279_53e6820c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-31T09:13:52Z",
+      "side": 1,
+      "message": "!!retry-bot-review!!",
+      "revId": "d3895ca8438d029ac3502b30160df04fd294f2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

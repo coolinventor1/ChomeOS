@@ -16,6 +16,24 @@
       "message": "Confirmed with Hsinyi, the CL is only for factory branch (no need to land to main branch).",
       "revId": "8eaf0ab8fe77b389aab76eafeef748e7adba040f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b95d04_af5824df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-03-31T05:10:08Z",
+      "side": 1,
+      "message": "Right, it was been recorded in http://b/158643818.",
+      "parentUuid": "83861052_704a46e1",
+      "revId": "8eaf0ab8fe77b389aab76eafeef748e7adba040f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

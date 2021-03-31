@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda1016e_f6594fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-31T08:45:00Z",
+      "side": 1,
+      "message": "Hi Tzung,\n\nIn comment#43, Cindy has approved to merged into R90\nLet\u0027s trigger CQ+2",
+      "revId": "e07e42b80bc234493c49cad04bed23da8899977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

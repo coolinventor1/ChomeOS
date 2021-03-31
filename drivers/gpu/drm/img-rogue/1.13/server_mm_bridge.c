@@ -894,6 +894,7 @@ PVRSRVBridgePhysmemNewRamBackedPMR(IMG_UINT32 ui32DispatchTableEntry,
 	    IMG_OFFSET_ADDR(psPhysmemNewRamBackedPMROUT_UI8, 0);
 
 	IMG_UINT32 *ui32MappingTableInt = NULL;
+	IMG_UINT32 ui32AnnotationLength = 0;
 	IMG_CHAR *uiAnnotationInt = NULL;
 	PMR *psPMRPtrInt = NULL;
 
@@ -906,8 +907,7 @@ PVRSRVBridgePhysmemNewRamBackedPMR(IMG_UINT32 ui32DispatchTableEntry,
 	IMG_UINT32 ui32BufferSize =
 	    (psPhysmemNewRamBackedPMRIN->ui32NumPhysChunks *
 	     sizeof(IMG_UINT32)) +
-	    (psPhysmemNewRamBackedPMRIN->ui32AnnotationLength *
-	     sizeof(IMG_CHAR)) + 0;
+	     sizeof(psPhysmemNewRamBackedPMRIN->szAnnotation);
 
 	if (unlikely
 	    (psPhysmemNewRamBackedPMRIN->ui32NumPhysChunks >
@@ -919,7 +919,7 @@ PVRSRVBridgePhysmemNewRamBackedPMR(IMG_UINT32 ui32DispatchTableEntry,
 	}
 
 	if (unlikely
-	    (psPhysmemNewRamBackedPMRIN->ui32AnnotationLength >
+	    (sizeof(psPhysmemNewRamBackedPMRIN->szAnnotation) >
 	     DEVMEM_ANNOTATION_MAX_LEN))
 	{
 		psPhysmemNewRamBackedPMROUT->eError =
@@ -988,37 +988,19 @@ PVRSRVBridgePhysmemNewRamBackedPMR(IMG_UINT32 ui32DispatchTableEntry,
 			goto PhysmemNewRamBackedPMR_exit;
 		}
 	}
-	if (psPhysmemNewRamBackedPMRIN->ui32AnnotationLength != 0)
-	{
-		uiAnnotationInt =
-		    (IMG_CHAR *) IMG_OFFSET_ADDR(pArrayArgsBuffer,
-						 ui32NextOffset);
-		ui32NextOffset +=
-		    psPhysmemNewRamBackedPMRIN->ui32AnnotationLength *
-		    sizeof(IMG_CHAR);
-	}
+
+	uiAnnotationInt =
+		(IMG_CHAR *) IMG_OFFSET_ADDR(pArrayArgsBuffer, ui32NextOffset);
+	ui32NextOffset += sizeof(psPhysmemNewRamBackedPMRIN->szAnnotation);
 
 	/* Copy the data over */
-	if (psPhysmemNewRamBackedPMRIN->ui32AnnotationLength *
-	    sizeof(IMG_CHAR) > 0)
-	{
-		if (OSCopyFromUser
-		    (NULL, uiAnnotationInt,
-		     (const void __user *)psPhysmemNewRamBackedPMRIN->
-		     puiAnnotation,
-		     psPhysmemNewRamBackedPMRIN->ui32AnnotationLength *
-		     sizeof(IMG_CHAR)) != PVRSRV_OK)
-		{
-			psPhysmemNewRamBackedPMROUT->eError =
-			    PVRSRV_ERROR_INVALID_PARAMS;
+	ui32AnnotationLength =
+		OSStringLCopy(uiAnnotationInt,
+			      psPhysmemNewRamBackedPMRIN->szAnnotation,
+			      sizeof(psPhysmemNewRamBackedPMRIN->szAnnotation) - 1);
 
-			goto PhysmemNewRamBackedPMR_exit;
-		}
-		((IMG_CHAR *)
-		 uiAnnotationInt)[(psPhysmemNewRamBackedPMRIN->
-				   ui32AnnotationLength * sizeof(IMG_CHAR)) -
-				  1] = '\0';
-	}
+	((IMG_CHAR *)uiAnnotationInt)
+		[sizeof(psPhysmemNewRamBackedPMRIN->szAnnotation) - 1] = '\0';
 
 	psPhysmemNewRamBackedPMROUT->eError =
 	    PhysmemNewRamBackedPMR(psConnection, OSGetDevNode(psConnection),
@@ -1030,8 +1012,8 @@ PVRSRVBridgePhysmemNewRamBackedPMR(IMG_UINT32 ui32DispatchTableEntry,
 				   ui32NumVirtChunks, ui32MappingTableInt,
 				   psPhysmemNewRamBackedPMRIN->ui32Log2PageSize,
 				   psPhysmemNewRamBackedPMRIN->uiFlags,
-				   psPhysmemNewRamBackedPMRIN->
-				   ui32AnnotationLength, uiAnnotationInt,
+				   ui32AnnotationLength,
+				   uiAnnotationInt,
 				   psPhysmemNewRamBackedPMRIN->ui32PID,
 				   &psPMRPtrInt,
 				   psPhysmemNewRamBackedPMRIN->ui32PDumpFlags);
@@ -1113,6 +1095,7 @@ PVRSRVBridgePhysmemNewRamBackedLockedPMR(IMG_UINT32 ui32DispatchTableEntry,
 
 	IMG_UINT32 *ui32MappingTableInt = NULL;
 	IMG_CHAR *uiAnnotationInt = NULL;
+	IMG_UINT32 ui32AnnotationLength = 0;
 	PMR *psPMRPtrInt = NULL;
 
 	IMG_UINT32 ui32NextOffset = 0;
@@ -1124,8 +1107,7 @@ PVRSRVBridgePhysmemNewRamBackedLockedPMR(IMG_UINT32 ui32DispatchTableEntry,
 	IMG_UINT32 ui32BufferSize =
 	    (psPhysmemNewRamBackedLockedPMRIN->ui32NumVirtChunks *
 	     sizeof(IMG_UINT32)) +
-	    (psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength *
-	     sizeof(IMG_CHAR)) + 0;
+	     sizeof(psPhysmemNewRamBackedLockedPMRIN->szAnnotation);
 
 	if (unlikely
 	    (psPhysmemNewRamBackedLockedPMRIN->ui32NumVirtChunks >
@@ -1137,7 +1119,7 @@ PVRSRVBridgePhysmemNewRamBackedLockedPMR(IMG_UINT32 ui32DispatchTableEntry,
 	}
 
 	if (unlikely
-	    (psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength >
+	    (sizeof(psPhysmemNewRamBackedLockedPMRIN->szAnnotation) >
 	     DEVMEM_ANNOTATION_MAX_LEN))
 	{
 		psPhysmemNewRamBackedLockedPMROUT->eError =
@@ -1207,37 +1189,20 @@ PVRSRVBridgePhysmemNewRamBackedLockedPMR(IMG_UINT32 ui32DispatchTableEntry,
 			goto PhysmemNewRamBackedLockedPMR_exit;
 		}
 	}
-	if (psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength != 0)
-	{
-		uiAnnotationInt =
-		    (IMG_CHAR *) IMG_OFFSET_ADDR(pArrayArgsBuffer,
-						 ui32NextOffset);
-		ui32NextOffset +=
-		    psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength *
-		    sizeof(IMG_CHAR);
-	}
+
+	uiAnnotationInt = (IMG_CHAR *) IMG_OFFSET_ADDR(pArrayArgsBuffer,
+						       ui32NextOffset);
+	ui32NextOffset +=
+		sizeof(psPhysmemNewRamBackedLockedPMRIN->szAnnotation);
 
 	/* Copy the data over */
-	if (psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength *
-	    sizeof(IMG_CHAR) > 0)
-	{
-		if (OSCopyFromUser
-		    (NULL, uiAnnotationInt,
-		     (const void __user *)psPhysmemNewRamBackedLockedPMRIN->
-		     puiAnnotation,
-		     psPhysmemNewRamBackedLockedPMRIN->ui32AnnotationLength *
-		     sizeof(IMG_CHAR)) != PVRSRV_OK)
-		{
-			psPhysmemNewRamBackedLockedPMROUT->eError =
-			    PVRSRV_ERROR_INVALID_PARAMS;
+	ui32AnnotationLength =
+		OSStringLCopy(uiAnnotationInt,
+			      psPhysmemNewRamBackedLockedPMRIN->szAnnotation,
+			      sizeof(psPhysmemNewRamBackedLockedPMRIN->szAnnotation) - 1);
 
-			goto PhysmemNewRamBackedLockedPMR_exit;
-		}
-		((IMG_CHAR *)
-		 uiAnnotationInt)[(psPhysmemNewRamBackedLockedPMRIN->
-				   ui32AnnotationLength * sizeof(IMG_CHAR)) -
-				  1] = '\0';
-	}
+	((IMG_CHAR *)uiAnnotationInt)
+		[sizeof(psPhysmemNewRamBackedLockedPMRIN->szAnnotation) - 1] = '\0';
 
 	psPhysmemNewRamBackedLockedPMROUT->eError =
 	    PhysmemNewRamBackedLockedPMR(psConnection,
@@ -1254,8 +1219,8 @@ PVRSRVBridgePhysmemNewRamBackedLockedPMR(IMG_UINT32 ui32DispatchTableEntry,
 					 ui32Log2PageSize,
 					 psPhysmemNewRamBackedLockedPMRIN->
 					 uiFlags,
-					 psPhysmemNewRamBackedLockedPMRIN->
-					 ui32AnnotationLength, uiAnnotationInt,
+					 ui32AnnotationLength,
+					 uiAnnotationInt,
 					 psPhysmemNewRamBackedLockedPMRIN->
 					 ui32PID, &psPMRPtrInt,
 					 psPhysmemNewRamBackedLockedPMRIN->

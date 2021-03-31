@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd95e237_197f3ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2021-03-31T07:58:22Z",
+      "side": 1,
+      "message": "Sorry, I am not familiar with kernel, asking a dumb question:\n\nHow do we deal with virtual mux at kernel side if we are not allowed to use extcon-usbc-cros-ec module? Is there any other viable ways to update mux state from EC in time?",
+      "parentUuid": "763e8128_156d3a66",
+      "revId": "43969d4162bfd5ad91dc332fd72b5a039b4bb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96204da7_807229cd",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68d9c79_223e8f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-03-31T04:20:03Z",
+      "side": 1,
+      "message": "net/qrtr/qrtr.c is the only file that has conflict during the merge",
+      "revId": "5678f85c959709fcb446c4f8abd08dcda467888d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

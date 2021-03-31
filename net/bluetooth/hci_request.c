@@ -3490,13 +3490,7 @@ static int powered_update_hci(struct hci_request *req, unsigned long opt)
 		    list_empty(&hdev->adv_instances)) {
 			int err;
 
-			if (ext_adv_capable(hdev)) {
-				err = __hci_req_setup_ext_adv_instance(req,
-								       0x00);
-				if (!err)
-					__hci_req_update_scan_rsp_data(req,
-								       0x00);
-			} else {
+			if (!ext_adv_capable(hdev)) {
 				err = 0;
 				__hci_req_update_adv_data(req, 0x00);
 				__hci_req_update_scan_rsp_data(req, 0x00);

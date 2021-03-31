@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecff1002_f596196d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-03-31T02:37:38Z",
+      "side": 1,
+      "message": "We need an upstream solution to this. Now that we know what the issue is, can you look into how we can do this properly upstream.\n\nAlso, this kind of patch is not something I\u0027d feel comfortable carrying in our tree given it changes a core behaviour of a framework, and may have consequences for other devices that will bringup/uprev to 5.10.",
+      "revId": "38e94ee29c53c096c1a477ba24f445b0b3509a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

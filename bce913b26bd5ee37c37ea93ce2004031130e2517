@@ -16,6 +16,52 @@
       "message": "This kernel change needs a UM change as well. Pi-Hsun, I\u0027d kindly ask if this addresses the problem you raised. Any input is welcome, thank you.",
       "revId": "bce913b26bd5ee37c37ea93ce2004031130e2517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127e5e33_597c0cb2",
+        "filename": "drivers/gpu/drm/img-rogue/1.13/server_mm_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-01T08:08:40Z",
+      "side": 1,
+      "message": "Can this be removed now? Since it\u0027s not used in PhysmemNewRamBackedPMR too.",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "bce913b26bd5ee37c37ea93ce2004031130e2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b014ffe_f0473372",
+        "filename": "drivers/gpu/drm/img-rogue/1.13/server_mm_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-01T08:08:40Z",
+      "side": 1,
+      "message": "There should be no need for the minus 1 here, and no need to manually terminates the string with NULL, since strlcpy should be doing both.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 57,
+        "endLine": 1000,
+        "endChar": 61
+      },
+      "revId": "bce913b26bd5ee37c37ea93ce2004031130e2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

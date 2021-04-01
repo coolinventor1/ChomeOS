@@ -33,6 +33,23 @@
       "message": "I run wifi_matfunc on a madoo DUT with this CL, and the result looks good, so this CL is likely safe. However, I cannot reproduce the $BUG locally so I haven\u0027t really verified that the CL will fix $BUG.\n\nI\u0027ll put sticky +2 and ask the question on bug.",
       "revId": "09a2994d2aed3e35307d828ea56326e1502fa28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae28b88_c09999a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-01T07:11:32Z",
+      "side": 1,
+      "message": "Did some basic sanity checking on BT with a madoo DUT and it seems to work fine.\n\nWhile we\u0027re still waiting for partners to verify $BUG, I think the CL is good enough to merge now and we can have more time to monitor tests/feedbacks, if this might cause any side effects.",
+      "revId": "09a2994d2aed3e35307d828ea56326e1502fa28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

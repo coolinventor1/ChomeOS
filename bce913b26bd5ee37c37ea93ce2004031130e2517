@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe89f21e_f68b31c1",
+        "filename": "drivers/gpu/drm/img-rogue/1.13/server_mm_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2021-04-01T22:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127e5e33_597c0cb2",
+      "range": {
+        "startLine": 897,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "bce913b26bd5ee37c37ea93ce2004031130e2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b014ffe_f0473372",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-01T08:08:40Z",
       "side": 1,
       "message": "There should be no need for the minus 1 here, and no need to manually terminates the string with NULL, since strlcpy should be doing both.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 57,
+        "endLine": 1000,
+        "endChar": 61
+      },
+      "revId": "bce913b26bd5ee37c37ea93ce2004031130e2517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d55e175_6770c5d7",
+        "filename": "drivers/gpu/drm/img-rogue/1.13/server_mm_bridge.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2021-04-01T22:20:00Z",
+      "side": 1,
+      "message": "You are completely right - on a better look and with some experiment strlcpy can *read* passed the `size` limit (it returns a value \u003e\u003d than `dst` length). This memory is already in kernel space, I am terminating the `src` before trying to read.",
+      "parentUuid": "7b014ffe_f0473372",
       "range": {
         "startLine": 1000,
         "startChar": 57,

@@ -85,6 +85,24 @@
       "message": "Hi Yidi,\nI\u0027ve reordered \u0026 merged some DP related patches at crrev.com/c/2794079/1 based on patchset 350 of this CL. Please help move this CL to that stack if no other changes made yet / before making other changes, thanks.",
       "revId": "b26cc25c0d8a85a8f7ff6d507e308c6eaf6d59a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6b23a2_b4265e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 350
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-04-01T02:18:44Z",
+      "side": 1,
+      "message": "Hi yidi,\n\nIs it fine to do so today? I was hoping to repack kernel for Spherion\u0027s coming build before the holiday.",
+      "parentUuid": "8ee3ca7e_cee97e66",
+      "revId": "b26cc25c0d8a85a8f7ff6d507e308c6eaf6d59a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

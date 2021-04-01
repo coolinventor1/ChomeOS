@@ -16,6 +16,23 @@
       "message": "Patchset 351:\nDrop:\n  CL:2286184\n\nUpdate:\n  CL:2564844/69\n\nPick:\n  CL:2796739\n  Squash CL:2784495 into CL:2780994",
       "revId": "a920e5d87b5f10b4c488b46d56b74078ac4fc6be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498ce80b_1ff8d11c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 351
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-01T05:19:12Z",
+      "side": 1,
+      "message": "Patchset 351: Also rebased to latest chromeos-5.4",
+      "revId": "a920e5d87b5f10b4c488b46d56b74078ac4fc6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

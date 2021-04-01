@@ -1457,11 +1457,29 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 			       struct typec_mux_state *state)
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
+	struct anx7625_data *ctx = data->ctx;
+
+	bool old_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+	bool new_has_dp;
 
 	data->has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 			state->alt->mode == USB_TYPEC_DP_MODE);
 
-	anx7625_usb_two_ports_update(data->ctx);
+	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
+
+	// dp on, power on first
+	if (!old_has_dp && new_has_dp)
+		anx7625_chip_control(ctx, true);
+
+	anx7625_usb_two_ports_update(ctx);
+
+	// dp off, power off last
+	if (old_has_dp && !new_has_dp)
+		anx7625_chip_control(ctx, false);
+
+	ctx->power_handled = true;
+	wake_up(&ctx->queue);
+
 	return 0;
 }
 

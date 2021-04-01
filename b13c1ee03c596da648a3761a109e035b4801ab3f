@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d64dd19_95b7993e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-01T14:35:08Z",
+      "side": 1,
+      "message": "Why isn\u0027t this posted to the mailing lists?",
+      "revId": "b13c1ee03c596da648a3761a109e035b4801ab3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

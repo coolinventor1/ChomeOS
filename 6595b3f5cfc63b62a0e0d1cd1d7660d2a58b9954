@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6ccd8ce_f0eae356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-01T12:37:06Z",
+      "side": 1,
+      "message": "that is context-only one such as\n\nupstream version:\n  * @reset_tid_config: Reset TID specific configuration for the peer.\n  *\tThis callback may sleep.\n+ * @update_vif_config: Update virtual interface offload flags\n+ *\tThis callback may sleep.\n  */\n struct ieee80211_ops {\n \tvoid (*tx)(struct ieee80211_hw *hw,\n@@ -4125,6 +4152,8 @@ struct ieee80211_ops {\n \tint (*reset_tid_config)(struct ieee80211_hw *hw,\n \t\t\t\tstruct ieee80211_vif *vif,\n \t\t\t\tstruct ieee80211_sta *sta, u8 tids);\n+\tvoid (*update_vif_offload)(struct ieee80211_hw *hw,\n+\t\t\t\t   struct ieee80211_vif *vif);\n\n\nbackport version:\n@@ -3777,6 +3802,8 @@ enum ieee80211_reconfig_type {\n  * @abort_pmsr: abort peer measurement (this call can sleep)\n  *\n  * @set_sar_specs: Update the SAR (TX power) settings.\n+ * @update_vif_config: Update virtual interface offload flags\n+ *     This callback may sleep.\n  */\n struct ieee80211_ops {\n        void (*tx)(struct ieee80211_hw *hw,\n@@ -4083,6 +4110,8 @@ struct ieee80211_ops {\n                           struct cfg80211_pmsr_request *request);\n        int (*set_sar_specs)(struct ieee80211_hw *hw,\n                             const struct cfg80211_sar_specs *sar);\n+       void (*update_vif_offload)(struct ieee80211_hw *hw,\n+                                  struct ieee80211_vif *vif);\n };",
+      "parentUuid": "e7422396_3c8eaa19",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "6595b3f5cfc63b62a0e0d1cd1d7660d2a58b9954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fda9eee8_c9a0ef15",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

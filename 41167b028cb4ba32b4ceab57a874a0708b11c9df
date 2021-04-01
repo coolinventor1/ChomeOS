@@ -68,6 +68,23 @@
       "parentUuid": "95dd23f9_7bb23e14",
       "revId": "41167b028cb4ba32b4ceab57a874a0708b11c9df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc32749_69259acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-01T19:21:59Z",
+      "side": 1,
+      "message": "Alright, I managed to untangle what happened. I was trying to backport\n\n```\n29545e5cd27d7 (\"drm/i915/gt: Remove defunct intel_virtual_engine_get_sibling()\")\n```\n\nWhich removes a function in intel_lrc.c. However the patch mentioned above moved the get_sibling() function to intel_lrc.c and this patch re-introduces that file. So when backporting any patch which targets the old intel_lrc.c, git will throw conflicts since the code they are supposed to target is in intel_execlists_submissions.c.\n\nHopefully there aren\u0027t many of these patches, I\u0027ll see if I can backport them on top of this set.\n\nIn future please be very careful when files are renamed since it causes headaches.",
+      "revId": "41167b028cb4ba32b4ceab57a874a0708b11c9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce313eae_223c6841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 352
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-01T05:23:17Z",
+      "side": 1,
+      "message": "Patchset 352:\nDrop:\n  CL:2796739",
+      "revId": "b61dff610666b72f070639e6d87fe7e3f245e5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

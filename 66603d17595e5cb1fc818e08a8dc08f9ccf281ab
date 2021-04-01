@@ -50,6 +50,24 @@
       "message": "I wonder if upstream would want to restart the inquiry (cancel and start again) rather than letting the last inquiry run, because inquiry has a timeout. But I am okay with this approach for simplicity sake.",
       "revId": "66603d17595e5cb1fc818e08a8dc08f9ccf281ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb0aafb_4c841e7c",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-04-01T01:18:25Z",
+      "side": 1,
+      "message": "Let\u0027s find out by sending this CL! :P",
+      "parentUuid": "07015cc9_bc0d194b",
+      "revId": "66603d17595e5cb1fc818e08a8dc08f9ccf281ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

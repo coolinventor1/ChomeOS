@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb176f67_eb072b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-01T16:35:05Z",
+      "side": 1,
+      "message": "Can you re-upload this as upstream? I believe it\u0027s reached stable, so we can pull it as that.",
+      "revId": "8c8a6b77fad33cf48b8da2afc676237b8fb16a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

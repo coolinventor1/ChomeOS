@@ -6388,6 +6388,8 @@ static int __ufshcd_issue_tm_cmd(struct ufs_hba *hba,
 	ufshcd_hold(hba, false);
 
 	spin_lock_irqsave(host->host_lock, flags);
+	task_tag = hba->nutrs + free_slot;
+	blk_mq_start_request(req);
 
 	task_tag = req->tag;
 	hba->tmf_rqs[req->tag] = req;

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "101141e3_07e9c484",
+        "filename": "drivers/gpu/drm/msm/msm_gem_shrinker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2021-04-02T20:21:18Z",
+      "side": 1,
+      "message": "hmm, yeah it looks like we we can get away with moving it to the temporary list first, since we don\u0027t manipulate the temporary list without holding mm_lock (so wouldn\u0027t be racing w/ msm_gem_free_object() doing a list_del()..)",
+      "parentUuid": "13896bda_b4dd93a2",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "a295a53e67af36b960e3e2bbafcd2d5498997e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f841976_86116193",
         "filename": "drivers/gpu/drm/msm/msm_gem_shrinker.c",
         "patchSetId": 2

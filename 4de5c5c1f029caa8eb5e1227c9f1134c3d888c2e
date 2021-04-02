@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803daea0_e5aade82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-02T13:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f246ec6c_6d12188f",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "4de5c5c1f029caa8eb5e1227c9f1134c3d888c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1be2a5_2d679348",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-01T08:58:56Z",
       "side": 1,
       "message": "Please also describe a bit more about the conflicts here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "4de5c5c1f029caa8eb5e1227c9f1134c3d888c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b7ad84_78d2f933",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-02T13:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd1be2a5_2d679348",
       "range": {
         "startLine": 19,
         "startChar": 1,

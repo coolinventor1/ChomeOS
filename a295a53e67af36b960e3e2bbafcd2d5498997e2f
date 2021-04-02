@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85975360_fc4bc757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-02T20:11:47Z",
+      "side": 1,
+      "message": "Not so sure about this one...",
+      "revId": "a295a53e67af36b960e3e2bbafcd2d5498997e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13896bda_b4dd93a2",
+        "filename": "drivers/gpu/drm/msm/msm_gem_shrinker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-02T20:11:47Z",
+      "side": 1,
+      "message": "How is this not an infinite loop? We don\u0027t increment \u0027freed\u0027 so we don\u0027t make any progress toward the end of the loop but the next time through this will still be the \"first\" entry, won\u0027t it?\n\nMaybe this needs to be after the move to still_in_list?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "a295a53e67af36b960e3e2bbafcd2d5498997e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f841976_86116193",
+        "filename": "drivers/gpu/drm/msm/msm_gem_shrinker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-02T20:11:47Z",
+      "side": 1,
+      "message": "Probably the docs in \u0027struct msm_drm_private\u0027 should also be updated to say that we can not only be on one of the normal lists but be on a \u0027still_in_list\u0027 on some process\u0027s stack.",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "a295a53e67af36b960e3e2bbafcd2d5498997e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

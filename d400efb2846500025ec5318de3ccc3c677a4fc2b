@@ -16,6 +16,24 @@
       "message": "We\u0027ve been biasing a lot more strongly toward revert / repick recently, mostly because that helps the Linux Patches Robot find future Fixes. Would it be possible to re-do it that way?",
       "revId": "d400efb2846500025ec5318de3ccc3c677a4fc2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fd8f0e_8eeac4f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-04-02T16:08:46Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "d839d3cd_a9482bc3",
+      "revId": "d400efb2846500025ec5318de3ccc3c677a4fc2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

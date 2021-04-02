@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a01df1c_ee2c368d",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-04-02T00:52:58Z",
+      "side": 1,
+      "message": "Is it actually possible to get any other control here?",
+      "revId": "14047b0046ec97e478190d623175812da52cfd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53784e41_ecfff484",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-04-02T00:52:58Z",
+      "side": 1,
+      "message": "Not a valid kernel comment style. Yes, the comment above is wrong too, but let\u0027s not propagate mistakes. :)",
+      "revId": "14047b0046ec97e478190d623175812da52cfd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

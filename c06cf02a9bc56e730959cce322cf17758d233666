@@ -16,6 +16,23 @@
       "message": "LCFC also has been verified this patch with five kinds of cards, every card more than 10 times. The test results are pass.",
       "revId": "c06cf02a9bc56e730959cce322cf17758d233666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2b3568_997a8da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-04-05T23:27:46Z",
+      "side": 1,
+      "message": "Waiting for merge approve",
+      "revId": "c06cf02a9bc56e730959cce322cf17758d233666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

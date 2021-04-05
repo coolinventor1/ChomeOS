@@ -33,6 +33,24 @@
       "message": "This one looks like the correct thing to do, but it can also potentially change the behavior of the caller. Let me try it on a real board first (or maybe let\u0027s split as the rest of the CL has no side-effects).",
       "revId": "1e06803820f0c5c610e605143e5b46ce8b4e59c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc41310_292e961d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-05T23:34:14Z",
+      "side": 1,
+      "message": "Split into two patches as suggested.",
+      "parentUuid": "e3f536b7_06e743c3",
+      "revId": "1e06803820f0c5c610e605143e5b46ce8b4e59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

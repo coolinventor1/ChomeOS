@@ -152,8 +152,25 @@ bool kvm_check_and_clear_guest_paused(void)
 		return ret;
 
 	if ((src->pvti.flags & PVCLOCK_GUEST_STOPPED) != 0) {
+		pr_notice("hikalium: %s detected PVCLOCK_GUEST_STOPPED\n", __func__);
 		src->pvti.flags &= ~PVCLOCK_GUEST_STOPPED;
 		pvclock_touch_watchdogs();
+		ret = true;
+	}
+	return ret;
+}
+
+bool kvm_check_and_clear_suspendtime_injection_requested(void)
+{
+	struct pvclock_vsyscall_time_info *src = this_cpu_hvclock();
+	bool ret = false;
+
+	if (!src)
+		return ret;
+
+	if ((src->pvti.flags & PVCLOCK_INJECT_SUSPEND_TIME) != 0) {
+		pr_notice("hikalium: %s detected PVCLOCK_INJECT_SUSPEND_TIME\n", __func__);
+		src->pvti.flags &= ~PVCLOCK_INJECT_SUSPEND_TIME;
 		ret = true;
 	}
 	return ret;
@@ -360,10 +377,12 @@ void __init kvmclock_init(void)
 	 * can use TSC as clocksource.
 	 *
 	 */
+/*
 	if (boot_cpu_has(X86_FEATURE_CONSTANT_TSC) &&
 	    boot_cpu_has(X86_FEATURE_NONSTOP_TSC) &&
 	    !check_tsc_unstable())
 		kvm_clock.rating = 299;
+*/
 
 	clocksource_register_hz(&kvm_clock, NSEC_PER_SEC);
 	pv_info.name = "KVM";

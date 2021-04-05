@@ -657,9 +657,20 @@ static inline void tk_update_ktime_data(struct timekeeper *tk)
 	tk->tkr_raw.base = ns_to_ktime(tk->raw_sec * NSEC_PER_SEC);
 }
 
+bool kvm_check_and_clear_suspendtime_injection_requested(void);
+
 /* must hold timekeeper_lock */
 static void timekeeping_update(struct timekeeper *tk, unsigned int action)
 {
+	if(kvm_check_and_clear_suspendtime_injection_requested()) {
+		struct timespec64 delta;
+		pr_notice("hikalium: %s suspend time injection requested.\n", __func__);
+		delta.tv_sec = 3;
+		delta.tv_nsec = 0;
+		tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, delta));
+		tk_update_sleep_time(tk, timespec64_to_ktime(delta));
+	}
+
 	if (action & TK_CLEAR_NTP) {
 		tk->ntp_error = 0;
 		ntp_clear();
@@ -1592,6 +1603,7 @@ static void __timekeeping_inject_sleeptime(struct timekeeper *tk,
 				"sleep delta value!\n");
 		return;
 	}
+	pr_notice("hikalium: %s adj %ld.%ld\n", __func__, delta->tv_sec, delta->tv_nsec);
 	tk_xtime_add(tk, delta);
 	tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, *delta));
 	tk_update_sleep_time(tk, timespec64_to_ktime(*delta));
@@ -1633,6 +1645,7 @@ bool timekeeping_rtc_skipsuspend(void)
 {
 	return persistent_clock_exists;
 }
+#endif
 
 /**
  * timekeeping_inject_sleeptime64 - Adds suspend interval to timeekeeping values
@@ -1667,7 +1680,6 @@ void timekeeping_inject_sleeptime64(const struct timespec64 *delta)
 	/* signal hrtimers about time change */
 	clock_was_set();
 }
-#endif
 
 /**
  * timekeeping_resume - Resumes the generic timekeeping subsystem.

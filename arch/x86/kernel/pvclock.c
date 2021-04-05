@@ -78,6 +78,7 @@ u64 pvclock_clocksource_read(struct pvclock_vcpu_time_info *src)
 	} while (pvclock_read_retry(src, version));
 
 	if (unlikely((flags & PVCLOCK_GUEST_STOPPED) != 0)) {
+		pr_notice("hikalium: %s detected PVCLOCK_GUEST_STOPPED\n", __func__);
 		src->flags &= ~PVCLOCK_GUEST_STOPPED;
 		pvclock_touch_watchdogs();
 	}

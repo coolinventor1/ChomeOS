@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7f4fae_6efdd973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2021-04-05T02:09:32Z",
+      "side": 1,
+      "message": "Hi, I wonder if this build breakage is caused by this patch.\nhttps://ci.chromium.org/p/chromeos/builders/postsubmit/trogdor-debug-kernel-postsubmit/150",
+      "revId": "b64c14d30a12d85a668d4953459e366720092d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

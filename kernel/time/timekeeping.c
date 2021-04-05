@@ -1701,6 +1701,9 @@ static void hikalium_timekeeping_hack_resume(void) {
 	}
 }
 
+int kvm_arch_timekeeping_suspend(void);
+void kvm_arch_timekeeping_resume(void);
+
 /**
  * timekeeping_resume - Resumes the generic timekeeping subsystem.
  */
@@ -1712,6 +1715,7 @@ void timekeeping_resume(void)
 	struct timespec64 ts_new, ts_delta;
 	u64 cycle_now, nsec;
 	bool inject_sleeptime = false;
+	pr_notice("hikalium: %s\n", __func__);
 	
 	hikalium_timekeeping_hack_resume();
 
@@ -1749,6 +1753,7 @@ void timekeeping_resume(void)
 		suspend_timing_needed = false;
 		__timekeeping_inject_sleeptime(tk, &ts_delta);
 	}
+	kvm_arch_timekeeping_resume();
 
 	/* Re-base the last cycle value */
 	tk->tkr_mono.cycle_last = cycle_now;
@@ -1764,7 +1769,6 @@ void timekeeping_resume(void)
 
 	tick_resume();
 	hrtimers_resume();
-
 }
 
 int timekeeping_suspend(void)
@@ -1775,6 +1779,8 @@ int timekeeping_suspend(void)
 	static struct timespec64	old_delta;
 	struct clocksource *curr_clock;
 	u64 cycle_now;
+	pr_notice("hikalium: %s\n", __func__);
+	kvm_arch_timekeeping_suspend();
 
 	read_persistent_clock64(&timekeeping_suspend_time);
 

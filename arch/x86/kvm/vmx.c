@@ -3433,6 +3433,7 @@ static u64 vmx_write_l1_tsc_offset(struct kvm_vcpu *vcpu, u64 offset)
 	}
 
 	vmcs_write64(TSC_OFFSET, active_offset);
+	pr_notice("hikalium: %s TSC_OFFSET written. active_offset = 0x%lx \n", __func__, active_offset);
 	return active_offset;
 }
 

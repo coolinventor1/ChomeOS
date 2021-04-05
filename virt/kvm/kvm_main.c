@@ -4220,6 +4220,7 @@ static void kvm_init_debug(void)
 
 static int kvm_suspend(void)
 {
+	pr_notice("hikalium: %s\n", __func__);
 	if (kvm_usage_count)
 		hardware_disable_nolock(NULL);
 	return 0;
@@ -4227,6 +4228,7 @@ static int kvm_suspend(void)
 
 static void kvm_resume(void)
 {
+	pr_notice("hikalium: %s\n", __func__);
 	if (kvm_usage_count) {
 		WARN_ON(raw_spin_is_locked(&kvm_count_lock));
 		hardware_enable_nolock(NULL);

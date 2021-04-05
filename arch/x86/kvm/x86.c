@@ -1530,6 +1530,7 @@ static u32 adjust_tsc_khz(u32 khz, s32 ppm)
 static int set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz, bool scale)
 {
 	u64 ratio;
+	pr_notice("hikalium: %s\n", __func__);
 
 	/* Guest TSC same frequency as host TSC? */
 	if (!scale) {
@@ -1567,6 +1568,7 @@ static int kvm_set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz)
 {
 	u32 thresh_lo, thresh_hi;
 	int use_scaling = 0;
+	pr_notice("hikalium: %s\n", __func__);
 
 	/* tsc_khz can be zero if TSC calibration fails */
 	if (user_tsc_khz == 0) {
@@ -1690,6 +1692,9 @@ EXPORT_SYMBOL_GPL(kvm_read_l1_tsc);
 
 static void kvm_vcpu_write_tsc_offset(struct kvm_vcpu *vcpu, u64 offset)
 {
+	//pr_notice("hikalium: %s\n", __func__);
+	//pr_notice("hikalium: %p kvm_x86_ops->write_l1_tsc_offset\n", __func__,
+	//kvm_x86_ops->write_l1_tsc_offset);
 	vcpu->arch.tsc_offset = kvm_x86_ops->write_l1_tsc_offset(vcpu, offset);
 }
 
@@ -1715,6 +1720,7 @@ void kvm_write_tsc(struct kvm_vcpu *vcpu, struct msr_data *msr)
 	bool already_matched;
 	u64 data = msr->data;
 	bool synchronizing = false;
+	pr_notice("hikalium: %s\n", __func__);
 
 	raw_spin_lock_irqsave(&kvm->arch.tsc_write_lock, flags);
 	offset = kvm_compute_tsc_offset(vcpu, data);
@@ -1820,10 +1826,13 @@ static inline void adjust_tsc_offset_guest(struct kvm_vcpu *vcpu,
 {
 	u64 tsc_offset = kvm_x86_ops->read_l1_tsc_offset(vcpu);
 	kvm_vcpu_write_tsc_offset(vcpu, tsc_offset + adjustment);
+	// pr_notice("hikalium: %s tsc_offset changed: %llu -> %llu\n", __func__,
+	// tsc_offset, tsc_offset + adjustment);
 }
 
 static inline void adjust_tsc_offset_host(struct kvm_vcpu *vcpu, s64 adjustment)
 {
+	// pr_notice("hikalium: %s %lld\n", __func__, adjustment);
 	if (vcpu->arch.tsc_scaling_ratio != kvm_default_tsc_scaling_ratio)
 		WARN_ON(adjustment < 0);
 	adjustment = kvm_scale_tsc(vcpu, (u64) adjustment);
@@ -1836,6 +1845,7 @@ static u64 read_tsc(void)
 {
 	u64 ret = (u64)rdtsc_ordered();
 	u64 last = pvclock_gtod_data.clock.cycle_last;
+	// pr_notice("hikalium: %s\n", __func__);
 
 	if (likely(ret >= last))
 		return ret;
@@ -1857,6 +1867,7 @@ static inline u64 vgettsc(u64 *tsc_timestamp, int *mode)
 	long v;
 	struct pvclock_gtod_data *gtod = &pvclock_gtod_data;
 	u64 tsc_pg_val;
+	// pr_notice("hikalium: %s\n", __func__);
 
 	switch (gtod->clock.vclock_mode) {
 	case VCLOCK_HVCLOCK:
@@ -2200,7 +2211,13 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 	 */
 	if (vcpu->tsc_catchup) {
 		u64 tsc = compute_guest_tsc(v, kernel_ns);
-		if (tsc > tsc_timestamp) {
+		s64 delta = tsc - tsc_timestamp;
+		/*
+		 * Catch up the TSC only if it is delayed
+		 * because TSC is expected to be increasing monotonically.
+		 */
+		if (delta > 0) {
+			pr_notice("hikalium: %s TSC catchup\n", __func__);
 			adjust_tsc_offset_guest(v, tsc - tsc_timestamp);
 			tsc_timestamp = tsc;
 		}
@@ -2521,6 +2538,7 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 		if (guest_cpuid_has(vcpu, X86_FEATURE_TSC_ADJUST)) {
 			if (!msr_info->host_initiated) {
 				s64 adj = data - vcpu->arch.ia32_tsc_adjust_msr;
+				pr_notice("hikalium: %s MSR write\n", __func__);
 				adjust_tsc_offset_guest(vcpu, adj);
 			}
 			vcpu->arch.ia32_tsc_adjust_msr = data;
@@ -3246,6 +3264,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
 
 	/* Apply any externally detected TSC adjustments (due to suspend) */
 	if (unlikely(vcpu->arch.tsc_offset_adjustment)) {
+		pr_notice("hikalium: %s handling tsc_offset_adjustment %ld\n",
+		__func__, vcpu->arch.tsc_offset_adjustment);
 		adjust_tsc_offset_host(vcpu, vcpu->arch.tsc_offset_adjustment);
 		vcpu->arch.tsc_offset_adjustment = 0;
 		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
@@ -6879,6 +6899,7 @@ int kvm_arch_init(void *opaque)
 {
 	int r;
 	struct kvm_x86_ops *ops = opaque;
+	pr_notice("hikalium: %s\n", __func__);
 
 	if (kvm_x86_ops) {
 		printk(KERN_ERR "kvm: already loaded the other module\n");
@@ -6938,6 +6959,7 @@ out:
 
 void kvm_arch_exit(void)
 {
+	pr_notice("hikalium: %s\n", __func__);
 #ifdef CONFIG_X86_64
 	if (hypervisor_is_type(X86_HYPER_MS_HYPERV))
 		clear_hv_tscchange_cb();
@@ -8819,6 +8841,7 @@ int kvm_arch_hardware_enable(void)
 	u64 local_tsc;
 	u64 max_tsc = 0;
 	bool stable, backwards_tsc = false;
+	pr_notice("hikalium: %s\n", __func__);
 
 	kvm_shared_msr_cpu_online();
 	ret = kvm_x86_ops->hardware_enable();
@@ -8903,6 +8926,7 @@ int kvm_arch_hardware_enable(void)
 
 void kvm_arch_hardware_disable(void)
 {
+	pr_notice("hikalium: %s\n", __func__);
 	kvm_x86_ops->hardware_disable();
 	drop_user_return_notifiers();
 }
@@ -8910,6 +8934,7 @@ void kvm_arch_hardware_disable(void)
 int kvm_arch_hardware_setup(void)
 {
 	int r;
+	pr_notice("hikalium: %s\n", __func__);
 
 	r = kvm_x86_ops->hardware_setup();
 	if (r != 0)
@@ -8963,6 +8988,7 @@ int kvm_arch_vcpu_init(struct kvm_vcpu *vcpu)
 {
 	struct page *page;
 	int r;
+	pr_notice("hikalium: %s\n", __func__);
 
 	vcpu->arch.apicv_active = kvm_x86_ops->get_enable_apicv(vcpu);
 	vcpu->arch.emulate_ctxt.ops = &emulate_ops;
@@ -9038,6 +9064,7 @@ void kvm_arch_vcpu_uninit(struct kvm_vcpu *vcpu)
 {
 	int idx;
 
+	pr_notice("hikalium: %s\n", __func__);
 	kvm_hv_vcpu_uninit(vcpu);
 	kvm_pmu_destroy(vcpu);
 	kfree(vcpu->arch.mce_banks);
@@ -9061,6 +9088,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
 	if (type)
 		return -EINVAL;
 
+	pr_notice("hikalium: %s\n", __func__);
 	INIT_HLIST_HEAD(&kvm->arch.mask_notifier_list);
 	INIT_LIST_HEAD(&kvm->arch.active_mmu_pages);
 	INIT_LIST_HEAD(&kvm->arch.zapped_obsolete_pages);
@@ -9828,6 +9856,57 @@ bool kvm_vector_hashing_enabled(void)
 	return vector_hashing;
 }
 EXPORT_SYMBOL_GPL(kvm_vector_hashing_enabled);
+
+static u64 bootime_ns_on_suspend;
+
+void kvm_arch_timekeeping_suspend(void)
+{
+	pr_notice("hikalium: %s\n", __func__);
+	bootime_ns_on_suspend = ktime_get_boot_fast_ns();
+}
+
+void kvm_arch_timekeeping_resume(void)
+{
+	struct kvm *kvm;
+	struct kvm_vcpu *vcpu;
+	int i;
+	u64 suspend_time_ns;
+	s64 adj;
+
+	pr_notice("hikalium: %s\n", __func__);
+	suspend_time_ns = ktime_get_boot_fast_ns() - bootime_ns_on_suspend;
+	pr_notice("hikalium: %s suspended %lld ns\n", __func__,
+	suspend_time_ns);
+	pr_notice("hikalium: %s tsc_khz %ld /us\n", __func__,
+	tsc_khz);
+	pr_notice("hikalium: %s cpu_khz %ld /us\n", __func__,
+	cpu_khz);
+	adj = tsc_khz * (suspend_time_ns / 1000000);
+	pr_notice("hikalium: %s adj %lld \n", __func__,
+	adj);
+
+	/*
+	 * Adjust TSCs on all vcpus as if they are stopped during a suspend.
+	 * doing a similar thing in kvm_arch_hardware_enable().
+ 	 */
+	mutex_lock(&kvm_lock);
+	list_for_each_entry(kvm, &vm_list, vm_list) {
+		kvm_for_each_vcpu(i, vcpu, kvm) {
+			pr_notice("hikalium: %s vcpu[%d]: %p\n", __func__, i,
+			vcpu);
+			/*
+			 * Adjustment here is always smaller than the gap
+			 * observed by the guest, so subtracting the value
+			 * here never rewinds the observed TSC in guests.
+			 */
+			vcpu->arch.tsc_offset_adjustment -= adj;
+			vcpu->arch.this_tsc_write -= adj;
+			vcpu->arch.last_host_tsc = rdtsc();
+			kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+		}
+	}
+	mutex_unlock(&kvm_lock);
+}
 
 EXPORT_TRACEPOINT_SYMBOL_GPL(kvm_exit);
 EXPORT_TRACEPOINT_SYMBOL_GPL(kvm_fast_mmio);

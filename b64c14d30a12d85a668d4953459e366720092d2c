@@ -52,6 +52,24 @@
       "parentUuid": "166f5473_6019b5c6",
       "revId": "b64c14d30a12d85a668d4953459e366720092d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c9582f_a842ddac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-04-05T02:22:58Z",
+      "side": 1,
+      "message": "No problem. Actually this is interesting, because CQ built failed with this. There is probably some difference when the \"debug\" and/or \"kcov\" USE flags are given in the debug build.",
+      "parentUuid": "a07a0faa_c321b56f",
+      "revId": "b64c14d30a12d85a668d4953459e366720092d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

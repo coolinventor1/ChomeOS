@@ -124,6 +124,25 @@ static const struct of_device_id dp_dt_match[] = {
 	{}
 };
 
+int dp_ctrl_link_status(struct dp_ctrl *dp_ctrl);
+static struct dp_display_private *dp_private;   /* kuogee */
+
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
+void dp_debug_link_off(void)
+{
+	void dp_catalog_ctrl_state_ctrl(struct dp_catalog *dp_catalog, u32 state);
+
+	dp_catalog_ctrl_state_ctrl(dp_private->catalog,  0);
+
+	dp_catalog_ctrl_mainlink_ctrl(dp_private->catalog,  0);
+}
+
+void dp_debug_link_status(void)
+{
+	dp_ctrl_link_status(dp_private->ctrl);
+}
+
 static int dp_add_event(struct dp_display_private *dp_priv, u32 event,
 						u32 data, u32 delay)
 {
@@ -184,6 +203,7 @@ void dp_display_signal_audio_complete(struct msm_dp *dp_display)
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
+xlog(__func__, 1, 0, 0, 0, 0);
 	complete_all(&dp->audio_comp);
 }
 
@@ -266,6 +286,8 @@ static bool dp_display_is_ds_bridge(struct dp_panel *panel)
 
 static bool dp_display_is_sink_count_zero(struct dp_display_private *dp)
 {
+xlog(__func__, 1, 0, 0, dp->panel->dpcd[DP_DOWNSTREAMPORT_PRESENT], dp->link->sink_count);
+
 	return dp_display_is_ds_bridge(dp->panel) &&
 		(dp->link->sink_count == 0);
 }
@@ -311,6 +333,8 @@ static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 
 	dp->dp_display.is_connected = hpd;
 
+	xlog(__func__, 1, 0, 0, 0, hpd);
+
 	dp_display_send_hpd_event(&dp->dp_display);
 
 	return 0;
@@ -320,6 +344,8 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 {
 	int rc = 0;
 	struct edid *edid;
+
+xlog(__func__, 1, 0, 0, 0, 0);
 
 	dp->panel->max_dp_lanes = dp->parser->max_dp_lanes;
 
@@ -347,12 +373,15 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	dp_add_event(dp, EV_USER_NOTIFICATION, true, 0);
 
 end:
+xlog(__func__, 2, 0, 0, 0, rc);
 	return rc;
 }
 
 static void dp_display_host_init(struct dp_display_private *dp, int reset)
 {
 	bool flip = false;
+
+xlog(__func__, 0, 0, 0, 0, dp->core_initialized);
 
 	if (dp->core_initialized) {
 		DRM_DEBUG_DP("DP core already initialized\n");
@@ -368,6 +397,7 @@ static void dp_display_host_init(struct dp_display_private *dp, int reset)
 	dp_ctrl_host_init(dp->ctrl, flip, reset);
 	dp_aux_init(dp->aux);
 	dp->core_initialized = true;
+xlog(__func__, 2, 0, 0, 0, dp->core_initialized);
 }
 
 static void dp_display_host_deinit(struct dp_display_private *dp)
@@ -376,12 +406,14 @@ static void dp_display_host_deinit(struct dp_display_private *dp)
 		DRM_DEBUG_DP("DP core not initialized\n");
 		return;
 	}
+xlog(__func__, 1, 0, 0, 0, 0);
 
 	dp_ctrl_host_deinit(dp->ctrl);
 	dp_aux_deinit(dp->aux);
 	dp_power_deinit(dp->power);
 
 	dp->core_initialized = false;
+xlog(__func__, 2, 0, 0, 0, 0);
 }
 
 static int dp_display_usbpd_configure_cb(struct device *dev)
@@ -451,20 +483,24 @@ static int dp_display_handle_port_ststus_changed(struct dp_display_private *dp)
 {
 	int rc = 0;
 
+xlog(__func__, 1, 0, 0, 0, dp->hpd_state);
 	if (dp_display_is_sink_count_zero(dp)) {
 		DRM_DEBUG_DP("sink count is zero, nothing to do\n");
+xlog(__func__, 5, 0, 0, 0, 0xffffaaaa);
 		if (dp->hpd_state != ST_DISCONNECTED) {
 			dp->hpd_state = ST_DISCONNECT_PENDING;
 			dp_add_event(dp, EV_USER_NOTIFICATION, false, 0);
 		}
 	} else {
 		if (dp->hpd_state == ST_DISCONNECTED) {
+xlog(__func__, 5, 0, 0, 0, 0xffffbbbb);
 			dp->hpd_state = ST_CONNECT_PENDING;
 			rc = dp_display_process_hpd_high(dp);
 			if (rc)
 				dp->hpd_state = ST_DISCONNECTED;
 		}
 	}
+xlog(__func__, 2, 0, 0, 0, rc);
 
 	return rc;
 }
@@ -473,8 +509,10 @@ static int dp_display_handle_irq_hpd(struct dp_display_private *dp)
 {
 	u32 sink_request = dp->link->sink_request;
 
+xlog(__func__, 1, 0, 0, 0, 0);
 	if (dp->hpd_state == ST_DISCONNECTED) {
 		if (sink_request & DP_LINK_STATUS_UPDATED) {
+xlog(__func__, 5, 0, 0, 0, 0xffffcccc);
 			DRM_ERROR("Disconnected, no DP_LINK_STATUS_UPDATED\n");
 			return -EINVAL;
 		}
@@ -484,6 +522,7 @@ static int dp_display_handle_irq_hpd(struct dp_display_private *dp)
 
 	if (sink_request & DP_TEST_LINK_VIDEO_PATTERN)
 		dp_display_handle_video_request(dp);
+xlog(__func__, 2, 0, 0, 0, 0);
 
 	return 0;
 }
@@ -499,6 +538,7 @@ static int dp_display_usbpd_attention_cb(struct device *dev)
 		DRM_ERROR("invalid dev\n");
 		return -EINVAL;
 	}
+xlog(__func__, 1, 0, 0, 0, 0);
 
 	dp = container_of(g_dp_display,
 			struct dp_display_private, dp_display);
@@ -513,12 +553,14 @@ static int dp_display_usbpd_attention_cb(struct device *dev)
 	rc = dp_link_process_request(dp->link);
 	if (!rc) {
 		sink_request = dp->link->sink_request;
+xlog(__func__, 5, 0, 0, dp->hpd_state, sink_request);
 		if (sink_request & DS_PORT_STATUS_CHANGED)
 			rc = dp_display_handle_port_ststus_changed(dp);
 		else
 			rc = dp_display_handle_irq_hpd(dp);
 	}
 
+xlog(__func__, 2, 0, 0, 0, rc);
 	return rc;
 }
 
@@ -535,19 +577,23 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	mutex_lock(&dp->event_mutex);
 
 	state =  dp->hpd_state;
+xlog(__func__, 1, 0, 0, 0, state);
 	if (state == ST_DISPLAY_OFF || state == ST_SUSPENDED) {
+xlog(__func__, 0, 0, 0, 0, state);
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
 
 	if (state == ST_CONNECT_PENDING || state == ST_CONNECTED) {
 		mutex_unlock(&dp->event_mutex);
+xlog(__func__, 0, 0, 0, 0, state);
 		return 0;
 	}
 
 	if (state == ST_DISCONNECT_PENDING) {
 		/* wait until ST_DISCONNECTED */
 		dp_add_event(dp, EV_HPD_PLUG_INT, 0, 1); /* delay = 1 */
+xlog(__func__, 0, 0, 0, 0, state);
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
@@ -571,6 +617,12 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	}
 
 	mutex_unlock(&dp->event_mutex);
+xlog(__func__, 2, 0, 0, 0, 0);
+{
+void xlog_dump(void);
+
+xlog_dump();
+}
 
 	/* uevent will complete connection part */
 	return 0;
@@ -621,14 +673,18 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	mutex_lock(&dp->event_mutex);
 
 	state = dp->hpd_state;
+xlog(__func__, 1, 0, 0, 0, state);
+
 	if (state == ST_DISCONNECT_PENDING || state == ST_DISCONNECTED) {
 		mutex_unlock(&dp->event_mutex);
+xlog(__func__, 0, 0, 0, 0, state);
 		return 0;
 	}
 
 	if (state == ST_CONNECT_PENDING) {
-		/* wait until CONNECTED */
+		/* wait until ST_CONNECTED */
 		dp_add_event(dp, EV_HPD_UNPLUG_INT, 0, 1); /* delay = 1 */
+xlog(__func__, 0, 0, 0, 0, state);
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
@@ -657,8 +713,16 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 	dp_catalog_hpd_config_intr(dp->catalog, DP_DP_HPD_PLUG_INT_MASK |
 					DP_DP_IRQ_HPD_INT_MASK, true);
 
+xlog(__func__, 2, 0, 0, 0, 0);
 	/* uevent will complete disconnection part */
 	mutex_unlock(&dp->event_mutex);
+
+{
+void xlog_dump(void);
+
+xlog_dump();
+}
+
 	return 0;
 }
 
@@ -688,7 +752,9 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 
 	/* irq_hpd can happen at either connected or disconnected state */
 	state =  dp->hpd_state;
+xlog(__func__, 0, 0, 0, 0, state);
 	if (state == ST_DISPLAY_OFF) {
+xlog(__func__, 1, 0, 0, 0, state);
 		mutex_unlock(&dp->event_mutex);
 		return 0;
 	}
@@ -715,7 +781,16 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 		dp->core_initialized = false;
 	}
 
+	dp_catalog_link_is_connected(dp->catalog);
+
+xlog(__func__, 2, 0, 0, 0, 0);
+
 	mutex_unlock(&dp->event_mutex);
+{
+void xlog_dump(void);
+
+xlog_dump();
+}
 
 	return 0;
 }
@@ -737,6 +812,8 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	struct dp_panel_in panel_in = {
 		.dev = dev,
 	};
+
+   dp_private = dp;  /* debug purpose -- kuogee */
 
 	/* Callback APIs used for cable status change event */
 	cb->configure  = dp_display_usbpd_configure_cb;
@@ -857,6 +934,7 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 	struct msm_dp *dp_display;
 
 	dp_display = g_dp_display;
+xlog(__func__, 1, 0, 0, 0, 0);
 
 	if (dp_display->power_on) {
 		DRM_DEBUG_DP("Link already setup, return\n");
@@ -867,6 +945,7 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 	if (!rc)
 		dp_display->power_on = true;
 
+xlog(__func__, 2, 0, 0, 0, 0);
 	return rc;
 }
 
@@ -898,14 +977,17 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 	if (!dp_display->power_on)
 		return 0;
 
+xlog(__func__, 1, 0, 0, 0, 0);
+
 	/* wait only if audio was enabled */
 	if (dp_display->audio_enabled) {
 		/* signal the disconnect event */
 		reinit_completion(&dp->audio_comp);
 		dp_display_handle_plugged_change(dp_display, false);
 		if (!wait_for_completion_timeout(&dp->audio_comp,
-				HZ * 5))
+				HZ * 5)) {
 			DRM_ERROR("audio comp timeout\n");
+		}
 	}
 
 	dp_display->audio_enabled = false;
@@ -916,6 +998,7 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 
 	dp_display->power_on = false;
 
+xlog(__func__, 2, 0, 0, 0, 0);
 	return 0;
 }
 
@@ -1137,23 +1220,30 @@ static irqreturn_t dp_display_irq_handler(int irq, void *dev_id)
 	hpd_isr_status = dp_catalog_hpd_get_intr_status(dp->catalog);
 
 	if (hpd_isr_status & 0x0F) {
+xlog(__func__, hpd_isr_status, 0, 0, 0, 0xffff);
 		/* hpd related interrupts */
 		if (hpd_isr_status & DP_DP_HPD_PLUG_INT_MASK ||
 			hpd_isr_status & DP_DP_HPD_REPLUG_INT_MASK) {
+xlog(__func__, 0, 0, 0, 0, 0x2222);
 			dp_add_event(dp, EV_HPD_PLUG_INT, 0, 0);
 		}
 
 		if (hpd_isr_status & DP_DP_IRQ_HPD_INT_MASK) {
 			/* stop sentinel connect pending checking */
 			dp_del_event(dp, EV_CONNECT_PENDING_TIMEOUT);
+xlog(__func__, 0, 0, 0, 0, 0x3333);
 			dp_add_event(dp, EV_IRQ_HPD_INT, 0, 0);
 		}
 
-		if (hpd_isr_status & DP_DP_HPD_REPLUG_INT_MASK)
+		if (hpd_isr_status & DP_DP_HPD_REPLUG_INT_MASK) {
+xlog(__func__, 0, 0, 0, 0, 0x4444);
 			dp_add_event(dp, EV_HPD_REPLUG_INT, 0, 0);
+		}
 
-		if (hpd_isr_status & DP_DP_HPD_UNPLUG_INT_MASK)
+		if (hpd_isr_status & DP_DP_HPD_UNPLUG_INT_MASK) {
+xlog(__func__, 0, 0, 0, 0, 0x5555);
 			dp_add_event(dp, EV_HPD_UNPLUG_INT, 0, 0);
+		}
 	}
 
 	/* DP controller isr */
@@ -1262,6 +1352,7 @@ static int dp_pm_resume(struct device *dev)
 	u32 status;
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
+xlog(__func__, 1, 0, 0, dp->core_initialized, dp_display->power_on);
 
 	mutex_lock(&dp->event_mutex);
 
@@ -1297,6 +1388,7 @@ static int dp_pm_suspend(struct device *dev)
 
 	if (dp->core_initialized == true)
 		dp_display_host_deinit(dp);
+xlog(__func__, 1, 0, 0, dp->core_initialized, dp_display->power_on);
 
 	dp->hpd_state = ST_SUSPENDED;
 
@@ -1308,17 +1400,20 @@ static int dp_pm_suspend(struct device *dev)
 
 	mutex_unlock(&dp->event_mutex);
 
+xlog(__func__, 2, 0, 0, dp->core_initialized, dp_display->power_on);
 	return 0;
 }
 
 static int dp_pm_prepare(struct device *dev)
 {
+xlog(__func__, 1, 0, 0, 0, 0);
 	return 0;
 }
 
 static void dp_pm_complete(struct device *dev)
 {
 
+xlog(__func__, 1, 0, 0, 0, 0);
 }
 
 static const struct dev_pm_ops dp_pm_ops = {
@@ -1427,6 +1522,9 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 	struct dp_display_private *dp_display;
 	u32 state;
 
+	/* executed by uevent */
+xlog(__func__, 1, 0, 0, 0, 0);
+
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 	if (!dp_display->dp_mode.drm_mode.clock) {
 		DRM_ERROR("invalid params\n");
@@ -1472,8 +1570,14 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 
 	/* completed connection */
 	dp_display->hpd_state = ST_CONNECTED;
+xlog(__func__, 2, 0, 0, 0, 0);
 
 	mutex_unlock(&dp_display->event_mutex);
+{
+void xlog_dump(void);
+
+xlog_dump();
+}
 
 	return rc;
 }
@@ -1494,6 +1598,9 @@ int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder)
 	int rc = 0;
 	u32 state;
 	struct dp_display_private *dp_display;
+
+	/* executed by u event */
+xlog(__func__, 1, 0, 0, 0, 0);
 
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 
@@ -1520,6 +1627,12 @@ int msm_dp_display_disable(struct msm_dp *dp, struct drm_encoder *encoder)
 	}
 
 	mutex_unlock(&dp_display->event_mutex);
+xlog(__func__, 2, 0, 0, 0, 0);
+{
+void xlog_dump(void);
+
+xlog_dump();
+}
 	return rc;
 }
 

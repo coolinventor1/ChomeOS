@@ -662,15 +662,6 @@ bool kvm_check_and_clear_suspendtime_injection_requested(void);
 /* must hold timekeeper_lock */
 static void timekeeping_update(struct timekeeper *tk, unsigned int action)
 {
-	if(kvm_check_and_clear_suspendtime_injection_requested()) {
-		struct timespec64 delta;
-		pr_notice("hikalium: %s suspend time injection requested.\n", __func__);
-		delta.tv_sec = 3;
-		delta.tv_nsec = 0;
-		tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, delta));
-		tk_update_sleep_time(tk, timespec64_to_ktime(delta));
-	}
-
 	if (action & TK_CLEAR_NTP) {
 		tk->ntp_error = 0;
 		ntp_clear();
@@ -2053,6 +2044,36 @@ static u64 logarithmic_accumulation(struct timekeeper *tk, u64 offset,
 }
 
 /*
+ * timekeeping_inject_suspend_time - Inject virtual suspend time
+ * if it is requested by kvm host.
+ * This function should be called under holding timekeeper_lock and
+ * only from timekeeping_advance().
+ */
+u64 kvm_get_suspend_time(void);
+static void timekeeping_inject_virtual_suspend_time(struct timekeeper *tk)
+{
+	struct timespec64 delta;
+	u64 suspend_time, delta_ns;
+
+	if(!kvm_check_and_clear_suspendtime_injection_requested())
+		return;
+	suspend_time = kvm_get_suspend_time();
+	if(suspend_time <= tk->suspend_time_injected) {
+		pr_notice("hikalium: %s sufficient suspend time is already injected. requested=%lu, current=%lu\n", __func__, suspend_time, tk->suspend_time_injected);
+		return;
+	}
+	delta_ns = suspend_time - tk->suspend_time_injected;
+	pr_notice("hikalium: %s delta=%lu\n", __func__, delta_ns);
+	delta = ns_to_timespec64(delta_ns);
+	// TODO: check if this addition keeps monotonicity of CLOCK_MONOTONIC
+	pr_notice("hikalium: %s tk_wall_to_mono prev=%ld\n", __func__, tk->wall_to_monotonic);
+	tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, delta));
+	pr_notice("hikalium: %s tk_wall_to_mono next=%ld\n", __func__, tk->wall_to_monotonic);
+	tk_update_sleep_time(tk, timespec64_to_ktime(delta));
+	tk->suspend_time_injected = suspend_time;
+}
+
+/*
  * timekeeping_advance - Updates the timekeeper to the current time and
  * current NTP tick length
  */
@@ -2087,6 +2108,8 @@ static void timekeeping_advance(enum timekeeping_adv_mode mode)
 
 	/* Do some additional sanity checking */
 	timekeeping_check_update(tk, offset);
+
+	timekeeping_inject_virtual_suspend_time(tk);
 
 	/*
 	 * With NO_HZ we may have to accumulate many cycle_intervals

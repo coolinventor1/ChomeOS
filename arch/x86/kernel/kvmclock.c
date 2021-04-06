@@ -160,6 +160,12 @@ bool kvm_check_and_clear_guest_paused(void)
 	return ret;
 }
 
+u64 kvm_get_suspend_time(void)
+{
+	struct pvclock_vsyscall_time_info *src = this_cpu_hvclock();
+	return src ? src->pvti.suspend_time : 0;
+}
+
 bool kvm_check_and_clear_suspendtime_injection_requested(void)
 {
 	struct pvclock_vsyscall_time_info *src = this_cpu_hvclock();

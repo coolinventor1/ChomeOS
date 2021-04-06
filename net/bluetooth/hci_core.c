@@ -44,6 +44,7 @@
 #include "smp.h"
 #include "leds.h"
 #include "msft.h"
+#include "aosp.h"
 
 static void hci_rx_work(struct work_struct *work);
 static void hci_cmd_work(struct work_struct *work);
@@ -1600,6 +1601,8 @@ setup_failed:
 	if (!hci_dev_test_flag(hdev, HCI_USER_CHANNEL))
 		msft_do_open(hdev);
 
+	aosp_do_open(hdev);
+
 	clear_bit(HCI_INIT, &hdev->flags);
 
 	if (!ret) {
@@ -1802,6 +1805,8 @@ int hci_dev_do_close(struct hci_dev *hdev)
 
 	if (!hci_dev_test_flag(hdev, HCI_USER_CHANNEL))
 		msft_do_close(hdev);
+
+	aosp_do_close(hdev);
 
 	if (hdev->flush)
 		hdev->flush(hdev);

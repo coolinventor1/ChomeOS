@@ -92,6 +92,8 @@ struct dp_cr_status {
 
 #define DP_LANE0_1_CR_DONE	0x11
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static int dp_aux_link_configure(struct drm_dp_aux *aux,
 					struct dp_link_info *link)
 {
@@ -103,6 +105,8 @@ static int dp_aux_link_configure(struct drm_dp_aux *aux,
 
 	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
 		values[1] |= DP_LANE_COUNT_ENHANCED_FRAME_EN;
+
+xlog(__func__, 0,0,0,values[0], values[1]);
 
 	err = drm_dp_dpcd_write(aux, DP_LINK_BW_SET, values, sizeof(values));
 	if (err < 0)
@@ -121,8 +125,10 @@ void dp_ctrl_push_idle(struct dp_ctrl *dp_ctrl)
 	dp_catalog_ctrl_state_ctrl(ctrl->catalog, DP_STATE_CTRL_PUSH_IDLE);
 
 	if (!wait_for_completion_timeout(&ctrl->idle_comp,
-			IDLE_PATTERN_COMPLETION_TIMEOUT_JIFFIES))
+			IDLE_PATTERN_COMPLETION_TIMEOUT_JIFFIES)) {
 		pr_warn("PUSH_IDLE pattern timedout\n");
+xlog("PUSH_IDLE", 0,0,0, 0,0xffffffff );
+	}
 
 	pr_debug("mainlink off done\n");
 }
@@ -1015,6 +1021,8 @@ static int dp_ctrl_update_vx_px(struct dp_ctrl_private *ctrl)
 	u32 voltage_swing_level = link->phy_params.v_level;
 	u32 pre_emphasis_level = link->phy_params.p_level;
 
+xlog(__func__, 0,0,0, voltage_swing_level, pre_emphasis_level);
+
 	ret = dp_catalog_ctrl_update_vx_px(ctrl->catalog,
 		voltage_swing_level, pre_emphasis_level);
 
@@ -1025,12 +1033,15 @@ static int dp_ctrl_update_vx_px(struct dp_ctrl_private *ctrl)
 		DRM_DEBUG_DP("max. voltage swing level reached %d\n",
 				voltage_swing_level);
 		max_level_reached |= DP_TRAIN_MAX_SWING_REACHED;
+xlog("voltage_swing_max_level_reach", 0,0,0, 0, voltage_swing_level);
 	}
 
 	if (pre_emphasis_level >= DP_TRAIN_PRE_EMPHASIS_MAX) {
 		DRM_DEBUG_DP("max. pre-emphasis level reached %d\n",
 				pre_emphasis_level);
 		max_level_reached  |= DP_TRAIN_MAX_PRE_EMPHASIS_REACHED;
+xlog("pre_emph_max_level_reach", 0,0,0, 0, pre_emphasis_level);
+
 	}
 
 	pre_emphasis_level <<= DP_TRAIN_PRE_EMPHASIS_SHIFT;
@@ -1040,6 +1051,7 @@ static int dp_ctrl_update_vx_px(struct dp_ctrl_private *ctrl)
 		buf[lane] = voltage_swing_level | pre_emphasis_level
 				| max_level_reached;
 
+//xlog("dpcd_level_write", buf[0], buf[1],buf[2], buf[3], 0);
 	DRM_DEBUG_DP("sink: p|v=0x%x\n", voltage_swing_level
 					| pre_emphasis_level);
 	ret = drm_dp_dpcd_write(ctrl->aux, DP_TRAINING_LANE0_SET,
@@ -1047,6 +1059,7 @@ static int dp_ctrl_update_vx_px(struct dp_ctrl_private *ctrl)
 	if (ret == lane_cnt)
 		ret = 0;
 
+//xlog(__func__, 2,0,0, voltage_swing_level, pre_emphasis_level);
 	return ret;
 }
 
@@ -1064,6 +1077,7 @@ static bool dp_ctrl_train_pattern_set(struct dp_ctrl_private *ctrl,
 		buf |= DP_LINK_SCRAMBLING_DISABLE;
 
 	ret = drm_dp_dpcd_writeb(ctrl->aux, DP_TRAINING_PATTERN_SET, buf);
+xlog(__func__, 2,0,0, 0,buf );
 	return ret == 1;
 }
 
@@ -1081,12 +1095,39 @@ static int dp_ctrl_read_link_status(struct dp_ctrl_private *ctrl,
 	return ret;
 }
 
+int dp_ctrl_link_status(struct dp_ctrl *dp_ctrl)
+{
+        struct dp_ctrl_private *ctrl;
+        char buf[6];
+        int len;
+        int cnt;
+
+        ctrl = container_of(dp_ctrl, struct dp_ctrl_private, dp_ctrl);
+
+        cnt = 1;
+        while(cnt > 0) {
+                msleep(100);
+                len = drm_dp_dpcd_read_link_status(ctrl->aux, buf);
+
+xlog(__func__, len, buf[0], buf[1], buf[2], buf[3]);
+
+                if (buf[0] != 0x77)
+                        break;
+
+                cnt--;
+        }
+        return 0;
+
+}
+
+
 static int dp_ctrl_link_train_1(struct dp_ctrl_private *ctrl,
 		struct dp_cr_status *cr, int *training_step)
 {
 	int tries, old_v_level, ret = 0;
 	u8 link_status[DP_LINK_STATUS_SIZE];
 	int const maximum_retries = 4;
+//xlog(__func__, 1,0,0,0,0);
 
 	dp_catalog_ctrl_state_ctrl(ctrl->catalog, 0);
 
@@ -1113,9 +1154,12 @@ static int dp_ctrl_link_train_1(struct dp_ctrl_private *ctrl,
 
 		cr->lane_0_1 = link_status[0];
 		cr->lane_2_3 = link_status[1];
+//xlog("link status", link_status[0], link_status[1], link_status[2], link_status[3], link_status[4]);
+//xlog("swing level", 0,0,ctrl->link->phy_params.v_level, ctrl->link->phy_params.p_level, 0x1111);
 
 		if (drm_dp_clock_recovery_ok(link_status,
 			ctrl->link->link_params.num_lanes)) {
+xlog(__func__, 2,0,ctrl->link->phy_params.v_level, ctrl->link->phy_params.p_level, 0x1111);
 			return 0;
 		}
 
@@ -1138,7 +1182,8 @@ static int dp_ctrl_link_train_1(struct dp_ctrl_private *ctrl,
 			return ret;
 	}
 
-	DRM_ERROR("max tries reached\n");
+//xlog(__func__, 2,0,0,0,0xffff);
+//	DRM_ERROR("max tries reached\n");
 	return -ETIMEDOUT;
 }
 
@@ -1164,6 +1209,7 @@ static int dp_ctrl_link_rate_down_shift(struct dp_ctrl_private *ctrl)
 
 	if (!ret)
 		DRM_DEBUG_DP("new rate=0x%x\n", ctrl->link->link_params.rate);
+//xlog(__func__, 0,0,0, ctrl->link->link_params.num_lanes, ctrl->link->link_params.rate);
 
 	return ret;
 }
@@ -1179,12 +1225,14 @@ static int dp_ctrl_link_lane_down_shift(struct dp_ctrl_private *ctrl)
 
 	ctrl->link->phy_params.p_level = 0;
 	ctrl->link->phy_params.v_level = 0;
+//xlog(__func__, 0,0,0, ctrl->link->link_params.num_lanes, ctrl->link->link_params.rate);
 
 	return 0;
 }
 
 static void dp_ctrl_clear_training_pattern(struct dp_ctrl_private *ctrl)
 {
+xlog(__func__, 0,0,0, 0,0 );
 	dp_ctrl_train_pattern_set(ctrl, DP_TRAINING_PATTERN_DISABLE);
 	drm_dp_link_train_channel_eq_delay(ctrl->panel->dpcd);
 }
@@ -1197,6 +1245,7 @@ static int dp_ctrl_link_train_2(struct dp_ctrl_private *ctrl,
 	int const maximum_retries = 5;
 	u8 link_status[DP_LINK_STATUS_SIZE];
 
+//xlog(__func__, 1,0,0,0,0);
 	dp_catalog_ctrl_state_ctrl(ctrl->catalog, 0);
 
 	*training_step = DP_TRAINING_2;
@@ -1222,11 +1271,15 @@ static int dp_ctrl_link_train_2(struct dp_ctrl_private *ctrl,
 		ret = dp_ctrl_read_link_status(ctrl, link_status);
 		if (ret)
 			return ret;
+
+//xlog("link status", link_status[0], link_status[1], link_status[2], link_status[3], link_status[4]);
+//xlog("swing level", 0,0,ctrl->link->phy_params.v_level, ctrl->link->phy_params.p_level, 0x2222);
 		cr->lane_0_1 = link_status[0];
 		cr->lane_2_3 = link_status[1];
 
 		if (drm_dp_channel_eq_ok(link_status,
 			ctrl->link->link_params.num_lanes)) {
+xlog(__func__, 2,0,ctrl->link->phy_params.v_level, ctrl->link->phy_params.p_level, 0x2222);
 			return 0;
 		}
 
@@ -1237,6 +1290,7 @@ static int dp_ctrl_link_train_2(struct dp_ctrl_private *ctrl,
 
 	}
 
+//xlog(__func__, 2,0,0,0,0xffff);
 	return -ETIMEDOUT;
 }
 
@@ -1258,10 +1312,13 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl,
 	dp_aux_link_configure(ctrl->aux, &link_info);
 	drm_dp_dpcd_write(ctrl->aux, DP_MAIN_LINK_CHANNEL_CODING_SET,
 				&encoding, 1);
+xlog(__func__, 1,0,0, link_info.num_lanes, link_info.rate);
+
 
 	ret = dp_ctrl_link_train_1(ctrl, cr, training_step);
 	if (ret) {
 		DRM_ERROR("link training #1 failed. ret=%d\n", ret);
+xlog(__func__, 1,0,0,0x1111,0xffffffff);
 		goto end;
 	}
 
@@ -1271,6 +1328,7 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl,
 	ret = dp_ctrl_link_train_2(ctrl, cr, training_step);
 	if (ret) {
 		DRM_ERROR("link training #2 failed. ret=%d\n", ret);
+xlog(__func__, 2,0,0,0x1111,0xffffffff);
 		goto end;
 	}
 
@@ -1287,6 +1345,8 @@ static int dp_ctrl_setup_main_link(struct dp_ctrl_private *ctrl,
 		struct dp_cr_status *cr, int *training_step)
 {
 	int ret = 0;
+
+dp_power_clk_status(ctrl->power,  DP_CORE_PM);
 
 	dp_catalog_ctrl_mainlink_ctrl(ctrl->catalog, true);
 
@@ -1345,10 +1405,13 @@ static int dp_ctrl_enable_mainlink_clocks(struct dp_ctrl_private *ctrl)
 		phy_power_on(phy);
 		ctrl->phy_power_count++;
 	}
+xlog(__func__, 0x12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 	ret = dp_power_clk_enable(ctrl->power, DP_CTRL_PM, true);
 	if (ret)
 		DRM_ERROR("Unable to start link clocks. ret=%d\n", ret);
+
+dp_power_clk_status(ctrl->power, DP_CORE_PM);
 
 	DRM_DEBUG_DP("link rate=%d pixel_clk=%d\n",
 		ctrl->link->link_params.rate, ctrl->dp_ctrl.pixel_rate);
@@ -1393,9 +1456,11 @@ int dp_ctrl_host_init(struct dp_ctrl *dp_ctrl, bool flip, bool reset)
 	if (reset)
 		dp_catalog_ctrl_reset(ctrl->catalog);
 
+xlog(__func__, 0x12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	dp_catalog_ctrl_phy_reset(ctrl->catalog);
 	phy_init(phy);
 	dp_catalog_ctrl_enable_irq(ctrl->catalog, true);
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 	return 0;
 }
@@ -1417,6 +1482,7 @@ void dp_ctrl_host_deinit(struct dp_ctrl *dp_ctrl)
 		DRM_ERROR("Invalid input data\n");
 		return;
 	}
+xlog(__func__, 1,0,0,0,0);
 
 	ctrl = container_of(dp_ctrl, struct dp_ctrl_private, dp_ctrl);
 	dp_io = &ctrl->parser->io;
@@ -1424,12 +1490,14 @@ void dp_ctrl_host_deinit(struct dp_ctrl *dp_ctrl)
 
 	dp_catalog_ctrl_enable_irq(ctrl->catalog, false);
 
+xlog(__func__, 0x12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (ctrl->phy_power_count) {
 		phy_power_off(phy);
 		ctrl->phy_power_count--;
 	}
 
 	phy_exit(phy);
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 	DRM_DEBUG_DP("Host deinitialized successfully\n");
 }
@@ -1507,12 +1575,14 @@ static int dp_ctrl_deinitialize_mainlink(struct dp_ctrl_private *ctrl)
 		DRM_ERROR("Failed to disable link clocks. ret=%d\n", ret);
 	}
 
+xlog(__func__, 12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (ctrl->phy_power_count) {
 		phy_power_off(phy);
 		ctrl->phy_power_count--;
 	}
 
 	phy_exit(phy);
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 	return 0;
 }
@@ -1537,6 +1607,7 @@ static int dp_ctrl_link_maintenance(struct dp_ctrl_private *ctrl)
 
 	ret = dp_ctrl_wait4video_ready(ctrl);
 end:
+xlog(__func__, 2,0,0, 0,0 );
 	return ret;
 }
 
@@ -1548,6 +1619,7 @@ static int dp_ctrl_process_phy_test_request(struct dp_ctrl_private *ctrl)
 		DRM_DEBUG_DP("no test pattern selected by sink\n");
 		return ret;
 	}
+xlog(__func__, 1,0,0, 0,0 );
 
 	/*
 	 * The global reset will need DP link related clocks to be
@@ -1566,6 +1638,8 @@ static int dp_ctrl_process_phy_test_request(struct dp_ctrl_private *ctrl)
 	else
 		DRM_ERROR("failed to enable DP link controller\n");
 
+xlog(__func__, 2,0,0, 0,0 );
+
 	return ret;
 }
 
@@ -1576,6 +1650,8 @@ static bool dp_ctrl_send_phy_test_pattern(struct dp_ctrl_private *ctrl)
 	u32 pattern_requested = ctrl->link->phy_params.phy_test_pattern_sel;
 
 	DRM_DEBUG_DP("request: 0x%x\n", pattern_requested);
+
+xlog(__func__, 0,0, pattern_requested, ctrl->link->phy_params.v_level, ctrl->link->phy_params.p_level);
 
 	if (dp_catalog_ctrl_update_vx_px(ctrl->catalog,
 			ctrl->link->phy_params.v_level,
@@ -1588,6 +1664,8 @@ static bool dp_ctrl_send_phy_test_pattern(struct dp_ctrl_private *ctrl)
 	dp_link_send_test_response(ctrl->link);
 
 	pattern_sent = dp_catalog_ctrl_read_phy_pattern(ctrl->catalog);
+
+xlog(__func__, 1,0,0, 0, pattern_sent );
 
 	switch (pattern_sent) {
 	case MR_LINK_TRAINING1:
@@ -1618,6 +1696,8 @@ static bool dp_ctrl_send_phy_test_pattern(struct dp_ctrl_private *ctrl)
 
 	DRM_DEBUG_DP("%s: test->0x%x\n", success ? "success" : "failed",
 						pattern_requested);
+
+xlog(__func__, 2,0,0, 0, success);
 	return success;
 }
 
@@ -1633,6 +1713,7 @@ void dp_ctrl_handle_sink_request(struct dp_ctrl *dp_ctrl)
 
 	ctrl = container_of(dp_ctrl, struct dp_ctrl_private, dp_ctrl);
 	sink_request = ctrl->link->sink_request;
+xlog(__func__, 0,0,0, 0,sink_request );
 
 	if (sink_request & DP_TEST_LINK_PHY_TEST_PATTERN) {
 		DRM_DEBUG_DP("PHY_TEST_PATTERN request\n");
@@ -1687,6 +1768,7 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 			ctrl->panel->link_info.num_lanes;
 		ctrl->dp_ctrl.pixel_rate = ctrl->panel->dp_mode.drm_mode.clock;
 	}
+xlog(__func__, 0,0, ctrl->link->link_params.rate, ctrl->link->link_params.num_lanes, ctrl->dp_ctrl.pixel_rate);
 
 	DRM_DEBUG_DP("rate=%d, num_lanes=%d, pixel_rate=%d\n",
 		ctrl->link->link_params.rate,
@@ -1701,6 +1783,7 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 		if (rc) {
 			DRM_ERROR("Failed to reinitialize mainlink. rc=%d\n",
 					rc);
+xlog(__func__, 1,0,0, 0,0xffff );
 			break;
 		}
 
@@ -1708,6 +1791,7 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 		rc = dp_ctrl_setup_main_link(ctrl, &cr, &training_step);
 		if (rc == 0) {
 			/* training completed successfully */
+xlog(__func__, 1,0,0, 0,0x1111 );
 			break;
 		} else if (training_step == DP_TRAINING_1) {
 			/* link train_1 failed */
@@ -1745,6 +1829,8 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 			}
 		}
 	}
+xlog(__func__, 2,0,0,0, link_train_max_retries);
+
 
 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN)
 		return rc;
@@ -1779,6 +1865,8 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 
 	ctrl = container_of(dp_ctrl, struct dp_ctrl_private, dp_ctrl);
 
+xlog(__func__, 1,0,0, 0, ctrl->link->sink_request);
+
 	rate = ctrl->panel->link_info.rate;
 
 	ctrl->link->link_params.rate = rate;
@@ -1788,6 +1876,7 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 	DRM_DEBUG_DP("rate=%d, num_lanes=%d, pixel_rate=%d\n",
 		ctrl->link->link_params.rate,
 		ctrl->link->link_params.num_lanes, ctrl->dp_ctrl.pixel_rate);
+xlog("link rate lane pclk", ctrl->link->link_params.rate, ctrl->link->link_params.num_lanes, ctrl->dp_ctrl.pixel_rate, 0, 0);
 
 	if (!dp_power_clk_status(ctrl->power, DP_CTRL_PM)) { /* link clk is off */
 		ret = dp_ctrl_enable_mainlink_clocks(ctrl);
@@ -1805,6 +1894,7 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 
 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN) {
 		dp_ctrl_send_phy_test_pattern(ctrl);
+xlog(__func__, 1,0,0, 0, 0x11111111);
 		return 0;
 	}
 
@@ -1832,6 +1922,7 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 	DRM_DEBUG_DP("mainlink %s\n", mainlink_ready ? "READY" : "NOT READY");
 
 end:
+xlog(__func__, 2,0,0, 0,0 );
 	return ret;
 }
 
@@ -1874,12 +1965,14 @@ void dp_ctrl_off_phy(struct dp_ctrl *dp_ctrl)
 
 	dp_catalog_ctrl_reset(ctrl->catalog);
 
+xlog(__func__, 12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (ctrl->phy_power_count) {
 		phy_power_off(phy);
 		ctrl->phy_power_count--;
 	}
 
 	phy_exit(phy);
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 	DRM_DEBUG_DP("DP off phy done\n");
 }
@@ -1893,6 +1986,7 @@ int dp_ctrl_off(struct dp_ctrl *dp_ctrl)
 
 	if (!dp_ctrl)
 		return -EINVAL;
+xlog(__func__, 1,0,0, 0,0 );
 
 	ctrl = container_of(dp_ctrl, struct dp_ctrl_private, dp_ctrl);
 	dp_io = &ctrl->parser->io;
@@ -1911,6 +2005,7 @@ int dp_ctrl_off(struct dp_ctrl *dp_ctrl)
 		DRM_ERROR("Failed to disable link clocks. ret=%d\n", ret);
 	}
 
+xlog(__func__, 0x12,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (ctrl->phy_power_count) {
 		phy_power_off(phy);
 		ctrl->phy_power_count--;
@@ -1918,6 +2013,7 @@ int dp_ctrl_off(struct dp_ctrl *dp_ctrl)
 
 	phy_exit(phy);
 
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	DRM_DEBUG_DP("DP off done\n");
 	return ret;
 }
@@ -1936,11 +2032,13 @@ void dp_ctrl_isr(struct dp_ctrl *dp_ctrl)
 
 	if (isr & DP_CTRL_INTR_READY_FOR_VIDEO) {
 		DRM_DEBUG_DP("dp_video_ready\n");
+xlog("VIDEO_READY_IRQ", 0,0,0, 0,0 );
 		complete(&ctrl->video_comp);
 	}
 
 	if (isr & DP_CTRL_INTR_IDLE_PATTERN_SENT) {
 		DRM_DEBUG_DP("idle_patterns_sent\n");
+xlog("PUSH_IDLE_IRQ", 0,0,0, 0,0 );
 		complete(&ctrl->idle_comp);
 	}
 }

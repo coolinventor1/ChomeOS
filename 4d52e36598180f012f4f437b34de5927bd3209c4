@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1669add_aac02fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-04-06T07:48:13Z",
+      "side": 1,
+      "message": "The last piece of this work: the clean backport of the upstream version of my patch.",
+      "revId": "4d52e36598180f012f4f437b34de5927bd3209c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

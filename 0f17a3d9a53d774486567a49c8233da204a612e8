@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1507d1cb_060a2da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2021-04-06T14:24:36Z",
+      "side": 1,
+      "message": "Ripped ui32AnnotationLength completely from img-rogue as Pi-Hsun suggested. This touched more files, but the result is cleaner",
+      "revId": "0f17a3d9a53d774486567a49c8233da204a612e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

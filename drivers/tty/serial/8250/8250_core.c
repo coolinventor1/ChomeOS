@@ -576,7 +576,7 @@ serial8250_register_ports(struct uart_driver *drv, struct device *dev)
 	}
 }
 
-#ifdef CONFIG_SERIAL_8250_CONSOLE
+#if 0
 
 static void univ8250_console_write(struct console *co, const char *s,
 				   unsigned int count)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf0b672_ae1863dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-04-06T16:47:01Z",
+      "side": 1,
+      "message": "Not sure if either of you have any more context on the univ8250 console. I posted a message on the linux-serial list, but an waiting for a response: https://marc.info/?l\u003dlinux-serial\u0026m\u003d161765069026909\u0026w\u003d2",
+      "revId": "a9b601d79d2eb3ee81ca0c99e324fb16741f8db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

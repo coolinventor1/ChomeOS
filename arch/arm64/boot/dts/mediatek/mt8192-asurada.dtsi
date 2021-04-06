@@ -602,6 +602,13 @@
 	regulator-always-on;
 };
 
+&apuspm {
+	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
+	apu_top: power-domain@0 {
+		domain-supply = <&mt6359_vproc1_buck_reg>;
+	};
+};
+
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;
 };

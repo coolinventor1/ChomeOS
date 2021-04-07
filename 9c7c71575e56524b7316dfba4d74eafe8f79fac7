@@ -16,6 +16,23 @@
       "message": "Hi Rad,\n\nthis is the patch you requested before Easter.\nIt just simply adds a kernel message if checking the presence of the touch device fails.\n\nRegards,\nAngela",
       "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768ef760_cfb2d98e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-04-07T14:29:37Z",
+      "side": 1,
+      "message": "LGTM\nAdding Andrew.\nAlso let\u0027s make cherry-pick to 5.10 and 5.4 so this patch will be pulled in to latest ChromeOs kernels.",
+      "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

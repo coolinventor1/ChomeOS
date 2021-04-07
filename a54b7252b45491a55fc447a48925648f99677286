@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c7fbfe_833f372b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:57:38Z",
+      "side": 1,
+      "message": "This string does not appear in the example below?",
+      "revId": "a54b7252b45491a55fc447a48925648f99677286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2595c25_e0322160",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-decoder.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:57:38Z",
+      "side": 1,
+      "message": "This does not appear either. Also power-domains is not documented.",
+      "revId": "a54b7252b45491a55fc447a48925648f99677286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

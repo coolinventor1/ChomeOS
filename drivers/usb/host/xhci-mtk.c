@@ -411,8 +411,11 @@ static void xhci_mtk_quirks(struct device *dev, struct xhci_hcd *xhci)
 	xhci->quirks |= XHCI_SPURIOUS_SUCCESS;
 	if (mtk->lpm_support)
 		xhci->quirks |= XHCI_LPM_SUPPORT;
+<<<<<<< HEAD   (a0c465 UPSTREAM: thunderbolt: Initialize HopID IDAs in tb_switch_al)
 	if (mtk->u2_lpm_disable)
 		xhci->quirks |= XHCI_HW_LPM_DISABLE;
+=======
+>>>>>>> BRANCH (59c8e3 Linux 5.4.110)
 
 	/*
 	 * MTK xHCI 0.96: PSA is 1 by default even if doesn't support stream,

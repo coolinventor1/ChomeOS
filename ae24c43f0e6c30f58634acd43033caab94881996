@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2653a74_77d79f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-07T20:30:50Z",
+      "side": 1,
+      "message": "tzungbi@ for drivers/usb/host/xhci-mtk.c\n    Context conflict:\n        c2c27b837b46d (\"FROMLIST: usb: xhci-mtk: support quirk to disable usb2 lpm\")\n    against:\n        58cace45f84b (\"usb: xhci-mtk: fix broken streams issue on 0.96 xHCI\")\n    Keep local change introduced with c2c27b837b46d.\n\nhugobenichi@ for net/core/filter.c\n    Conflict:\n        9954f453217f1 (\"ANDROID: net: bpf: permit redirect from ingress L3 to\n                        egress L2 devices at near max mtu\")\n    against:\n        42c83e3bca434 (\"bpf: Remove MTU check in __bpf_skb_max_len\")\n    42c83e3bca434 replaces 9954f453217f1; align with stable release code.\n    (effectively revert 9954f453217f1 prior to the merge)\n\nallenwebb@ for net/vmw_vsock/af_vsock.c\n    Context conflict:\n        8f0a5c05882ac (\"UPSTREAM: vsock: handle buffer_size sockopts in the core\")\n    against:\n        1225bb45c87b7 (\"selinux: vsock: Set SID for socket returned by accept()\")\n    Keep both changes (align with upstream code)\n",
+      "revId": "ae24c43f0e6c30f58634acd43033caab94881996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

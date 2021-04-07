@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "120d6d60_cdd1a6fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5183d5_c33bd72e",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "a63707ea376a4d77012b3a7b48ee6c35687c0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1100f888_275774df",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-03T06:59:42Z",
       "side": 1,
       "message": "Supports H264 4K (3840x2176) and level 5.1 encoding on MT8192.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "a63707ea376a4d77012b3a7b48ee6c35687c0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5945a1df_cfca19f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1100f888_275774df",
       "range": {
         "startLine": 9,
         "startChar": 0,

@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6a8df5_112034f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "Almost good, made a few inline comments that are likely to come during upstream review.\n\nPlease also make sure to click on \"Done\" after you are done addressing comments (Tzung-bi\u0027s comments were still active even though they have been fixed).",
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23bb994_fd43d090",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "Indentation seems wrong here.",
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1d20e3_5743313b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "This patching on-the-fly of frame size information is not super clean. Let\u0027s instead rename mtk_venc_framesizes to mtk_venc_hd_framesizes, have another static const v4l2_frmsize_stepwise variable for 4k framesizes (named mtk_venc_4k_framesizes?), and copy either mtk_venc_hd_framesizes or mtk_venc_4k_framesizes into fsize-\u003estepwise depending on whether the 4K capability flag is set.\n\nSimilarly MTK_VENC_MAX_W and MTK_VENC_MAX_H should be renamed to MTK_VENC_HD_MAX_W and MTK_VENC_HD_MAX_H.",
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56223525_6d0c287e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:56:21Z",
+      "side": 1,
+      "message": "How about this instead:\n\n    const u8 h264_max_level \u003d\n        (ctx-\u003edev-\u003eenc_capability \u0026 MTK_VENC_4K_CAPABILITY_ENABLE) ? \n        V4L2_MPEG_VIDEO_H264_LEVEL_5_1 :\n        V4L2_MPEG_VIDEO_H264_LEVEL_4_2;\n    v4l2_ctrl_new_std_menu(handler, ops, V4L2_CID_MPEG_VIDEO_H264_LEVEL,\n\t\t\th264_max_level, 0, V4L2_MPEG_VIDEO_H264_LEVEL_4_0);\n\nThat way we don\u0027t need to duplicate the other parameters and the call to v4l2_ctrl_new_std_menu().",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1400,
+        "endChar": 2
+      },
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

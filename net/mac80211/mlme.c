@@ -1392,6 +1392,13 @@ static u32 ieee80211_handle_pwr_constr(struct ieee80211_sub_if_data *sdata,
 	}
 
 	if (cisco_dtpc_ie) {
+		sdata_dbg(sdata,
+			  "cisco_dtpc_ie[0-4]:%x-%x-%x-%x-%x\n",
+			  cisco_dtpc_ie[0],
+			  cisco_dtpc_ie[1],
+			  cisco_dtpc_ie[2],
+			  cisco_dtpc_ie[3],
+			  cisco_dtpc_ie[4]);
 		ieee80211_find_cisco_dtpc(
 			sdata, channel, cisco_dtpc_ie, &pwr_level_cisco);
 		has_cisco_pwr = true;
@@ -1403,6 +1410,11 @@ static u32 ieee80211_handle_pwr_constr(struct ieee80211_sub_if_data *sdata,
 	/* If we have both 802.11h and Cisco DTPC, apply both limits
 	 * by picking the smallest of the two power levels advertised.
 	 */
+	sdata_dbg(sdata,
+			  "has_80211h_pwr %d pwr_level_80211h %d  chan_pwr %d  pwr_reduction_80211h %d  has_cisco_pwr %d  pwr_level_cisco %d \n",
+			  has_80211h_pwr, pwr_level_80211h, chan_pwr, pwr_reduction_80211h,
+			  has_cisco_pwr, pwr_level_cisco);
+
 	if (has_80211h_pwr &&
 	    (!has_cisco_pwr || pwr_level_80211h <= pwr_level_cisco)) {
 		new_ap_level = pwr_level_80211h;
@@ -1415,7 +1427,14 @@ static u32 ieee80211_handle_pwr_constr(struct ieee80211_sub_if_data *sdata,
 			  pwr_level_80211h, chan_pwr, pwr_reduction_80211h,
 			  sdata->u.mgd.bssid);
 	} else {  /* has_cisco_pwr is always true here. */
+		sdata_dbg(sdata,
+			  "pwr_level_cisco TX power %d dBm\n",
+			  pwr_level_cisco);
 		new_ap_level = pwr_level_cisco;
+
+		sdata_dbg(sdata,
+			  "new_ap_level TX power %d dBm\n",
+			  new_ap_level);
 
 		if (sdata->ap_power_level == new_ap_level)
 			return 0;
@@ -1426,6 +1445,10 @@ static u32 ieee80211_handle_pwr_constr(struct ieee80211_sub_if_data *sdata,
 	}
 
 	sdata->ap_power_level = new_ap_level;
+	sdata_dbg(sdata,
+		  "sdata->ap_power_level %d dBm\n",
+		  sdata->ap_power_level);
+
 	if (__ieee80211_recalc_txpower(sdata))
 		return BSS_CHANGED_TXPOWER;
 	return 0;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4298093a_24d06a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-07T17:37:40Z",
+      "side": 1,
+      "message": "Hi Shawn\nThank you for digging into this problem.\n\nWe should not be doing downstream development without trying very hard to land the code upstream first. So please solve this upstream and backport the result.\n",
+      "revId": "560c1703b10fe00fa44827e12ef3e282eedff492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

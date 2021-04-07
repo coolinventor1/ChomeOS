@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d013fdf_b9a24b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2021-04-07T07:01:18Z",
+      "side": 1,
+      "message": "Thanks for reminding. Please refer to upstream patch as below link.\nhttps://patchwork.kernel.org/project/linux-input/patch/1617778157-11007-1-git-send-email-johnny.chuang.emc@gmail.com/",
+      "parentUuid": "d91b742b_33f5a3f1",
+      "revId": "b13c1ee03c596da648a3761a109e035b4801ab3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d769cdf_02c4b3ba",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-04-01T17:56:21Z",
       "side": 1,
       "message": "This comment might be better placed next to the entry in `i2c_hid_quirks`. It should also state that sending the wakeup after reset actually *breaks* the controller — that\u0027s very different from it not being needed.",
+      "revId": "b13c1ee03c596da648a3761a109e035b4801ab3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52dd4578_2db59eb4",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2021-04-07T07:01:18Z",
+      "side": 1,
+      "message": "Thank you Harry, I modified comment in upstream patch first.",
+      "parentUuid": "1d769cdf_02c4b3ba",
       "revId": "b13c1ee03c596da648a3761a109e035b4801ab3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

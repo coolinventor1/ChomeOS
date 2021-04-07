@@ -16,6 +16,24 @@
       "message": "Hi Steve, for non-urgent issue we would prefer taking FROMGIT.",
       "revId": "de7936a949b78046b8f3989e8198e1be5e77ef35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e061106d_cf87a15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416312
+      },
+      "writtenOn": "2021-04-07T10:16:49Z",
+      "side": 1,
+      "message": "Hi Cheng-Yi, Okay, I got it.",
+      "parentUuid": "1cd95c7e_14629d09",
+      "revId": "de7936a949b78046b8f3989e8198e1be5e77ef35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6e914f_1e833710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "This should probably be split into two patches then: one that supports the different architectures, another one for the IRQ interface?",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c887522d_6cd6e957",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "It\u0027s probably harmless to always initialize the waitqueue regardless of the arch. Since that member will be there anyway, it might as well be properly initialized even if not used.",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac43ff5b_80eacb3f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "These new members should be documented.",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68973b88_f3ec001c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "This member is introduced and read, but never initialized, which will likely break the driver. I think it should be introduced in the next patch instead of this one, and this patch should solely focus on the IRQ handler change.",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63196e11_c118c53e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "The previous indentation was correct.",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc8b06b_f98fe5fa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "2 spaces here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 59,
+        "endLine": 47,
+        "endChar": 61
+      },
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bf7b8b_7e9f1368",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "Not sure we need the waitqueue variable, ctx-\u003ecore_queue is only used once, so we can just replace *waitqueue with ctx-\u003ecore_queue and avoid the initialization above (with also seems to have an unneeded cast?).",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af88b194_82e4ab06",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "This function is almost identical to mtk_vcodec_wait_for_done_ctx(). Can you factorize the common code into one static function and call it with either the master or core-related members as parameters?",
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24205d69_4237ce84",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:49:37Z",
+      "side": 1,
+      "message": "2 spaces here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "c518898ad6d7f5467fabc46fbad02be8c987516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

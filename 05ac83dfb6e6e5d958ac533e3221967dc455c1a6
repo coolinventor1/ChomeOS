@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5ded0c_4ed3c0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-04-07T16:45:53Z",
+      "side": 1,
+      "message": "Checks in conflict markers, reverting from factory branch.",
+      "revId": "05ac83dfb6e6e5d958ac533e3221967dc455c1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

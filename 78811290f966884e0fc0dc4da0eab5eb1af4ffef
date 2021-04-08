@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f277818_87158e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2021-04-08T23:20:21Z",
+      "side": 1,
+      "message": "What is the reason for not being able to CQ+2 the entire series? Some patches show as having a \"Merge Conflict\" and the only option for those is dry run (CQ+1) but if I dry-run them they will error out saying that the parent has errors. \nThe Merge Conflict error seems to be a red herring of some sort. What\u0027s the secret? \n\n",
+      "revId": "78811290f966884e0fc0dc4da0eab5eb1af4ffef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

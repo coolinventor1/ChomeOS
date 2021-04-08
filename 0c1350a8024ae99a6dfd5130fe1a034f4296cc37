@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964c7a9c_12f134eb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T04:34:38Z",
+      "side": 1,
+      "message": "Please document this new member (maybe we can find a better name for it too).",
+      "revId": "0c1350a8024ae99a6dfd5130fe1a034f4296cc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

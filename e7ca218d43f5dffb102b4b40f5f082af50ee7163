@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb13c18f_71bbf76d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2021-04-08T03:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d23bb994_fd43d090",
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1d20e3_5743313b",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c925b4_3a320020",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2021-04-08T03:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1d20e3_5743313b",
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56223525_6d0c287e",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-04-07T07:56:21Z",
       "side": 1,
       "message": "How about this instead:\n\n    const u8 h264_max_level \u003d\n        (ctx-\u003edev-\u003eenc_capability \u0026 MTK_VENC_4K_CAPABILITY_ENABLE) ? \n        V4L2_MPEG_VIDEO_H264_LEVEL_5_1 :\n        V4L2_MPEG_VIDEO_H264_LEVEL_4_2;\n    v4l2_ctrl_new_std_menu(handler, ops, V4L2_CID_MPEG_VIDEO_H264_LEVEL,\n\t\t\th264_max_level, 0, V4L2_MPEG_VIDEO_H264_LEVEL_4_0);\n\nThat way we don\u0027t need to duplicate the other parameters and the call to v4l2_ctrl_new_std_menu().",
+      "range": {
+        "startLine": 1390,
+        "startChar": 0,
+        "endLine": 1400,
+        "endChar": 2
+      },
+      "revId": "e7ca218d43f5dffb102b4b40f5f082af50ee7163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b70eaa4_523208ac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2021-04-08T03:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56223525_6d0c287e",
       "range": {
         "startLine": 1390,
         "startChar": 0,

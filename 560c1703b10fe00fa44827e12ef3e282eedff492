@@ -16,6 +16,24 @@
       "message": "Hi Shawn\nThank you for digging into this problem.\n\nWe should not be doing downstream development without trying very hard to land the code upstream first. So please solve this upstream and backport the result.\n",
       "revId": "560c1703b10fe00fa44827e12ef3e282eedff492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117f20d6_539e4e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2021-04-08T14:00:26Z",
+      "side": 1,
+      "message": "Hi Sean,\n\nThanks for your comment! I found that GG@intel push a patch to disable DC3CO. This patch just merged into drm-intel-next branch few days ago. Please help to review below CL.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2814102",
+      "parentUuid": "4298093a_24d06a91",
+      "revId": "560c1703b10fe00fa44827e12ef3e282eedff492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

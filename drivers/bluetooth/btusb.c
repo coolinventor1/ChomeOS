@@ -1761,6 +1761,8 @@ static void btusb_work(struct work_struct *work)
 			if (btusb_find_altsetting(data, 6)) {
 				data->usb_alt6_packet_flow = true;
 				new_alts = 6;
+			} else if (btusb_find_altsetting(data, 2)) {
+				new_alts = 2;
 			} else if (test_bit(BTUSB_USE_ALT1_FOR_WBS,
 						&data->flags)) {
 				new_alts = 1;
@@ -4137,7 +4139,11 @@ static int btusb_probe(struct usb_interface *intf,
 		 * (DEVICE_REMOTE_WAKEUP)
 		 */
 		set_bit(BTUSB_WAKEUP_DISABLE, &data->flags);
-		if (btusb_find_altsetting(data, 1)) {
+
+		if (btusb_find_altsetting(data, 2)) {
+			hdev->wbs_pkt_len = hci_packet_size_usb_alt[2];
+			bt_dev_err(hdev, "[TEST] Device support ALT setting 2");
+		} else if (btusb_find_altsetting(data, 1)) {
 			set_bit(BTUSB_USE_ALT1_FOR_WBS, &data->flags);
 			hdev->wbs_pkt_len = hci_packet_size_usb_alt[1];
 		} else

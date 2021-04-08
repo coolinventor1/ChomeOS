@@ -40,8 +40,8 @@
 
 #define GEN12_CSR_MAX_FW_SIZE		ICL_CSR_MAX_FW_SIZE
 
-#define ADLP_CSR_PATH			"i915/adlp_dmc_ver2_08.bin"
-#define ADLP_CSR_VERSION_REQUIRED	CSR_VERSION(2, 8)
+#define ADLP_CSR_PATH			"i915/adlp_dmc_ver2_09.bin"
+#define ADLP_CSR_VERSION_REQUIRED	CSR_VERSION(2, 9)
 MODULE_FIRMWARE(ADLP_CSR_PATH);
 
 #define ADLS_CSR_PATH			"i915/adls_dmc_ver2_01.bin"

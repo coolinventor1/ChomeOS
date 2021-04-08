@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfddd088_f1c87e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374661
+      },
+      "writtenOn": "2021-04-08T15:39:56Z",
+      "side": 1,
+      "message": "How should we handle this upstream?  Can we somehow add the flag in a lower level driver?  Or add a small wrapper for drivers to call when they want this behavior?",
+      "revId": "0581e80d91ce3a41eeeeea37cbebace8a0abca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

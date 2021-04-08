@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8101cf_274a8324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2021-04-08T04:03:11Z",
+      "side": 1,
+      "message": "Hi Guenter, I\u0027m cherry-picking this to chromeos-5.10 to fix a CTS failure on grunt-kernelnext (http://b/184600127).\n\nI\u0027m not sure why this change wasn\u0027t included in 5.10 in the first place though. It\u0027s in 5.4 (commit d5d87f6f7a), but is missing from the \"Rebase v5.4 -\u003e v5.10\" spreadsheet. Do you have any idea why this is?",
+      "revId": "9320cc61b121c3e47e52a56176ea8816400ea1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

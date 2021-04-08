@@ -16,6 +16,23 @@
       "message": "V+1: Passes CQ+1\n",
       "revId": "9f1ea7c1b0483ea8383ddd480220006050b5bb45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fbae7e_216b76b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T06:34:55Z",
+      "side": 1,
+      "message": "Verified that this did not introduce any regression on Kukui. Actually I\u0027m even surprised we did not have any issue before this fix because the original code is obviously wrong.",
+      "revId": "9f1ea7c1b0483ea8383ddd480220006050b5bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

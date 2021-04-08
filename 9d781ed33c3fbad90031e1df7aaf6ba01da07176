@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffd8834_fe440a56",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-04-08T15:15:08Z",
+      "side": 1,
+      "message": "The period is set to 1 second as planned.",
+      "parentUuid": "39e1a44d_fbae3f0c",
+      "range": {
+        "startLine": 809,
+        "startChar": 4,
+        "endLine": 809,
+        "endChar": 10
+      },
+      "revId": "9d781ed33c3fbad90031e1df7aaf6ba01da07176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ebc320_846fd4e0",

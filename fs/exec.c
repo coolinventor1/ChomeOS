@@ -1738,6 +1738,14 @@ static int __do_execve_file(int fd, struct filename *filename,
 	if (IS_ERR(filename))
 		return PTR_ERR(filename);
 
+	// pr_info("evanbenn %s %s->%s %d %d %d", __FUNCTION__,
+	// 	current->comm,
+	// 	filename ? filename->name : "",
+	// 	fd_is_open(0, current->files->fdt),
+	// 	fd_is_open(1, current->files->fdt),
+	// 	fd_is_open(2, current->files->fdt)
+	// );
+
 	/*
 	 * We move the actual failure in case of RLIMIT_NPROC excess from
 	 * set*uid() to execve() because too many poorly written programs
@@ -1836,6 +1844,23 @@ static int __do_execve_file(int fd, struct filename *filename,
 	retval = exec_binprm(bprm);
 	if (retval < 0)
 		goto out;
+
+	if (!(
+		fd_is_open(0, current->files->fdt)
+		&& fd_is_open(1, current->files->fdt)
+		&& fd_is_open(2, current->files->fdt)
+		)) {
+		pr_info("evanbenn fd open %s %s->%s (%d %d) (%d %d) (%d %d)", __FUNCTION__
+			,current->comm // this does not point to the parent now...
+			,filename ? filename->name : ""
+			,fd_is_open(0, current->files->fdt)
+			,test_bit(0, current->files->fdt->close_on_exec)
+			,fd_is_open(1, current->files->fdt)
+			,test_bit(1, current->files->fdt->close_on_exec)
+			,fd_is_open(2, current->files->fdt)
+			,test_bit(2, current->files->fdt->close_on_exec)
+		);
+	}
 
 	/* execve succeeded */
 	current->fs->in_exec = 0;

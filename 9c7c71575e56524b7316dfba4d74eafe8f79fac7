@@ -33,6 +33,24 @@
       "message": "LGTM\nAdding Andrew.\nAlso let\u0027s make cherry-pick to 5.10 and 5.4 so this patch will be pulled in to latest ChromeOs kernels.",
       "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d277ee8_a5a5fc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-04-08T13:37:43Z",
+      "side": 1,
+      "message": "This patch does not apply to those kernels. The reason is that there is no call to i2c_smbus_xfer(), which seems to have been introduced by a chromium specific patch (\"CHROMIUM: input: atmel_mxt_ts - bail out early if we have no hardware\") and then reworked by other chromium specific patches.\nIt seems that checking the presence of the device was introduced by the following commit to 4.19 chromium kernel:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1972950\nand there was some work done in intention to revert it:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2010835/4",
+      "parentUuid": "768ef760_cfb2d98e",
+      "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

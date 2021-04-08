@@ -16,6 +16,23 @@
       "message": "I think v7 is happy and has a good chance of landing. However, let\u0027s wait a few days and see if Bjorn has a chance to land, then we can land this and below.",
       "revId": "7ce5646505278a30b28b6e116aeb86651102aaf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a300b2d_78298e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-04-08T02:44:03Z",
+      "side": 1,
+      "message": "+2 as v7 is merged into kernel/git/qcom/linux.git",
+      "revId": "7ce5646505278a30b28b6e116aeb86651102aaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d16aa1_78823c2a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "This new member needs to be documented.",
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4225d1e7_cb788faf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "These new members need to be documented.",
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57d3c11_70d01ba0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we lock before first accessing lat_queue in the list_empty() test above?",
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ae674f_ef3b0585",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "Same here, I\u0027d say this lock should happen before calling list_empty to avoid race conditions.",
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fea6d0_b411299e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "If these macros do not need to be shared, let\u0027s declare them in the .c file that uses them.",
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750cb034_c03cad4d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "code_decode_cb_t maybe?",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413bbf51_3d55d70c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T03:29:25Z",
+      "side": 1,
+      "message": "\"update the\"? Needs to be fixed in various places in this file.",
+      "range": {
+        "startLine": 94,
+        "startChar": 44,
+        "endLine": 94,
+        "endChar": 54
+      },
+      "revId": "5bb0feec315696b2ec24137ea1a5604640b5fd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

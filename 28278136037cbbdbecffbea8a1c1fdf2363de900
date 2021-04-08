@@ -16,6 +16,24 @@
       "message": "Xin, to give you a heads-up.  We\u0027re going to merge them first.  And you need to finish the upstream task, revert these CLs, and then re-apply them.\n\nSee http://issuetracker.google.com/issues/180552578",
       "revId": "28278136037cbbdbecffbea8a1c1fdf2363de900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "406db3d6_10535992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-04-08T08:35:36Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, I\u0027ll upstream this patch this week.\nThanks,\nXin",
+      "parentUuid": "53bc1352_cfccbf20",
+      "revId": "28278136037cbbdbecffbea8a1c1fdf2363de900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

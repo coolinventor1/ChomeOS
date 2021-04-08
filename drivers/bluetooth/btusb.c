@@ -1504,6 +1504,14 @@ static struct urb *alloc_isoc_urb(struct hci_dev *hdev, struct sk_buff *skb)
 	struct btusb_data *data = hci_get_drvdata(hdev);
 	struct urb *urb;
 	unsigned int pipe;
+	int len = BTUSB_MAX_ISOC_FRAMES *
+				le16_to_cpu(data->isoc_tx_ep->wMaxPacketSize);
+	uint8_t *buf = kmalloc(len, GFP_KERNEL);
+	uint8_t *realbuf = skb->data;
+	int i;
+
+	for (i = 0; i < len; i++)
+		buf[i] = realbuf[i % skb->len];
 
 	if (!data->isoc_tx_ep)
 		return ERR_PTR(-ENODEV);
@@ -1515,7 +1523,7 @@ static struct urb *alloc_isoc_urb(struct hci_dev *hdev, struct sk_buff *skb)
 	pipe = usb_sndisocpipe(data->udev, data->isoc_tx_ep->bEndpointAddress);
 
 	usb_fill_int_urb(urb, data->udev, pipe,
-			 skb->data, skb->len, btusb_isoc_tx_complete,
+			 buf, len, btusb_isoc_tx_complete,
 			 skb, data->isoc_tx_ep->bInterval);
 
 	urb->transfer_flags  = URB_ISO_ASAP;
@@ -1525,9 +1533,11 @@ static struct urb *alloc_isoc_urb(struct hci_dev *hdev, struct sk_buff *skb)
 					    le16_to_cpu(data->isoc_tx_ep->wMaxPacketSize),
 					    data);
 	else
-		__fill_isoc_descriptor(urb, skb->len,
+		__fill_isoc_descriptor(urb, len,
 				       le16_to_cpu(data->isoc_tx_ep->wMaxPacketSize));
 	skb->dev = (void *)hdev;
+
+	kfree(buf);
 
 	return urb;
 }

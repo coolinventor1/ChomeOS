@@ -16,6 +16,23 @@
       "message": "Beyond being very restrictive to our compositor\u0027s overlay decision making abilities, this can CHECK (crash) the gpu process.\n\nThe compositor only does atomic checks when the screen geometry changes (ie: add/remove/move/resize an overlay). If any commit following that test fails, we crash the GPU process. Since now the cursor being shown or hidden can change the success of a commit without screen geometry changing, we could be inducing GPU crashes depending on cursor state.",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93dfb194_0335882a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1276908
+      },
+      "writtenOn": "2021-04-09T13:56:16Z",
+      "side": 1,
+      "message": "Sean, we can drop lines 7674-7679, assuming that there always might be a cursor in the mix and never changing our accept/reject criteria based on whether the cursor is currently enabled or not.",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

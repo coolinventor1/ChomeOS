@@ -99,7 +99,14 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	unsigned long flags;
 
+	DRM_DEBUG_DRIVER("\n");
+
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+
+	if (mtk_crtc->event)
+		DRM_DEBUG_DRIVER("fence timestap %lld\n",
+			mtk_crtc->event->base.fence ? mtk_crtc->event->base.fence->timestamp : 0);
+
 	drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
 	drm_crtc_vblank_put(crtc);
 	mtk_crtc->event = NULL;
@@ -672,6 +679,9 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 		WARN_ON(mtk_crtc->event);
 		mtk_crtc->event = state->base.event;
 		state->base.event = NULL;
+
+		DRM_DEBUG_DRIVER("fence timestap %lld\n",
+			mtk_crtc->event->base.fence ? mtk_crtc->event->base.fence->timestamp : 0);
 	}
 	spin_unlock_irq(&crtc->dev->event_lock);
 }

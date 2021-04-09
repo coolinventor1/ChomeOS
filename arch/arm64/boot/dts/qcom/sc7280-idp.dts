@@ -9,6 +9,7 @@
 
 #include <dt-bindings/iio/qcom,spmi-adc7-pmr735a.h>
 #include "sc7280-idp.dtsi"
+#include "pm7325b.dtsi"
 #include "pmr735a.dtsi"
 
 / {
@@ -16,7 +17,9 @@
 	compatible = "qcom,sc7280-idp", "google,senor", "qcom,sc7280";
 
 	aliases {
+		bluetooth0 = &bluetooth;
 		serial0 = &uart5;
+		hsuart0 = &uart7;
 	};
 
 	chosen {
@@ -56,6 +59,16 @@
 	};
 };
 
+&dsi0 {
+       panel@0 {
+               vdda-supply = <&vreg_l8c_1p8>;
+               vdispp-supply = <&lcdb_ldo_vreg>;
+               vdispn-supply = <&lcdb_ncp_vreg>;
+
+               backlight = <&pm7325b_wled>;
+       };
+};
+
 &ipa {
 	status = "okay";
 	modem-init;
@@ -67,4 +80,29 @@
 		label = "pmr735a_die_temp";
 		qcom,pre-scaling = <1 1>;
 	};
+};
+
+&pm7325_gpios {
+	vbus_default: vbus-default {
+		pins = "gpio8";
+		function = "normal";
+		output-high;
+
+		bias-pull-up;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+	};
+};
+
+/ {
+vbus: vbus {
+	compatible = "regulator-fixed";
+	regulator-name = "vbus_usb";
+	pinctrl-names = "default";
+	pinctrl-0 = <&vbus_default>;
+	};
+};
+
+&usb_2_dwc3 {
+	dr_mode = "host";
 };

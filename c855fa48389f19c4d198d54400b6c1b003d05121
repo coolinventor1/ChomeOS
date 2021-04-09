@@ -22,6 +22,30 @@
       },
       "revId": "c855fa48389f19c4d198d54400b6c1b003d05121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f49996_dffa2ae2",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-04-09T17:43:57Z",
+      "side": 1,
+      "message": "\"if((!irqflags || ...) \u0026\u0026 ...)\" means that we catch as well the case when irqflags are not set. Unfortunately they don\u0027t get set for hard-coded interrupts (i.e. not without another patch). If this happens for a google device we want to override to low level interrupts.\nThe second \"if(!irqflags)\" hits the case for non-google platforms; Alex requested for a DMI check so that we perform override only for Google devices, so I decided to left this second \"if\" so as not to modify the behavior for other devices.\nPlease let me know if I am missing something, I am not sure I understood the question and if indeed this if works differently than I suppose then I should probably fix it on the branch I cherry-picked this patch from :)",
+      "parentUuid": "2a91a626_82dd0fb0",
+      "range": {
+        "startLine": 1387,
+        "startChar": 5,
+        "endLine": 1387,
+        "endChar": 52
+      },
+      "revId": "c855fa48389f19c4d198d54400b6c1b003d05121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

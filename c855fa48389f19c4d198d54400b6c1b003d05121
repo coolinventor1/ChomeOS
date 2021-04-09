@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a91a626_82dd0fb0",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-04-09T15:20:30Z",
+      "side": 1,
+      "message": "this can be shortened only to \"irqflags \u003d\u003d IRQF_TRIGGER_FALLING\" - is there any other reason to check \"!irqflags\" that I\u0027m missing ?",
+      "range": {
+        "startLine": 1387,
+        "startChar": 5,
+        "endLine": 1387,
+        "endChar": 52
+      },
+      "revId": "c855fa48389f19c4d198d54400b6c1b003d05121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

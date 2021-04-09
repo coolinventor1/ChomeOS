@@ -16,6 +16,23 @@
       "message": "Upstream candidate ?\n",
       "revId": "44810142b149001e17d0fb482263beed67786ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7d7f17_a7bec578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-09T18:19:24Z",
+      "side": 1,
+      "message": "Xin, please take the FIXUP into your next upstream series.",
+      "revId": "44810142b149001e17d0fb482263beed67786ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

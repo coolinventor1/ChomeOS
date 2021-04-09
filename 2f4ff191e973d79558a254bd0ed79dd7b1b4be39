@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e47988_206cca8d",
+        "filename": "drivers/media/pci/intel/ipu-trace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-09T02:07:56Z",
+      "side": 1,
+      "message": "Please also put some upper boundary check on `len`, since it comes from the user-space.",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 55
+      },
+      "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dda883_00287182",
+        "filename": "drivers/media/pci/intel/ipu-trace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-09T02:07:56Z",
+      "side": 1,
+      "message": "Please also put some upper boundary check on `len`, since it comes from the user-space.",
+      "range": {
+        "startLine": 608,
+        "startChar": 1,
+        "endLine": 608,
+        "endChar": 51
+      },
+      "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53c8687_743c565a",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-09T02:07:56Z",
+      "side": 1,
+      "message": "Does this pci_disable_msi() matched by some pci_enable_msi() somewhere in the code?",
+      "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

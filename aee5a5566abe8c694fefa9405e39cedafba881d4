@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea828572_a5a05acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-09T08:46:10Z",
+      "side": 1,
+      "message": "v25: \n- add base_detection node to enable tablet mode.\n- fix rotation\n- revert broken cmdq-mailbox driver. (b/155710375)\n- add patch to fix hang during suspend resume",
+      "revId": "aee5a5566abe8c694fefa9405e39cedafba881d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

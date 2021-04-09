@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc79473b_3f8ae563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 353
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-09T07:43:40Z",
+      "side": 1,
+      "message": "Patchset 353:\n\n* Rebased onto latest chromeos-5.4 ToT\n* Drop CL:2793116, CL:2793115, CL:2639065, CL:2626934 (Merged into chromeos-5.4)",
+      "revId": "1182d09b4b8f74c79898012225c18ca3161546e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

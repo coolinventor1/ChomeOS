@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8a0e3f_42d35e28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-10T09:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5bdf1f_eb65675a",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "350beeb4d5ac909e72d27e0c9f607e232d7ccc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6853bf6c_f6929d86",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-08T08:07:38Z",
       "side": 1,
       "message": "I think this can be removed because this is actually confusing.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "350beeb4d5ac909e72d27e0c9f607e232d7ccc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47838f5c_6fca6627",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-10T09:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6853bf6c_f6929d86",
       "range": {
         "startLine": 17,
         "startChar": 1,

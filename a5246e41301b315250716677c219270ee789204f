@@ -33,6 +33,23 @@
       "message": "Sean, we can drop lines 7674-7679, assuming that there always might be a cursor in the mix and never changing our accept/reject criteria based on whether the cursor is currently enabled or not.",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70638bb_1a88ce89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-04-12T02:53:17Z",
+      "side": 1,
+      "message": "@Sean: Harry replied your comment. Need ur reply to have CL moving on.",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

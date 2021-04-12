@@ -52,7 +52,8 @@ int vpu_set_init_info(struct mtk_apu *apu)
 		return -EINVAL;
 	}
 
-	info = &(apu->conf_buf->st_vpu_init_info);
+	info = (struct vpu_init_info *)
+		get_apu_config_user_ptr(apu->conf_buf, eVPU_INIT_INFO);
 
 	for (i = 0; i < VPU_NUM_MAX; i++) {
 		p = &probe_info[i];

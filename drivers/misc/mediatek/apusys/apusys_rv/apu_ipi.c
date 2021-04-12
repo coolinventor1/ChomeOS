@@ -328,9 +328,12 @@ void apu_ipi_config_remove(struct mtk_apu *apu)
 int apu_ipi_config_init(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
-	struct apu_ipi_config *ipi_config = &apu->conf_buf->ipi;
+	struct apu_ipi_config *ipi_config;
 	void *ipi_buf = NULL;
 	dma_addr_t ipi_buf_da = 0;
+
+	ipi_config = (struct apu_ipi_config *)
+		get_apu_config_user_ptr(apu->conf_buf, eAPU_IPI_CONFIG);
 
 	/* initialize shared buffer */
 	ipi_buf = dma_alloc_coherent(dev, APU_SHARE_BUF_SIZE,

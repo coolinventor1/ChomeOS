@@ -50,7 +50,7 @@ struct mtk_apu {
 	dma_addr_t code_da;
 
 	/* Buffer to place config area */
-	struct config *conf_buf;
+	struct config_v1 *conf_buf;
 	dma_addr_t conf_da;
 
 	/* to synchronize boot status of remote processor */
@@ -76,7 +76,7 @@ struct mtk_apu {
 #define DRAM_SIZE (1024UL * 1024UL * 2)
 /* first 128kB is only for bootstrap */
 #define DRAM_DUMP_SIZE (DRAM_SIZE - TCM_SIZE)
-#define CONFIG_SIZE (round_up(sizeof(struct config), PAGE_SIZE))
+#define CONFIG_SIZE (round_up(sizeof(struct config_v1), PAGE_SIZE))
 #define REG_SIZE (4 * 151)
 #define TBUF_SIZE (4 * 32)
 #define DRAM_OFFSET (0x00000UL)

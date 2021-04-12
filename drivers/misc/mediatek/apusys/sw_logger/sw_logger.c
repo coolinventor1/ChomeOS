@@ -159,6 +159,7 @@ static int sw_logger_buf_alloc(struct device *dev)
 int sw_logger_config_init(struct mtk_apu *apu)
 {
 	unsigned long flags;
+	struct logger_init_info *st_logger_init_info;
 
 	if (!apu) {
 		LOGGER_ERR("invalid argument: apu\n");
@@ -176,12 +177,15 @@ int sw_logger_config_init(struct mtk_apu *apu)
 	iowrite32(0, LOG_OV_FLG);
 	spin_unlock_irqrestore(&sw_logger_spinlock, flags);
 
-	apu->conf_buf->st_logger_init_info.iova =
+	st_logger_init_info = (struct logger_init_info *)
+		get_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
+
+	st_logger_init_info->iova =
 		handle;
 	//	log_mm_data.get_phys_param.phy_addr;
 
 	LOGGER_INFO("%s: set st_logger_init_info.iova = 0x%x\n",
-		__func__, apu->conf_buf->st_logger_init_info.iova);
+		__func__, st_logger_init_info->iova);
 
 	return 0;
 }

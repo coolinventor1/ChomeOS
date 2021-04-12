@@ -36,20 +36,64 @@ struct logger_init_info {
 	uint32_t iova;
 } __attribute__((__packed__));
 
+enum user_config {
+	eAPU_IPI_CONFIG = 0x0,
+	eVPU_INIT_INFO,
+	eAPUSYS_CHIP_DATA,
+	eLOGGER_INIT_INFO,
+	eUSER_CONFIG_MAX
+};
 
-struct config {
+struct config_v1_entry_table {
+	u32 user_entry[eUSER_CONFIG_MAX];
+} __attribute__((__packed__));
+
+struct config_v1 {
+	/* header begin */
+	u32 header_magic;
+	u32 header_rev;
+	u32 entry_offset;
+	u32 config_size;
+	/* header end */
+	/* do not add new member before this line */
+
+	/* system related config begin */
 	u32 ramdump_offset;
 	u32 ramdump_type;
 	u64 time_offset;
-	struct apu_ipi_config ipi;
-	struct vpu_init_info st_vpu_init_info;
-	struct apusys_chip_data chip_data;
-	struct logger_init_info st_logger_init_info;
+	/* system related config end */
+
+	/* entry table */
+	u8 entry_tbl[sizeof(struct config_v1_entry_table)];
+
+	/* user data payload begin */
+	u8 user0_data[sizeof(struct apu_ipi_config)];
+	u8 user1_data[sizeof(struct vpu_init_info)];
+	u8 user2_data[sizeof(struct apusys_chip_data)];
+	u8 user3_data[sizeof(struct logger_init_info)];
+	/* user data payload end */
 } __attribute__((__packed__));
+
 
 void apu_ipi_config_remove(struct mtk_apu *apu);
 int apu_ipi_config_init(struct mtk_apu *apu);
 
+static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
+	enum user_config user_id)
+{
+	struct config_v1_entry_table *entry_tbl;
+
+	if (!conf)
+		return NULL;
+
+	if (user_id >= eUSER_CONFIG_MAX)
+		return NULL;
+
+	entry_tbl = (struct config_v1_entry_table *)
+		((void *)conf + conf->entry_offset);
+
+	return (void *)conf + entry_tbl->user_entry[user_id];
+}
 #endif /* __APU_CONFIG_H__ */
 
 

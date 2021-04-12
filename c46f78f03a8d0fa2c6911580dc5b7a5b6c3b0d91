@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bfaa37_c188e8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2021-04-12T15:37:35Z",
+      "side": 1,
+      "message": "@Alex - the VRR series lost its CR+2 on rebase. Will you add CR+2s back from here down or do you want to wait for the entire #chromeos-5_10_adlp_enablement to be reviewed and then merged as a single merge commit? ",
+      "revId": "c46f78f03a8d0fa2c6911580dc5b7a5b6c3b0d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

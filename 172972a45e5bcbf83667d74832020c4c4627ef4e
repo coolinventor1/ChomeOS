@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68eea10_2b01afa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-12T20:44:25Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer to wait until the \"official\" retimer upgrade implementation is uploaded upstream before taking any of these patches.\n\nYou can upload this series to the 5.10 branch where it should apply cleanly and we can take these there.\n\nIf there are individual patches from these that you\u0027d like in 5.4 more urgently, I\u0027d suggest creating an independent series for them (as long as they don\u0027t conflict with the CHROMIUM intel retimer upgrade implementation)",
+      "revId": "172972a45e5bcbf83667d74832020c4c4627ef4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

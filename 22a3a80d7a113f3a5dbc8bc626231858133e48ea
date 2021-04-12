@@ -16,6 +16,23 @@
       "message": "Help to retry CQ.",
       "revId": "22a3a80d7a113f3a5dbc8bc626231858133e48ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae508d7_d7bd17f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-12T08:49:02Z",
+      "side": 1,
+      "message": "Looks like still hitting crbug.com/1197973. The possible fix, crrev.com/c/2820569, is not yet merged. Might need to wait for that before retry.",
+      "revId": "22a3a80d7a113f3a5dbc8bc626231858133e48ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

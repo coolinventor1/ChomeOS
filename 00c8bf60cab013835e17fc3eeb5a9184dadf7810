@@ -56,6 +56,30 @@
       },
       "revId": "00c8bf60cab013835e17fc3eeb5a9184dadf7810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a0e219_79431ba3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-makomo-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-04-12T06:03:24Z",
+      "side": 1,
+      "message": "I will deal with the corresponding audio dtsi into the corresponding dts\n\nOur next phase will be compatible with da7219 and mt6358 through SKU ID\nBut at this phase we will use the board id to distinguish, because time is urgent",
+      "parentUuid": "1beadfed_83a65ad7",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "00c8bf60cab013835e17fc3eeb5a9184dadf7810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

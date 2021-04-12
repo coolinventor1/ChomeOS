@@ -16,6 +16,24 @@
       "message": "I think I\u0027d prefer to wait until the \"official\" retimer upgrade implementation is uploaded upstream before taking any of these patches.\n\nYou can upload this series to the 5.10 branch where it should apply cleanly and we can take these there.\n\nIf there are individual patches from these that you\u0027d like in 5.4 more urgently, I\u0027d suggest creating an independent series for them (as long as they don\u0027t conflict with the CHROMIUM intel retimer upgrade implementation)",
       "revId": "172972a45e5bcbf83667d74832020c4c4627ef4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5eb88b_3f1bfa1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-04-12T20:54:42Z",
+      "side": 1,
+      "message": "Ok, since there is another team in charge of chromeos-5.10, I will notify them to pick the relevant patches and they will take care of it from that point.\n\nI mostly wanted to introduce this series to keep the driver up to date so we have less conflicts with new upstream content, but I\u0027ll have to re-examine what can be applied cleanly without conflict.\n\nIf we want to wait longer, I think that\u0027s ok, there shouldn\u0027t be anything urgent here. For other series, I\u0027ll check for dependencies in here and pull in the relevant patches from here if the series calls for them and revise this series as updates occur.",
+      "parentUuid": "a68eea10_2b01afa4",
+      "revId": "172972a45e5bcbf83667d74832020c4c4627ef4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

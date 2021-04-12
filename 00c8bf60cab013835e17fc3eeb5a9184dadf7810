@@ -16,6 +16,46 @@
       "message": "local build image to verify pass",
       "revId": "00c8bf60cab013835e17fc3eeb5a9184dadf7810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ead7f9f_0e1fa0fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-04-12T04:11:38Z",
+      "side": 1,
+      "message": "Do we plan to use \n",
+      "revId": "00c8bf60cab013835e17fc3eeb5a9184dadf7810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1beadfed_83a65ad7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-makomo-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-04-12T04:11:38Z",
+      "side": 1,
+      "message": "Refering to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2754889/8/arch/arm64/boot/dts/mediatek/mt8183-kukui-makomo.dtsi#9, you\u0027ve included mt8183-kukui-audio-ts3a227e-rt1015p.dtsi for all makomos.\nWe should not include 2 audio-*.dtsi in the same dts.\n\nDo we plan to use \nmt8183-kukui-audio-ts3a227e-rt1015p.dtsi for rev0-sku0 and \nmt8183-kukui-audio-da7219-rt1015p.dtsi for all the rest of sku0 devices in the future?\n\nIf it is the case, please move mt8183-kukui-audio-da7219-rt1015p.dtsi from mt8183-kukui-makomo.dtsi to mt8183-kukui-makomo-sku0.dts\n\nMoreover, do we already have plans to create more skus?\nIf there is only one sku, I think we should remove all the \u0027-sku0\u0027 from file name and compatible string.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "00c8bf60cab013835e17fc3eeb5a9184dadf7810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -60,9 +60,7 @@ void mtk_mdp_comp_power_on(struct mtk_mdp_comp *comp)
 	if (comp->larb_dev) {
 		err = mtk_smi_larb_get(comp->larb_dev);
 		if (err)
-			dev_err(dev,
-				"failed to get larb, err %d. type:%d\n",
-				err, comp->type);
+			dev_err(comp->dev, "failed to get larb, err %d", err);
 	}
 
 	err = pm_runtime_get_sync(comp->dev);
@@ -161,9 +159,9 @@ int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;
-	if (comp->type != MTK_MDP_RDMA &&
-	    comp->type != MTK_MDP_WDMA &&
-	    comp->type != MTK_MDP_WROT)
+	if (comp_type != MTK_MDP_RDMA &&
+	    comp_type != MTK_MDP_WDMA &&
+	    comp_type != MTK_MDP_WROT)
 		return 0;
 
 	larb_node = of_parse_phandle(node, "mediatek,larb", 0);
@@ -192,6 +190,8 @@ static int mtk_mdp_comp_probe(struct platform_device *pdev)
 	struct device_node *vpu_node;
 	int status;
 	struct mtk_mdp_comp *comp;
+
+dev_info(dev, "probing");
 
 	vpu_node = of_parse_phandle(dev->of_node, "mediatek,vpu", 0);
 	if (vpu_node) {

@@ -215,6 +215,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	enum mtk_vcodec_fw_type fw_type;
 	int i, ret;
 
+dev_info(&pdev->dev, "probing");
+
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev)
 		return -ENOMEM;
@@ -332,6 +334,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	mtk_v4l2_debug(0, "decoder registered as /dev/video%d",
 		vfd_dec->num);
 
+dev_info(&pdev->dev, "probed");
 	return 0;
 
 err_dec_reg:

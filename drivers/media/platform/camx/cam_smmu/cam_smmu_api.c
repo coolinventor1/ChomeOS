@@ -101,6 +101,7 @@ struct cam_context_bank_info {
 	bool is_qdss_allocated;
 
 	struct gen_pool *shared_mem_pool;
+	struct gen_pool *io_mem_pool;
 
 	struct cam_smmu_region_info firmware_info;
 	struct cam_smmu_region_info shared_info;
@@ -788,14 +789,14 @@ static int cam_smmu_detach_device(int idx)
 }
 
 static int cam_smmu_alloc_iova(size_t size,
-	int32_t smmu_hdl, uint32_t *iova)
+	int32_t smmu_hdl, uint32_t *iova, int region_id)
 {
 	int rc = 0;
 	int idx;
 	uint32_t vaddr = 0;
 
 	if (!iova || !size || (smmu_hdl == HANDLE_INIT)) {
-		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
+		CAM_ERR(CAM_SMMU, "Error: Input args are invalid HANDLE_INIT %x, sz %zd, iova %px", HANDLE_INIT, size, iova);
 		return -EINVAL;
 	}
 
@@ -818,17 +819,31 @@ static int cam_smmu_alloc_iova(size_t size,
 		goto get_addr_end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].shared_support) {
-		CAM_ERR(CAM_SMMU,
-			"Error: Shared memory not supported for hdl = %X",
-			smmu_hdl);
-		rc = -EINVAL;
-		goto get_addr_end;
-	}
+	if (region_id == CAM_SMMU_REGION_SHARED) {
+		if (!iommu_cb_set.cb_info[idx].shared_support) {
+			CAM_ERR(CAM_SMMU,
+				"Error: Shared memory not supported for hdl = %X",
+				smmu_hdl);
+			rc = -EINVAL;
+			goto get_addr_end;
+		}
 
-	vaddr = gen_pool_alloc(iommu_cb_set.cb_info[idx].shared_mem_pool, size);
-	if (!vaddr)
-		return -ENOMEM;
+		vaddr = gen_pool_alloc(iommu_cb_set.cb_info[idx].shared_mem_pool, size);
+		if (!vaddr)
+			return -ENOMEM;
+	} else {
+		if (!iommu_cb_set.cb_info[idx].io_support) {
+			CAM_ERR(CAM_SMMU,
+				"Error: IO memory not supported for hdl = %X",
+				smmu_hdl);
+			rc = -EINVAL;
+			goto get_addr_end;
+		}
+
+		vaddr = gen_pool_alloc(iommu_cb_set.cb_info[idx].io_mem_pool, size);
+		if (!vaddr)
+			return -ENOMEM;
+	}
 
 	*iova = vaddr;
 
@@ -837,7 +852,7 @@ get_addr_end:
 }
 
 static int cam_smmu_free_iova(uint32_t addr, size_t size,
-	int32_t smmu_hdl)
+	int32_t smmu_hdl, int region_id)
 {
 	int rc = 0;
 	int idx;
@@ -863,7 +878,10 @@ static int cam_smmu_free_iova(uint32_t addr, size_t size,
 		goto get_addr_end;
 	}
 
-	gen_pool_free(iommu_cb_set.cb_info[idx].shared_mem_pool, addr, size);
+	if (region_id == CAM_SMMU_REGION_SHARED)
+		gen_pool_free(iommu_cb_set.cb_info[idx].shared_mem_pool, addr, size);
+	else
+		gen_pool_free(iommu_cb_set.cb_info[idx].io_mem_pool, addr, size);
 
 get_addr_end:
 	return rc;
@@ -1341,43 +1359,37 @@ static int cam_smmu_map_buffer_validate(struct dma_buf *buf,
 		goto err_buf_detach;
 	}
 
-	if (region_id == CAM_SMMU_REGION_SHARED) {
-		domain = iommu_cb_set.cb_info[idx].domain;
-		if (!domain) {
-			CAM_ERR(CAM_SMMU, "CB has no domain set");
-			goto err_buf_unmap_attach;
-		}
-
-		rc = cam_smmu_alloc_iova(*len_ptr,
-			iommu_cb_set.cb_info[idx].handle,
-			&iova);
-		if (rc < 0) {
-			CAM_ERR(CAM_SMMU,
-				"Alloc failed, size=%zu, idx=%d, handle=%d",
-				*len_ptr, idx,
-				iommu_cb_set.cb_info[idx].handle);
-			goto err_buf_unmap_attach;
-		}
-
-		size = iommu_map_sg(domain, iova, table->sgl, table->orig_nents,
-				IOMMU_READ | IOMMU_WRITE);
-		if (size < 0) {
-			CAM_ERR(CAM_SMMU, "IOMMU mapping failed");
-			if (rc)
-				CAM_ERR(CAM_SMMU, "IOVA free failed");
-			rc = -ENOMEM;
-			goto err_free_iova;
-		}
-
-		CAM_DBG(CAM_SMMU, "iommu_map_sg returned iova=%pK, size=%zu",
-			iova, size);
-		*paddr_ptr = iova;
-		*len_ptr = size;
-
-	} else {
-		*paddr_ptr = sg_dma_address(table->sgl);
-		*len_ptr = (size_t)buf->size;
+	domain = iommu_cb_set.cb_info[idx].domain;
+	if (!domain) {
+		CAM_ERR(CAM_SMMU, "CB has no domain set");
+		goto err_buf_unmap_attach;
 	}
+
+	rc = cam_smmu_alloc_iova(buf->size,
+		iommu_cb_set.cb_info[idx].handle,
+		&iova, region_id);
+	if (rc < 0) {
+		CAM_ERR(CAM_SMMU,
+			"Alloc failed, size=%zu, idx=%d, handle=%x, region=%d",
+			buf->size, idx,
+			iommu_cb_set.cb_info[idx].handle, region_id);
+		goto err_buf_unmap_attach;
+	}
+
+	size = iommu_map_sg(domain, iova, table->sgl, table->orig_nents,
+			IOMMU_READ | IOMMU_WRITE);
+	if (size < 0) {
+		CAM_ERR(CAM_SMMU, "IOMMU mapping failed");
+		if (rc)
+			CAM_ERR(CAM_SMMU, "IOVA free failed");
+		rc = -ENOMEM;
+		goto err_free_iova;
+	}
+
+	CAM_DBG(CAM_SMMU, "iommu_map_sg returned iova=%pK, size=%zu",
+		iova, size);
+	*paddr_ptr = iova;
+	*len_ptr = size;
 
 	CAM_DBG(CAM_SMMU, "iova=%pK, region_id=%d, paddr=%pK, len=%d",
 		iova, region_id, *paddr_ptr, *len_ptr);
@@ -1427,12 +1439,10 @@ static int cam_smmu_map_buffer_validate(struct dma_buf *buf,
 	return 0;
 
 err_free_iova:
-	if (region_id == CAM_SMMU_REGION_SHARED) {
-		domain = iommu_cb_set.cb_info[idx].domain;
-		iommu_unmap(domain, *paddr_ptr, *len_ptr);
-		cam_smmu_free_iova(iova, size,
-				   iommu_cb_set.cb_info[idx].handle);
-	}
+	domain = iommu_cb_set.cb_info[idx].domain;
+	iommu_unmap(domain, *paddr_ptr, *len_ptr);
+	cam_smmu_free_iova(iova, size,
+			   iommu_cb_set.cb_info[idx].handle, region_id);
 err_buf_unmap_attach:
 	dma_buf_unmap_attachment(attach, table, dma_dir);
 err_buf_detach:
@@ -1514,31 +1524,29 @@ static int cam_smmu_unmap_buf_and_remove_from_list(
 		return -EINVAL;
 	}
 
-	if (mapping_info->region_id == CAM_SMMU_REGION_SHARED) {
-		CAM_DBG(CAM_SMMU,
-			"Removing SHARED buffer paddr = %pK, len = %zu",
-			(void *)mapping_info->paddr, mapping_info->len);
+	CAM_DBG(CAM_SMMU,
+		"Removing buffer paddr = %pK, len = %zu, region=%d",
+		(void *)mapping_info->paddr, mapping_info->len,
+		mapping_info->region_id);
 
-		domain = iommu_cb_set.cb_info[idx].domain;
-		size = iommu_unmap(domain,
-			mapping_info->paddr,
+	domain = iommu_cb_set.cb_info[idx].domain;
+	size = iommu_unmap(domain,
+		mapping_info->paddr,
+		mapping_info->len);
+
+	if (size != mapping_info->len) {
+		CAM_ERR(CAM_SMMU, "IOMMU unmap failed");
+		CAM_ERR(CAM_SMMU, "Unmapped = %zu, requested = %zu",
+			size,
 			mapping_info->len);
-
-		if (size != mapping_info->len) {
-			CAM_ERR(CAM_SMMU, "IOMMU unmap failed");
-			CAM_ERR(CAM_SMMU, "Unmapped = %zu, requested = %zu",
-				size,
-				mapping_info->len);
-		}
-
-		rc = cam_smmu_free_iova(mapping_info->paddr,
-			mapping_info->len,
-			iommu_cb_set.cb_info[idx].handle);
-
-		if (rc)
-			CAM_ERR(CAM_SMMU, "IOVA free failed");
-
 	}
+
+	rc = cam_smmu_free_iova(mapping_info->paddr,
+		mapping_info->len,
+		iommu_cb_set.cb_info[idx].handle, mapping_info->region_id);
+
+	if (rc)
+		CAM_ERR(CAM_SMMU, "IOVA free failed");
 
 	dma_buf_unmap_attachment(mapping_info->attach,
 		mapping_info->table, mapping_info->dir);
@@ -2115,6 +2123,28 @@ static int cam_smmu_setup_cb(struct cam_context_bank_info *cb,
 
 	/* create a virtual mapping */
 	if (cb->io_support) {
+		cb->io_mem_pool = gen_pool_create(
+			SHARED_MEM_POOL_GRANULARITY, -1);
+
+		if (!cb->io_mem_pool)
+			return -ENOMEM;
+
+		rc = gen_pool_add(cb->io_mem_pool,
+			cb->io_info.iova_start,
+			cb->io_info.iova_len,
+			-1);
+
+		CAM_DBG(CAM_SMMU, "IO mem start->%lX",
+			(unsigned long)cb->io_info.iova_start);
+		CAM_DBG(CAM_SMMU, "IO mem len->%zu",
+			cb->io_info.iova_len);
+
+		if (rc) {
+			CAM_ERR(CAM_SMMU, "Genpool io chunk creation failed");
+			gen_pool_destroy(cb->io_mem_pool);
+			cb->io_mem_pool = NULL;
+			return rc;
+		}
 		iommu_cb_set.non_fatal_fault = smmu_fatal_flag;
 	} else {
 		CAM_ERR(CAM_SMMU, "Context bank does not have IO region");

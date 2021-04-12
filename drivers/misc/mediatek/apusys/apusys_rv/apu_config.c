@@ -15,6 +15,32 @@
 #include "apu_config.h"
 #include "sw_logger.h"
 
+void apu_config_user_ptr_init(const struct mtk_apu *apu)
+{
+	struct config_v1 *config;
+	struct config_v1_entry_table *entry_table;
+
+	if (!apu || !apu->conf_buf) {
+		pr_info("%s: error\n", __func__);
+		return;
+	}
+
+	config = apu->conf_buf;
+
+	config->header_magic = 0xc0de0101;
+	config->header_rev = 0x1;
+	config->entry_offset = offsetof(struct config_v1, entry_tbl);
+	config->config_size = sizeof(struct config_v1);
+
+	entry_table = (struct config_v1_entry_table *)((void *)config +
+		config->entry_offset);
+
+	entry_table->user_entry[0] = offsetof(struct config_v1, user0_data);
+	entry_table->user_entry[1] = offsetof(struct config_v1, user1_data);
+	entry_table->user_entry[2] = offsetof(struct config_v1, user2_data);
+	entry_table->user_entry[3] = offsetof(struct config_v1, user3_data);
+}
+
 int apu_config_setup(struct mtk_apu *apu)
 {
 	int ret;
@@ -28,6 +54,8 @@ int apu_config_setup(struct mtk_apu *apu)
 	}
 
 	memset(apu->conf_buf, 0, CONFIG_SIZE);
+
+	apu_config_user_ptr_init(apu);
 
 	/* Set config addr in mbox */
 	iowrite32((u32)apu->conf_da, apu->apu_mbox + 0x48);

@@ -72,7 +72,8 @@ int reviser_set_init_info(struct mtk_apu *apu)
 		LOG_ERR("No reviser_dev_info!\n");
 		return -EINVAL;
 	}
-	rv_info = &(apu->conf_buf->reviser_init_info);
+	rv_info = (struct reviser_init_info *)
+		get_apu_config_user_ptr(apu->conf_buf, eREVISER_INIT_INFO);
 	memset((void *)rv_info, 0, sizeof(struct reviser_init_info));
 
 	if (reviser_dram_remap_init(rdv)) {

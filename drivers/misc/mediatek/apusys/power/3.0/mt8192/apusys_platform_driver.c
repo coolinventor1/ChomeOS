@@ -48,7 +48,8 @@ int power_set_chip_info(struct mtk_apu *apu)
 		return -EINVAL;
 	}
 
-	chip_data = &(apu->conf_buf->chip_data);
+	chip_data = (struct apusys_chip_data *)
+		get_apu_config_user_ptr(apu->conf_buf, eAPUSYS_CHIP_DATA);
 	memset((void *)chip_data, 0, sizeof(struct apusys_chip_data));
 
 	chip_data->s_code = apusys_chip.s_code;

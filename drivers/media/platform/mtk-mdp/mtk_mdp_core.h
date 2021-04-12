@@ -227,7 +227,7 @@ void mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
 
 void mtk_mdp_unregister_component(struct mtk_mdp_dev *mdp,
 				  struct mtk_mdp_comp *comp);
-
+#define DEBUG
 #if defined(DEBUG)
 
 #define mtk_mdp_dbg(level, fmt, args...)				 \

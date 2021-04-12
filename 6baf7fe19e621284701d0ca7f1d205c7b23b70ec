@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45600b19_a163dcfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-04-12T17:22:37Z",
+      "side": 1,
+      "message": "Manually compared the diffs against the original 5.4 CL, and verified the original CL cherry-picked cleanly on this branch.",
+      "revId": "6baf7fe19e621284701d0ca7f1d205c7b23b70ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

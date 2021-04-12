@@ -54,7 +54,7 @@ dma_addr_t __iommu_dma_alloc_iova(struct iommu_domain *domain,
 void __iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
 		dma_addr_t iova, size_t size, struct page *freelist);
 void __iommu_dma_unmap(struct iommu_domain *domain, dma_addr_t dma_addr,
-		       size_t size);
+		       size_t size, bool free_iova);
 
 #else /* CONFIG_IOMMU_DMA */
 

@@ -68,6 +68,24 @@
       "parentUuid": "e2a2716f_59e6c995",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc36d2c_ee2981bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-12T20:07:53Z",
+      "side": 1,
+      "message": "Hi Harry,\nThat would fix the potential GPU process crashes. I\u0027m still concerned with how much we\u0027ll actually be able to utilize overlays with these changes, but if the choice is between these restrictions and disabling overlays altogether, I suppose we\u0027ll take these changes.",
+      "parentUuid": "93dfb194_0335882a",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

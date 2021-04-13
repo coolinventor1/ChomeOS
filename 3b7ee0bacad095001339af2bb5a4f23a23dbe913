@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3bc7c5_52346caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351360
+      },
+      "writtenOn": "2021-04-13T05:00:54Z",
+      "side": 1,
+      "message": "stabilize branch only for Boten for FSI.",
+      "revId": "3b7ee0bacad095001339af2bb5a4f23a23dbe913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13eeb62_ee06b72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-13T08:48:37Z",
+      "side": 1,
+      "message": "BACKPORT looks correct and I don\u0027t see behavior change.\n\nnote:\nchanges that is not reorder/format:\n  BIT_TX_OFFSET_VAL     -\u003e BIT_BB_GAIN\n  BIT_EXT_TIA_BW unused -\u003e removed\n  REG_DPD_LUT3          -\u003e existing REG_DPD_CTL1_S1\n  some BIT_LB_ATT       -\u003e new BIT_RF_GAIN\n  new RF_PA",
+      "revId": "aa2abe98fa60e2ae1f1451f2609d757b514ce53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f434753a_d82219a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-13T06:53:22Z",
+      "side": 1,
+      "message": "Still hitting crbug.com/1197973. Add Disallow-Recycled-Builds and retry CQ.",
+      "revId": "1842c6152f9bdc6b658d98e1b71d0e445d4494eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

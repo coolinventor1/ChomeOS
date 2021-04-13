@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09446ef_4cb7e43f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 63
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-13T06:05:26Z",
+      "side": 1,
+      "message": "Pick: CL:2821027 (WIP: apusys/mediatek: refine config data structure)",
+      "revId": "c1b7374ef2d43c6ddb0cc28b2c35762972f96794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

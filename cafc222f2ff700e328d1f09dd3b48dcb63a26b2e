@@ -34,6 +34,24 @@
       "parentUuid": "361b9a23_99fae08c",
       "revId": "cafc222f2ff700e328d1f09dd3b48dcb63a26b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0eebca1_90299fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2021-04-13T03:57:37Z",
+      "side": 1,
+      "message": "For ACPI, whenever a host event bit is set, ACPI subsystem in the kernel ends up calling a _Qxxx method where xxx is the bit # for the host event. As part of this _Qxxx method, a Notify() call can be added to send a notification to the relevant device driver in the kernel. Example: when EC PD host event is set, _Q16 method is called which sends 0x80 Notification to ECPD device: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/coreboot/src/ec/google/chromeec/acpi/ec.asl;l\u003d354;drc\u003d3b49d1656fb82ebb7afd2145450c5da041106691\n\nThe ECPD device is defined here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/coreboot/src/ec/google/chromeec/acpi/pd.asl;l\u003d3;drc\u003dc0de4fe725c6fd386d9f26d822288cd38fc1b414 and the kernel driver that associates with this device is the one which uses _HID GOOG0003.",
+      "parentUuid": "f2fb8bec_ed958c24",
+      "revId": "cafc222f2ff700e328d1f09dd3b48dcb63a26b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

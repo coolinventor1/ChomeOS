@@ -33,6 +33,24 @@
       "message": "I don\u0027t really know tons about this code or about the x86 UART flow, sorry! Mostly my expertise is on the ARM side which doesn\u0027t use this flow...",
       "revId": "a9b601d79d2eb3ee81ca0c99e324fb16741f8db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e686a7e_17381ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-04-13T16:01:37Z",
+      "side": 1,
+      "message": "Thanks. Just double checking that it didn\u0027t affect ARM.",
+      "parentUuid": "ceae9c41_a39646ce",
+      "revId": "a9b601d79d2eb3ee81ca0c99e324fb16741f8db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

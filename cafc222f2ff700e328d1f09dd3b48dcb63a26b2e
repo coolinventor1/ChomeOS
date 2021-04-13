@@ -52,6 +52,24 @@
       "parentUuid": "f2fb8bec_ed958c24",
       "revId": "cafc222f2ff700e328d1f09dd3b48dcb63a26b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2ab227_978255a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-13T04:25:43Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/coreboot/src/ec/google/chromeec/acpi/ec.asl;l\u003d382;drc\u003d3b49d1656fb82ebb7afd2145450c5da041106691\n\nFrom the code ACPI system is already notifying the kernel when a USB MUX event is received too, so there should be no changes needed for ACPI path in cros_usbpd_notify.c, and this commit changes DT system to have same behavior as ACPI system.\n\nThanks for the answer!",
+      "parentUuid": "a0eebca1_90299fbe",
+      "revId": "cafc222f2ff700e328d1f09dd3b48dcb63a26b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

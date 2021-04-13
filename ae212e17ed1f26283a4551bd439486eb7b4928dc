@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcd2225_b896923a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2021-04-13T16:57:47Z",
+      "side": 1,
+      "message": "This cherry-picked patch fix an issue with jittering cursor on Lulu\u0027s Chromebook.",
+      "revId": "ae212e17ed1f26283a4551bd439486eb7b4928dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

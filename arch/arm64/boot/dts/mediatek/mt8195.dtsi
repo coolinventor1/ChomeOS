@@ -1937,6 +1937,7 @@
 			status = "disabled";
 			compatible = "mediatek,mt8195-dp_tx";
 			reg = <0 0x1c500000 0 0x8000>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_EPD_TX>;
 			interrupts = <GIC_SPI 676 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 

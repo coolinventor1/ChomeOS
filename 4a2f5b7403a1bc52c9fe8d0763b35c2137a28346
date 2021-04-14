@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242a354a_87b746f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-04-14T13:53:38Z",
+      "side": 1,
+      "message": "LGTM, also it looks upstream has accepted it as well.",
+      "revId": "4a2f5b7403a1bc52c9fe8d0763b35c2137a28346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

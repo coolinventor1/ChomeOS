@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5afbf13_89263371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-14T08:04:52Z",
+      "side": 1,
+      "message": "Drop reviser patch: CL:2616050,CL:2612317,CL:2771525\n - CL:2771525 is squash to drivers (CL:2587117, CL:2591862)",
+      "revId": "d8677a29758f3ed18e012c10464eff0628fa19af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

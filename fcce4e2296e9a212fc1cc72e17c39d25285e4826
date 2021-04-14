@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c50410_5b612daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-14T23:57:33Z",
+      "side": 1,
+      "message": "The patch is \"Move the lspcon resume\" but you just removed it without adding it back.",
+      "revId": "fcce4e2296e9a212fc1cc72e17c39d25285e4826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

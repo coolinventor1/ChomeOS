@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd4fab2_fd6699d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-14T15:01:08Z",
+      "side": 1,
+      "message": "Whoops! This should be b:185291382\n\n...without the \"b:\" prefix it points to crbug. The b: means to go to buganizer. You should be able to click on the link in gerrit to confirm.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "ada0c4784bde7b0e5cfacad0e6df7278d8d71f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

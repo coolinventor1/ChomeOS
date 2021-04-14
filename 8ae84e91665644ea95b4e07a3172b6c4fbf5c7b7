@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950aeda5_968c1e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-04-14T20:36:28Z",
+      "side": 1,
+      "message": "Seems that the upstream conflicting patch got picked into our 5.10",
+      "revId": "8ae84e91665644ea95b4e07a3172b6c4fbf5c7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

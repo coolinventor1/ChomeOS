@@ -16,6 +16,23 @@
       "message": "Run suite:wifi_matfunc on a Madoo DUT with the CLs, the results are green. They are likely safe, but I haven\u0027t finished reading them all. Mark Verfied+1.\n\n(note: I ran the tests with a rebased PS1, and I see no diff in the code between my rebased PS1 and PS2.)",
       "revId": "912ab87f14cfc39b34176694df7a8b7d052b9fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6f6fea_71ec740e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-14T01:54:42Z",
+      "side": 1,
+      "message": "Trigger CQ dry run for sanity check + building image for easier verification.",
+      "revId": "912ab87f14cfc39b34176694df7a8b7d052b9fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

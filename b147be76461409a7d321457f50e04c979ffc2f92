@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d54dd5a_d541509c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-14T08:04:35Z",
+      "side": 1,
+      "message": "Drop the CL and\nSquash config data structure CL to drivers:\n - apusys rv/ipi (CL:2587117)\n - power (CL:2608090)\n - vpu (CL:2608093)\n - reviser (CL:2612317)\n",
+      "revId": "b147be76461409a7d321457f50e04c979ffc2f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

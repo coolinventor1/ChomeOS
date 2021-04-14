@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caef011e_1ce1d165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305927
+      },
+      "writtenOn": "2021-04-14T22:33:50Z",
+      "side": 1,
+      "message": "With CL:2799924 and this CL, Voxel successfully reenters DP mode after a Hard Reset.",
+      "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

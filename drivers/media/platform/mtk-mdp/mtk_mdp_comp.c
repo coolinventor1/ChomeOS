@@ -193,7 +193,7 @@ int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 	return 0;
 
 put_dev:
-	of_node_put(comp->dev_node);
+	//of_node_put(comp->dev_node);
 
 	return ret;
 }

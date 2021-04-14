@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ccddc5_3f4dd10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-04-14T20:48:27Z",
+      "side": 1,
+      "message": "Apply v2 for Sean\u0027s comment. \n{;z help to merge to R90 to meet customer\u0027s checkpoint.",
+      "revId": "01a371362cd2bfb0bcabf4ed4d4f9ca9f739bb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

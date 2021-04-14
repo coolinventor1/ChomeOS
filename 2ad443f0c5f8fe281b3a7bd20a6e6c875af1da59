@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64232163_46ef9ea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 64
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-14T08:03:22Z",
+      "side": 1,
+      "message": "Drop power domain driver in misc folder: CL:2604755, CL:2604756; C:L2604757\nMove power domain to soc folder and pick upstream on-reviewing drivers.\n - Pick CL:2823454; CL:2823455; CL:2823456; CL:2823457; CL:2823458; CL:2823459 CL:2823460\n - Pick CL:2781660 for enalbe kernel config \nDrop reviser patch: CL:2616050,CL:2612317,CL:2771525\n - CL:2771525 is squash to drivers (CL:2587117, CL:2591862)\nDrop MDLA specific Kernel config: CL:2620758, CL:2617679\nSquash config data structure CL to drivers:\n - apusys rv/ipi (CL:2587117)\n - power (CL:2608090)\n - vpu (CL:2608093)\n - reviser (CL:2612317)\n",
+      "revId": "2ad443f0c5f8fe281b3a7bd20a6e6c875af1da59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

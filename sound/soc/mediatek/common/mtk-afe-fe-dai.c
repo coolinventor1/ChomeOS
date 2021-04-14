@@ -434,9 +434,12 @@ int mtk_memif_set_addr(struct mtk_base_afe *afe, int id,
 	}
 
 	/* set MSB to 33-bit */
-	if (memif->data->msb_reg >= 0)
+	if (memif->data->msb_reg)
 		mtk_regmap_update_bits(afe->regmap, memif->data->msb_reg,
 				       1, msb_at_bit33, memif->data->msb_shift);
+	if (memif->data->msb2_reg)
+		mtk_regmap_update_bits(afe->regmap, memif->data->msb2_reg,
+				       1, msb_at_bit33, memif->data->msb2_shift);
 
 	return 0;
 }
@@ -463,6 +466,10 @@ int mtk_memif_set_channel(struct mtk_base_afe *afe,
 		mono = (channel == 1) ? 0 : 1;
 	else
 		mono = (channel == 1) ? 1 : 0;
+
+	if (memif->data->int_odd_flag_reg)
+		mtk_regmap_update_bits(afe->regmap, memif->data->int_odd_flag_reg,
+				       1, mono, memif->data->int_odd_flag_shift);
 
 	return mtk_regmap_update_bits(afe->regmap, memif->data->mono_reg,
 				      1, mono, memif->data->mono_shift);

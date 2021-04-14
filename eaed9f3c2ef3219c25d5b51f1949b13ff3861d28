@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fdeb02_3be770bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-14T02:46:24Z",
+      "side": 1,
+      "message": "backport looks correct, and didn\u0027t see obvious harm.",
+      "revId": "eaed9f3c2ef3219c25d5b51f1949b13ff3861d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17138651_2af5616d",
+        "filename": "drivers/net/wireless/realtek/rtw88/reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-14T02:46:24Z",
+      "side": 1,
+      "message": "these probably should be tabs, and the later reformat patch doesn\u0027t fix this one as well.",
+      "range": {
+        "startLine": 512,
+        "startChar": 18,
+        "endLine": 512,
+        "endChar": 32
+      },
+      "revId": "eaed9f3c2ef3219c25d5b51f1949b13ff3861d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "With CL:2799924 and this CL, Voxel successfully reenters DP mode after a Hard Reset.",
       "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108a130d_c95caa36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-14T22:36:42Z",
+      "side": 1,
+      "message": "Thanks Abe. I\u0027ll send this upstream once the EC CL lands.",
+      "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

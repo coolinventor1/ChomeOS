@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d796e8_193233b4",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-04-15T15:52:40Z",
+      "side": 1,
+      "message": "This is CrOS-specific and is done because the extended info is not always needed.\n\nThe extended info is for the host storage.  It might be better this way\n\n    if (rc_blob-\u003eblob_mem \u003d\u003d VIRTGPU_BLOB_MEM_GUEST) // no host storage\n      virtio_gpu_cmd_resource_create_blob_guest(...);\n    else\n      virtio_gpu_cmd_resource_create_blob(...);\n\nBut this only makes a difference for VIRTGPU_BLOB_MEM_HOST3D_GUEST, which does not appear to have any user.  So this is just a nit.",
+      "revId": "3d6e691bfdaf89ea1ed0ad3074b30250677ba3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

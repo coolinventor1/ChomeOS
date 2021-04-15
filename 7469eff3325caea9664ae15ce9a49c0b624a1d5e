@@ -33,6 +33,29 @@
       "message": "this will enable mei driver for many devices. Are we cool w/ this? I think it\u0027s ok as the driver shouldn\u0027t bind if there\u0027s nothing responding.",
       "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae51d650_38b9e824",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2021-04-15T16:58:11Z",
+      "side": 1,
+      "message": "I thought TXE was only baytrail?  INTEL_MEI_ME should be for JSL and it should be enabled by way of INTEL_MEI_HDCP",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

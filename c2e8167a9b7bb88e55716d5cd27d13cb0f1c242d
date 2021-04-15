@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f5c816_4e0fc139",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-15T00:08:42Z",
+      "side": 1,
+      "message": "This will create significant conflicts in the future, I would much prefer we backported the pitch/stride change instead.",
+      "revId": "c2e8167a9b7bb88e55716d5cd27d13cb0f1c242d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

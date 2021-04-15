@@ -33,6 +33,23 @@
       "message": "Trigger CQ dry run for sanity check + building image for easier verification.",
       "revId": "912ab87f14cfc39b34176694df7a8b7d052b9fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57c0779_3e17de4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-15T07:16:00Z",
+      "side": 1,
+      "message": "I\u0027ll leave my CR+2 on this stack of CLs, because:\n- wifi_matfunc looks good with these changes\n- didn\u0027t see obvious harm in the CLs\n- do see performance improvement on the targeted cases (see b/185007918#comment13)\n- we likely need to cherry-pick these to R91, so it would be nice to have some time to monitor them on ToT.",
+      "revId": "912ab87f14cfc39b34176694df7a8b7d052b9fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

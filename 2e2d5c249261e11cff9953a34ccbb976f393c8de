@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8fb5c9_bd383833",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-15T00:01:05Z",
+      "side": 1,
+      "message": "You have this description for every backport, it doesn\u0027t add value if you don\u0027t explain _why_ this is necessary. In particular, it would be helpful to explain that either 1- there is a pre-existing backport which conflicts, or 2- the patch which this one depends on is too difficult to backport (and why).",
+      "revId": "2e2d5c249261e11cff9953a34ccbb976f393c8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

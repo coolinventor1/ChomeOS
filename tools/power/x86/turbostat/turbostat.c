@@ -1831,25 +1831,6 @@ int get_mp(int cpu, struct msr_counter *mp, unsigned long long *counterp)
 	return 0;
 }
 
-int get_epb(int cpu)
-{
-	char path[128 + PATH_BYTES];
-	int ret, epb = -1;
-	FILE *fp;
-
-	sprintf(path, "/sys/devices/system/cpu/cpu%d/power/energy_perf_bias", cpu);
-
-	fp = fopen_or_die(path, "r");
-
-	ret = fscanf(fp, "%d", &epb);
-	if (ret != 1)
-		err(1, "%s(%s)", __func__, path);
-
-	fclose(fp);
-
-	return epb;
-}
-
 void get_apic_id(struct thread_data *t)
 {
 	unsigned int eax, ebx, ecx, edx;
@@ -3936,8 +3917,9 @@ dump_sysfs_pstate_config(void)
  */
 int print_epb(struct thread_data *t, struct core_data *c, struct pkg_data *p)
 {
+	unsigned long long msr;
 	char *epb_string;
-	int cpu, epb;
+	int cpu;
 
 	if (!has_epb)
 		return 0;
@@ -3953,11 +3935,10 @@ int print_epb(struct thread_data *t, struct core_data *c, struct pkg_data *p)
 		return -1;
 	}
 
-	epb = get_epb(cpu);
-	if (epb < 0)
+	if (get_msr(cpu, MSR_IA32_ENERGY_PERF_BIAS, &msr))
 		return 0;
 
-	switch (epb) {
+	switch (msr & 0xF) {
 	case ENERGY_PERF_BIAS_PERFORMANCE:
 		epb_string = "performance";
 		break;
@@ -3971,7 +3952,7 @@ int print_epb(struct thread_data *t, struct core_data *c, struct pkg_data *p)
 		epb_string = "custom";
 		break;
 	}
-	fprintf(outf, "cpu%d: EPB: %d (%s)\n", cpu, epb, epb_string);
+	fprintf(outf, "cpu%d: MSR_IA32_ENERGY_PERF_BIAS: 0x%08llx (%s)\n", cpu, msr, epb_string);
 
 	return 0;
 }

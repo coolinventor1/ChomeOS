@@ -16,6 +16,24 @@
       "message": "FROMLIST links should point to the patch, not the series",
       "revId": "34a5ad10aa434726c896b788e3d78c93e2139cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c103de44_1e322b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-15T01:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02299ce2_72e68d79",
+      "revId": "34a5ad10aa434726c896b788e3d78c93e2139cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

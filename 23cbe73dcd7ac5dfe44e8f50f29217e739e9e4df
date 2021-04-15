@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8e159e_d104d998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-04-15T01:23:34Z",
+      "side": 1,
+      "message": "Merge approved，https://partnerissuetracker.corp.google.com/issues/175657089#comment24 ，please help CR +2",
+      "revId": "23cbe73dcd7ac5dfe44e8f50f29217e739e9e4df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

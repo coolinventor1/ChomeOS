@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defa0d16_28b10cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2021-04-15T06:26:07Z",
+      "side": 1,
+      "message": "@Bob @Philip, since the schedule is very tight, please help to give us some suggestion about the code #615(because we haven\u0027t use the PWM to control the GPIO, so that we have add to panel driver)",
+      "revId": "f483b98f3ce70b68be4dc15d876de8d0edaf48b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

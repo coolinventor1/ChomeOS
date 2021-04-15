@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12343be6_0137957d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-15T23:44:24Z",
+      "side": 1,
+      "message": "you fixed the whitespace here, but not upstream\n\nanyway, it\u0027s close enough, but you should probably resend upstream",
+      "revId": "76c080c03ac339db008595e8cd1daab8162f012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

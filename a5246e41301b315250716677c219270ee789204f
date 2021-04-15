@@ -86,6 +86,24 @@
       "parentUuid": "93dfb194_0335882a",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf9b963_2eb3a769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1276908
+      },
+      "writtenOn": "2021-04-15T20:45:05Z",
+      "side": 1,
+      "message": "After some more testing Siqueira reminded me that my solution will break IGT tests, so let\u0027s not do that.\n\nWhat we discovered though is that the ChromeOS compositor is not sticking to the underlay strategy for multi-plane support. If we set \"--enable-hardware-overlays\u003dunderlay,single-on-top,single-fullscreen\" the issue is gone. The quickest way forward here might be if Chrome can always use underlay strategy when running on AMD HW.",
+      "parentUuid": "3cc36d2c_ee2981bc",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

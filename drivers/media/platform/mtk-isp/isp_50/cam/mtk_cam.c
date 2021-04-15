@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/timekeeping.h>
 #include <linux/videodev2.h>
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
@@ -140,7 +141,7 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 			break;
 
 		vb = &buf->vbb.vb2_buf;
-		vb->timestamp = ktime_get_boot_ns();
+		vb->timestamp = ktime_get_boottime_ns();
 		buf->vbb.sequence = frame_seq_no++;
 		vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 		list_del(&buf->list);
@@ -1447,7 +1448,7 @@ mtk_cam_video_register_device(struct mtk_cam_dev *cam,
 	INIT_LIST_HEAD(&node->buf_list);
 	spin_lock_init(&node->buf_list_lock);
 
-	ret = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
+	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
 	if (ret) {
 		dev_err(dev, "failed to register vde:%d\n", ret);
 		goto fail_vb2_rel;

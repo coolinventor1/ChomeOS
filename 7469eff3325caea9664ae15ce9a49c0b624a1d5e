@@ -56,6 +56,23 @@
       },
       "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cacb00_81d05ede",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-15T17:25:15Z",
+      "side": 1,
+      "message": "Why \u003dy and not \u003dm like all the others ?\nAlso, why bother ? Presumably this is for Baytrail, and AFAICS Baytrail devices go EOL this year. Are we doing another uprev on those anyway ?",
+      "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

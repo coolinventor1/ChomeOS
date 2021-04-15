@@ -16,6 +16,24 @@
       "message": "patchwork links must point to the patch, not the series",
       "revId": "b689afc5ae4d92cc30028b29c08b71f7017d9358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a73e3f_61eee8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-15T01:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a636faba_7a21f8dc",
+      "revId": "b689afc5ae4d92cc30028b29c08b71f7017d9358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

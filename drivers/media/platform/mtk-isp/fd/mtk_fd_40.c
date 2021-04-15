@@ -927,7 +927,7 @@ static int mtk_fd_video_device_register(struct mtk_fd_dev *fd)
 
 	video_set_drvdata(vfd, fd);
 
-	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
+	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
 	if (ret) {
 		dev_err(dev, "Failed to register video device\n");
 		goto err_free_dev;

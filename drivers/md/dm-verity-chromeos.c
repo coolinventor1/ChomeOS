@@ -27,13 +27,20 @@
 #include <linux/module.h>
 #include <linux/mount.h>
 #include <linux/notifier.h>
+#include <linux/spinlock.h>
 #include <linux/string.h>
+#include <linux/workqueue.h>
 #include <asm/page.h>
 
 #include "dm-verity.h"
 
 #define DM_MSG_PREFIX "verity-chromeos"
 #define DMVERROR "DMVERROR"
+
+static void chromeos_invalidate_kernel(struct work_struct *work);
+static DEFINE_SPINLOCK(chromeos_invalidate_lock);
+static struct block_device *chromeos_invalidate_bdev;
+static DECLARE_WORK(chromeos_invalidate_work, chromeos_invalidate_kernel);
 
 static void chromeos_invalidate_kernel_endio(struct bio *bio)
 {
@@ -118,7 +125,18 @@ found_nothing:
 	return 0;
 }
 
-/* Replaces the first 8 bytes of a partition with DMVERROR */
+/*
+ * Invalidate the kernel which corresponds to the root block device.
+ *
+ * This function stamps DMVERROR on the beginning of the kernel partition.
+ *
+ * The kernel partition is attempted to be found by subtracting 1 from
+ *  the root partition.
+ * If that fails, then the kernel_guid commandline parameter is used to
+ *  find the kernel partition number.
+ * The DMVERROR string is stamped over only the CHROMEOS string at the
+ *  beginning of the kernel blob, leaving the rest of it intact.
+ */
 static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 {
 	int ret = 0;
@@ -230,33 +248,17 @@ failed_to_read:
 	return ret;
 }
 
-/*
- * Invalidate the kernel which corresponds to the root block device.
- *
- * This function stamps DMVERROR on the beginning of the kernel partition.
- *
- * The kernel partition is attempted to be found by subtracting 1 from
- *  the root partition.
- * If that fails, then the kernel_guid commandline parameter is used to
- *  find the kernel partition number.
- * The DMVERROR string is stamped over only the CHROMEOS string at the
- *  beginning of the kernel blob, leaving the rest of it intact.
- */
-static int chromeos_invalidate_kernel(struct block_device *root_bdev)
+static void chromeos_invalidate_kernel(struct work_struct *work)
 {
-	return chromeos_invalidate_kernel_bio(root_bdev);
-}
+	struct block_device *bdev;
+	unsigned long flags;
 
-static int error_handler(struct notifier_block *nb, unsigned long transient,
-			 void *opaque_err)
-{
-	struct dm_verity_error_state *err =
-		(struct dm_verity_error_state *) opaque_err;
-	err->behavior = DM_VERITY_ERROR_BEHAVIOR_PANIC;
-	if (transient)
-		return 0;
+	spin_lock_irqsave(&chromeos_invalidate_lock, flags);
+	bdev = chromeos_invalidate_bdev;
+	chromeos_invalidate_bdev = NULL;
+	spin_unlock_irqrestore(&chromeos_invalidate_lock, flags);
 
-	/* TODO(wad) Implement phase 2:
+	/* TODO: Implement phase 2:
 	 * - Attempt to read the dev_status_offset from the hash dev.
 	 * - If the status offset is 0, replace the first byte of the sector
 	 *   with 01 and panic().
@@ -264,8 +266,46 @@ static int error_handler(struct notifier_block *nb, unsigned long transient,
 	 *   partition, then reboot.
 	 * - make user space tools clear the last sector
 	 */
-	if (chromeos_invalidate_kernel(err->dev))
+	if (chromeos_invalidate_kernel_bio(bdev))
 		chromeos_set_need_recovery();
+
+	bdput(bdev);
+	panic("dm-verity failure");
+}
+
+static int error_handler(struct notifier_block *nb, unsigned long transient,
+			 void *opaque_err)
+{
+	struct dm_verity_error_state *err = opaque_err;
+	unsigned long flags;
+
+	if (transient) {
+		/*
+		 * Transient does not mean we'll naturally recover; it just
+		 * means we didn't actually read the data out, to see that the
+		 * disk really contains bad data. So we "just" panic.
+		 */
+		err->behavior = DM_VERITY_ERROR_BEHAVIOR_PANIC;
+		return 0;
+	}
+
+	/*
+	 * Non-transient: data is corrupt. Schedule an attempt to invalidate
+	 * the kernel partition, and in the meantime, just return EIO.
+	 */
+	err->behavior = DM_VERITY_ERROR_BEHAVIOR_EIO;
+	spin_lock_irqsave(&chromeos_invalidate_lock, flags);
+	if (!chromeos_invalidate_bdev) {
+		dev_t devt = err->dev->bd_dev;
+
+		DMERR_LIMIT("dm verity error: %u:%u, error %d, block %llu is corrupted: %s",
+			    MAJOR(devt), MINOR(devt), err->code,
+			    (u64)err->block, err->message);
+		chromeos_invalidate_bdev = bdgrab(err->dev);
+		schedule_work(&chromeos_invalidate_work);
+	}
+	spin_unlock_irqrestore(&chromeos_invalidate_lock, flags);
+
 	return 0;
 }
 

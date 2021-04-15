@@ -69,17 +69,17 @@ static int dev_wait;
 module_param(dev_wait, int, 0444);
 MODULE_PARM_DESC(dev_wait, "Wait forever for a backing device");
 
-static BLOCKING_NOTIFIER_HEAD(verity_error_notifier);
+static ATOMIC_NOTIFIER_HEAD(verity_error_notifier);
 
 int dm_verity_register_error_notifier(struct notifier_block *nb)
 {
-	return blocking_notifier_chain_register(&verity_error_notifier, nb);
+	return atomic_notifier_chain_register(&verity_error_notifier, nb);
 }
 EXPORT_SYMBOL_GPL(dm_verity_register_error_notifier);
 
 int dm_verity_unregister_error_notifier(struct notifier_block *nb)
 {
-	return blocking_notifier_chain_unregister(&verity_error_notifier, nb);
+	return atomic_notifier_chain_unregister(&verity_error_notifier, nb);
 }
 EXPORT_SYMBOL_GPL(dm_verity_unregister_error_notifier);
 
@@ -121,7 +121,7 @@ static void verity_error(struct dm_verity *v, struct dm_verity_io *io,
 		error_state.behavior = DM_VERITY_ERROR_BEHAVIOR_PANIC;
 		error_behavior = DM_VERITY_ERROR_BEHAVIOR_PANIC;
 
-		if (!blocking_notifier_call_chain(
+		if (!atomic_notifier_call_chain(
 		    &verity_error_notifier, transient, &error_state)) {
 			error_behavior = error_state.behavior;
 		}

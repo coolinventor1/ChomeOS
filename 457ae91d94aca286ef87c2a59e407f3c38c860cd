@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb15e9f4_c7f4ddbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T18:58:24Z",
+      "side": 1,
+      "message": "verbal with cindybayless@ (m90 release tpm) was that this is on stabilize: Green light with her\nverbal with ddas@ as platform TPM (hnx/ammone out) was that this is on stabilize: Green light with her.\n\nJulian, Ed: Please cross-check that I targeted the correct stabilize branch and has correct code. \n",
+      "revId": "457ae91d94aca286ef87c2a59e407f3c38c860cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

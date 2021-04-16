@@ -73,6 +73,24 @@
       "message": "Why \u003dy and not \u003dm like all the others ?\nAlso, why bother ? Presumably this is for Baytrail, and AFAICS Baytrail devices go EOL this year. Are we doing another uprev on those anyway ?",
       "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550d42ec_71d62470",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1136349
+      },
+      "writtenOn": "2021-04-16T02:15:10Z",
+      "side": 1,
+      "message": "Hi Michael, can you confirm if we don\u0027t need TXE driver for JasperLake?",
+      "parentUuid": "65cacb00_81d05ede",
+      "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

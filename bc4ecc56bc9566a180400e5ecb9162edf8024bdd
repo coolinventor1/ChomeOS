@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975a2950_c6ff2f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362837
+      },
+      "writtenOn": "2021-04-16T12:44:35Z",
+      "side": 1,
+      "message": "Please check the patchset 1 also, I had to resolve a conflict. I\u0027m not sure why the conflict happened in the first place, this should have been a clean cherry pick.",
+      "revId": "bc4ecc56bc9566a180400e5ecb9162edf8024bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80cab7c4_378a7f11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T15:11:07Z",
+      "side": 1,
+      "message": "worth naming them here as Picasso, Dali, Pollock?",
+      "revId": "b714022078087c4d31bcc3fa2e08dab3874a9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6715a156_3787dce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T15:11:07Z",
+      "side": 1,
+      "message": "This should fix several suspend/resume XHCI related problems, but it may cause resets on Bluetooth on resume, right? ",
+      "revId": "b714022078087c4d31bcc3fa2e08dab3874a9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (364491 FROMLIST: v4l2-ctrls: fix reference to freed memory)
 # SPDX-License-Identifier: GPL-2.0
 config MTK_MMC
 	tristate "MTK SD/MMC"
@@ -15,3 +16,5 @@ config MTK_MMC_EMMC_8BIT
 	bool "eMMC 8-bit support"
 	depends on MTK_MMC && RALINK_MT7628
 
+=======
+>>>>>>> BRANCH (2965db Linux 4.19.188)

@@ -86,6 +86,24 @@
       "parentUuid": "9724416a_fc877116",
       "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157e079e_a3d4e4b9",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-16T18:14:27Z",
+      "side": 1,
+      "message": "\u003e Thanks for the reply.\n\u003e Whenever Mux is updated at the same time updating the the following variable is safe. typec-\u003eports[port_num]-\u003emux_flags \u003d USB_PD_MUX_NONE\n\u003e \n\u003e Assume, the following scenario:\n\u003e  typec-\u003eports[port_num]-\u003emux_flags \u003d USB_PD_MUX_USB_ENABLED \n\u003e \n\u003e -now hard reset event came, USB Mux is configured to disconnect mode, but the above variable still has USB_PD_MUX_USB_ENABLED \n\nIf there is a mux configuration change, it should generate a separate type C event. Which will lead to the mux flags changing.\n\n\u003e \n\u003e -Now cros_typec_get_mux_info is called, by this time if EC updates the Mux state to USB mode, then Mux.resp will be \u003d USB_PD_MUX_USB_ENABLED\n\u003e \n\u003e -Because of the following condition check the USB mux is not configured to USB mode \n\u003e  if (typec-\u003eports[port_num]-\u003emux_flags \u003d\u003d mux_resp.flags)\n\u003e                 return 0;\n\nI don\u0027t believe this is a cause for concern. A hard reset doesn\u0027t translate to a disconnect *implicitly*. If an explicit disconnect event occurs, then the EC should/will surface that as a host event and it will be processed accordingly, which will take care of this. Let us avoid complicating the code further for contrived situations (as it is, the situation described in the original bug is contrived).\n\nPlease provide a \"real-world\" use case (manually doing a PD hard reset from the host side does not count) which is not solved by this patch, and we can discuss modifications.",
+      "parentUuid": "ed62231c_fa6707ae",
+      "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

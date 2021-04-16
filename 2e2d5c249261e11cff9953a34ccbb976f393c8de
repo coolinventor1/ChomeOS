@@ -34,6 +34,24 @@
       "parentUuid": "8d8fb5c9_bd383833",
       "revId": "2e2d5c249261e11cff9953a34ccbb976f393c8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c385da9_468f45f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-16T05:47:55Z",
+      "side": 1,
+      "message": "Thanks for the feed back, I have updated the commit message to be more descriptive!",
+      "parentUuid": "f989b3f3_c8baa578",
+      "revId": "2e2d5c249261e11cff9953a34ccbb976f393c8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

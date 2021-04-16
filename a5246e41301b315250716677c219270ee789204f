@@ -104,6 +104,24 @@
       "parentUuid": "3cc36d2c_ee2981bc",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f901d788_3f64d51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-04-16T17:15:04Z",
+      "side": 1,
+      "message": "To be clear, are you referring to the suggestion to not change the accept/reject criteria based on whether the cursor is enabled? Right now the v2 patch on the list removed that check. If there will be a v3 we should wait for that before accepting this version in Chrome OS.\n\nAs for setting the chrome flag, if I understand correctly this might be changing the order the strategies are evaluated, so we get a favourable one first? Sean, who can we loop in on the compositor side to better understand how this works? Also, if there is an overlay strategy that is known to play poorly on AMD, it seems we might want to remove it altogether.",
+      "parentUuid": "ddf9b963_2eb3a769",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

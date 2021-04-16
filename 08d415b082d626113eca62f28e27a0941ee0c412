@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef1817e_413128d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T18:53:32Z",
+      "side": 1,
+      "message": "nothing technically wrong here, but our plan is to put this on a stability branch rather than mainline r90 and then shift vilboz over to that stability branch. That allows the BT team time to test, along with supplying an FSI candidate in parallel without potentially impacting broader devices.\n\n  \"branch_name\": \"stabilize-13816.51.B\",\n",
+      "revId": "08d415b082d626113eca62f28e27a0941ee0c412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -68,6 +68,24 @@
       "parentUuid": "1ce6fa26_f8c01ece",
       "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed62231c_fa6707ae",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-04-16T08:23:21Z",
+      "side": 1,
+      "message": "Thanks for the reply.\nWhenever Mux is updated at the same time updating the the following variable is safe. typec-\u003eports[port_num]-\u003emux_flags \u003d USB_PD_MUX_NONE\n\nAssume, the following scenario:\n typec-\u003eports[port_num]-\u003emux_flags \u003d USB_PD_MUX_USB_ENABLED \n\n-now hard reset event came, USB Mux is configured to disconnect mode, but the above variable still has USB_PD_MUX_USB_ENABLED \n\n-Now cros_typec_get_mux_info is called, by this time if EC updates the Mux state to USB mode, then Mux.resp will be \u003d USB_PD_MUX_USB_ENABLED\n\n-Because of the following condition check the USB mux is not configured to USB mode \n if (typec-\u003eports[port_num]-\u003emux_flags \u003d\u003d mux_resp.flags)\n                return 0;",
+      "parentUuid": "9724416a_fc877116",
+      "revId": "1b1db70ed54ebbc4c64031ed620e4443c7f4a1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

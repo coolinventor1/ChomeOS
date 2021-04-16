@@ -1726,7 +1726,7 @@
 		dip: dip@15022000 {
 			compatible = "mediatek,mt8183-dip";
 			mediatek,larb = <&larb5>;
-			mediatek,mdp3 = <&mdp_rdma0>;
+			//mediatek,mdp3 = <&mdp_rdma0>;
 			mediatek,scp = <&scp>;
 			iommus = <&iommu M4U_PORT_CAM_IMGI>;
 			reg = <0 0x15022000 0 0x6000>;

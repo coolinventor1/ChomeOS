@@ -356,16 +356,6 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	if (IS_ERR(pd->smi))
 		return ERR_CAST(pd->smi);
 
-	if (pd->data->name) {
-		pd->supply = devm_regulator_get_optional(scpsys->dev, pd->data->name);
-		if (IS_ERR(pd->supply)) {
-			if (PTR_ERR(pd->supply) == -ENODEV)
-				pd->supply = NULL;
-			else
-				return ERR_CAST(pd->supply);
-		}
-	}
-
 	num_clks = of_clk_get_parent_count(node);
 	if (num_clks > 0) {
 		/* Calculate number of subsys_clks */

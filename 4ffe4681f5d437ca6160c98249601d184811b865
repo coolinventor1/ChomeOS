@@ -16,6 +16,24 @@
       "message": "Wrong patch in the commit msg",
       "revId": "4ffe4681f5d437ca6160c98249601d184811b865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7f64a7_c5658c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-16T05:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf2add7_af877369",
+      "revId": "4ffe4681f5d437ca6160c98249601d184811b865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

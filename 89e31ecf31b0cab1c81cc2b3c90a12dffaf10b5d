@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b96b09_844c9840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-04-16T12:53:17Z",
+      "side": 1,
+      "message": "I\u0027ll add more detailed cover letter next week to send this as an RFC but could you take a look at code if you have time until then?",
+      "revId": "89e31ecf31b0cab1c81cc2b3c90a12dffaf10b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

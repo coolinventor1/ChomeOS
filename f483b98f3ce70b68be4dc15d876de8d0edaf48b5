@@ -16,6 +16,24 @@
       "message": "@Bob @Philip, since the schedule is very tight, please help to give us some suggestion about the code #615(because we haven\u0027t use the PWM to control the GPIO, so that we have add to panel driver)",
       "revId": "f483b98f3ce70b68be4dc15d876de8d0edaf48b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4de523_3c3a7487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-04-16T16:53:21Z",
+      "side": 1,
+      "message": "In the bug link, Doug seems to have a different plan.\n\nIf you think it\u0027s urgent, please explain the urgency in the bug.",
+      "parentUuid": "defa0d16_28b10cc4",
+      "revId": "f483b98f3ce70b68be4dc15d876de8d0edaf48b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

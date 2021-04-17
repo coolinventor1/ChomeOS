@@ -20,6 +20,9 @@
  * @irqlock: protect data access by irq handler and work thread
  *
  * @reg_base: Mapped address of MTK Vcodec registers.
+ *
+ * @curr_ctx: The context that is waiting for codec hardware
+ *
  * @dec_irq: decoder irq resource
  * @dec_mutex: decoder hardware lock
  *
@@ -30,6 +33,8 @@ struct mtk_vdec_comp_dev {
 	struct mtk_vcodec_dev *master_dev;
 	spinlock_t irqlock;
 	void __iomem *reg_base[2];
+
+	struct mtk_vcodec_ctx *curr_ctx;
 
 	int dec_irq;
 	struct mtk_vcodec_pm pm;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0a7076_77a2e2f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344729
+      },
+      "writtenOn": "2021-04-17T15:42:41Z",
+      "side": 1,
+      "message": "Thank you all, I was out last week hence could not respond on time.",
+      "revId": "2c31b7382fbc783020d6d38a7a560801d1a58c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

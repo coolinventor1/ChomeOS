@@ -469,7 +469,7 @@ static int mtk_spmi_probe(struct platform_device *pdev)
 	ctrl->write_cmd = pmif_spmi_write_cmd;
 
 	/* re-assign of_id->data */
-	spmi_controller_set_drvdata(ctrl, of_device_get_match_data(&pdev->dev));
+	spmi_controller_set_drvdata(ctrl, (void *)of_device_get_match_data(&pdev->dev));
 	arb = spmi_controller_get_drvdata(ctrl);
 	if (!arb) {
 		err = -EINVAL;

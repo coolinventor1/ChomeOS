@@ -122,6 +122,24 @@
       "parentUuid": "ddf9b963_2eb3a769",
       "revId": "a5246e41301b315250716677c219270ee789204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7d322a_700f82f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1276908
+      },
+      "writtenOn": "2021-04-19T17:15:04Z",
+      "side": 1,
+      "message": "Sorry that comment is somewhat confusing. It was done before I gave a +1 reviewed. I was suggesting v2 of this patch and would like to go with v2. We have no v3 planned.\n\nFurther testing showed that changing the chrome flag is not working. The only way forward I see is this patch, or a fix/change in Ozone. It\u0027s probably easier to reject this from the kernel side to avoid vendor-specific policy in Chrome.",
+      "parentUuid": "f901d788_3f64d51a",
+      "revId": "a5246e41301b315250716677c219270ee789204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

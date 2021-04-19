@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27bd549_933b92a8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-19T21:48:31Z",
+      "side": 1,
+      "message": "both line 749 and 751 have the same condition? am I missing something?\n\nhdr-\u003ereset_frame_context \u003d\u003d V4L2_VP9_RESET_FRAME_CTX_SPEC",
+      "revId": "abb25037b24bf70281e29ce18466da15f962ab22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

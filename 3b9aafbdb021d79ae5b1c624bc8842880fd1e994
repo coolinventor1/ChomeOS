@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db427987_8abc1c6c",
+        "filename": "Documentation/hid/hiddev.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "Nit: \"currently\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 61
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dae2d8e_b3b7e94d",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "Why the +31?",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fc883d_dcec183f",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "Should the code check that value_count is at least 1, since the function accesses `values[0]`? (In Chromium I\u0027d use a `DCHECK` for this, not sure what the Kernel equivalent is.)",
+      "range": {
+        "startLine": 1508,
+        "startChar": 58,
+        "endLine": 1508,
+        "endChar": 69
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968a5a1b_65f43b4a",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "This ternary is getting pretty complicated; could it be split up or something to make it more readable?",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d76d0f_32e60fc4",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "Putting `offset + (n * size_in_bits) + (s * 32)` into a named variable might help.",
+      "range": {
+        "startLine": 1576,
+        "startChar": 46,
+        "endLine": 1576,
+        "endChar": 84
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1511171d_21b3840b",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2021-04-19T19:07:02Z",
+      "side": 1,
+      "message": "Need to indent this line more",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

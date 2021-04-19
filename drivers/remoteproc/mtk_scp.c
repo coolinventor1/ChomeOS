@@ -785,12 +785,12 @@ static int scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto destroy_mutex;
 
-	scp->clk = devm_clk_get(dev, "main");
-	if (IS_ERR(scp->clk)) {
-		dev_err(dev, "Failed to get clock\n");
-		ret = PTR_ERR(scp->clk);
-		goto release_dev_mem;
-	}
+	/* scp->clk = devm_clk_get(dev, "main"); */
+	/* if (IS_ERR(scp->clk)) { */
+		/* dev_err(dev, "Failed to get clock\n"); */
+		/* ret = PTR_ERR(scp->clk); */
+		/* goto release_dev_mem; */
+	/* } */
 
 	/* register SCP initialization IPI */
 	ret = scp_ipi_register(scp, SCP_IPI_INIT, scp_init_ipi_handler, scp);

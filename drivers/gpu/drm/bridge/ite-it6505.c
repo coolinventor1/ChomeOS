@@ -3065,6 +3065,7 @@ static int it6505_bridge_suspend(struct device *dev)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
+	it6505_dpcd_write(it6505, DP_SET_POWER, DP_SET_POWER_D3);
 	return it6505_poweroff(it6505);
 }
 

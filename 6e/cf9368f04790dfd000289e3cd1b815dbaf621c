@@ -16,6 +16,23 @@
       "message": "Patchset 354:\n\n* Pick CL:2784514",
       "revId": "6ecf9368f04790dfd000289e3cd1b815dbaf621c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868e87e8_72334335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 355
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-19T03:49:42Z",
+      "side": 1,
+      "message": "CL:2780994 should be dropped when rebasing onto latest chromeos-5.4.",
+      "revId": "6ecf9368f04790dfd000289e3cd1b815dbaf621c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

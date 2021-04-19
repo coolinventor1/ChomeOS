@@ -33,6 +33,23 @@
       "message": "CL:2780994 should be dropped when rebasing onto latest chromeos-5.4.",
       "revId": "6ecf9368f04790dfd000289e3cd1b815dbaf621c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b134a3d_42916bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 355
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-04-19T04:06:43Z",
+      "side": 1,
+      "message": "Note: https://crrev.com/c/2821078 has been merged, so this tot stack won\u0027t be packed into images anymore.",
+      "revId": "6ecf9368f04790dfd000289e3cd1b815dbaf621c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

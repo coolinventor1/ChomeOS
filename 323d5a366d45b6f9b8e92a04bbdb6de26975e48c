@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fe16b1_060ceee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-19T06:06:00Z",
+      "side": 1,
+      "message": "The merge request is under review in b/184284030. Will merge this one after the request is approved.",
+      "revId": "323d5a366d45b6f9b8e92a04bbdb6de26975e48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

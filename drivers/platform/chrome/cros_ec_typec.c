@@ -995,8 +995,15 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	}
 
 	/* No change needs to be made, let's exit early. */
-	if (typec->ports[port_num]->mux_flags == mux_resp.flags)
+	if (typec->ports[port_num]->mux_flags == mux_resp.flags) {
+		enum usb_role role = resp.role & PD_CTRL_RESP_ROLE_DATA? USB_ROLE_HOST : USB_ROLE_DEVICE;
+
+		/* Check and act on the usb role switch request */
+		if (usb_role_switch_get_role(typec->ports[port_num]->role_sw) != role)
+			usb_role_switch_set_role(typec->ports[port_num]->role_sw, role);
+
 		return 0;
+	}
 
 	typec->ports[port_num]->mux_flags = mux_resp.flags;
 	ret = cros_typec_configure_mux(typec, port_num, mux_resp.flags, &resp);

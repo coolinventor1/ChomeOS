@@ -16,6 +16,23 @@
       "message": "we still need to runs this through extended testing. It passed the smoke test. Please add reviewers as needed.",
       "revId": "24342376708c7fd7d157bf39699026e8c8d89387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fe0e0e_fe6a808b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1212794
+      },
+      "writtenOn": "2021-04-19T18:56:46Z",
+      "side": 1,
+      "message": "We earlier added quirk_ryzen_xhci_d3hot, now we are adding quirk_intel_iwl7000_d3hot.\nI worry that other devices might also need extra delay.\nIs there some way to increase the delay for all devices? Should we do that instead?\nWhat is the root cause for needing the extra delay for xhci and iwl7000?",
+      "revId": "24342376708c7fd7d157bf39699026e8c8d89387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

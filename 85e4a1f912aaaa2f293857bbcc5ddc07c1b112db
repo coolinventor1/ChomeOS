@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4575059_0a0ca5f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-04-19T22:12:10Z",
+      "side": 1,
+      "message": "Based on https://b.corp.google.com/issues/180070914#comment79 , it seems like the final v3 patch landed upstream. I\u0027ll leave it to Ben to figure out if he still wants to land this in R91 (it may make sense to still land this and just follow it with the revert+v3 when it\u0027s tested in main).",
+      "revId": "85e4a1f912aaaa2f293857bbcc5ddc07c1b112db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

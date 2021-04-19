@@ -359,7 +359,8 @@ static const struct mt_class mt_classes[] = {
 		.quirks = MT_QUIRK_ALWAYS_VALID |
 			MT_QUIRK_CONTACT_CNT_ACCURATE |
 			MT_QUIRK_SLOT_IS_CONTACTID |
-			MT_QUIRK_HOVERING
+			MT_QUIRK_HOVERING |
+			MT_QUIRK_SEPARATE_APP_REPORT,
 	},
 	{ .name = MT_CLS_RAZER_BLADE_STEALTH,
 		.quirks = MT_QUIRK_ALWAYS_VALID |

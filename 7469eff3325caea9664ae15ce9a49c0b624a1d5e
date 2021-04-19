@@ -91,6 +91,24 @@
       "parentUuid": "65cacb00_81d05ede",
       "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfcedaf5_6037e9d0",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1226774
+      },
+      "writtenOn": "2021-04-19T06:56:13Z",
+      "side": 1,
+      "message": "Yes, TXE driver is not necessary for JSL.",
+      "parentUuid": "550d42ec_71d62470",
+      "revId": "7469eff3325caea9664ae15ce9a49c0b624a1d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

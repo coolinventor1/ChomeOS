@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50a4cea_4013c9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-04-19T18:49:11Z",
+      "side": 1,
+      "message": "You can\u0027t BACKPORT another patch to your commit...\n\nhttps://lkml.org/lkml/2020/11/24/727 is a separate patch you need to cherrypick from UPSTREAM",
+      "revId": "35d42968c48897c2edae94b4c81ee8eae6bdc1e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

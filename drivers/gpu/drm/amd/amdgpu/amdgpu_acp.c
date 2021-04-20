@@ -248,7 +248,8 @@ static int acp_hw_init(void *handle)
 	switch (adev->asic_type) {
 	case CHIP_STONEY:
 		i2s_pdata[0].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
-			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
+			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE |
+			DW_I2S_QUIRK_STOP_ON_SHUTDOWN;
 		break;
 	default:
 		i2s_pdata[0].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET;
@@ -261,7 +262,8 @@ static int acp_hw_init(void *handle)
 	case CHIP_STONEY:
 		i2s_pdata[1].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
 			DW_I2S_QUIRK_COMP_PARAM1 |
-			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
+			DW_I2S_QUIRK_16BIT_IDX_OVERRIDE |
+			DW_I2S_QUIRK_STOP_ON_SHUTDOWN;
 		break;
 	default:
 		i2s_pdata[1].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
@@ -276,7 +278,8 @@ static int acp_hw_init(void *handle)
 	i2s_pdata[2].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET;
 	switch (adev->asic_type) {
 	case CHIP_STONEY:
-		i2s_pdata[2].quirks |= DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
+		i2s_pdata[2].quirks |= DW_I2S_QUIRK_16BIT_IDX_OVERRIDE |
+			DW_I2S_QUIRK_STOP_ON_SHUTDOWN;
 		break;
 	default:
 		break;

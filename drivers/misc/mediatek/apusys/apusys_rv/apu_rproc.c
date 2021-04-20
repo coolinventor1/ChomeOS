@@ -17,6 +17,8 @@
 #include <linux/pm_runtime.h>
 #include <linux/device.h>
 #include <linux/pm_domain.h>
+#include <linux/arm-smccc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include "apu.h"
 #include "apu_map.h"
@@ -48,15 +50,11 @@ static int apu_start(struct rproc *rproc)
 	struct device *dev = apu->dev;
 	struct apu_run *run = &apu->run;
 	struct timespec64 begin, end, delta;
-	int ns = 1; /* Non Secure */
-	int domain = 0;
-	int boundary = APU_IOMMU_BOUNDARY;
 	int ret;
 
-	apu_setup_iommu(apu, boundary, ns, domain);
-	apu_reset_mp(apu);
-	apu_setup_boot(apu);
-	apu_start_mp(apu);
+	apu_reset_mcu(apu);
+
+	apu_start_mcu(apu);
 
 	/* check if boot success */
 	ktime_get_ts64(&begin);
@@ -90,7 +88,7 @@ stop:
 		(~(0x1U << 31)), apu->apu_wdt + 4);
 	/* clear wdt interrupt */
 	iowrite32(0x1, apu->apu_wdt);
-	apu_stop_mp(apu);
+	apu_stop_mcu(apu);
 	return ret;
 }
 
@@ -98,7 +96,7 @@ static int apu_stop(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
 
-	apu_stop_mp(apu);
+	apu_stop_mcu(apu);
 	return 0;
 }
 
@@ -178,9 +176,7 @@ static int mtk_apu_genpd_notifier(struct notifier_block *nb,
 	switch (event) {
 	case GENPD_NOTIFY_OFF:
 		pr_info("%s: apu top off\n", __func__);
-		apu_stop_mp(g_apu);
-		pr_info("%s: runstall=0x%08x\n", __func__,
-			ioread32(g_apu->apu_ao_ctl + 0x8));
+		apu_stop_mcu(g_apu);
 		break;
 	case GENPD_NOTIFY_ON:
 		pr_info("%s: apu top on\n", __func__);
@@ -380,22 +376,7 @@ static int mtk_apu_runtime_suspend(struct device *dev)
 static int mtk_apu_runtime_resume(struct device *dev)
 {
 	pr_info("%s: enter\n", __func__);
-
-	apu_setup_iommu(g_apu, 0, 1, 0);
-	iowrite32(0, g_apu->apu_ao_ctl + 0x4);
-	iowrite32(0xAB, g_apu->apu_ao_ctl);
-	iowrite32(0xEA9, g_apu->md32_sysctrl);
-	iowrite32(0x0, g_apu->apu_ao_ctl + 8);
-
-	pr_info("%s: md32_sys_ctrl=0x%08x\n", __func__,
-		ioread32(g_apu->md32_sysctrl));
-	pr_info("%s: md32_boot_ctrl=0x%08x\n", __func__,
-		ioread32(g_apu->apu_ao_ctl + 0x4));
-	pr_info("%s: runstall=0x%08x\n", __func__,
-			ioread32(g_apu->apu_ao_ctl + 0x8));
-	pr_info("%s: reviser=0x%08x, 0x%08x\n", __func__,
-		ioread32(g_apu->apu_sctrl_reviser + 0x300),
-		ioread32(g_apu->apu_sctrl_reviser + 0x304));
+	apu_start_mcu(g_apu);
 
 	return 0;
 }

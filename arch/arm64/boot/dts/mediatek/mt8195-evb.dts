@@ -275,8 +275,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO8__FUNC_SDA0>,
 				 <PINMUX_GPIO9__FUNC_SCL0>;
-			bias-pull-up;
-			mediatek,rsel = <7>;
+			bias-disable;
 			mediatek,drive-strength-adv = <7>;
 		};
 	};
@@ -295,8 +294,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO12__FUNC_SDA2>,
 				 <PINMUX_GPIO13__FUNC_SCL2>;
-			bias-pull-up;
-			mediatek,rsel = <7>;
+			bias-disable;
 			mediatek,drive-strength-adv = <7>;
 		};
 	};
@@ -325,8 +323,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO29__FUNC_SCL5>,
 				 <PINMUX_GPIO30__FUNC_SDA5>;
-			bias-pull-up;
-			mediatek,rsel = <7>;
+			bias-disable;
 			mediatek,drive-strength-adv = <7>;
 		};
 	};
@@ -342,6 +339,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO27__FUNC_SCL7>,
 				 <PINMUX_GPIO28__FUNC_SDA7>;
+			bias-disable;
 		};
 	};
 
@@ -535,14 +533,14 @@
 
 &i2c2 {
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pin>;
 };
 
 &i2c3 {
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c3_pin>;
 
@@ -558,6 +556,7 @@
 
 &i2c4 {
 	status = "okay";
+	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c4_pin>;
 };

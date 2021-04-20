@@ -85,6 +85,24 @@
       "message": "Do we want to log client-\u003eaddr or orig_addr?",
       "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5754ffec_76b36898",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-04-20T22:41:37Z",
+      "side": 1,
+      "message": "It should be pretty much the same, i.e. we will end up with client-\u003eaddr equaling either 0x24 (so orig_addr \u003d 0x4a) or 0x25 (so orig_addr \u003d 0x4b). We issue that message only if all retries are unsuccessful, so there shouldn\u0027t be any other cases (unless somehow orig_addr is different from 0x4b and 0x4a, but then we don\u0027t modify client-\u003eaddr).\nIf you would prefer to log the other one (perhaps I am missing something) or both, let me know.",
+      "parentUuid": "63452f75_5ad24c85",
+      "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

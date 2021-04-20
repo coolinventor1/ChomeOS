@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c634905f_c2e9db78",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-04-20T17:42:12Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP is defined in .../include/linux/math.h",
+      "parentUuid": "13fa8efb_1a619f7d",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fc883d_dcec183f",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 1
@@ -166,6 +190,40 @@
         "endLine": 1508,
         "endChar": 69
       },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43927aeb_d7bbe0f9",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-04-20T17:42:12Z",
+      "side": 1,
+      "message": "This block is very close to the one above, could be worthwhile to break into a function",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a222e048_70d30608",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-04-20T17:42:12Z",
+      "side": 1,
+      "message": "Not sure how common this type of ternary is in the kernel (omitting the middle operand), but it seems to be a gcc specific extension, so you may want to avoid it.\n\nhttps://gcc.gnu.org/onlinedocs/gcc-2.95.3/gcc_4.html#SEC70",
       "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

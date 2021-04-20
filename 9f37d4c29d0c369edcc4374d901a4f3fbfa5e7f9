@@ -46,6 +46,30 @@
       },
       "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6b45aa_c6b03236",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1425216
+      },
+      "writtenOn": "2021-04-20T06:33:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "031b589d_172d270e",
+      "range": {
+        "startLine": 1000,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 47
+      },
+      "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

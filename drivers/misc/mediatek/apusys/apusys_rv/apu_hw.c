@@ -8,6 +8,9 @@
 #include <linux/io.h>
 #include <linux/delay.h>
 #include <linux/sched/clock.h>
+#include <linux/arm-smccc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
+
 #include <apu.h>
 
 #include "apu_config.h"
@@ -19,7 +22,20 @@ void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns, int domain)
 	iowrite32(boundary, apu->apu_sctrl_reviser + 0x300);
 	iowrite32(boundary, apu->apu_sctrl_reviser + 0x304);
 	#endif
+
+	#if 0
 	iowrite32((ns << 4) | domain, apu->apu_ao_ctl + 0x10);
+	#else
+	struct arm_smccc_res ares;
+	u32 val;
+
+	val = (ns << 4) | domain;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_IOMMU_INIT,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(apu->dev, "setup iommu fail: %lu\n", ares.a0);
+	}
+	#endif
 }
 
 void apu_reset_mp(struct mtk_apu *apu)
@@ -34,12 +50,15 @@ void apu_reset_mp(struct mtk_apu *apu)
 void apu_setup_boot(struct mtk_apu *apu)
 {
 	int boot_from_tcm;
+	struct arm_smccc_res ares;
+	u32 val;
 
 	if (TCM_OFFSET == 0)
 		boot_from_tcm = 1;
 	else
 		boot_from_tcm = 0;
 
+	#if 0
 	/* Set uP boot addr to DRAM.
 	 * If boot from tcm == 1, boot addr will always map to
 	 * 0x1d700000 no matter what value boot_addr is
@@ -48,22 +67,56 @@ void apu_setup_boot(struct mtk_apu *apu)
 
 	/* set predefined MPU region for cache access */
 	iowrite32(0xAB, apu->apu_ao_ctl);
+	#else
+	val = (u32)DRAM_IOVA_ADDR|boot_from_tcm;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_BOOT_CTRL,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(apu->dev, "setup boot ctrl fail: %lu\n", ares.a0);
+	}	
+	#endif
+	
+	
 }
 
 void apu_start_mp(struct mtk_apu *apu)
 {
+	#if 0
 	/* Release runstall */
 	iowrite32(0x0, apu->apu_ao_ctl + 8);
 	//msleep(10); /* XXX remove it */
 	//pr_info("apu boot: pc=%08x, sp=%08x\n",
 	//ioread32(apu->md32_sysctrl + 0x838),
 	//		ioread32(apu->md32_sysctrl+0x840));
+	#else
+	struct arm_smccc_res ares;
+	u32 val;
+
+	val = 0x0;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_SYS_CTRL,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(apu->dev, "start_mp sys ctrl fail: %lu\n", ares.a0);
+	}
+	#endif
 }
 
 void apu_stop_mp(struct mtk_apu *apu)
 {
+#if 0
 	/* Hold runstall */
 	iowrite32(0x1, apu->apu_ao_ctl + 8);
+#else
+	struct arm_smccc_res ares;
+	u32 val;
+	
+	val = 0x1;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_SYS_CTRL,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(apu->dev, "stop_mp sys ctrl fail: %lu\n", ares.a0);
+	}
+#endif
 }
 
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da)

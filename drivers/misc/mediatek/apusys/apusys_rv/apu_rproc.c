@@ -17,6 +17,8 @@
 #include <linux/pm_runtime.h>
 #include <linux/device.h>
 #include <linux/pm_domain.h>
+#include <linux/arm-smccc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include <apu.h>
 #include <apu_map.h>
@@ -373,13 +375,34 @@ static int mtk_apu_runtime_suspend(struct device *dev)
 
 static int mtk_apu_runtime_resume(struct device *dev)
 {
+	struct arm_smccc_res ares;
+	u32 val;
+
 	pr_info("%s: enter\n", __func__);
 
 	apu_setup_iommu(g_apu, 0, 1, 0);
+#if 0	
 	iowrite32(0, g_apu->apu_ao_ctl + 0x4);
 	iowrite32(0xAB, g_apu->apu_ao_ctl);
 	iowrite32(0xEA9, g_apu->md32_sysctrl);
 	iowrite32(0x0, g_apu->apu_ao_ctl + 8);
+#else
+	val = 0x0;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_BOOT_CTRL,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(g_apu->dev, "resume boot ctrl fail: %lu\n", ares.a0);
+	}
+
+	iowrite32(0xEA9, g_apu->md32_sysctrl);
+
+	val = 0x0;
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_SYS_CTRL,
+				val, 0, 0, 0, 0, 0, &ares);
+	if (ares.a0) {
+		dev_err(g_apu->dev, "resume sys ctrl fail: %lu\n", ares.a0);
+	}
+#endif
 
 	pr_info("%s: md32_sys_ctrl=0x%08x\n", __func__,
 		ioread32(g_apu->md32_sysctrl));

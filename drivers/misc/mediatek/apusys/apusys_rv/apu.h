@@ -9,6 +9,11 @@
 
 #include "apu_ipi.h"
 
+/* setup the SMC command ops */
+#define MTK_SIP_APU_IOMMU_INIT	(0x00)
+#define MTK_SIP_APU_BOOT_CTRL	(0x01)
+#define MTK_SIP_APU_SYS_CTRL	(0x02)
+
 struct config;
 
 /*

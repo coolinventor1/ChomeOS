@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "550305e6_c44ec321",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1380943
+      },
+      "writtenOn": "2021-04-20T09:07:06Z",
+      "side": 1,
+      "message": "\u0027cc off\u0027 and \u0027cc on\u0027 commands triggered from servo v4 debugger, peripherals connected to the servo v4 are disconnected and connected back to the target system successfully.",
+      "parentUuid": "a64afb9c_153e8ce5",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4fb2b00_93e6d602",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

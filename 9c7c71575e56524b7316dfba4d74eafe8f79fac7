@@ -103,6 +103,24 @@
       "parentUuid": "63452f75_5ad24c85",
       "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1e0905_c1266386",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1405306
+      },
+      "writtenOn": "2021-04-20T23:04:07Z",
+      "side": 1,
+      "message": "I\u0027ll admit I\u0027m not sure what values of input client-\u003eaddr are possible. For example, if the input client-\u003eaddr could be 0x27, then it\u0027s not clear at logging whether the original input was 0x27 or 0x4b. (Do we ever try to deliberately talk to the device in bootloader mode?) But if the only possible inputs are 0x4a and 0x4b, then logging either value is fine with me.",
+      "parentUuid": "5754ffec_76b36898",
+      "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

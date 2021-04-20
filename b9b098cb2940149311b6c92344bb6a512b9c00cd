@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6282303e_d9d04f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-04-20T18:05:05Z",
+      "side": 1,
+      "message": "Thanks. Do you need me to help merge this upstream too?",
+      "revId": "b9b098cb2940149311b6c92344bb6a512b9c00cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

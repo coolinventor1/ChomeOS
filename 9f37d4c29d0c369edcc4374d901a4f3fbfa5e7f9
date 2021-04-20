@@ -22,6 +22,30 @@
       },
       "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031b589d_172d270e",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-20T05:41:14Z",
+      "side": 1,
+      "message": "This approach is:\n- Cleaner/flows more logically (think of it as \"if either the USB role or the mux configuration has changed, we need to call cros_typec_configure_mux().)\n- More future proof: if other role bits need to be handled in the future, this accounts for that, instead of just PD_CTRL_RESP_ROLE_DATA. That logic can remain within cros_typec_configure_mux()",
+      "parentUuid": "0e30226e_04f0db24",
+      "range": {
+        "startLine": 1000,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 47
+      },
+      "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

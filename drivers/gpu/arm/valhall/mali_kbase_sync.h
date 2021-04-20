@@ -162,7 +162,7 @@ void kbase_sync_fence_out_remove(struct kbase_jd_atom *katom);
 static inline void kbase_sync_fence_close_fd(int fd)
 {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0)
-	ksys_close(fd);
+	ksys_close(fd); // huh
 #else
 	sys_close(fd);
 #endif

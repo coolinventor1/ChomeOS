@@ -16,6 +16,24 @@
       "message": "both line 749 and 751 have the same condition? am I missing something?\n\nhdr-\u003ereset_frame_context \u003d\u003d V4L2_VP9_RESET_FRAME_CTX_SPEC",
       "revId": "abb25037b24bf70281e29ce18466da15f962ab22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bd67f8_d7b37695",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1458120
+      },
+      "writtenOn": "2021-04-20T01:05:31Z",
+      "side": 1,
+      "message": "oh, I have to fix the bug in line 751",
+      "parentUuid": "c27bd549_933b92a8",
+      "revId": "abb25037b24bf70281e29ce18466da15f962ab22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

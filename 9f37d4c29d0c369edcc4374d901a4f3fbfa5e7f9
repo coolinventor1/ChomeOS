@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f145bf6_7845ce5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-20T07:46:03Z",
+      "side": 1,
+      "message": "Nikunj, would you like me to port the \"Tested-by\" tag from your patch version over here? I\u0027m not sure if the tester is OK with that, so I limited the tag to just you for now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "9f37d4c29d0c369edcc4374d901a4f3fbfa5e7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e30226e_04f0db24",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 3

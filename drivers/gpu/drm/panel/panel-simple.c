@@ -37,7 +37,8 @@
 #include <drm/drm_device.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
-
+#include <linux/of_gpio.h>
+#include <linux/gpio.h>
 /**
  * @modes: Pointer to array of fixed modes appropriate for this panel.  If
  *         only one mode then this can just be the address of this the mode.
@@ -54,6 +55,7 @@
  * @bus_format: See MEDIA_BUS_FMT_... defines.
  * @bus_flags: See DRM_BUS_FLAG_... defines.
  */
+static int ap_edp_gpios;
 struct panel_desc {
 	const struct drm_display_mode *modes;
 	unsigned int num_modes;
@@ -330,7 +332,9 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 		return 0;
 
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
-
+	gpio_direction_output(ap_edp_gpios, 0);
+	gpio_set_value(ap_edp_gpios, 0);
+msleep(150);
 	regulator_disable(p->supply);
 
 	p->prepared_time = 0;
@@ -382,9 +386,11 @@ static int panel_simple_prepare_once(struct drm_panel *panel)
 		dev_err(panel->dev, "failed to enable supply: %d\n", err);
 		return err;
 	}
-
+	msleep(350);
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
-
+	gpio_direction_output(ap_edp_gpios, 1);
+	gpio_set_value(ap_edp_gpios, 1);
+printk("vince debug ap_edp_gpios");
 	delay = p->desc->delay.prepare;
 	if (p->no_hpd)
 		delay += p->desc->delay.hpd_absent_delay;
@@ -575,6 +581,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	struct panel_simple *panel;
 	struct display_timing dt;
 	struct device_node *ddc;
+	struct device_node *np = NULL;
 	int err;
 
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
@@ -605,6 +612,16 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 		return err;
 	}
 
+	 np = of_find_compatible_node(NULL, NULL, "samsung,atna33xc20");
+	 if (np == NULL) {
+		dev_err(dev, "failed to support samsung atna33xc20\n", err);
+
+	} else {
+	ap_edp_gpios = of_get_named_gpio(np, "ap-edp-gpios", 0);
+	gpio_request(ap_edp_gpios, "ap-edp-gpios");
+	msleep(200);
+	gpio_set_value(ap_edp_gpios, 0);
+	}
 	err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
 	if (err) {
 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
@@ -2922,6 +2939,35 @@ static const struct panel_desc rocktech_rk070er9427 = {
 	.bus_format = MEDIA_BUS_FMT_RGB666_1X18,
 };
 
+static const struct drm_display_mode samsung_atna33xc20_mode = {
+	.clock = 138770,
+	.hdisplay = 1920,
+	.hsync_start = 1920 + 48,
+	.hsync_end = 1920 + 48 + 32,
+	.htotal = 1920 + 48 + 32 + 80,
+	.vdisplay = 1080,
+	.vsync_start = 1080 + 8,
+	.vsync_end = 1080 + 8 + 8,
+	.vtotal = 1080 + 8 + 8 + 16,
+	.vrefresh = 60,
+	.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NVSYNC,
+};
+
+static const struct panel_desc samsung_atna33xc20 = {
+	.modes = &samsung_atna33xc20_mode,
+	.num_modes = 1,
+	.bpc = 10,
+	.size = {
+		.width = 294,
+		.height = 165,
+	},
+	.delay = {
+		.hpd_absent_delay = 200,
+		.unprepare = 500,
+	},
+	.connector_type = DRM_MODE_CONNECTOR_eDP,
+};
+
 static const struct drm_display_mode samsung_lsn122dl01_c01_mode = {
 	.clock = 271560,
 	.hdisplay = 2560,
@@ -3808,6 +3854,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "rocktech,rk070er9427",
 		.data = &rocktech_rk070er9427,
+	}, {
+		.compatible = "samsung,atna33xc20",
+		.data = &samsung_atna33xc20,
 	}, {
 		.compatible = "samsung,lsn122dl01-c01",
 		.data = &samsung_lsn122dl01_c01,

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20802be_c0b78a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-04-20T16:40:12Z",
+      "side": 1,
+      "message": "I\u0027m not too fond of the current design for the hid_input_field() iterator changes, they are definitely more complicated to read. (Harry\u0027s suggestion of moving the offset calculation to a local variable sounds like a good start.)\n\nI haven\u0027t convinced myself yet that the \u0027sign extend the most significant word\u0027 logic is worth the bother, given that min/max cannot possibly be larger than 32 bits.\n\n(It is possible for min to be \u003c0, and thus the resulting field be treated as signed, but for any report larger than 32 bits the least significant words won\u0027t be sign extended anyway. Perhaps I need to look more closely into what happens if there is a 64-bit field, with range of [-100,+100], and entirely rule out some of the edge cases.)\n ",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db427987_8abc1c6c",
@@ -66,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13fa8efb_1a619f7d",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-04-20T16:40:12Z",
+      "side": 1,
+      "message": "Rounding up: I need enough \u002732-bit values\u0027 to fit all of the bits. Any suggestions on a clearer idiom would be welcome.",
+      "parentUuid": "4dae2d8e_b3b7e94d",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fc883d_dcec183f",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 1
@@ -77,6 +118,30 @@
       "writtenOn": "2021-04-19T19:07:02Z",
       "side": 1,
       "message": "Should the code check that value_count is at least 1, since the function accesses `values[0]`? (In Chromium I\u0027d use a `DCHECK` for this, not sure what the Kernel equivalent is.)",
+      "range": {
+        "startLine": 1508,
+        "startChar": 58,
+        "endLine": 1508,
+        "endChar": 69
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed217a1d_04923003",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-04-20T16:40:12Z",
+      "side": 1,
+      "message": "Eh, I can just cancel and return if there isn\u0027t one value, that\u0027s more resilient. Though certainly there will always be at least one value in the current code.",
+      "parentUuid": "89fc883d_dcec183f",
       "range": {
         "startLine": 1508,
         "startChar": 58,
@@ -117,6 +182,30 @@
       "writtenOn": "2021-04-19T19:07:02Z",
       "side": 1,
       "message": "Putting `offset + (n * size_in_bits) + (s * 32)` into a named variable might help.",
+      "range": {
+        "startLine": 1576,
+        "startChar": 46,
+        "endLine": 1576,
+        "endChar": 84
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7859255b_65e3b4f6",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-04-20T16:40:12Z",
+      "side": 1,
+      "message": "Yes, that looks like it could be an improvement.",
+      "parentUuid": "89d76d0f_32e60fc4",
       "range": {
         "startLine": 1576,
         "startChar": 46,

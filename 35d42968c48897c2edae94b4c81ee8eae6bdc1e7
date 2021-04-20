@@ -16,6 +16,24 @@
       "message": "You can\u0027t BACKPORT another patch to your commit...\n\nhttps://lkml.org/lkml/2020/11/24/727 is a separate patch you need to cherrypick from UPSTREAM",
       "revId": "35d42968c48897c2edae94b4c81ee8eae6bdc1e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2436df92_f2968865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463882
+      },
+      "writtenOn": "2021-04-20T02:51:06Z",
+      "side": 1,
+      "message": "I have done the related patch chromium:2838708, 2838709, but there are still \"Merge Conflict\" message on top.\nPlease tell me what I can do.\nThanks.",
+      "parentUuid": "c50a4cea_4013c9ef",
+      "revId": "35d42968c48897c2edae94b4c81ee8eae6bdc1e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

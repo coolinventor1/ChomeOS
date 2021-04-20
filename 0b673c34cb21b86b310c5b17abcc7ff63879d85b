@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2b8aaa_b084b1f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-20T10:42:56Z",
+      "side": 1,
+      "message": "Sounds ok, but, really, this needs to be follow-up on. Seems like CK has some good ideas about how to fix this properly...",
+      "revId": "0b673c34cb21b86b310c5b17abcc7ff63879d85b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

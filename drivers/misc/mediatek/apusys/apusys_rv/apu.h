@@ -10,6 +10,10 @@
 
 #include "apu_ipi.h"
 
+/* setup the SMC command ops */
+#define MTK_SIP_APU_START_MCU	(0x00)
+#define MTK_SIP_APU_STOP_MCU	(0x01)
+
 struct mtk_apu {
 	struct rproc *rproc;
 	struct device *dev;
@@ -91,11 +95,11 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 int apu_sysfs_init(struct platform_device *pdev);
 void apu_sysfs_remove(struct platform_device *pdev);
-void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns, int domain);
-void apu_reset_mp(struct mtk_apu *apu);
-void apu_setup_boot(struct mtk_apu *apu);
-void apu_start_mp(struct mtk_apu *apu);
-void apu_stop_mp(struct mtk_apu *apu);
+
+void apu_reset_mcu(struct mtk_apu *apu);
+int apu_start_mcu(struct mtk_apu *apu);
+int apu_stop_mcu(struct mtk_apu *apu);
+
 int apu_coredump_init(struct mtk_apu *apu);
 void apu_coredump_remove(struct mtk_apu *apu);
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da);

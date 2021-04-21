@@ -881,7 +881,9 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
 		if (!swiotlb)
 			return -ENOMEM;
 #ifdef CONFIG_ARM
-		if (!PageHighMem(pfn_to_page(PHYS_PFN(rmem->base)))) {
+		unsigned long pfn = PHYS_PFN(rmem->base);
+
+		if (!PageHighMem(pfn_to_page(pfn))) {
 			ret = -EINVAL;
 			goto cleanup;
 		}

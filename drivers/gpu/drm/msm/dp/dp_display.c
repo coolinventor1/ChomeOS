@@ -714,9 +714,15 @@ static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 	/* only handle first irq_hpd in case of multiple irs_hpd pending */
 	dp_del_event(dp, EV_IRQ_HPD_INT);
 
-	ret = dp_display_usbpd_attention_cb(&dp->pdev->dev);
-	if (ret == -ECONNRESET) { /* cable unplugged */
-		dp->core_initialized = false;
+	/*
+	 * dp core (ahb/aux clks) must be initialized before
+	 * irq_hpd be handled
+	 */
+	if (dp->core_initialized) {
+		ret = dp_display_usbpd_attention_cb(&dp->pdev->dev);
+		if (ret == -ECONNRESET) { /* cable unplugged */
+			dp->core_initialized = false;
+		}
 	}
 
 	mutex_unlock(&dp->event_mutex);

@@ -22,6 +22,30 @@
       },
       "revId": "f3c3ffce8576f674f88164b4694c925f116f4648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c521aeb_1ce65d7c",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-04-21T19:53:17Z",
+      "side": 1,
+      "message": "Yes that is correct, it will break backwards compatibility with this patch. Hence will have to select the offset based on platform.\nHow to implement it, ASL or completely in kernel, will check with Heikki too if he has any suggestions/preference.",
+      "parentUuid": "4f006488_bee69ebd",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "f3c3ffce8576f674f88164b4694c925f116f4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

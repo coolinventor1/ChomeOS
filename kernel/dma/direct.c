@@ -78,10 +78,6 @@ static bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
 
 static void __dma_direct_free_pages(struct device *dev, struct page *page, size_t size)
 {
-#ifdef CONFIG_DMA_RESTRICTED_POOL
-	if (dev_swiotlb_free(dev, page, size))
-		return;
-#endif
 	dma_free_contiguous(dev, page, size);
 }
 
@@ -93,12 +89,6 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
 	u64 phys_mask;
 
 	WARN_ON_ONCE(!PAGE_ALIGNED(size));
-
-#ifdef CONFIG_DMA_RESTRICTED_POOL
-	page = dev_swiotlb_alloc(dev, size);
-	if (page)
-		return page;
-#endif
 
 	if (attrs & DMA_ATTR_NO_WARN)
 		gfp |= __GFP_NOWARN;
@@ -144,8 +134,6 @@ static inline bool dma_should_alloc_from_pool(struct device *dev, gfp_t gfp,
 		return true;
 	if (!dma_alloc_need_uncached(dev, attrs))
 		return false;
-	if (is_dev_swiotlb_force(dev))
-		return false;
 	return true;
 }
 
@@ -160,7 +148,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
 
 	if (!IS_ENABLED(CONFIG_ARCH_HAS_DMA_SET_UNCACHED) &&
 	    !IS_ENABLED(CONFIG_DMA_DIRECT_REMAP) &&
-	    dma_alloc_need_uncached(dev, attrs) && !is_dev_swiotlb_force(dev))
+	    dma_alloc_need_uncached(dev, attrs))
 		return arch_dma_alloc(dev, size, dma_handle, gfp, attrs);
 
 	if (IS_ENABLED(CONFIG_DMA_DIRECT_REMAP) &&
@@ -262,13 +250,13 @@ void dma_direct_free(struct device *dev, size_t size,
 
 	if (!IS_ENABLED(CONFIG_ARCH_HAS_DMA_SET_UNCACHED) &&
 	    !IS_ENABLED(CONFIG_DMA_DIRECT_REMAP) &&
-	    dma_alloc_need_uncached(dev, attrs) && !is_dev_swiotlb_force(dev)) {
+	    dma_alloc_need_uncached(dev, attrs)) {
 		arch_dma_free(dev, size, cpu_addr, dma_addr, attrs);
 		return;
 	}
 
 	if ((attrs & DMA_ATTR_NO_KERNEL_MAPPING) &&
-	    !force_dma_unencrypted(dev) && !is_dev_swiotlb_force(dev)) {
+	    !force_dma_unencrypted(dev)) {
 		/* cpu_addr is a struct page cookie, not a kernel address */
 		dma_free_contiguous(dev, cpu_addr, size);
 		return;

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab95a24_37f2a620",
+        "filename": "drivers/media/pci/intel/ipu-buttress.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-21T06:03:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad7ac2a5_d47daae0",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 34
+      },
+      "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e47988_206cca8d",
@@ -173,6 +197,24 @@
       "side": 1,
       "message": "From hardware perspective, the msi was disabled for ipu6ep. pci_disable_msi() here is trying to disable the msi with some legacy IFWI, pci_disable_msi() will do nothing if msi was disabled already(no one call pci_enable_msi()).",
       "parentUuid": "f53c8687_743c565a",
+      "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a3b9af_e8ade0cf",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-21T06:03:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6aa1456a_b370ef79",
       "revId": "2f4ff191e973d79558a254bd0ed79dd7b1b4be39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

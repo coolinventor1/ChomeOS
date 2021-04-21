@@ -76,11 +76,6 @@ static bool dma_coherent_ok(struct device *dev, phys_addr_t phys, size_t size)
 			min_not_zero(dev->coherent_dma_mask, dev->bus_dma_mask);
 }
 
-static void __dma_direct_free_pages(struct device *dev, struct page *page, size_t size)
-{
-	dma_free_contiguous(dev, page, size);
-}
-
 static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
 		gfp_t gfp, unsigned long attrs)
 {
@@ -239,7 +234,7 @@ out_encrypt_pages:
 			return NULL;
 	}
 out_free_pages:
-	__dma_direct_free_pages(dev, page, size);
+	dma_free_contiguous(dev, page, size);
 	return NULL;
 }
 
@@ -272,7 +267,7 @@ void dma_direct_free(struct device *dev, size_t size,
 	if (IS_ENABLED(CONFIG_DMA_REMAP) && is_vmalloc_addr(cpu_addr))
 		vunmap(cpu_addr);
 
-	__dma_direct_free_pages(dev, dma_direct_to_page(dev, dma_addr), size);
+	dma_free_contiguous(dev, dma_direct_to_page(dev, dma_addr), size);
 }
 
 struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
@@ -303,7 +298,7 @@ done:
 	*dma_handle = phys_to_dma_direct(dev, page_to_phys(page));
 	return page;
 out_free_pages:
-	__dma_direct_free_pages(dev, page, size);
+	dma_free_contiguous(dev, page, size);
 	return NULL;
 }
 
@@ -322,7 +317,7 @@ void dma_direct_free_pages(struct device *dev, size_t size,
 	if (force_dma_unencrypted(dev))
 		set_memory_encrypted((unsigned long)vaddr, 1 << page_order);
 
-	__dma_direct_free_pages(dev, page, size);
+	dma_free_contiguous(dev, page, size);
 }
 
 #if defined(CONFIG_ARCH_HAS_SYNC_DMA_FOR_DEVICE) || \

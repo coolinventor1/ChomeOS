@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1acf31_ed0baed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-21T23:24:36Z",
+      "side": 1,
+      "message": "Looks like this has been approved for M-90 too, according to : https://buganizer.corp.google.com/issues/182826116#comment86\n\n",
+      "revId": "4949de1d684b58006653fde51733f6f7bca11250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

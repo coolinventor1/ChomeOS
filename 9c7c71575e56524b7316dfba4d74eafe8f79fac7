@@ -121,6 +121,24 @@
       "parentUuid": "5754ffec_76b36898",
       "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50c5b0c_e4ae98f9",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-04-21T09:56:20Z",
+      "side": 1,
+      "message": "I believe that the atmel touchscreen should have 0x4b address and for the touchpad it is 0x4a, at least that\u0027s what I can find in coreboot (src/mainboard/google/glados/variants/caroline/overridetree.cb).\nI suppose the other values won\u0027t be specified in ACPI/device tree.\nThough we can log orig_addr as well, it will not do any harm.",
+      "parentUuid": "8f1e0905_c1266386",
+      "revId": "9c7c71575e56524b7316dfba4d74eafe8f79fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

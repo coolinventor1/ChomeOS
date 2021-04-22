@@ -2333,6 +2333,9 @@
 			reg-names = "vdosys0_config","vdosys1_config";
 			iommus = <&iommu_vdo M4U_PORT_L0_DISP_RDMA0>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS0>;
+			clocks = <&topckgen CLK_TOP_TVDPLL1>,
+			       <&topckgen CLK_TOP_VPP_SEL>;
+			clock-names = "top_tvdpll1", "top_vpp_sel";
 		};
 
 		mutex: disp_mutex0@1c016000 {

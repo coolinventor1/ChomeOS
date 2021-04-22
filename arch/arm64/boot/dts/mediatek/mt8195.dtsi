@@ -2318,6 +2318,9 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS0>;
 			mboxes = <&gce1 0 0 CMDQ_THR_PRIO_4>,
 				 <&gce1 1 0 CMDQ_THR_PRIO_4>;
+			clocks = <&topckgen CLK_TOP_TVDPLL1>,
+			       <&topckgen CLK_TOP_VPP_SEL>;
+			clock-names = "top_tvdpll1", "top_vpp_sel";
 		};
 
 		mutex: disp_mutex0@1c016000 {

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a8806f_3639500e",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-22T05:55:20Z",
+      "side": 1,
+      "message": "Do you want to keep that gfp line before the #ifdef?\n\n(keep all the allocations next to each other)",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "823c477ba7429f42e6f2da39c42250e4257e738c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

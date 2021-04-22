@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c762dce4_3833e62b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2021-04-22T20:45:03Z",
+      "side": 1,
+      "message": "http://crrev.com/c/2831384 should fix this issue so we do not need the workaround any more. Thanks!",
+      "revId": "36da85865ddec05de7d42c8ef31aa68319c38db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

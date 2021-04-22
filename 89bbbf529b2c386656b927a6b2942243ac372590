@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492f7f4f_888a5d8b",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-22T05:28:02Z",
+      "side": 1,
+      "message": "This was not in swiotlb_init_with_tbl.\n\nI assume that\u0027s ok? Maybe nice to mention in commit message.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "89bbbf529b2c386656b927a6b2942243ac372590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

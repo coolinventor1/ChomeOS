@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8d9e85_c1c03781",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-22T05:50:42Z",
+      "side": 1,
+      "message": "? You mean swiotlb_alloc?\n\nAlso, there is a macro you can use to say that _and_ detect it.\n```\nmight_sleep()\n```",
+      "range": {
+        "startLine": 705,
+        "startChar": 4,
+        "endLine": 705,
+        "endChar": 21
+      },
+      "revId": "2f61daeaa6b976e95ad4ade9b00f4c58f10838c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -70,6 +70,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_WIN8_PTP_BUTTONS	BIT(18)
 #define MT_QUIRK_SEPARATE_APP_REPORT	BIT(19)
 #define MT_QUIRK_FORCE_MULTI_INPUT	BIT(20)
+#define MT_QUIRK_VENDOR_DEBUG		BIT(21)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -155,11 +156,18 @@ struct mt_report_data {
 	bool is_mt_collection;
 };
 
+#define MT_VENDOR_DEBUG_REPORT_CNT	0x1
+#define MT_VENDOR_DEBUG_TIMESTAMP	0x2
+
 struct mt_device {
 	struct mt_class mtclass;	/* our mt device class */
 	struct timer_list release_timer;	/* to release sticky fingers */
 	struct hid_device *hdev;	/* hid_device we're attached to */
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_*) */
+	__u32 report_cnt;	/* report count received so far */
+	__u32 timestamp;	/* chip's tick when last report issued */
+	__u32 errflags;		/* errflags of the last report */
+	__u8 debug_received;	/* are debug stored values meaningful? */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
@@ -360,6 +368,7 @@ static const struct mt_class mt_classes[] = {
 			MT_QUIRK_CONTACT_CNT_ACCURATE |
 			MT_QUIRK_SLOT_IS_CONTACTID |
 			MT_QUIRK_HOVERING |
+			MT_QUIRK_VENDOR_DEBUG |
 			MT_QUIRK_SEPARATE_APP_REPORT,
 	},
 	{ .name = MT_CLS_RAZER_BLADE_STEALTH,
@@ -1143,6 +1152,58 @@ static void mt_process_mt_event(struct hid_device *hid,
 	input_event(input, usage->type, usage->code, value);
 }
 
+static void mt_process_mt_vendor_debug(struct hid_device *hid,
+				       struct mt_application *app,
+				       struct hid_field *field,
+				       struct hid_usage *usage, __u32 value)
+{
+	struct mt_device *td = hid_get_drvdata(hid);
+	__u32 min = (__u32)field->logical_minimum;
+	__u32 max = (__u32)field->logical_maximum;
+	__s32 quirks = app->quirks;
+
+	if ((quirks & MT_QUIRK_VENDOR_DEBUG) &&
+	    (usage->hid & HID_USAGE_PAGE) == 0xff000000) {
+		switch (usage->hid & HID_USAGE) {
+		case 0x0002:
+			if (value < min || value > max)
+				hid_err(hid, "Received invalid report_cnt: %u (min: %u, max %u)\n",
+					value, min, max);
+			if (td->debug_received & MT_VENDOR_DEBUG_REPORT_CNT) {
+				if ((value != td->report_cnt + 1) &&
+				    !(value == min && td->report_cnt == max))
+					hid_err(hid, "Report counter: %u, previous: %u\n",
+						value, td->report_cnt);
+			} else {
+				td->debug_received |=
+						     MT_VENDOR_DEBUG_REPORT_CNT;
+			}
+			td->report_cnt = value;
+			break;
+		case 0x0003:
+			if (value < min || value > max)
+				hid_err(hid, "Received invalid timestamp: %u (min: %u, max %u)\n",
+					value, min, max);
+			if (td->debug_received & MT_VENDOR_DEBUG_TIMESTAMP) {
+				if (value < td->timestamp)
+					hid_err(hid, "Timestamp: %u, previous: %u\n",
+						value, td->timestamp);
+			} else {
+				td->debug_received |= MT_VENDOR_DEBUG_TIMESTAMP;
+			}
+			td->timestamp = value;
+			break;
+		case 0x0004:
+			if (value)
+				hid_err(hid, "Error flags: %#x\n", value);
+			td->errflags = value;
+			break;
+		default:
+			break;
+		}
+	}
+}
+
 static void mt_touch_report(struct hid_device *hid,
 			    struct mt_report_data *rdata)
 {
@@ -1205,10 +1266,14 @@ static void mt_touch_report(struct hid_device *hid,
 		if (!(HID_MAIN_ITEM_VARIABLE & field->flags))
 			continue;
 
-		for (n = 0; n < count; n++)
+		for (n = 0; n < count; n++) {
 			mt_process_mt_event(hid, app, field,
 					    &field->usage[n], field->value[n],
 					    first_packet);
+			mt_process_mt_vendor_debug(hid, app, field,
+						   &field->usage[n],
+						   (__u32)field->value[n]);
+		}
 	}
 
 	if (app->num_received >= app->num_expected)
@@ -1741,6 +1806,9 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 	if (mtclass->quirks & MT_QUIRK_FIX_CONST_CONTACT_ID)
 		mt_fix_const_fields(hdev, HID_DG_CONTACTID);
+
+	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG)
+		td->debug_received = 0;
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 	if (ret)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55777d04_b21d0c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-22T19:29:45Z",
+      "side": 1,
+      "message": "It looks like you\u0027re actually adding dg1_combo_phy_ddi_translations_dp_rbr_hbr() in this patch whereas upstream added in patch:\n\n```\ncommit cce73665eae238791f4342b29ca54188227717c8\nAuthor: Matt Roper \u003cmatthew.d.roper@intel.com\u003e\nDate:   Fri Jan 8 14:25:28 2021 -0800\n\n    drm/i915/dg1: Update voltage swing tables for DP\n```\n\nSo perhaps try backporting that patchset before this one",
+      "revId": "6306e237643a039ebfcc8b6da9d45a3f5dfbe0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

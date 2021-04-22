@@ -6,6 +6,7 @@
 
 #include <linux/device.h>
 #include <linux/io.h>
+#include <linux/clk.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
@@ -133,6 +134,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct platform_device *clks;
 	struct platform_device *clks1;
+	struct clk *vpp_sel_clk;
+	struct clk *tvdpll1_clk;
 	struct platform_device *drm;
 	struct mtk_mmsys *mmsys;
 	int ret;
@@ -173,6 +176,25 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		if (IS_ERR(clks1))
 			return PTR_ERR(clks1);
 	}
+	/* Set to 594 MHz */
+	tvdpll1_clk = devm_clk_get(dev, "top_tvdpll1");
+	if (IS_ERR(tvdpll1_clk)) {
+		dev_err(dev, "failed to get tvdpll1_clk\n");
+		return PTR_ERR(tvdpll1_clk);
+	}
+	vpp_sel_clk = devm_clk_get(dev, "top_vpp_sel");
+	if (IS_ERR(vpp_sel_clk)) {
+		dev_err(dev, "failed to get vpp_sel_clk\n");
+		return PTR_ERR(vpp_sel_clk);
+	}
+	clk_prepare_enable(tvdpll1_clk);
+	clk_prepare_enable(vpp_sel_clk);
+	ret = clk_set_parent(vpp_sel_clk, tvdpll1_clk);
+	if (ret) {
+		dev_err(dev, "Failed to clk_set_parent: %d\n", ret);
+	}
+	clk_disable_unprepare(vpp_sel_clk);
+	clk_disable_unprepare(tvdpll1_clk);
 
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);

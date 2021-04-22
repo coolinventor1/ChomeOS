@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f768555_4ae63919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-22T02:05:40Z",
+      "side": 1,
+      "message": "Make sure you get merge permission before applying the series. In the bug, add a hotlist for LTS-Merge-Request-86. Also, please add the new bug (b:184744648) to the commit log.",
+      "revId": "c471a0e3e033caff01ca72a574e9a636d58e6576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

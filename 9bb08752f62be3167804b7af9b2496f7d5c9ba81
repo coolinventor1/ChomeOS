@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2007c61f_b7f71872",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-04-22T17:40:25Z",
+      "side": 1,
+      "message": "this doesn\u0027t cover system v shm. i\u0027d recommend shmem_file().",
+      "range": {
+        "startLine": 2151,
+        "startChar": 32,
+        "endLine": 2151,
+        "endChar": 44
+      },
+      "revId": "9bb08752f62be3167804b7af9b2496f7d5c9ba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

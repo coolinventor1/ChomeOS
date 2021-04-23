@@ -113,6 +113,7 @@
 #include <mali_kbase_as_fault_debugfs.h>
 #include <device/mali_kbase_device.h>
 #include <context/mali_kbase_context.h>
+#include <platform/mali_kbase_config_platform.h>
 
 /* GPU IRQ Tags */
 #define	JOB_IRQ_TAG	0
@@ -4119,6 +4120,7 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 	kbdev->dev = &pdev->dev;
 	dev_set_drvdata(kbdev->dev, kbdev);
 
+	kbdev->funcs = (struct mali_platform_functions *) of_device_get_match_data(kbdev->dev);
 	err = kbase_device_init(kbdev);
 
 	if (err) {
@@ -4322,11 +4324,27 @@ static const struct dev_pm_ops kbase_pm_ops = {
 };
 
 #ifdef CONFIG_OF
+static const struct mali_platform_functions default_data = {
+	.pm_callbacks = &default_pm_callbacks,
+};
+
+static const struct mali_platform_functions mediatek_mt8183_data = {
+	.pm_callbacks = &mt8183_pm_callbacks,
+	.platform_funcs = &mt8183_platform_funcs,
+};
+
+static const struct mali_platform_functions mediatek_mt8192_data = {
+	.pm_callbacks = &mt8192_pm_callbacks,
+	.platform_funcs = &mt8192_platform_funcs,
+};
+
 static const struct of_device_id kbase_dt_ids[] = {
-	{ .compatible = "arm,malit6xx" },
-	{ .compatible = "arm,mali-midgard" },
-	{ .compatible = "arm,mali-bifrost" },
-	{ .compatible = "arm,mali-valhall" },
+	{ .compatible = "arm,malit6xx", .data = &default_data },
+	{ .compatible = "arm,mali-midgard", .data = &default_data },
+	{ .compatible = "arm,mali-bifrost", .data = &default_data },
+	{ .compatible = "arm,mali-valhall", .data = &default_data },
+	{ .compatible = "mediatek,mt8183-mali", .data = &mediatek_mt8183_data },
+	{ .compatible = "mediatek,mt8192-mali", .data = &mediatek_mt8192_data },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, kbase_dt_ids);

@@ -16,6 +16,23 @@
       "message": "Upstream tracking bug still open, ok to merge for now.",
       "revId": "39d399e2fc461ac2029bb89bd6ca0fab6387a715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e8a37b_c6aba2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-23T13:50:57Z",
+      "side": 1,
+      "message": "rust issues \n\n```\n !!! All ebuilds that could satisfy \"dev-rust/libc:0.2.81\" for /build/amd64-generic/ have been masked.\n !!! One of the following masked packages is required to complete your request:\n - dev-rust/libc-0.2.81::chromiumos (masked by: need to rebuild from source)\n (dependency required by \"@__auto_rebuild__\" [argument])\n For more information, see the MASKED PACKAGES section in the emerge\n man page or refer to the Gentoo Handbook.\n\n```",
+      "revId": "39d399e2fc461ac2029bb89bd6ca0fab6387a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

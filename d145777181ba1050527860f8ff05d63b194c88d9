@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3d6de2_ed6e4586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-04-23T09:09:35Z",
+      "side": 1,
+      "message": "LGTM, cherry-picked to chromeos-5.4 and testes on Atlas.",
+      "revId": "d145777181ba1050527860f8ff05d63b194c88d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

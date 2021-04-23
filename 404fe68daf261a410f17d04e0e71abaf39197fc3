@@ -16,6 +16,24 @@
       "message": "Friendly ping on this one.",
       "revId": "404fe68daf261a410f17d04e0e71abaf39197fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f22c06_dd0fc0f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-23T08:49:09Z",
+      "side": 1,
+      "message": "I think it\u0027s been applied upstream, so you can pull it in as a FROMGIT patch.\nPlease also apply it to chromeos-5.10.\n\nThanks!",
+      "parentUuid": "3aa7302c_290edea0",
+      "revId": "404fe68daf261a410f17d04e0e71abaf39197fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

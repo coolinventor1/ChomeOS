@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f11d877_3dc0bf1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-04-23T02:46:59Z",
+      "side": 1,
+      "message": "This may be cherry-pick to factory branch (not created yet) later.",
+      "revId": "c7812a006339853ce3fe2eef28f04302f4f0f65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

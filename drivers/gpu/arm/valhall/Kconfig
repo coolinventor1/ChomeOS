@@ -81,6 +81,13 @@ config MALI_VALHALL_DMA_FENCE
 	  This option should only be enabled if the Linux Kernel has built in
 	  support for DMA_BUF fences.
 
+
+config MALI_VALHALL_PLATFORM_MEDIATEK
+	bool "Using mediatek platform"
+	default n
+	help
+	  Say y if using "mediatek" for CONFIG_MALI_VALHALL_PLATFORM_NAME.
+
 config MALI_VALHALL_PLATFORM_NAME
 	depends on MALI_VALHALL
 	string "Platform name"

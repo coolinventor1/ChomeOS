@@ -4103,6 +4103,13 @@ int kbase_backend_devfreq_init(struct kbase_device *kbdev)
 	return 0;
 }
 
+#ifdef CONFIG_OF
+static const struct mali_platform_functions default_data = {
+	.pm_callbacks = PLATFORM_FUNCS,
+	.platform_funcs = POWER_MANAGEMENT_CALLBACKS,
+};
+#endif
+
 static int kbase_platform_device_probe(struct platform_device *pdev)
 {
 	struct kbase_device *kbdev;
@@ -4118,6 +4125,10 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 
 	kbdev->dev = &pdev->dev;
 	dev_set_drvdata(kbdev->dev, kbdev);
+
+	kbdev->funcs = (struct mali_platform_functions *) of_device_get_match_data(kbdev->dev);
+	if (!kbdev->funcs)
+		kbdev->funcs = (struct mali_platform_functions *) &default_data;
 
 	err = kbase_device_init(kbdev);
 
@@ -4322,11 +4333,28 @@ static const struct dev_pm_ops kbase_pm_ops = {
 };
 
 #ifdef CONFIG_OF
+
+#ifdef CONFIG_MALI_VALHALL_PLATFORM_MEDIATEK
+static const struct mali_platform_functions mediatek_mt8183_data = {
+	.pm_callbacks = &mt8183_pm_callbacks,
+	.platform_funcs = &mt8183_platform_funcs,
+};
+
+static const struct mali_platform_functions mediatek_mt8192_data = {
+	.pm_callbacks = &mt8192_pm_callbacks,
+	.platform_funcs = &mt8192_platform_funcs,
+};
+#endif
+
 static const struct of_device_id kbase_dt_ids[] = {
 	{ .compatible = "arm,malit6xx" },
 	{ .compatible = "arm,mali-midgard" },
 	{ .compatible = "arm,mali-bifrost" },
 	{ .compatible = "arm,mali-valhall" },
+#ifdef CONFIG_MALI_VALHALL_PLATFORM_MEDIATEK
+	{ .compatible = "mediatek,mt8183-mali", .data = &mediatek_mt8183_data },
+	{ .compatible = "mediatek,mt8192-mali", .data = &mediatek_mt8192_data },
+#endif
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, kbase_dt_ids);

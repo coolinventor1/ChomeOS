@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d1e8f5_f1cd03fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-23T05:11:43Z",
+      "side": 1,
+      "message": "Upstream tracking bug still open, ok to merge for now.",
+      "revId": "39d399e2fc461ac2029bb89bd6ca0fab6387a715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

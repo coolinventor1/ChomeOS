@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b77a98_21e17a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-23T06:49:36Z",
+      "side": 1,
+      "message": "to r/w ao/reviser register -\u003e  move to atf driver",
+      "revId": "c853d59985255da4d2979cd86d2d1f4d703b0ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

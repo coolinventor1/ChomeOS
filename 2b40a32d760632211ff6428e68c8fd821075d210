@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f7a072_3b364627",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-04-23T19:47:48Z",
+      "side": 1,
+      "message": "Nit: this should probably have a [CHROMIUM] prefix on the commit message (not sure how careful we have been about this on the -manatee kernel, but if this is intended to be merged into the main Chrome OS kernel tree, it will need one of the required tags)",
+      "revId": "2b40a32d760632211ff6428e68c8fd821075d210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

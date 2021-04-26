@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238e42f2_c174661a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-26T05:52:29Z",
+      "side": 1,
+      "message": "Both this patch and [1] has the following changes:\n\n  --- a/drivers/gpu/drm/i915/display/intel_display.c\n  +++ b/drivers/gpu/drm/i915/display/intel_display.c\n  - -static unsigned int intel_surf_alignment(const struct drm_framebuffer *fb,\n  - -\t\t\t\t\t int color_plane)\n  - +unsigned int intel_surf_alignment(const struct drm_framebuffer *fb,\n  - +\t\t\t\t  int color_plane)\n  - -static u32 intel_plane_adjust_aligned_offset(int *x, int *y,\n  - -\t\t\t\t\t     const struct intel_plane_state *state,\n  - -\t\t\t\t\t     int color_plane,\n  - -\t\t\t\t\t     u32 old_offset, u32 new_offset)\n  - +u32 intel_plane_adjust_aligned_offset(int *x, int *y,\n  - +\t\t\t\t      const struct intel_plane_state *state,\n  - +\t\t\t\t      int color_plane,\n  - +\t\t\t\t      u32 old_offset, u32 new_offset)\n\nSo I believe this -1 is a false negative. This patch and [1] are needed for the backport of [2].\n\n[1]. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2850473/1\n[2]. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2806986",
+      "revId": "a0fe694980ae7c7774d302ed22ea07b476b0e037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

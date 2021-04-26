@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8671dc8b_cc029b42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2021-04-26T23:53:20Z",
+      "side": 1,
+      "message": "nit: Add\n\nBUG\u003db:158655609",
+      "revId": "10cb9acb6f6e975602f8a167051d58bccb0fd488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9828da0_59c51147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2021-04-26T23:53:20Z",
+      "side": 1,
+      "message": "marcheu@ PTAL for final approval.",
+      "revId": "10cb9acb6f6e975602f8a167051d58bccb0fd488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

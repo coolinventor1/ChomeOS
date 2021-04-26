@@ -464,6 +464,8 @@ static void xhci_mtk_quirks(struct device *dev, struct xhci_hcd *xhci)
 	 */
 	if (xhci->hci_version < 0x100 && HCC_MAX_PSA(xhci->hcc_params) == 4)
 		xhci->quirks |= XHCI_BROKEN_STREAMS;
+	if (mtk->u2_lpm_disable)
+		xhci->quirks |= XHCI_HW_LPM_DISABLE;
 }
 
 /* called during probe() after chip reset completes */

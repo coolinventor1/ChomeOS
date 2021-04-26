@@ -1173,7 +1173,6 @@ apicinterrupt3 HYPERVISOR_CALLBACK_VECTOR \
 	xen_hvm_callback_vector xen_evtchn_do_upcall
 #endif
 
-
 #if IS_ENABLED(CONFIG_HYPERV)
 apicinterrupt3 HYPERVISOR_CALLBACK_VECTOR \
 	hyperv_callback_vector hyperv_vector_handler
@@ -1204,6 +1203,11 @@ idtentry page_fault		do_page_fault		has_error_code=1	read_cr2=1
 
 #ifdef CONFIG_KVM_GUEST
 idtentry async_page_fault	do_async_page_fault	has_error_code=1	read_cr2=1
+#endif
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING_GUEST
+apicinterrupt3 HYPERVISOR_CALLBACK_VECTOR \
+	virtual_suspend_time_vector	virtual_suspend_time_handler
 #endif
 
 #ifdef CONFIG_X86_MCE

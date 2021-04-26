@@ -16,6 +16,23 @@
       "message": "this definition pushed together with supporting new chip rts5228 at that time, \nothers code is for support new chip rts5228, but this issue only need add this definition",
       "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8caa80dc_9797e538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-04-26T05:27:42Z",
+      "side": 1,
+      "message": "Where is 90% of this patch go?",
+      "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

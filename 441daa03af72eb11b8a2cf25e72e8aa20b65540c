@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44fd05e_0f8e36bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-26T08:04:39Z",
+      "side": 1,
+      "message": "Rebase Asurada ToT - Patchset 355\n- Support iommu dma-range CL:2847843\n- update vpu reserve memory range (CL:2629208); avoid conflicting with scp in the latest Asurada ToT.",
+      "revId": "441daa03af72eb11b8a2cf25e72e8aa20b65540c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

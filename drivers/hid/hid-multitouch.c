@@ -170,8 +170,10 @@ struct mt_device {
 	__u32 report_cnt;	/* report count received so far */
 	__u32 timestamp;	/* chip's tick when last report issued */
 	__u32 errflags;		/* errflags of the last report */
+	int mt_debug_report_id;	/* debug report id, -1 = none */
 	__u8 debug_received;	/* are debug stored values meaningful? */
 	__u8 inputmode_value;	/* InputMode HID feature value */
+	__u8 mt_report_id;	/* Which input report id we receive */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
 	bool serial_maybe;	/* need to check for serial protocol */
@@ -790,6 +792,10 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 		case HID_DG_CONTACTID:
 			MT_STORE_FIELD(contactid);
 			app->touches_by_report++;
+			/* TODO: what to do with pen? */
+			dev_info(&hdev->dev, "Setting report id\n");
+			if (td->mt_report_id == -1)
+				td->mt_report_id = field->report->id;
 			return 1;
 		case HID_DG_WIDTH:
 			if (!(app->quirks & MT_QUIRK_NO_AREA))
@@ -1529,6 +1535,20 @@ static bool mt_need_to_apply_feature(struct hid_device *hdev,
 	case HID_DG_BUTTONSWITCH:
 		field->value[index] = button_switch;
 		return true;
+
+	case 0xff000005:
+	case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0005:
+		if (cls->quirks & MT_QUIRK_VENDOR_DEBUG) {
+			if (td->mt_debug_report_id == -1)
+				return false;
+			td->debug_received = 0;
+			field->value[index] = 1;
+			td->mt_report_id = td->mt_debug_report_id;
+			hid_dbg(hdev, "Will set debug mode on.\n");
+			return true;
+		} else {
+			return false;
+		}
 	}
 
 	return false; /* no need to update the report */
@@ -1705,6 +1725,46 @@ static void mt_fix_const_fields(struct hid_device *hdev, unsigned int usage)
 	}
 }
 
+static void mt_setup_debug(struct hid_device *hdev, struct mt_device *td)
+{
+	struct hid_report *report;
+	struct hid_field *field;
+	int f, u;
+
+	td->debug_received = 0;
+	td->mt_debug_report_id = -1;
+	list_for_each_entry(report,
+			    &hdev->report_enum[HID_INPUT_REPORT].report_list,
+			    list) {
+
+		if (!report->maxfield)
+			continue;
+
+		for (f = 0; f < report->maxfield; f++) {
+			field = report->field[f];
+
+			for (u = 0; u < field->report_count; u++) {
+				switch (field->usage[u].hid) {
+				case 0xff000002:
+				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0002:
+				case 0xff000003:
+				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0003:
+				case 0xff000004:
+				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0004:
+					td->mt_debug_report_id = report->id;
+					dev_info(&hdev->dev, "Debug: 0x%x\n",
+						report->id);
+					goto out;
+				default:
+					break;
+				}
+			}
+		}
+	}
+out:	return;
+}
+
+
 static void mt_release_contacts(struct hid_device *hid)
 {
 	struct hid_input *hidinput;
@@ -1770,6 +1830,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	td->hdev = hdev;
 	td->mtclass = *mtclass;
 	td->inputmode_value = MT_INPUTMODE_TOUCHSCREEN;
+	td->mt_report_id = -1;
 	hid_set_drvdata(hdev, td);
 
 	INIT_LIST_HEAD(&td->applications);
@@ -1803,7 +1864,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 		mt_fix_const_fields(hdev, HID_DG_CONTACTID);
 
 	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG)
-		td->debug_received = 0;
+		mt_setup_debug(hdev, td);
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 	if (ret)

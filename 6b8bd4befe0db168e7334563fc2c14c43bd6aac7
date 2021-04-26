@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd096cc6_ac57714f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-26T22:16:15Z",
+      "side": 1,
+      "message": "PTAL. This has been on 5.4 and various release branches without any reports of regressions.",
+      "revId": "6b8bd4befe0db168e7334563fc2c14c43bd6aac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59e3453b_4e395b34",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6092,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2021-04-26T16:55:30Z",
+      "side": 1,
+      "message": "Done, nice catch!",
+      "parentUuid": "0df8bc03_4687ce63",
+      "range": {
+        "startLine": 6092,
+        "startChar": 2,
+        "endLine": 6092,
+        "endChar": 28
+      },
+      "revId": "d756be0ae9a69200f24fd3526cf30ca8db1a545d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d380e852_2658fad0",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T21:28:50Z",
       "side": 1,
       "message": "It looks like some of the changes in here came from https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d9a81cc60796b9f86cf19245e68562750541bb575\u0026head\u003dmaster\n\nWould that commit apply somewhat cleanly above this one, modulo the fact that dm_plane_state doesn\u0027t have tiling_flags in chromeos-5.4?",
+      "range": {
+        "startLine": 7277,
+        "startChar": 2,
+        "endLine": 7278,
+        "endChar": 53
+      },
+      "revId": "d756be0ae9a69200f24fd3526cf30ca8db1a545d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d7dca2_e9d8d39b",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7278,
+      "author": {
+        "id": 1247601
+      },
+      "writtenOn": "2021-04-26T16:55:30Z",
+      "side": 1,
+      "message": "Not really, the remaining change is really just splitting out the if statement with two conditions into two.",
+      "parentUuid": "d380e852_2658fad0",
       "range": {
         "startLine": 7277,
         "startChar": 2,

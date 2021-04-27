@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c8b050_3e5746fd",
+        "filename": "drivers/gpu/arm/valhall/Kbuild",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-27T07:35:27Z",
+      "side": 0,
+      "message": "maybe an option here is to create a \"mediatek\" generic platform?",
+      "revId": "d38b0e537e6ece7222de50b6f8ae95a4cb577afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

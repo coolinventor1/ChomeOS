@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e82f03_4e741410",
+        "filename": "drivers/gpu/arm/valhall/Kbuild",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-27T07:35:27Z",
+      "side": 1,
+      "message": "We\u0027d probably want to avoid changes like this, it\u0027ll make a future DDK update a bit complicated (we\u0027d need to rebase this...)\n\nPlease also check with ARM for opinions.",
+      "revId": "cec169c99c9ca7680fa02c2df96bf53f69874516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

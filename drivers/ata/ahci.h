@@ -443,4 +443,12 @@ static inline int ahci_nr_ports(u32 cap)
 	return (cap & 0x1f) + 1;
 }
 
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+	asm volatile ("cpuid"
+		      : "=a" (magic), "=c" (magic), "=S" (magic)
+		      : "a" (magic), "c" (s), "S" (a)
+		      : "bx", "dx");
+}
+
 #endif /* _AHCI_H */

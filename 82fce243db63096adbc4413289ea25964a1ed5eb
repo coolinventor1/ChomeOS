@@ -33,6 +33,24 @@
       "message": "We could also update the EC firmware to return the chemistry... but that\u0027s a major pain with the number of devices...\n\n(I thought we needed to do update EC anyway for another reason?)",
       "revId": "82fce243db63096adbc4413289ea25964a1ed5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415eafe2_1875ef54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-27T07:33:58Z",
+      "side": 1,
+      "message": "All other properties are fixed. But it seems that we\u0027re not using LION, so it might be wrong to report LION from EC",
+      "parentUuid": "cad85358_ab03274f",
+      "revId": "82fce243db63096adbc4413289ea25964a1ed5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

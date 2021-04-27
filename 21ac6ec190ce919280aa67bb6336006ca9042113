@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e2f806_6f5b44ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-04-27T06:35:52Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, Pihsun,\n\nThis is only for factory, and we have verified it in previous build, do you think it\u0027s good to merge into factory branch?",
+      "revId": "21ac6ec190ce919280aa67bb6336006ca9042113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

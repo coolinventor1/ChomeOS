@@ -16,6 +16,23 @@
       "message": "Please fix merge conflict.",
       "revId": "8463083ecc3627add08db60d811b25a4a362fdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e15360e_18d2cbe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2021-04-27T20:35:07Z",
+      "side": 1,
+      "message": "Pending on merge request approval.",
+      "revId": "8463083ecc3627add08db60d811b25a4a362fdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

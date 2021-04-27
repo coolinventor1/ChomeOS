@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2edcfd8_c42622a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-04-27T23:23:22Z",
+      "side": 1,
+      "message": "Part of the patch series from https://patchwork.kernel.org/project/linux-arm-msm/list/?series\u003d387667\n\nPulled in relevant patches:\nclk: qcom: rpmh: Add CE clock on sdm845\ndt-bindings: clock: Add entry for crypto engine RPMH clock resource ",
+      "revId": "eeea40010b2752c2edca3edefa177ae0d9054204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

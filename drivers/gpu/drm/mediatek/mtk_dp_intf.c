@@ -646,7 +646,13 @@ static int mtk_dpintf_set_display_mode(struct mtk_dpintf *dpintf,
 	mtk_dpintf_config_color_format(dpintf, dpintf->color_format);
 
 	mtk_dpintf_mask(dpintf, DPINTF_CON, INPUT_2P_EN, INPUT_2P_EN);
-
+/*
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	mtk_dpintf_mask(dpintf, DPINTF_CON, INPUT_2P_EN, INPUT_2P_EN);
+#else
+	mtk_dpintf_mask(dpintf, DPINTF_CON, 0, INPUT_2P_EN);
+#endif
+*/
 	mtk_dpintf_sw_reset(dpintf, false);
 
 	return 0;

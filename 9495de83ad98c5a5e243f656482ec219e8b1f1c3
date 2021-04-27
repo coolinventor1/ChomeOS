@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cdec60_54aca935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-27T20:48:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t build\n\n```\n  CC      drivers/gpu/drm/i915/display/intel_hdmi.o\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/gpu/drm/i915/display/intel_hdmi.c:2461:2: error: implicit declaration of function \u0027intel_attach_hdmi_colorspace_property\u0027 [-Werror,-Wimplicit-function-declaration]\n        intel_attach_hdmi_colorspace_property(connector);\n        ^\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/gpu/drm/i915/display/intel_hdmi.c:2461:2: note: did you mean \u0027intel_attach_colorspace_property\u0027?\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/gpu/drm/i915/display/intel_connector.h:33:6: note: \u0027intel_attach_colorspace_property\u0027 declared here\nvoid intel_attach_colorspace_property(struct drm_connector *connector);\n     ^\n1 error generated.\nmake[5]: *** [/mnt/host/source/src/third_party/kernel/v5.10/scripts/Makefile.build:279: drivers/gpu/drm/i915/display/intel_hdmi.o] Error 1\n```",
+      "revId": "9495de83ad98c5a5e243f656482ec219e8b1f1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 #include <linux/of_gpio.h>
 #include <linux/of_device.h>
 #include <linux/clk.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <sound/pcm_params.h>
@@ -51,7 +52,47 @@ struct rk_i2s_dev {
 	bool rx_start;
 	bool is_master_mode;
 	const struct rk_i2s_pins *pins;
+
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *bclk_on;
+	struct pinctrl_state *bclk_off;
 };
+
+static void i2s_pinctrl_select_bclk_on(struct rk_i2s_dev *i2s)
+{
+	unsigned int val0, val1;
+
+	if (!IS_ERR(i2s->pinctrl) && !IS_ERR_OR_NULL(i2s->bclk_on)) {
+		dev_info(i2s->dev, "i2s_dbg - %s, %d DO\n", __func__, __LINE__);
+		pinctrl_select_state(i2s->pinctrl,
+				     i2s->bclk_on);
+	}
+
+	if (!IS_ERR(i2s->grf)) {
+		regmap_read(i2s->grf, 0xe01c, &val0);
+		regmap_read(i2s->grf, 0xe020, &val1);
+		dev_info(i2s->dev, "i2s_dbg - %s, %d, read grf val: 0x%04x / 0x%04x\n",
+			__func__, __LINE__, val0, val1);
+	}
+}
+
+static void i2s_pinctrl_select_bclk_off(struct rk_i2s_dev *i2s)
+{
+	unsigned int val0, val1;
+
+	if (!IS_ERR(i2s->pinctrl) && !IS_ERR_OR_NULL(i2s->bclk_off)) {
+		dev_info(i2s->dev, "i2s_dbg - %s, %d DO\n", __func__, __LINE__);
+		pinctrl_select_state(i2s->pinctrl,
+				     i2s->bclk_off);
+	}
+
+	if (!IS_ERR(i2s->grf)) {
+		regmap_read(i2s->grf, 0xe01c, &val0);
+		regmap_read(i2s->grf, 0xe020, &val1);
+		dev_info(i2s->dev, "i2s_dbg - %s, %d, read grf val: 0x%04x / 0x%04x\n",
+			__func__, __LINE__, val0, val1);
+	}
+}
 
 static int i2s_runtime_suspend(struct device *dev)
 {
@@ -317,6 +358,8 @@ static int rockchip_i2s_hw_params(struct snd_pcm_substream *substream,
 				   I2S_TXCR_VDW_MASK | I2S_TXCR_CSR_MASK,
 				   val);
 
+	printk("i2s_dbg - %s, %d, val=0x%04x\n", __func__, __LINE__, val);
+
 	if (!IS_ERR(i2s->grf) && i2s->pins) {
 		regmap_read(i2s->regmap, I2S_TXCR, &val);
 		val &= I2S_TXCR_CSR_MASK;
@@ -339,6 +382,11 @@ static int rockchip_i2s_hw_params(struct snd_pcm_substream *substream,
 		val <<= i2s->pins->shift;
 		val |= (I2S_IO_DIRECTION_MASK << i2s->pins->shift) << 16;
 		regmap_write(i2s->grf, i2s->pins->reg_offset, val);
+
+		printk("i2s_dbg - %s, %d, write grf val=0x%04x\n", __func__, __LINE__, val);
+
+		regmap_read(i2s->grf, i2s->pins->reg_offset, &val);
+		printk("i2s_dbg - %s, %d, read grf val=0x%04x\n", __func__, __LINE__, val);
 	}
 
 	regmap_update_bits(i2s->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
@@ -370,10 +418,13 @@ static int rockchip_i2s_trigger(struct snd_pcm_substream *substream,
 			rockchip_snd_rxctrl(i2s, 1);
 		else
 			rockchip_snd_txctrl(i2s, 1);
+
+		i2s_pinctrl_select_bclk_on(i2s);
 		break;
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+		i2s_pinctrl_select_bclk_off(i2s);
 		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
 			rockchip_snd_rxctrl(i2s, 0);
 		else
@@ -550,6 +601,9 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
 	int ret;
 	int val;
 
+	printk("i2s_dbg - %s, %d enter, dev_name: %s\n",
+		__func__, __LINE__, dev_name(&pdev->dev));
+
 	i2s = devm_kzalloc(&pdev->dev, sizeof(*i2s), GFP_KERNEL);
 	if (!i2s) {
 		dev_err(&pdev->dev, "Can't allocate rk_i2s_dev\n");
@@ -566,6 +620,9 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
 
 		i2s->pins = of_id->data;
 	}
+
+	printk("i2s_dbg - %s, %d i2s->grf: %p, IS_ERR: %d\n",
+		__func__, __LINE__, i2s->grf, IS_ERR(i2s->grf));
 
 	/* try to prepare related clocks */
 	i2s->hclk = devm_clk_get(&pdev->dev, "i2s_hclk");
@@ -597,6 +654,27 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
 			"Failed to initialise managed register map\n");
 		return PTR_ERR(i2s->regmap);
 	}
+
+	i2s->pinctrl = devm_pinctrl_get(&pdev->dev);
+	if (IS_ERR(i2s->pinctrl))
+		dev_err(&pdev->dev, "failed to find i2s pinctrl\n");
+
+	i2s->bclk_on = pinctrl_lookup_state(i2s->pinctrl,
+				   // PINCTRL_STATE_DEFAULT);
+				   "bclk_on");
+	if (IS_ERR_OR_NULL(i2s->bclk_on))
+		dev_err(&pdev->dev, "failed to find i2s default state\n");
+	else
+		dev_info(&pdev->dev, "find i2s bclk state\n");
+
+	i2s->bclk_off = pinctrl_lookup_state(i2s->pinctrl,
+				  "bclk_off");
+	if (IS_ERR_OR_NULL(i2s->bclk_off))
+		dev_err(&pdev->dev, "failed to find i2s gpio state\n");
+	else
+		dev_info(&pdev->dev, "find i2s bclk_off state\n");
+
+	i2s_pinctrl_select_bclk_off(i2s);
 
 	i2s->playback_dma_data.addr = res->start + I2S_TXDR;
 	i2s->playback_dma_data.addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;

@@ -51,6 +51,46 @@
       "parentUuid": "cad85358_ab03274f",
       "revId": "82fce243db63096adbc4413289ea25964a1ed5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e5d677_f75e530d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-27T07:37:20Z",
+      "side": 1,
+      "message": "I see. I think our batteries are LION.\n\nBut the warnings are too many and not very useful anyway, try to upstream?",
+      "revId": "82fce243db63096adbc4413289ea25964a1ed5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f230a54d_7b9bc8de",
+        "filename": "drivers/power/supply/sbs-battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-04-27T07:37:20Z",
+      "side": 1,
+      "message": "it\u0027d be nice if there was a way to print the warning only once _per device_ (now the warning is printed once only). But don\u0027t add code for this...",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 816,
+        "endChar": 15
+      },
+      "revId": "82fce243db63096adbc4413289ea25964a1ed5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

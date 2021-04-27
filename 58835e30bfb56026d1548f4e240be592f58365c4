@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9009e4eb_b4505c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-04-27T20:26:48Z",
+      "side": 1,
+      "message": "Regarding pulling in this fix into 4.19 ... \nWe have dependency for whole series of patches made purely by Michał Stanek for Caroline 3.18 to 4.19 kernel uprev.\ncommit f6d9d55fb0b6798907b37abb2969b904025eb190\nAuthor: Michal Stanek \u003cmst@semihalf.com\u003e\nDate:   Tue Dec 17 21:35:20 2019 +0100\n\n    CHROMIUM: Input: atmel_mxt_ts - Copy driver from 4.4\n\nBecause of that we cannot apply this fix into newer kernels.\n\nThe solution is long planed merge for fixes between ChromeOs and upstream tacked in this BUG\nhttps://buganizer.corp.google.com/issues/151417740\n\nSo to not block this any longer we should merge this into 4.19.\nAnyway the purpose of this fix is to get an idea if we have problems with i2c on Caroline while probing the touchscreen over i2c..",
+      "revId": "58835e30bfb56026d1548f4e240be592f58365c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

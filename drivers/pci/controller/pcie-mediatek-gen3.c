@@ -69,6 +69,9 @@
 #define PCIE_MSI_SET_ENABLE_REG		0x190
 #define PCIE_MSI_SET_ENABLE		GENMASK(PCIE_MSI_SET_NUM - 1, 0)
 
+#define PCIE_MISC_CTRL			0x348
+#define PCIE_MAC_DVFSRC_VLT_REQ		BIT(1)
+
 #define PCIE_MSI_SET_BASE_REG		0xc00
 #define PCIE_MSI_SET_OFFSET		0x10
 #define PCIE_MSI_SET_STATUS_OFFSET	0x04
@@ -323,6 +326,11 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 	}
 
 	mtk_pcie_enable_msi(port);
+
+	/* Disable PCIe MAC request DVFSRC vlotage */
+	val = readl_relaxed(port->base + PCIE_MISC_CTRL);
+	val |= PCIE_MAC_DVFSRC_VLT_REQ;
+	writel_relaxed(val, port->base + PCIE_MISC_CTRL);
 
 	/* Set PCIe translation windows */
 	resource_list_for_each_entry(entry, &host->windows) {

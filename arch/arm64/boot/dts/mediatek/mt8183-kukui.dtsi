@@ -113,11 +113,6 @@
 		};
 	};
 
-	max98357a: codec0 {
-		compatible = "maxim,max98357a";
-		sdmode-gpios = <&pio 175 0>;
-	};
-
 	max98357a: max98357a {
 		compatible = "maxim,max98357a";
 		sdmode-gpios = <&pio 175 0>;
@@ -139,10 +134,6 @@
 		pinctrl-1 = <&aud_pins_tdm_out_on>;
 		pinctrl-2 = <&aud_pins_tdm_out_off>;
 		status = "okay";
-	};
-
-	btsco: codec1 {
-		compatible = "linux,bt-sco";
 	};
 
 	wifi_pwrseq: wifi-pwrseq {

@@ -496,6 +496,7 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		vdec_msg_queue_wait_lat_buf_full(&inst->ctx->msg_queue);
 		return vpu_dec_reset(vpu);
 	}
+	buffer = bs->va;
 
 	lat_buf = vdec_msg_queue_get_lat_buf(&inst->ctx->msg_queue);
 	if (!lat_buf) {
@@ -511,7 +512,12 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		err = -EINVAL;
 		goto err_free_fb_out;
 	}
+	buf[bs->size] = 0;
+	buf[bs->size + 1] = 0;
+	buf[bs->size + 2] = 1;
+	buf[bs->size + 3] = 0xff;
 
+	bs->size += 4;
 	inst->vsi->dec.nal_info = buf[nal_start_idx];
 	nal_type = NAL_TYPE(buf[nal_start_idx]);
 	mtk_vcodec_debug(inst, "\n + NALU[%d] type %d +\n", inst->num_nalu,

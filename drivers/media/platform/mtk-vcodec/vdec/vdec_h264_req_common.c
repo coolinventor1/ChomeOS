@@ -285,9 +285,11 @@ void mtk_vdec_h264_update_dpb(const struct v4l2_ctrl_h264_decode_params *dec_par
 unsigned int mtk_vdec_h264_get_mv_buf_size(
 	unsigned int width, unsigned int height)
 {
-	int unit_size = (width / MB_UNIT_LEN) * (height / MB_UNIT_LEN) + 8;
+	int unit_size = (width / MB_UNIT_LEN) * ((height + 32)/ MB_UNIT_LEN);
 
-	return HW_MB_STORE_SZ * unit_size;
+	unit_size = (unit_size * 64 + 255) & ~255;
+
+	return (unit_size * 64 + 255) & ~255;
 }
 
 int mtk_vdec_h264_find_start_code(unsigned char *data, unsigned int data_sz)

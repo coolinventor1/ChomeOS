@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb4fbae_e7233d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-28T22:57:28Z",
+      "side": 1,
+      "message": "The order you picked these in breaks bisection. If you checkout (\"UPSTREAM: media: venus: hfi_plat_v6: Populate capabilities for v6\") and try to build it will fail.\n\nThis appears to be a 13-part series upstream, so the order should match how it landed unless there\u0027s a good reason. Here\u0027s how it landed upstream.\n\n```\n7371093f983d media: venus: helpers: Wire up hfi platform buffer requirements\nb8201f3ebc4c media: venus: vdec,core: Handle picture structure event\ne29929266be1 media: venus: Get codecs and capabilities from hfi platform\n3a75bf4e7925 media: venus: Add platform buffers for v6\n05ec881b218c media: venus: hfi_plat: Add hfi platform buffers ops\n869d77e70629 media: venus: hfi_plat_v6: Populate capabilities for v6\n367b619ae70d media: venus: hfi_plat: Add platform ops for getting number of VPP pipes\n8b88cabef404 media: venus: hfi_plat_v4: Populate codecs and capabilities for v4\n9822291e031f media: venus: hfi_plat: Add codecs and capabilities ops\n8f3b41dcfb9a media: venus: Rename venus_caps to hfi_plat_caps\naa6033892b1d media: venus: Create hfi platform and move vpp/vsp there\nc7f50ce507d5 media: venus: Add more capabilities and VP9 profile/levels\nd4bdba7b1cab media: venus: Delete not used core caps\n```\n\nIn addition to getting the order right, ideally it\u0027s nice to not skip patches in the middle of the series (it\u0027s OK to skip the end if we don\u0027t need it). I know we don\u0027t really need \"Delete not used core caps\" but it doesn\u0027t hurt and it\u0027s sorta nice to keep the series together. Similarly, you seem to have skipped these three:\n\n```\ne29929266be1 media: venus: Get codecs and capabilities from hfi platform\n3a75bf4e7925 media: venus: Add platform buffers for v6\n05ec881b218c media: venus: hfi_plat: Add hfi platform buffers ops\n```\n\n...but you picked one that comes after those 3:\n\n```\n7371093f983d media: venus: helpers: Wire up hfi platform buffer requirements\n```\n\nI guess that last patch doesn\u0027t build upon the previous 3?\n",
+      "revId": "993f39e631e9f63080d175c91bfe76dee3d2a412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

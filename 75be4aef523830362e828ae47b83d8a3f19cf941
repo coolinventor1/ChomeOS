@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78195f11_4f84b25e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-28T23:00:08Z",
+      "side": 1,
+      "message": "I have no idea where this was posted on the mailing lists. Either it wasn\u0027t or it was on one that Google doesn\u0027t index. In any case, I guess this is a singleton patch and I don\u0027t see anything else obviously related that landed nearby. Looks like a simple fix and seems fine to take.",
+      "revId": "75be4aef523830362e828ae47b83d8a3f19cf941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

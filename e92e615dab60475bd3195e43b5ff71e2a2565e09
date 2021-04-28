@@ -16,6 +16,24 @@
       "message": "Pending on merge request approval.",
       "revId": "e92e615dab60475bd3195e43b5ff71e2a2565e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b669028e_7189d0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388021
+      },
+      "writtenOn": "2021-04-28T03:14:37Z",
+      "side": 1,
+      "message": "the CL was raised on 4/22 and should qualify for self-merge-review - see https://issuetracker.google.com/183913219",
+      "parentUuid": "0add5ed4_bbfb0e8c",
+      "revId": "e92e615dab60475bd3195e43b5ff71e2a2565e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

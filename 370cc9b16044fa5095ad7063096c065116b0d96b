@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94139d4f_e2ae3353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-04-28T22:50:24Z",
+      "side": 1,
+      "message": "Note to the Reviewers: I will be pushing this change to mailing list after internal review, so for now tagged it with CHROMIUM.",
+      "revId": "370cc9b16044fa5095ad7063096c065116b0d96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

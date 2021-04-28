@@ -16,6 +16,24 @@
       "message": "Can you change to UPSTREAM just to make Sean-bot happy? Also, can you pick the bindings that landed with this:\n\n 28822aeae414 dt-bindings: soc: qcom: aoss: Add SC7280 compatible\n",
       "revId": "62ff8d128d268608cbaaf0ba556292aff02390e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286593b9_588a3b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1257222
+      },
+      "writtenOn": "2021-04-28T15:04:17Z",
+      "side": 1,
+      "message": "re-uploaded as UPSTREAM:\nBinding updates were clubbed along with the DT additions for the platform.",
+      "parentUuid": "d1aad8ac_b32ea3e5",
+      "revId": "62ff8d128d268608cbaaf0ba556292aff02390e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

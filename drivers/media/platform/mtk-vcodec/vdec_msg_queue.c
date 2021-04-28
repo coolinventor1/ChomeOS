@@ -86,7 +86,7 @@ struct vdec_lat_buf *vdec_msg_queue_get_lat_buf(
 
 	if (list_empty(&msg_queue->lat_queue)) {
 		mtk_v4l2_debug(3, "lat queue is NULL, num_lat = %d", msg_queue->num_lat);
-		timeout_jiff = msecs_to_jiffies(1000);
+		timeout_jiff = msecs_to_jiffies(1500);
 		ret = wait_event_timeout(msg_queue->lat_read,
 			!list_empty(&msg_queue->lat_queue), timeout_jiff);
 		if (!ret)
@@ -179,14 +179,15 @@ void vdec_msg_queue_update_ube_wptr(struct vdec_msg_queue *msg_queue,
 bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue)
 {
 	long timeout_jiff;
-	int ret;
+	int ret, i;
 
-	timeout_jiff = msecs_to_jiffies(1000);
-	ret = wait_event_timeout(msg_queue->lat_read,
-		msg_queue->num_lat == NUM_BUFFER_COUNT, timeout_jiff);
-	if (!ret) {
-		mtk_v4l2_err("failed with lat buf isn't full: %d", msg_queue->num_lat);
-		return false;
+	for (i = 0; i < NUM_BUFFER_COUNT + 2; i++) {
+		timeout_jiff = msecs_to_jiffies(1000);
+		ret = wait_event_timeout(msg_queue->lat_read,
+			msg_queue->num_lat == NUM_BUFFER_COUNT, timeout_jiff);
+		if (!ret) {
+			mtk_v4l2_err("failed with lat buf isn't full: %d", msg_queue->num_lat);
+		}
 	}
 
 	return true;
@@ -254,3 +255,28 @@ int vdec_msg_queue_core_thead(void *data)
 	mtk_v4l2_debug(3, "Video Capture Thread End");
 	return 0;
 }
+
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path)) {
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	printk("open file name(%s) sizeof = %d\n", filename, sizeof(buffer));
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+	file_path = NULL;
+	return 0;
+}
+

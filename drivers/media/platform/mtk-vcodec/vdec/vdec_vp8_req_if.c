@@ -369,7 +369,7 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 
 	/* wait decoder done interrupt */
 	err = mtk_vcodec_wait_for_core_done_ctx(inst->ctx,
-			MTK_INST_IRQ_RECEIVED, WAIT_INTR_TIMEOUT_MS);
+			MTK_INST_IRQ_RECEIVED, 50);
 	if (err)
 		inst->vsi->dec.timeout = true;
 	else

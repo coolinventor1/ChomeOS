@@ -203,6 +203,7 @@ static void mei_pxp_remove(struct mei_cl_device *cldev)
 	ret = mei_cldev_disable(cldev);
 	if (ret)
 		dev_warn(&cldev->dev, "mei_cldev_disable() failed\n");
+
 }
 
 /* fbf6fcf1-96cf-4e2e-a6a6-1bab8cbe36b1 : PAVP GUID*/

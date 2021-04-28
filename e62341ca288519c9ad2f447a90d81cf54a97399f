@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a8a1f8_5ee40be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-28T15:18:11Z",
+      "side": 1,
+      "message": "Ah, OK. I see the bindings at \u003chttps://crrev.com/c/2850500\u003e. Normally I would have expected bindings with code and dts separate, but that\u0027s fine.",
+      "revId": "e62341ca288519c9ad2f447a90d81cf54a97399f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

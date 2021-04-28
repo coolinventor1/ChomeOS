@@ -52,6 +52,23 @@
       "parentUuid": "b669028e_7189d0e0",
       "revId": "e92e615dab60475bd3195e43b5ff71e2a2565e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b97135_1c167c9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2021-04-28T17:00:16Z",
+      "side": 1,
+      "message": "Merge request has been approved.",
+      "revId": "e92e615dab60475bd3195e43b5ff71e2a2565e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

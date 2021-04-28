@@ -3642,6 +3642,20 @@
 			gpio-ranges = <&tlmm 0 0 175>;
 			wakeup-parent = <&pdc>;
 
+                        bt_en_default: bt_en_default {
+                                pinmux {
+                                        pins = "gpio85";
+                                        function = "gpio";
+                                };
+
+                                pinconf {
+                                        pins = "gpio85";
+                                        drive-strength = <2>;
+                                        output-low;
+                                        bias-pull-down;
+                                };
+                        };
+
 			dp_hot_plug_det: dp-hot-plug-det {
 				pins = "gpio47";
 				function = "dp_hot";

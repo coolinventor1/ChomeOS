@@ -33,6 +33,24 @@
       "message": "Measured 11ms on DP bridge, but 9ms on eDP bridge.\nCan we have 1ms more for better tolerance ?",
       "revId": "46ee2e0ca98103e2e4172cdff57df8784f25f42b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2a83fa_9dc5c7fe",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-28T09:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb273273_ae1fa460",
+      "revId": "46ee2e0ca98103e2e4172cdff57df8784f25f42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

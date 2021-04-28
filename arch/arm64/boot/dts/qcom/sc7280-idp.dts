@@ -388,6 +388,11 @@
 	status = "okay";
 };
 
+
+&remoteproc_wpss {
+	status = "okay";
+};
+
 &sdhc_1 {
 	status = "okay";
 
@@ -635,5 +640,12 @@
 
 	sd-cd {
 		bias-pull-up;
+	};
+};
+
+&wifi {
+	status = "okay";
+	wifi-firmware {
+		iommus = <&apps_smmu 0x1C02 0x1>;
 	};
 };

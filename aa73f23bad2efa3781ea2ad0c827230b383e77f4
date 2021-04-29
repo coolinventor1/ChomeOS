@@ -22,6 +22,30 @@
       },
       "revId": "aa73f23bad2efa3781ea2ad0c827230b383e77f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e099f1f_df01b1d2",
+        "filename": "drivers/gpu/drm/i915/display/intel_display.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-29T20:16:17Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, I have remove the duplicated code. Sean Bot complained about this patch being a backport, so I changed it to UPSTREAM, but left the conflicts I had.",
+      "parentUuid": "f151984a_55cf08f7",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 42
+      },
+      "revId": "aa73f23bad2efa3781ea2ad0c827230b383e77f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

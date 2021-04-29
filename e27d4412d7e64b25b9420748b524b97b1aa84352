@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b6f6f3_ecf5a129",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-29T18:50:55Z",
+      "side": 1,
+      "message": "sometimes it\u0027s useful to document what/why things conflicted. in this case, it\u0027s the missing napi_prefer_busy_poll() feature -- which also affects subsequent backports. I think that\u0027s worth mentioning.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "e27d4412d7e64b25b9420748b524b97b1aa84352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c151c98a_1d65a311",

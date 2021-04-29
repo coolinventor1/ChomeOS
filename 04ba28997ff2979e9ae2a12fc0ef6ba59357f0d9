@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d163e532_a4dc6f7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-29T20:49:48Z",
+      "side": 1,
+      "message": "The XHCI fix attempt using port disable before port reset. applies to PCO and RV2 APUs. and probably more",
+      "revId": "04ba28997ff2979e9ae2a12fc0ef6ba59357f0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

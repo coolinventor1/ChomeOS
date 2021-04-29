@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d9f193_00db3930",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-29T09:40:04Z",
+      "side": 1,
+      "message": "Since this dts is for both many mt8183 devices, I think the naming can be more generic, insteed of ts3a227e-max98357a.",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 57
+      },
+      "revId": "604cc2ffa7a8682b50ddce2abe1b554e2af156ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f215ffe_8fc19841",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-29T09:40:04Z",
+      "side": 1,
+      "message": "this is not used for krane. Will see error if add this for krane.",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "604cc2ffa7a8682b50ddce2abe1b554e2af156ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -641,16 +641,12 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 					       vb->planes[i].data_offset;
 	    if(MDP_COLOR_IS_UFP(b->format.colorformat))
 	    {
-	        exsize = ((b->format.plane_fmt[0].size>>8) + 128);
 	        if(i == 0)
-	            exsize = (exsize + 63) & (~63);
-
+	        	exsize = ((((b->format.plane_fmt[0].size + 255)>>8) + 63 + (16*8))>>6) << 6;
 	        if(i == 1)
-	        {
-	            exsize = exsize / 2 + 128;
-	            exsize = (exsize + 15) & (~15);
-	        }
+	            exsize = (((b->format.plane_fmt[1].size >> 1) + 15 + (16*8)) >> 4) << 4;
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy 1 pre buf. exsize %x\n", exsize);
 	    }
 
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
@@ -666,16 +662,12 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 					       pix_mp->height, i);
 	    if(MDP_COLOR_IS_UFP(b->format.colorformat))
 	    {
-	        exsize = ((b->format.plane_fmt[0].size>>8) + 128);
 	        if(i == 0)
-	            exsize = (exsize + 63) & (~63);
-
+	        	exsize = ((((b->format.plane_fmt[0].size + 255)>>8) + 63 + (16*8))>>6) << 6;
 	        if(i == 1)
-	        {
-	            exsize = exsize / 2 + 128;
-	            exsize = (exsize + 15) & (~15);
-	        }
+	            exsize = (((b->format.plane_fmt[1].size >> 1) + 15 + (16*8)) >> 4) << 4;
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy 2 pre buf. exsize %x\n", exsize);
 	    }
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}

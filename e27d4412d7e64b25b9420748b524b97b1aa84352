@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c151c98a_1d65a311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-29T08:59:45Z",
+      "side": 1,
+      "message": "This one LGTM. (took a look at this for knowing the context of later CL on this chain)",
+      "revId": "e27d4412d7e64b25b9420748b524b97b1aa84352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

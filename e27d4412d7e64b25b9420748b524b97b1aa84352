@@ -16,6 +16,23 @@
       "message": "This one LGTM. (took a look at this for knowing the context of later CL on this chain)",
       "revId": "e27d4412d7e64b25b9420748b524b97b1aa84352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9149ec41_0516bca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-04-29T16:52:56Z",
+      "side": 1,
+      "message": "Not familiar with this code, but the refactor looks fine.",
+      "revId": "e27d4412d7e64b25b9420748b524b97b1aa84352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

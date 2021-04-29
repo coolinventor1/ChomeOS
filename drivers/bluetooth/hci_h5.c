@@ -53,6 +53,7 @@
 enum {
 	H5_RX_ESC,	/* SLIP escape mode */
 	H5_TX_ACK_REQ,	/* Pending ack to send */
+	H5_WAKEUP_ENABLE,
 };
 
 struct h5 {
@@ -100,6 +101,7 @@ struct h5 {
 enum h5_capabilities {
 	H5_CAP_WIDEBAND_SPEECH = BIT(0),
 	H5_CAP_VALID_LE_STATES = BIT(1),
+	H5_CAP_WAKEUP_ENABLE   = BIT(2),
 };
 
 struct h5_vnd {
@@ -855,6 +857,9 @@ static int h5_serdev_probe(struct serdev_device *serdev)
 	if (data->capabilities & H5_CAP_VALID_LE_STATES)
 		set_bit(HCI_QUIRK_VALID_LE_STATES, &hdev->quirks);
 
+	if (data->capabilities & H5_CAP_WAKEUP_ENABLE)
+		set_bit(H5_WAKEUP_ENABLE, &h5->flags);
+
 	return 0;
 }
 
@@ -967,8 +972,11 @@ static void h5_btrtl_close(struct h5 *h5)
 static int h5_btrtl_suspend(struct h5 *h5)
 {
 	serdev_device_set_flow_control(h5->hu->serdev, false);
-	gpiod_set_value_cansleep(h5->device_wake_gpio, 0);
-	gpiod_set_value_cansleep(h5->enable_gpio, 0);
+
+	if (!test_bit(H5_WAKEUP_ENABLE, &h5->flags)) {
+		gpiod_set_value_cansleep(h5->device_wake_gpio, 0);
+		gpiod_set_value_cansleep(h5->enable_gpio, 0);
+	}
 	return 0;
 }
 
@@ -994,17 +1002,19 @@ static void h5_btrtl_reprobe_worker(struct work_struct *work)
 
 static int h5_btrtl_resume(struct h5 *h5)
 {
-	struct h5_btrtl_reprobe *reprobe;
+	if (!test_bit(H5_WAKEUP_ENABLE, &h5->flags)) {
+		struct h5_btrtl_reprobe *reprobe;
 
-	reprobe = kzalloc(sizeof(*reprobe), GFP_KERNEL);
-	if (!reprobe)
-		return -ENOMEM;
+		reprobe = kzalloc(sizeof(*reprobe), GFP_KERNEL);
+		if (!reprobe)
+			return -ENOMEM;
 
-	__module_get(THIS_MODULE);
+		__module_get(THIS_MODULE);
 
-	INIT_WORK(&reprobe->work, h5_btrtl_reprobe_worker);
-	reprobe->dev = get_device(&h5->hu->serdev->dev);
-	queue_work(system_long_wq, &reprobe->work);
+		INIT_WORK(&reprobe->work, h5_btrtl_reprobe_worker);
+		reprobe->dev = get_device(&h5->hu->serdev->dev);
+		queue_work(system_long_wq, &reprobe->work);
+	}
 	return 0;
 }
 
@@ -1028,7 +1038,8 @@ static struct h5_vnd rtl_vnd = {
 };
 
 static const struct h5_device_data h5_data_rtl8822cs = {
-	.capabilities = H5_CAP_WIDEBAND_SPEECH | H5_CAP_VALID_LE_STATES,
+	.capabilities = H5_CAP_WIDEBAND_SPEECH | H5_CAP_VALID_LE_STATES |
+			H5_CAP_WAKEUP_ENABLE,
 	.vnd = &rtl_vnd,
 };
 

@@ -222,7 +222,7 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 	atomic_set(&mdp->suspended, 1);
 
 	if (atomic_read(&mdp->job_count)) {
-		ret = wait_event_timeout(mdp->callback_wq,
+		ret = wait_event_freezable_timeout(mdp->callback_wq,
 					 !atomic_read(&mdp->job_count),
 					 2 * HZ);
 		if (ret == 0) {

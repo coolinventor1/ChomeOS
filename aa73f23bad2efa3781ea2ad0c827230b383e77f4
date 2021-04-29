@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f151984a_55cf08f7",
+        "filename": "drivers/gpu/drm/i915/display/intel_display.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-29T16:31:01Z",
+      "side": 1,
+      "message": "These already exist on lines 652 \u0026 657",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 42
+      },
+      "revId": "aa73f23bad2efa3781ea2ad0c827230b383e77f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

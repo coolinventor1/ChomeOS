@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3898a20a_23ba62f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-04-29T15:40:31Z",
+      "side": 1,
+      "message": "This commit would not affect non-amd boards, so the failures are probably unrelated.",
+      "revId": "a21bfa7397e6fb918503d15950320a0222ed7fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8647f90_1101d517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136314
+      },
+      "writtenOn": "2021-04-29T21:23:09Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/project/linux-input/patch/20210429103548.1.If5f9a44cb81e25b9350f7c6c0b3c88b4ecd81166@changeid/",
+      "revId": "b09d896471139c5504e93ec3bdc7c8d57b5b6bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

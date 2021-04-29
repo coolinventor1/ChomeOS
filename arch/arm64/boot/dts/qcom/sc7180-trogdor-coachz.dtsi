@@ -88,6 +88,10 @@ ap_h1_spi: &spi0 {};
 		compatible = "google,cros-ec-mkbp-proximity";
 		label = "proximity-wifi";
 	};
+
+	base_detection: cbas {
+		compatible = "google,cros-cbas";
+	};
 };
 
 ap_ts_pen_1v8: &i2c4 {

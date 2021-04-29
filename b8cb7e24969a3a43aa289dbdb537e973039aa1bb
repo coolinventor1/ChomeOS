@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bdc843_1cf14b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-29T06:22:09Z",
+      "side": 1,
+      "message": "Pick:\nCL:2839014 (WIP: soc: mediatek: Add command for APU SMC call)\nCL:2839015 (WIP: misc: apusys: Control APU mcu through SMC call)\n",
+      "revId": "b8cb7e24969a3a43aa289dbdb537e973039aa1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

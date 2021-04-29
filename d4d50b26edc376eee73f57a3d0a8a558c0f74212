@@ -69,6 +69,24 @@
       "parentUuid": "21f7b2d0_0b5a7299",
       "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8449fb_f99319b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2021-04-29T05:44:49Z",
+      "side": 1,
+      "message": "Offline chat with Alex, we still need you to pull the upstream patch and modify it accordingly. Please raise your concern if any.",
+      "parentUuid": "8d05e3e6_83a1fcb1",
+      "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

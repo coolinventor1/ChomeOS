@@ -322,29 +322,29 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	struct clk *clk;
 	int clk_ind = 0;
 	u32 id;
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	ret = of_property_read_u32(node, "reg", &id);
 	if (ret) {
 		dev_err(scpsys->dev, "%pOF: failed to retrieve domain id from reg: %d\n",
 			node, ret);
 		return ERR_PTR(-EINVAL);
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	if (id >= scpsys->soc_data->num_domains) {
 		dev_err(scpsys->dev, "%pOF: invalid domain id %d\n", node, id);
 		return ERR_PTR(-EINVAL);
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	domain_data = &scpsys->soc_data->domains_data[id];
 	if (domain_data->sta_mask == 0) {
 		dev_err(scpsys->dev, "%pOF: undefined domain id %d\n", node, id);
 		return ERR_PTR(-EINVAL);
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	pd = devm_kzalloc(scpsys->dev, sizeof(*pd), GFP_KERNEL);
 	if (!pd)
 		return ERR_PTR(-ENOMEM);
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	pd->data = domain_data;
 	pd->scpsys = scpsys;
 
@@ -366,15 +366,15 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 			return ERR_CAST(pd->supply);
 		}
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	pd->infracfg = syscon_regmap_lookup_by_phandle_optional(node, "mediatek,infracfg");
 	if (IS_ERR(pd->infracfg))
 		return ERR_CAST(pd->infracfg);
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	pd->smi = syscon_regmap_lookup_by_phandle_optional(node, "mediatek,smi");
 	if (IS_ERR(pd->smi))
 		return ERR_CAST(pd->smi);
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	num_clks = of_clk_get_parent_count(node);
 	if (num_clks > 0) {
 		/* Calculate number of subsys_clks */
@@ -398,7 +398,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 			return ERR_PTR(-ENOMEM);
 
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	for (i = 0; i < pd->num_clks; i++) {
 		clk = of_clk_get(node, i);
 		if (IS_ERR(clk)) {
@@ -410,7 +410,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 		pd->clks[clk_ind++].clk = clk;
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	for (i = 0; i < pd->num_subsys_clks; i++) {
 		clk = of_clk_get(node, i + clk_ind);
 		if (IS_ERR(clk)) {
@@ -423,7 +423,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 		pd->subsys_clks[i].clk = clk;
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	/*
 	 * Initially turn on all domains to make the domains usable
 	 * with !CONFIG_PM and to get the hardware in sync with the
@@ -441,14 +441,14 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 			goto err_put_subsys_clocks;
 		}
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	if (scpsys->domains[id]) {
 		ret = -EINVAL;
 		dev_err(scpsys->dev,
 			"power domain with id %d already exists, check your device-tree\n", id);
 		goto err_put_subsys_clocks;
 	}
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	if (!pd->data->name)
 		pd->genpd.name = node->name;
 	else
@@ -463,7 +463,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 		pm_genpd_init(&pd->genpd, NULL, false);
 
 	scpsys->domains[id] = &pd->genpd;
-
+	pr_err("[%s][%d][%s]\n", __func__, __LINE__, pd->data->name);
 	return scpsys->pd_data.domains[id];
 
 err_put_subsys_clocks:

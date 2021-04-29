@@ -52,6 +52,24 @@
       "parentUuid": "3c38b488_a8d22c10",
       "revId": "d38b0e537e6ece7222de50b6f8ae95a4cb577afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de540b0d_28bb1efc",
+        "filename": "drivers/gpu/arm/valhall/Kbuild",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-29T06:10:48Z",
+      "side": 0,
+      "message": "Done. v2 makes compatible for mediatek platforms only.",
+      "parentUuid": "03f67a39_146f3d25",
+      "revId": "d38b0e537e6ece7222de50b6f8ae95a4cb577afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

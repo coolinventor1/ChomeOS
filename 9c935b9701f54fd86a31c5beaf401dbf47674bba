@@ -16,6 +16,24 @@
       "message": "Stephen, I recall you mentioning that no Chromebooks use 5.10? Thus, no direct Chromebook testing is needed here?",
       "revId": "9c935b9701f54fd86a31c5beaf401dbf47674bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ac872b_6b39e4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-04-30T20:15:51Z",
+      "side": 1,
+      "message": "You can use trogdor-kernelnext if you\u0027d like to test a full image but I don\u0027t think it requires any direct testing.",
+      "parentUuid": "4ef06733_6d2f7c1f",
+      "revId": "9c935b9701f54fd86a31c5beaf401dbf47674bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

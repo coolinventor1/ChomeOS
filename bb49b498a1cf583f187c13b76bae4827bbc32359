@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06132775_3ba9e834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T17:35:17Z",
+      "side": 1,
+      "message": "There are _lots_ of things that have landed in Venus that we don\u0027t have, but from a quick inspection none of them are prerequisites for this. +2 to land. You know more about this driver, so I\u0027m assuming you\u0027ve done a bit more of a thorough review than my cursory one, though I notice that upstream you only provided Tested-by instead of Reviewed-by.\n\n* Tracking upstream of this in b/186864315\n* We can evaluate the pile of other fixes that landed upstream in b/186690075",
+      "revId": "bb49b498a1cf583f187c13b76bae4827bbc32359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b630b0d_a1ee89b0",
         "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
         "patchSetId": 8

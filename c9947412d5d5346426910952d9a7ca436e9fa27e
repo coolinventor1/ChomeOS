@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deee8eb5_f291254c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T15:43:01Z",
+      "side": 1,
+      "message": "I would have preferred if the bindings were picked along with the code, but I won\u0027t insist.",
+      "revId": "c9947412d5d5346426910952d9a7ca436e9fa27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

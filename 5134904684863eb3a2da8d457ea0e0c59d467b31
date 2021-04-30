@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc692a65_7cbfce36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T16:16:17Z",
+      "side": 1,
+      "message": "There are unrelated \"normalization\" changes here. Don\u0027t include those in your CL, so -1. The usual way of doing this is:\n* Normalize the config.\n* Commit the normalization locally in git.\n* Make your change.\n* Normalize the config again.\n* Commit your config change.\n* Assuming no merge conflicts, you can drop the original normalization.\n* Upload your CL.\n\nIf there were conflicts then you\u0027re forced to upload your CL atop a normalization. However they should be separate CLs.\n\nIf there were no conflicts, it\u0027s still courteous to upload the normalization as a separate CL but you don\u0027t need any dependencies and it can land on its own. In this case I\u0027ve done that for you. See CL:2863302.\n",
+      "revId": "5134904684863eb3a2da8d457ea0e0c59d467b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

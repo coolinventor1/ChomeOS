@@ -76,7 +76,7 @@ static int rtw89_ops_config(struct ieee80211_hw *hw, u32 changed)
 		if (hw->conf.flags & IEEE80211_CONF_PS) {
 			rtwdev->lps_enabled = true;
 		} else {
-			rtw89_leave_lps(rtwdev);
+			rtw89_leave_lps(rtwdev, true);
 			rtwdev->lps_enabled = false;
 		}
 	}
@@ -514,7 +514,7 @@ static void rtw89_ops_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct rtw89_dev *rtwdev = hw->priv;
 
 	mutex_lock(&rtwdev->mutex);
-	rtw89_leave_lps(rtwdev);
+	rtw89_leave_lps(rtwdev, false);
 	rtw89_hci_flush_queues(rtwdev, queues, drop);
 	rtw89_mac_flush_txq(rtwdev, queues, drop);
 	mutex_unlock(&rtwdev->mutex);
@@ -529,7 +529,7 @@ static void rtw89_ops_sw_scan_start(struct ieee80211_hw *hw,
 
 	mutex_lock(&rtwdev->mutex);
 	rtwdev->scanning = true;
-	rtw89_leave_lps(rtwdev);
+	rtw89_leave_lps(rtwdev, false);
 	rtw89_btc_ntfy_scan_start(rtwdev, RTW89_PHY_0, hal->current_band_type);
 	mutex_unlock(&rtwdev->mutex);
 }

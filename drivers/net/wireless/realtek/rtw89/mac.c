@@ -7,6 +7,7 @@
 #include "mac.h"
 #include "pci.h"
 #include "reg.h"
+#include "util.h"
 
 int rtw89_mac_check_mac_en(struct rtw89_dev *rtwdev, u8 mac_idx,
 			   enum rtw89_mac_hwmod_sel sel)
@@ -3526,7 +3527,7 @@ void _rtw89_mac_bf_monitor_track(struct rtw89_dev *rtwdev)
 
 	iter_data.rtwdev = rtwdev;
 	iter_data.en = en;
-	rtw89_iterate_vifs_atomic(rtwdev, rtw89_mac_bfee_ctrl_iter, &iter_data);
+	rtw89_iterate_vifs(rtwdev, rtw89_mac_bfee_ctrl_iter, &iter_data, false);
 }
 
 static int

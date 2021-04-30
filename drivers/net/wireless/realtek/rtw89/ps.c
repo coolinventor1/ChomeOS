@@ -9,6 +9,7 @@
 #include "mac.h"
 #include "ps.h"
 #include "reg.h"
+#include "util.h"
 
 static int rtw89_fw_leave_lps_check(struct rtw89_dev *rtwdev, u8 macid)
 {
@@ -104,7 +105,7 @@ static void rtw_leave_lps_iter(void *data, u8 *mac, struct ieee80211_vif *vif)
 	__rtw89_leave_lps(rtwdev, rtwvif->mac_id);
 }
 
-void rtw89_leave_lps(struct rtw89_dev *rtwdev)
+void rtw89_leave_lps(struct rtw89_dev *rtwdev, bool held_vifmtx)
 {
 	lockdep_assert_held(&rtwdev->mutex);
 
@@ -112,14 +113,14 @@ void rtw89_leave_lps(struct rtw89_dev *rtwdev)
 		return;
 
 	rtw89_hci_link_ps(rtwdev, false);
-	rtw89_iterate_vifs_atomic(rtwdev, rtw_leave_lps_iter, rtwdev);
+	rtw89_iterate_vifs(rtwdev, rtw_leave_lps_iter, rtwdev, held_vifmtx);
 }
 
 void rtw89_enter_ips(struct rtw89_dev *rtwdev)
 {
 	set_bit(RTW89_FLAG_INACTIVE_PS, rtwdev->flags);
 
-	rtw89_iterate_vifs_atomic(rtwdev, rtw_remove_vif_cfg_iter, rtwdev);
+	rtw89_iterate_vifs(rtwdev, rtw_remove_vif_cfg_iter, rtwdev, false);
 
 	rtw89_core_stop(rtwdev);
 	rtw89_hci_link_ps(rtwdev, true);
@@ -136,7 +137,7 @@ void rtw89_leave_ips(struct rtw89_dev *rtwdev)
 
 	rtw89_set_channel(rtwdev);
 
-	rtw89_iterate_vifs_atomic(rtwdev, rtw_restore_vif_cfg_iter, rtwdev);
+	rtw89_iterate_vifs(rtwdev, rtw_restore_vif_cfg_iter, rtwdev, false);
 
 	clear_bit(RTW89_FLAG_INACTIVE_PS, rtwdev->flags);
 }
@@ -144,5 +145,5 @@ void rtw89_leave_ips(struct rtw89_dev *rtwdev)
 void rtw89_set_coex_ctrl_lps(struct rtw89_dev *rtwdev, bool btc_ctrl)
 {
 	if (btc_ctrl)
-		rtw89_leave_lps(rtwdev);
+		rtw89_leave_lps(rtwdev, false);
 }

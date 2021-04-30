@@ -1865,6 +1865,7 @@ struct rtw89_efuse {
 };
 
 struct rtw89_vif {
+	struct list_head list;
 	u8 mac_id;
 	u8 port;
 	u8 mac_addr[ETH_ALEN];
@@ -3159,10 +3160,6 @@ static inline u8 *get_hdr_bssid(struct ieee80211_hdr *hdr)
 	else
 		return hdr->addr3;
 }
-
-#define rtw89_iterate_vifs_atomic(rtwdev, iterator, data)                      \
-	ieee80211_iterate_active_interfaces_atomic((rtwdev)->hw,               \
-			IEEE80211_IFACE_ITER_NORMAL, iterator, data)
 
 static inline bool rtw89_sta_has_beamformer_cap(struct ieee80211_sta *sta)
 {

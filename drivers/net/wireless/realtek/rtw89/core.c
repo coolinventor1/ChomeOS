@@ -12,6 +12,7 @@
 #include "reg.h"
 #include "ser.h"
 #include "txrx.h"
+#include "util.h"
 
 static bool rtw89_disable_ps_mode;
 module_param_named(disable_ps_mode, rtw89_disable_ps_mode, bool, 0644);
@@ -856,7 +857,7 @@ static void rtw89_core_rx_stats(struct rtw89_dev *rtwdev,
 	iter_data.desc_info = desc_info;
 	iter_data.skb = skb;
 	iter_data.bssid = get_hdr_bssid((struct ieee80211_hdr *)skb->data);
-	rtw89_iterate_vifs_atomic(rtwdev, rtw89_vif_rx_stats_iter, &iter_data);
+	rtw89_iterate_vifs_bh(rtwdev, rtw89_vif_rx_stats_iter, &iter_data);
 }
 
 static void rtw89_core_rx_pending_skb(struct rtw89_dev *rtwdev,
@@ -1398,7 +1399,7 @@ static void rtw89_traffic_stats_track(struct rtw89_dev *rtwdev)
 {
 	rtw89_traffic_stats_calc(rtwdev, &rtwdev->stats);
 
-	rtw89_iterate_vifs_atomic(rtwdev, rtw89_vif_traffic_stats_iter, rtwdev);
+	rtw89_iterate_vifs(rtwdev, rtw89_vif_traffic_stats_iter, rtwdev, false);
 }
 
 static void rtw89_vif_enter_lps_iter(void *data, u8 *mac,
@@ -1417,7 +1418,7 @@ static void rtw89_vif_enter_lps_iter(void *data, u8 *mac,
 
 static void rtw89_enter_lps_track(struct rtw89_dev *rtwdev)
 {
-	rtw89_iterate_vifs_atomic(rtwdev, rtw89_vif_enter_lps_iter, rtwdev);
+	rtw89_iterate_vifs(rtwdev, rtw89_vif_enter_lps_iter, rtwdev, false);
 }
 
 void rtw89_traffic_stats_init(struct rtw89_dev *rtwdev,
@@ -1444,7 +1445,7 @@ static void rtw89_track_work(struct work_struct *work)
 	ieee80211_queue_delayed_work(rtwdev->hw, &rtwdev->track_work,
 				     RTW89_TRACK_WORK_PERIOD);
 
-	rtw89_leave_lps(rtwdev);
+	rtw89_leave_lps(rtwdev, false);
 
 	rtw89_traffic_stats_track(rtwdev);
 	rtw89_mac_bf_monitor_track(rtwdev);

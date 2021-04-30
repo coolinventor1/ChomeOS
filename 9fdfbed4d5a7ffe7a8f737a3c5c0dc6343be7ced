@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4c3cb4_5fa34344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T17:25:00Z",
+      "side": 1,
+      "message": "* Fix for another patch that we\u0027re picking.\n* This looks like it was posted as a singleton fix.\n\nTechnically upstream this landed before the patch (\"media: venus: hfi_parser: Check for instance after hfi platform get\") but it\u0027s not super critical to get the order right.\n",
+      "revId": "9fdfbed4d5a7ffe7a8f737a3c5c0dc6343be7ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

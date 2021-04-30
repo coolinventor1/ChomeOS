@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8ca210_19ecde46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T17:24:00Z",
+      "side": 1,
+      "message": "* Fix for another patch that we\u0027re picking.\n* This is part of a 5-part series upstream but the others in the series aren\u0027t urgent for us and we can take them separately.\n",
+      "revId": "f15763b33b8bf7937fd5f415f5af53f15ddf8b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

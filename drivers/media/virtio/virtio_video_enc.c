@@ -336,13 +336,18 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 			return 0;
 		}
 
+		// Lock stream mutex as 'virtio_video_buf_done' can be called
+		// immediately in response to the drain request (see b/186588566).
+		mutex_lock(&stream->event_mutex);
 		ret = virtio_video_cmd_stream_drain(vv, stream->stream_id);
 		if (ret) {
+			mutex_unlock(&stream->event_mutex);
 			v4l2_err(&vv->v4l2_dev, "failed to drain stream\n");
 			return ret;
 		}
 
 		stream->state = STREAM_STATE_DRAIN;
+		mutex_unlock(&stream->event_mutex);
 		break;
 	default:
 		return -EINVAL;

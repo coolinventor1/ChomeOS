@@ -308,6 +308,8 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 	struct virtio_video_device *vvd = video_drvdata(file);
 	struct virtio_video *vv = vvd->vv;
 
+	mutex_lock(&stream->event_mutex);
+
 	ret = virtio_video_try_encoder_cmd(file, fh, cmd);
 	if (ret < 0)
 		return ret;
@@ -327,12 +329,14 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 		if (!vb2_is_streaming(src_vq)) {
 			v4l2_dbg(1, vv->debug,
 				 &vv->v4l2_dev, "output is not streaming\n");
+			mutex_unlock(&stream->event_mutex);
 			return 0;
 		}
 
 		if (!vb2_is_streaming(dst_vq)) {
 			v4l2_dbg(1, vv->debug,
 				 &vv->v4l2_dev, "capture is not streaming\n");
+			mutex_unlock(&stream->event_mutex);
 			return 0;
 		}
 
@@ -345,8 +349,11 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 		stream->state = STREAM_STATE_DRAIN;
 		break;
 	default:
+		mutex_unlock(&stream->event_mutex);
 		return -EINVAL;
 	}
+
+	mutex_unlock(&stream->event_mutex);
 
 	return 0;
 }

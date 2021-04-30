@@ -723,6 +723,8 @@ void virtio_video_mark_drain_complete(struct virtio_video_stream *stream,
 {
 	struct vb2_buffer *vb2_buf;
 
+	mutex_lock(&stream->event_mutex);
+
 	v4l2_vb->flags |= V4L2_BUF_FLAG_LAST;
 
 	vb2_buf = &v4l2_vb->vb2_buf;
@@ -730,6 +732,8 @@ void virtio_video_mark_drain_complete(struct virtio_video_stream *stream,
 
 	v4l2_m2m_buf_done(v4l2_vb, VB2_BUF_STATE_DONE);
 	stream->state = STREAM_STATE_STOPPED;
+
+	mutex_unlock(&stream->event_mutex);
 }
 
 void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
@@ -743,6 +747,8 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 	struct virtio_video_stream *stream = vb2_get_drv_priv(vb2_queue);
 	struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
 	struct video_format_info *p_info;
+
+	mutex_lock(&stream->event_mutex);
 
 	virtio_vb->queued = false;
 
@@ -780,6 +786,7 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 	    (flags & VIRTIO_VIDEO_BUFFER_FLAG_EOS)) {
 		vb->planes[0].bytesused = 0;
 		v4l2_m2m_buf_done(v4l2_vb, done_state);
+		mutex_unlock(&stream->event_mutex);
 		return;
 	}
 
@@ -800,6 +807,7 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 	}
 
 	v4l2_m2m_buf_done(v4l2_vb, done_state);
+	mutex_unlock(&stream->event_mutex);
 }
 
 static void virtio_video_worker(struct work_struct *work)

@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d070ecab_97082832",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-30T22:35:35Z",
+      "side": 1,
+      "message": "\u003e Good questions and these needs to brought on the upstream as well .... I will try to answer as per my views\n\nFor the record, *I* know some of these answers (maybe not all though) -- the point of my questions is that you need to argue these things in the commit message, and ideally, send the patch upstream (FROMLIST). If you don\u0027t, then this patch isn\u0027t really finished -- it still leaves the question of what do with this feature long-term.\n\nHint: as-is, I don\u0027t expect that upstream will accept this patch.\n\n\u003e enabling only for snoc is driven from the product requirement\n\nSure...but again, that\u0027s not how upstream works. Generally, the kernel mantra is \"mechanism, not policy.\" So because you haven\u0027t specified any particular technical reason (e.g., hardware architecture) why one chip should have this and not another, it seems that you\u0027re encoding policy here.\n\nAlso note that the original feature is only enabled opt-in, via sysfs. You happen to need to do something different for WiFi devices, because they don\u0027t really have a per-netdev NAPI (they are per-wiphy), but the overall idea is the same.\n\n\u003e Why unconditionally ?\n\u003e Well, I see a reason why napi threaded performs better than napi in softirq state and cases where other is preferred. \n\u003e If we provide this as part of debugfs knob and change this at run time, then what should be the condition to do that and when ... in addition there needs to be some userspace logic+ interface to enable it via debugfs ...\n\nWell, in line with the above, policy does belong in user space. It wouldn\u0027t be that hard to throw a small script (udev rule?) into the BSP for certain platforms, or (if you can land a module parameter instead; although I don\u0027t think Kalle likes those...) include something in /etc/modprobe.d/.\n\n\u003e Also as you said mt76 provided it as part of debugfs, is it just for experiment on m76 ?\n\nI don\u0027t know the particular reasoning for mt76. Probably experimentation for now, with an eye toward making it a default sometime. I believe that\u0027s an 802.11ax driver too, and perhaps they\u0027ll find that max throughputs are ~impossible in all configurations -- so it\u0027ll be unconditional for the whole driver.\n\n\u003e I am not why this can\u0027t happen on homogenous architecture(if CPU is configured to publish RX IRQs only on a specific core), CPU/scheduling configuration seems to be more appropritate reason ....\n\nOK...\n...But you still haven\u0027t stated any reason (besides vague \"product-specific\" claims) why this is needed here, specifically. Is WCN399x somehow faster than other similar-generation ath10k chips? Is there more SMMU overhead on this platform? Are the small cores on Trogdor exceptionally slow?\n\n(Some of this probably could be better informed by Qualcomm, not you. But these sorts of things need to be answered if we\u0027re trying to hard-code this in the kernel.)",
+      "parentUuid": "9dd2a6e2_a2ca959a",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "d753df79f6c0a8db44d6991bd5234e703742dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0600c6ac_4ade25b0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Will fix, Sorry I missed it, I interchangeably use repo upload and git push(not sure if you have seen, once I have seen repo upload suggested a fix on the commit msg and gives the same error even after commit --amend) ... In this specific I had to use git push, because I have some security related local branches and don\u0027t want to make any mistake to accidently publish those...",
       "parentUuid": "0600c6ac_4ade25b0",
+      "revId": "d753df79f6c0a8db44d6991bd5234e703742dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1df449_170f7e0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-30T22:35:35Z",
+      "side": 1,
+      "message": "I commonly use `repo upload . --cbr`, which ensures you only upload\n(a) the current project your CWD is at (i.e., this particular kernel)\n(b) the current branch you checked out\n\nI think that should alleviate any \"risks\" of accidental push, no? Also, doesn\u0027t repo give very thorough confirmation prompts for all this?\n\nRegarding complaints even after having fixed: I\u0027m not familiar with what you\u0027re talking about. There are some fuzzy/sometimes-wrong checks included (e.g., checkpatch.pl is known to have some kinds of false positives), but if you\u0027ve truly fixed a real issue, I don\u0027t see why it should still complain. Maybe include some better context in another forum (not here), and possibly file a bug report if the repohooks are truly broken?\n\nAnyway, marking resolved because you resolved the Signed-off-by.",
+      "parentUuid": "3b78a173_53e09fc3",
       "revId": "d753df79f6c0a8db44d6991bd5234e703742dc1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

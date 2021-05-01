@@ -160,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed01835_405fe288",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T09:28:49Z",
+      "side": 1,
+      "message": "Definitely not a hard requirement, specially if the driver does not use it. \n\nIf you prefer a comment I am also fine with it.",
+      "parentUuid": "e353248e_15fb0e53",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f827252_b4e63d9c",

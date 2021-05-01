@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd353c5_beb44982",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T07:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed617531_7dfe85ee",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5e3f69_ed9213a7",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Like putting a comment there?",
       "parentUuid": "2c5e3f69_ed9213a7",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c250f98_c49a61a3",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T07:32:06Z",
+      "side": 1,
+      "message": "I rather have a \n\nlockdep_assert_held(\u0026stream_mutex);\n\nat the first list of the function (if it is availabe in your kernel version)",
+      "parentUuid": "10222efb_85fb9792",
       "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f18c9c1_0d1123dc",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T07:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd373b1c_126fe46c",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4550d6_0a2744aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-01T06:57:20Z",
       "side": 1,
       "message": "Aren\u0027t all the urbs already serialised? it really do not hurt too much to have the the mutex though...",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed617531_7dfe85ee",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T07:21:12Z",
+      "side": 1,
+      "message": "uvc_ioctl_query_ext_ctrl() takes that mutex for all control begin/commit/rollback steps.",
+      "parentUuid": "4c4550d6_0a2744aa",
       "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10222efb_85fb9792",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T07:21:12Z",
+      "side": 1,
+      "message": "Like putting a comment there?",
+      "parentUuid": "2c5e3f69_ed9213a7",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f827252_b4e63d9c",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 1
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-01T06:57:20Z",
       "side": 1,
       "message": "nit: Same here add a comment please. Thanks :)",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716470aa_48f6d914",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T07:21:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f827252_b4e63d9c",
       "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

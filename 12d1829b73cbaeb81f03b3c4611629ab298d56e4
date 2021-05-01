@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd373b1c_126fe46c",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T06:57:20Z",
+      "side": 1,
+      "message": "nit: Please add a coment here saying why you cannot have it in the stack. I will for sure forget in 1 week :)",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4550d6_0a2744aa",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T06:57:20Z",
+      "side": 1,
+      "message": "Aren\u0027t all the urbs already serialised? it really do not hurt too much to have the the mutex though...",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5e3f69_ed9213a7",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T06:57:20Z",
+      "side": 1,
+      "message": "maybe you want to say that stream-\u003emutex is taken. Not sure if you could use lockdep_assert_held in this version",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f827252_b4e63d9c",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T06:57:20Z",
+      "side": 1,
+      "message": "nit: Same here add a comment please. Thanks :)",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

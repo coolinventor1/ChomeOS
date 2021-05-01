@@ -178,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b919c49_24bb7a12",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T12:53:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep it. I don\u0027t mint run-time assertion.",
+      "parentUuid": "aed01835_405fe288",
+      "revId": "12d1829b73cbaeb81f03b3c4611629ab298d56e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f827252_b4e63d9c",

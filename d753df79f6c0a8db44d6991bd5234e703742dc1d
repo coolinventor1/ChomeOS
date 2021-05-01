@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b072fff_223b6468",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-01T02:05:56Z",
+      "side": 1,
+      "message": "These are all interesting point and approaches, I will take this as baseline to present these point on the upstream. I will start a thread and we can have some more wider discussion.\nAlso I will replace this patch with upstream approved approach. Since we are already planning to have a discussion upstream, I will mark this as resolved (Feel free to open if you think otherwise).",
+      "parentUuid": "d070ecab_97082832",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "d753df79f6c0a8db44d6991bd5234e703742dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0600c6ac_4ade25b0",

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8dec60_65ecf975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-01T02:05:56Z",
+      "side": 1,
+      "message": "Ya I agree with you, this is patch is tagged as CHROMIUM, so I can replace this with upstream once a discussion is done an upstream approach is decided. Here is the ticket to track that b/186906375",
+      "parentUuid": "4c42282a_ebb53a40",
+      "revId": "fd5869ad97b0e3e260ed699317555cccf24b9c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c94c25_de8f1434",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-30T22:35:35Z",
       "side": 1,
       "message": "as-is, isn\u0027t this just a one-shot thing (doesn\u0027t need repeated for ifup/ifdown)? should this be in ath10k_snoc_init_napi() instead?",
+      "range": {
+        "startLine": 929,
+        "startChar": 0,
+        "endLine": 929,
+        "endChar": 39
+      },
+      "revId": "fd5869ad97b0e3e260ed699317555cccf24b9c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b470990e_21ecf7bf",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-01T02:05:56Z",
+      "side": 1,
+      "message": "I had evaluated putting in ath10k_snoc_init_napi() or I guess probably early in the probe (I am forgetting a bit) and was seeing some issues. Let check the code and recall, what I did and will post on this thread.",
+      "parentUuid": "d7c94c25_de8f1434",
       "range": {
         "startLine": 929,
         "startChar": 0,

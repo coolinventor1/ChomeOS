@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63381a5b_f16f728c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-03T06:57:17Z",
+      "side": 1,
+      "message": "LGTM, now running tast.wificell-func-stable as sanity check (together with a few other mt76 fixes).",
+      "revId": "4da613988d7abac6934bd216220395d71662dc77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

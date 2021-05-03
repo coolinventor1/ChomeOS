@@ -651,6 +651,7 @@ static int mtk_dpintf_set_display_mode(struct mtk_dpintf *dpintf,
 
 	mtk_dpintf_sw_reset(dpintf, false);
 
+	writel(0x41, dpintf->regs + 0xf00);
 	return 0;
 }
 

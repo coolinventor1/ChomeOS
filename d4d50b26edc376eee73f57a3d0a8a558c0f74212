@@ -105,6 +105,24 @@
       "parentUuid": "5f8449fb_f99319b3",
       "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab760d6_50070755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2021-05-03T03:56:42Z",
+      "side": 1,
+      "message": "Is it possible to pull the rts5228 to the chromiumOS 5.4? It would be good to just follow the change in the upstream.",
+      "parentUuid": "de032b91_fc8b301f",
+      "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

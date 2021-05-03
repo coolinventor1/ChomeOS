@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e25a9a_ea153ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-05-03T18:56:00Z",
+      "side": 1,
+      "message": "Not sure if the DWC3 has any similarities with the AMD xHCI controller: https://github.com/torvalds/linux/tree/master/drivers/usb/dwc3",
+      "revId": "6487a173a196964eca5219826f4956033aeea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbcd3622_5915840c",

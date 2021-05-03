@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c5b4c5_c6d1eeba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-05-03T16:34:37Z",
+      "side": 1,
+      "message": "This will need rebasing to wherever the Vilboz kernel is, currently.",
+      "revId": "6487a173a196964eca5219826f4956033aeea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

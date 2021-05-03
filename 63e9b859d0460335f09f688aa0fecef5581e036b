@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972012fc_a58e0819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-05-03T09:38:09Z",
+      "side": 1,
+      "message": "I use \"git cherry-pick -x -s 4acbc6604be8\" to cherry pick this one from remotes/m/main (cros/chromeos-4.14) to release-R90-13816.B-chromeos-4.14.\nThe cherry-pick meets conflict when picking \"FROMGIT: ASoC: cs42l42: Wait at least 150us after writing SCLK_PRESENT\" due to missing two patches in R90-13816.B branch. One is \"ASoC: cs42l42: Fix mixer volume control\" , and the other one is \"ASoC: cs42l42: Always wait at least 3ms after reset\"",
+      "revId": "63e9b859d0460335f09f688aa0fecef5581e036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "I don\u0027t know anything about TEE. +1 in general but will leave +2 to people tracking AMD goings on more than me.",
       "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d12a13_dd512871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2021-05-03T16:16:47Z",
+      "side": 1,
+      "message": "This is needed for Widevine L1 HWDRM",
+      "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

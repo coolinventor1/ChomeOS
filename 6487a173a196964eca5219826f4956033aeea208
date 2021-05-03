@@ -16,6 +16,29 @@
       "message": "This will need rebasing to wherever the Vilboz kernel is, currently.",
       "revId": "6487a173a196964eca5219826f4956033aeea208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcd3622_5915840c",
+        "filename": "drivers/usb/host/xhci-hub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-05-03T17:18:10Z",
+      "side": 1,
+      "message": "Isn\u0027t there a race condition between waiting for the micro frame to complete and writing the port reset?",
+      "range": {
+        "startLine": 1392,
+        "startChar": 3,
+        "endLine": 1392,
+        "endChar": 9
+      },
+      "revId": "6487a173a196964eca5219826f4956033aeea208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

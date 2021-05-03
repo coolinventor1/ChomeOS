@@ -87,6 +87,24 @@
       "parentUuid": "8d05e3e6_83a1fcb1",
       "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de032b91_fc8b301f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460324
+      },
+      "writtenOn": "2021-05-03T03:52:04Z",
+      "side": 1,
+      "message": "Hi zhuohao\n\nbecause I just thinking about, we did not use rts5228 on chromiumOS 5.4, and we already support it on 5.10..., Is it necessary to push rts5228 code on chromiumOS 5.4?",
+      "parentUuid": "5f8449fb_f99319b3",
+      "revId": "d4d50b26edc376eee73f57a3d0a8a558c0f74212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

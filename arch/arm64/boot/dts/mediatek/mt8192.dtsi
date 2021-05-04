@@ -2102,6 +2102,14 @@
 			#clock-cells = <1>;
 		};
 
+                mtk_apu_mdw: mtk_apu_mdw {
+                        compatible = "mediatek, apu_mdw";
+                        version = <2>;
+                        dsp_mask = <0xff>;
+                        dla_mask = <0xff>;
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+		};
+
 		apu_mdla0: apu_mdla0@19034000 {
 			compatible = "mediatek,mt8192-apu_mdla0", "syscon";
 			reg = <0 0x19034000 0 0x1000>;

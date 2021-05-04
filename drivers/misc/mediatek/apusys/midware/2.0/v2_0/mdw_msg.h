@@ -12,6 +12,7 @@ enum {
 	MDW_IPI_APU_CMD,
 	MDW_IPI_HANDSHAKE,
 	MDW_IPI_PARAM,
+	MDW_IPI_USER,
 	MDW_IPI_MAX = 0x20,
 };
 
@@ -26,9 +27,16 @@ enum {
 	MDW_IPI_MSG_STATUS_ERR,
 };
 
+struct mdw_ipi_ucmd {
+	uint32_t dev_type;
+	uint32_t dev_idx;
+	uint64_t iova;
+	uint32_t size;
+};
+
 struct mdw_ipi_apu_cmd {
 	uint64_t start_ts_ns; // cmd time
-	uint32_t iova;
+	uint64_t iova;
 	uint32_t size;
 	uint32_t status;
 };
@@ -57,11 +65,12 @@ struct mdw_ipi_param {
 struct mdw_ipi_msg {
 	uint64_t sync_id;
 	uint32_t id; //ipi id
-	uint32_t ret;
+	int32_t ret;
 	union {
 		struct mdw_ipi_apu_cmd c;
 		struct mdw_ipi_handshake h;
 		struct mdw_ipi_param p;
+		struct mdw_ipi_ucmd u;
 	};
 } __attribute__((__packed__));
 

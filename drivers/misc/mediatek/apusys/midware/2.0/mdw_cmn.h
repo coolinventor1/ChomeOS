@@ -10,6 +10,8 @@
 #include <linux/seq_file.h>
 #include <linux/time.h>
 
+#include "mdw.h"
+
 extern u32 g_mdw_klog;
 
 enum {
@@ -20,7 +22,7 @@ enum {
 	MDW_DBG_PEF = 0x10,
 };
 
-#define APUSYS_PREFIX "[apusys]"
+extern struct mdw_device *mdw_dev;
 
 static inline
 int mdw_debug_on(int mask)
@@ -29,16 +31,16 @@ int mdw_debug_on(int mask)
 }
 
 #define mdw_debug(mask, x, ...) do { if (mdw_debug_on(mask)) \
-		pr_info(APUSYS_PREFIX " %s/%d " x, __func__, \
+		dev_info(mdw_dev->dev, " %s/%d " x, __func__, \
 		__LINE__, ##__VA_ARGS__); \
 	} while (0)
 
 #define mdw_drv_err(x, args...) \
-	pr_info(APUSYS_PREFIX "[error] %s " x, __func__, ##args)
+	dev_info(mdw_dev->dev, "[error] %s " x, __func__, ##args)
 #define mdw_drv_warn(x, args...) \
-	pr_info(APUSYS_PREFIX "[warn] %s " x, __func__, ##args)
+	dev_info(mdw_dev->dev, "[warn] %s " x, __func__, ##args)
 #define mdw_drv_info(x, args...) \
-	pr_info(APUSYS_PREFIX "%s " x, __func__, ##args)
+	dev_info(mdw_dev->dev, "%s " x, __func__, ##args)
 
 #define mdw_drv_debug(x, ...) mdw_debug(MDW_DBG_DRV, x, ##__VA_ARGS__)
 #define mdw_flw_debug(x, ...) mdw_debug(MDW_DBG_FLW, x, ##__VA_ARGS__)
@@ -55,6 +57,7 @@ int mdw_debug_on(int mask)
 			mdw_drv_debug(x, ##args); \
 	}
 
-uint32_t mdw_cmn_get_time_diff(struct timespec *prev, struct timespec *next);
+uint32_t mdw_cmn_get_time_diff(struct timespec64 *prev,
+	struct timespec64 *next);
 
 #endif

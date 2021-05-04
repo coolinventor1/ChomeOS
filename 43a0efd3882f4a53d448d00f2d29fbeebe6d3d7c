@@ -33,6 +33,23 @@
       "message": "This is needed for Widevine L1 HWDRM",
       "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c8fe50_61f4d62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-05-04T05:37:40Z",
+      "side": 1,
+      "message": "Awaiting Krunal to mark this patch as verified.",
+      "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

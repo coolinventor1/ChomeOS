@@ -50,6 +50,23 @@
       "message": "Awaiting Krunal to mark this patch as verified.",
       "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e41ee32_3ec8e151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433142
+      },
+      "writtenOn": "2021-05-04T12:00:13Z",
+      "side": 1,
+      "message": "localhost ~ # dmesg | grep tee\n[    1.372998] ccp 0000:04:00.2: tee enabled\n[    1.374164] amd-tee driver initialization successful\n\nlocalhost ~ # ls /dev/tee0\n/dev/tee0\n",
+      "revId": "43a0efd3882f4a53d448d00f2d29fbeebe6d3d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

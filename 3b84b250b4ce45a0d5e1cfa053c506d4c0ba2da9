@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72a9e39_31d58c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-05-05T15:53:05Z",
+      "side": 1,
+      "message": "Test of v5.4.117-rc1 to see if the 5.4.116 CQ failure is possibly caused by the bpf patches (there is another bpf patch in v5.4.117-rc1 fixing up the previous ones).\n\n",
+      "revId": "3b84b250b4ce45a0d5e1cfa053c506d4c0ba2da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

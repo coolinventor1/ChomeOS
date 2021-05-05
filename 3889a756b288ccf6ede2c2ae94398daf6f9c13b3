@@ -98,6 +98,24 @@
       "message": "Rebase on Cherry ToT (CL:2781499) and work on mt8195/. The difference is only between these defined values I think.",
       "revId": "3889a756b288ccf6ede2c2ae94398daf6f9c13b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bdf4ae_6bfd9086",
+        "filename": "drivers/gpu/arm/valhall/platform/mediatek/mt8192_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-05T06:30:48Z",
+      "side": 1,
+      "message": "Verified with CL:2873330 and cherry ToT",
+      "parentUuid": "3e44c49d_10bfd3f9",
+      "revId": "3889a756b288ccf6ede2c2ae94398daf6f9c13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

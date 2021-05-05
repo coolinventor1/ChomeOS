@@ -1170,6 +1170,8 @@ static inline __u64 v4l2_timeval_to_ns(const struct timeval *tv)
 /* request_fd is valid */
 #define V4L2_BUF_FLAG_REQUEST_FD		0x00800000
 
+#define V4L2_BUF_FLAG_TIMESTAMP_BOOT		0x00008000
+
 /**
  * struct v4l2_exportbuffer - export of video buffer as DMABUF file descriptor
  *
@@ -1297,6 +1299,7 @@ struct v4l2_crop {
  *		defined in v4l2-common.h; V4L2_SEL_TGT_* .
  * @flags:	constraints flags, defined in v4l2-common.h; V4L2_SEL_FLAG_*.
  * @r:		coordinates of selection window
+ * @request_fd: fd of the request that trigger the set selection operation
  * @reserved:	for future use, rounds structure size to 64 bytes, set to zero
  *
  * Hardware may use multiple helper windows to process a video stream.
@@ -1307,8 +1310,9 @@ struct v4l2_selection {
 	__u32			type;
 	__u32			target;
 	__u32                   flags;
+	__s32                   request_fd;
 	struct v4l2_rect        r;
-	__u32                   reserved[9];
+	__u32                   reserved[8];
 };
 
 
@@ -2322,6 +2326,7 @@ struct v4l2_plane_pix_format {
  * @ycbcr_enc:		enum v4l2_ycbcr_encoding, Y'CbCr encoding
  * @quantization:	enum v4l2_quantization, colorspace quantization
  * @xfer_func:		enum v4l2_xfer_func, colorspace transfer function
+ * @request_fd:		fd of the request that trigger the set format operation
  */
 struct v4l2_pix_format_mplane {
 	__u32				width;
@@ -2339,7 +2344,9 @@ struct v4l2_pix_format_mplane {
 	};
 	__u8				quantization;
 	__u8				xfer_func;
-	__u8				reserved[7];
+	__s32				request_fd;
+	__u32				feature;
+	__u8				reserved[5];
 } __attribute__ ((packed));
 
 /**
@@ -2410,6 +2417,8 @@ struct v4l2_streamparm {
 #define V4L2_EVENT_SOURCE_CHANGE		5
 #define V4L2_EVENT_MOTION_DET			6
 #define V4L2_EVENT_PRIVATE_START		0x08000000
+#define V4L2_EVENT_REQUEST_DRAINED              (V4L2_EVENT_PRIVATE_START + 1)
+#define V4L2_EVENT_REQUEST_DUMPED               (V4L2_EVENT_PRIVATE_START + 2)
 
 /* Payload for V4L2_EVENT_VSYNC */
 struct v4l2_event_vsync {

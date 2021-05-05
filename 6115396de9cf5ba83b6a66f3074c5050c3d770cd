@@ -39,6 +39,23 @@
       "message": "Hi Nicolas, can you help review this?",
       "revId": "6115396de9cf5ba83b6a66f3074c5050c3d770cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2a66d7_fb7d2086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189940
+      },
+      "writtenOn": "2021-05-05T01:21:15Z",
+      "side": 1,
+      "message": "According to the tracker #99, ODM had verified this solution, result was positive.\nBurnet, 10 units / 20 times, Pass\nEsche, 10 units / 20 times, Pass\nKappa, 5 units / 20 times, Pass",
+      "revId": "6115396de9cf5ba83b6a66f3074c5050c3d770cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

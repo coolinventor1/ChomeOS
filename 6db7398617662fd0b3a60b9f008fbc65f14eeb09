@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e06e4ce4_d93b56a2",
+        "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "link rate may be changed during link training. phy_power_off() --\u003ephy_configure(new link rate) --\u003e phy_power_on() are required to have new link rate kick in.",
+      "parentUuid": "1534a615_3d383f9e",
+      "range": {
+        "startLine": 1337,
+        "startChar": 1,
+        "endLine": 1337,
+        "endChar": 25
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a013552_37fb59d4",
         "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-05T18:37:29Z",
       "side": 1,
       "message": "Drop this and make the function return 0 at the end? Honestly doesn\u0027t make sense to return any error so maybe make it void return, ignore the call if dp_ctrl is NULL, or just let it blow up.",
+      "range": {
+        "startLine": 1852,
+        "startChar": 0,
+        "endLine": 1852,
+        "endChar": 13
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a390970_e7d8a0b6",
+        "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a013552_37fb59d4",
       "range": {
         "startLine": 1852,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2b3527_82730d1f",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1de69771_4c6dd6f4",
+      "range": {
+        "startLine": 574,
+        "startChar": 40,
+        "endLine": 575,
+        "endChar": 32
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53da84d7_1a845f83",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-05T18:37:29Z",
       "side": 1,
       "message": "Same readability comment.",
+      "range": {
+        "startLine": 628,
+        "startChar": 41,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1974c9e_6e5fcbe7",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53da84d7_1a845f83",
       "range": {
         "startLine": 628,
         "startChar": 41,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e10d22_ccdc8522",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d47b2784_84552f2c",
+      "range": {
+        "startLine": 928,
+        "startChar": 30,
+        "endLine": 928,
+        "endChar": 40
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f4766e8_9fb9fcbe",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce8a860_9fca28ea",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "dp_ctrl_off() can not access core_initialized within struct dp_display_private",
+      "parentUuid": "7f4766e8_9fb9fcbe",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 31
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fdb260c_2787929b",
@@ -152,6 +296,24 @@
       "writtenOn": "2021-05-05T18:37:29Z",
       "side": 1,
       "message": "This is noise.",
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c68f15c_5886145d",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:51:11Z",
+      "side": 1,
+      "message": "??? more specified please.",
+      "parentUuid": "1fdb260c_2787929b",
       "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

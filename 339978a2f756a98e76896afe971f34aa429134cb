@@ -16,6 +16,24 @@
       "message": "Add another BUG\u003db:185094057",
       "revId": "339978a2f756a98e76896afe971f34aa429134cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6c6885_53f88f81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-05-05T12:32:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8976228e_711a6ac7",
+      "revId": "339978a2f756a98e76896afe971f34aa429134cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

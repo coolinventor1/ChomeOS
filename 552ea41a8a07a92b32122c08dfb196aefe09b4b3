@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ce160f_7d66e3a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002119
+      },
+      "writtenOn": "2021-05-05T16:05:47Z",
+      "side": 1,
+      "message": "Cherry-pick to quickfix branch to unblock a specific HP customer,\n\n",
+      "revId": "552ea41a8a07a92b32122c08dfb196aefe09b4b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

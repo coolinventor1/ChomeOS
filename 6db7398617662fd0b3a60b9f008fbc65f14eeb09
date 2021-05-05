@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1534a615_3d383f9e",
+        "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "Is this necessary? It would be nice to rely on the refcounting inside the phy framework instead of implementing it again. But maybe it is necessary to avoid calling phy_configure() more than once?",
+      "range": {
+        "startLine": 1337,
+        "startChar": 1,
+        "endLine": 1337,
+        "endChar": 25
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a013552_37fb59d4",
+        "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "Drop this and make the function return 0 at the end? Honestly doesn\u0027t make sense to return any error so maybe make it void return, ignore the call if dp_ctrl is NULL, or just let it blow up.",
+      "range": {
+        "startLine": 1852,
+        "startChar": 0,
+        "endLine": 1852,
+        "endChar": 13
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de69771_4c6dd6f4",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "Can this be on one line? Readability is hard.",
+      "range": {
+        "startLine": 574,
+        "startChar": 40,
+        "endLine": 575,
+        "endChar": 32
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53da84d7_1a845f83",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "Same readability comment.",
+      "range": {
+        "startLine": 628,
+        "startChar": 41,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47b2784_84552f2c",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "sink_count",
+      "range": {
+        "startLine": 928,
+        "startChar": 30,
+        "endLine": 928,
+        "endChar": 40
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4766e8_9fb9fcbe",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "Can this be rolled into dp_ctrl_off()?",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 31
+      },
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdb260c_2787929b",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 1,
+      "message": "This is noise.",
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

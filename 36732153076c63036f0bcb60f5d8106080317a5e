@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01347278_99aaac3f",
+        "filename": "drivers/gpu/drm/msm/dp/dp_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-05T18:37:29Z",
+      "side": 0,
+      "message": "Can this be moved after dp_power_clk_enable()? I seem to recall that the clk code wants the phy to be set for some rate, otherwise the rate setting calls fail?",
+      "revId": "36732153076c63036f0bcb60f5d8106080317a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1200,6 +1200,8 @@ static inline __u64 v4l2_timeval_to_ns(const struct timeval *tv)
 /* request_fd is valid */
 #define V4L2_BUF_FLAG_REQUEST_FD		0x00800000
 
+#define V4L2_BUF_FLAG_TIMESTAMP_BOOT		0x00008000
+
 /**
  * struct v4l2_exportbuffer - export of video buffer as DMABUF file descriptor
  *

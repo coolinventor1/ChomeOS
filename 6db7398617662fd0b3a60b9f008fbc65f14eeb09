@@ -316,6 +316,24 @@
       "parentUuid": "1fdb260c_2787929b",
       "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430e8e2b_ad3474a3",
+        "filename": "drivers/gpu/drm/msm/dp/dp_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1509795
+      },
+      "writtenOn": "2021-05-05T22:53:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c68f15c_5886145d",
+      "revId": "6db7398617662fd0b3a60b9f008fbc65f14eeb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

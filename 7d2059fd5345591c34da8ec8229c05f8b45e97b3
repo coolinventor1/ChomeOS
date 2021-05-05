@@ -16,6 +16,24 @@
       "message": "Why change this?",
       "revId": "7d2059fd5345591c34da8ec8229c05f8b45e97b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28cd80d_652fc62c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-05-05T06:33:41Z",
+      "side": 1,
+      "message": "For the time of hardware decode done is too long. Hardware will decode timeout for special error bitstream, but it is reasonable. For hardware, we can regard it is timeout about 50ms.",
+      "parentUuid": "d458caca_9a527f96",
+      "revId": "7d2059fd5345591c34da8ec8229c05f8b45e97b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

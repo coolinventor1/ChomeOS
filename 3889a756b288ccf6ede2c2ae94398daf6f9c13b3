@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "657e8e0b_b713a659",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-05T04:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d5ea1c_0661cea9",
+      "range": {
+        "startLine": 226,
+        "startChar": 7,
+        "endLine": 226,
+        "endChar": 30
+      },
+      "revId": "3889a756b288ccf6ede2c2ae94398daf6f9c13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a794a84_0010674e",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-04T08:15:12Z",
       "side": 1,
       "message": "I don\u0027t think we need CONFIG_OF for the default data? Otherwise line 4131 will fail if it\u0027s not defined. (but probably will never happen on ARM platform)",
+      "revId": "3889a756b288ccf6ede2c2ae94398daf6f9c13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d4e4cf_342e2c73",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-05T04:57:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a794a84_0010674e",
       "revId": "3889a756b288ccf6ede2c2ae94398daf6f9c13b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

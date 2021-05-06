@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b8e663_c5d42b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-06T02:33:12Z",
+      "side": 1,
+      "message": "Please take a look, thanks!",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6459c527_cb1f3147",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-06T02:33:12Z",
+      "side": 1,
+      "message": "We might be able to reduce the scope of the locks a bit, by only locking around \u0027virtio_video_cmd_stream_drain\u0027 (and virtio_video_queue_eos_event / v4l2_m2m_buf_done), but I\u0027m worried that would leave some race conditions (e.g. stream state changed elsewhere).",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

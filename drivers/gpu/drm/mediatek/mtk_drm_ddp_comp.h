@@ -34,6 +34,10 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_MUTEX,
 	MTK_DISP_OD,
 	MTK_DISP_BLS,
+	MTK_DISP_MERGE,
+	MTK_DISP_DSC,
+	MTK_DP_INTF,
+	MTK_DISP_DPTX,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
@@ -72,6 +76,7 @@ struct mtk_ddp_comp {
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
+	struct mtk_drm_crtc *mtk_crtc;
 	const struct mtk_ddp_comp_funcs *funcs;
 };
 

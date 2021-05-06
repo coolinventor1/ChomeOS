@@ -70,6 +70,24 @@
       "parentUuid": "9b2d5176_77eafe5d",
       "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25800167_b54edf78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-05-06T18:57:10Z",
+      "side": 1,
+      "message": "Do you have a plan to address this in the long term (i.e. revert and reland with something upstreamable? same with next patch?)",
+      "parentUuid": "3d1c05cc_bfc22911",
+      "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

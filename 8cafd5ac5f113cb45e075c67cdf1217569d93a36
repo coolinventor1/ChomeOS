@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d42df4b_77009184",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-05-06T04:53:21Z",
+      "side": 1,
+      "message": "0-day:\n\ndrivers/soc/mediatek/mtk-svs.c:1663:7-32: ERROR: Threaded IRQ with no primary handler requested without IRQF_ONESHOT\n\nI have no idea if that is as bad as it sounds, but I don\u0027t have even a remote idea what to do about it, so I just report it here and upstream in the hope that it will be addressed.",
+      "revId": "8cafd5ac5f113cb45e075c67cdf1217569d93a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

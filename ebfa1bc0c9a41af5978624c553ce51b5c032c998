@@ -16,6 +16,24 @@
       "message": "Please explain why these are chromium",
       "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30692232_927b53db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510902
+      },
+      "writtenOn": "2021-05-06T07:59:18Z",
+      "side": 1,
+      "message": "At the short term disable the HSBIAS_SENSE in driver directly to meet with the project test image requirement. This will not be best solution for long term plan. Cirrus are evaluating private config at core-boot FW and driver for private enable/disable the HSBIAS_SENSE experience for each project.",
+      "parentUuid": "5c39e84f_51029c78",
+      "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

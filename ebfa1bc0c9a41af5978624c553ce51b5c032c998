@@ -88,6 +88,24 @@
       "parentUuid": "3d1c05cc_bfc22911",
       "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db0c9ac_a7216d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510874
+      },
+      "writtenOn": "2021-05-06T19:00:22Z",
+      "side": 1,
+      "message": "Yes, we have patch currently under internal review, that is scheduled for upstream submission tomorrow.",
+      "parentUuid": "25800167_b54edf78",
+      "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "5c39e84f_51029c78",
       "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2d5176_77eafe5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-05-06T09:30:39Z",
+      "side": 1,
+      "message": "May I know why the HSBIAS_SENSE may cause different results on each project? When should we disable or enable it?",
+      "parentUuid": "30692232_927b53db",
+      "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -165,8 +165,6 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 		return 0;
 	}
 
-	mfg->is_powered = true;
-
 	for (i = 0; i < kbdev->nr_regulators; i++) {
 		error = regulator_enable(kbdev->regulators[i]);
 		if (error < 0) {
@@ -194,6 +192,8 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 			error);
 		return error;
 	}
+
+	mfg->is_powered = true;
 
 	enable_timestamp_register(kbdev);
 

@@ -461,9 +461,9 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 	default:
 	break;
 	}
-	mtk_ddp_write_mask(NULL, merge_config.mode,
+	mtk_ddp_write_mask(handle, merge_config.mode,
 		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_12, 0x1f);
-	mtk_ddp_write_mask(NULL, 0x1,
+	mtk_ddp_write_mask(handle, 0x1,
 		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_ENABLE, 0x1);
 }
 

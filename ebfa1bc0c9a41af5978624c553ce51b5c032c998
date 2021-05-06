@@ -52,6 +52,24 @@
       "parentUuid": "30692232_927b53db",
       "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1c05cc_bfc22911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510902
+      },
+      "writtenOn": "2021-05-06T10:08:23Z",
+      "side": 1,
+      "message": "HSBIAS_SENSE is hardware feature to reduce the potential pop noise during the headset plug out slowly.But at this project the ESD voltage will affect it especially the CTIA type headset with current mechanical. We will disable it for this project. But if there is no issue, we suggest to enable this issue to improve performance.",
+      "parentUuid": "9b2d5176_77eafe5d",
+      "revId": "ebfa1bc0c9a41af5978624c553ce51b5c032c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

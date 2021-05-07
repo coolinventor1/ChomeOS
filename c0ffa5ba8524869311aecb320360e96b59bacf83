@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9663e8fe_bd2d7758",
+        "filename": "drivers/net/wireless/realtek/rtw88/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-07T18:36:21Z",
+      "side": 1,
+      "message": "are you sure you don\u0027t need any other locks here? Are h2c operations really OK to operate concurrently with, say, IRQs or power-save transitions?",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 24
+      },
+      "revId": "c0ffa5ba8524869311aecb320360e96b59bacf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff69161_124fb7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-05-07T19:59:47Z",
+      "side": 1,
+      "message": "To keep this thread updated: Heikki has proposed to use a new ACPI ID for ADL IOM. I have started the process to get one. Getting a new ACPI ID will take few weeks.",
+      "parentUuid": "e326b639_c083c247",
+      "revId": "f3c3ffce8576f674f88164b4694c925f116f4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f006488_bee69ebd",

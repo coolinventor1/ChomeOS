@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c27b34b_5d32806d",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-05-07T01:06:12Z",
+      "side": 1,
+      "message": "Can I ask you to try to delete this function in a separate CL? It doesn\u0027t make much sense to modify dead code.",
+      "parentUuid": "cae14c5e_0a397117",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6459c527_cb1f3147",
         "filename": "drivers/media/virtio/virtio_video_enc.c",
         "patchSetId": 2

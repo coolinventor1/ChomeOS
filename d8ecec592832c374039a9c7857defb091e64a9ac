@@ -34,6 +34,24 @@
       "parentUuid": "807d27f0_aae79e5b",
       "revId": "d8ecec592832c374039a9c7857defb091e64a9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d127dd_02c6e6b1",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-07T01:46:04Z",
+      "side": 1,
+      "message": "Ultimately the goal is to upstream this code, and the kernel error handling style is clearly defined as using gotos:\n\nhttps://www.kernel.org/doc/html/v4.17/process/coding-style.html#centralized-exiting-of-functions\n\nLet\u0027s get this handled adequately now since it will definitely come back to us later if we don\u0027t. Plus, this style limits the risk that we forget to release resources.",
+      "parentUuid": "caf5b1a2_61c1dd52",
+      "revId": "d8ecec592832c374039a9c7857defb091e64a9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

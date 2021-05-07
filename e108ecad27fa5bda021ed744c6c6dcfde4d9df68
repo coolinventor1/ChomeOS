@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3f960a_dd7dd46b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-07T03:04:37Z",
+      "side": 1,
+      "message": "Ah, thanks for the details. I missed the fact that the drain could complete before the initial virtio_video_encoder_cmd() returns. Could you add this detail in the CL description?\n\nIf we take the larger picture this indeed seems to come down to a race condition while setting state. Let\u0027s keep tracking this on b/187470003, as to this CL, it LGTM!",
+      "parentUuid": "0b2e8c9c_2e2e6456",
+      "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dbc85d2_3c7ce5ef",

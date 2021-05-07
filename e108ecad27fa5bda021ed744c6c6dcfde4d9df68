@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8156a8_024f294a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-07T02:30:36Z",
+      "side": 1,
+      "message": "Looking at the purpose of event_mutex, it seems like so far it was just used to serialize access to the streams IDR. Now we are using it for another purpose, which is fine to me since event_mutex is not used much and this is unlikely to create contention, but I\u0027d like to understand (and document) what it is that we are trying to serialize.\n\nIs it access to stream-\u003estate? In this case we should probably lock more often, including in the decoder (speaking of which, I remember seeing a similar race issue during drain with the decoder, so maybe this fix applies there as well). The CL description just mentions that the stream is not properly locked, but that\u0027s pretty vague.",
+      "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

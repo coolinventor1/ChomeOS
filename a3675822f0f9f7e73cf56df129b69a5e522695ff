@@ -173,6 +173,24 @@
       "message": "We might be able to reduce the scope of the locks a bit, by only locking around \u0027virtio_video_cmd_stream_drain\u0027 (and virtio_video_queue_eos_event / v4l2_m2m_buf_done), but I\u0027m worried that would leave some race conditions (e.g. stream state changed elsewhere).",
       "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a075192f_5a1193f4",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-07T02:30:36Z",
+      "side": 1,
+      "message": "Not too opinionated on that, the extra delay is probably negligible and I\u0027d rather err on the safe side if we are unsure.",
+      "parentUuid": "6459c527_cb1f3147",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

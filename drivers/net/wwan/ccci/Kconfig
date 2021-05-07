@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Cross Core Communication Interface Driver Configuration
+
+config CCCI
+	tristate "CCCI"
+	help
+	Cross Core Communication Interface host driver for MTK WWAN modems.

@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: GPL-2.0-only
+ *
+ * Copyright (c) 2020, MediaTek Inc.
+ * Copyright (c) 2021, Intel Corporation.
+ */
+
+#ifndef __MHCCIF_REG__
+#define __MHCCIF_REG__
+
+#include "../m8x75/chip_def.h"
+
+/* RC part */
+
+/* Device base address offset - update if reg BAR base is changed */
+#define MHCCIF_RC_DEV_BASE    (MHCCIF_RC_DEV_BASE_CHIP)
+
+#define REG_RC2EP_SW_BSY			0x4
+#define REG_RC2EP_SW_INT_START			0x8
+#define REG_RC2EP_SW_TCHNUM			0xC
+#define REG_EP2RC_SW_INT_STS			0x10
+#define REG_EP2RC_SW_INT_ACK			0x14
+#define REG_EP2RC_SW_INT_EAP_MASK		0x20
+#define REG_EP2RC_SW_INT_EAP_MASK_SET		0x30
+#define REG_EP2RC_SW_INT_EAP_MASK_CLR		0x40
+#define EXP_ID_EXCEPTION_INIT			BIT(1)
+#define EXP_ID_EXCEPTION_INIT_DONE		BIT(2)
+#define EXP_ID_EXCEPTION_CLEARQ_DONE		BIT(3)
+#define EXP_ID_EXCEPTION_ALLQ_RESET		BIT(4)
+#define PORT_ENUM_SIGNAL			BIT(5)
+#define ASYNC_SAP_HK_SIGNAL			BIT(15)
+#define ASYNC_MD_HK_SIGNAL			BIT(16)
+
+#define REG_PCIE_SPARE_EP_0_REG			0x100
+#define REG_PCIE_SPARE_RC_0_REG			0x120
+#define MHCCIF_H2D_REG_PCIE_PM_COUNTER		0x12C
+
+/* EP part */
+
+/* Device base address offset - update if reg BAR base is changed */
+#define MHCCIF_EP_DEV_BASE    (MHCCIF_EP_DEV_BASE_CHIP)
+
+#define REG_EP2RC_SW_BSY			0x4
+#define REG_EP2RC_SW_INT_START			0x8
+#define REG_EP2RC_SW_TCHNUM			0xC
+#define REG_RC2EP_SW_INT_STS			0x10
+#define REG_RC2EP_SW_INT_ACK			0x14
+#define REG_RC2EP_SW_INT_SAP_MASK		0x20
+#define REG_RC2EP_SW_INT_USIP_MASK		0x24
+#define REG_RC2EP_SW_INT_MDMCU_MASK		0x28
+#define REG_RC2EP_SW_INT_SAP_MASK_SET		0x30
+#define REG_RC2EP_SW_INT_USIP_MASK_SET		0x34
+#define REG_RC2EP_SW_INT_MDMCU_MASK_SET		0x38
+#define REG_RC2EP_SW_INT_SAP_MASK_CLR		0x40
+#define REG_RC2EP_SW_INT_USIP_MASK_CLR		0x44
+#define REG_RC2EP_SW_INT_MDMCU_MASK_CLR		0x48
+
+#define REG_PCIE_DEV_SPARE_EP_0_REG		0x100
+#define REG_PCIE_DEV_SPARE_EP_1_REG		0x104
+#define REG_PCIE_DEV_SPARE_EP_2_REG		0x108
+#define REG_PCIE_DEV_SPARE_EP_3_REG		0x10C
+#define REG_PCIE_DEV_SPARE_EP_4_REG		0x110
+#define REG_PCIE_DEV_SPARE_EP_5_REG		0x114
+#define REG_PCIE_DEV_SPARE_EP_6_REG		0x118
+#define REG_PCIE_DEV_SPARE_EP_7_REG		0x11C
+#define REG_PCIE_DEV_SPARE_RC_0_REG		0x120
+#define REG_PCIE_DEV_SPARE_RC_1_REG		0x124
+#define REG_PCIE_DEV_SPARE_RC_2_REG		0x128
+#define REG_PCIE_DEV_SPARE_RC_3_REG		0x12C
+#define REG_PCIE_DEV_SPARE_RC_4_REG		0x120
+#define REG_PCIE_DEV_SPARE_RC_5_REG		0x124
+#define REG_PCIE_DEV_SPARE_RC_6_REG		0x128
+#define REG_PCIE_DEV_SPARE_RC_7_REG		0x12C
+
+#endif /*__MHCCIF_REG__*/

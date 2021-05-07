@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59c1b86_2d015e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-07T03:15:23Z",
+      "side": 1,
+      "message": "Updated CL description to make the above scenario a bit clearer. Thanks for reviewing!",
+      "parentUuid": "7d3f960a_dd7dd46b",
+      "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dbc85d2_3c7ce5ef",

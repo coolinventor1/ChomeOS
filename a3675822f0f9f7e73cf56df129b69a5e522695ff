@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c4fb51a_8f349420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-07T01:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d9aefe_2d39dd59",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c4b8e663_c5d42b62",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "writtenOn": "2021-05-06T07:51:26Z",
       "side": 1,
       "message": "off topic: Where is this function called from? I couldn\u0027t find a caller of this function in code search...",
+      "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae14c5e_0a397117",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-07T01:01:12Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a caller either, maybe it\u0027s dead code? I added the lock here anyway just to be on the safe side.",
+      "parentUuid": "7831499e_ff379985",
       "revId": "a3675822f0f9f7e73cf56df129b69a5e522695ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -16,6 +16,24 @@
       "message": "This return should unlock the mutex first. To avoid this problem, maybe change functions that acquire mutexes to the \"goto unlock; ... unlock: mutex_unlock(...); return ret\" pattern so there is only one exit point to each function.\n\nAlso I believe the mutex can be acquired right before the switch statement below, as before that no state is read or changed.",
       "revId": "d8ecec592832c374039a9c7857defb091e64a9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf5b1a2_61c1dd52",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-07T01:01:12Z",
+      "side": 1,
+      "message": "ouch, thanks for spotting, can\u0027t believe I missed this. Added missing unlocks. I quite dislike goto statements, I made a version with \u0027goto\u0027 but it looked quite messy and only saved a few lines of code so I decided to stick with this slightly more verbose version.\n\nMoving the lock below virtio_video_try_encoder_cmd is not a good idea as the try function checks the current state, which could be changed on another thread.",
+      "parentUuid": "807d27f0_aae79e5b",
+      "revId": "d8ecec592832c374039a9c7857defb091e64a9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

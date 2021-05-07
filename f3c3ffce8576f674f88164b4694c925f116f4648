@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d116cf_86d39ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-05-07T21:49:38Z",
+      "side": 1,
+      "message": "Thanks for the update. \nCould you kindly file a partner issue so that we can track this there (that way it\u0027s easier to loop other folks in too)?\n\nThanks!",
+      "parentUuid": "eff69161_124fb7d7",
+      "revId": "f3c3ffce8576f674f88164b4694c925f116f4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f006488_bee69ebd",

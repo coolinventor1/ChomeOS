@@ -429,6 +429,10 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	vdec_h264_slice_fill_decode_reflist(inst,
 		&inst->vsi_core->h264_slice_params, share_info);
 
+	vdec_msg_queue_reset_compressed_buffer(fb->base_y.va,
+		fb->base_c.va, ctx->capture_fourcc,
+		ctx->picinfo.fb_sz[0], ctx->picinfo.fb_sz[1],
+		ctx->picinfo.buf_w, ctx->picinfo.buf_h);
 	err = vpu_dec_core(vpu);
 	if (err) {
 		dec_err = 1;

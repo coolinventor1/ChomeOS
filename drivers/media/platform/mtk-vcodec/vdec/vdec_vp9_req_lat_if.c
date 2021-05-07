@@ -2020,6 +2020,10 @@ static int vdec_vp9_slice_core_decode(
 		goto err;
 	}
 
+	vdec_msg_queue_reset_compressed_buffer(fb->base_y.va,
+		fb->base_c.va, ctx->capture_fourcc,
+		ctx->picinfo.fb_sz[0], ctx->picinfo.fb_sz[1],
+		ctx->picinfo.buf_w, ctx->picinfo.buf_h);
 	ret = vdec_vp9_slice_setup_core(instance, fb, lat_buf, pfc);
 	if (ret) {
 		mtk_vcodec_err(instance, "vdec_vp9_slice_setup_core\n");

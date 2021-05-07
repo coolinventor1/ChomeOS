@@ -355,6 +355,10 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 			&dst_buf_info->m2m_buf.vb, true);
 
 	vdec_vp8_slice_get_decode_parameters(inst);
+	vdec_msg_queue_reset_compressed_buffer(fb->base_y.va,
+		fb->base_c.va, inst->ctx->capture_fourcc,
+		inst->ctx->picinfo.fb_sz[0], inst->ctx->picinfo.fb_sz[1],
+		inst->ctx->picinfo.buf_w, inst->ctx->picinfo.buf_h);
 	err = vpu_dec_start(vpu, &data, 1);
 	if (err) {
 		mtk_vcodec_debug(inst, "vp8 dec start err!");

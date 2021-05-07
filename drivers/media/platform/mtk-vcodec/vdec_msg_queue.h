@@ -128,4 +128,19 @@ void vdec_msg_queue_deinit(
  */
 int vdec_msg_queue_core_thead(void *data);
 
+/**
+ * vdec_msg_queue_reset_compressed_buffer - memset compressed buffer.
+ * @y_addr: compressed y buffer adddress
+ * @c_addr: compressed c buffer adddress
+ * @capture_fourcc: capture queue capture_fourcc
+ * @compressed_y_size: compressed y buffer size
+ * @compressed_c_size: compressed c buffer size
+ * @buf_w: aligned picture width
+ * @buf_h: aligned picture height
+ */
+void vdec_msg_queue_reset_compressed_buffer(unsigned char *y_addr,
+	unsigned char *c_addr, unsigned capture_fourcc,
+	unsigned int compressed_y_size, unsigned int compressed_c_size,
+	unsigned int buf_w, unsigned int buf_h);
+
 #endif

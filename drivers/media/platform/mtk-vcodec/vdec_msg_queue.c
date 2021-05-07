@@ -259,3 +259,44 @@ int vdec_msg_queue_core_thead(void *data)
 	mtk_v4l2_debug(3, "Video Capture Thread End");
 	return 0;
 }
+
+static bool vdec_msg_queue_is_mt21c(unsigned int capture_fourcc)
+{
+	return (capture_fourcc == V4L2_PIX_FMT_MT21C) ? true : false;
+}
+
+void vdec_msg_queue_reset_compressed_buffer(unsigned char *y_addr,
+	unsigned char *c_addr, unsigned capture_fourcc,
+	unsigned int compressed_y_size,	unsigned int compressed_c_size,
+	unsigned int buf_w, unsigned int buf_h)
+{
+	unsigned y_buffer_size, c_buffer_size;
+
+	if (!vdec_msg_queue_is_mt21c(capture_fourcc))
+		return;
+
+	if (!y_addr || !c_addr) {
+		mtk_v4l2_err("compressed buffer address is NULL");
+		return;
+	}
+
+	if (!buf_w || !buf_h) {
+		mtk_v4l2_err("compressed width or height is zero");
+		return;
+	}
+
+	y_buffer_size = buf_w * buf_h;
+	c_buffer_size = y_buffer_size;
+
+	if (compressed_y_size <= y_buffer_size ||
+		compressed_c_size <= c_buffer_size) {
+		mtk_v4l2_err("compressed width or height not correctly");
+		return;
+	}
+
+	memset((unsigned char*)((unsigned long)y_addr + y_buffer_size),
+		0, compressed_y_size - y_buffer_size);
+
+	memset((unsigned char*)((unsigned long)c_addr + c_buffer_size),
+		0, compressed_c_size - c_buffer_size);
+}

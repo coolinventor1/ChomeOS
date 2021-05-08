@@ -1600,6 +1600,7 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 
 	/* Atom is complete */
 	KBASE_TLSTREAM_TL_EVENT_ATOM_SOFTJOB_END(kbdev, katom);
+	//printk("mtk22003  kbase_process_soft_job ret=%d\n",ret);
 	return ret;
 }
 

@@ -545,7 +545,7 @@ static inline signed long dma_fence_wait(struct dma_fence *fence, bool intr)
 	 * -ERESTARTSYS and MAX_SCHEDULE_TIMEOUT.
 	 */
 	ret = dma_fence_wait_timeout(fence, intr, MAX_SCHEDULE_TIMEOUT);
-
+printk("mtk22003 dma_fence_wait will return\n");
 	return ret < 0 ? ret : 0;
 }
 

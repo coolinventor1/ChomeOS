@@ -24,11 +24,15 @@
 #include <linux/dma-fence.h>
 #include <linux/sched/signal.h>
 
+
+
 #define CREATE_TRACE_POINTS
 #include <trace/events/dma_fence.h>
 
 EXPORT_TRACEPOINT_SYMBOL(dma_fence_emit);
 EXPORT_TRACEPOINT_SYMBOL(dma_fence_enable_signal);
+
+
 
 /*
  * fence context counter: each execution context should have its own
@@ -103,7 +107,8 @@ int dma_fence_signal_locked(struct dma_fence *fence)
 {
 	struct dma_fence_cb *cur, *tmp;
 	int ret = 0;
-
+//printk("mtk22003 dma_fence_signal_locked start");
+//dump_stack();
 	lockdep_assert_held(fence->lock);
 
 	if (WARN_ON(!fence))
@@ -126,6 +131,7 @@ int dma_fence_signal_locked(struct dma_fence *fence)
 		list_del_init(&cur->node);
 		cur->func(fence, cur);
 	}
+//printk("mtk22003 dma_fence_signal_locked end");
 	return ret;
 }
 EXPORT_SYMBOL(dma_fence_signal_locked);
@@ -146,14 +152,25 @@ EXPORT_SYMBOL(dma_fence_signal_locked);
 int dma_fence_signal(struct dma_fence *fence)
 {
 	unsigned long flags;
+	//ktime_t timestamp-debug;
+
+//printk("mtk22003 dma_fence_signal start");
+//dump_stack();
 
 	if (!fence)
+		{
+		printk("mtk22003-d fence is null\n");
 		return -EINVAL;
+		}
 
 	if (test_and_set_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+		{
+		printk("mtk22003-d test_and_set_bit is invalid\n");
 		return -EINVAL;
+		}
 
 	fence->timestamp = ktime_get();
+printk("mtk22003 fence->timestamp=%lld\n",fence->timestamp);
 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
 	trace_dma_fence_signaled(fence);
 
@@ -165,8 +182,11 @@ int dma_fence_signal(struct dma_fence *fence)
 			list_del_init(&cur->node);
 			cur->func(fence, cur);
 		}
+		printk("mtk22003-d spin_unlock_irqrestore will return ");
 		spin_unlock_irqrestore(fence->lock, flags);
 	}
+	//printk("mtk22003-d dma_fence_signal will return ");
+	
 	return 0;
 }
 EXPORT_SYMBOL(dma_fence_signal);
@@ -193,16 +213,24 @@ signed long
 dma_fence_wait_timeout(struct dma_fence *fence, bool intr, signed long timeout)
 {
 	signed long ret;
+	printk("mtk22003 enterdma_fence_wait_timeout \n");
 
 	if (WARN_ON(timeout < 0))
 		return -EINVAL;
+	printk("mtk22003 finish WARN_ON\n");
 
 	trace_dma_fence_wait_start(fence);
+	printk("mtk22003 finish trace_dma_fence_wait_start\n");
 	if (fence->ops->wait)
-		ret = fence->ops->wait(fence, intr, timeout);
+		{ret = fence->ops->wait(fence, intr, timeout);
+	printk("mtk22003 finish fence->ops->wait\n");
+		}
 	else
-		ret = dma_fence_default_wait(fence, intr, timeout);
+		{ret = dma_fence_default_wait(fence, intr, timeout);
+	printk("mtk22003 finish dma_fence_default_wait\n");
+		}
 	trace_dma_fence_wait_end(fence);
+	printk("mtk22003 dma_fence_wait_timeout will return\n");
 	return ret;
 }
 EXPORT_SYMBOL(dma_fence_wait_timeout);
@@ -437,7 +465,7 @@ dma_fence_default_wait(struct dma_fence *fence, bool intr, signed long timeout)
 	struct default_wait_cb cb;
 	unsigned long flags;
 	signed long ret = timeout ? timeout : 1;
-
+printk("mtk22003 enter dma_fence_default_wait\n");
 	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
 		return ret;
 

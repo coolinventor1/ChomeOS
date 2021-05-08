@@ -1338,11 +1338,28 @@ int drm_atomic_helper_wait_for_fences(struct drm_device *dev,
 		 * still interrupt the operation. Instead of blocking until the
 		 * timer expires, make the wait interruptible.
 		 */
-		//ret = dma_fence_wait(new_plane_state->fence, pre_swap);
-		ret = dma_fence_wait_timeout(new_plane_state->fence, pre_swap, msecs_to_jiffies(1000));
-		if (ret <= 0) {
-			DRM_ERROR("wait fence timestamp %lld timeout\n",
-				new_plane_state->fence ? new_plane_state->fence->timestamp: 0);
+		printk("mtk22003 s timestamp=%lld,seqno=%d\n",new_plane_state->fence->timestamp,new_plane_state->fence->seqno);
+printk("mtk22003-name %s\n",new_plane_state->fence->ops->get_driver_name(new_plane_state->fence));
+			
+
+		ret = dma_fence_wait(new_plane_state->fence, pre_swap);
+		
+		//ret = dma_fence_wait_timeout(new_plane_state->fence, pre_swap, msecs_to_jiffies(1000));
+		printk("mtk22003 e timestamp=%lld,seqno=%d\n",new_plane_state->fence->timestamp,new_plane_state->fence->seqno);
+		//printk("mtk22003 new_plane_state->fence =%d",new_plane_state->fence != NULL);
+		
+		//printk("mtk22003 dump_stack start\n");
+		//dump_stack();
+		//printk("mtk22003 dump_stack end\n");
+		if (ret < 0) {
+			DRM_ERROR("ret < 0 wait fence timestamp %lld timeout\n",
+				new_plane_state->fence ? new_plane_state->fence->timestamp: -1);
+			return ret;
+		}
+
+		if (ret == 0) {
+			DRM_ERROR("ret ==0 wait fence timestamp %lld timeout\n",
+				new_plane_state->fence ? new_plane_state->fence->timestamp: -1);
 			return ret;
 		}
 
@@ -1525,8 +1542,9 @@ static void commit_tail(struct drm_atomic_state *old_state)
 	const struct drm_mode_config_helper_funcs *funcs;
 
 	funcs = dev->mode_config.helper_private;
-
+//printk("mtk22003 will enter drm_atomic_helper_wait_for_fences\n");
 	drm_atomic_helper_wait_for_fences(dev, old_state, false);
+//printk("mtk22003 leave drm_atomic_helper_wait_for_fences\n");
 
 	drm_atomic_helper_wait_for_dependencies(old_state);
 

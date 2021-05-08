@@ -145,7 +145,7 @@ kbase_sync_fence_out_trigger(struct kbase_jd_atom *katom, int result)
 		/* Not our fence */
 		return BASE_JD_EVENT_JOB_CANCELLED;
 	}
-
+//printk("mtk22003 kbase_sync_fence_out_trigger result=%d\n",result);
 	res = kbase_fence_out_signal(katom, result);
 	if (unlikely(res < 0)) {
 		dev_warn(katom->kctx->kbdev->dev,

@@ -380,6 +380,7 @@ end:
 	kbase_dma_fence_unlock_reservations(info, &ww_ctx);
 
 	if (likely(!err)) {
+		//printk("mtk22003 enter non kbase_dma_fence_signal\n");
 		/* Test if the callbacks are already triggered */
 		if (kbase_fence_dep_count_dec_and_test(katom)) {
 			kbase_fence_dep_count_set(katom, -1);
@@ -396,6 +397,7 @@ end:
 		 * kill it for us), signal the fence, free callbacks and the
 		 * fence.
 		 */
+		 //printk("mtk22003 enter kbase_dma_fence_signal\n");
 		kbase_fence_free_callbacks(katom);
 		kbase_fence_dep_count_set(katom, -1);
 		kbase_dma_fence_signal(katom);

@@ -398,11 +398,13 @@ static const struct snd_kcontrol_new mtk_dai_etdm_o071_mix[] = {
 static const struct snd_kcontrol_new mtk_dai_etdm_o072_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN72, 22, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I046 Switch", AFE_CONN72_1, 14, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN72_2, 6, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o073_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN73, 23, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I047 Switch", AFE_CONN73_1, 15, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN73_2, 7, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o074_mix[] = {
@@ -1378,6 +1380,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"O093", "I067 Switch", "I067"},
 	{"O094", "I068 Switch", "I068"},
 	{"O095", "I069 Switch", "I069"},
+
+	{"O072", "I070 Switch", "I070"},
+	{"O073", "I071 Switch", "I071"},
 
 	{"HDMI_CH0_MUX", "CH0", "DL10"},
 	{"HDMI_CH0_MUX", "CH1", "DL10"},

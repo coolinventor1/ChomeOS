@@ -353,7 +353,7 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 
 	switch (comp->id) {
 	case DDP_COMPONENT_MERGE0:
-		merge_config.mode = 5;
+		merge_config.mode = 6;
 		merge_config.width_left = w;
 		merge_config.width_right = w;
 		merge_config.height = h;
@@ -395,6 +395,7 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 
 	switch (merge_config.mode) {
 	case 5:
+	case 6:
 	case 8:
 		mtk_ddp_write_mask(handle,
 			(merge_config.height << 16 | merge_config.width_left),

@@ -374,6 +374,7 @@ static const struct snd_soc_dai_ops mtk_dai_pcm_ops = {
 #define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000)
 
 #define MTK_PCM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
+			 SNDRV_PCM_FMTBIT_S24_LE |\
 			 SNDRV_PCM_FMTBIT_S32_LE)
 
 static struct snd_soc_dai_driver mtk_dai_pcm_driver[] = {

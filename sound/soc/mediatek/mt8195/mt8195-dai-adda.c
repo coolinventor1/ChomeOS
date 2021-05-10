@@ -915,6 +915,7 @@ static const struct snd_soc_dai_ops mtk_dai_adda_ops = {
 				SNDRV_PCM_RATE_192000)
 
 #define MTK_ADDA_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
+			  SNDRV_PCM_FMTBIT_S24_LE |\
 			  SNDRV_PCM_FMTBIT_S32_LE)
 
 static struct snd_soc_dai_driver mtk_dai_adda_driver[] = {

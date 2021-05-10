@@ -274,12 +274,14 @@ static int get_etdm_cowork_master_id(struct snd_soc_dai *dai)
 }
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o048_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN48, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN48, 22, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I046 Switch", AFE_CONN48_1, 14, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN48_2, 6, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o049_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN49, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN49, 23, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I047 Switch", AFE_CONN49_1, 15, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN49_2, 7, 1, 0),
@@ -396,13 +398,17 @@ static const struct snd_kcontrol_new mtk_dai_etdm_o071_mix[] = {
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o072_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN72, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN72, 22, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I046 Switch", AFE_CONN72_1, 14, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN72_2, 6, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o073_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN73, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN73, 23, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I047 Switch", AFE_CONN73_1, 15, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN73_2, 7, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o074_mix[] = {
@@ -1276,6 +1282,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"ETDM1 Playback", NULL, "O094"},
 	{"ETDM1 Playback", NULL, "O095"},
 
+	{"O048", "I020 Switch", "I020"},
+	{"O049", "I021 Switch", "I021"},
+
 	{"O048", "I022 Switch", "I022"},
 	{"O049", "I023 Switch", "I023"},
 	{"O050", "I024 Switch", "I024"},
@@ -1329,6 +1338,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"O048", "I070 Switch", "I070"},
 	{"O049", "I071 Switch", "I071"},
 
+	{"O072", "I020 Switch", "I020"},
+	{"O073", "I021 Switch", "I021"},
+
 	{"O072", "I022 Switch", "I022"},
 	{"O073", "I023 Switch", "I023"},
 	{"O074", "I024 Switch", "I024"},
@@ -1378,6 +1390,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"O093", "I067 Switch", "I067"},
 	{"O094", "I068 Switch", "I068"},
 	{"O095", "I069 Switch", "I069"},
+
+	{"O072", "I070 Switch", "I070"},
+	{"O073", "I071 Switch", "I071"},
 
 	{"HDMI_CH0_MUX", "CH0", "DL10"},
 	{"HDMI_CH0_MUX", "CH1", "DL10"},

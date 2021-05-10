@@ -105,6 +105,24 @@
       "message": "I took a deeper look at the V4L2 locking model, and it looks like we are indeed having potential races when touching stream-\u003estate.\n\nV4L2 uses two high-level locks: one for ioctl operations (per-device lock), one for VB2 operations (per-queue lock). They can be the same, but this driver uses different locks.\n\nUsually stream-\u003estate is modified during VB2 operations, and in that case access is apparently properly serialized. But this function is called directly from an ioctl, so none of the queue lock is held. Moreover the state is not tied to a particular queue, so we may be holding either the OUTPUT or CAPTURE queue lock when testing/setting state.\n\nSince we are effectively modifying state all over the place, it looks safer to me to condition its access to the acquisition of a stream-wide lock - which event_mutex just happens to be. So the general direction of this CL looks good to me, and should probably even be expanded a bit.\n\nAdditionally, we should document event_mutex to explictly mention the members it protects. Maybe change its name while we are at it as for now it seems to mostly be used in virtio_video_event_cb.",
       "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31eb50a_8c4798c6",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-10T06:43:13Z",
+      "side": 1,
+      "message": "Discussion will be continued in b/187470003.",
+      "parentUuid": "9dbc85d2_3c7ce5ef",
+      "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

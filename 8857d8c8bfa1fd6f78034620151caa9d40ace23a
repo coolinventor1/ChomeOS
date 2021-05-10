@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3295ac_084e1d58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-05-10T05:55:27Z",
+      "side": 1,
+      "message": "I still haven\u0027t seen you require merging those changes in the issue yet. Please do it first.",
+      "revId": "8857d8c8bfa1fd6f78034620151caa9d40ace23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

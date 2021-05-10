@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4e5913_68ca6f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-05-10T03:06:18Z",
+      "side": 1,
+      "message": "Access to the stream IDRs is protected by stream_idr_lock. I added event_mutex to serialize virtio events with respect to streams being released, by taking the event_mutex lock in virtio_video_stream_id_put. It might have been a little clearer to take event_mutex directly in virtio_video_device_release, but event_mutex needs to be taken after stream_idr_lock to prevent deadlocks.\n\nI do think it makes sense to reuse event_mutex to serialize virtio event handling with other driver operations.",
+      "parentUuid": "c59c1b86_2d015e04",
+      "revId": "e108ecad27fa5bda021ed744c6c6dcfde4d9df68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dbc85d2_3c7ce5ef",

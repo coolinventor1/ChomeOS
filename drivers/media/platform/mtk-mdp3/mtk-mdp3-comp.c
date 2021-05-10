@@ -121,6 +121,8 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 		     rdma->mf_bkgd, 0x001FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SF_BKGD_SIZE_IN_BYTE,
 		     rdma->sf_bkgd, 0x001FFFFF);
+
+	printk("moudy rdma [%x, %x] ufp[%x, %x] size %x, %x \n", rdma->iova[0], rdma->iova[1], rdma->ufo_dec_y, rdma->ufo_dec_c, rdma->mf_bkgd, rdma->sf_bkgd);
 	/* Setup color transform */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_TRANSFORM_0,
 		     rdma->transform, 0x0F110000);

@@ -449,6 +449,7 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	            exsize = ((exsize + 15) >> 4) << 4;
 	        }
 	        si += exsize;
+	        printk("moudy try fmt [%d-%d] total %x, header %x\n", f->type, i, si, exsize);
 	    }
 
 		pix_mp->plane_fmt[i].bytesperline = bpl;
@@ -651,6 +652,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 	            exsize = ((exsize + 15) >> 4) << 4;
 	        }
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy prepare 1 [%d-%d] total %x , header %x\n", frame->format.type, i, b->format.plane_fmt[i].size, exsize);
 	    }
 
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
@@ -675,6 +677,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 	            exsize = ((exsize + 15) >> 4) << 4;
 	        }
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy prepare 2 [%d-%d] total %x , header %x\n", frame->format.type, i, b->format.plane_fmt[i].size, exsize);
 	    }
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}

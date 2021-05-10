@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addde388_dae56a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-05-10T18:59:17Z",
+      "side": 1,
+      "message": "Prashant, I think this patch needs to be merged for now to have cpfe functionality enabled on tree. The ACPI ID request will take time. Having this patch merged will enable TCSS on CPFE. Once we have the change we can come back and revert. Let me know your thoughts.",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

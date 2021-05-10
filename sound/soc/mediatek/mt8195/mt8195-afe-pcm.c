@@ -226,7 +226,7 @@ static const struct mt8195_afe_channel_merge *mt8195_afe_found_cm(
 	}
 
 	if (id < 0) {
-		dev_info(afe->dev, "%s, memif %d cannot find CM!\n",
+		dev_dbg(afe->dev, "%s, memif %d cannot find CM!\n",
 			 __func__, dai->id);
 		return NULL;
 	}
@@ -863,8 +863,10 @@ static const struct snd_kcontrol_new o033_mix[] = {
 static const struct snd_kcontrol_new o034_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I000 Switch", AFE_CONN34, 0, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I002 Switch", AFE_CONN34, 2, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I012 Switch", AFE_CONN34, 12, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN34, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN34_2, 6, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I072 Switch", AFE_CONN34_2, 8, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I168 Switch", AFE_CONN34_5, 8, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I170 Switch", AFE_CONN34_5, 10, 1, 0),
 };
@@ -872,8 +874,10 @@ static const struct snd_kcontrol_new o034_mix[] = {
 static const struct snd_kcontrol_new o035_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I001 Switch", AFE_CONN35, 1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I003 Switch", AFE_CONN35, 3, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I013 Switch", AFE_CONN35, 13, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN35, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN35_2, 7, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I073 Switch", AFE_CONN35_2, 9, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I137 Switch", AFE_CONN35_4, 9, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I139 Switch", AFE_CONN35_4, 11, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I168 Switch", AFE_CONN35_5, 8, 1, 0),
@@ -884,14 +888,18 @@ static const struct snd_kcontrol_new o035_mix[] = {
 
 static const struct snd_kcontrol_new o036_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I000 Switch", AFE_CONN36, 0, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I012 Switch", AFE_CONN36, 12, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN36, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN36_2, 6, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I168 Switch", AFE_CONN36_5, 8, 1, 0),
 };
 
 static const struct snd_kcontrol_new o037_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I001 Switch", AFE_CONN37, 1, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I013 Switch", AFE_CONN37, 13, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN37, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN37_2, 7, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I169 Switch", AFE_CONN37_5, 9, 1, 0),
 };
 
 static const struct snd_kcontrol_new o038_mix[] = {
@@ -1325,17 +1333,25 @@ static const struct snd_soc_dapm_route mt8195_memif_routes[] = {
 	{"O035", "I001 Switch", "I001"},
 	{"O034", "I002 Switch", "I002"},
 	{"O035", "I003 Switch", "I003"},
+	{"O034", "I012 Switch", "I012"},
+	{"O035", "I013 Switch", "I013"},
 	{"O034", "I020 Switch", "I020"},
 	{"O035", "I021 Switch", "I021"},
 	{"O034", "I070 Switch", "I070"},
 	{"O035", "I071 Switch", "I071"},
+	{"O034", "I072 Switch", "I072"},
+	{"O035", "I073 Switch", "I073"},
 
 	{"O036", "I000 Switch", "I000"},
 	{"O037", "I001 Switch", "I001"},
+	{"O036", "I012 Switch", "I012"},
+	{"O037", "I013 Switch", "I013"},
 	{"O036", "I020 Switch", "I020"},
 	{"O037", "I021 Switch", "I021"},
 	{"O036", "I070 Switch", "I070"},
 	{"O037", "I071 Switch", "I071"},
+	{"O036", "I168 Switch", "I168"},
+	{"O037", "I169 Switch", "I169"},
 
 	{"O038", "I022 Switch", "I022"},
 	{"O039", "I023 Switch", "I023"},
@@ -1801,8 +1817,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x1f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 18,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 18,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 18,
 	},
 	[MT8195_AFE_MEMIF_DL3] = {
 		.name = "DL3",
@@ -1828,8 +1844,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x1f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 19,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 19,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 19,
 	},
 	[MT8195_AFE_MEMIF_DL6] = {
 		.name = "DL6",
@@ -1855,8 +1871,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x1f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 22,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 22,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 22,
 	},
 	[MT8195_AFE_MEMIF_DL7] = {
 		.name = "DL7",
@@ -1882,8 +1898,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x1f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 23,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 23,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 23,
 	},
 	[MT8195_AFE_MEMIF_DL8] = {
 		.name = "DL8",
@@ -1909,8 +1925,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x3f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 24,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 24,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 24,
 	},
 	[MT8195_AFE_MEMIF_DL10] = {
 		.name = "DL10",
@@ -1936,8 +1952,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x1f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 26,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 26,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 26,
 	},
 	[MT8195_AFE_MEMIF_DL11] = {
 		.name = "DL11",
@@ -1963,8 +1979,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0x7f,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 27,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 27,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 27,
 	},
 	[MT8195_AFE_MEMIF_UL1] = {
 		.name = "UL1",
@@ -1990,8 +2006,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 0,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 0,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 0,
 	},
 	[MT8195_AFE_MEMIF_UL2] = {
 		.name = "UL2",
@@ -2017,8 +2033,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 1,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 1,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 1,
 	},
 	[MT8195_AFE_MEMIF_UL3] = {
 		.name = "UL3",
@@ -2044,8 +2060,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 2,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 2,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 2,
 	},
 	[MT8195_AFE_MEMIF_UL4] = {
 		.name = "UL4",
@@ -2071,8 +2087,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 3,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 3,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 3,
 	},
 	[MT8195_AFE_MEMIF_UL5] = {
 		.name = "UL5",
@@ -2098,8 +2114,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 4,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 4,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 4,
 	},
 	[MT8195_AFE_MEMIF_UL6] = {
 		.name = "UL6",
@@ -2125,8 +2141,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 5,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 5,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 5,
 	},
 	[MT8195_AFE_MEMIF_UL8] = {
 		.name = "UL8",
@@ -2152,8 +2168,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 7,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 7,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 7,
 	},
 	[MT8195_AFE_MEMIF_UL9] = {
 		.name = "UL9",
@@ -2179,8 +2195,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 8,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 8,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 8,
 	},
 	[MT8195_AFE_MEMIF_UL10] = {
 		.name = "UL10",
@@ -2206,8 +2222,8 @@ static const struct mtk_base_memif_data memif_data[MT8195_AFE_MEMIF_NUM] = {
 		.ch_num_maskbit = 0,
 		.msb_reg = AFE_NORMAL_BASE_ADR_MSB,
 		.msb_shift = 9,
-		.msb2_reg = AFE_NORMAL_END_ADR_MSB,
-		.msb2_shift = 9,
+		.msb_end_reg = AFE_NORMAL_END_ADR_MSB,
+		.msb_end_shift = 9,
 	},
 };
 

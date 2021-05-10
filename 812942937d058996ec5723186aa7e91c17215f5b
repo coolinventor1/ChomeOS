@@ -34,6 +34,24 @@
       "parentUuid": "addde388_dae56a81",
       "revId": "812942937d058996ec5723186aa7e91c17215f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83de2dbb_8dd91d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-05-10T20:59:54Z",
+      "side": 1,
+      "message": "Can we have an ETA for the ACPI ID stuff to come through, and list that on the bug? It doesn\u0027t need to be precise, but it would be good to put a time estimate that we can target/hold ourselves to.",
+      "parentUuid": "d24927f1_9eba6227",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

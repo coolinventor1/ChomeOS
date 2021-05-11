@@ -30,6 +30,10 @@
 EXPORT_TRACEPOINT_SYMBOL(dma_fence_emit);
 EXPORT_TRACEPOINT_SYMBOL(dma_fence_enable_signal);
 
+//#define KBASE_DRV_NAME "mali"
+//static const char kbase_drv_name[] = KBASE_DRV_NAME;
+
+
 /*
  * fence context counter: each execution context should have its own
  * fence context, this allows checking if fences belong to the same
@@ -149,7 +153,13 @@ int dma_fence_signal(struct dma_fence *fence)
 
 	if (!fence)
 		return -EINVAL;
-
+	//printk("mtk22003-start name=%s\n",fence->ops->get_driver_name(fence));
+	
+	if(!strcmp(fence->ops->get_driver_name(fence),"mali")) {
+		printk("mtk22003\n");
+		dump_stack();
+	}
+	//printk("mtk22003-end\n");	
 	if (test_and_set_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
 		return -EINVAL;
 

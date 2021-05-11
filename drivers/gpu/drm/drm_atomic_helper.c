@@ -1332,8 +1332,8 @@ int drm_atomic_helper_wait_for_fences(struct drm_device *dev,
 			continue;
 
 		WARN_ON(!new_plane_state->fb);
-		printk("drm-debug-debug name=%s,timeline=%s,seqno=%d,context=%d\n",
-				new_plane_state->fence->ops->get_driver_name(new_plane_state->fence),
+		printk("%s,name=%s,timeline=%s,seqno=%d,context=%d\n",
+				__func__,new_plane_state->fence->ops->get_driver_name(new_plane_state->fence),
 				new_plane_state->fence->ops->get_timeline_name(new_plane_state->fence),
 				new_plane_state->fence->seqno,new_plane_state->fence->context);
 

@@ -243,8 +243,8 @@ struct dma_fence *drm_crtc_create_fence(struct drm_crtc *crtc)
 
 	dma_fence_init(fence, &drm_crtc_fence_ops, &crtc->fence_lock,
 		       crtc->fence_context, ++crtc->fence_seqno);
-	printk("drm-debug-create name=%s,timeline=%s,seqno=%d,context=%d\n",
-					fence->ops->get_driver_name(fence),
+	printk("%s,name=%s,timeline=%s,seqno=%d,context=%d\n",
+					__func__,fence->ops->get_driver_name(fence),
 					fence->ops->get_timeline_name(fence),
 					fence->seqno,fence->context);
 

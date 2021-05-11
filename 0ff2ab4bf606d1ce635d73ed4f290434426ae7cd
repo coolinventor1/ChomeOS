@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9e7d60_7a7683b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-11T10:50:46Z",
+      "side": 1,
+      "message": "This is a dup of crrev.com/c/2865715. +cc groeck",
+      "revId": "0ff2ab4bf606d1ce635d73ed4f290434426ae7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

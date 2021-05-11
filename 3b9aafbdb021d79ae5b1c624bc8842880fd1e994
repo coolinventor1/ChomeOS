@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087b9378_fa8ef71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ace3507_e95c5515",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db427987_8abc1c6c",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-04-19T19:07:02Z",
       "side": 1,
       "message": "Nit: \"currently\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 61
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ffe6fa_e08a9a32",
+        "filename": "Documentation/hid/hiddev.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:20:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db427987_8abc1c6c",
       "range": {
         "startLine": 77,
         "startChar": 54,
@@ -218,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5e7300_96637017",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed217a1d_04923003",
+      "range": {
+        "startLine": 1508,
+        "startChar": 58,
+        "endLine": 1508,
+        "endChar": 69
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43927aeb_d7bbe0f9",
@@ -284,6 +350,24 @@
       "side": 1,
       "message": "It\u0027s used in maybe 40 places, definitely doesn\u0027t seem forbidden. I\u0027m doing a bit of work on this section, we\u0027ll see if it survives.",
       "parentUuid": "a222e048_70d30608",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b31167_ae6389be",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5dcbad_ab74e16f",
       "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -365,6 +449,24 @@
       "writtenOn": "2021-04-19T19:07:02Z",
       "side": 1,
       "message": "Need to indent this line more",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55a510c_a5c27506",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:20:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1511171d_21b3840b",
       "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

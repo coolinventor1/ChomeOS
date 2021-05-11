@@ -16,6 +16,24 @@
       "message": "Please revert https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2465541 as the base patch (as it too wasn\u0027t submitted properly and I missed that) for this one.\n\nrtsx_pci_disable_oobs_polling was added in this patch and not in that patch.",
       "revId": "3d6c466d6501656505c2edbee7f8e2e6663b0f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9e4c1e_5192ee3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460324
+      },
+      "writtenOn": "2021-05-11T03:23:20Z",
+      "side": 1,
+      "message": "Hi Alex,\nthis patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2465541 is already exist in ChromiumOS-5.4 if now need to revert as base patch, these nine patches\u0027s Change-Id are going to change? it will be a complex work, can only base on current state to patch lost patch?",
+      "parentUuid": "d062c8e2_701c02e7",
+      "revId": "3d6c466d6501656505c2edbee7f8e2e6663b0f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

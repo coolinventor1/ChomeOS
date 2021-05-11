@@ -16,6 +16,24 @@
       "message": "\u003e This patch is certified Five Star by review-o-matic!\n\nSean-bot, why you fail me?!? This patch is certified One Star by Doug-review-o-manually. Specifically this patch was already picked in CL:2379943. Now we\u0027re introducing the same macros a 2nd time.",
       "revId": "ab269ebaaa77151300b696dead6df039e3b66bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc35e221_302030fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-11T17:26:23Z",
+      "side": 1,
+      "message": "Good catch. I noticed that some had been picked already but missed this one.",
+      "parentUuid": "d7c4a066_8cd9483f",
+      "revId": "ab269ebaaa77151300b696dead6df039e3b66bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

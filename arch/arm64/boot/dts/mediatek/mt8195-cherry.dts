@@ -9,7 +9,7 @@
 
 / {
 	model = "MediaTek Cherry board";
-	compatible = "google,cherry", "mediatek,mt8195";
+	compatible = "mediatek,mt8195-evb", "mediatek,mt8195";
 
 	aliases {
 		serial0 = &uart0;
@@ -33,7 +33,7 @@
 	};
 
 	chosen {
-		stdout-path = "serial0:115200n8";
+		stdout-path = "serial0:921600n8";
 	};
 
 	memory@40000000 {
@@ -410,13 +410,6 @@
 			pinmux = <PINMUX_GPIO89__FUNC_GPIO89>;
 			input-enable;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-		};
-	};
-
-	cr50_irq: cr50_irq {
-		pins_bus {
-			pinmux = <PINMUX_GPIO88__FUNC_GPIO88>;
-			input-enable;
 		};
 	};
 
@@ -812,15 +805,6 @@
 	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c3_pin>;
-
-	cr50@50 {
-		compatible = "google,cr50";
-		reg = <0x50>;
-		interrupt-parent = <&pio>;
-		interrupts = <88 IRQ_TYPE_EDGE_RISING>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&cr50_irq>;
-	};
 };
 
 &i2c4 {
@@ -958,25 +942,6 @@
 	mediatek,pad-select = <0>;
 	status = "okay";
 
-	cros_ec: ec@0 {
-		compatible = "google,cros-ec-spi";
-		reg = <0>;
-		spi-max-frequency = <3000000>;
-		interrupt-parent = <&pio>;
-		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_ap_int_odl>;
-
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		i2c_tunnel: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <0>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-		};
-	};
 };
 
-#include <arm/cros-ec-keyboard.dtsi>
+

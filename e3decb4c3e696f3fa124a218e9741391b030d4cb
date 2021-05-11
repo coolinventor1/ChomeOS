@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c45c4c_9874e157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2021-05-11T01:24:00Z",
+      "side": 1,
+      "message": "LGTM. Did you run the config script to check the file was properly laid out after your addition ?\n",
+      "revId": "e3decb4c3e696f3fa124a218e9741391b030d4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

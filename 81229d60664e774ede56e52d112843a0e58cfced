@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf732fe_2d4e9b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "I did a first pass of review - obligatory \"I am not a kernel developer\" disclaimer.\n\nIs there a plan for upstreaming this driver?",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471b73cc_fa064ee9",
+        "filename": "drivers/pci/manatee/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "This probably needs a Kconfig option.",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376ded6d_160e9adc",
+        "filename": "drivers/pci/manatee/pensieve_chardev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "Each of these writeq() calls writes at the beginning of hwmem, but the description in the crosvm device implementation makes it sound like the fields should be at offsets 0, 8, and 16 - is there some mix-up in the BAR offset logic in the device that allows this to work by accident, or is it intentional?",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bceea956_224c082b",
+        "filename": "drivers/pci/manatee/pensieve_chardev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar with the conventions in the kernel for this kind of thing, but it seems like this is a trivial way for userspace to cause the kernel to run out of memory; should there be a limit on size?",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68669cde_d1774294",
+        "filename": "drivers/pci/manatee/pensieve_chardev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "This probably needs a __user annotation to make sparse or other tools happy.",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 41
+      },
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc05642_d0d40f6c",
+        "filename": "drivers/pci/manatee/pensieve_chardev.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "Could you just move the unlock up above the err: label (after write_data_to_bar)? It seems like it cannot possibly be held on any other path going through err, and this would allow removal of the lock_acquired thing.",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d1857c_80aa91ef",
+        "filename": "drivers/pci/manatee/pensieve_chardev.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "pensieve_uevent and pensieve class_devnode don\u0027t seem to be defined anywhere.",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ad9517_edbd764c",
+        "filename": "drivers/pci/manatee/pensieve_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "Having a global variable for this seems unsafe; what happens if multiple devices with matching PCI IDs are present, for example?",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122cb3b6_4f162776",
+        "filename": "drivers/pci/manatee/pensieve_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "Is this meant to be non-static? This seems like a very generic name to be putting into the global namespace, and it\u0027s only called from this file.\n\n(Same question for the other non-static functions below - create_char_devs and destroy_char_devs.)",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf123d5_93e485b3",
+        "filename": "drivers/pci/manatee/pensieve_user.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2021-05-11T21:54:19Z",
+      "side": 1,
+      "message": "I think user-mode headers usually go in include/uapi/ and have inclusion guards of the form _UAPI_FILENAME_H to avoid namespace collisions.",
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

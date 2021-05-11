@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f413a40_bbb62388",
+        "filename": "arch/arm64/kernel/paravirt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T17:22:04Z",
+      "side": 1,
+      "message": "IMO this line needs to be fixed in _this_ patch. Specifically:\n* Squash in CL:2871572\n* Label _this_ patch as a BACKPORT cased by the previous landing of CL:2379938\n\nBackports lead to more backports. Whee! ...and now you see why I bias towards picking more patches instead of doing backports.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "3ee7b64bee773b7b1330f698764756cee296df7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

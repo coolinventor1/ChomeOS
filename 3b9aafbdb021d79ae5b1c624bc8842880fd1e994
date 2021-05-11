@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c17f0f8f_0855cfd3",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:17:56Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "c634905f_c2e9db78",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fc883d_dcec183f",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 1
@@ -213,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a0e35ba_95c521a2",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:17:56Z",
+      "side": 1,
+      "message": "Yes, that helps.",
+      "parentUuid": "43927aeb_d7bbe0f9",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a222e048_70d30608",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 1
@@ -224,6 +266,24 @@
       "writtenOn": "2021-04-20T17:42:12Z",
       "side": 1,
       "message": "Not sure how common this type of ternary is in the kernel (omitting the middle operand), but it seems to be a gcc specific extension, so you may want to avoid it.\n\nhttps://gcc.gnu.org/onlinedocs/gcc-2.95.3/gcc_4.html#SEC70",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5dcbad_ab74e16f",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T17:17:56Z",
+      "side": 1,
+      "message": "It\u0027s used in maybe 40 places, definitely doesn\u0027t seem forbidden. I\u0027m doing a bit of work on this section, we\u0027ll see if it survives.",
+      "parentUuid": "a222e048_70d30608",
       "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

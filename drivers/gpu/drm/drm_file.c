@@ -751,6 +751,10 @@ void drm_send_event_locked(struct drm_device *dev, struct drm_pending_event *e)
 	}
 
 	if (e->fence) {
+		printk("drm-debug-signal name=%s,timeline=%s,seqno=%d,context=%d\n",
+				e->fence->ops->get_driver_name(e->fence),
+				e->fence->ops->get_timeline_name(e->fence),
+				e->fence->seqno,e->fence->context);
 		dma_fence_signal(e->fence);
 		dma_fence_put(e->fence);
 	}

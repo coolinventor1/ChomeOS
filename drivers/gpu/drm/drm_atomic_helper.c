@@ -1332,15 +1332,19 @@ int drm_atomic_helper_wait_for_fences(struct drm_device *dev,
 			continue;
 
 		WARN_ON(!new_plane_state->fb);
+		printk("drm-debug-debug name=%s,timeline=%s,seqno=%d,context=%d\n",
+				new_plane_state->fence->ops->get_driver_name(new_plane_state->fence),
+				new_plane_state->fence->ops->get_timeline_name(new_plane_state->fence),
+				new_plane_state->fence->seqno,new_plane_state->fence->context);
 
 		/*
 		 * If waiting for fences pre-swap (ie: nonblock), userspace can
 		 * still interrupt the operation. Instead of blocking until the
 		 * timer expires, make the wait interruptible.
 		 */
-		//ret = dma_fence_wait(new_plane_state->fence, pre_swap);
-		ret = dma_fence_wait_timeout(new_plane_state->fence, pre_swap, msecs_to_jiffies(1000));
-		if (ret <= 0) {
+		ret = dma_fence_wait(new_plane_state->fence, pre_swap);
+		//ret = dma_fence_wait_timeout(new_plane_state->fence, pre_swap, msecs_to_jiffies(1000));
+		if (ret < 0) {
 			DRM_ERROR("wait fence timestamp %lld timeout\n",
 				new_plane_state->fence ? new_plane_state->fence->timestamp: 0);
 			return ret;

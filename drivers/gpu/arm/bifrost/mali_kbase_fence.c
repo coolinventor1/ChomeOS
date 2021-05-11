@@ -92,8 +92,12 @@ kbase_fence_wait_workaround(struct dma_fence *fence,
 	signed long ret;
 
 	ret = dma_fence_default_wait(fence, intr, msecs_to_jiffies(100));
-	if (ret == 0)
+	if (ret == 0) {
 		pr_err("%s: dma fence wait timed out.", __func__);
+		printk("drm-debug-timeout name=%s,timeline=%s,seqno=%d,context=%d\n",
+			fence->ops->get_driver_name(fence),fence->ops->get_timeline_name(fence),
+			fence->seqno,fence->context);
+	}
 	return ret;
 }
 

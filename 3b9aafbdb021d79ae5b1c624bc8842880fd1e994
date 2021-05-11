@@ -391,6 +391,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7af57a65_0b719661",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-11T22:57:57Z",
+      "side": 1,
+      "message": "See how it reads now.",
+      "parentUuid": "968a5a1b_65f43b4a",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89d76d0f_32e60fc4",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 1

@@ -649,7 +649,9 @@
 
 	disp_pwm0_pin_default: disp_pwm0_pin_default {
 		pins1 {
-			pinmux = <PINMUX_GPIO82__FUNC_GPIO82>;
+			pinmux = <PINMUX_GPIO137__FUNC_GPIO137>;
+			output-high;
+			bias-pull-up;
 		};
 		pins2 {
 			pinmux = <PINMUX_GPIO97__FUNC_DISP_PWM0>;
@@ -658,6 +660,12 @@
 
 	edp_pin: edp_pin_default {
 		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO46__FUNC_GPIO46>,
+				 <PINMUX_GPIO47__FUNC_GPIO47>,
+				 <PINMUX_GPIO48__FUNC_GPIO48>,
+				 <PINMUX_GPIO104__FUNC_GPIO104>;
+		};
+		pins_cmd_dat1 {
 			pinmux = <PINMUX_GPIO7__FUNC_EDP_TX_HPD>;
 			bias-pull-up;
 		};

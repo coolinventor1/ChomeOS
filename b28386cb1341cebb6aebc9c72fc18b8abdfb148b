@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c07f080_c764d8de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T20:22:42Z",
+      "side": 1,
+      "message": "* 10 patch series upstream (https://lore.kernel.org/kvm/20191021152823.14882-1-steven.price@arm.com/)\n* We already picked 2 of the patches earlier (CL:2379948, CL:2379943)\n* No obvious missing/related patches.\n* Patch seem sane to take\n",
+      "revId": "b28386cb1341cebb6aebc9c72fc18b8abdfb148b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

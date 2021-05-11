@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f056aadf_f473ec99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T17:23:14Z",
+      "side": 1,
+      "message": "I see it here:\n```\n2eb707cacd62 BACKPORT: UPSTREAM: firmware: smccc: Drop smccc_version enum and use ARM_SMCCC_VERSION_1_x instead\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "b8da80975c6c9fcaa475ca00d85028bbef5b19fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec66cd9d_33fa4199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T17:23:14Z",
+      "side": 1,
+      "message": "See comments in CL:2871569. We already tried to pick this patch. IMO the cleaner way to clean up the mess isn\u0027t to pretend that we\u0027re picking it again but squash this fix into the previous patch and call _it_ a BACKPORT.",
+      "revId": "b8da80975c6c9fcaa475ca00d85028bbef5b19fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08a5d98_1a655f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-12T15:12:04Z",
+      "side": 1,
+      "message": "Looks pretty reasonable / clean to me. +Sean to officially give this the graphics team seal of approval.\n\nAs per discussion in the bug, this is temporary until we can get everything worked out with upstream, which is ongoing and will still be pursued with high priority.",
+      "revId": "157454bb2125bdb340b4622e070eb82dfa7678d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -244,6 +244,35 @@ static int mtk_pcie_set_trans_table(struct mtk_pcie_port *port,
 	return 0;
 }
 
+static struct mtk_pcie_port *pcie = NULL;
+
+static int mtk_pcie_mem_remap(resource_size_t cpu_addr,
+			      resource_size_t pci_addr, resource_size_t size)
+{
+	if (!pcie)
+		return -ENODEV;
+
+	return mtk_pcie_set_trans_table(pcie, cpu_addr, pci_addr, size,
+					IORESOURCE_MEM, 0);
+}
+
+static int mtk_pcie_switch_bank(resource_size_t pci_addr)
+{
+	return mtk_pcie_mem_remap(0x20000000, pci_addr, 0x4000000);
+}
+
+int mtk_pcie_switch_to_bankA(void)
+{
+	return mtk_pcie_switch_bank(0x20000000);
+}
+EXPORT_SYMBOL(mtk_pcie_switch_to_bankA);
+
+int mtk_pcie_switch_to_bankB(void)
+{
+	return mtk_pcie_switch_bank(0x24000000);
+}
+EXPORT_SYMBOL(mtk_pcie_switch_to_bankB);
+
 static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 {
 	struct resource_entry *entry;
@@ -251,6 +280,8 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 	unsigned int table_index = 0;
 	int err;
 	u32 val;
+
+	pcie = port;
 
 	/* Set as RC mode */
 	val = readl_relaxed(port->base + PCIE_SETTING_REG);

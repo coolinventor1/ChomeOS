@@ -120,7 +120,7 @@ static int mktme_get_options(char *options, u32 *payload)
 
 void mktme_free_preparsed_payload(struct key_preparsed_payload *prep)
 {
-	kzfree(prep->payload.data[0]);
+	kfree_sensitive(prep->payload.data[0]);
 }
 
 /*
@@ -149,13 +149,13 @@ int mktme_preparse_payload(struct key_preparsed_payload *prep)
 	}
 	ret = mktme_get_options(options, mktme_payload);
 	if (ret < 0) {
-		kzfree(mktme_payload);
+		kfree_sensitive(mktme_payload);
 		goto out;
 	}
 	prep->quotalen = sizeof(mktme_payload);
 	prep->payload.data[0] = mktme_payload;
 out:
-	kzfree(options);
+	kfree_sensitive(options);
 	return ret;
 }
 

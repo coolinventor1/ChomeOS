@@ -16,6 +16,23 @@
       "message": "This is a dup of crrev.com/c/2865715. +cc groeck",
       "revId": "0ff2ab4bf606d1ce635d73ed4f290434426ae7cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03934666_5fedf7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-12T03:21:09Z",
+      "side": 1,
+      "message": "Verified with tast.wificell-func-stable as sanity check.\n\nHowever, this might not merge successful now because crrev.com/c/2881611 is duplicate of crrev.com/c/2879071. (IIRC, empty change is not allowed even if CQ passes.) Might need another rebase.",
+      "revId": "0ff2ab4bf606d1ce635d73ed4f290434426ae7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

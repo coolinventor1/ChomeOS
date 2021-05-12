@@ -1554,7 +1554,6 @@ config X86_MKTME
 	bool "Multi-Key Total Memory Encryption"
 	depends on X86_64 && CPU_SUP_INTEL
 	select DYNAMIC_PHYSICAL_MASK
-	depends on LIBNVDIMM
 	help
 	  Say yes to enable Multi-Key Total Memory Encryption (MKTME)
 	  for Persistent Memory Namespaces. This requires an Intel

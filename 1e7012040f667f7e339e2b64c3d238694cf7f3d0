@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329629de_52c79818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454713
+      },
+      "writtenOn": "2021-05-12T14:20:23Z",
+      "side": 1,
+      "message": "Hi Shou-Chieh, could you help to trigger the build again. Thank you!",
+      "revId": "1e7012040f667f7e339e2b64c3d238694cf7f3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

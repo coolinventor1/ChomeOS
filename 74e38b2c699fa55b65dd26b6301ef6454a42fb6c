@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dd8aa3_3ed4b320",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T22:02:53Z",
+      "side": 1,
+      "message": "Super-nit (feel free to ignore): a more faithful translation might have been:\n\n  ieee80211_get_qos_ctl(hdr)[0]",
+      "range": {
+        "startLine": 1569,
+        "startChar": 8,
+        "endLine": 1569,
+        "endChar": 35
+      },
+      "revId": "74e38b2c699fa55b65dd26b6301ef6454a42fb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

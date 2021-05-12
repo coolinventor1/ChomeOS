@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81d95e5_12fba008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-12T15:12:44Z",
+      "side": 1,
+      "message": "Code looks pretty reasonable / clean to me. +Sean to officially give this the graphics team seal of approval.\n\nAs per discussion in the bug, this is temporary until we can get everything worked out with upstream, which is ongoing and will still be pursued with high priority.",
+      "revId": "a7d2ae07cb77a486cb7b432834e2e6775f860357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97dd2b5_45d8b448",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-12T15:12:44Z",
+      "side": 1,
+      "message": "Technically should use `of_property_read_bool`. Since this is temporary code, though, I won\u0027t insist.",
+      "range": {
+        "startLine": 1375,
+        "startChar": 5,
+        "endLine": 1375,
+        "endChar": 69
+      },
+      "revId": "a7d2ae07cb77a486cb7b432834e2e6775f860357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

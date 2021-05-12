@@ -68,6 +68,24 @@
       "parentUuid": "04b2083e_4d2f6b23",
       "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5b49d2_d1f8121c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285903
+      },
+      "writtenOn": "2021-05-12T07:47:43Z",
+      "side": 1,
+      "message": "Please specific Cq-Depend\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#cq-depend",
+      "parentUuid": "04b2083e_4d2f6b23",
+      "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

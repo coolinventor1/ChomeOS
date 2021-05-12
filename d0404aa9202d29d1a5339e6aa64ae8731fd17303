@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c379d0_66aec190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-05-12T23:28:04Z",
+      "side": 1,
+      "message": "UPSTREAM is identical to FROMLIST.  doing this because it is a clean revert/apply and because it gets us robot fixes.",
+      "revId": "d0404aa9202d29d1a5339e6aa64ae8731fd17303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

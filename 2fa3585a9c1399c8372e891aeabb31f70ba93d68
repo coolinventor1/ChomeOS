@@ -104,6 +104,24 @@
       "parentUuid": "1b758860_752a98c1",
       "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9876ea34_88c8dc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-12T08:34:07Z",
+      "side": 1,
+      "message": "1. kakadu is already in upstream: https://github.com/torvalds/linux/blob/0c855563182001c829065faa17f8e29e9ceffe13/arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dtsi\n\n2. It seems that this issue is only in katsu. If you change here, you may affect kakadu devices. Please move this change into katsu.dts. katsu is not upstreamed yet, so leave it CHROMIUM is fine.",
+      "parentUuid": "7aeff870_eb054533",
+      "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

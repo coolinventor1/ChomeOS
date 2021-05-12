@@ -222,6 +222,7 @@ static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
 	.main_len = ARRAY_SIZE(mt8195_mtk_ddp_main),
 	.ext_path = mt8195_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
+	.shadow_register = true,
 	.indep_sub_disp_path = BIT(1),
 };
 

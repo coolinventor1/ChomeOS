@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3396df57_1730bea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T22:34:10Z",
+      "side": 1,
+      "message": "can you check out the Sean-bot notes here? this differs unnecessarily in a few ways -- mostly (entirely?) in comments, but still, nice to fix. It was probably based on versions that weren\u0027t actually published.",
+      "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

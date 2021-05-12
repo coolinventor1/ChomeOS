@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e00ee4_83212f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T22:09:41Z",
+      "side": 1,
+      "message": "would have been nice to use the Change-Id for the 4.19 CL that already had this (I73ba5175fdbf225edf2a96741805a1a5952bfc59). But no worries now I guess.",
+      "revId": "56129ecbfa9de2ee3b85ddb873cf6474e43d4e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

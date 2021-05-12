@@ -3565,6 +3565,14 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->cmd_timeout = btusb_qca_cmd_timeout;
 		set_bit(HCI_QUIRK_SIMULTANEOUS_DISCOVERY, &hdev->quirks);
 		btusb_check_needs_reset_resume(intf);
+
+		if (btusb_find_altsetting(data, 1)) {
+			set_bit(BTUSB_USE_ALT1_FOR_WBS, &data->flags);
+			hdev->wbs_pkt_len = hci_packet_size_usb_alt[1];
+		} else {
+			bt_dev_err(hdev,
+				   "Device does not support ALT setting 1");
+		}
 	}
 
 	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_RTL) &&

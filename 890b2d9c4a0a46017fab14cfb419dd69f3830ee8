@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277a5166_15bd62c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-05-12T16:29:35Z",
+      "side": 1,
+      "message": "Did you try to backport the dependencies (such as intel_crtc_needs_modeset())?\n\nWe cannot afford to keep piling on downstream changes in our kernels.",
+      "revId": "890b2d9c4a0a46017fab14cfb419dd69f3830ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "c0ffa5ba8524869311aecb320360e96b59bacf83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0987bf2a_739d7921",
+        "filename": "drivers/net/wireless/realtek/rtw88/fw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-05-12T09:01:03Z",
+      "side": 1,
+      "message": "Spin_lock is used inside rtw_fw_send_h2c_command.\nAnd PS should be considered.\nHowever, it\u0027s expected that this debugfs will only be used under debugging.\nIn this case, the debugger is supposed to turn off PS via \u0027iw set power_save off\u0027 first.",
+      "parentUuid": "9663e8fe_bd2d7758",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 24
+      },
+      "revId": "c0ffa5ba8524869311aecb320360e96b59bacf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

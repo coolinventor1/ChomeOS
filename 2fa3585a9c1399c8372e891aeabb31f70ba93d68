@@ -86,6 +86,24 @@
       "parentUuid": "04b2083e_4d2f6b23",
       "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeff870_eb054533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-05-12T07:50:00Z",
+      "side": 1,
+      "message": "\"arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dtsi\" doesn\u0027t upstream",
+      "parentUuid": "1b758860_752a98c1",
+      "revId": "2fa3585a9c1399c8372e891aeabb31f70ba93d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

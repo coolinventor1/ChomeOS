@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c9f628_9edae4ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T20:41:05Z",
+      "side": 1,
+      "message": "I\u0027d suggest dropping this; we don\u0027t have anyone using the common mac80211 here",
+      "revId": "1dbdaad6995d5be5d405e8b9459c1f9515607c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

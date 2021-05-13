@@ -16,6 +16,24 @@
       "message": "error: implicit declaration of function \u0027crypto_memneq\u0027",
       "revId": "9ea5dde96b292550273c8171f2f115ae500ed498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b23741_79d168c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-05-13T20:28:18Z",
+      "side": 1,
+      "message": "yep, I hadn\u0027t re-CQ+2 it because of that.  I\u0027m working on the backport 😊",
+      "parentUuid": "bb8abd18_6be466ab",
+      "revId": "9ea5dde96b292550273c8171f2f115ae500ed498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -503,6 +503,35 @@ static void srat_detect_node(struct cpuinfo_x86 *c)
 #define TME_ACTIVATE_CRYPTO_ALGS(x)	((x >> 48) & 0xffff)	/* Bits 63:48 */
 #define TME_ACTIVATE_CRYPTO_AES_XTS_128	1
 
+/*
+ * Quirk: Disable MKTME on unsupported platforms
+ *
+ * Platforms may enumerate MKTME KeyIDs yet not be capable
+ * of supporting MKTME. Disable MKTME on those platforms by
+ * adding the ids and model names to the mktme_unsupported*
+ * lists below.
+ *
+ * All Ice Lake models are unsupported. They do not provide
+ * protection against system physical address layout changes.
+ * DIMM population or DIMM configuration changes can lead to
+ * data corruption because AES-XTS mode uses the physical
+ * address when encrypting each block.
+ *
+ * Platforms that support MKTME avoid this issue by arranging
+ * for the AES-XTS tweak to be derived from a relative offset,
+ * rather than an absolute physical address. Platforms that
+ * support MKTME for PMEM have a platform firmware mechanism
+ * to communicate the tweak to the NVDIMM subsystem.
+ */
+static const struct x86_cpu_id mktme_unsupported_ids[] = {
+	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE_X,    "Ice Lake X"),
+	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE_D,    "Ice Lake D"),
+	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE,	 "Ice Lake"),
+	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE_L,    "Ice Lake L"),
+	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE_NNPI, "Ice Lake NNPI"),
+	{}
+};
+
 /* Values for mktme_status (SW only construct) */
 #define MKTME_ENABLED			0
 #define MKTME_DISABLED			1
@@ -514,6 +543,7 @@ static void detect_tme(struct cpuinfo_x86 *c)
 	u64 tme_activate, tme_policy, tme_crypto_algs;
 	int keyid_bits = 0, nr_keyids = 0;
 	static u64 tme_activate_cpu0 = 0;
+	const struct x86_cpu_id *id;
 
 	rdmsrl(MSR_IA32_TME_ACTIVATE, tme_activate);
 
@@ -532,6 +562,7 @@ static void detect_tme(struct cpuinfo_x86 *c)
 
 	if (!TME_ACTIVATE_LOCKED(tme_activate) || !TME_ACTIVATE_ENABLED(tme_activate)) {
 		pr_info_once("x86/tme: not enabled by BIOS\n");
+		setup_clear_cpu_cap(X86_FEATURE_MKTME);
 		mktme_status = MKTME_DISABLED;
 		return;
 	}
@@ -554,16 +585,27 @@ static void detect_tme(struct cpuinfo_x86 *c)
 detect_keyid_bits:
 	keyid_bits = TME_ACTIVATE_KEYID_BITS(tme_activate);
 	nr_keyids = (1UL << keyid_bits) - 1;
-	if (nr_keyids) {
-		pr_info_once("x86/mktme: enabled by BIOS\n");
-		pr_info_once("x86/mktme: %d KeyIDs available\n", nr_keyids);
-	} else {
-		pr_info_once("x86/mktme: disabled by BIOS\n");
+
+	id = x86_match_cpu(mktme_unsupported_ids);
+	if (id) {
+		pr_info_once("x86/mktme: %s platform not supported\n",
+				(char *)id->driver_data);
+		mktme_status = MKTME_DISABLED;
 	}
+
+	if (nr_keyids)
+		pr_info_once("x86/mktme: %d KeyIDs enabled by BIOS\n",
+				nr_keyids);
+	else
+		mktme_status = MKTME_DISABLED;
+
+	if (mktme_status == MKTME_DISABLED)
+		setup_clear_cpu_cap(X86_FEATURE_MKTME);
 
 	if (mktme_status == MKTME_UNINITIALIZED) {
 		/* MKTME is usable */
 		mktme_status = MKTME_ENABLED;
+		setup_force_cpu_cap(X86_FEATURE_MKTME);
 	}
 
 	/*

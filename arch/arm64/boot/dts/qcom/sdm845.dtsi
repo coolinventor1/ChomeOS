@@ -3670,6 +3670,7 @@
 			video-core1 {
 				compatible = "venus-encoder";
 			};
+<<<<<<< HEAD   (2be994 UPSTREAM: dt-bindings: qcom,pdc: Add compatible for sc7280)
 
 			venus_opp_table: venus-opp-table {
 				compatible = "operating-points-v2";
@@ -3708,6 +3709,8 @@
 			video-firmware {
 				iommus = <&apps_smmu 0x10b2 0x0>;
 			};
+=======
+>>>>>>> CHANGE (bc74df Revert "CHROMIUM: arm64: dts: qcom: fix venus codec for sdm8)
 		};
 
 		videocc: clock-controller@ab00000 {

@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fec2490_4d963a9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-13T13:55:16Z",
+      "side": 1,
+      "message": "Dependencies on your parent patch are implicit, so you don\u0027t need this one (though it doesn\u0027t hurt). So the way to get the circle is usually:\n* parent patch: explicit Cq-Depend on child.\n* child patch: implicit dependency on parent.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "d0404aa9202d29d1a5339e6aa64ae8731fd17303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "89c379d0_66aec190",

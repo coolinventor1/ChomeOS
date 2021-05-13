@@ -16,6 +16,24 @@
       "message": "can you check out the Sean-bot notes here? this differs unnecessarily in a few ways -- mostly (entirely?) in comments, but still, nice to fix. It was probably based on versions that weren\u0027t actually published.",
       "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7a56a0_fed354ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-13T01:31:09Z",
+      "side": 1,
+      "message": "I agree.\n\n@Wen, can you let us know the difference between the upstream and the changes in this patch ? Is it purposefully done ?",
+      "parentUuid": "3396df57_1730bea3",
+      "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

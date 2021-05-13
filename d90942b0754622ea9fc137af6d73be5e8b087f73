@@ -33,6 +33,24 @@
       "message": "Nit: inconsistent indentation",
       "revId": "d90942b0754622ea9fc137af6d73be5e8b087f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c287f58_1f8278cf",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-13T18:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1fb468_7fc89b77",
+      "revId": "d90942b0754622ea9fc137af6d73be5e8b087f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

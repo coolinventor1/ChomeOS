@@ -34,6 +34,24 @@
       "parentUuid": "3396df57_1730bea3",
       "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bd57d9_aebbecb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-13T02:00:27Z",
+      "side": 1,
+      "message": "Did some digging, I see int bytes_aligned \u003d ar-\u003ehw_params.decap_align_bytes and looks like decap_align_bytes is not present on ar10k 4.4 .... and so it got dropped.\nBut rest of the comments I don\u0027t think should change ...\n@Brian, should restoring the debug logs and comment with upstream be good enough to consider this patch ?",
+      "parentUuid": "bf7a56a0_fed354ba",
+      "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,12 +53,67 @@ struct rk_i2s_dev {
 	const struct rk_i2s_pins *pins;
 };
 
+static int rockchip_enable_lrclk(struct rk_i2s_dev *i2s)
+{
+
+	return regmap_update_bits(i2s->regmap, I2S_XFER,
+				I2S_XFER_TXS_START | I2S_XFER_RXS_START,
+				I2S_XFER_TXS_START | I2S_XFER_RXS_START);
+}
+
+static int rockchip_disable_lrclk(struct rk_i2s_dev *i2s)
+{
+
+	unsigned int val = 0;
+	int retry = 10;
+	int ret = 0;
+
+	if (i2s->rx_start || i2s->tx_start) {
+		dev_info(i2s->dev, "Not disable lrclk beacause tx or rx is ongoing\n");
+		return -1;
+	}
+
+	ret = regmap_update_bits(i2s->regmap, I2S_XFER,
+				I2S_XFER_TXS_START |
+				I2S_XFER_RXS_START,
+				I2S_XFER_TXS_STOP |
+				I2S_XFER_RXS_STOP);
+	if (ret)
+		goto end;
+
+	ret = regmap_update_bits(i2s->regmap, I2S_CLR,
+				I2S_CLR_TXC | I2S_CLR_RXC,
+				I2S_CLR_TXC | I2S_CLR_RXC);
+
+	if (ret)
+		goto end;
+
+	ret = regmap_read(i2s->regmap, I2S_CLR, &val);
+
+	/* Should wait for clear operation to finish */
+	while (val) {
+		regmap_read(i2s->regmap, I2S_CLR, &val);
+		retry--;
+		if (!retry) {
+			dev_warn(i2s->dev, "fail to clear\n");
+			break;
+		}
+	}
+	return 0;
+end:
+	if (ret < 0)
+		dev_err(i2s->dev, "rockchip_disable_lrclk failed\n");
+
+	return ret;
+}
+
 static int i2s_runtime_suspend(struct device *dev)
 {
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 
 	regcache_cache_only(i2s->regmap, true);
 	clk_disable_unprepare(i2s->mclk);
+	rockchip_disable_lrclk(i2s);
 
 	return 0;
 }
@@ -68,6 +123,7 @@ static int i2s_runtime_resume(struct device *dev)
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 	int ret;
 
+	rockchip_enable_lrclk(i2s);
 	ret = clk_prepare_enable(i2s->mclk);
 	if (ret) {
 		dev_err(i2s->dev, "clock enable failed %d\n", ret);
@@ -91,93 +147,28 @@ static inline struct rk_i2s_dev *to_info(struct snd_soc_dai *dai)
 
 static void rockchip_snd_txctrl(struct rk_i2s_dev *i2s, int on)
 {
-	unsigned int val = 0;
-	int retry = 10;
-
 	if (on) {
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_TDE_ENABLE, I2S_DMACR_TDE_ENABLE);
-
-		regmap_update_bits(i2s->regmap, I2S_XFER,
-				   I2S_XFER_TXS_START | I2S_XFER_RXS_START,
-				   I2S_XFER_TXS_START | I2S_XFER_RXS_START);
-
 		i2s->tx_start = true;
 	} else {
 		i2s->tx_start = false;
 
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_TDE_ENABLE, I2S_DMACR_TDE_DISABLE);
-
-		if (!i2s->rx_start) {
-			regmap_update_bits(i2s->regmap, I2S_XFER,
-					   I2S_XFER_TXS_START |
-					   I2S_XFER_RXS_START,
-					   I2S_XFER_TXS_STOP |
-					   I2S_XFER_RXS_STOP);
-
-			regmap_update_bits(i2s->regmap, I2S_CLR,
-					   I2S_CLR_TXC | I2S_CLR_RXC,
-					   I2S_CLR_TXC | I2S_CLR_RXC);
-
-			regmap_read(i2s->regmap, I2S_CLR, &val);
-
-			/* Should wait for clear operation to finish */
-			while (val) {
-				regmap_read(i2s->regmap, I2S_CLR, &val);
-				retry--;
-				if (!retry) {
-					dev_warn(i2s->dev, "fail to clear\n");
-					break;
-				}
-			}
-		}
 	}
 }
 
 static void rockchip_snd_rxctrl(struct rk_i2s_dev *i2s, int on)
 {
-	unsigned int val = 0;
-	int retry = 10;
-
 	if (on) {
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_RDE_ENABLE, I2S_DMACR_RDE_ENABLE);
-
-		regmap_update_bits(i2s->regmap, I2S_XFER,
-				   I2S_XFER_TXS_START | I2S_XFER_RXS_START,
-				   I2S_XFER_TXS_START | I2S_XFER_RXS_START);
-
 		i2s->rx_start = true;
 	} else {
 		i2s->rx_start = false;
-
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_RDE_ENABLE, I2S_DMACR_RDE_DISABLE);
-
-		if (!i2s->tx_start) {
-			regmap_update_bits(i2s->regmap, I2S_XFER,
-					   I2S_XFER_TXS_START |
-					   I2S_XFER_RXS_START,
-					   I2S_XFER_TXS_STOP |
-					   I2S_XFER_RXS_STOP);
-
-			regmap_update_bits(i2s->regmap, I2S_CLR,
-					   I2S_CLR_TXC | I2S_CLR_RXC,
-					   I2S_CLR_TXC | I2S_CLR_RXC);
-
-			regmap_read(i2s->regmap, I2S_CLR, &val);
-
-			/* Should wait for clear operation to finish */
-			while (val) {
-				regmap_read(i2s->regmap, I2S_CLR, &val);
-				retry--;
-				if (!retry) {
-					dev_warn(i2s->dev, "fail to clear\n");
-					break;
-				}
-			}
-		}
 	}
 }
 
@@ -356,6 +347,35 @@ static int rockchip_i2s_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+static int rockchip_i2s_startup(struct snd_pcm_substream *substream,
+		struct snd_soc_dai *dai)
+{
+	struct rk_i2s_dev *i2s = to_info(dai);
+	int ret = 0;
+
+	ret = rockchip_enable_lrclk(i2s);
+
+	if (ret) {
+		dev_err(i2s->dev, "Fail to enable lrclk %d\n", ret);
+		return ret;
+	}
+
+	ret = clk_prepare_enable(i2s->mclk);
+	if (ret)
+		dev_err(i2s->dev, "Fail to enable mclk %d\n", ret);
+
+	return ret;
+}
+
+static void rockchip_i2s_shutdown(struct snd_pcm_substream *substream,
+		struct snd_soc_dai *dai)
+{
+	struct rk_i2s_dev *i2s = to_info(dai);
+
+	clk_disable_unprepare(i2s->mclk);
+	rockchip_disable_lrclk(i2s);
+}
+
 static int rockchip_i2s_trigger(struct snd_pcm_substream *substream,
 				int cmd, struct snd_soc_dai *dai)
 {
@@ -383,7 +403,6 @@ static int rockchip_i2s_trigger(struct snd_pcm_substream *substream,
 		ret = -EINVAL;
 		break;
 	}
-
 	return ret;
 }
 
@@ -415,6 +434,8 @@ static const struct snd_soc_dai_ops rockchip_i2s_dai_ops = {
 	.set_sysclk = rockchip_i2s_set_sysclk,
 	.set_fmt = rockchip_i2s_set_fmt,
 	.trigger = rockchip_i2s_trigger,
+	.startup	= rockchip_i2s_startup,
+	.shutdown	= rockchip_i2s_shutdown,
 };
 
 static struct snd_soc_dai_driver rockchip_i2s_dai = {

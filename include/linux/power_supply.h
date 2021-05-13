@@ -37,6 +37,8 @@ enum {
 	POWER_SUPPLY_STATUS_DISCHARGING,
 	POWER_SUPPLY_STATUS_NOT_CHARGING,
 	POWER_SUPPLY_STATUS_FULL,
+	/* Device is in proximity but not ready for charging. */
+	POWER_SUPPLY_STATUS_DETECTED,
 };
 
 /* What algorithm is the charger using? */

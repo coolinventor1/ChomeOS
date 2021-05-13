@@ -50,8 +50,10 @@ static const char * const power_supply_usb_type_text[] = {
 	"PD", "PD_DRP", "PD_PPS", "BrickID"
 };
 
+/* Must be aligned with enum POWER_SUPPLY_STATUS_* */
 static const char * const power_supply_status_text[] = {
-	"Unknown", "Charging", "Discharging", "Not charging", "Full"
+	"Unknown", "Charging", "Discharging", "Not charging", "Full",
+	"Detected",
 };
 
 static const char * const power_supply_charge_type_text[] = {

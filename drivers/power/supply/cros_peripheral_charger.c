@@ -152,6 +152,9 @@ static int cros_pchg_get_status(struct port_data *port)
 		port->psy_status = POWER_SUPPLY_STATUS_UNKNOWN;
 		break;
 	case PCHG_STATE_DETECTED:
+		port->psy_status = POWER_SUPPLY_STATUS_DETECTED;
+		break;
+	case PCHG_STATE_CONNECTED:
 		port->psy_status = POWER_SUPPLY_STATUS_NOT_CHARGING;
 		break;
 	case PCHG_STATE_CHARGING:

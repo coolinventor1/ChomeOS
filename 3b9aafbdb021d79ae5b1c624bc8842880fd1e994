@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf764e9c_0cd9f431",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-13T18:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17f0f8f_0855cfd3",
+      "range": {
+        "startLine": 107,
+        "startChar": 33,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fc883d_dcec183f",
@@ -315,6 +339,24 @@
       "side": 1,
       "message": "Yes, that helps.",
       "parentUuid": "43927aeb_d7bbe0f9",
+      "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11bcb68_f8272701",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-13T18:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0e35ba_95c521a2",
       "revId": "3b9aafbdb021d79ae5b1c624bc8842880fd1e994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

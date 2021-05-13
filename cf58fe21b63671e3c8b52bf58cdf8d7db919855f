@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "484dd9a1_af490589",
+        "filename": "drivers/mmc/core/host.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-05-13T01:29:00Z",
+      "side": 1,
+      "message": "Will revert this specific commit which is no longer used from the tree.",
+      "parentUuid": "7ebe3a0a_e6b3a1bc",
+      "revId": "cf58fe21b63671e3c8b52bf58cdf8d7db919855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dafadb8_19286d22",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-12T13:39:33Z",
       "side": 1,
       "message": "same as above.",
+      "revId": "cf58fe21b63671e3c8b52bf58cdf8d7db919855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10226692_88a635c9",
+        "filename": "drivers/mmc/core/host.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-05-13T01:29:00Z",
+      "side": 1,
+      "message": "Will revert this specific commit which is no longer used from the tree.",
+      "parentUuid": "9dafadb8_19286d22",
       "revId": "cf58fe21b63671e3c8b52bf58cdf8d7db919855f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -88,6 +88,24 @@
       "parentUuid": "1ba787a7_e9518db1",
       "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2eb2f51_be5356b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273375
+      },
+      "writtenOn": "2021-05-13T06:38:38Z",
+      "side": 1,
+      "message": "yes, bytes_aligned \u003d ar-\u003ehw_params.decap_align_bytes is not needed for v4.4.\nand also it pass the FnF case by our test.",
+      "parentUuid": "5a08277d_6b787369",
+      "revId": "57280a03cac17db015906d51ba18bbf5c8a1ae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

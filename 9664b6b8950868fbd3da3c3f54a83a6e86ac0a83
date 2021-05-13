@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b264850_0b43ffaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285903
+      },
+      "writtenOn": "2021-05-13T04:19:31Z",
+      "side": 1,
+      "message": "Removing CR-1 and thanks again for finding the issue and the root cause!",
+      "revId": "9664b6b8950868fbd3da3c3f54a83a6e86ac0a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ static size_t sof_trace_avail(struct snd_sof_dev *sdev,
 			      loff_t pos, size_t buffer_size)
 {
 	loff_t host_offset = READ_ONCE(sdev->host_offset);
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	/*
 	 * If host offset is less than local pos, it means write pointer of
@@ -38,6 +39,7 @@ static size_t sof_wait_trace_avail(struct snd_sof_dev *sdev,
 {
 	wait_queue_entry_t wait;
 	size_t ret = sof_trace_avail(sdev, pos, buffer_size);
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	/* data immediately available */
 	if (ret)
@@ -75,6 +77,7 @@ static ssize_t sof_dfsentry_trace_read(struct file *file, char __user *buffer,
 	loff_t lpos = *ppos;
 	size_t avail, buffer_size = dfse->size;
 	u64 lpos_64;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	/* make sure we know about any failures on the DSP side */
 	sdev->dtrace_error = false;
@@ -117,6 +120,7 @@ static int sof_dfsentry_trace_release(struct inode *inode, struct file *file)
 {
 	struct snd_sof_dfsentry *dfse = inode->i_private;
 	struct snd_sof_dev *sdev = dfse->sdev;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	/* avoid duplicate traces at next open */
 	if (!sdev->dtrace_is_enabled)
@@ -135,6 +139,7 @@ static const struct file_operations sof_dfs_trace_fops = {
 static int trace_debugfs_create(struct snd_sof_dev *sdev)
 {
 	struct snd_sof_dfsentry *dfse;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	if (!sdev)
 		return -EINVAL;
@@ -161,6 +166,7 @@ int snd_sof_init_trace_ipc(struct snd_sof_dev *sdev)
 	struct sof_ipc_dma_trace_params_ext params;
 	struct sof_ipc_reply ipc_reply;
 	int ret;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	if (!sdev->dtrace_is_supported)
 		return 0;
@@ -224,6 +230,7 @@ trace_release:
 int snd_sof_init_trace(struct snd_sof_dev *sdev)
 {
 	int ret;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	if (!sdev->dtrace_is_supported)
 		return 0;
@@ -283,6 +290,8 @@ EXPORT_SYMBOL(snd_sof_init_trace);
 int snd_sof_trace_update_pos(struct snd_sof_dev *sdev,
 			     struct sof_ipc_dma_trace_posn *posn)
 {
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
+
 	if (!sdev->dtrace_is_supported)
 		return 0;
 
@@ -302,6 +311,8 @@ int snd_sof_trace_update_pos(struct snd_sof_dev *sdev,
 /* an error has occurred within the DSP that prevents further trace */
 void snd_sof_trace_notify_for_error(struct snd_sof_dev *sdev)
 {
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
+
 	if (!sdev->dtrace_is_supported)
 		return;
 
@@ -316,6 +327,7 @@ EXPORT_SYMBOL(snd_sof_trace_notify_for_error);
 void snd_sof_release_trace(struct snd_sof_dev *sdev)
 {
 	int ret;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	if (!sdev->dtrace_is_supported || !sdev->dtrace_is_enabled)
 		return;

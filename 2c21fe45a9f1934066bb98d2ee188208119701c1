@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366dfa70_53114c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-05-14T02:42:38Z",
+      "side": 1,
+      "message": "Pick CL:2896156 WIP: FROMLIST: smp: Fix smp_call_function_single_async prototype\nDrop CL:2894034, it is a temp solution.\n",
+      "revId": "2c21fe45a9f1934066bb98d2ee188208119701c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -414,6 +414,7 @@ struct anx7625_data {
 	int hpd_status;
 	int hpd_high_cnt;
 	int hdcp_en;
+	int powered;
 	/* Lock for work queue */
 	struct mutex lock;
 	struct i2c_client *client;

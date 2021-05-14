@@ -1421,7 +1421,7 @@ static void anx7625_work_func(struct work_struct *work)
 
 	mutex_lock(&ctx->lock);
 
-	if (pm_runtime_suspended(&ctx->client->dev))
+	if (!ctx->powered)
 		goto unlock;
 
 	event = anx7625_hpd_change_detect(ctx);
@@ -1696,6 +1696,7 @@ static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
 		pm_runtime_get_sync(dev);
 		status = anx7625_read_hpd_status_p0(ctx);
 		pm_runtime_put(dev);
+		DRM_DEV_DEBUG_DRIVER(dev, "status = %x", status);
 
 		return (status & HPD_STATUS) ? connector_status_connected :
 						     connector_status_disconnected;
@@ -2328,6 +2329,7 @@ static int __maybe_unused anx7625_runtime_pm_suspend(struct device *dev)
 
 	anx7625_stop_dp_work(ctx);
 	anx7625_power_standby(ctx);
+	ctx->powered = false;
 
 	mutex_unlock(&ctx->lock);
 
@@ -2346,6 +2348,7 @@ static int __maybe_unused anx7625_runtime_pm_resume(struct device *dev)
 		anx7625_usb_two_ports_update(ctx);
 #endif  /* IS_ENABLED(CONFIG_TYPEC) */
 	anx7625_hpd_polling(ctx);
+	ctx->powered = true;
 
 	mutex_unlock(&ctx->lock);
 
@@ -2359,8 +2362,9 @@ static int __maybe_unused anx7625_resume(struct device *dev)
 	if (!ctx->pdata.intp_irq)
 		return 0;
 
-	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev))
+	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev)) {
 		anx7625_runtime_pm_resume(dev);
+	}
 
 	return 0;
 }
@@ -2372,8 +2376,9 @@ static int __maybe_unused anx7625_suspend(struct device *dev)
 	if (!ctx->pdata.intp_irq)
 		return 0;
 
-	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev))
+	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev)) {
 		anx7625_runtime_pm_suspend(dev);
+	}
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c2e157_6ca80369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-05-14T02:12:59Z",
+      "side": 1,
+      "message": "Hi Huijuan,\nThere is another duplicated CL:https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2894228\nPlease help to review it and abandon this one.\nThanks.",
+      "revId": "5e1f955d5259194cab3c0fc853568ef2e8a24c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

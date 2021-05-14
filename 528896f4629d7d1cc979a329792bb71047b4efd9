@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6965ea14_f6bb75ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-14T09:26:26Z",
+      "side": 1,
+      "message": "Yes, the upstream dts includes this EEPROM node. Please upstream this change.",
+      "revId": "528896f4629d7d1cc979a329792bb71047b4efd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

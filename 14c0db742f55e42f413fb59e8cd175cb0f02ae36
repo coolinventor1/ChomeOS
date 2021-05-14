@@ -16,6 +16,24 @@
       "message": "Hi Wentao,\nDid you verify this?\nIf yes, please select Verified +1 and we can merge it.",
       "revId": "14c0db742f55e42f413fb59e8cd175cb0f02ae36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c8f9ac_86fe4489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-05-14T06:18:52Z",
+      "side": 1,
+      "message": "We are currently arranging verification. I will update the verification result on 5/17. If the verification passes, I will mark verify+1",
+      "parentUuid": "407584c3_ce7b9372",
+      "revId": "14c0db742f55e42f413fb59e8cd175cb0f02ae36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

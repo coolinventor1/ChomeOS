@@ -1421,7 +1421,7 @@ static void anx7625_work_func(struct work_struct *work)
 
 	mutex_lock(&ctx->lock);
 
-	if (pm_runtime_suspended(&ctx->client->dev))
+	if (!ctx->powered)
 		goto unlock;
 
 	event = anx7625_hpd_change_detect(ctx);
@@ -2328,6 +2328,7 @@ static int __maybe_unused anx7625_runtime_pm_suspend(struct device *dev)
 
 	anx7625_stop_dp_work(ctx);
 	anx7625_power_standby(ctx);
+	ctx->powered = false;
 
 	mutex_unlock(&ctx->lock);
 
@@ -2346,6 +2347,7 @@ static int __maybe_unused anx7625_runtime_pm_resume(struct device *dev)
 		anx7625_usb_two_ports_update(ctx);
 #endif  /* IS_ENABLED(CONFIG_TYPEC) */
 	anx7625_hpd_polling(ctx);
+	ctx->powered = true;
 
 	mutex_unlock(&ctx->lock);
 

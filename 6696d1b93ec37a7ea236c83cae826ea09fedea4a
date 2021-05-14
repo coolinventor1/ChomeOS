@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68f5bb8_b46c5264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-05-14T18:12:39Z",
+      "side": 1,
+      "message": "I\u0027m guessing these names are tied to the binary topology",
+      "revId": "6696d1b93ec37a7ea236c83cae826ea09fedea4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

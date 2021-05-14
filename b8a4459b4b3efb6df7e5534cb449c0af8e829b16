@@ -87,6 +87,54 @@
       },
       "revId": "b8a4459b4b3efb6df7e5534cb449c0af8e829b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27fc8b8_b066676e",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/htt_rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-14T17:50:40Z",
+      "side": 1,
+      "message": "*resolved*",
+      "parentUuid": "82fcf3b3_a063f04f",
+      "range": {
+        "startLine": 1691,
+        "startChar": 28,
+        "endLine": 1691,
+        "endChar": 35
+      },
+      "revId": "b8a4459b4b3efb6df7e5534cb449c0af8e829b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc77a41_3445491e",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/htt_rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-14T17:50:40Z",
+      "side": 1,
+      "message": "OK. (I didn\u0027t test any of this; I just didn\u0027t understand why the delta. I guess this makes a little more sense now.)",
+      "parentUuid": "82fcf3b3_a063f04f",
+      "range": {
+        "startLine": 1691,
+        "startChar": 28,
+        "endLine": 1691,
+        "endChar": 35
+      },
+      "revId": "b8a4459b4b3efb6df7e5534cb449c0af8e829b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

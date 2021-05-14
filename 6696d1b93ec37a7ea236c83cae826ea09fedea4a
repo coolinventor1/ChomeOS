@@ -16,6 +16,23 @@
       "message": "I\u0027m guessing these names are tied to the binary topology",
       "revId": "6696d1b93ec37a7ea236c83cae826ea09fedea4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca995f0b_5ccb5b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2021-05-14T20:58:34Z",
+      "side": 1,
+      "message": "Confirmed locally that this solves the issue reported in https://b.corp.google.com/issues/187187646#comment105.",
+      "revId": "6696d1b93ec37a7ea236c83cae826ea09fedea4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

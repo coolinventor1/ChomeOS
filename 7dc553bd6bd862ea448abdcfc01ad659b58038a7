@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272f059_7b30f9ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-05-14T00:00:28Z",
+      "side": 1,
+      "message": "Frankly I am not sure if clinging to 32 bits is worth it, to me it makes the code less clear, and delivering large values piecemeal to HID drivers may result in subtle and hard to diagnose bugs. In the end its up to upstream but I wonder how messy would be to move to using 64 bit values. Yes, this simply kicks the can down the road to when we encounter 128 bit or even larger items, but we are not there yet, and it is unclear when that happens, if ever...",
+      "revId": "7dc553bd6bd862ea448abdcfc01ad659b58038a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57632b7_cef483a7",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-05-14T00:00:28Z",
+      "side": 1,
+      "message": "Why do we need size check? DIV_ROUND_UP will return 1 for sizes less than 32.",
+      "revId": "7dc553bd6bd862ea448abdcfc01ad659b58038a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

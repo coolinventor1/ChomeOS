@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407584c3_ce7b9372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-05-14T03:45:00Z",
+      "side": 1,
+      "message": "Hi Wentao,\nDid you verify this?\nIf yes, please select Verified +1 and we can merge it.",
+      "revId": "14c0db742f55e42f413fb59e8cd175cb0f02ae36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

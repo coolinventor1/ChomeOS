@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1840b6f5_21522089",
+        "filename": "net/bluetooth/hci_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-14T12:23:48Z",
+      "side": 1,
+      "message": "It\u0027s a debug file name, I\u0027m not sure whether we can replace this term. Any thought?\nSame goes with \"white_list_size\" a couple hundreds of lines below.",
+      "range": {
+        "startLine": 325,
+        "startChar": 22,
+        "endLine": 325,
+        "endChar": 31
+      },
+      "revId": "4deb5e9815da5a24bc4c88074ed0f951d27f400c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

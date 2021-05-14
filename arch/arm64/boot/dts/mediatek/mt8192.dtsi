@@ -985,6 +985,7 @@
 				 <&apmixedsys CLK_APMIXED_USBPLL>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
 			wakeup-source;
+			usb2-lpm-disable;
 			mediatek,syscon-wakeup = <&pericfg 0x420 102>;
 			#address-cells = <2>;
 			#size-cells = <2>;

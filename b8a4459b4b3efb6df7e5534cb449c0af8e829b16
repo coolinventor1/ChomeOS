@@ -63,6 +63,30 @@
       },
       "revId": "b8a4459b4b3efb6df7e5534cb449c0af8e829b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fcf3b3_a063f04f",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/htt_rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1273375
+      },
+      "writtenOn": "2021-05-14T07:50:25Z",
+      "side": 1,
+      "message": "Now v4.4 does not have the ar-\u003ehw_params.decap_align_bytes.\nAnd the other patches which used ar-\u003ehw_params.decap_align_bytes not picked to v4.4.\nar-\u003ehw_params.decap_align_bytes is defined as 4 for pcie in upstream, if change to roundup(hdr_len, 4) here, it means used ar-\u003ehw_params.decap_align_bytes, then it maybe fail the FnF case because some data type\u0027s header length is not 4-byte aligned.\nSo please do not change to roundup(hdr_len, 4) since we already passed the FnF case.",
+      "parentUuid": "62d8a619_e676f81c",
+      "range": {
+        "startLine": 1691,
+        "startChar": 28,
+        "endLine": 1691,
+        "endChar": 35
+      },
+      "revId": "b8a4459b4b3efb6df7e5534cb449c0af8e829b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

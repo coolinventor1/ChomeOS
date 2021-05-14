@@ -16,6 +16,24 @@
       "message": "Thanks Kevin, i think we also need to cherry-pick to 13816.64.B",
       "revId": "615e198e81cbed0350921df9b1a81dca72f14608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8aaefc_d6763e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470084
+      },
+      "writtenOn": "2021-05-14T08:30:42Z",
+      "side": 1,
+      "message": "@Zhaohuo\n\nUpdate in below link.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2896721",
+      "parentUuid": "42d13cab_5876c580",
+      "revId": "615e198e81cbed0350921df9b1a81dca72f14608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

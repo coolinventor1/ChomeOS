@@ -206,3 +206,14 @@ config SND_SOC_MT8195_MT6359_RT1019_RT5682
 	  with the MT6359 RT1019 RT5682 audio codec.
 	  Select Y if you have such device.
 	  If unsure select "N".
+
+config SND_SOC_MT8195_MT6359
+	tristate "ASoC Audio driver for MT8195 with MT6359 codec"
+	depends on I2C
+	depends on SND_SOC_MT8195
+	select SND_SOC_MT6359
+	help
+	  This adds ASoC driver for Mediatek MT8195 boards
+	  with the MT6359 audio codec.
+	  Select Y if you have such device.
+	  If unsure select "N".

@@ -34,6 +34,7 @@
  */
 static int dp_aux_ep_match(struct device *dev, struct device_driver *drv)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return !!of_match_device(drv->of_match_table, dev);
 }
 
@@ -50,6 +51,8 @@ static int dp_aux_ep_probe(struct device *dev)
 	struct dp_aux_ep_driver *aux_ep_drv = to_dp_aux_ep_drv(dev->driver);
 	struct dp_aux_ep_device *aux_ep = to_dp_aux_ep_dev(dev);
 	int ret;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	ret = dev_pm_domain_attach(dev, true);
 	if (ret)
@@ -75,6 +78,8 @@ static int dp_aux_ep_remove(struct device *dev)
 	struct dp_aux_ep_driver *aux_ep_drv = to_dp_aux_ep_drv(dev->driver);
 	struct dp_aux_ep_device *aux_ep = to_dp_aux_ep_dev(dev);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	if (aux_ep_drv->remove)
 		aux_ep_drv->remove(aux_ep);
 	dev_pm_domain_detach(dev, true);
@@ -92,6 +97,7 @@ static void dp_aux_ep_shutdown(struct device *dev)
 {
 	struct dp_aux_ep_driver *aux_ep_drv;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	if (!dev->driver)
 		return;
 
@@ -129,6 +135,7 @@ ATTRIBUTE_GROUPS(dp_aux_ep_dev);
  */
 static void dp_aux_ep_dev_release(struct device *dev)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	kfree(to_dp_aux_ep_dev(dev));
 }
 
@@ -156,16 +163,22 @@ static int of_dp_aux_ep_destroy(struct device *dev, void *data)
 {
 	struct device_node *np = dev->of_node;
 
+	dev_info(dev, "DOUG: %s %d\n", __func__, __LINE__);
+
 	if (dev->bus != &dp_aux_bus_type)
 		return 0;
 
 	if (!of_node_check_flag(np, OF_POPULATED))
 		return 0;
 
+	dev_info(dev, "DOUG: %s %d\n", __func__, __LINE__);
 	of_node_clear_flag(np, OF_POPULATED);
+	dev_info(dev, "DOUG: %s %d\n", __func__, __LINE__);
 	of_node_put(np);
+	dev_info(dev, "DOUG: %s %d\n", __func__, __LINE__);
 
 	device_unregister(dev);
+	dev_info(dev, "DOUG: %s %d\n", __func__, __LINE__);
 
 	return 0;
 }
@@ -179,7 +192,9 @@ static int of_dp_aux_ep_destroy(struct device *dev, void *data)
  */
 void of_dp_aux_depopulate_ep_devices(struct drm_dp_aux *aux)
 {
+	dev_info(aux->dev, "DOUG: %s %d\n", __func__, __LINE__);
 	device_for_each_child_reverse(aux->dev, NULL, of_dp_aux_ep_destroy);
+	dev_info(aux->dev, "DOUG: %s %d\n", __func__, __LINE__);
 }
 EXPORT_SYMBOL_GPL(of_dp_aux_depopulate_ep_devices);
 
@@ -214,6 +229,7 @@ int of_dp_aux_populate_ep_devices(struct drm_dp_aux *aux)
 	/* drm_dp_aux_init() should have been called already; warn if not */
 	WARN_ON_ONCE(!aux->ddc.algo);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	if (!aux->dev->of_node)
 		return 0;
 
@@ -221,10 +237,12 @@ int of_dp_aux_populate_ep_devices(struct drm_dp_aux *aux)
 	if (!bus)
 		return 0;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	for_each_available_child_of_node(bus, np) {
 		if (of_node_test_and_set_flag(np, OF_POPULATED))
 			continue;
 
+		pr_info("DOUG: %s %d\n", __func__, __LINE__);
 		aux_ep = kzalloc(sizeof(*aux_ep), GFP_KERNEL);
 		aux_ep->aux = aux;
 
@@ -252,6 +270,7 @@ int of_dp_aux_populate_ep_devices(struct drm_dp_aux *aux)
 			 * continue registering any other devices we find.
 			 */
 		}
+		pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	}
 
 	of_node_put(bus);
@@ -261,6 +280,7 @@ int of_dp_aux_populate_ep_devices(struct drm_dp_aux *aux)
 
 static void of_dp_aux_depopulate_ep_devices_void(void *data)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	of_dp_aux_depopulate_ep_devices(data);
 }
 
@@ -276,10 +296,12 @@ int devm_of_dp_aux_populate_ep_devices(struct drm_dp_aux *aux)
 {
 	int ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	ret = of_dp_aux_populate_ep_devices(aux);
 	if (ret)
 		return ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return devm_add_action_or_reset(aux->dev,
 					of_dp_aux_depopulate_ep_devices_void,
 					aux);
@@ -306,15 +328,18 @@ static int __init dp_aux_bus_init(void)
 {
 	int ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	ret = bus_register(&dp_aux_bus_type);
 	if (ret)
 		return ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
 static void __exit dp_aux_bus_exit(void)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	bus_unregister(&dp_aux_bus_type);
 }
 

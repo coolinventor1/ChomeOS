@@ -334,6 +334,8 @@ static int panel_simple_suspend(struct device *dev)
 {
 	struct panel_simple *p = dev_get_drvdata(dev);
 
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
+
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
 	p->unprepared_time = ktime_get();
@@ -349,12 +351,15 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
 
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
+
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
 		return 0;
 
 	pm_runtime_mark_last_busy(panel->dev);
 	ret = pm_runtime_put_autosuspend(panel->dev);
+	pr_info("DOUG: %s, ret=%d\n", __func__, ret);
 	if (ret < 0)
 		return ret;
 	p->prepared = false;
@@ -386,6 +391,8 @@ static int panel_simple_prepare_once(struct panel_simple *p)
 	int err;
 	int hpd_asserted;
 	unsigned long hpd_wait_us;
+
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
 
 	panel_simple_wait(p->unprepared_time, p->desc->delay.unprepare);
 
@@ -447,6 +454,7 @@ static int panel_simple_resume(struct device *dev)
 	int ret;
 	int try;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	for (try = 0; try < MAX_PANEL_PREPARE_TRIES; try++) {
 		ret = panel_simple_prepare_once(p);
 		if (ret != -ETIMEDOUT)
@@ -466,11 +474,14 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
 
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
+
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;
 
 	ret = pm_runtime_get_sync(panel->dev);
+	pr_info("DOUG: %s, ret=%d\n", __func__, ret);
 	if (ret < 0) {
 		pm_runtime_put_autosuspend(panel->dev);
 		return ret;
@@ -508,8 +519,11 @@ static int panel_simple_get_modes(struct drm_panel *panel,
 	if (p->ddc) {
 		pm_runtime_get_sync(panel->dev);
 
-		if (!p->edid)
+		if (!p->edid) {
+			pr_info("DOUG: %s %d\n", __func__, __LINE__);
 			p->edid = drm_get_edid(connector, p->ddc);
+			pr_info("DOUG: %s %d\n", __func__, __LINE__);
+		}
 
 		if (p->edid)
 			num += drm_add_edid_modes(connector, p->edid);
@@ -4284,6 +4298,7 @@ static int panel_simple_dp_aux_ep_probe(struct dp_aux_ep_device *aux_ep)
 {
 	const struct of_device_id *id;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	id = of_match_node(platform_of_match, aux_ep->dev.of_node);
 	if (!id)
 		return -ENODEV;
@@ -4293,11 +4308,13 @@ static int panel_simple_dp_aux_ep_probe(struct dp_aux_ep_device *aux_ep)
 
 static void panel_simple_dp_aux_ep_remove(struct dp_aux_ep_device *aux_ep)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	panel_simple_remove(&aux_ep->dev);
 }
 
 static void panel_simple_dp_aux_ep_shutdown(struct dp_aux_ep_device *aux_ep)
 {
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	panel_simple_shutdown(&aux_ep->dev);
 }
 

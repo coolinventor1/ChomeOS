@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4578e7b_e3553f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2021-05-17T03:41:36Z",
+      "side": 1,
+      "message": "cmdq_pkt_flush already removed in v5.12, please do not use sync mode flush api anymore\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/soc/mediatek/mtk-cmdq-helper.c?h\u003dv5.12-rc2\u0026id\u003d1570db1da9f57dfbe5dfa3010233c98947497466\n\nthis removed api patch will pull back chreom branch in the feature.\n",
+      "revId": "2c8c7b34518ee5ac197262c8fb9849f5a2abacf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

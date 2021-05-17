@@ -33,6 +33,23 @@
       "message": "It looks OK to me. I have a few questions on the patch that I sent upstream. I\u0027d like to see other people\u0027s feedback upstream on this patch before we accept it. So lets give it few days. ",
       "revId": "ab11d1b2a0b60983d40d76411eb219e87b47acb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b9c060_d65356d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2021-05-17T22:49:40Z",
+      "side": 1,
+      "message": "Thank you Rajat for your feedback.",
+      "revId": "ab11d1b2a0b60983d40d76411eb219e87b47acb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

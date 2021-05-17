@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347c0b2f_57a4413f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1176029
+      },
+      "writtenOn": "2021-05-17T07:54:58Z",
+      "side": 1,
+      "message": "please update the change-id to the version in main branch so we can see gerrit show branch info in the UI.\nAnd manually append \"(cherry picked from commit XXXX)\" to the CL\n",
+      "revId": "d6e025107f7c2df8e2c10eb0048ed77ee3c72919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

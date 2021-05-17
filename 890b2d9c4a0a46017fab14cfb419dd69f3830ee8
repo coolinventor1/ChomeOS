@@ -70,6 +70,24 @@
       "parentUuid": "ec25dca5_904da691",
       "revId": "890b2d9c4a0a46017fab14cfb419dd69f3830ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621c9736_5ef70c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-05-17T18:59:05Z",
+      "side": 1,
+      "message": "I\u0027d like to know what is required to backport the dependencies instead of just changing the downstream code.",
+      "parentUuid": "ee876de2_d023ad89",
+      "revId": "890b2d9c4a0a46017fab14cfb419dd69f3830ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

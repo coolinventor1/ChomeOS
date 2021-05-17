@@ -730,8 +730,6 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 	struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
 	struct video_format_info *p_info;
 
-	mutex_lock(&stream->event_mutex);
-
 	virtio_vb->queued = false;
 
 	if (flags & VIRTIO_VIDEO_BUFFER_FLAG_ERR)
@@ -747,8 +745,13 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 		v4l2_vb->flags |= V4L2_BUF_FLAG_PFRAME;
 
 	if (flags & VIRTIO_VIDEO_BUFFER_FLAG_EOS) {
+		// Lock stream mutex as 'virtio_video_buf_done' can be called in
+		// response to a V4L2_ENC_CMD_STOP command before handling of the
+		// command has completed (see b/186588566).
+		mutex_lock(&stream->event_mutex);
 		v4l2_vb->flags |= V4L2_BUF_FLAG_LAST;
 		stream->state = STREAM_STATE_STOPPED;
+		mutex_unlock(&stream->event_mutex);
 		virtio_video_queue_eos_event(stream);
 	}
 
@@ -767,7 +770,8 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 	if ((flags & VIRTIO_VIDEO_BUFFER_FLAG_ERR) ||
 	    (flags & VIRTIO_VIDEO_BUFFER_FLAG_EOS)) {
 		vb->planes[0].bytesused = 0;
-		goto buf_done;
+		v4l2_m2m_buf_done(v4l2_vb, done_state);
+		return;
 	}
 
 	if (!V4L2_TYPE_IS_OUTPUT(vb2_queue->type)) {
@@ -786,9 +790,7 @@ void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
 		vb->timestamp = timestamp;
 	}
 
-buf_done:
 	v4l2_m2m_buf_done(v4l2_vb, done_state);
-	mutex_unlock(&stream->event_mutex);
 }
 
 static void virtio_video_worker(struct work_struct *work)

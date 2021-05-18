@@ -1521,9 +1521,9 @@ time_out_completed:
 }
 
 static void handle_cmd_completion(struct xhci_hcd *xhci,
-		struct xhci_event_cmd *event)
+		struct xhci_event_cmd *event, u32 cmd_flags)
 {
-	unsigned int slot_id = TRB_TO_SLOT_ID(le32_to_cpu(event->flags));
+	unsigned int slot_id = TRB_TO_SLOT_ID(cmd_flags);
 	u64 cmd_dma;
 	dma_addr_t cmd_dequeue_dma;
 	u32 cmd_comp_code;
@@ -1657,11 +1657,13 @@ event_handled:
 }
 
 static void handle_vendor_event(struct xhci_hcd *xhci,
-				union xhci_trb *event, u32 trb_type)
+				union xhci_trb *event, u32 cmd_flags)
 {
-	xhci_dbg(xhci, "Vendor specific event TRB type = %u\n", trb_type);
-	if (trb_type == TRB_NEC_CMD_COMP && (xhci->quirks & XHCI_NEC_HOST))
-		handle_cmd_completion(xhci, &event->event_cmd);
+	xhci_dbg(xhci, "Vendor specific event TRB type = %u\n",
+			TRB_FIELD_TO_TYPE(cmd_flags));
+	if (TRB_FIELD_TO_TYPE(cmd_flags) == TRB_NEC_CMD_COMP &&
+			(xhci->quirks & XHCI_NEC_HOST))
+		handle_cmd_completion(xhci, &event->event_cmd, cmd_flags);
 }
 
 static void handle_device_notification(struct xhci_hcd *xhci,
@@ -2778,7 +2780,7 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 {
 	union xhci_trb *event;
 	int update_ptrs = 1;
-	u32 trb_type;
+	u32 cmd_flags;
 	int ret;
 
 	/* Event ring hasn't been allocated yet. */
@@ -2800,12 +2802,13 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 	 * speculative reads of the event's flags/data below.
 	 */
 	rmb();
-	trb_type = TRB_FIELD_TO_TYPE(le32_to_cpu(event->event_cmd.flags));
+	cmd_flags = le32_to_cpu(event->event_cmd.flags);
+	trb_type = TRB_FIELD_TO_TYPE(cmd_flags);
 	/* FIXME: Handle more event types. */
 
 	switch (trb_type) {
 	case TRB_COMPLETION:
-		handle_cmd_completion(xhci, &event->event_cmd);
+		handle_cmd_completion(xhci, &event->event_cmd, cmd_flags);
 		break;
 	case TRB_PORT_STATUS:
 		handle_port_status(xhci, event);
@@ -2821,7 +2824,7 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 		break;
 	default:
 		if (trb_type >= TRB_VENDOR_DEFINED_LOW)
-			handle_vendor_event(xhci, event, trb_type);
+			handle_vendor_event(xhci, event, cmd_flags);
 		else
 			xhci_warn(xhci, "ERROR unknown event type %d\n", trb_type);
 	}

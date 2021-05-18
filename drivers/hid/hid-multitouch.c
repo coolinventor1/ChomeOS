@@ -167,12 +167,15 @@ struct mt_device {
 	struct mt_class mtclass;	/* our mt device class */
 	struct timer_list release_timer;	/* to release sticky fingers */
 	struct hid_device *hdev;	/* hid_device we're attached to */
+	struct hid_report *mt_status_report;
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_*) */
 	atomic_t report_cnt;	/* report count received so far */
 	atomic_t timestamp;	/* chip's tick when last report issued */
 	atomic_t errflags;	/* errflags of the last report */
 	int mt_debug_report_id;	/* debug report id, -1 = none */
 	int mt_status_report_id;	/* status report id, -1 = none */
+	u32 mt_status_report_len;	/* status report len */
+	char *mt_status_buf;	/* status buffer for HW requests */
 	__u8 debug_received;	/* are debug stored values meaningful? */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 mt_report_id;	/* Which input report id we receive */
@@ -472,6 +475,59 @@ static struct attribute *debug_sysfs_attrs[] = {
 
 static const struct attribute_group mt_debug_attribute_group = {
 	.attrs = debug_sysfs_attrs
+};
+
+static ssize_t status_show(struct device *dev, struct device_attribute *attr,
+			   char *buf)
+{
+	struct hid_device *hdev = to_hid_device(dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report = td->mt_status_report;
+	struct hid_field *field;
+	int f, u, ret, len = 0, len_left = PAGE_SIZE;
+
+	/* Mutex is not need as sysfs has one for reads and writes. */
+	ret = hid_hw_raw_request(hdev, td->mt_status_report_id,
+				 td->mt_status_buf, td->mt_status_report_len,
+				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+
+	if (ret < 0)
+		return ret;
+
+	hid_input_report(hdev, report->type, td->mt_status_buf, ret, 0);
+	for (f = 0; f < report->maxfield; f++) {
+		field = report->field[f];
+
+		for (u = 0; u < field->report_count; u++) {
+			switch (field->usage[u].hid) {
+			case 0xff000006:
+			case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0006:
+				ret = snprintf(&buf[len], len_left, "%u: %u\n",
+					       u, field->value[u]);
+				if (ret < 0)
+					return ret;
+				len += ret;
+				len_left -= ret;
+				if (len_left < 0)
+					break;
+			default:
+				break;
+			}
+		}
+	}
+
+	return len;
+}
+
+static DEVICE_ATTR_RO(status);
+
+static struct attribute *status_sysfs_attrs[] = {
+	&dev_attr_status.attr,
+	NULL
+};
+
+static const struct attribute_group mt_status_attribute_group = {
+	.attrs = status_sysfs_attrs
 };
 
 static void mt_get_feature(struct hid_device *hdev, struct hid_report *report)
@@ -1824,6 +1880,8 @@ static void mt_setup_status(struct hid_device *hdev, struct mt_device *td)
 	int f, u;
 
 	td->mt_status_report_id = -1;
+	td->mt_status_buf = NULL;
+
 	list_for_each_entry(report,
 			    &hdev->report_enum[HID_FEATURE_REPORT].report_list,
 			    list) {
@@ -1839,6 +1897,18 @@ static void mt_setup_status(struct hid_device *hdev, struct mt_device *td)
 				case 0xff000006:
 				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0006:
 					td->mt_status_report_id = report->id;
+					td->mt_status_buf =
+					       hid_alloc_report_buf(report,
+								    GFP_KERNEL);
+					if (!td->mt_status_buf) {
+						dev_err(&hdev->dev,
+							"Failed to allocate status report buffer\n");
+						goto out;
+					}
+					td->mt_status_report_id = report->id;
+					td->mt_status_report_len =
+							hid_report_len(report);
+					td->mt_status_report = report;
 					dev_info(&hdev->dev,
 						"Status report id: 0x%x\n",
 						report->id);
@@ -1961,6 +2031,14 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 					hdev->name);
 		}
 		mt_setup_status(hdev, td);
+		if (td->mt_status_report_id != -1) {
+			ret = sysfs_create_group(&hdev->dev.kobj,
+						 &mt_status_attribute_group);
+			if (ret)
+				dev_warn(&hdev->dev,
+					"cannot allocate status sysfs group for %s\n",
+					hdev->name);
+		}
 	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
@@ -2003,10 +2081,17 @@ static void mt_remove(struct hid_device *hdev)
 
 	del_timer_sync(&td->release_timer);
 
-	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG)
+	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG) {
 		if (td->mt_debug_report_id != -1)
 			sysfs_remove_group(&hdev->dev.kobj,
 					   &mt_debug_attribute_group);
+		if (td->mt_status_report_id != -1) {
+			sysfs_remove_group(&hdev->dev.kobj,
+					   &mt_status_attribute_group);
+			kfree(td->mt_status_buf);
+			td->mt_status_buf = NULL;
+		}
+	}
 
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
 	hid_hw_stop(hdev);

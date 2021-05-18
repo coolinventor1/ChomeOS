@@ -1888,7 +1888,7 @@
 				 <&imgsys CLK_IMG_DIP>;
 			clock-names = "larb5",
 				      "dip";
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_ISP>;
+			power-domains = <&spm MT8183_POWER_DOMAIN_ISP>;
 		};
 
 		larb5: larb@15021000 {
@@ -1921,7 +1921,7 @@
 			interrupts = <GIC_SPI 269 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&imgsys CLK_IMG_FDVT>;
 			clock-names = "fd";
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_ISP>;
+			power-domains = <&spm MT8183_POWER_DOMAIN_ISP>;
 		};
 
 		vdecsys: syscon@16000000 {
@@ -2071,7 +2071,7 @@
 					"camsys_camtg_cgpdn";
 			mediatek,larb = <&larb3>,
 					<&larb6>;
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+			power-domains = <&spm MT8183_POWER_DOMAIN_CAM>;
 			mediatek,scp = <&scp>;
 
 			port {
@@ -2087,7 +2087,7 @@
 			      <0 0x11C80000 0 0x6000>;
 			reg-names = "base_reg", "rx_reg";
 			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_LOW>;
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+			power-domains = <&spm MT8183_POWER_DOMAIN_CAM>;
 			clocks = <&camsys CLK_CAM_SENINF>,
 				 <&topckgen CLK_TOP_MUX_SENINF>;
 			clock-names = "CLK_CAM_SENINF", "CLK_TOP_MUX_SENINF";

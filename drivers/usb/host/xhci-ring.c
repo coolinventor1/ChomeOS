@@ -2212,15 +2212,16 @@ static int process_isoc_td(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
 	struct usb_iso_packet_descriptor *frame;
 	u32 trb_comp_code;
 	bool sum_trbs_for_length = false;
-	u32 remaining, requested, ep_trb_len;
+	u32 remaining, requested, ep_trb_len, transfer_len;
 	int short_framestatus;
 
-	trb_comp_code = GET_COMP_CODE(le32_to_cpu(event->transfer_len));
+	transfer_len = le32_to_cpu(event->transfer_len);
+	trb_comp_code = GET_COMP_CODE(transfer_len);
 	urb_priv = td->urb->hcpriv;
 	idx = urb_priv->num_tds_done;
 	frame = &td->urb->iso_frame_desc[idx];
 	requested = frame->length;
-	remaining = EVENT_TRB_LEN(le32_to_cpu(event->transfer_len));
+	remaining = EVENT_TRB_LEN(transfer_len);
 	ep_trb_len = TRB_LEN(le32_to_cpu(ep_trb->generic.field[2]));
 	short_framestatus = td->urb->transfer_flags & URB_SHORT_NOT_OK ?
 		-EREMOTEIO : 0;
@@ -2319,12 +2320,13 @@ static int process_bulk_intr_td(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
 		union xhci_trb *ep_trb, struct xhci_transfer_event *event)
 {
 	struct xhci_slot_ctx *slot_ctx;
-	u32 trb_comp_code;
+	u32 trb_comp_code, transfer_len;
 	u32 remaining, requested, ep_trb_len;
 
 	slot_ctx = xhci_get_slot_ctx(xhci, ep->vdev->out_ctx);
-	trb_comp_code = GET_COMP_CODE(le32_to_cpu(event->transfer_len));
-	remaining = EVENT_TRB_LEN(le32_to_cpu(event->transfer_len));
+	transfer_len = le32_to_cpu(event->transfer_len);
+	trb_comp_code = GET_COMP_CODE(transfer_len);
+	remaining = EVENT_TRB_LEN(transfer_len);
 	ep_trb_len = TRB_LEN(le32_to_cpu(ep_trb->generic.field[2]));
 	requested = td->urb->transfer_buffer_length;
 
@@ -2407,10 +2409,12 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 	u32 trb_comp_code;
 	int td_num = 0;
 	bool handling_skipped_tds = false;
+	u32 transfer_len;
 
 	slot_id = TRB_TO_SLOT_ID(le32_to_cpu(event->flags));
 	ep_index = TRB_TO_EP_ID(le32_to_cpu(event->flags)) - 1;
-	trb_comp_code = GET_COMP_CODE(le32_to_cpu(event->transfer_len));
+	transfer_len = le32_to_cpu(event->transfer_len);
+	trb_comp_code = GET_COMP_CODE(transfer_len);
 	ep_trb_dma = le64_to_cpu(event->buffer);
 
 	ep = xhci_get_virt_ep(xhci, slot_id, ep_index);
@@ -2462,7 +2466,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 	 * transfer type
 	 */
 	case COMP_SUCCESS:
-		if (EVENT_TRB_LEN(le32_to_cpu(event->transfer_len)) == 0)
+		if (EVENT_TRB_LEN(transfer_len) == 0)
 			break;
 		if (xhci->quirks & XHCI_TRUST_TX_LENGTH ||
 		    ep_ring->last_td_was_short)

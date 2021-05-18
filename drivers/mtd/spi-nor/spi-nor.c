@@ -914,13 +914,19 @@ static int mx_get_locked_len(struct spi_nor *nor, u8 sr, uint64_t *lock_len)
 
 static int mx_set_prot_level(struct spi_nor *nor, uint64_t lock_len, u8 *sr)
 {
+	struct mtd_info *mtd = &nor->mtd;
 	uint64_t new_len;
 	u8 new_lvl;
 
 	if (lock_len) {
-		/* 64Kib block size harcoded */
-		new_lvl = ilog2(lock_len) - 15;
-		new_len = 1ULL << (15 + new_lvl);
+		if (lock_len >= mtd->size) {
+			new_lvl = 15;
+			new_len = mtd->size;
+		} else {
+			/* 64Kib block size harcoded */
+			new_lvl = ilog2(lock_len) - 15;
+			new_len = 1ULL << (15 + new_lvl);
+		}
 	} else {
 		new_lvl = 0;
 		new_len = 0;

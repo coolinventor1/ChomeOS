@@ -19,6 +19,7 @@
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
 		pwms = <&pwm0 0 500000>;
+		power-supply = <&pp3300_bl>;
 		enable-gpios = <&pio 152 0>;
 		brightness-levels = < 0 1023 >;
 		num-interpolated-steps = <1023>;
@@ -181,6 +182,14 @@
 		regulator-boot-on;
 
 		gpio = <&pio 128 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp3300_bl: fixedregulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_bl";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
 	};
 
 	pp3300_dpbrdg: pp3300-dpbrdg {

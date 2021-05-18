@@ -53,7 +53,6 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8192[] = {
 		.ctl_offs = 0x0308,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.name = "mfg",
 		.pwr_sta_offs = 0x016c,
 		.pwr_sta2nd_offs = 0x0170,
 	},

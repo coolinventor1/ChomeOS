@@ -88,6 +88,24 @@
       "parentUuid": "ee876de2_d023ad89",
       "revId": "890b2d9c4a0a46017fab14cfb419dd69f3830ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3971e8_198daae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-05-18T09:58:42Z",
+      "side": 1,
+      "message": "per checked the dependencies for backport, at least we need to cherry-pick 68patches or more as the following.\n\n1cf6adb70ded drm/i915: Add planes affected by bigjoiner to the state\n...\n1e4da5df21cf drm/i915/display: move needs_modeset to an inline in header",
+      "parentUuid": "621c9736_5ef70c5c",
+      "revId": "890b2d9c4a0a46017fab14cfb419dd69f3830ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

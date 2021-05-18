@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb844efe_3d106245",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_cci/cam_cci_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:14:12Z",
+      "side": 1,
+      "message": "WARN()",
+      "revId": "9162528864136e431d888fd5fd64412eb5e673e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8595de_54d30b8e",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_cci/cam_cci_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:14:12Z",
+      "side": 1,
+      "message": "I believe you do not need to flush a wq if you are going to destroy it.",
+      "range": {
+        "startLine": 354,
+        "startChar": 3,
+        "endLine": 354,
+        "endChar": 27
+      },
+      "revId": "9162528864136e431d888fd5fd64412eb5e673e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

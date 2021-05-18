@@ -172,6 +172,7 @@ struct mt_device {
 	atomic_t timestamp;	/* chip's tick when last report issued */
 	atomic_t errflags;	/* errflags of the last report */
 	int mt_debug_report_id;	/* debug report id, -1 = none */
+	int mt_status_report_id;	/* status report id, -1 = none */
 	__u8 debug_received;	/* are debug stored values meaningful? */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 mt_report_id;	/* Which input report id we receive */
@@ -1816,6 +1817,41 @@ static void mt_setup_debug(struct hid_device *hdev, struct mt_device *td)
 out:	return;
 }
 
+static void mt_setup_status(struct hid_device *hdev, struct mt_device *td)
+{
+	struct hid_report *report;
+	struct hid_field *field;
+	int f, u;
+
+	td->mt_status_report_id = -1;
+	list_for_each_entry(report,
+			    &hdev->report_enum[HID_FEATURE_REPORT].report_list,
+			    list) {
+
+		if (!report->maxfield)
+			continue;
+
+		for (f = 0; f < report->maxfield; f++) {
+			field = report->field[f];
+
+			for (u = 0; u < field->report_count; u++) {
+				switch (field->usage[u].hid) {
+				case 0xff000006:
+				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0006:
+					td->mt_status_report_id = report->id;
+					dev_info(&hdev->dev,
+						"Status report id: 0x%x\n",
+						report->id);
+					goto out;
+				default:
+					break;
+				}
+			}
+		}
+	}
+out:	return;
+}
+
 static void mt_release_contacts(struct hid_device *hid)
 {
 	struct hid_input *hidinput;
@@ -1924,6 +1960,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 					"cannot allocate debug sysfs group for %s\n",
 					hdev->name);
 		}
+		mt_setup_status(hdev, td);
 	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);

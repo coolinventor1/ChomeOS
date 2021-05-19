@@ -35,14 +35,12 @@ void mdw_dbg_aee(char *name)
 #endif
 }
 
-//int mdw_dbg_init(struct apusys_core_info *info)
-int mdw_dbg_init(void)
+int mdw_dbg_init(struct apusys_core_info *info)
 {
 	g_mdw_klog = 0;
 
 	/* create debug root */
-	//mdw_dbg_root = debugfs_create_dir("midware", info->dbg_root);
-	mdw_dbg_root = debugfs_create_dir("apusys_midware", NULL);
+	mdw_dbg_root = debugfs_create_dir("midware", info->dbg_root);
 
 	/* create log level */
 	debugfs_create_u32("klog", 0644,
@@ -55,5 +53,5 @@ int mdw_dbg_init(void)
 
 void mdw_dbg_deinit(void)
 {
-	debugfs_remove_recursive(mdw_dbg_root);
+	//debugfs_remove_recursive(mdw_dbg_root);
 }

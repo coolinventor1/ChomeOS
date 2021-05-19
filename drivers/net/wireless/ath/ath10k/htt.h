@@ -1961,6 +1961,11 @@ struct ath10k_htt {
 		spinlock_t lock;
 	} rx_ring;
 
+	struct {
+		struct sk_buff_head queue;
+		spinlock_t lock;
+	} rx_deliver;
+
 	unsigned int prefetch_len;
 
 	/* Protects access to pending_tx, num_pending_tx */

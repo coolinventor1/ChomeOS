@@ -804,12 +804,14 @@ int ath10k_htt_rx_alloc(struct ath10k_htt *htt)
 	timer_setup(timer, ath10k_htt_rx_ring_refill_retry, 0);
 
 	spin_lock_init(&htt->rx_ring.lock);
+	spin_lock_init(&htt->rx_deliver.lock);
 
 	htt->rx_ring.fill_cnt = 0;
 	htt->rx_ring.sw_rd_idx.msdu_payld = 0;
 	hash_init(htt->rx_ring.skb_table);
 
 	skb_queue_head_init(&htt->rx_msdus_q);
+	skb_queue_head_init(&htt->rx_deliver.queue);
 	skb_queue_head_init(&htt->rx_in_ord_compl_q);
 	skb_queue_head_init(&htt->tx_fetch_ind_q);
 	atomic_set(&htt->num_mpdus_ready, 0);
@@ -4136,22 +4138,40 @@ void ath10k_htt_rx_pktlog_completion_handler(struct ath10k *ar,
 }
 EXPORT_SYMBOL(ath10k_htt_rx_pktlog_completion_handler);
 
-static int ath10k_htt_rx_deliver_msdu(struct ath10k *ar, int quota, int budget)
+int ath10k_htt_rx_deliver_msdu(struct ath10k *ar, int quota, int budget)
 {
 	struct sk_buff *skb;
 
+	spin_lock_bh(&ar->htt.rx_deliver.lock);
 	while (quota < budget) {
-		if (skb_queue_empty(&ar->htt.rx_msdus_q))
+		if (skb_queue_empty(&ar->htt.rx_deliver.queue))
 			break;
-
-		skb = skb_dequeue(&ar->htt.rx_msdus_q);
+		skb = skb_dequeue(&ar->htt.rx_deliver.queue);
 		if (!skb)
 			break;
+
 		ath10k_process_rx(ar, skb);
 		quota++;
 	}
+	spin_unlock_bh(&ar->htt.rx_deliver.lock);
 
 	return quota;
+}
+EXPORT_SYMBOL(ath10k_htt_rx_deliver_msdu);
+
+static void ath10k_htt_queue_for_delivery(struct ath10k *ar,
+					 int quota, int budget)
+{
+	struct sk_buff *skb;
+	struct ath10k_htt *htt = &ar->htt;
+
+	spin_lock_bh(&htt->rx_deliver.lock);
+
+	while ((skb = skb_dequeue(&ar->htt.rx_msdus_q))) {
+		skb_queue_tail(&ar->htt.rx_deliver.queue, skb);
+	}
+	spin_unlock_bh(&htt->rx_deliver.lock);
+	napi_schedule(&ar->napi);
 }
 
 int ath10k_htt_rx_hl_indication(struct ath10k *ar, int budget)
@@ -4197,15 +4217,6 @@ int ath10k_htt_txrx_compl_task(struct ath10k *ar, int budget)
 
 	__skb_queue_head_init(&tx_ind_q);
 
-	/* Process pending frames before dequeuing more data
-	 * from hardware.
-	 */
-	quota = ath10k_htt_rx_deliver_msdu(ar, quota, budget);
-	if (quota == budget) {
-		resched_napi = true;
-		goto exit;
-	}
-
 	while ((skb = skb_dequeue(&htt->rx_in_ord_compl_q))) {
 		spin_lock_bh(&htt->rx_ring.lock);
 		ret = ath10k_htt_rx_in_ord_ind(ar, skb);
@@ -4227,8 +4238,7 @@ int ath10k_htt_txrx_compl_task(struct ath10k *ar, int budget)
 		atomic_dec(&htt->num_mpdus_ready);
 	}
 
-	/* Deliver received data after processing data from hardware */
-	quota = ath10k_htt_rx_deliver_msdu(ar, quota, budget);
+	ath10k_htt_queue_for_delivery(ar, quota, budget);
 
 	/* From NAPI documentation:
 	 *  The napi poll() function may also process TX completions, in which

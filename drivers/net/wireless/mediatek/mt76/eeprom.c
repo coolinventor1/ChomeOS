@@ -330,9 +330,89 @@ s8 mt76_get_rate_power_limits(struct mt76_phy *phy,
 }
 EXPORT_SYMBOL_GPL(mt76_get_rate_power_limits);
 
+static s8 mt76_get_sar_power_limit(struct mt76_phy *phy,
+			      struct ieee80211_channel *chan,
+			      const char *sar_table,
+			      s8 target_power)
+{
+	struct mt76_dev *dev = phy->dev;
+	struct device_node *np, *np_find;
+	char name[16];
+	char band;
+	s8 max_power = 0;
+
+	if (!IS_ENABLED(CONFIG_OF))
+		return target_power;
+
+	np_find = dev->dev->of_node;
+	np_find = of_get_child_by_name(np_find, "power-limits");
+	if (!np_find)
+		return target_power;
+	for_each_child_of_node(np_find, np) {
+		struct property *country = of_find_property(np, "country", NULL);
+
+		if (mt76_string_prop_find(country, sar_table))
+			break;
+	}
+	if (!np)
+		return target_power;
+
+	switch (chan->band) {
+	case NL80211_BAND_2GHZ:
+		band = '2';
+		break;
+	case NL80211_BAND_5GHZ:
+		band = '5';
+		break;
+	default:
+		return target_power;
+	}
+
+	snprintf(name, sizeof(name), "txpower-%cg", band);
+	np = of_get_child_by_name(np, name);
+	if (!np)
+		return target_power;
+
+	np = mt76_find_channel_node(np, chan);
+	if (!np)
+		return target_power;
+
+	max_power = mt76_get_txs_delta(np, hweight8(phy->antenna_mask));
+	if (max_power == 0)
+		return target_power;
+
+	return min_t(s8, max_power, target_power);
+}
+
+s8 mt76_get_sar_limit(struct mt76_phy *phy,
+			      struct ieee80211_channel *chan,
+			      s8 max_power)
+{
+	struct mt76_dev *dev = phy->dev;
+	char sar_table[16];
+	u8 sar_limit = max_power;
+
+	snprintf(sar_table, sizeof(sar_table), "static_sar");
+	sar_limit = mt76_get_sar_power_limit(phy, chan, sar_table, sar_limit);
+
+	snprintf(sar_table, sizeof(sar_table), "dynamic_sar_%d",
+			dev->dynamic_sar_mode);
+	sar_limit = mt76_get_sar_power_limit(phy, chan, sar_table, sar_limit);
+
+	snprintf(sar_table, sizeof(sar_table), "geo_sar_%d",
+			dev->geo_sar_mode);
+	sar_limit = mt76_get_sar_power_limit(phy, chan, sar_table, sar_limit);
+
+	return sar_limit;
+}
+EXPORT_SYMBOL_GPL(mt76_get_sar_limit);
+
 int
 mt76_eeprom_init(struct mt76_dev *dev, int len)
 {
+	dev->dynamic_sar_mode = MT76_SAR_DYNAMIC_NONE;
+	dev->geo_sar_mode = MT76_SAR_GEO_NONE;
+
 	dev->eeprom.size = len;
 	dev->eeprom.data = devm_kzalloc(dev->dev, len, GFP_KERNEL);
 	if (!dev->eeprom.data)

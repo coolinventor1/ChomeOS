@@ -10,8 +10,7 @@
 #include <linux/types.h>
 #include <linux/dma-direct.h>
 
-//#include "apusys_core.h"
-#include "mdw_drv.h"
+#include "apusys_core.h"
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 
@@ -19,7 +18,7 @@ static struct class *mdw_class;
 static dev_t mdw_devt;
 static int mdw_major;
 struct mdw_device *mdw_dev;
-//struct apusys_core_info *g_info;
+struct apusys_core_info *g_info;
 static atomic_t g_inited;
 
 static int mdw_dev_open(struct inode *inode, struct file *filp)
@@ -54,16 +53,10 @@ static int mdw_dev_release(struct inode *inode, struct file *filp)
 	return 0;
 }
 
-static int mdw_dev_mmap(struct file *filp, struct vm_area_struct *vma)
-{
-	return -EINVAL;
-}
-
 static const struct file_operations mdw_fops = {
 	.owner = THIS_MODULE,
 	.open = mdw_dev_open,
 	.release = mdw_dev_release,
-	.mmap = mdw_dev_mmap,
 	.unlocked_ioctl = mdw_ioctl,
 	.compat_ioctl = mdw_ioctl,
 };
@@ -174,7 +167,6 @@ static int mdw_probe(struct platform_device *pdev)
 		goto deinit_mem;
 
 //	mdw_dbg_init(g_info);
-	mdw_dbg_init();
 
 	pr_info("%s done\n", __func__);
 
@@ -225,12 +217,11 @@ static const struct of_device_id mdw_of_match[] = {
 	{ .compatible = "mediatek, apu_mdw", },
 };
 
-//int mdw_init(struct apusys_core_info *info)
-int mdw_init(void)
+int mdw_init(struct apusys_core_info *info)
 {
 	int ret = 0;
 
-	//g_info = info;
+	g_info = info;
 
 	/* get major */
 	ret = alloc_chrdev_region(&mdw_devt, 0, 1, MDW_NAME);
@@ -274,5 +265,5 @@ void mdw_exit(void)
 	platform_driver_unregister(&mdw_driver);
 	class_destroy(mdw_class);
 	unregister_chrdev_region(MKDEV(mdw_major, 0), 1);
-	//g_info = NULL;
+	g_info = NULL;
 }

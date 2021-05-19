@@ -78,8 +78,10 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 			rsubcmds_v2[i].num_cmdbufs,
 			rc_v2->num_cmdbufs);
 		for (j = 0; j < rsubcmds_v2[i].num_cmdbufs; j++) {
-			rcb_v2[acc_cb + j].size = c->ksubcmds[i].cmdbufs[j].size;
-			rcb_v2[acc_cb + j].device_va = c->ksubcmds[i].daddrs[j];
+			rcb_v2[acc_cb + j].size =
+				c->ksubcmds[i].cmdbufs[j].size;
+			rcb_v2[acc_cb + j].device_va =
+				c->ksubcmds[i].daddrs[j];
 			mdw_cmd_debug("sc(%u) #%u-cmdbufs 0x%llx/%u\n",
 				i, j,
 				rcb_v2[acc_cb + j].device_va,
@@ -98,7 +100,7 @@ free_rc:
 out:
 	return rc;
 }
-
+#if 0
 static int mdw_rv_cmd_delete(struct mdw_fpriv *mpriv, struct mdw_rv_cmd *rc)
 {
 	if (!rc)
@@ -109,35 +111,29 @@ static int mdw_rv_cmd_delete(struct mdw_fpriv *mpriv, struct mdw_rv_cmd *rc)
 
 	return 0;
 }
+#endif
+struct mdw_cmd *g_c;
+struct mdw_fpriv *g_mpriv;
+struct mdw_rv_cmd *g_rc;
 
 int mdw_rv_cmd_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 {
 	struct mdw_rv_cmd *rc = NULL;
 	int ret = 0;
 
+	g_c = c;
+	g_mpriv = mpriv;
 	mdw_flw_debug("\n");
 	rc = mdw_rv_cmd_create(mpriv, c);
 	if (!rc)
 		return -ENOMEM;
 	mdw_flw_debug("\n");
+	g_rc = rc;
 
 	ret = mdw_rv_dev_run_cmd(rc);
 
 	mdw_flw_debug("\n");
-	return ret;
-}
-
-int mdw_rv_cmd_wait(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
-{
-	int ret = 0;
-
-	ret = mdw_rv_dev_wait_cmd(c->priv);
-	if (ret)
-		mdw_drv_err("wait cmd(0x%llx) fail(%d)\n", c->kid, ret);
-
-	if (mdw_rv_cmd_delete(mpriv, c->priv))
-		mdw_drv_warn("delete cmd(0x%llx) fail\n", c->kid);
-
+//	ret = mdw_rv_cmd_delete(mpriv, rc);
 	mdw_flw_debug("\n");
 	return ret;
 }

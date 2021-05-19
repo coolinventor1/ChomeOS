@@ -21,11 +21,7 @@ int mdw_dev_init(struct mdw_device *mdev)
 
 	switch (mdev->version) {
 	case APU_MDW_VERSION_AP:
-#ifndef AI_SIM
-		mdw_ap_set_func(mdev);
-#else
-		mdw_drv_err("mdw_ap_set_func Not Supported\n");
-#endif
+//		mdw_ap_set_func(mdev);
 		break;
 	case APU_MDW_VERSION_RV:
 		mdw_rv_set_func(mdev);

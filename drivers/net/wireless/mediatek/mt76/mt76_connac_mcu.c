@@ -1699,8 +1699,10 @@ mt76_connac_mcu_rate_txpower_band(struct mt76_phy *phy,
 				.hw_value = ch_list[idx],
 				.band = band,
 			};
+			s8 max_power = mt76_get_sar_limit(phy, &chan, 127);
 
-			mt76_get_rate_power_limits(phy, &chan, &limits, 127);
+			mt76_get_rate_power_limits(phy, &chan,
+					&limits, max_power);
 
 			sku_tlbv.channel = ch_list[idx];
 			mt76_connac_mcu_build_sku(dev, sku_tlbv.pwr_limit,

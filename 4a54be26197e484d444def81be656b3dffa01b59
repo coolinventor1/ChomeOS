@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bc0d12_082cbefe",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-05-19T23:55:14Z",
+      "side": 1,
+      "message": "That seems like manually added, meaning it will end up changed again if/when someone runs \"kernelconfig olddefconfig\".",
+      "revId": "4a54be26197e484d444def81be656b3dffa01b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

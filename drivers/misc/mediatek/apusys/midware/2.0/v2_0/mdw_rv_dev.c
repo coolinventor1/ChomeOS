@@ -37,7 +37,7 @@ static struct mdw_ipi_msg_sync *mdw_rv_dev_get_msg(uint64_t sync_id)
 
 static int mdw_rv_dev_send_msg(struct mdw_ipi_msg_sync *s_msg)
 {
-	int ret = 0;
+	int ret = -1;
 
 	s_msg->msg.sync_id = (uint64_t)s_msg;
 	mdw_drv_debug("sync id(0x%llx)\n", s_msg->msg.sync_id);
@@ -142,47 +142,6 @@ int mdw_rv_dev_run_cmd(struct mdw_rv_cmd *rc)
 	return ret;
 }
 
-int mdw_rv_dev_wait_cmd(struct mdw_rv_cmd *rc)
-{
-	int ret = 0, retry = 100, retry_time = 50;
-	unsigned long timeout = msecs_to_jiffies(MDW_DEFAULT_TIMEOUT_MS);
-
-rewait:
-	ret = wait_for_completion_interruptible_timeout(
-		&rc->s_msg.cmplt, timeout);
-	if (ret == -ERESTARTSYS) { //restart
-		if (retry) {
-			if (!(retry % 20))
-				mdw_drv_warn("cmd(0x%llx) rewait(%d)\n",
-					rc->c->kid, retry);
-
-			retry--;
-			msleep(retry_time);
-			goto rewait;
-		} else {
-			mdw_drv_warn("cmd(0x%llx) leak\n", rc->c->kid);
-		}
-
-	} else if (ret == 0) { //timeout
-		mdw_drv_err("pid(%d) cmd(0x%llx) timeout ms(%u)\n",
-			current->pid, rc->c->kid, jiffies_to_msecs(timeout));
-		ret = -ETIME;
-
-	} else if (ret < 0) { //error
-		mdw_drv_err("pid(%d) cmd(0x%llx) fail(%d)\n",
-			current->pid, rc->c->kid, ret);
-	} else { //success
-		mdw_drv_debug("pid(%d) wait cmd(0x%llx) ok\n",
-			current->pid, rc->c->kid);
-		ret = 0;
-	}
-
-	if (!ret && rc->s_msg.msg.c.status)
-		ret = -ETIME;
-
-	return ret;
-}
-
 int mdw_rv_dev_lock(void)
 {
 	int ret = 0;
@@ -253,10 +212,15 @@ out:
 }
 
 #ifdef MDW_UP_POC_SUPPORT
+extern struct mdw_cmd *g_c;
+extern struct mdw_fpriv *g_mpriv;
+extern struct mdw_rv_cmd *g_rc;
 static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 {
 	struct mdw_ipi_msg *msg = (struct mdw_ipi_msg *)data;
 	struct mdw_ipi_msg_sync *s_msg = NULL;
+	struct mdw_cmd *c = g_c;
+	int ret = 0;
 
 	mdw_drv_debug("callback msg(%d/0x%llx)\n", msg->id, msg->sync_id);
 
@@ -268,7 +232,15 @@ static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 		mutex_lock(&rdev.msg_mtx);
 		list_del(&s_msg->ud_item);
 		mutex_unlock(&rdev.msg_mtx);
+
 		complete(&s_msg->cmplt);
+		if (c)
+			c->complete(c, ret);
+
+		if (g_mpriv && g_rc) {
+			mdw_mem_free(g_mpriv, g_rc->cb->handle);
+			vfree(g_rc);
+		}
 	}
 }
 #endif

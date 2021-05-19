@@ -16,6 +16,24 @@
       "message": "What are these changes doing?",
       "revId": "d976df576c7c5374d1e4490d74a03ffe9ad018b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dc1925_885b37f4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-camera.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1446952
+      },
+      "writtenOn": "2021-05-19T11:25:17Z",
+      "side": 0,
+      "message": "These changes are related to removing standby gpio from dtsi camera CCI node.",
+      "parentUuid": "ab4aa760_b34799eb",
+      "revId": "d976df576c7c5374d1e4490d74a03ffe9ad018b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

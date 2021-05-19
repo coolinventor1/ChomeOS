@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t one regulator step onto the other if both use the same GPIO? E.g.\n - enable cam_af1 -\u003e tlmm 6 high\n - enable cam_vio1 -\u003e tlmm 6 high (no change)\n - disable cam_af1 -\u003e tlmm 6 low -\u003e cam_vio1 doesn\u0027t generate voltage even though the regulator framework has its state as enabled.\n\nI think the right way to describe this would be to add a parent regulator that has the GPIO given and then a child regulator without a GPIO that is linked to the parent, so that enable state is controlled via it.",
       "revId": "18553d39522e142a7200d4841bd249e0cf64b4bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfff7857_b1102826",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-camera.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1446952
+      },
+      "writtenOn": "2021-05-19T11:25:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0eaac3df_c46f3b6b",
+      "revId": "18553d39522e142a7200d4841bd249e0cf64b4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

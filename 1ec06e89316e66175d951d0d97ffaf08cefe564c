@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d805e97a_d4f2735f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-19T02:59:21Z",
+      "side": 1,
+      "message": "I forgot to replace \"backlight\" with \"touchpad\" here.\n\nAlso note that the reason and background for the change comes first. The actual change is not described in detail as it will be obvious to anyone looking at the commit body.",
+      "parentUuid": "c9109dec_d349c880",
+      "revId": "1ec06e89316e66175d951d0d97ffaf08cefe564c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b90bef5_6ae572b9",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
         "patchSetId": 1

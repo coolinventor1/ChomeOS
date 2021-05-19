@@ -79,4 +79,16 @@ struct sof_ipc_dai_config {
 	};
 } __packed;
 
+/* general purpose DAI clock control */
+struct sof_ipc_dai_clkctrl {
+	struct sof_ipc_cmd_hdr hdr;
+	uint32_t type;		/**< DAI type - enum sof_ipc_dai_type */
+	uint32_t dai_index;	/**< index of this type dai */
+
+	/* HW specific data */
+	union {
+		struct sof_ipc_dai_ssp_clkctrl ssp;
+	};
+} __packed;
+
 #endif

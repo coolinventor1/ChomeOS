@@ -52,6 +52,16 @@
 /* DMIC max. four controllers for eight microphone channels */
 #define SOF_DAI_INTEL_DMIC_NUM_CTRL			4
 
+/* SSP clocks to enable/disable
+ *
+ * Macros for clk_id field in sof_ipc_dai_ssp_clkctrl struct.
+ */
+
+/* mclk */
+#define SOF_DAI_INTEL_SSP_CLKCTRL_MCLK			1
+/* bclk */
+#define SOF_DAI_INTEL_SSP_CLKCTRL_BCLK			2
+
 /* SSP Configuration Request - SOF_IPC_DAI_SSP_CONFIG */
 struct sof_ipc_dai_ssp_params {
 	struct sof_ipc_hdr hdr;
@@ -194,6 +204,14 @@ struct sof_ipc_dai_dmic_params {
 
 	/**< PDM controllers configuration */
 	struct sof_ipc_dai_dmic_pdm_ctrl pdm[SOF_DAI_INTEL_DMIC_NUM_CTRL];
+} __packed;
+
+/* SSP Clock Control Request - SOF_IPC_DAI_SSP_CLKCTRL */
+struct sof_ipc_dai_ssp_clkctrl {
+	struct sof_ipc_hdr hdr;
+
+	uint32_t clk_en;	/**< Zero to disable the clock */
+	uint32_t clk_id;	/**< Clock id to operate */
 } __packed;
 
 #endif

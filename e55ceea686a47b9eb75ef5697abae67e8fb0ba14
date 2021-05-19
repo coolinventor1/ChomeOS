@@ -16,6 +16,24 @@
       "message": "Looks like we\u0027re missing the patch before this in the series: \nhttps://lore.kernel.org/alsa-devel/20210302164709.3142702-2-anton.yakovlev@opensynergy.com/",
       "revId": "e55ceea686a47b9eb75ef5697abae67e8fb0ba14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a76c8a_34811100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-05-19T03:56:35Z",
+      "side": 1,
+      "message": "Yeah, the CQ is failing because the patch I linked above needs to be merged first: \n\n    chromeos-kernel-5_10-5.10.37-r345: /build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.37-r345/work/chromeos-kernel-5_10-5.10.37/sound/virtio/virtio_card.c:297:4: error: use of undeclared identifier \u0027VIRTIO_ID_SOUND\u0027\n    chromeos-kernel-5_10-5.10.37-r345:         { VIRTIO_ID_SOUND, VIRTIO_DEV_ANY_ID },\n    chromeos-kernel-5_10-5.10.37-r345:           ^\n    chromeos-kernel-5_10-5.10.37-r345: /build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.37-r345/work/chromeos-kernel-5_10-5.10.37/sound/virtio/virtio_card.c:322:1: error: definition of variable with array type needs an explicit size or an initializer\n    chromeos-kernel-5_10-5.10.37-r345: MODULE_DEVICE_TABLE(virtio, id_table);\n    chromeos-kernel-5_10-5.10.37-r345: ^\n    chromeos-kernel-5_10-5.10.37-r345: /build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.37-r345/work/chromeos-kernel-5_10-5.10.37/include/linux/module.h:241:21: note: expanded from macro \u0027MODULE_DEVICE_TABLE\u0027\n    chromeos-kernel-5_10-5.10.37-r345: extern typeof(name) __mod_##type##__##name##_device_table               \\\n    chromeos-kernel-5_10-5.10.37-r345:                     ^\n    chromeos-kernel-5_10-5.10.37-r345: \u003cscratch space\u003e:136:1: note: expanded from here\n    chromeos-kernel-5_10-5.10.37-r345: __mod_virtio__id_table_device_table\n    chromeos-kernel-5_10-5.10.37-r345: ^\n    chromeos-kernel-5_10-5.10.37-r345: 2 errors generated.\n    chromeos-kernel-5_10-5.10.37-r345: make[3]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.37-r345/work/chromeos-kernel-5_10-5.10.37/scripts/Makefile.build:279: sound/virtio/virtio_card.o] Error 1\n    chromeos-kernel-5_10-5.10.37-r345: make[3]: Target \u0027__build\u0027 not remade because of errors.\n    chromeos-kernel-5_10-5.10.37-r345: make[2]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.37-r345/work/chromeos-kernel-5_10-5.10.37/scripts/Makefile.build:496: sound/virtio] Error 2",
+      "parentUuid": "f9e71397_bc3a6468",
+      "revId": "e55ceea686a47b9eb75ef5697abae67e8fb0ba14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

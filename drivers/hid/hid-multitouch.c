@@ -525,7 +525,45 @@ static ssize_t status_show(struct device *dev, struct device_attribute *attr,
 	return len;
 }
 
-static DEVICE_ATTR_RO(status);
+static ssize_t status_store(struct device *dev, struct device_attribute *attr,
+			    const char *buf, size_t count)
+{
+	struct hid_device *hdev = to_hid_device(dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report = td->status_report;
+	struct hid_field *field;
+	int f, u, ret;
+
+	/* Mutex is not need as sysfs has one for reads and writes.
+	 * Ignore what is written, just erase the status fields.
+	 */
+	for (f = 0; f < report->maxfield; f++) {
+		field = report->field[f];
+
+		for (u = 0; u < field->report_count; u++) {
+			switch (field->usage[u].hid) {
+			case 0xff000006:
+				field->value[u] = 0;
+			default:
+				break;
+			}
+		}
+	}
+
+	hid_output_report(report, td->status_buf);
+
+	ret = hid_hw_raw_request(hdev, td->status_report_id, td->status_buf,
+				 td->status_report_len, HID_FEATURE_REPORT,
+				 HID_REQ_SET_REPORT);
+
+	if (ret < 0)
+		return ret;
+
+	return count;
+}
+
+
+static DEVICE_ATTR_RW(status);
 
 static struct attribute *status_sysfs_attrs[] = {
 	&dev_attr_status.attr,

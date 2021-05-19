@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "089af8e1_27cdf519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-19T17:15:29Z",
+      "side": 1,
+      "message": "As I see it, there needs to be some code responsible for decoding the HID bitstream into numeric values, and hid-core is absolutely the right place for that. Given the lack of an in-kernel variable-length numeric type, N-bit slices seem as good as anything.\n\nFrom the original patch I put together that just converted to 64-bit values (I can\u0027t find it in Gerrit, here\u0027s a patch copied back from the linux-input mail: https://paste.googleplex.com/5539502362722304) I think there\u0027s it is at least equally confusing when all of the hid-core GID global item logic being performed on a 64-bit value with 32-bit constrained min/max/etc. Keeping the slices to 32-bits at least keeps that logic easier to read, and maps easily to the spec.\n\nIf we keep the slices to 32 bits, then the rest of it follows.\n\nWhat would the alternative be? 8-bit slices? Then a lot of hid-core and hid-input routines get much more complex as everyone has to go around reassembling those slices into useful sized values.\n\nThis also helps hid-input; as you see, the default behaviour is \u0027value\u003dvalues[0]\u0027, and all existing code, including implicit side-effects related to 32-bit truncation, is unchanged.\n\nI\u0027d argue that 32-bit slices are mildly preferable if we accept that handling multiple slices is inevitable; 64-bit values makes some existing logic a little more confusing, and is only going to lead to an array of slices in future, anyways.",
+      "parentUuid": "5272f059_7b30f9ea",
+      "revId": "7dc553bd6bd862ea448abdcfc01ad659b58038a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c57632b7_cef483a7",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-14T00:00:28Z",
       "side": 1,
       "message": "Why do we need size check? DIV_ROUND_UP will return 1 for sizes less than 32.",
+      "revId": "7dc553bd6bd862ea448abdcfc01ad659b58038a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51d6554_6bf95d3a",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-05-19T17:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c57632b7_cef483a7",
       "revId": "7dc553bd6bd862ea448abdcfc01ad659b58038a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

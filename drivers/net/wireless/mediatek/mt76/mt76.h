@@ -429,6 +429,19 @@ enum mt76u_out_ep {
 	__MT_EP_OUT_MAX,
 };
 
+enum mt76_sar_dynamic_mode {
+	MT76_SAR_DYNAMIC_NONE = 0,
+	MT76_SAR_DYNAMIC_TABLET,
+	MT76_SAR_DYNAMIC_NO_TABLET,
+};
+
+enum mt76_sar_geo_mode {
+	MT76_SAR_GEO_FCC = 0,
+	MT76_SAR_GEO_EU,
+	MT76_SAR_GEO_REST,
+	MT76_SAR_GEO_NONE,
+};
+
 struct mt76_mcu {
 	struct mutex mutex;
 	u32 msg_seq;
@@ -681,6 +694,8 @@ struct mt76_dev {
 
 	char alpha2[3];
 	enum nl80211_dfs_regions region;
+	u8 dynamic_sar_mode;
+	u8 geo_sar_mode;
 
 	u32 debugfs_reg;
 
@@ -1221,6 +1236,10 @@ s8 mt76_get_rate_power_limits(struct mt76_phy *phy,
 			      struct ieee80211_channel *chan,
 			      struct mt76_power_limits *dest,
 			      s8 target_power);
+
+s8 mt76_get_sar_limit(struct mt76_phy *phy,
+			      struct ieee80211_channel *chan,
+			      s8 max_power);
 
 struct mt76_txwi_cache *
 mt76_token_release(struct mt76_dev *dev, int token, bool *wake);

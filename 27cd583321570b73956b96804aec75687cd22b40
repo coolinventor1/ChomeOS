@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb5e724_bc0b811e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-19T07:31:41Z",
+      "side": 1,
+      "message": "We might not be able to upstream this since the whole it6505 driver is not upstreamed",
+      "revId": "27cd583321570b73956b96804aec75687cd22b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

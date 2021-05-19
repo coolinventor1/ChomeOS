@@ -116,9 +116,7 @@ static struct dma_buf_ops mdw_dmabuf_ops = {
 	.vmap = mdw_dmabuf_vmap,
 #ifdef MDW_UP_POC_SUPPORT
 	.map = mdw_dmabuf_kmap,
-#ifndef AI_SIM
-	.map_atomic = mdw_dmabuf_kmap,
-#endif
+//	.map_atomic = mdw_dmabuf_kmap,
 #endif
 	.mmap = mdw_dmabuf_mmap,
 	.release = mdw_dmabuf_release,
@@ -203,4 +201,25 @@ void mdw_mem_dma_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
 
 	dma_buf_put(mdbuf->dbuf);
+}
+
+int mdw_mem_dma_map(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+
+	/* TODO */
+	dma_buf_get(mdbuf->handle);
+	mem->device_va = mdbuf->dma_addr;
+
+	return 0;
+}
+
+int mdw_mem_dma_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+
+	mem->device_va = 0;
+	/* TODO */
+	dma_buf_put(mdbuf->dbuf);
+	return 0;
 }

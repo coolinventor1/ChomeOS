@@ -23,6 +23,7 @@ apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_hs.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_dbg.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_import.o
+apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_util.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/v2_0/mdw_rv.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/v2_0/mdw_rv_cmd.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/v2_0/mdw_rv_dev.o

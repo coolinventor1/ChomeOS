@@ -16,6 +16,24 @@
       "message": "The idea is:  this patch is for \"Add error handling in missed places.\".\n\nPlease don\u0027t add other un-related code.  If you really need them, separate in another patch.",
       "revId": "45b2256653a4a5059be3ddf163de4f55c8693032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0515502_d7b6c7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:55:08Z",
+      "side": 1,
+      "message": "It need to turn off clock to avoid CMDQ execute continuously when error occur.\nThe header formula is to avoid buffer size out of sync",
+      "parentUuid": "726f1df2_8507ad32",
+      "revId": "45b2256653a4a5059be3ddf163de4f55c8693032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

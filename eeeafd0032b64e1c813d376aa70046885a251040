@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60044b3f_43bfebb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T14:56:35Z",
+      "side": 1,
+      "message": "You should only need 2 labels: err_destory_pkt and err_clock_off.",
+      "revId": "eeeafd0032b64e1c813d376aa70046885a251040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1015a54_f16d6f59",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T14:56:35Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "eeeafd0032b64e1c813d376aa70046885a251040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faeaab1_140c8f0a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T14:56:35Z",
+      "side": 1,
+      "message": "Move after err_destory_pkt.",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 15
+      },
+      "revId": "eeeafd0032b64e1c813d376aa70046885a251040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301c19c7_648a53f0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T14:56:35Z",
+      "side": 1,
+      "message": "Delete this label.",
+      "revId": "eeeafd0032b64e1c813d376aa70046885a251040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83a64d5_539ebc2a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T14:56:35Z",
+      "side": 1,
+      "message": "Move after err_destory_pkt.",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 18
+      },
+      "revId": "eeeafd0032b64e1c813d376aa70046885a251040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

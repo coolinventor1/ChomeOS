@@ -1210,6 +1210,17 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 			goto release_firmware;
 		}
 
+<<<<<<< HEAD   (d875c1 FROMGIT: ath11k: Clear the fragment cache during key install)
+=======
+		if (phdr->p_filesz > phdr->p_memsz) {
+			dev_err(qproc->dev,
+				"refusing to load segment %d with p_filesz > p_memsz\n",
+				i);
+			ret = -EINVAL;
+			goto release_firmware;
+		}
+
+>>>>>>> BRANCH (689e89 Linux 5.10.38)
 		ptr = memremap(qproc->mpss_phys + offset, phdr->p_memsz, MEMREMAP_WC);
 		if (!ptr) {
 			dev_err(qproc->dev,
@@ -1238,6 +1249,19 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 			if (ret) {
 				dev_err(qproc->dev, "failed to load %s\n", fw_name);
 				memunmap(ptr);
+<<<<<<< HEAD   (d875c1 FROMGIT: ath11k: Clear the fragment cache during key install)
+=======
+				goto release_firmware;
+			}
+
+			if (seg_fw->size != phdr->p_filesz) {
+				dev_err(qproc->dev,
+					"failed to load segment %d from truncated file %s\n",
+					i, fw_name);
+				ret = -EINVAL;
+				release_firmware(seg_fw);
+				memunmap(ptr);
+>>>>>>> BRANCH (689e89 Linux 5.10.38)
 				goto release_firmware;
 			}
 

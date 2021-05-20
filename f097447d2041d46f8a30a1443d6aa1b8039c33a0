@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3fef7f_9324ec1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-20T17:24:18Z",
+      "side": 1,
+      "message": "I know precious little about this driver. But it seems like a faithful backport.",
+      "revId": "f097447d2041d46f8a30a1443d6aa1b8039c33a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

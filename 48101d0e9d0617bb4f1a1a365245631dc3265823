@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c556194d_6cd27bd6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "yes and saving some code",
+      "parentUuid": "e1beee97_cfa1691b",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 53
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94f887bc_1241d456",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 9
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32759d17_e03437ac",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "94f887bc_1241d456",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "801dcec4_c38c1324",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 9
@@ -54,6 +96,24 @@
       "writtenOn": "2021-05-20T02:57:41Z",
       "side": 1,
       "message": "Why?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2b4249_4706fd10",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "801dcec4_c38c1324",
       "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a022783_476f9fe0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2767121",
+      "parentUuid": "19e89d15_34ecb783",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "847b28ef_b8977f83",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
         "patchSetId": 9
@@ -94,6 +178,30 @@
       "writtenOn": "2021-05-20T02:57:41Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0892ad_a5f7e2dd",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "same purpose about commit 2767121",
+      "parentUuid": "847b28ef_b8977f83",
       "range": {
         "startLine": 547,
         "startChar": 0,
@@ -129,6 +237,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67962d7_3f19706c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "same purpose about commit 2767121",
+      "parentUuid": "c0899454_85c860bc",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f6b7005_3a4d1d6e",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
         "patchSetId": 9
@@ -152,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81306358_3edebeff",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "9f6b7005_3a4d1d6e",
+      "range": {
+        "startLine": 1124,
+        "startChar": 0,
+        "endLine": 1130,
+        "endChar": 44
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d81b897_3ada06c7",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
         "patchSetId": 9
@@ -163,6 +319,30 @@
       "writtenOn": "2021-05-20T02:57:41Z",
       "side": 1,
       "message": "Needed?",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 1
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cd247e_7cb5fe4f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "2d81b897_3ada06c7",
       "range": {
         "startLine": 1158,
         "startChar": 0,
@@ -221,6 +401,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b210db8d_715e5050",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "90c39457_6a3c84f2",
+      "range": {
+        "startLine": 1287,
+        "startChar": 0,
+        "endLine": 1302,
+        "endChar": 35
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "342b3f13_42c6aea6",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
         "patchSetId": 9
@@ -238,6 +442,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d3b572e_5c0763d3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "sync commit 2566327 but should has it own patch",
+      "parentUuid": "342b3f13_42c6aea6",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7e46195_2f16ce08",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
         "patchSetId": 9
@@ -249,6 +471,30 @@
       "writtenOn": "2021-05-20T02:57:41Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 78
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3453c9ec_430fe6e1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "refactor and mainly used in async function",
+      "parentUuid": "f7e46195_2f16ce08",
       "range": {
         "startLine": 169,
         "startChar": 0,
@@ -284,6 +530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a28f344_69943a1f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "make typesetting simple",
+      "parentUuid": "cd6e5061_02aefd64",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a01a56d_660ef3e1",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
         "patchSetId": 9
@@ -295,6 +565,24 @@
       "writtenOn": "2021-05-20T02:57:41Z",
       "side": 1,
       "message": "Why need to change this?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63523c7_b6de22a7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-05-20T09:15:49Z",
+      "side": 1,
+      "message": "Let the header formula conform to VDEC",
+      "parentUuid": "1a01a56d_660ef3e1",
       "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

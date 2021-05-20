@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b576b8_9dd004e8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-20T15:26:22Z",
+      "side": 1,
+      "message": "Should these have unique regulator-names? E.g. cam_0_vaf, cam_1_vaf?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

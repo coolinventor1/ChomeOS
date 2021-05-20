@@ -311,10 +311,7 @@ static inline void ept_sync_global(void)
 
 static inline void ept_sync_context(u64 eptp)
 {
-	if (cpu_has_vmx_invept_context())
-		__invept(VMX_EPT_EXTENT_CONTEXT, eptp, 0);
-	else
-		ept_sync_global();
+	ept_sync_global();
 }
 
 #endif /* __KVM_X86_VMX_INSN_H */

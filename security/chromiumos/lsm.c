@@ -33,6 +33,7 @@
 #include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/security.h>
 #include <uapi/linux/fs.h>
+#include <uapi/linux/nvme_ioctl.h>
 
 #include "inode_mark.h"
 #include "utils.h"
@@ -177,19 +178,53 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
+static int chromiumos_security_file_ioctl(
+	struct file *file, unsigned int cmd, unsigned long arg)
+{
+	static char accessed_path[PATH_MAX];
+	enum chromiumos_inode_security_policy policy;
+	struct dentry *dentry = file->f_path.dentry;
+
+	if (S_ISCHR(file->f_inode->i_mode) &&
+			(cmd == NVME_IOCTL_SUBMIT_IO ||
+			 cmd == NVME_IOCTL_IO_CMD)) {
+		policy = chromiumos_get_inode_security_policy(
+			dentry, dentry->d_inode,
+			CHROMIUMOS_NVME_CHRDEV_IO_ACCESS);
+	} else {
+		return 0;
+	}
+
+	/*
+	 * Emit a warning in cases of blocked chrdev ioctl attempts. These will
+	 * show up in kernel warning reports collected by the crash reporter,
+	 * so we have some insight on spurious failures that need addressing.
+	 */
+	WARN(policy == CHROMIUMOS_INODE_POLICY_BLOCK,
+	     "Blocked ioctl '%d' access for path %x:%x:%s\n (see https://goo.gl/8xICW6 for context and rationale)\n",
+	     cmd, MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
+	     dentry_path(dentry, accessed_path, PATH_MAX));
+
+	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
 static int chromiumos_security_file_open(struct file *file)
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
 	struct dentry *dentry = file->f_path.dentry;
 
-	/* Returns 0 if file is not a FIFO */
-	if (!S_ISFIFO(file->f_inode->i_mode))
+	if (S_ISFIFO(file->f_inode->i_mode)) {
+		policy = chromiumos_get_inode_security_policy(
+			dentry, dentry->d_inode,
+			CHROMIUMOS_FIFO_ACCESS);
+	} else if (S_ISBLK(file->f_inode->i_mode)) {
+		policy = chromiumos_get_inode_security_policy(
+			dentry, dentry->d_inode,
+			CHROMIUMOS_BLKDEV_ACCESS);
+	} else {
 		return 0;
-
-	policy = chromiumos_get_inode_security_policy(
-		dentry, dentry->d_inode,
-		CHROMIUMOS_FIFO_ACCESS);
+	}
 
 	/*
 	 * Emit a warning in cases of blocked fifo access attempts. These will
@@ -261,6 +296,7 @@ static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
+	LSM_HOOK_INIT(file_ioctl, chromiumos_security_file_ioctl),
 	LSM_HOOK_INIT(sb_copy_data, chromiumos_sb_copy_data)
 };
 

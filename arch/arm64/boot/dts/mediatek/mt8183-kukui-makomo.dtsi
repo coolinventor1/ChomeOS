@@ -33,3 +33,9 @@
 &i2c2 {
 	clock-stretch-ns = <21500>;
 };
+
+&mmc1_pins_uhs {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_6mA>;
+	};
+};

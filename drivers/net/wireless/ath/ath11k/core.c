@@ -1159,8 +1159,6 @@ EXPORT_SYMBOL(ath11k_core_alloc);
 
 void ath11k_core_halt_device(struct ath11k_base *ab)
 {
-	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
-
 	mutex_lock(&ab->core_lock);
 	ath11k_core_stop(ab);
 	ath11k_spectral_deinit(ab);
@@ -1170,6 +1168,7 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 	mutex_unlock(&ab->core_lock);
 
 	ath11k_dp_free(ab);
+	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 }
 
 MODULE_DESCRIPTION("Core module for Qualcomm Atheros 802.11ax wireless LAN cards.");

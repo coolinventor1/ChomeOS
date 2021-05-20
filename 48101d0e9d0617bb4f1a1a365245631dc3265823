@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1beee97_cfa1691b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?  This looks like a refactor but not bug fixing.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 53
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f887bc_1241d456",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801dcec4_c38c1324",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e89d15_34ecb783",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why move this?",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847b28ef_b8977f83",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0899454_85c860bc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 0
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6b7005_3a4d1d6e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Needed?",
+      "range": {
+        "startLine": 1124,
+        "startChar": 0,
+        "endLine": 1130,
+        "endChar": 44
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d81b897_3ada06c7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Needed?",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 1
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aecd199_92ebb9be",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 1
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c39457_6a3c84f2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 1287,
+        "startChar": 0,
+        "endLine": 1302,
+        "endChar": 35
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342b3f13_42c6aea6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e46195_2f16ce08",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 78
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6e5061_02aefd64",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "No needed?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a01a56d_660ef3e1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T02:57:41Z",
+      "side": 1,
+      "message": "Why need to change this?",
+      "revId": "48101d0e9d0617bb4f1a1a365245631dc3265823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

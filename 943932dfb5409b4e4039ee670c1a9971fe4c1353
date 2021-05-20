@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "676af325_5db72753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T13:27:54Z",
+      "side": 1,
+      "message": "Please try to use goto to free resources in error handling.",
+      "revId": "943932dfb5409b4e4039ee670c1a9971fe4c1353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44499242_77f55481",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T13:27:54Z",
+      "side": 1,
+      "message": "Could you use \"goto error;\" for recovery?",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 29
+      },
+      "revId": "943932dfb5409b4e4039ee670c1a9971fe4c1353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac634372_82eda992",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-20T13:27:54Z",
+      "side": 1,
+      "message": "To symmetric, do you need to call pm_runtime_put_sync() somewhere?",
+      "revId": "943932dfb5409b4e4039ee670c1a9971fe4c1353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

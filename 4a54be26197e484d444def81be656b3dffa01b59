@@ -34,6 +34,24 @@
       "parentUuid": "25bc0d12_082cbefe",
       "revId": "4a54be26197e484d444def81be656b3dffa01b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e3ac70_59070aaf",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-20T00:33:41Z",
+      "side": 1,
+      "message": "The config should be normalized in another CL, but this CL shouldn\u0027t introduce more things for the normalization.",
+      "parentUuid": "548463ee_c0852cd1",
+      "revId": "4a54be26197e484d444def81be656b3dffa01b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

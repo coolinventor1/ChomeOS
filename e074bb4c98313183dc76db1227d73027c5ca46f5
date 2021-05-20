@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cf85fb_63c9f2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-20T08:27:03Z",
+      "side": 1,
+      "message": "CQ+1 on this stack of CLs to do basic sanity check + to get an image to test.",
+      "revId": "e074bb4c98313183dc76db1227d73027c5ca46f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

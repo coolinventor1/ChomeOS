@@ -52,6 +52,24 @@
       "parentUuid": "f2dc1925_885b37f4",
       "revId": "d976df576c7c5374d1e4490d74a03ffe9ad018b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa37ac6_9850a4c5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-camera.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1446952
+      },
+      "writtenOn": "2021-05-21T08:43:39Z",
+      "side": 0,
+      "message": "In previous implementation power supply in hardware was enabled with that standby gpio. Now, that gpio is attached to parent regulator.",
+      "parentUuid": "b6a5d1c1_5bb71d36",
+      "revId": "d976df576c7c5374d1e4490d74a03ffe9ad018b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

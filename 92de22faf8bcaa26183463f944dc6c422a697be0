@@ -22,6 +22,30 @@
       },
       "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf85c4f_eb023b8e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1446952
+      },
+      "writtenOn": "2021-05-21T08:43:39Z",
+      "side": 1,
+      "message": "No, as far as I understanad from msm-cam-cci.txt and driver source code cam_sensor_util.c, regulator names are fixed.",
+      "parentUuid": "23b576b8_9dd004e8",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

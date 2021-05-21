@@ -46,6 +46,30 @@
       },
       "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e259f3_0d367ee1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-21T09:54:32Z",
+      "side": 1,
+      "message": "That\u0027s not how the regulator framework works. When you have DT, the name given to regulator_get() is used to form the DT property name, e.g. if the regulator requested is vddxyz then the framework will look for a DT property called vddxyz-supply and then use the selector there to look up the regulator provider. That is separate from the regulator-name of the regulator itself. Basically imagine the two names are consumer input rail and regulator output rail names.",
+      "parentUuid": "7cf85c4f_eb023b8e",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

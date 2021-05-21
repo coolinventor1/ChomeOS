@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2111005_5e214557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-21T22:50:42Z",
+      "side": 1,
+      "message": "* Singleton patch. https://lore.kernel.org/lkml/20210511194204.863605-1-elder@linaro.org/\n* We have the patch that this is fixing.\n* Fairly simple / isolated. Looks good.\n",
+      "revId": "4594cc9947373078ceedf2dbc035b240de3903ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

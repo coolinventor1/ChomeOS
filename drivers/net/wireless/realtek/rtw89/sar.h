@@ -17,10 +17,14 @@ struct rtw89_sar_handler {
 };
 
 extern const struct cfg80211_sar_capa rtw89_sar_capa;
+extern const struct nla_policy
+rtw89_sar_rule_policy[REALTEK_VNDCMD_SAR_RULE_ATTR_MAX + 1];
 
 s8 rtw89_query_sar(struct rtw89_dev *rtwdev);
 void rtw89_print_sar(struct seq_file *m, struct rtw89_dev *rtwdev);
 int rtw89_ops_set_sar_specs(struct ieee80211_hw *hw,
 			    const struct cfg80211_sar_specs *sar);
+int rtw89_vndcmd_set_sar(struct wiphy *wiphy, struct wireless_dev *wdev,
+			 const void *data, int data_len);
 
 #endif

@@ -65,7 +65,7 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *cmd)
 		MDW_DEFAULT_ALIGN, true);
 	if (!cmd->cmdbufs)
 		return -ENOMEM;
-	ret = mdw_mem_map(mpriv, cmd->cmdbufs->handle);
+	ret = mdw_mem_map(mpriv, cmd->cmdbufs->handle, NULL);
 	if (ret)
 		goto free_cmdbufs;
 

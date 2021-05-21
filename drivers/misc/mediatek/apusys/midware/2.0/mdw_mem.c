@@ -100,7 +100,7 @@ void mdw_mem_free(struct mdw_fpriv *mpriv, int handle)
 	mutex_unlock(&mmgr.mtx);
 }
 
-int mdw_mem_map(struct mdw_fpriv *mpriv, int handle)
+int mdw_mem_map(struct mdw_fpriv *mpriv, int handle, uint64_t *device_va)
 {
 	struct mdw_mem *mem = NULL;
 	int ret = -ENOMEM;
@@ -113,6 +113,8 @@ int mdw_mem_map(struct mdw_fpriv *mpriv, int handle)
 		goto out;
 
 	ret = mdw_mem_dma_map(mpriv, mem);
+	if (device_va)
+		*device_va = mem->device_va;
 
 out:
 	mutex_unlock(&mpriv->mtx);
@@ -171,6 +173,7 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 {
 	union mdw_mem_args *args = (union mdw_mem_args *)data;
 	struct mdw_mem *m = NULL;
+	uint64_t device_va = 0;
 	int ret = 0;
 
 	mdw_flw_debug("op:%d\n", args->in.op);
@@ -192,9 +195,12 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 		break;
 
 	case MDW_MEM_IOCTL_MAP:
+		mdw_mem_map(mpriv, args->in.map.handle, &device_va);
+		args->out.map.device_va = device_va;
 		break;
 
 	case MDW_MEM_IOCTL_UNMAP:
+		mdw_mem_unmap(mpriv, args->in.unmap.handle);
 		break;
 
 	default:

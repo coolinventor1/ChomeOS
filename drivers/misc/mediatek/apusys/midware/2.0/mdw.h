@@ -168,7 +168,7 @@ int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
 	uint32_t align, uint8_t cacheable);
 void mdw_mem_free(struct mdw_fpriv *mpriv, int handle);
-int mdw_mem_map(struct mdw_fpriv *mpriv, int handle);
+int mdw_mem_map(struct mdw_fpriv *mpriv, int handle, uint64_t *device_va);
 int mdw_mem_unmap(struct mdw_fpriv *mpriv, int handle);
 
 int mdw_sysfs_init(struct mdw_device *mdev);

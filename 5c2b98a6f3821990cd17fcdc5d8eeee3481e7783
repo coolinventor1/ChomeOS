@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe361f44_421a6ed4",
+        "filename": "drivers/media/platform/camx/cam_jpeg/cam_jpeg_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-05-21T06:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac89f765_7ca1b578",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "5c2b98a6f3821990cd17fcdc5d8eeee3481e7783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f8bcac_c7cb85f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-21T03:47:07Z",
       "side": 1,
       "message": "This path should include of_node_put()?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "5c2b98a6f3821990cd17fcdc5d8eeee3481e7783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff472e33_d355cf5b",
+        "filename": "drivers/media/platform/camx/cam_jpeg/cam_jpeg_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-05-21T06:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f8bcac_c7cb85f9",
       "range": {
         "startLine": 136,
         "startChar": 2,

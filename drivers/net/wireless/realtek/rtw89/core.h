@@ -12,6 +12,8 @@
 #include <linux/workqueue.h>
 #include <net/mac80211.h>
 
+#include <uapi/nl80211-vnd-realtek.h>
+
 struct rtw89_dev;
 
 extern const struct ieee80211_ops rtw89_ops;
@@ -2329,6 +2331,7 @@ struct rtw89_cam_info {
 enum rtw89_sar_sources {
 	RTW89_SAR_SOURCE_NONE,
 	RTW89_SAR_SOURCE_COMMON,
+	RTW89_SAR_SOURCE_VNDCMD,
 
 	RTW89_SAR_SOURCE_NR,
 };
@@ -2336,6 +2339,11 @@ enum rtw89_sar_sources {
 struct rtw89_sar_cfg_common {
 	bool set[RTW89_SUBBAND_NR];
 	s32 cfg[RTW89_SUBBAND_NR];
+};
+
+struct rtw89_sar_cfg_vndcmd {
+	bool set[RTW89_SUBBAND_NR];
+	u8 cfg[RTW89_SUBBAND_NR];
 };
 
 struct rtw89_sar_info {
@@ -2347,6 +2355,7 @@ struct rtw89_sar_info {
 	 */
 	union {
 		struct rtw89_sar_cfg_common cfg_common;
+		struct rtw89_sar_cfg_vndcmd cfg_vndcmd;
 	};
 };
 

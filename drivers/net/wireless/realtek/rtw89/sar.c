@@ -17,12 +17,29 @@ static int rtw89_query_sar_config_common(struct rtw89_dev *rtwdev, s32 *cfg)
 	return 0;
 }
 
+static int rtw89_query_sar_config_vndcmd(struct rtw89_dev *rtwdev, s32 *cfg)
+{
+	struct rtw89_sar_cfg_vndcmd *rtwsar = &rtwdev->sar.cfg_vndcmd;
+	enum rtw89_subband subband = rtwdev->hal.current_subband;
+
+	if (!rtwsar->set[subband])
+		return -ENODATA;
+
+	*cfg = rtwsar->cfg[subband];
+	return 0;
+}
+
 static const
 struct rtw89_sar_handler rtw89_sar_handlers[RTW89_SAR_SOURCE_NR] = {
 	[RTW89_SAR_SOURCE_COMMON] = {
 		.descr_sar_source = "RTW89_SAR_SOURCE_COMMON",
 		.txpwr_factor_sar = 2,
 		.query_sar_config = rtw89_query_sar_config_common,
+	},
+	[RTW89_SAR_SOURCE_VNDCMD] = {
+		.descr_sar_source = "RTW89_SAR_SOURCE_VNDCMD",
+		.txpwr_factor_sar = 3,
+		.query_sar_config = rtw89_query_sar_config_vndcmd,
 	},
 };
 
@@ -187,4 +204,91 @@ int rtw89_ops_set_sar_specs(struct ieee80211_hw *hw,
 	}
 
 	return rtw89_apply_sar_common(rtwdev, &sar_common);
+}
+
+static int rtw89_apply_sar_vndcmd(struct rtw89_dev *rtwdev,
+				  const struct rtw89_sar_cfg_vndcmd *sar)
+{
+	enum rtw89_sar_sources src;
+	int ret = 0;
+
+	mutex_lock(&rtwdev->mutex);
+
+	src = rtwdev->sar.src;
+	if (src != RTW89_SAR_SOURCE_NONE && src != RTW89_SAR_SOURCE_VNDCMD) {
+		rtw89_warn(rtwdev, "SAR source: %d is in use", src);
+		ret = -EBUSY;
+		goto exit;
+	}
+
+	rtw89_sar_set_src(rtwdev, RTW89_SAR_SOURCE_VNDCMD, cfg_vndcmd, sar);
+	rtw89_chip_set_txpwr(rtwdev);
+
+exit:
+	mutex_unlock(&rtwdev->mutex);
+	return ret;
+}
+
+const struct nla_policy
+rtw89_sar_rule_policy[REALTEK_VNDCMD_SAR_RULE_ATTR_MAX + 1] = {
+	[REALTEK_VNDCMD_ATTR_SAR_RULES] = { .type = NLA_NESTED_ARRAY },
+	[REALTEK_VNDCMD_ATTR_SAR_BAND]	= { .type = NLA_U32 },
+	[REALTEK_VNDCMD_ATTR_SAR_POWER]	= { .type = NLA_U8 },
+};
+
+static_assert((u8)RTW89_SUBBAND_NR == (u8)REALTEK_VNDCMD_SAR_BAND_NR);
+
+int rtw89_vndcmd_set_sar(struct wiphy *wiphy, struct wireless_dev *wdev,
+			 const void *data, int data_len)
+{
+	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
+	struct rtw89_dev *rtwdev = hw->priv;
+	struct nlattr *tb_root[REALTEK_VNDCMD_SAR_RULE_ATTR_MAX + 1];
+	struct nlattr *tb[REALTEK_VNDCMD_SAR_RULE_ATTR_MAX + 1];
+	struct nlattr *nl_sar_rule;
+	int rem_sar_rules, r;
+	struct rtw89_sar_cfg_vndcmd sar_vndcmd = {0};
+	u8 fct;
+	u32 band;
+	u8 power;
+
+	r = nla_parse(tb_root, REALTEK_VNDCMD_SAR_RULE_ATTR_MAX, data, data_len,
+		      rtw89_sar_rule_policy, NULL);
+	if (r) {
+		rtw89_warn(rtwdev, "invalid SAR attr\n");
+		return r;
+	}
+
+	if (!tb_root[REALTEK_VNDCMD_ATTR_SAR_RULES]) {
+		rtw89_warn(rtwdev, "no SAR rule attr\n");
+		return -EINVAL;
+	}
+
+	fct = rtw89_sar_handlers[RTW89_SAR_SOURCE_VNDCMD].txpwr_factor_sar;
+
+	nla_for_each_nested(nl_sar_rule, tb_root[REALTEK_VNDCMD_ATTR_SAR_RULES],
+			    rem_sar_rules) {
+		r = nla_parse_nested(tb, REALTEK_VNDCMD_SAR_RULE_ATTR_MAX,
+				     nl_sar_rule, rtw89_sar_rule_policy, NULL);
+		if (r)
+			return r;
+		if (!tb[REALTEK_VNDCMD_ATTR_SAR_BAND])
+			return -EINVAL;
+		if (!tb[REALTEK_VNDCMD_ATTR_SAR_POWER])
+			return -EINVAL;
+
+		power = nla_get_u8(tb[REALTEK_VNDCMD_ATTR_SAR_POWER]);
+		band = nla_get_u32(tb[REALTEK_VNDCMD_ATTR_SAR_BAND]);
+		if (band >= REALTEK_VNDCMD_SAR_BAND_NR)
+			return -EINVAL;
+
+		rtw89_info(rtwdev, "On band %u, ", band);
+		rtw89_info(rtwdev, "set SAR power limit %u (unit: 1/%lu dBm)\n",
+			   power, BIT(fct));
+
+		sar_vndcmd.set[band] = true;
+		sar_vndcmd.cfg[band] = power;
+	}
+
+	return rtw89_apply_sar_vndcmd(rtwdev, &sar_vndcmd);
 }

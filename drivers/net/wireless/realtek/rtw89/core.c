@@ -2185,6 +2185,25 @@ static void rtw89_core_ppdu_sts_init(struct rtw89_dev *rtwdev)
 		rtwdev->ppdu_sts.curr_rx_ppdu_cnt[i] = U8_MAX;
 }
 
+static const struct wiphy_vendor_command rtw89_vendor_commands[] = {
+	{
+		.info = {
+			.vendor_id = REALTEK_NL80211_VENDOR_ID,
+			.subcmd = REALTEK_NL80211_VNDCMD_SET_SAR,
+		},
+		.flags = WIPHY_VENDOR_CMD_NEED_WDEV,
+		.doit = rtw89_vndcmd_set_sar,
+		.policy = rtw89_sar_rule_policy,
+		.maxattr = REALTEK_VNDCMD_SAR_RULE_ATTR_MAX,
+	}
+};
+
+static void rtw89_register_vndcmd(struct ieee80211_hw *hw)
+{
+	hw->wiphy->vendor_commands = rtw89_vendor_commands;
+	hw->wiphy->n_vendor_commands = ARRAY_SIZE(rtw89_vendor_commands);
+}
+
 int rtw89_core_start(struct rtw89_dev *rtwdev)
 {
 	int ret;
@@ -2448,6 +2467,8 @@ static int rtw89_core_register_hw(struct rtw89_dev *rtwdev)
 
 	hw->wiphy->reg_notifier = rtw89_regd_notifier;
 	hw->wiphy->sar_capa = &rtw89_sar_capa;
+
+	rtw89_register_vndcmd(hw);
 
 	ret = ieee80211_register_hw(hw);
 	if (ret) {

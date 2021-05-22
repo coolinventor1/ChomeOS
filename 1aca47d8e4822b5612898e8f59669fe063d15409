@@ -22,6 +22,30 @@
       },
       "revId": "1aca47d8e4822b5612898e8f59669fe063d15409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed1f571_be3e568d",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-05-22T08:12:02Z",
+      "side": 1,
+      "message": "In drivers/soc/mediatek/Kconfig:\n 8 config MTK_CMDQ\n 9         tristate \"MediaTek CMDQ Support\"\n10         depends on ARCH_MEDIATEK || COMPILE_TEST\n11         select MAILBOX\n12         select MTK_CMDQ_MBOX\n13         select MTK_INFRACFG\n\nMTK_CMDQ will select MTK_CMDQ_MBOX, but maybe there is some reason MTK_CMDQ_MBOX is not set at the old TOT version.\n\nI\u0027ll use the new TOT version to verify this CL could be Abandoned or not.\nThanks!",
+      "parentUuid": "4a186f32_b3ea5d0a",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "1aca47d8e4822b5612898e8f59669fe063d15409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

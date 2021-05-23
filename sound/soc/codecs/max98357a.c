@@ -31,6 +31,7 @@
 struct max98357a_priv {
 	struct gpio_desc *sdmode;
 	unsigned int sdmode_delay;
+	unsigned int sdmode_stop_delay;
 	int sdmode_switch;
 };
 
@@ -59,6 +60,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 		gpiod_set_value(max98357a->sdmode, 0);
 		dev_dbg(component->dev, "set sdmode to 0");
+		mdelay(max98357a->sdmode_stop_delay);
 		break;
 	}
 
@@ -146,6 +148,15 @@ static int max98357a_platform_probe(struct platform_device *pdev)
 		max98357a->sdmode_delay = 0;
 		dev_dbg(&pdev->dev,
 			"no optional property 'sdmode-delay' found, "
+			"default: no delay\n");
+	}
+
+	ret = device_property_read_u32(&pdev->dev, "sdmode-stop-delay",
+					&max98357a->sdmode_stop_delay);
+	if (ret) {
+		max98357a->sdmode_stop_delay = 0;
+		dev_dbg(&pdev->dev,
+			"no optional property 'sdmode-stop-delay' found, "
 			"default: no delay\n");
 	}
 

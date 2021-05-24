@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0c17c3_f6a6e4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2021-05-24T05:51:10Z",
+      "side": 1,
+      "message": "Removing review-o-matic (Sean Paul) as the CL no longer has BACKPORT tag.",
+      "revId": "827e39143c6bbb729c98eb6c7c10d782282a1432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934927e6_31a8b0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-05-24T02:03:43Z",
+      "side": 1,
+      "message": "conflict - \n  * drivers/usb/core/quirks.c\n    solution - keep new usb_quirk_list[] entries from both sides",
+      "revId": "94e72a0d09275f6c4a4bbf9c3c068b8e6a7f0b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

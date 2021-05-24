@@ -70,6 +70,30 @@
       },
       "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12abd306_f73633ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-24T15:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e259f3_0d367ee1",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 3
+      },
+      "revId": "92de22faf8bcaa26183463f944dc6c422a697be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

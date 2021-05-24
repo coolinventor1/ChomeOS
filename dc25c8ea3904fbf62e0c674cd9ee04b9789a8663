@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080eefbe_07fc8972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-24T15:14:41Z",
+      "side": 1,
+      "message": "I can confirm that indeed EEPROM contents can be accessed now, but the contents are not entirely correct, because of incorrect EEPROM sizes in DTS.",
+      "revId": "dc25c8ea3904fbf62e0c674cd9ee04b9789a8663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd82f8d_bbf55b45",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-24T15:14:41Z",
+      "side": 1,
+      "message": "This is the rear ov8865 module, so it should be 10240.",
+      "revId": "dc25c8ea3904fbf62e0c674cd9ee04b9789a8663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7de260b_2ee78657",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-24T15:14:41Z",
+      "side": 1,
+      "message": "This is the front ov5675 module, so it should be 8192.",
+      "revId": "dc25c8ea3904fbf62e0c674cd9ee04b9789a8663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

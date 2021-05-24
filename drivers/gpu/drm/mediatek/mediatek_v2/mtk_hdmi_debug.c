@@ -563,12 +563,12 @@ void set_dpi_pattern(struct mtk_hdmi *hdmi, char *str_p)
 
 	drm_bridge_chain_pre_enable(bridge);
 	funcs->enable(dpi_encoder);
-/*
- *	if (OnOff != 0)
- *		mtk_dpi_pattern_en(true);
- *	else
- *		mtk_dpi_pattern_en(false);
- */
+
+	if (OnOff != 0)
+		mtk_dpi_pattern_en(true);
+	else
+		mtk_dpi_pattern_en(false);
+
 	drm_bridge_chain_enable(bridge);
 	mtk_hdmi_mask(hdmi, TOP_CFG00, (0x0 << 31), ABIST_ENABLE);
 }
@@ -653,9 +653,9 @@ static void process_dbg_cmd(char *opt)
 		pm_runtime_enable(hdmi->dev);
 		mtk_hdmi_enable_disable(hdmi, true);
 	} else if (strncmp(opt, "color_bar_on", 12) == 0)
-		; //mtk_dpi_pattern_en(true);
+		mtk_dpi_pattern_en(true);
 	else if (strncmp(opt, "color_bar_off", 13) == 0)
-		; //mtk_dpi_pattern_en(false);
+		mtk_dpi_pattern_en(false);
 	else if (strncmp(opt, "power_clock_on", 14) == 0)
 		mtk_hdmi_power_clock_enable(hdmi, true);
 	else if (strncmp(opt, "power_clock_off", 15) == 0)

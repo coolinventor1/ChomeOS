@@ -16,6 +16,46 @@
       "message": "Removing review-o-matic (Sean Paul) as the CL no longer has BACKPORT tag.",
       "revId": "827e39143c6bbb729c98eb6c7c10d782282a1432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20876822_b26a8c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153064
+      },
+      "writtenOn": "2021-05-24T12:22:43Z",
+      "side": 1,
+      "message": "LGTM once \"core.c\" is fixed up.",
+      "revId": "827e39143c6bbb729c98eb6c7c10d782282a1432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be16818_63d8efd7",
+        "filename": "kernel/events/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10964,
+      "author": {
+        "id": 1153064
+      },
+      "writtenOn": "2021-05-24T12:22:43Z",
+      "side": 1,
+      "message": "This is now duplicated. Please remove the added copy.\n\nLooks like only security/selinux/hooks.c was reverted after all (based on a skim of filenames in crrev.com/c/2616042, I didn\u0027t double-check the full patch).",
+      "range": {
+        "startLine": 10956,
+        "startChar": 0,
+        "endLine": 10964,
+        "endChar": 13
+      },
+      "revId": "827e39143c6bbb729c98eb6c7c10d782282a1432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

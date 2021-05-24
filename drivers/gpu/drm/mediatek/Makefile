@@ -28,6 +28,7 @@ mediatek-drm-hdmi-objs := ./mediatek_v2/mtk_hdmi.o \
 			 ./mediatek_v2/mtk_hdmi_hdr.o \
 			 ./mediatek_v2/mtk_hdmi_debug.o \
 			 ./mediatek_v2/mtk_hdmi_edid.o \
+			 ./mediatek_v2/mtk_dpi.o \
 
 ifeq ($(CONFIG_DRM_MEDIATEK_HDMI_HDCP),y)
 mediatek-drm-hdmi-objs += ./mediatek_v2/mtk_hdmi_hdcp.o

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820703e3_33892ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-24T19:16:09Z",
+      "side": 1,
+      "message": "no BUG\u003d, no justification why this goes outside the normal core drop, and there are 10 reviewers on here, several of which are almost definitely not going to review this.\n\nplease file a bug, and link it in these CLs, or else just drop them if they aren\u0027t important. I\u0027m going to remove myself from reviewer, and assume this will get surfaced through the appropriate channels",
+      "revId": "5624fcd689cfacb69f99adc83c32f5cec84f2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

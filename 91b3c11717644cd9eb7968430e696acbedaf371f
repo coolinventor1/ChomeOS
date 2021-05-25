@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23db71a4_f416a7e9",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-05-25T16:27:20Z",
+      "side": 1,
+      "message": "what if I want to run device diagnostics (https://goto.google.com/cros_healthd)? It will issue NVMe commands using this ioctl.",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e867e8df_a9fa14f4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-05-25T16:27:20Z",
+      "side": 1,
+      "message": "alignment",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

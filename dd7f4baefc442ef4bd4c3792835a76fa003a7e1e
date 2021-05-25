@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112b86c7_1e3bae17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-05-25T22:19:19Z",
+      "side": 1,
+      "message": "Please add the second bug number here as well.",
+      "revId": "dd7f4baefc442ef4bd4c3792835a76fa003a7e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

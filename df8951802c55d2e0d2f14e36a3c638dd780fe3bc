@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e755fa37_ae330221",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-25T23:18:52Z",
+      "side": 1,
+      "message": ":(\n\nWe were just about to backport that:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2875083",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "df8951802c55d2e0d2f14e36a3c638dd780fe3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

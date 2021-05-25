@@ -27,6 +27,19 @@
 #define RT5682_CODEC_DAI	"rt5682-aif1"
 #define RT5682_DEV0_NAME	"rt5682.2-001a"
 
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+#include <sound/sof.h>
+#define SOF_DMA_UL4 "SOF_DMA_UL4"
+#define SOF_DMA_DL6 "SOF_DMA_DL6"
+
+struct sof_conn_stream {
+	const char* normal_link;
+	const char* sof_link;
+	const char* sof_dma;
+	int stream_dir;
+};
+#endif
+
 struct mt8195_mt6359_rt1019_rt5682_priv {
 	struct snd_soc_jack headset_jack;
 };
@@ -36,6 +49,10 @@ mt8195_mt6359_rt1019_rt5682_widgets[] = {
 	SND_SOC_DAPM_SPK("Speakers", NULL),
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	SND_SOC_DAPM_MIXER(SOF_DMA_UL4, SND_SOC_NOPM, 0, 0, NULL, 0),
+	SND_SOC_DAPM_MIXER(SOF_DMA_DL6, SND_SOC_NOPM, 0, 0, NULL, 0),
+#endif
 };
 
 static const struct snd_soc_dapm_route mt8195_mt6359_rt1019_rt5682_routes[] = {
@@ -45,6 +62,14 @@ static const struct snd_soc_dapm_route mt8195_mt6359_rt1019_rt5682_routes[] = {
 	{ "Headphone Jack", NULL, "HPOL" },
 	{ "Headphone Jack", NULL, "HPOR" },
 	{ "IN1P", NULL, "Headset Mic" },
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	/* SOF Uplink */
+	{SOF_DMA_UL4, NULL, "O034"},
+	{SOF_DMA_UL4, NULL, "O035"},
+	/* SOF Downlink */
+	{"I000", NULL, SOF_DMA_DL6},
+	{"I001", NULL, SOF_DMA_DL6},
+#endif
 };
 
 static const struct snd_kcontrol_new mt8195_mt6359_rt1019_rt5682_controls[] = {
@@ -368,6 +393,10 @@ enum {
 	DAI_LINK_PCM1_BE,
 	DAI_LINK_UL_SRC1_BE,
 	DAI_LINK_UL_SRC2_BE,
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	DAI_LINK_SOF_UL4_BE,
+	DAI_LINK_SOF_DL6_BE,
+#endif
 };
 
 /* FE */
@@ -509,6 +538,149 @@ SND_SOC_DAILINK_DEFS(UL_SRC2_BE,
 		     DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound",
 						   "mt6359-snd-codec-aif2")),
 		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+SND_SOC_DAILINK_DEFS(AFE0,
+		     DAILINK_COMP_ARRAY(COMP_CPU("afe0")),
+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
+		     DAILINK_COMP_ARRAY(COMP_PLATFORM("10803000.adsp")));
+
+SND_SOC_DAILINK_DEFS(AFE1,
+		     DAILINK_COMP_ARRAY(COMP_CPU("afe1")),
+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
+		     DAILINK_COMP_ARRAY(COMP_PLATFORM("10803000.adsp")));
+#endif
+
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+static const struct sof_conn_stream g_sof_conn_streams[] = {
+	{ "UL_SRC1_BE", "NoCodec-0", SOF_DMA_UL4, SNDRV_PCM_STREAM_CAPTURE},
+	{ "DL_SRC_BE", "NoCodec-1", SOF_DMA_DL6, SNDRV_PCM_STREAM_PLAYBACK},
+};
+
+/* fixup the BE DAI link to match any values from topology */
+static int mt8195_dai_link_fixup(struct snd_soc_pcm_runtime *rtd,
+					struct snd_pcm_hw_params *params)
+{
+	int i, j, ret = 0;
+	struct snd_soc_card *card = rtd->card;
+
+	for (i = 0; i < ARRAY_SIZE(g_sof_conn_streams); i++) {
+		const struct sof_conn_stream *conn = &g_sof_conn_streams[i];
+		if (!strcmp(rtd->dai_link->name, conn->normal_link)) {
+			struct snd_soc_dai_link *sof_dai_link = NULL;
+			struct snd_soc_pcm_runtime *runtime;
+			for_each_card_rtds(card, runtime) {
+				if (!strcmp(runtime->dai_link->name, conn->sof_link)) {
+					struct snd_soc_dai *cpu_dai;
+					for_each_rtd_cpu_dais(runtime, j, cpu_dai) {
+						if (cpu_dai->stream_active[conn->stream_dir] > 0) {
+							sof_dai_link = runtime->dai_link;
+							break;
+						}
+					}
+					break;
+				}
+			}
+			if (sof_dai_link && sof_dai_link->be_hw_params_fixup)
+				ret = sof_dai_link->be_hw_params_fixup(runtime, params);
+
+			break;
+		}
+	}
+
+	return ret;
+}
+
+static int mt8195_mt6359_rt1019_rt5682_card_late_probe(struct snd_soc_card *card)
+{
+	int i = 0;
+	struct snd_soc_pcm_runtime *runtime = NULL;
+	struct snd_soc_component *sof_comp = NULL;
+
+	/* 1. find sof component */
+	for_each_card_rtds(card, runtime) {
+		for (i = 0; i < runtime->num_components; i++) {
+			if (!runtime->components[i]->driver->name)
+				continue;
+			if (!strcmp (runtime->components[i]->driver->name,
+				"sof-audio-component")) {
+				sof_comp = runtime->components[i];
+				break;
+			}
+		}
+	}
+
+	if(!sof_comp) {
+		dev_info(card->dev, " probe without component\n");
+		return 0;
+	}
+	/* 2. add route path and fixup callback */
+	for (i = 0; i < ARRAY_SIZE(g_sof_conn_streams); i++) {
+		const struct sof_conn_stream *conn = &g_sof_conn_streams[i];
+		struct snd_soc_pcm_runtime *sof_rtd = NULL;
+		struct snd_soc_pcm_runtime *normal_rtd = NULL;
+		struct snd_soc_pcm_runtime *rtd = NULL;
+		for_each_card_rtds(card, rtd) {
+			if (!strcmp(rtd->dai_link->stream_name, conn->sof_link)) {
+				sof_rtd = rtd;
+				continue;
+			}
+			if (!strcmp(rtd->dai_link->name, conn->normal_link)) {
+				normal_rtd = rtd;
+				continue;
+			}
+			if (normal_rtd && sof_rtd)
+				break;
+		}
+		if (normal_rtd && sof_rtd) {
+			int j;
+			struct snd_soc_dai *cpu_dai;
+			for_each_rtd_cpu_dais(sof_rtd, j, cpu_dai){
+				struct snd_soc_dapm_route route;
+				struct snd_soc_dapm_path *p = NULL;
+				struct snd_soc_dapm_widget *play_widget =
+					cpu_dai->playback_widget;
+				struct snd_soc_dapm_widget *cap_widget =
+					cpu_dai->capture_widget;
+				memset(&route, 0, sizeof(route));
+				if (conn->stream_dir == SNDRV_PCM_STREAM_CAPTURE &&
+						cap_widget) {
+					snd_soc_dapm_widget_for_each_sink_path(cap_widget, p) {
+						route.source = conn->sof_dma;
+						route.sink = p->sink->name;
+						snd_soc_dapm_add_routes(&card->dapm, &route, 1);
+					}
+				} else if (conn->stream_dir == SNDRV_PCM_STREAM_PLAYBACK &&
+						play_widget){
+					snd_soc_dapm_widget_for_each_source_path(play_widget, p) {
+						route.source = p->source->name;
+						route.sink = conn->sof_dma;
+						snd_soc_dapm_add_routes(&card->dapm, &route, 1);
+					}
+				} else {
+					dev_err(cpu_dai->dev, "stream dir and widget not pair\n");
+				}
+			}
+			normal_rtd->dai_link->be_hw_params_fixup = mt8195_dai_link_fixup;
+			sof_rtd->dai_link->be_hw_params_fixup =
+				sof_comp->driver->be_hw_params_fixup;
+		}
+	}
+
+	return 0;
+}
+
+static int mt8195_mt6359_rt1019_rt5682_card_probe(struct snd_soc_card *card)
+{
+	int i;
+	struct snd_soc_dai_link *dai_link;
+	for_each_card_prelinks(card, i,dai_link){
+		if (dai_link->no_pcm && !dai_link->stream_name && dai_link->name)
+			dai_link->stream_name = dai_link->name;
+	}
+	return 0;
+}
+#endif
 
 static struct snd_soc_dai_link mt8195_mt6359_rt1019_rt5682_dai_links[] = {
 	/* FE */
@@ -775,6 +947,21 @@ static struct snd_soc_dai_link mt8195_mt6359_rt1019_rt5682_dai_links[] = {
 		.dpcm_capture = 1,
 		SND_SOC_DAILINK_REG(UL_SRC2_BE),
 	},
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	/* SOF BE */
+	[DAI_LINK_SOF_UL4_BE] = {
+		.name = "NoCodec-0",
+		.no_pcm = 1,
+		.dpcm_capture = 1,
+		SND_SOC_DAILINK_REG(AFE0),
+	},
+	[DAI_LINK_SOF_DL6_BE] = {
+		.name = "NoCodec-1",
+		.no_pcm = 1,
+		.dpcm_playback = 1,
+		SND_SOC_DAILINK_REG(AFE1),
+	},
+#endif
 };
 
 static struct snd_soc_card mt8195_mt6359_rt1019_rt5682_soc_card = {
@@ -788,6 +975,10 @@ static struct snd_soc_card mt8195_mt6359_rt1019_rt5682_soc_card = {
 	.num_dapm_widgets = ARRAY_SIZE(mt8195_mt6359_rt1019_rt5682_widgets),
 	.dapm_routes = mt8195_mt6359_rt1019_rt5682_routes,
 	.num_dapm_routes = ARRAY_SIZE(mt8195_mt6359_rt1019_rt5682_routes),
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	.late_probe = mt8195_mt6359_rt1019_rt5682_card_late_probe,
+	.probe = mt8195_mt6359_rt1019_rt5682_card_probe,
+#endif
 };
 
 static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
@@ -796,13 +987,24 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	struct device_node *platform_node;
 	struct snd_soc_dai_link *dai_link;
 	struct mt8195_mt6359_rt1019_rt5682_priv *priv = NULL;
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	struct device_node *machine_node;
+	struct snd_soc_acpi_mach *mach;
+#endif
 
 	int ret, i;
 
 	card->dev = &pdev->dev;
 
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	mach = pdev->dev.platform_data;
+	machine_node = mach->pdata;
+	platform_node = of_parse_phandle(machine_node, "mediatek,platform", 0);
+#else
 	platform_node = of_parse_phandle(pdev->dev.of_node,
 					 "mediatek,platform", 0);
+#endif
+
 	if (!platform_node) {
 		dev_dbg(&pdev->dev, "Property 'platform' missing or invalid\n");
 		return -EINVAL;
@@ -811,6 +1013,9 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	for_each_card_prelinks(card, i, dai_link) {
 		if (!dai_link->platforms->name)
 			dai_link->platforms->of_node = platform_node;
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+			dai_link->num_platforms = 1;
+#endif
 	}
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);

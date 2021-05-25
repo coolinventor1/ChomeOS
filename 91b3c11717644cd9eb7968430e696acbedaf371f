@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6da009b3_edb5fca1",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-05-25T23:32:38Z",
+      "side": 1,
+      "message": "From what I can see - correct me if i am missing anything -, the debugd is either doing rw on a file on fs with fio or issuing a self-test command to nvme, which is an op on adming interface AFAIU \nhttps://source.corp.google.com/piper///depot/google3/third_party/nvme_cli/nvme-ioctl.c;l\u003d927\nam I missing any raw IO commands issued by the debugd? Is it even ok - any random write will corrupt filesystem, so it is only reads at most, which I still do not see being issued on raw device unless I am missing something.",
+      "parentUuid": "23db71a4_f416a7e9",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e867e8df_a9fa14f4",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 2

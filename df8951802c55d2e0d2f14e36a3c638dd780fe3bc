@@ -46,6 +46,30 @@
       },
       "revId": "df8951802c55d2e0d2f14e36a3c638dd780fe3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2024a74c_21ec3baa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-25T23:41:52Z",
+      "side": 1,
+      "message": "*shrug* dunno. Haven\u0027t really seen that many conflicts before. We\u0027ll just deal with it in the other CL, I guess. We can chat offline if anything more is needed.",
+      "parentUuid": "28f034de_97ef1e01",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "df8951802c55d2e0d2f14e36a3c638dd780fe3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

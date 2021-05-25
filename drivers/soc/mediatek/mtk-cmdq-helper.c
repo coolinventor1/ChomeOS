@@ -449,6 +449,8 @@ static void cmdq_pkt_flush_async_cb(struct cmdq_cb_data data)
 	struct cmdq_task_cb *cb = &pkt->cb;
 	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
 
+	pr_info("%s sta %d\n", __func__, data.sta);
+
 	if (client->timeout_ms != CMDQ_NO_TIMEOUT) {
 		unsigned long flags = 0;
 
@@ -475,6 +477,8 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 	int err;
 	unsigned long flags = 0;
 	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
+
+	pr_info("%s pkt 0x%px\n", __func__, pkt);
 
 	pkt->cb.cb = cb;
 	pkt->cb.data = data;

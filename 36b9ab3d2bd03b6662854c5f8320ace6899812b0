@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3c1c26_16d210ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:58:35Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 5b489fea977c^..5b489fea977c\n* Related to newer versions of IPA which we don\u0027t need. Pick to make future picks that we do need cleaner.\n\nNOTE: only +1 because I\u0027d rather that we include the bindings pick in the series just to keep the whole series together. That means we\u0027d want this one before:\n\n```\nc3264fee72e7 dt-bindings: net: qcom,ipa: add some compatible strings\n```",
+      "revId": "36b9ab3d2bd03b6662854c5f8320ace6899812b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

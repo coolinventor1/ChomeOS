@@ -137,7 +137,7 @@ static int mdw_probe(struct platform_device *pdev)
 	struct mdw_device *mdev = NULL;
 	int ret = 0;
 
-	g_mdw_klog = 0xff;
+	g_mdw_klog = 0;
 
 	/* create mdw device with fetal parameters */
 	mdev = mdw_drv_create_dev(pdev);

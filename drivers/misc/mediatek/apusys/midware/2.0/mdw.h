@@ -166,8 +166,9 @@ int mdw_cmd_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
-	uint32_t align, uint8_t cacheable);
+	uint32_t align, uint8_t cacheable, bool is_export);
 void mdw_mem_free(struct mdw_fpriv *mpriv, int handle);
+void mdw_mem_no_export_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
 int mdw_mem_map(struct mdw_fpriv *mpriv, int handle, uint64_t *device_va);
 int mdw_mem_unmap(struct mdw_fpriv *mpriv, int handle);
 

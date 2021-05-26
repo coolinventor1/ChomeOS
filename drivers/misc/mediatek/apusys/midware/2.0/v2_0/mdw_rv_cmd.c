@@ -36,7 +36,7 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	cb_size += (c->num_cmdbufs * sizeof(struct mdw_rv_cmdbuf_v2));
 
 	/* allocate communicate buffer */
-	rc->cb = mdw_mem_alloc(mpriv, cb_size, MDW_DEFAULT_ALIGN, true);
+	rc->cb = mdw_mem_alloc(mpriv, cb_size, MDW_DEFAULT_ALIGN, true, false);
 	if (!rc->cb) {
 		mdw_drv_err("c(0x%llx) alloc cb size(%u) fail\n",
 			c->kid, cb_size);

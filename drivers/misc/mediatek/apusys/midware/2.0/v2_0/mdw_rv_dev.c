@@ -238,7 +238,7 @@ static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 			c->complete(c, ret);
 
 		if (g_mpriv && g_rc) {
-			mdw_mem_free(g_mpriv, g_rc->cb->handle);
+			mdw_mem_no_export_free(g_mpriv, g_rc->cb);
 			vfree(g_rc);
 		}
 	}

@@ -47,7 +47,6 @@ static struct sg_table *mdw_dmabuf_map_dma(struct dma_buf_attachment *attach,
 	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
 	if (!mdbuf)
 		return NULL;
-
 	dma_buf_get(mdbuf->handle);
 
 	return mdbuf->dma_sgt;
@@ -122,7 +121,7 @@ static struct dma_buf_ops mdw_dmabuf_ops = {
 	.release = mdw_dmabuf_release,
 };
 
-int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem, bool is_export)
 {
 	struct mdw_device *mdev = mpriv->mdev;
 	struct mdw_mem_dma *mdbuf = NULL;
@@ -156,6 +155,9 @@ int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 	if (ret)
 		goto free_sgt;
 
+	if (!is_export)
+		goto set_mem;
+
 	/* export as dma-buf */
 	exp_info.ops = &mdw_dmabuf_ops;
 	exp_info.size = mdbuf->dma_size;
@@ -171,9 +173,13 @@ int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 	/* create fd from dma-buf */
 	mdbuf->handle =  dma_buf_fd(mdbuf->dbuf,
 		(O_RDWR | O_CLOEXEC) & ~O_ACCMODE);
-	if (mdbuf->handle < 0)
+	if (mdbuf->handle < 0) {
+		dma_buf_put(mdbuf->dbuf);
+		mdw_drv_err("out of fd\n");
 		goto free_sgt;
+	}
 
+set_mem:
 	/* access data to mdw_mem */
 	mem->priv = mdbuf;
 	mem->device_va = mdbuf->dma_addr;

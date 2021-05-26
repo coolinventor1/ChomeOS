@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f8c73a_aa5bac06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:51:57Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline cbd312539284^..cbd312539284\n* These are all just small cleanups. Taking to match upstream and smooth future picks.\n* This affects sdm845 which we don\u0027t really care about, but good to match upstream.",
+      "revId": "c5cb9e2927abc16a9c3333bf4de674ed711586e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

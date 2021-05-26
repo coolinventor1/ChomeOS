@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f314f96_e742fa98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:43:44Z",
+      "side": 1,
+      "message": "Funny that this was the last commit in the series of patches that landed (and also seems to be the last one in the mailing list post I found). I guess this should really have been \"a future commit takes care of that\". ;-)\n\nIn any case, it landed upstream with this commit message, so it\u0027s correct to leave it as it landed when picking to Chrome OS. LGTM.",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "508272ca6dc505d372ec96d4c8768fb9330fd740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9397c063_904ad6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:43:44Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 942f0c6e28ed^..942f0c6e28ed\n* We already have CL:2902561: UPSTREAM: net: ipa: fix canary count for SC7180 UC_INFO region\n* Looks like most of this is in prep for newer IPA versions, which we don\u0027t need. However, matching upstream makes picking patches that we _do_ need easier. LGTM.\n* Pretty clear that without the \"next\" patch this patch doesn\u0027t really do anything.",
+      "revId": "508272ca6dc505d372ec96d4c8768fb9330fd740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

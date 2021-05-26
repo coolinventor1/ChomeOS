@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "015c6f28_80b54f2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:44:39Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2918347",
+      "revId": "951387a9f6b6accb27d1e6d04a5bb7314a374fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9d37dac6_0e414e9b",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-05-26T21:42:53Z",
       "side": 1,
       "message": "* Upstream landed as: git log --oneline 7e34984cc6f5^..7e34984cc6f5\n\nLooking at that upstream series, I see:\n\n```\n38a4066f593c net: ipa: support COMPILE_TEST\na2d7764b3731 net: ipa: declare the page pointer type in \"gsi_trans.h\"\nce2ceb9b1cff soc: qcom: mdt_loader: define stubs for COMPILE_TEST\n994122211665 remoteproc: qcom: expose types for COMPILE_TEST\n```\n\nTwo of those patches are _not_ in your series and you probably need them. See:\n\n```\n$ git show 7e34984cc6f5\ncommit 7e34984cc6f5c04166fa92005ba8759fc849c6c1\nMerge: 3f5ec374ae3f 38a4066f593c\nAuthor:     Jakub Kicinski \u003ckuba@kernel.org\u003e\nAuthorDate: Sat Jan 9 13:51:39 2021 -0800\nCommit:     Jakub Kicinski \u003ckuba@kernel.org\u003e\nCommitDate: Sat Jan 9 13:51:40 2021 -0800\n\n    Merge branch \u0027net-ipa-support-compile_test\u0027\n    \n    Alex Elder says:\n    \n    \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    net: ipa: support COMPILE_TEST\n    \n    This series adds the IPA driver as a possible target when\n    the COMPILE_TEST configuration is enabled.  Two small changes to\n    dependent subsystems needed to be made for this to work.\n    \n    Version 2 of this series adds one more patch, which adds the\n    declation of struct page to \"gsi_trans.h\".  The Intel kernel test\n    robot reported that this was a problem for the alpha build.\n    \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    \n    Link: https://lore.kernel.org/r/20210107233404.17030-1-elder@linaro.org\n    Signed-off-by: Jakub Kicinski \u003ckuba@kernel.org\u003e\n```\n\n* Marking this as CR+2 (good pick) V-1 (fails because you missed the two other picks). Possibly the lack of the other picks is what\u0027s making the build test fail? I haven\u0027t checked, but it\u0027s plausible.",
+      "revId": "951387a9f6b6accb27d1e6d04a5bb7314a374fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c620a86b_65a3eefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:44:39Z",
+      "side": 1,
+      "message": "Also: you should have a Cq-Depend on the patch that \"Fixes\" this one.",
       "revId": "951387a9f6b6accb27d1e6d04a5bb7314a374fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

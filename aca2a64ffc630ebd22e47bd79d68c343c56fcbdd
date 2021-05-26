@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ab41d4_13a32d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:24:44Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 4b47ad0079f0^..4b47ad0079f0\n* We already have CL:2738623: UPSTREAM: net: ipa: fix register write command validation\n* I like less spammy console!",
+      "revId": "aca2a64ffc630ebd22e47bd79d68c343c56fcbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dfd12f_091c8ab8",
+        "filename": "drivers/net/ipa/ipa_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:24:44Z",
+      "side": 1,
+      "message": "He\u0027s totally missing the best feature of dev_err_probe in that it returns the error. Thus this could be much more succinct. Ah well. ;-)",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "aca2a64ffc630ebd22e47bd79d68c343c56fcbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

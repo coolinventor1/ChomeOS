@@ -16,6 +16,23 @@
       "message": "Hi, Douglas,\n\nCherry Picked from branch chromeos-5.4.\nPlease help review this fix in Pompom project.",
       "revId": "20e02adf43a69feafbcaa764fc072dd36fdd60c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbf4c7e_45b754f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223749
+      },
+      "writtenOn": "2021-05-26T07:27:41Z",
+      "side": 1,
+      "message": "Hi Philip,\n\nPompom may need this CL in factory image, please help review.",
+      "revId": "20e02adf43a69feafbcaa764fc072dd36fdd60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

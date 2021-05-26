@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1477ac_4ed09595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:52:16Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline e0e7af0d275c^..e0e7af0d275c\n* Looks like most of this is cleanup or prep for newer IPA versions, which we don\u0027t need. However, matching upstream makes picking patches that we _do_ need easier. LGTM.\n* Presumably this is a fine way to get the config data if it\u0027s working for upstream. If not then we\u0027d better fix upstream! :-)",
+      "revId": "dae659a7ae784a84eb7dcbdf30598d9ff965fb08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

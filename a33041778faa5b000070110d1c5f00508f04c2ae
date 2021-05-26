@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adaa1db_9ab48fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:34:23Z",
+      "side": 1,
+      "message": "Technically should probably have:\n\n```\nCq-Depend: chromium:8bfc4e21d5b3f\n```\n\nDespite that patch not having a \u0027Fixes:\u0027 tag it seems to fix a build error introduced with this patch.",
+      "revId": "a33041778faa5b000070110d1c5f00508f04c2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "152bcafe_73a44f0a",

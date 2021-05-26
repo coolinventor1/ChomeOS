@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a0b39d_9348382a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:07:14Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 220723dc3bcf^..220723dc3bcf\n* Nothing in this series is really critical since the number of interconnects we had was fine for sc7180, but shouldn\u0027t hurt.\n* Minor little cleanups in this series seem nice, like giving an error message if interconnect stuff fails.\n",
+      "revId": "1f788c666957db1208b00c81c5b848024acf0db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,23 @@
       "parentUuid": "d24927f1_9eba6227",
       "revId": "812942937d058996ec5723186aa7e91c17215f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb71f3ed_6e1ee665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-05-26T23:56:25Z",
+      "side": 1,
+      "message": "Can we have the corresponding ASL patch in place? That shouldn\u0027t be blocked on this CL.",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -7685,11 +7685,30 @@ drop:
 	kfree_skb(skb);
 }
 
+static void l2cap_chan_free_cfm(struct hci_conn *hcon, struct hci_chan *hchan)
+{
+	struct l2cap_chan *chan;
+	struct l2cap_conn *conn = NULL;
+
+	if (hcon)
+		conn = hcon->l2cap_data;
+
+	if (!conn)
+		return;
+
+	list_for_each_entry(chan, &conn->chan_l, list)
+		chan->hs_hchan = NULL;
+
+	if (conn->hchan)
+		conn->hchan = NULL;
+}
+
 static struct hci_cb l2cap_cb = {
 	.name		= "L2CAP",
 	.connect_cfm	= l2cap_connect_cfm,
 	.disconn_cfm	= l2cap_disconn_cfm,
 	.security_cfm	= l2cap_security_cfm,
+	.chan_free_cfm	= l2cap_chan_free_cfm,
 };
 
 static int l2cap_debugfs_show(struct seq_file *f, void *p)

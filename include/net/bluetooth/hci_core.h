@@ -1506,6 +1506,7 @@ struct hci_cb {
 								__u8 encrypt);
 	void (*key_change_cfm)	(struct hci_conn *conn, __u8 status);
 	void (*role_switch_cfm)	(struct hci_conn *conn, __u8 status, __u8 role);
+	void (*chan_free_cfm)	(struct hci_conn *conn, struct hci_chan *chan);
 };
 
 static inline void hci_connect_cfm(struct hci_conn *conn, __u8 status)
@@ -1620,6 +1621,19 @@ static inline void hci_role_switch_cfm(struct hci_conn *conn, __u8 status,
 	list_for_each_entry(cb, &hci_cb_list, list) {
 		if (cb->role_switch_cfm)
 			cb->role_switch_cfm(conn, status, role);
+	}
+	mutex_unlock(&hci_cb_list_lock);
+}
+
+static inline void hci_chan_free_cfm(struct hci_conn *conn,
+				     struct hci_chan *chan)
+{
+	struct hci_cb *cb;
+
+	mutex_lock(&hci_cb_list_lock);
+	list_for_each_entry(cb, &hci_cb_list, list) {
+		if (cb->chan_free_cfm)
+			cb->chan_free_cfm(conn, chan);
 	}
 	mutex_unlock(&hci_cb_list_lock);
 }

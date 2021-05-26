@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156a1389_c0c704d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:48:26Z",
+      "side": 1,
+      "message": "This was part of a bigger \"repeated words\" series but we don\u0027t really care about the other ones. LGTM to take this to smooth future picks.",
+      "revId": "0eb91a430a8adb85ce26a29e02aae67c28bf9d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

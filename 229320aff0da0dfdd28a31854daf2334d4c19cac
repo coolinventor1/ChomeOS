@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6769714c_72d00ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:27:10Z",
+      "side": 1,
+      "message": "Singleton patch cleaning up a cleanup patch that we\u0027re already picking. LGTM.",
+      "revId": "229320aff0da0dfdd28a31854daf2334d4c19cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

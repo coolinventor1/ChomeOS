@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f83ef2_e832f764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:39:46Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 942f0c6e28ed^..942f0c6e28ed\n* We already have CL:2902561: UPSTREAM: net: ipa: fix canary count for SC7180 UC_INFO region\n* Looks like most of this is in prep for newer IPA versions, which we don\u0027t need. However, matching upstream makes picking patches that we _do_ need easier. LGTM.\n",
+      "revId": "1b112b076ae61da7a1b68503d4b66f90fd1abd7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

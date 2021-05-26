@@ -47,7 +47,7 @@ static void mdw_cmd_put_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *cmd)
 	if (!cmd->cmdbufs)
 		return;
 
-	mdw_mem_free(mpriv, cmd->cmdbufs->handle);
+	mdw_mem_no_export_free(mpriv, cmd->cmdbufs);
 	cmd->cmdbufs = NULL;
 }
 
@@ -62,7 +62,7 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *cmd)
 
 	/* alloc cmdbuf by dmabuf */
 	cmd->cmdbufs = mdw_mem_alloc(mpriv, cmd->size_cmdbufs,
-		MDW_DEFAULT_ALIGN, true);
+		MDW_DEFAULT_ALIGN, true, false);
 	if (!cmd->cmdbufs)
 		return -ENOMEM;
 	ret = mdw_mem_map(mpriv, cmd->cmdbufs->handle, NULL);
@@ -106,7 +106,7 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *cmd)
 	goto out;
 
 free_cmdbufs:
-	mdw_mem_free(mpriv, cmd->cmdbufs->handle);
+	mdw_mem_no_export_free(mpriv, cmd->cmdbufs);
 	cmd->cmdbufs = NULL;
 out:
 	mdw_cmd_debug("ret(%d)\n", ret);

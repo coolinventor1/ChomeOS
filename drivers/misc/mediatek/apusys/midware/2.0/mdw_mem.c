@@ -41,7 +41,7 @@ static struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle)
 }
 
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
-	uint32_t align, uint8_t cacheable)
+	uint32_t align, uint8_t cacheable, bool is_export)
 {
 	struct mdw_mem *mem = NULL;
 	int ret = 0;
@@ -57,7 +57,7 @@ struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
 	mdw_mem_debug("alloc mem(%u/%u/0x%llx)...\n",
 		mem->size, mem->align, mem->cacheable);
 
-	ret = mdw_mem_dma_alloc(mpriv, mem);
+	ret = mdw_mem_dma_alloc(mpriv, mem, is_export);
 	if (ret)
 		goto free_mem;
 
@@ -99,6 +99,24 @@ void mdw_mem_free(struct mdw_fpriv *mpriv, int handle)
 	mutex_unlock(&mpriv->mtx);
 	mutex_unlock(&mmgr.mtx);
 }
+
+void mdw_mem_no_export_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+
+	mutex_lock(&mmgr.mtx);
+	mutex_lock(&mpriv->mtx);
+
+	if (mem) {
+		list_del(&mem->u_item);
+		list_del(&mem->m_item);
+		//mdw_mem_dma_free(mpriv, mem);
+		vfree(mem);
+	}
+
+	mutex_unlock(&mpriv->mtx);
+	mutex_unlock(&mmgr.mtx);
+}
+
 
 int mdw_mem_map(struct mdw_fpriv *mpriv, int handle, uint64_t *device_va)
 {
@@ -181,7 +199,8 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 	switch (args->in.op) {
 	case MDW_MEM_IOCTL_ALLOC:
 		m = mdw_mem_alloc(mpriv, args->in.alloc.size,
-			args->in.alloc.align, args->in.alloc.flags);
+			args->in.alloc.align, args->in.alloc.flags,
+			true);
 		memset(args, 0, sizeof(*args));
 		if (m)
 			args->out.alloc.handle = m->handle;

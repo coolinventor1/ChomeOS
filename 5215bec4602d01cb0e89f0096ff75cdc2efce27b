@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2b5ba8_14b0be00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:06:39Z",
+      "side": 1,
+      "message": "If my analysis is correct, this should actually have:\n\nCq-Depend: chromium:2918351",
+      "revId": "5215bec4602d01cb0e89f0096ff75cdc2efce27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ebe898_a5015c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:06:39Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 220723dc3bcf^..220723dc3bcf\n* Nothing in this series is really critical since the number of interconnects we had was fine for sc7180, but shouldn\u0027t hurt.\n* Minor little cleanups in this series seem nice, like giving an error message if interconnect stuff fails.\n\nNOTE: I quickly skimmed this patch and I\u0027m pretty sure it would crash and burn pretty horribly without the next patch, but it\u0027s upstream so the correct thing is to just pick this patch (even if it\u0027s broken) and then the fix.",
+      "revId": "5215bec4602d01cb0e89f0096ff75cdc2efce27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a1b854_3cc50f5e",
+        "filename": "drivers/net/ipa/ipa_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:06:39Z",
+      "side": 1,
+      "message": "I think this shouldn\u0027t be a pointer. Nobody allocates the memory!",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "5215bec4602d01cb0e89f0096ff75cdc2efce27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

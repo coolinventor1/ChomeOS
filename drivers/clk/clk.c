@@ -21,6 +21,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/sched.h>
 #include <linux/clkdev.h>
+#include <linux/string.h>
 
 #include "clk.h"
 
@@ -818,6 +819,11 @@ static void clk_core_unprepare(struct clk_core *core)
 	if (core->flags & CLK_SET_RATE_GATE)
 		clk_core_rate_unprotect(core);
 
+	if (core->name && !strcmp(core->name, "mm_smi_common")) {
+		pr_err("[%s][mm_smi_common]--\n", __func__);
+		dump_stack();
+	}
+
 	if (--core->prepare_count > 0)
 		return;
 
@@ -888,6 +894,11 @@ static int clk_core_prepare(struct clk_core *core)
 
 		if (ret)
 			goto unprepare;
+	}
+
+	if (core->name && !strcmp(core->name, "mm_smi_common")) {
+		pr_err("[%s][mm_smi_common]++\n", __func__);
+		dump_stack();
 	}
 
 	core->prepare_count++;

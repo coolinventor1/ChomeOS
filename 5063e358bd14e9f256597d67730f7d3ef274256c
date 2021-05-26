@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49e85e6_d648fadc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:38:05Z",
+      "side": 1,
+      "message": "Technically a fix of CL:2086678: UPSTREAM: soc: qcom: ipa: AP/modem communications\n\nLanded together with a bunch of other \"convert comma to semicolon\" patches, but as far as IPA is concerned it\u0027s a singleton.\n\nPatch is easy to validate and LGTM.",
+      "revId": "5063e358bd14e9f256597d67730f7d3ef274256c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

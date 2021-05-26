@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63066023_f0a81a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:15:09Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 163a180213af^..163a180213af\n* Upstream description just says this is a bunch of misc cleanups. Let\u0027s match usptream to make future picks easier.\n",
+      "revId": "283f96cc231e375995491e8b2836d4d77750e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

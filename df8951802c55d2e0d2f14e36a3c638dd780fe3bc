@@ -70,6 +70,29 @@
       },
       "revId": "df8951802c55d2e0d2f14e36a3c638dd780fe3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcce2628_24c68c7b",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-26T17:53:33Z",
+      "side": 1,
+      "message": "FYI, we\u0027re not fixing up this conflict -- but you can fix it yourself, now that https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2919235 is going in.\n\nIt\u0027s up to you, I guess, as long as we\u0027re still getting the appropriate bits.",
+      "range": {
+        "startLine": 1279,
+        "startChar": 0,
+        "endLine": 1282,
+        "endChar": 47
+      },
+      "revId": "df8951802c55d2e0d2f14e36a3c638dd780fe3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

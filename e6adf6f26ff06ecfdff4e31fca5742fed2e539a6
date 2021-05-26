@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1aff3f5_9b736bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-26T09:22:07Z",
+      "side": 1,
+      "message": "Hi,Bob:\n  can you help me CQ+2",
+      "revId": "e6adf6f26ff06ecfdff4e31fca5742fed2e539a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

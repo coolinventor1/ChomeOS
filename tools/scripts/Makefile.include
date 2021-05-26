@@ -67,6 +67,9 @@ endif
 
 CC_NO_CLANG := $(shell $(CC) -dM -E -x c /dev/null | grep -Fq "__clang__"; echo $$?)
 
+# Intel internal hack to fix pkg-config
+$(call allow-override,PKG_CONFIG,$(CROSS_COMPILE)pkg-config)
+
 ifneq ($(LLVM),)
 HOSTAR  ?= llvm-ar
 HOSTCC  ?= clang

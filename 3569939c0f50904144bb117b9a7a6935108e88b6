@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c997a8_57cfdd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:56:34Z",
+      "side": 1,
+      "message": "* Smooths picking future patches that we need.\n* No obvious dependencies missing.\n* Seems sane to pick.\n* This seems to be needed for the next patch to let catu be a module.\n* We don\u0027t plan to build as a module right now, but doesn\u0027t hurt.",
+      "revId": "3569939c0f50904144bb117b9a7a6935108e88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

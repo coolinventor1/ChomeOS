@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cab828b_f600ed0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:30:59Z",
+      "side": 1,
+      "message": "Normally would be a Cq-Depend on the patch that adds it back, but for bindings it\u0027s really not critical so LGTM.",
+      "revId": "f2e62612531b288f995f453c004f5c922c48d7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

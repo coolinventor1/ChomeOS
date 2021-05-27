@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4b427f_c1ae6825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:29:39Z",
+      "side": 1,
+      "message": "Looks good. Wish previous picks had gone through the work to avoid the BACKPORT to make things easier here, but it\u0027s fine. Confirmed that the old backport _just_ skipped the bindings change and this is the bindings part.\n\n",
+      "revId": "689c0146a44a668ba1e808ded694f64c5525fa02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

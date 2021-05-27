@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40be3fe_3a659f72",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-05-27T07:01:40Z",
+      "side": 1,
+      "message": "Should it be 0x1000?",
+      "range": {
+        "startLine": 1035,
+        "startChar": 25,
+        "endLine": 1035,
+        "endChar": 32
+      },
+      "revId": "74c89a40bb17878369cfde6eec234c5ddb3540a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

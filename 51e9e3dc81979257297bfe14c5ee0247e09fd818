@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbaee1b_64cf0421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:01:10Z",
+      "side": 1,
+      "message": "It needs to be on for the `chromiumos-arm64.flavour.config` also, right? That\u0027s arm64-generic?",
+      "revId": "51e9e3dc81979257297bfe14c5ee0247e09fd818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

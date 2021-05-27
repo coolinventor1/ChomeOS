@@ -16,6 +16,24 @@
       "message": "No, it\u0027s also needed for mediatek isn\u0027t it?\n\n```\n$ git grep infineon, -- arch/arm64/boot/dts\narch/arm64/boot/dts/mediatek/mt8173-elm.dtsi:           compatible \u003d \"infineon,slb9645tt\";\narch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts:              compatible \u003d \"infineon,slb9645tt\";\n```",
       "revId": "5a2a3b99c9eff46b9874e7282c8c3acb9cdee799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab18133d_4a1de908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-27T20:57:17Z",
+      "side": 1,
+      "message": "Good catch. My eyes glossed over that.",
+      "parentUuid": "b8c06f71_d894d3f3",
+      "revId": "5a2a3b99c9eff46b9874e7282c8c3acb9cdee799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

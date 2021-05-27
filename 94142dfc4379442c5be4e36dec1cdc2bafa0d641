@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8049f0_dfefbb1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:55:01Z",
+      "side": 1,
+      "message": "* Smooths picking future patches that we need.\n* No obvious dependencies missing.\n* Seems sane to pick.\n* I believe this is all part of making cti build as a module and we\u0027re picking the whole series, so taking this makes sense to keep the series together.\n* We don\u0027t plan to build as a module right now, but doesn\u0027t hurt.",
+      "revId": "94142dfc4379442c5be4e36dec1cdc2bafa0d641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f235f36_d41a49a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:38:04Z",
+      "side": 1,
+      "message": "And exynos-based Chromebooks! Don\u0027t forget poor snow AKA daisy. ...and spring and skate.  ...and pit and pi. Pobrecitos viejitos.\n\nFun fact: tps65090 was also known as tpschrome.",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5c85d29d58f8ed112a271a88cfdc0a85279a1b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

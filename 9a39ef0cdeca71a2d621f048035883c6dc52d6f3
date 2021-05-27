@@ -16,6 +16,24 @@
       "message": "Can\u0027t we update the firmware instead ? I would hate carrying a patch like this forward forever (and we would have to do that because we need to support uprevs of affected systems).\nIf upgrading the FW won\u0027t work for some reason, do you have plane to apply the patch to chromeos-5.10 ?",
       "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8d5d2c_621cf5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-27T10:43:09Z",
+      "side": 1,
+      "message": "I think we should try to send this upstream first, because it\u0027s a trivial change, compared to a new firmware qualification and deployment that is costly and introduces a delay - the new firmware is only picked by the test lab when it reaches a beta release.\n\nIf upstream rejects it, then we can think what to do next.",
+      "parentUuid": "60baea04_a98d66af",
+      "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

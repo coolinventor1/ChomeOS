@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8234bbf_fa50d5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-27T04:58:01Z",
+      "side": 1,
+      "message": "Hi Enric, \n\nI\u0027m not sure if you saw DUT hang when running suspend resume. On chromeOS 5.10, we have an issue that when running resume, sometimes DUT may hang due to scpsys_sram_enable() in scpsys_power_on() ack timeout. MTK suggest us to check the clocks, \"Usually MTCMOS fails to enable during resume, because suspend flow did not complete.\", we find several clocks that are still prepared/enabled after suspend.\n\nThis CL and CL:2916354 and CL:2916593 can fix this issue. Can you help us check if this CL looks good to you? thanks",
+      "revId": "d61cf1017f7534df8c83294c78bf90b36242e816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

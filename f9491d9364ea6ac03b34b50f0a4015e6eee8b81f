@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d0181f_fa4b4743",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:42:34Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2920352\n\n...so you\u0027ve got a circle with your dependencies.",
+      "revId": "f9491d9364ea6ac03b34b50f0a4015e6eee8b81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5f9060_ac4362e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:42:34Z",
+      "side": 1,
+      "message": "LGTM. +2 after Cq-Depend added.\n\nTrue link to upstream post: https://patchwork.kernel.org/project/linux-arm-kernel/patch/20200511204836.27870-2-mike.leach@linaro.org/\n\nThat actually makes me find \u003chttps://patchwork.kernel.org/project/linux-arm-kernel/patch/20200511204836.27870-3-mike.leach@linaro.org/\u003e which we might also want to solve our CPU idle issues, but that can be separate.",
+      "revId": "f9491d9364ea6ac03b34b50f0a4015e6eee8b81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

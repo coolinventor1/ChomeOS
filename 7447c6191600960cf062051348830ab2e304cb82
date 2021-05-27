@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a53a1f2_f4239e33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-27T15:55:04Z",
+      "side": 1,
+      "message": "Next time can you keep this the same as from the other kernel? That lets us easily see the same CL on different kernel branches.",
+      "revId": "7447c6191600960cf062051348830ab2e304cb82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

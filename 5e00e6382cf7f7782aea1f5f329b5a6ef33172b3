@@ -16,6 +16,23 @@
       "message": "Hi Guenter,\n\nThis is my first chain of CLs modifying the kernel and configs so you seemed like a good person to consult for review to make sure I\u0027m following procedures.",
       "revId": "5e00e6382cf7f7782aea1f5f329b5a6ef33172b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e1d8b6_3b81c7a5",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-27T10:45:24Z",
+      "side": 1,
+      "message": "Hmm, are you sure this is needed (e.g. not implicitly enabled)? We\u0027ve been using 5.4 on soraka-libcamera without a need to add this.",
+      "revId": "5e00e6382cf7f7782aea1f5f329b5a6ef33172b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

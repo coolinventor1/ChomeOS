@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5816fb80_e2e4890f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:44:20Z",
+      "side": 1,
+      "message": "This backlight was the one designed into rk3399-gru. ...but, as per the happy tradition of reference boards, as soon as we got real OEM boards we totally stopped caring about the reference board and totally dropped it.\n\nApparently this backlight driver was super amazing / efficient but we couldn\u0027t convince Samsung to use it, and I presume we didn\u0027t convince Asus either. Nobody else made rk3399 boards and so thus nobody ever used this driver.\n\nb/35583507 if you want more of a history lesson.",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "411b303503e040f57a90294005429a719e6c6fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008f2f3f_334f8e2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:44:20Z",
+      "side": 1,
+      "message": "No, arc is ArcticSand which is the company that made this backlight driver.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "411b303503e040f57a90294005429a719e6c6fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4ff394_76856dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:44:20Z",
+      "side": 1,
+      "message": "+smbarber for a trip down memory lane.",
+      "revId": "411b303503e040f57a90294005429a719e6c6fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7522a3_e1a47b05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T20:46:40Z",
+      "side": 1,
+      "message": "Yeah. Pesky PSCI meant that we couldn\u0027t use use something simple and elegant like this and had to jam board-specific GPIO knowledge into ATF. Julius really loved this. arm64 mandates pesky PSCI so we pretty much can\u0027t ever use GPIO restart.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "1084b000c3357e83c6a04897cbad9733a9c270ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

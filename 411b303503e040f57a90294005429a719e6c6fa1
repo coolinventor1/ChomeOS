@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a7a4687_7bad3fa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-27T20:46:41Z",
+      "side": 1,
+      "message": "Thanks for clearing up my confusion!",
+      "parentUuid": "008f2f3f_334f8e2a",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "411b303503e040f57a90294005429a719e6c6fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb4ff394_76856dc0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

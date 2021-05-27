@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fdd67a_338cec0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-05-27T21:23:24Z",
+      "side": 1,
+      "message": "I am confused why this patch is picked explicitly even though it is in 4.19.191 anyway (not that this change is needed for our devices):\n\ndtor@dtor-ws:~/kernel/linux-stable (linux-4.19.y)$ git log --oneline v4.19.190..v4.19.191 -- drivers/input/touchscreen/elants_i2c.c\n3d54c18610ca Input: elants_i2c - do not bind to i2c-hid compatible ACPI instantiated devices\n",
+      "revId": "967a5d3affbf1a26d7c40ea21cd2392367f17af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

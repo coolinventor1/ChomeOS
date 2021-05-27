@@ -63,6 +63,30 @@
       },
       "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd46248_43c59b83",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-05-27T08:38:38Z",
+      "side": 1,
+      "message": "As per the internal review of the Intel VS command/event support its recommend to keep the parameters details abstract. Having said that the command and event details have been shared to Google under NDA for reference.\n\nAlso looking forward to open source the patch keep the abstract intact.",
+      "parentUuid": "11581d79_27927362",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 24
+      },
+      "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

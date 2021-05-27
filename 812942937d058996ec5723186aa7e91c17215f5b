@@ -69,6 +69,24 @@
       "message": "Can we have the corresponding ASL patch in place? That shouldn\u0027t be blocked on this CL.",
       "revId": "812942937d058996ec5723186aa7e91c17215f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b183382_1a87be13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-05-27T03:47:43Z",
+      "side": 1,
+      "message": "https://review.coreboot.org/c/coreboot/+/54859",
+      "parentUuid": "eb71f3ed_6e1ee665",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

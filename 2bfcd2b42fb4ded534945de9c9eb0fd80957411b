@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a661d55b_e2b07542",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:49:51Z",
+      "side": 1,
+      "message": "Needs:\n\nCq-Depend: chromium:2920353",
+      "revId": "2bfcd2b42fb4ded534945de9c9eb0fd80957411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0e822f_3ed097c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:49:51Z",
+      "side": 1,
+      "message": "* Smooths picking future patches that we need.\n* No obvious dependencies missing.\n* Seems sane to pick.\n* We don\u0027t plan to build as a module right now, but doesn\u0027t hurt.\n\n+1 for now. +2 when Cq-Depend added.",
+      "revId": "2bfcd2b42fb4ded534945de9c9eb0fd80957411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

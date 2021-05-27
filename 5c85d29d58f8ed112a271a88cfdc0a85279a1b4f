@@ -46,6 +46,30 @@
       },
       "revId": "5c85d29d58f8ed112a271a88cfdc0a85279a1b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ee4aff_873942ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-27T21:29:35Z",
+      "side": 1,
+      "message": "I decided to leave it as is.",
+      "parentUuid": "a02e87bc_346f1b45",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5c85d29d58f8ed112a271a88cfdc0a85279a1b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

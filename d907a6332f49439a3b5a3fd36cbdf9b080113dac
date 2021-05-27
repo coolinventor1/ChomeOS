@@ -16,6 +16,23 @@
       "message": "Please review, thanks",
       "revId": "d907a6332f49439a3b5a3fd36cbdf9b080113dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192ff34e_150585e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T08:11:37Z",
+      "side": 1,
+      "message": "Hi Howard,\n\nIs it straightforward to cherry-pick the missing patch which contains addr_resolv?\nIf it\u0027s difficult I\u0027m also OK with this backport.",
+      "revId": "d907a6332f49439a3b5a3fd36cbdf9b080113dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

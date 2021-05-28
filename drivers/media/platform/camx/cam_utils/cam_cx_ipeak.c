@@ -19,6 +19,7 @@
 #if defined(CONFIG_ARCH_SM6150)
 #include <soc/qcom/cx_ipeak.h>
 #endif
+#include "cam_cx_ipeak.h"
 #include "cam_soc_util.h"
 #include "cam_debug_util.h"
 
@@ -59,7 +60,7 @@ exit:
 }
 
 int cam_cx_ipeak_update_vote_cx_ipeak(struct cam_hw_soc_info *soc_info,
-	int32_t apply_level)
+				      int32_t apply_level)
 {
 	int32_t soc_cx_ipeak_bit = soc_info->cam_cx_ipeak_bit;
 	int ret = 0;

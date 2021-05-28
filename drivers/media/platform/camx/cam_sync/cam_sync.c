@@ -30,7 +30,7 @@ struct sync_device *sync_dev;
  */
 static bool trigger_cb_without_switch;
 
-void cam_sync_print_fence_table(void)
+static void cam_sync_print_fence_table(void)
 {
 	int cnt;
 
@@ -907,14 +907,16 @@ static int cam_sync_close(struct file *filep)
 	return rc;
 }
 
-int cam_sync_subscribe_event(struct v4l2_fh *fh,
-		const struct v4l2_event_subscription *sub)
+static inline int
+cam_sync_subscribe_event(struct v4l2_fh *fh,
+			 const struct v4l2_event_subscription *sub)
 {
 	return v4l2_event_subscribe(fh, sub, CAM_SYNC_MAX_V4L2_EVENTS, NULL);
 }
 
-int cam_sync_unsubscribe_event(struct v4l2_fh *fh,
-		const struct v4l2_event_subscription *sub)
+static inline int
+cam_sync_unsubscribe_event(struct v4l2_fh *fh,
+			   const struct v4l2_event_subscription *sub)
 {
 	return v4l2_event_unsubscribe(fh, sub);
 }

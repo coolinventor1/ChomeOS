@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fcdb52_994288ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-05-28T15:56:32Z",
+      "side": 1,
+      "message": "cq-depend chromium:2920353 was not submitted because of some conflicts. Need to temporary revert chromium:2921705",
+      "revId": "471d1f40e87f1a4094e5c4d488d66960fad9837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

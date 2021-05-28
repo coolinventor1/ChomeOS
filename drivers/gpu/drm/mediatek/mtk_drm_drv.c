@@ -149,7 +149,8 @@ static const enum mtk_ddp_comp_id mt8183_mtk_ddp_ext[] = {
 	DDP_COMPONENT_DPI0,
 };
 
-static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
+#if 0
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COLOR0,
@@ -164,10 +165,10 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 #else
 	DDP_COMPONENT_DSI0,
 #endif
-
+#endif
 };
 
-static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 	DDP_COMPONENT_PSEUDO_OVL,
 	DDP_COMPONENT_ETHDR,
 	DDP_COMPONENT_MERGE5,
@@ -223,7 +224,7 @@ static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
 	.ext_path = mt8195_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
 	.shadow_register = true,
-	.indep_sub_disp_path = BIT(1),
+	.indep_sub_disp_path = BIT(0),
 };
 
 static int mtk_drm_kms_init(struct drm_device *drm)

@@ -29,7 +29,7 @@
 		brightness-levels = <0 1023>;
 		num-interpolated-steps = <1023>;
 		default-brightness-level = <576>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	chosen {
@@ -83,7 +83,7 @@
 		compatible = "lg,lp120up1";
 		power-supply = <&panel_fixed_3v3>;
 		backlight = <&backlight_lcd0>;
-
+		status = "disabled";
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&edp_out>;
@@ -110,7 +110,7 @@
 };
 
 &dp_intf0 {
-	status = "okay";
+	status = "disabled";
 	ports {
 		port {
 			dp_intf0_out: endpoint {
@@ -134,7 +134,7 @@
 &edp_tx {
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pin>;
-	status = "okay";
+	status = "disabled";
 
 	ports {
 		#address-cells = <1>;

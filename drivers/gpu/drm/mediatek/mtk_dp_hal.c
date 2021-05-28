@@ -2257,7 +2257,7 @@ void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 			msWriteByteMask(mtk_dp, 0x402c, BIT4|BIT3, BIT4|BIT3); //Video mute enable
 			mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 1);
 		} else {
-			msWriteByteMask(mtk_dp, 0x602c, BIT4|BIT3, BIT4|BIT3); //Video mute enable
+			msWriteByteMask(mtk_dp, 0x402c, BIT4|BIT3, BIT4|BIT3); //Video mute enable
 			mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 1);
 		}
 	} else {
@@ -2270,7 +2270,7 @@ void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 			msWriteByteMask(mtk_dp, 0x402c, BIT3, BIT4|BIT3);
 			mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 0);
 		} else {
-			msWriteByteMask(mtk_dp, 0x602c, BIT3, BIT4|BIT3);
+			msWriteByteMask(mtk_dp, 0x402c, BIT3, BIT4|BIT3);
 			mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 0);
 		}
 	}
@@ -2278,7 +2278,7 @@ void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
 		pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
 	else
-		pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x602c));
+		pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
 }
 
 void mhal_DPTx_VideoMuteSW(struct mtk_dp *mtk_dp, bool bENABLE)

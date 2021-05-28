@@ -12,6 +12,7 @@ void mdw_mem_free(struct mdw_fpriv *mpriv, int handle);
 void mdw_mem_no_export_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
 int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem, bool is_export);
 void mdw_mem_dma_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
+void mdw_mem_dma_release(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
 int mdw_mem_dma_map(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
 int mdw_mem_dma_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
 

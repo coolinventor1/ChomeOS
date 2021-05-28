@@ -209,6 +209,14 @@ void mdw_mem_dma_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 	dma_buf_put(mdbuf->dbuf);
 }
 
+void mdw_mem_dma_release(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+
+	dma_free_coherent(&mdbuf->mdev->pdev->dev, mdbuf->dma_size,
+		mdbuf->vaddr, mdbuf->dma_addr);
+}
+
 int mdw_mem_dma_map(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
 	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;

@@ -102,14 +102,13 @@ void mdw_mem_free(struct mdw_fpriv *mpriv, int handle)
 
 void mdw_mem_no_export_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
-
 	mutex_lock(&mmgr.mtx);
 	mutex_lock(&mpriv->mtx);
 
 	if (mem) {
 		list_del(&mem->u_item);
 		list_del(&mem->m_item);
-		//mdw_mem_dma_free(mpriv, mem);
+		mdw_mem_dma_release(mpriv, mem);
 		vfree(mem);
 	}
 

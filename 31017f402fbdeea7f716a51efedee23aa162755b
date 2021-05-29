@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cac1c6_8475da64",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-29T05:43:04Z",
+      "side": 1,
+      "message": "Can you double check on 5.10 if mutex is calling cmdq_dev_get_client_reg()?\nI test with this patch and the sub components calling this functions is:\nplatform 14010000.aal\nplatform 14012000.dither\nmediatek-disp-ccorr 1400f000.ccorr\nmediatek-disp-color 1400e000.color\nmediatek-disp-gamma 14011000.gamma\nmediatek-disp-ovl 14008000.ovl\nmediatek-disp-ovl 14009000.ovl\nmediatek-disp-ovl 1400a000.ovl\nmediatek-disp-rdma 1400b000.rdma\nmediatek-disp-rdma 1400c000.rdma\n\nand mutex is not one of them. If you remove this line, can MDP UT pass?",
+      "range": {
+        "startLine": 1836,
+        "startChar": 3,
+        "endLine": 1836,
+        "endChar": 66
+      },
+      "revId": "31017f402fbdeea7f716a51efedee23aa162755b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

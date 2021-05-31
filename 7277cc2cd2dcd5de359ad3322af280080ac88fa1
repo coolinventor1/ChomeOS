@@ -16,6 +16,24 @@
       "message": "Hi Tzung, could you help to CQ+2 for this CL since Marina already approved. Thank you!",
       "revId": "7277cc2cd2dcd5de359ad3322af280080ac88fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f637d64_1b5f5622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-31T08:05:46Z",
+      "side": 1,
+      "message": "Hi, I usually let SIE (shouchieh@) help to decide whether need to cherry-pick to release branch for follower devices.",
+      "parentUuid": "693628a8_66bd51c1",
+      "revId": "7277cc2cd2dcd5de359ad3322af280080ac88fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

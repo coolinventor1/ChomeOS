@@ -45,11 +45,13 @@ struct mdp_debug_context {
 	struct mdp_func_struct mdp_func_pointer;
 	struct mdp_module_base_va mdp_mod_base_va;
 	void __iomem *mdp_mmsys_base_va;
+	void __iomem *mdp_mutex_base_va;
 };
 
 static struct mdp_debug_context g_mdp_debug;
 
 #define MMSYS_CONFIG_BASE	g_mdp_debug.mdp_mmsys_base_va
+#define MMSYS_MUTEX_BASE	g_mdp_debug.mdp_mutex_base_va
 #define MDP_RDMA0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RDMA0
 #define MDP_RSZ0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ0
 #define MDP_RSZ1_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ1
@@ -141,11 +143,14 @@ static void mdp_map_mmsys_VA(void)
 {
 	g_mdp_debug.mdp_mmsys_base_va =
 		mdp_alloc_reference_VA_by_name("mediatek,mmsys");
+	g_mdp_debug.mdp_mutex_base_va =
+		mdp_alloc_reference_VA_by_name("mediatek,mm-mutex");
 }
 
 static void mdp_unmap_mmsys_VA(void)
 {
 	mdp_free_module_base_VA(g_mdp_debug.mdp_mmsys_base_va);
+	mdp_free_module_base_VA(g_mdp_debug.mdp_mutex_base_va);
 }
 
 static uint32_t mdp_rdma_get_reg_offset_src_addr_virtual(void)
@@ -353,6 +358,17 @@ static void mdp_dump_mmsys_config(void)
 			configRegisters[i].offset);
 		mdp_err("%s: 0x%08x\n", configRegisters[i].name, value);
 	}
+
+	if (MMSYS_MUTEX_BASE) {
+		//for(i=0; i<0xfff; i+=4)
+			i=0x004;
+			mdp_err("[MDP_DEBUG] mutex reg %x: 0x%08x\n", MMSYS_MUTEX_BASE + i, MDP_REG_GET32(MMSYS_MUTEX_BASE + i));
+			i=0x0e0;
+			mdp_err("[MDP_DEBUG] mutex reg %x: 0x%08x\n", MMSYS_MUTEX_BASE + i, MDP_REG_GET32(MMSYS_MUTEX_BASE + i));
+			i=0x0f0;
+			mdp_err("[MDP_DEBUG] mutex reg %x: 0x%08x\n", MMSYS_MUTEX_BASE + i, MDP_REG_GET32(MMSYS_MUTEX_BASE + i));
+	}
+	
 }
 
 static const char *mdp_get_rdma_state(uint32_t state)

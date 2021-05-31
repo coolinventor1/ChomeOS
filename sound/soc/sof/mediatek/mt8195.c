@@ -20,10 +20,15 @@
 #include "adsp_reg.h"
 #include "adsp_helper.h"
 #include "adsp_clk.h"
+#include "adsp_trace.h"
 
 #include "../ops.h"
 #include "../sof-audio.h"
 
+static const struct snd_sof_debugfs_map mt8195_dsp_debugfs[] = {
+	{"SRAM", SOF_FW_BLK_TYPE_IRAM, 0, 0x40000, SOF_DEBUGFS_ACCESS_ALWAYS},
+	{"DRAM", SOF_FW_BLK_TYPE_SRAM,  0, 0x1000000, SOF_DEBUGFS_ACCESS_ALWAYS},
+};
 
 static struct adsp_chip_info *adsp_info;
 
@@ -342,6 +347,12 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	.load_firmware	= snd_sof_load_firmware_memcpy,
 	.post_fw_run	= ipi_test,
 
+
+	/* trace callback */
+	.trace_init = mt8195_dsp_trace_init,
+	.trace_release = mt8195_dsp_trace_release,
+	.trace_trigger = mt8195_dsp_trace_trigger,
+
 	/* Debug information */
 	//.dbg_dump = mt8195_dump,
 
@@ -356,6 +367,12 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* Firmware ops */
 	.arch_ops = &sof_xtensa_arch_ops,
+
+	/* debug */
+	.debug_map	= mt8195_dsp_debugfs,
+	.debug_map_count	= ARRAY_SIZE(mt8195_dsp_debugfs),
+	//.dbg_dump	= mt8195_dsp_dump,
+	//.ipc_dump	= mt8195_ipc_dump,
 
 	/* DAI drivers */
 	.drv = mt8195_dai,

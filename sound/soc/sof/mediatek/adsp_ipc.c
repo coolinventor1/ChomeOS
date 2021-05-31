@@ -32,6 +32,8 @@
 #define ADSP_IPI_OP_REQ 0x1
 #define ADSP_IPI_OP_RSP 0x2
 
+int trace_boot_event;
+
 /* DSP MBOX driver */
 
 static struct mbox_chan *adsp_mbox_xlate(struct mbox_controller *mbox,
@@ -45,8 +47,10 @@ static irqreturn_t adsp_ipi_irq_handler(int irq, void *data)
 	struct mbox_chan *ch = (struct mbox_chan *)data;
 	struct adsp_mbox_ch_info *ch_info = ch->con_priv;
 	u32 id = ch_info->id;
-
 	u32 op = *(u32 *)DSP_MBOX_OUT_CMD(id);
+
+	if(2 == id)
+		trace_boot_event = *(u32 *)DSP_MBOX_OUT_MSG0(2);
 	*(u32 *)DSP_RG_INT2CIRQ |= (1 << 2); /* clear DSP->CPU wakeup int */
 	*(u32 *)DSP_MBOX_OUT_CMD_CLR(id) = op; /* clear DSP->CPU int */
 
@@ -57,7 +61,8 @@ static irqreturn_t adsp_ipi_handler(int irq, void *data)
 {
 	struct mbox_chan *ch = (struct mbox_chan *)data;
 	struct adsp_mbox_ch_info *ch_info = ch->con_priv;
-
+	if(2 == ch_info->id)
+		printk("ipc: firmware initiated, msg:0x%x \n", trace_boot_event);
 	mbox_chan_received_data(ch, ch_info);
 
 	return IRQ_HANDLED;
@@ -279,12 +284,21 @@ static void mt8195_dsp_handle_request(struct mtk_adsp_ipi *ipi)
 	}
 }
 
+static void mt8195_dsp_handle_debug_message(struct mtk_adsp_ipi *ipi)
+{
+}
+
+
 static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_reply = {
 	.handle_recv		= mt8195_dsp_handle_reply,
 };
 
 static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_request = {
 	.handle_recv		= mt8195_dsp_handle_request,
+};
+
+static struct mtk_adsp_ipi_ops mt8195_debug_dsp_message = {
+	.handle_recv		= mt8195_dsp_handle_debug_message,
 };
 
 int mt8195_send_msg(struct snd_sof_dev *sdev, struct snd_sof_ipc_msg *msg)
@@ -319,6 +333,7 @@ int mt8195_ipi_init(struct snd_sof_dev *sdev)
 
 	mt8195_ipi_request(sdev, 0, &mt8195_ipi_dsp_reply);
 	mt8195_ipi_request(sdev, 1, &mt8195_ipi_dsp_request);
+	mt8195_ipi_request(sdev, 2, &mt8195_debug_dsp_message);
 
 	return ret;
 }

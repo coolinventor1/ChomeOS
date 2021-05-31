@@ -2796,12 +2796,14 @@
 		reg = <0 0x10803000 0 0x1000>,
 		      <0 0x10840000 0 0x40000>,
 		      <0 0x10816000 0 0x1000>,
-		      <0 0x10817000 0 0x1000>;
-		reg-names = "cfg", "sram", "mbox0", "mbox1";
+		      <0 0x10817000 0 0x1000>,
+			  <0 0x10818000 0 0x1000>;
+		reg-names = "cfg", "sram", "mbox0", "mbox1", "mbox2";
 		interrupts = <GIC_SPI 694 IRQ_TYPE_LEVEL_HIGH 0>,
 			     <GIC_SPI 702 IRQ_TYPE_LEVEL_HIGH 0>,
-			     <GIC_SPI 703 IRQ_TYPE_LEVEL_HIGH 0>;
-		interrupt-names = "wdt", "mbox0", "mbox1";
+			     <GIC_SPI 703 IRQ_TYPE_LEVEL_HIGH 0>,
+			     <GIC_SPI 704 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-names = "wdt", "mbox0", "mbox1", "mbox2";
 		clocks = <&topckgen CLK_TOP_DSP_SEL>,
 			 <&clk26m>,
 			 <&topckgen CLK_TOP_AUDIO_LOCAL_BUS_SEL>,
@@ -2817,7 +2819,7 @@
 		memory-region = <&adsp_mem_reserved>;
 		power-domains = <&spm MT8195_POWER_DOMAIN_ADSP>;
 		#mbox-cells = <1>;
-		mboxes = <&adsp 0>, <&adsp 1>;
+		mboxes = <&adsp 0>, <&adsp 1>, <&adsp 2>;
 		status = "disabled";
 
 		sound {

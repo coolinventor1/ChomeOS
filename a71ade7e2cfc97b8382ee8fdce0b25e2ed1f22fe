@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443623c6_94567584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-31T12:58:10Z",
+      "side": 1,
+      "message": "Per upstream maintainer\u0027s request, this patch is split out from the next patch \"PRE-UPSTREAM: Bluetooth: Support the quality report events\".",
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

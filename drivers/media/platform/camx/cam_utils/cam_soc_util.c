@@ -1166,15 +1166,18 @@ static int cam_soc_util_get_dt_power_domain_info
 	int rc = 0, count = 0, i = 0;
 	struct device_node *of_node = NULL;
 
+	CAM_INFO(CAM_UTIL, "1");
 	if (!soc_info || !soc_info->dev) {
 		CAM_ERR(CAM_UTIL, "Invalid parameters");
 		return -EINVAL;
 	}
+	CAM_INFO(CAM_UTIL, "2");
 
 	of_node = soc_info->dev->of_node;
 
 	soc_info->num_pds = 0;
 	count = of_property_count_strings(of_node, "power-domain-names");
+	CAM_INFO(CAM_UTIL, "3");
 	if (count != -EINVAL) {
 		if (count <= 0) {
 			CAM_ERR(CAM_UTIL, "no power domains found");
@@ -1183,16 +1186,16 @@ static int cam_soc_util_get_dt_power_domain_info
 		}
 
 		soc_info->num_pds = count;
-
 	} else {
-		CAM_DBG(CAM_UTIL, "No power-domain node found");
+		CAM_ERR(CAM_UTIL, "No power-domain node found:%s", soc_info->dev_name);
 		return 0;
 	}
+	CAM_INFO(CAM_UTIL, "4");
 
 	for (i = 0; i < soc_info->num_pds; i++) {
 		rc = of_property_read_string_index(of_node,
 			"power-domain-names", i, &soc_info->pds_name[i]);
-		CAM_DBG(CAM_UTIL, "pds_name[%d] = %s",
+		CAM_INFO(CAM_UTIL, "pds_name[%d] = %s",
 			i, soc_info->pds_name[i]);
 		if (rc) {
 			CAM_ERR(CAM_UTIL, "no power domain resource at cnt=%d",
@@ -1200,12 +1203,10 @@ static int cam_soc_util_get_dt_power_domain_info
 			return -ENODEV;
 		}
 
-		soc_info->pds[i] = genpd_dev_pm_attach_by_id(soc_info->dev, i);
-		if (!soc_info->pds[i])
-			rc = -ENODEV;
-		else
-			rc = IS_ERR(soc_info->pds[i]) ?
-				    PTR_ERR(soc_info->pds[i]) : 0;
+		pm_runtime_enable(soc_info->dev);
+		soc_info->pds[i] = soc_info->dev;
+		CAM_INFO(CAM_UTIL, "attach: pds_name[%d] = %s %x %x dev_name = %s",
+			i, soc_info->pds_name[i], soc_info->pds[i], soc_info->dev, soc_info->dev_name);
 		if (rc == -EPROBE_DEFER) {
 			return rc;
 		} else if (rc < 0) {
@@ -1215,6 +1216,7 @@ static int cam_soc_util_get_dt_power_domain_info
 		}
 	}
 
+	CAM_INFO(CAM_UTIL, "5");
 	return rc;
 }
 
@@ -1469,16 +1471,17 @@ static void cam_soc_util_regulator_disable_default(
 	}
 }
 
-static void cam_soc_util_power_domain_disable_default(
+void cam_soc_util_power_domain_disable_default(
 	struct cam_hw_soc_info *soc_info)
 {
-	int j = 0;
+	int j = 0, rc = 0;
 	uint32_t num_pds = soc_info->num_pds;
 
 	for (j = num_pds-1; j >= 0; j--) {
 		if (soc_info->pds[j]) {
+			CAM_INFO(CAM_UTIL, "disable_put: %s %s", soc_info->pds_name[j], soc_info->dev_name);
 			dev_pm_genpd_set_performance_state(soc_info->pds[j], 0);
-			pm_runtime_put(soc_info->pds[j]);
+			rc = pm_runtime_put_sync(soc_info->pds[j]);
 		}
 	}
 }
@@ -1529,22 +1532,24 @@ disable_rgltr:
 	return rc;
 }
 
-static int cam_soc_util_power_domain_enable_default(
+int cam_soc_util_power_domain_enable_default(
 	struct cam_hw_soc_info *soc_info)
 {
-	int j = 0, rc = 0;
+	int j = 0, rc = 0, rc1;
 	uint32_t num_pds = soc_info->num_pds;
 
 	for (j = 0; j < num_pds; j++) {
 		if (soc_info->pds[j]) {
+			CAM_INFO(CAM_UTIL, "enable: %s %s", soc_info->pds_name[j], soc_info->dev_name);
 			dev_pm_genpd_set_performance_state(soc_info->pds[j],
 				INT_MAX);
 			rc = pm_runtime_get_sync(soc_info->pds[j]);
-			if (rc) {
+			if (rc < 0) {
 				CAM_ERR(CAM_UTIL, "%s enable failed",
 					soc_info->pds_name[j]);
 				goto disable_pds;
-			}
+			} else
+				rc = 0;
 		}
 	}
 
@@ -1554,7 +1559,7 @@ disable_pds:
 	for (j--; j >= 0; j--) {
 		if (soc_info->pds[j]) {
 			dev_pm_genpd_set_performance_state(soc_info->pds[j], 0);
-			pm_runtime_put(soc_info->pds[j]);
+			rc1 = pm_runtime_put_sync(soc_info->pds[j]);
 		}
 	}
 	return rc;

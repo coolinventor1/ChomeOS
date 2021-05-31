@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693628a8_66bd51c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454713
+      },
+      "writtenOn": "2021-05-31T07:42:46Z",
+      "side": 1,
+      "message": "Hi Tzung, could you help to CQ+2 for this CL since Marina already approved. Thank you!",
+      "revId": "7277cc2cd2dcd5de359ad3322af280080ac88fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

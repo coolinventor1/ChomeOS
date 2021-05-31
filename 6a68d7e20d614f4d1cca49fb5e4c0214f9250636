@@ -111,6 +111,30 @@
       },
       "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7944298d_77a1301d",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-05-31T12:43:03Z",
+      "side": 1,
+      "message": "We shall keep the hard coding of the parameters values. However lets keep \"period of 5 seconds\". And would you please raise the patch for period of 5 seconds ?",
+      "parentUuid": "e9217fb0_2cf0f3e9",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 24
+      },
+      "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

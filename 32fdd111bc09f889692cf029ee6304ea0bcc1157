@@ -16,6 +16,24 @@
       "message": "Would you like to consider the suggestion to keep the periodicity to 5 secs or 20 secs as discussed during review meeting. \n\nCurrently in this patch it is configured to be 1 sec which is very aggressive.\n\nFYI : u8 period[5] \u003d { 0x04, 0x91, 0x02, 0x01, 0x00 }; the last 2 bytes(16bit) is used to configure the the periodicity time where \"0x01, 0x00\" is for 1 sec \nand if you want to configure for 5 mins (5 * 60 sec) \u003d 300 (hex -\u003e 12c) so the last 2 bytes will have the value as \"0x12, 0x0c\".\n\nReference : https://partnerissuetracker.corp.google.com/issues/185542298#comment4",
       "revId": "32fdd111bc09f889692cf029ee6304ea0bcc1157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fae9d29_64861e8a",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-31T12:39:17Z",
+      "side": 1,
+      "message": "Done. Let\u0027s try the period of 5 seconds. Thanks for reminding!",
+      "parentUuid": "30f1a82a_c97f3bc7",
+      "revId": "32fdd111bc09f889692cf029ee6304ea0bcc1157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

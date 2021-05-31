@@ -87,6 +87,30 @@
       },
       "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9217fb0_2cf0f3e9",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-31T12:39:17Z",
+      "side": 1,
+      "message": "Ack. Will keep the values as they are now.\n\nWhat do you mean by \"Also looking forward to open source the patch keep the abstract intact.\"?",
+      "parentUuid": "7fd46248_43c59b83",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 24
+      },
+      "revId": "6a68d7e20d614f4d1cca49fb5e4c0214f9250636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

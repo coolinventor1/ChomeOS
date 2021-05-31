@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1af14c_567a7d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-31T12:39:17Z",
+      "side": 1,
+      "message": "Hi Chethan, I have enlarge the period to 5 seconds.\n\nPer the upstream maintainer\u0027s comment, the code of disable the telemetry events by default is split out as a standalone patch.",
+      "revId": "151ccbf85e8dbc989128e532321715259de812fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

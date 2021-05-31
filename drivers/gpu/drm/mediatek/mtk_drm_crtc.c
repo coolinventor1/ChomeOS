@@ -475,6 +475,7 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		cmdq_handle = cmdq_pkt_create(mtk_crtc->cmdq_client, PAGE_SIZE);
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
+		//pr_info("%s %d: mtk_crtc->cmdq_event=%d\n", __func__, __LINE__, mtk_crtc->cmdq_event);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		cmdq_pkt_finalize(cmdq_handle);
 		cmdq_handle->crtc = mtk_crtc;
@@ -763,6 +764,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	bool has_ctm = false;
 	uint gamma_lut_size = 0;
 
+
 	if (!path)
 		return 0;
 
@@ -793,6 +795,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 	mtk_crtc->mutex = mtk_mutex_get(priv->mutex_dev,
 		(BIT(pipe) & priv->data->indep_sub_disp_path) ? true : false);
+
+	pr_info("(BIT(pipe) & priv->data->indep_sub_disp_path) ? true : false : %d\n", (BIT(pipe) & priv->data->indep_sub_disp_path) ? true : false);
 	if (IS_ERR(mtk_crtc->mutex)) {
 		ret = PTR_ERR(mtk_crtc->mutex);
 		dev_err(dev, "Failed to get mutex: %d\n", ret);
@@ -851,8 +855,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			cmdq_mbox_create(mtk_crtc->mmsys_dev,
 					 drm_crtc_index(&mtk_crtc->base),
 					 2000);
-	if (IS_ERR(mtk_crtc->cmdq_client)) {
-		dev_dbg(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
+	if ( (!mtk_crtc->cmdq_client) || IS_ERR(mtk_crtc->cmdq_client)) {
+		dev_err(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
 			drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc->cmdq_client = NULL;
 	}
@@ -862,6 +866,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 						 "mediatek,gce-events",
 						 drm_crtc_index(&mtk_crtc->base),
 						 &mtk_crtc->cmdq_event);
+
+
 		if (ret) {
 			dev_dbg(dev, "mtk_crtc %d failed to get mediatek,gce-events property\n",
 				drm_crtc_index(&mtk_crtc->base));

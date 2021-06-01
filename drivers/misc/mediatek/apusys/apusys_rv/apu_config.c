@@ -83,11 +83,6 @@ int apu_config_setup(struct mtk_apu *apu)
 //@@@		goto out;
 //@@@	}
 //@@@
-	ret = power_set_chip_info(apu);
-	if (ret) {
-		dev_err(apu->dev, "set chip info fail ret:%d\n", ret);
-		goto out;
-	}
 
 	ret = sw_logger_config_init(apu);
 	if (ret) {

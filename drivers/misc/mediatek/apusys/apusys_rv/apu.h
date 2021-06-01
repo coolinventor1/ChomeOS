@@ -101,5 +101,4 @@ void apu_coredump_remove(struct mtk_apu *apu);
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da);
 
 extern int vpu_set_init_info(struct mtk_apu *apu);
-extern int power_set_chip_info(struct mtk_apu *apu);
 #endif /* APU_H_ */

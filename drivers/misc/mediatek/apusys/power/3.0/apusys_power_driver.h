@@ -39,8 +39,14 @@ struct apusys_dvfs_opps {
 	int driver_apu_vcore;
 };
 
+struct apu_chip_data {
+	uint32_t s_code;
+	uint32_t b_code;
+	uint32_t r_code;
+	uint32_t a_code;
+};
+
 extern struct apusys_dvfs_opps apusys_opps;
-extern struct apusys_chip_data apusys_chip;
 extern struct workqueue_struct *apusys_power_wq;
 extern struct apusys_power_device *g_apu_pwr_dev;
 extern uint32_t efuse[APUSYS_EFUSE_NUM];

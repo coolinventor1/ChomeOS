@@ -22,44 +22,13 @@
 #include "apusys_power_debug.h"
 #include "apusys_power_remote_ex.h"
 
-// apusys_rv
-#include "apu.h"
-#include "apu_config.h"
-
-struct apusys_chip_data apusys_chip;
+struct apu_chip_data apusys_chip;
 static uint8_t apu_power_status[APUSYS_DVFS_USER_NUM];
 static uint8_t apu_power_status_prev[APUSYS_DVFS_USER_NUM];
 spinlock_t pwr_info_lock;  /* MT8192 TODO, not global? */
 
 static const char *efuse_field[APUSYS_EFUSE_NUM] = {
 	"efuse_segment", "efuse_pod19", "efuse_pod26"};
-
-int power_set_chip_info(struct mtk_apu *apu)
-{
-	struct apusys_chip_data *chip_data;
-
-	if (!apu) {
-		LOG_ERR("%s invalid argument: apu\n", __func__);
-		return -EINVAL;
-	}
-
-	if (!(apu->conf_buf)) {
-		LOG_ERR("%s invalid argument: apu->conf_buf\n", __func__);
-		return -EINVAL;
-	}
-
-	chip_data = (struct apusys_chip_data *)
-		get_apu_config_user_ptr(apu->conf_buf, eAPUSYS_CHIP_DATA);
-	memset((void *)chip_data, 0, sizeof(struct apusys_chip_data));
-
-	chip_data->s_code = apusys_chip.s_code;
-	chip_data->b_code = apusys_chip.b_code;
-	chip_data->r_code = apusys_chip.r_code;
-	chip_data->a_code = apusys_chip.a_code;
-
-	return 0;
-}
-EXPORT_SYMBOL(power_set_chip_info);
 
 static int apusys_chip_data_init(struct device *dev)
 {

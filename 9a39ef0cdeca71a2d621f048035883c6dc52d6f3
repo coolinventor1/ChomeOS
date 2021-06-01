@@ -34,6 +34,23 @@
       "parentUuid": "60baea04_a98d66af",
       "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d3a8e5_ddcf445c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2021-06-01T22:08:07Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e On Thu, May 27, 2021 at 3:43 AM Tomasz Figa (Gerrit)\n\u003e \u003cnoreply-gerritcodereview-idMfhYspPLxyQzBqkexOUA\u003d\u003d@chromium.org\u003e\n\u003e wrote:\n\u003e \n\u003e It is trivial when just looking at the patch. It is not trivial when\n\u003e we have to carry such patches through rebases or, worse, if we have to\n\u003e deal with them during uprevs because they were not applied to the most\n\u003e recent kernel branch.\n\u003e \n\u003e Guenter\n\nSince this a dev blocker for the 5.4 uprev on this device, would it be reasonable to patch the kernel for now and open a bug to update the firmware later as the firmware release schedule allows?",
+      "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

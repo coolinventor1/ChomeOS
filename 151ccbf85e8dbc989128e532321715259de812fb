@@ -51,6 +51,24 @@
       "parentUuid": "5b18913b_baa00fcb",
       "revId": "151ccbf85e8dbc989128e532321715259de812fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b757d971_829683af",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-06-01T08:37:24Z",
+      "side": 1,
+      "message": "Ack, we are aligned here with 5 seconds periodicity. No need to change any values further",
+      "parentUuid": "4faa9e66_40878760",
+      "revId": "151ccbf85e8dbc989128e532321715259de812fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

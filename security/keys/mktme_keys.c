@@ -14,6 +14,7 @@
 #include <linux/percpu-refcount.h>
 #include <linux/string.h>
 #include <asm/intel_pconfig.h>
+#include <asm/mktme.h>
 #include <keys/mktme-type.h>
 #include <keys/user-type.h>
 

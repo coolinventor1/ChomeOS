@@ -79,12 +79,14 @@ void mdw_rv_dev_deinit(void);
 struct mdw_rv_dev *mdw_rv_dev_get(void);
 int mdw_rv_dev_handshake(void);
 int mdw_rv_dev_run_cmd(struct mdw_rv_cmd *rc);
+int mdw_rv_dev_run_sync_cmd(struct mdw_rv_cmd *rc);
 int mdw_rv_dev_lock(void);
 int mdw_rv_dev_unlock(void);
 int mdw_rv_dev_set_param(uint32_t idx, uint32_t val);
 uint32_t mdw_rv_dev_get_param(uint32_t idx);
 
 int mdw_rv_cmd_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
+int mdw_rv_cmd_sync_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 int mdw_rv_cmd_wait(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 
 #endif

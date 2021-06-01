@@ -148,6 +148,7 @@ struct mdw_dev_func {
 	void (*late_deinit)(struct mdw_device *mdev);
 
 	int (*run_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
+	int (*run_sync_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 	int (*lock)(void);
 	int (*unlock)(void);
 	int (*set_power)(uint32_t type, uint32_t idx, uint32_t boost);

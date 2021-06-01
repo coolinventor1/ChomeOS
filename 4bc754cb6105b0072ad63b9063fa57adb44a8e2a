@@ -22,6 +22,30 @@
       },
       "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4017d1_7eb72ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-01T21:48:29Z",
+      "side": 1,
+      "message": "I don\u0027t have enough lightbar history rattling around in my brain. I _think_ it hasn\u0027t been on any Chromebooks for a really long time and presumably all of them are EOL, but you\u0027d have to do digging to know for sure.",
+      "parentUuid": "fe72418b_b724b52a",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

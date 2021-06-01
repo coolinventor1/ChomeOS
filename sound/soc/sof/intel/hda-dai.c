@@ -326,9 +326,14 @@ static int ssp_dai_prepare(struct snd_pcm_substream *substream,
 	}
 	config = sof_dai->dai_config;
 
+	/* set flag and clear it after IPC */
+	config->flags |= SOF_DAI_CONFIG_FLAGS_HW_PARAMS;
+
 	/* send DAI_CONFIG IPC */
 	ret = sof_ipc_tx_message(sdev->ipc, config->hdr.cmd, config,
 				 config->hdr.size, &reply, sizeof(reply));
+
+	config->flags &= ~SOF_DAI_CONFIG_FLAGS_HW_PARAMS;
 
 	if (ret < 0)
 		dev_err(sdev->dev, "error: failed to set DAI config for %s\n",
@@ -363,9 +368,14 @@ static int ssp_dai_hw_free(struct snd_pcm_substream *substream,
 	}
 	config = sof_dai->dai_config;
 
+	/* set flag and clear it after IPC */
+	config->flags |= SOF_DAI_CONFIG_FLAGS_HW_FREE;
+
 	/* send DAI_CONFIG IPC */
 	ret = sof_ipc_tx_message(sdev->ipc, config->hdr.cmd, config,
 				 config->hdr.size, &reply, sizeof(reply));
+
+	config->flags &= ~SOF_DAI_CONFIG_FLAGS_HW_FREE;
 
 	if (ret < 0)
 		dev_err(sdev->dev, "error: failed to set DAI config for %s\n",

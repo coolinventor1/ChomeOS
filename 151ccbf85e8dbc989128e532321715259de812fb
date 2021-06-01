@@ -16,6 +16,23 @@
       "message": "Hi Chethan, I have enlarge the period to 5 seconds.\n\nPer the upstream maintainer\u0027s comment, the code of disable the telemetry events by default is split out as a standalone patch.",
       "revId": "151ccbf85e8dbc989128e532321715259de812fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b18913b_baa00fcb",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-06-01T04:32:28Z",
+      "side": 1,
+      "message": "Shall we keep the default period as 5 mins instead of 1 min and later based on the requirement this can be changed accordingly. \n\nAs in the other patch its configured to be for every 5 secs.",
+      "revId": "151ccbf85e8dbc989128e532321715259de812fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

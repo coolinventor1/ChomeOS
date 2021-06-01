@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c818b6_a33e46e0",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-clk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-06-01T11:59:20Z",
+      "side": 1,
+      "message": "It is unclear to me if mt8195_afe_enable_main_clock is the only entry point, what is the need of maintaining ref counter per cg_type ?",
+      "revId": "09fb3a4f9d2ce31fffed572a736ce461da2a1a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09678724_9e4d46d3",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-clk.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-06-01T11:59:20Z",
+      "side": 1,
+      "message": "mt8195_afe_clk_enable and mt8195_afe_enable_clk looks confusing.\nMaybe you can use mt8195_afe_enable_clk_atomic since it seems to be the only difference.",
+      "revId": "09fb3a4f9d2ce31fffed572a736ce461da2a1a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

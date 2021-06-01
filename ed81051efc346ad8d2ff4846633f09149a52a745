@@ -16,6 +16,23 @@
       "message": "I don\u0027t actually know enough about this driver. Adding some people who might know.",
       "revId": "ed81051efc346ad8d2ff4846633f09149a52a745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4e3419_bb5cf272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2021-06-01T22:03:19Z",
+      "side": 1,
+      "message": "We haven\u0027t used EC-based nvdata since Veyron and the code using this has already been removed from crossystem... so yes, we can delete this.",
+      "revId": "ed81051efc346ad8d2ff4846633f09149a52a745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

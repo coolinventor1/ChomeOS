@@ -33,6 +33,24 @@
       "message": "Shall we keep the default period as 5 mins instead of 1 min and later based on the requirement this can be changed accordingly. \n\nAs in the other patch its configured to be for every 5 secs.",
       "revId": "151ccbf85e8dbc989128e532321715259de812fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4faa9e66_40878760",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-06-01T07:58:48Z",
+      "side": 1,
+      "message": "The new period is 5 seconds, right? \n\nAs we discussed offline, let\u0027s try out with 5 seconds. And we can adjust the value with a CHROMIUM patch later if needed. Does this sound okay with you?",
+      "parentUuid": "5b18913b_baa00fcb",
+      "revId": "151ccbf85e8dbc989128e532321715259de812fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

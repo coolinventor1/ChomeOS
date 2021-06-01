@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa636b3d_a92bb5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-06-01T23:37:31Z",
+      "side": 1,
+      "message": "Hari,\n is this CL coming from upstream patch ?\n if so what is the commit hash for the upstream CL ?",
+      "revId": "3ea3b33e4db75888a7d7ff04d5ad34b21d1ae9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

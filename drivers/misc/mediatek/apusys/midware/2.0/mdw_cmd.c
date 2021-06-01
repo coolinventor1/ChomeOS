@@ -535,7 +535,7 @@ static int mdw_cmd_run_sync(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 	}
 	dma_fence_init(&c->base_fence, &mdw_fence_ops, &c->lock, 0, 0);
 
-	ret = mdev->dev_funcs->run_cmd(mpriv, c);
+	ret = mdev->dev_funcs->run_sync_cmd(mpriv, c);
 	if (ret) {
 		mdw_drv_err("run cmd(%p.%d) fail(%d)\n",
 			c->mpriv, c->id, ret);

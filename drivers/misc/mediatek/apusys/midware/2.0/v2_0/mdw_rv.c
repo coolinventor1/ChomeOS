@@ -76,6 +76,11 @@ static int mdw_rv_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	return mdw_rv_cmd_exec(mpriv, c);
 }
 
+static int mdw_rv_run_sync_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
+{
+	return mdw_rv_cmd_sync_exec(mpriv, c);
+}
+
 static int mdw_rv_set_power(uint32_t type, uint32_t idx, uint32_t boost)
 {
 	return -EINVAL;
@@ -112,6 +117,7 @@ static const struct mdw_dev_func mdw_rv_func = {
 	.late_init = mdw_rv_late_init,
 	.late_deinit = mdw_rv_late_deinit,
 	.run_cmd = mdw_rv_run_cmd,
+	.run_sync_cmd = mdw_rv_run_sync_cmd,
 	.set_power = mdw_rv_set_power,
 	.ucmd = mdw_rv_ucmd,
 	.lock = mdw_rv_lock,

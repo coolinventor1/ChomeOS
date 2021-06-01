@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f3bc4f_8e039c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-06-01T18:09:39Z",
+      "side": 1,
+      "message": "Looks good to me given upstreaming is tracked in b/187142184.",
+      "revId": "390bd46bdd292987b2bcc2f962d75db5363e87a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

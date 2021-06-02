@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab85b18b_fca5a77b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-02T04:34:45Z",
+      "side": 1,
+      "message": "debugd does not issue raw command: as you said, it uses nvme cli to send command. nvme cli uses NVME_IOCTL_ADMIN_CMD for the self-test command and so on, so it can not be blocked. But looking in the code, nvme_admin_cmd and nvme_passthru_cmd are the same, and in the kernel driver, both are managed with nvme_user_cmd(). Therefore, if we set opcode to 1 (nvme_cmd_write), we should be able to write the device.\nWe need to look deeper into the ioctl, either here or in the kernel.",
+      "parentUuid": "6da009b3_edb5fca1",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e867e8df_a9fa14f4",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 2

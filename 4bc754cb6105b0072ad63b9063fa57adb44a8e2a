@@ -46,6 +46,30 @@
       },
       "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86034f5_94fa14ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-02T01:13:38Z",
+      "side": 1,
+      "message": "I think we can disable it everywhere. Link is not in 5.4?",
+      "parentUuid": "1b4017d1_7eb72ca3",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "sorry for the delayed response (and thanks for investigating this!)",
       "revId": "806a25f7dd0f691397347753aacbe5ae1d8a7f00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1598a194_0c15b395",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-06-02T03:08:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these wait for the initial merge?",
+      "revId": "806a25f7dd0f691397347753aacbe5ae1d8a7f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

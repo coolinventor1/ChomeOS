@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5100c41d_c2ee57a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-02T15:38:55Z",
+      "side": 1,
+      "message": "What is the Branch-Review label? Is this a misconfiguration, or have I lost the power to +2 5.4 changes?",
+      "revId": "ecb6336633e0853def43195f0d31623fd67b64df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

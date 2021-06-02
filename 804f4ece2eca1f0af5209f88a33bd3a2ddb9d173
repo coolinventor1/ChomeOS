@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2e9bc7_e7648cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "Thanks for the patch Mark. Please see my commnet. ",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3342df9e_1882ca0a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3632,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "What is CR?",
+      "range": {
+        "startLine": 3632,
+        "startChar": 16,
+        "endLine": 3632,
+        "endChar": 18
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930206fe_46839af6",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "Do we need delay between toggle reset bit?\nA too short reset pulse make cause the reset to fail?",
+      "range": {
+        "startLine": 3641,
+        "startChar": 1,
+        "endLine": 3641,
+        "endChar": 49
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedf2c8a_b9982e69",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "Why we read the reset pin back?",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec19998_c59c8cd2",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "The chip need 900 ms to init? Seems like a long time.",
+      "range": {
+        "startLine": 3646,
+        "startChar": 8,
+        "endLine": 3646,
+        "endChar": 11
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0bf81b_8a6652aa",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "Why read this? This is not getting used later.",
+      "range": {
+        "startLine": 3647,
+        "startChar": 1,
+        "endLine": 3647,
+        "endChar": 45
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d2b5ae_a4d87b64",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3651,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "Why read this again? This is not getting used later.",
+      "range": {
+        "startLine": 3651,
+        "startChar": 1,
+        "endLine": 3651,
+        "endChar": 45
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47a20eb_57ab5817",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3655,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "nit: err?",
+      "range": {
+        "startLine": 3655,
+        "startChar": 38,
+        "endLine": 3655,
+        "endChar": 41
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601c8488_8da01947",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-06-02T17:59:31Z",
+      "side": 1,
+      "message": "This line is not needed. \nBTUSB_HW_RESET_ACTIVE will be cleared if reset succeed. Otherwise, it should be stayed at 1 to indicate the last reset is failed or not finished.",
+      "range": {
+        "startLine": 3664,
+        "startChar": 1,
+        "endLine": 3664,
+        "endChar": 48
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

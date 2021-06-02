@@ -16,6 +16,23 @@
       "message": "Checked on CoachZ SKU1",
       "revId": "ad6a65df1136fe7c9e6a2285431d68cb2960612f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007fe34f_f0abae53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-06-02T04:41:38Z",
+      "side": 1,
+      "message": "\u003e Only full committers OR the CL owner if they have tryjob access or the CL is approved are allowed to trigger CQ runs.\n\nSigh, this is why we can\u0027t have nice things anymore.\n\nHopefully my CQ+2 is enough.",
+      "revId": "ad6a65df1136fe7c9e6a2285431d68cb2960612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

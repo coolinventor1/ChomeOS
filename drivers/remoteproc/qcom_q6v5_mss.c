@@ -2196,9 +2196,9 @@ static const struct rproc_hexagon_res sc7280_mss = {
 	.has_mba_logs = true,
 	.has_spare_reg = false,
 	.has_qaccept_regs = true,
-	.has_ext_cntl_regs = false,
+	.has_ext_cntl_regs = true,
 	.has_vq6 = true,
-	.has_perph_access = true,
+	.has_perph_access = false,
 	.version = MSS_SC7280,
 };
 

@@ -69,6 +69,24 @@
       "parentUuid": "b6d3a8e5_ddcf445c",
       "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ed1560_7adedb65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2021-06-02T16:31:15Z",
+      "side": 1,
+      "message": "I will file a bug for myself to resolve this in a more permanent way by attempting to submit upstream or, barring that, by following up on a firmware fix.",
+      "parentUuid": "fe8d5d2c_621cf5e8",
+      "revId": "9a39ef0cdeca71a2d621f048035883c6dc52d6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

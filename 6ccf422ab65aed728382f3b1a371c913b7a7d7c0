@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065d6e0f_a2cdcca7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-02T06:19:35Z",
+      "side": 1,
+      "message": "updated. Thanks,",
+      "parentUuid": "119ece5a_fd80c383",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "6ccf422ab65aed728382f3b1a371c913b7a7d7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79871402_84c78bb1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-01T21:40:17Z",
       "side": 1,
       "message": "This is not necessary because 4.19 already doesn\u0027t use the macros inline.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "6ccf422ab65aed728382f3b1a371c913b7a7d7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbdfdd9_91c00ee3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-02T06:19:35Z",
+      "side": 1,
+      "message": "updated. Thanks,",
+      "parentUuid": "79871402_84c78bb1",
       "range": {
         "startLine": 26,
         "startChar": 0,

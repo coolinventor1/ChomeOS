@@ -164,6 +164,7 @@ struct ath11k_hw_params {
 	u32 hal_desc_sz;
 	bool fix_l1ss;
 	bool check_dynamic_smps;
+	bool wow_over_smp2p;
 };
 
 struct ath11k_hw_ops {

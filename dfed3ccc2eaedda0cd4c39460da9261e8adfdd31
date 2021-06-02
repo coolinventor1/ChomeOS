@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4d283d_e048c13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-06-02T08:51:04Z",
+      "side": 1,
+      "message": "Cherry-pick from chromeos-5.4.",
+      "revId": "dfed3ccc2eaedda0cd4c39460da9261e8adfdd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

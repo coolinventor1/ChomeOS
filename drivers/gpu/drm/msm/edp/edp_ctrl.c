@@ -94,8 +94,7 @@ struct edp_ctrl {
 	/* gpios */
 	struct gpio_desc *panel_en_gpio;
 	struct gpio_desc *panel_hpd_gpio;
-	struct gpio_desc *panel_bklt1_gpio;
-	struct gpio_desc *panel_bklt2_gpio;
+	struct gpio_desc *panel_bklt_gpio;
 	struct gpio_desc *panel_pwm_gpio;
 
 	/* completion and mutex */
@@ -533,21 +532,12 @@ static int edp_gpio_config(struct edp_ctrl *ctrl)
 		return ret;
 	}
 
-	ctrl->panel_bklt1_gpio = devm_gpiod_get(dev, "panel-bklt1",
+	ctrl->panel_bklt_gpio = devm_gpiod_get(dev, "panel-bklt",
 			GPIOD_OUT_HIGH);
-	if (IS_ERR(ctrl->panel_bklt1_gpio)) {
-		ret = PTR_ERR(ctrl->panel_bklt1_gpio);
-		ctrl->panel_bklt1_gpio = NULL;
-		DRM_ERROR("%s: cannot get panel-bklt1-gpios, %d\n", __func__, ret);
-		return ret;
-	}
-
-	ctrl->panel_bklt2_gpio = devm_gpiod_get(dev, "panel-bklt2",
-			GPIOD_OUT_HIGH);
-	if (IS_ERR(ctrl->panel_bklt2_gpio)) {
-		ret = PTR_ERR(ctrl->panel_bklt2_gpio);
-		ctrl->panel_bklt2_gpio = NULL;
-		DRM_ERROR("%s: cannot get panel-bklt2-gpios, %d\n", __func__, ret);
+	if (IS_ERR(ctrl->panel_bklt_gpio)) {
+		ret = PTR_ERR(ctrl->panel_bklt_gpio);
+		ctrl->panel_bklt_gpio = NULL;
+		DRM_ERROR("%s: cannot get panel-bklt-gpios, %d\n", __func__, ret);
 		return ret;
 	}
 

@@ -9,10 +9,15 @@
 
 enum mktme_alg {
 	MKTME_ALG_AES_XTS_128,
+	MKTME_ALG_UNKNOWN,
+	MKTME_ALG_AES_XTS_256,
+	MKTME_ALG_MAX=16,
 };
 
 const char *const mktme_alg_names[] = {
 	[MKTME_ALG_AES_XTS_128]	= "aes-xts-128",
+	[MKTME_ALG_UNKNOWN]	= "",
+	[MKTME_ALG_AES_XTS_256]	= "aes-xts-256",
 };
 
 enum mktme_type {

@@ -37,12 +37,13 @@ enum mktme_keyid_state {
 /* 1:1 Mapping between Userspace Keys (struct key) and Hardware KeyIDs */
 struct mktme_mapping {
 	struct key		*key;
+	int 			alg;
 	enum mktme_keyid_state	state;
 };
 
 static struct mktme_mapping *mktme_map;
 
-int mktme_reserve_keyid(struct key *key)
+int mktme_reserve_keyid(struct key *key, int alg)
 {
 	int i;
 
@@ -52,8 +53,10 @@ int mktme_reserve_keyid(struct key *key)
 	for (i = 1; i <= mktme_nr_keyids(); i++) {
 		if (mktme_map[i].state == KEYID_AVAILABLE) {
 			mktme_map[i].state = KEYID_ASSIGNED;
+			mktme_map[i].alg = alg;
 			mktme_map[i].key = key;
 			mktme_available_keyids--;
+			pr_info("%s: reserve id %d alg %d\n", __func__, i, alg);
 			return i;
 		}
 	}
@@ -62,8 +65,9 @@ int mktme_reserve_keyid(struct key *key)
 
 static void mktme_release_keyid(int keyid)
 {
-	 mktme_map[keyid].state = KEYID_AVAILABLE;
-	 mktme_available_keyids++;
+	mktme_map[keyid].state = KEYID_AVAILABLE;
+	mktme_map[keyid].alg = 1 << MKTME_ALG_MAX;
+	mktme_available_keyids++;
 }
 
 int mktme_keyid_from_key(struct key *key)
@@ -175,6 +179,9 @@ static void mktme_do_program(void *hw_program_info)
 
 	cpu = smp_processor_id();
 	info->status[cpu] = mktme_key_program(info->key_program);
+	pr_info("%s: CPU%d: program keyid %d ctrl 0x%x result %d\n", __func__,
+		cpu, info->key_program->keyid, info->key_program->keyid_ctrl,
+		info->status[cpu]);
 }
 
 static int mktme_program_all_keytables(struct mktme_key_program *key_program)
@@ -224,7 +231,7 @@ static int mktme_program_keyid(int keyid, u32 payload)
 
 static void mktme_clear_hardware_keyid(struct work_struct *work)
 {
-	u32 clear_payload = MKTME_KEYID_CLEAR_KEY;
+	u32 clear_payload;
 	unsigned long flags;
 	int keyid, ret;
 
@@ -232,6 +239,8 @@ static void mktme_clear_hardware_keyid(struct work_struct *work)
 		if (mktme_map[keyid].state != KEYID_REF_RELEASED)
 			continue;
 
+		clear_payload = (mktme_map[keyid].alg << 8) |
+				 MKTME_KEYID_CLEAR_KEY;
 		ret = mktme_program_keyid(keyid, clear_payload);
 		if (ret != MKTME_PROG_SUCCESS)
 			pr_debug("mktme: clear key failed [%s]\n",
@@ -264,6 +273,7 @@ int mktme_instantiate_key(struct key *key, struct key_preparsed_payload *prep)
 	unsigned long flags;
 	int ret = -ENOKEY;
 	int keyid;
+	int alg = (*payload >> 8) & 0xffff;
 
 	spin_lock_irqsave(&mktme_lock, flags);
 
@@ -282,7 +292,7 @@ int mktme_instantiate_key(struct key *key, struct key_preparsed_payload *prep)
 	mktme_allow_keys = true;
 
 get_key:
-	keyid = mktme_reserve_keyid(key);
+	keyid = mktme_reserve_keyid(key, alg);
 	spin_unlock_irqrestore(&mktme_lock, flags);
 	if (!keyid)
 		goto out;

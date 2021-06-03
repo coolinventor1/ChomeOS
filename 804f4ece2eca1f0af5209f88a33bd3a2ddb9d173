@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89aa9a7_a8e63369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-06-03T01:46:14Z",
+      "side": 1,
+      "message": "Other than Michael\u0027s comments, LGTM.",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3342df9e_1882ca0a",

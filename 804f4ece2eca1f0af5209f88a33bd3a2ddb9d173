@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417abe97_5d32982f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-03T04:16:04Z",
+      "side": 1,
+      "message": "Latter part of implementation seems unsafe. You shouldn\u0027t touch hdev after asserting the reset.",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553f4255_ca7e1480",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-03T04:16:04Z",
+      "side": 1,
+      "message": "I assume UHW \u003d USB Hardware? We should get rid of the acronyms here and describe what these values are for.",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3342df9e_1882ca0a",
@@ -54,6 +88,23 @@
         "endLine": 3632,
         "endChar": 18
       },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15533e79_948d0b53",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-03T04:16:04Z",
+      "side": 1,
+      "message": "You keep writing to a register and reading it back to \"\u0026val\". An explanation on the first instance for \"why\" would be nice to see. (Is it a memory barrier/fence mechanism?)\n\nAlso, you may want to declare a `u32 unused` and provide `\u0026unused` to those reads to indicate that it is intentionally unused.",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +174,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0833abb0_0cf3bc23",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-03T04:16:04Z",
+      "side": 1,
+      "message": "Are there any other signals that the chip has init? A while loop with 100ms waits might be better than a single msleep(900) since you can set a larger timeout value but wait less time for faster inits.\n\nWhat if the chip init time changes later? What happens if you want to adapt this code to another chipset with a different init time?",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c0bf81b_8a6652aa",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -163,6 +231,23 @@
         "endLine": 3651,
         "endChar": 45
       },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37c9078_a174bf54",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-03T04:16:04Z",
+      "side": 1,
+      "message": "At this point, USB bus should have seen a USB reset and this driver should have gone through a USB disconnect and a subsequent probe.\n\nIt\u0027s probably a good idea not to touch the `hdev` pointer at all once you\u0027ve asserted the reset since hdev is probably cleaned up already by this point (the USB bus will have already disconnected the usb device).",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

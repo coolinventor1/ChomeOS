@@ -87,6 +87,24 @@
       "parentUuid": "eb71f3ed_6e1ee665",
       "revId": "812942937d058996ec5723186aa7e91c17215f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1d9270_8a927d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-03T01:01:49Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve uploaded the backport of the kernel patch here: crrev/c/2936144. Since Heikki has acked it, and I don\u0027t see any comments from Greg, I assume he\u0027ll pick it to his branch.",
+      "parentUuid": "0b183382_1a87be13",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

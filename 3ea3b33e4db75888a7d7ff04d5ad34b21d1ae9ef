@@ -16,6 +16,23 @@
       "message": "Hari,\n is this CL coming from upstream patch ?\n if so what is the commit hash for the upstream CL ?",
       "revId": "3ea3b33e4db75888a7d7ff04d5ad34b21d1ae9ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6a7dc5_bc06e176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-06-03T11:22:43Z",
+      "side": 1,
+      "message": "Hash id for this CL is 7f6990c830f3e8d703f13d7963acf51936c52ad2 from the ath.git master branch.",
+      "revId": "3ea3b33e4db75888a7d7ff04d5ad34b21d1ae9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

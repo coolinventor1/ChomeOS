@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d48496_e608af89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-06-03T10:28:33Z",
+      "side": 1,
+      "message": "CHROIMUM tag is missing here in the commit message subject.",
+      "revId": "8fc776c4f9a151966c0cb8872c8566bf4f868aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

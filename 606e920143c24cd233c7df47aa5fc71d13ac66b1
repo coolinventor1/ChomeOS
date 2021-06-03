@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b922aa_42d0b0dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-03T08:59:11Z",
+      "side": 1,
+      "message": "One high-level comment: It\u0027d be better to implement an allowlist of what ioctls you\u0027re ",
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdc5b4d_de278253",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-03T08:59:11Z",
+      "side": 1,
+      "message": "The checking strategy in this function seems a bit suboptimal. Have considered something like this:\n\n1. Check whether there is a policy attached and let the command go through if not.\n2. If the device is subject to restrictions, check the ioctl CMD against a an allowlist of what we\u0027re OK to let though.\n3. Reject everything else.",
+      "range": {
+        "startLine": 181,
+        "startChar": 11,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a0824e_c8f84450",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-03T08:59:11Z",
+      "side": 1,
+      "message": "nit: this can be simplified",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 11
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b1f513_b5adcf5b",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-03T08:59:11Z",
+      "side": 1,
+      "message": "Nit: this string doesn\u0027t make sense - in particular the linked doc does not provide the rationale for why we\u0027re doing this.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 110
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

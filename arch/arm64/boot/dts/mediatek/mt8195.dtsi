@@ -3106,10 +3106,62 @@
 			status = "disabled";
 		};
 
+		apu_conn: syscon@19020000 {
+			compatible = "mediatek,mt8195-apu_conn", "syscon";
+			reg = <0 0x19020000 0 0x1000>;
+		};
+
+		apu_conn1: syscon@19024000 {
+			compatible = "mediatek,mt8195-apu_conn1", "syscon";
+			reg = <0 0x19024000 0 0x1000>;
+		};
+
+		apu_vcore: syscon@19029000 {
+			compatible = "mediatek,mt8195-apu_vcore", "syscon";
+			reg = <0 0x19029000 0 0x1000>;
+		};
+
+		apuspm: power-domain@190f0000 {
+			compatible = "mediatek,mt8195-apu-pm", "syscon";
+			reg = <0 0x190f0000 0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			#power-domain-cells = <1>;
+			mediatek,scpsys = <&scpsys>;
+			mediatek,apu-conn = <&apu_conn>;
+			mediatek,apu-conn1 = <&apu_conn1>;
+			mediatek,apu-vcore = <&apu_vcore>;
+			mediatek,apu-acc = <&apu_acc>;
+			mediatek,apu-ao-ctrl = <&apu_ao_ctrl>;
+
+			apu_top: power-domain@0 {
+				reg = <0>;
+				#power-domain-cells = <0>;
+				clocks = <&apusys_pll CLK_APUSYS_PLL_APUPLL>,
+					 <&apusys_pll CLK_APUSYS_PLL_NPUPLL>,
+					 <&apusys_pll CLK_APUSYS_PLL_APUPLL1>,
+					 <&apusys_pll CLK_APUSYS_PLL_APUPLL2>;
+				clock-names = "clk_apupll_apupll",
+					      "clk_apupll_npupll",
+					      "clk_apupll_apupll1",
+					      "clk_apupll_apupll2";
+			};
+		};
+
+		apu_ao_ctrl: syscon@190f2000 {
+			compatible = "mediatek,mt8195-apu_ao_ctrl", "syscon";
+			reg = <0 0x190f2000 0 0x1000>;
+		};
+
 		apusys_pll: syscon@190f3000 {
 			compatible = "mediatek,mt8195-apusys_pll", "syscon";
 			reg = <0 0x190f3000 0 0x1000>;
 			#clock-cells = <1>;
+		};
+
+		apu_acc: syscon@190f4000 {
+			compatible = "mediatek,mt8195-apu_acc", "syscon";
+			reg = <0 0x190f4000 0 0x100>;
 		};
 
 		vencsys: syscon@1a000000 {

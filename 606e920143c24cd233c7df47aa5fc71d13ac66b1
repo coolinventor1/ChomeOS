@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08eca88e_a33a3e6e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-03T21:41:00Z",
+      "side": 1,
+      "message": "How expensive is fetching the policy though? It sounds like it is heavier than making a few variable comparison, and I wanted to minimize the impact on other possible ioctls since every user space ioctl regardless of the source and target are gonna be passing through this check.",
+      "parentUuid": "1cdc5b4d_de278253",
+      "range": {
+        "startLine": 181,
+        "startChar": 11,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57a0824e_c8f84450",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 8
@@ -72,6 +96,30 @@
       "writtenOn": "2021-06-03T08:59:11Z",
       "side": 1,
       "message": "nit: this can be simplified",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 11
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee391eb_4cc70fc0",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-03T21:41:00Z",
+      "side": 1,
+      "message": "This is done intentionally in case we need to add additional filtering on more items - this way we can do it by simply adding a few lines of code without amending anything else.",
+      "parentUuid": "57a0824e_c8f84450",
       "range": {
         "startLine": 195,
         "startChar": 0,
@@ -95,6 +143,30 @@
       "writtenOn": "2021-06-03T08:59:11Z",
       "side": 1,
       "message": "Nit: this string doesn\u0027t make sense - in particular the linked doc does not provide the rationale for why we\u0027re doing this.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 110
+      },
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d721de69_1a2ea843",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-03T21:41:00Z",
+      "side": 1,
+      "message": "I assumed we are gonna add it there once this is in.",
+      "parentUuid": "c7b1f513_b5adcf5b",
       "range": {
         "startLine": 211,
         "startChar": 0,

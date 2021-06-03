@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec51de52_36fe735c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-03T15:31:41Z",
+      "side": 1,
+      "message": "[7/31] of the patch series https://lore.kernel.org/patchwork/cover/1373809/.",
+      "revId": "4f589adbd9e32c2000d15e09726d12a9f2f0887d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

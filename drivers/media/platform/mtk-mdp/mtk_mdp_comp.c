@@ -187,8 +187,6 @@ int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 	return 0;
 
 err:
-	dev_err(dev, "err %d\n", ret);
-
 	return ret;
 }
 

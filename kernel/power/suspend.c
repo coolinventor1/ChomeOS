@@ -578,6 +578,7 @@ static int enter_state(suspend_state_t state)
 	} else if (!valid_state(state)) {
 		return -EINVAL;
 	}
+    pr_info("mutex_trylock(&system_transition_mutex)\n");
 	if (!mutex_trylock(&system_transition_mutex))
 		return -EBUSY;
 

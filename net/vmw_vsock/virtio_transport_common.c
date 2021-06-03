@@ -26,8 +26,16 @@
 /* Threshold for detecting small packets to copy */
 #define GOOD_COPY_LEN  128
 
+<<<<<<< HEAD   (a843da Revert "CHROMIUM: Remove android/OWNERS file.")
 static const struct virtio_transport *
 virtio_transport_get_ops(struct vsock_sock *vsk)
+=======
+uint virtio_transport_max_vsock_pkt_buf_size = 64 * 1024;
+module_param(virtio_transport_max_vsock_pkt_buf_size, uint, 0444);
+EXPORT_SYMBOL_GPL(virtio_transport_max_vsock_pkt_buf_size);
+
+static const struct virtio_transport *virtio_transport_get_ops(void)
+>>>>>>> BRANCH (aa2ff4 ANDROID: GKI: update .xml file due to merge with `android11-)
 {
 	const struct vsock_transport *t = vsock_core_get_transport(vsk);
 

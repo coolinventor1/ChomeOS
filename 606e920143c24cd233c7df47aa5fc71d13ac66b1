@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915fc5fe_6a6a29a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-03T09:01:56Z",
+      "side": 1,
+      "message": "Ignore this - I intended to remove this comment but failed to do so.",
+      "parentUuid": "a1b922aa_42d0b0dc",
+      "revId": "606e920143c24cd233c7df47aa5fc71d13ac66b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdc5b4d_de278253",

@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571be77b_9332f31f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-03T07:22:14Z",
+      "side": 1,
+      "message": "Added filtering upon the opcode, PTAL\nThe list of opcodes is checked against:\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/include/linux/nvme.h;l\u003d536?q\u003dNVME%20opcode%20file:4.19\u0026sq\u003dpackage:%5Echromeos_(public%7Cinternal)$",
+      "parentUuid": "ab85b18b_fca5a77b",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e867e8df_a9fa14f4",

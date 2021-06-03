@@ -22,3 +22,5 @@ driver-infra
 driver-display
 mt8195.dtsi
 cherry TOT
+
+Do-NOT-SUBMIT: mt8195 apusys ToT

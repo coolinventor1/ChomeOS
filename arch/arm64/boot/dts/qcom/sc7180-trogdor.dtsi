@@ -729,7 +729,7 @@ hp_i2c: &i2c9 {
 	status = "okay";
 };
 
-&msm_dp {
+&mdss_dp {
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&dp_hot_plug_det>;

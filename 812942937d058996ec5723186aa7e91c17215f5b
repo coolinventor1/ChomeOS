@@ -105,6 +105,24 @@
       "parentUuid": "0b183382_1a87be13",
       "revId": "812942937d058996ec5723186aa7e91c17215f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14ff2f8_c838fcbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-03T02:39:59Z",
+      "side": 1,
+      "message": "Thanks Prashant, I will abandon this CL.",
+      "parentUuid": "ae1d9270_8a927d27",
+      "revId": "812942937d058996ec5723186aa7e91c17215f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

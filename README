@@ -31,3 +31,4 @@ mt8195-cherry.dtsi
 hdmi/pci
 debug TOT
 apu-upstream
+mt8195 apusys ToT

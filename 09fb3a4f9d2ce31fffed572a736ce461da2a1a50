@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7e01dc4_daf9a409",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-clk.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-06-03T01:14:13Z",
+      "side": 1,
+      "message": "Currently, mt8195_afe_enable_main_clock is used in many different dais and debug functions(not included in the chromium branch), so ref counter is required to make sure that cg_type is enabled when afe is used. On the other hand, cg_type is also a type of clock switch, but it\u0027s not maintained in the clock framework. cg_type can be enabled independently based on the use case.\nIn my opinion, it\u0027s better to keep the ref counter for every cg_type, because we tried to treat it like a common clock in the clock framework, and it\u0027s possible to be used outside mt8195_afe_enable_main_clock in the future.",
+      "parentUuid": "39c818b6_a33e46e0",
+      "revId": "09fb3a4f9d2ce31fffed572a736ce461da2a1a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09678724_9e4d46d3",
         "filename": "sound/soc/mediatek/mt8195/mt8195-afe-clk.h",
         "patchSetId": 24
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-01T11:59:20Z",
       "side": 1,
       "message": "mt8195_afe_clk_enable and mt8195_afe_enable_clk looks confusing.\nMaybe you can use mt8195_afe_enable_clk_atomic since it seems to be the only difference.",
+      "revId": "09fb3a4f9d2ce31fffed572a736ce461da2a1a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249b7869_288e0d0a",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-clk.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-06-03T01:14:13Z",
+      "side": 1,
+      "message": "mt8195_afe_enable_clk uses clk_prepare_enable, but in some use cases we have to separate the usage of clk_prepare and clk_enable, that\u0027s why we added mt8195_afe_enable_clk. I agree it\u0027s a little confusing.\nDo you suggest me change mt8195_afe_clk_enable to mt8195_afe_enable_clk_atomic?",
+      "parentUuid": "09678724_9e4d46d3",
       "revId": "09fb3a4f9d2ce31fffed572a736ce461da2a1a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

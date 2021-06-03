@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75aedb48_cd2e000f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-03T07:38:44Z",
+      "side": 1,
+      "message": "Aaaaaactually. Admin commands are sent to an admin queue which has its own set of commands and they do not involve IO.\nhere is how the ioctl is processed: \nhttp://cs/chromeos_public/src/third_party/kernel/v4.19/drivers/nvme/host/core.c?l\u003d1383\u0026rcl\u003db441a6e95f69f0222a98918112807f46467bcd3c\n\nAnd here the command issue:\nhttp://cs/chromeos_public/src/third_party/kernel/v4.19/drivers/nvme/host/core.c?l\u003d1315\u0026rcl\u003db441a6e95f69f0222a98918112807f46467bcd3c\n\nNote, that we do not supply the namespace for the admin ioctl and then the switch will use admin_q for that, and the admin queue ops are not the same with IO queue ops.\n\nThus, we do not need filtering of the admin ioctl",
+      "parentUuid": "571be77b_9332f31f",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e867e8df_a9fa14f4",

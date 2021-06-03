@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ad5ebec_7cfdd8c5",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-03T22:59:38Z",
+      "side": 1,
+      "message": "Good catch, need to dig deeper :-).\n\nLooking deeper in nvme-cli, it may be possible for some vendor to send commands that would alter the drive. I have not tested it, but some Toshiba NVMe devices support [ATA] SCT protocol (ATA ACS-3 spec at https://drive.google.com/file/d/0B0DO3Pn_jl5cRkIyTWhZbTdHM28/view?usp\u003dsharing\u0026resourcekey\u003d0-6GHciw8kJ8ySxWimdYVQvg (old version), SCT specification at chapter 8), via vendor specific admin opcode (0xEx), (see https://github.com/linux-nvme/nvme-cli/blob/master/plugins/toshiba/toshiba-nvme.c). One of SCT command is WRITE_SAME to write a fixed pattern on a [large] region. SCT specification allows the pattern to be specified, but not all devices support it. That command is optional, so it may not be implemented by Toshiba devices.\n\nAnyhow, the point is as long as we left admin ioctl open, we fully expose the drive to user space. Vendors can have weird test/support commands, may not even document them externally. We could filter out vendor specific opcodes, but there are legit uses, that report extra information that could be useful for error reporting.",
+      "parentUuid": "75aedb48_cd2e000f",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e867e8df_a9fa14f4",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 2

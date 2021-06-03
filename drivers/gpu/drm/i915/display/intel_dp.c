@@ -4161,8 +4161,17 @@ static void chv_dp_post_pll_disable(struct intel_atomic_state *state,
 	chv_phy_post_pll_disable(encoder, old_crtc_state);
 }
 
+<<<<<<< HEAD   (d96963 CHROMIUM: Support legacy name for dw9807-vcm)
 static u8 intel_dp_voltage_max_2(struct intel_dp *intel_dp,
 				 const struct intel_crtc_state *crtc_state)
+=======
+/*
+ * Fetch AUX CH registers 0x202 - 0x207 which contain
+ * link status information
+ */
+bool
+intel_dp_get_link_status(struct intel_dp *intel_dp, u8 *link_status)
+>>>>>>> BRANCH (70154d Linux 5.4.124)
 {
 	return DP_TRAIN_VOLTAGE_SWING_LEVEL_2;
 }
@@ -5655,10 +5664,28 @@ intel_dp_check_mst_status(struct intel_dp *intel_dp)
 	struct drm_i915_private *i915 = dp_to_i915(intel_dp);
 	bool link_ok = true;
 
+<<<<<<< HEAD   (d96963 CHROMIUM: Support legacy name for dw9807-vcm)
 	drm_WARN_ON_ONCE(&i915->drm, intel_dp->active_mst_links < 0);
 
 	for (;;) {
 		u8 esi[DP_DPRX_ESI_LEN] = {};
+=======
+	if (intel_dp->is_mst) {
+		/*
+		 * The +2 is because DP_DPRX_ESI_LEN is 14, but we then
+		 * pass in "esi+10" to drm_dp_channel_eq_ok(), which
+		 * takes a 6-byte array. So we actually need 16 bytes
+		 * here.
+		 *
+		 * Somebody who knows what the limits actually are
+		 * should check this, but for now this is at least
+		 * harmless and avoids a valid compiler warning about
+		 * using more of the array than we have allocated.
+		 */
+		u8 esi[DP_DPRX_ESI_LEN+2] = {};
+		int ret = 0;
+		int retry;
+>>>>>>> BRANCH (70154d Linux 5.4.124)
 		bool handled;
 		int retry;
 

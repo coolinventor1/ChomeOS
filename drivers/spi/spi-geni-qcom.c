@@ -680,7 +680,11 @@ static int spi_geni_probe(struct platform_device *pdev)
 	if (IS_ERR(clk))
 		return PTR_ERR(clk);
 
+<<<<<<< HEAD   (d96963 CHROMIUM: Support legacy name for dw9807-vcm)
 	spi = spi_alloc_master(dev, sizeof(*mas));
+=======
+	spi = devm_spi_alloc_master(&pdev->dev, sizeof(*mas));
+>>>>>>> BRANCH (70154d Linux 5.4.124)
 	if (!spi)
 		return -ENOMEM;
 
@@ -752,11 +756,15 @@ static int spi_geni_probe(struct platform_device *pdev)
 spi_geni_probe_free_irq:
 	free_irq(mas->irq, spi);
 spi_geni_probe_runtime_disable:
+<<<<<<< HEAD   (d96963 CHROMIUM: Support legacy name for dw9807-vcm)
 	pm_runtime_disable(dev);
 	spi_master_put(spi);
 	if (mas->se.has_opp_table)
 		dev_pm_opp_of_remove_table(&pdev->dev);
 	dev_pm_opp_put_clkname(mas->se.opp_table);
+=======
+	pm_runtime_disable(&pdev->dev);
+>>>>>>> BRANCH (70154d Linux 5.4.124)
 	return ret;
 }
 

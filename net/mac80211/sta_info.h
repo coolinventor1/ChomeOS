@@ -431,7 +431,11 @@ struct ieee80211_fragment_cache {
 	unsigned int next;
 };
 
+<<<<<<< HEAD   (65f9fc UPSTREAM: drm/ttm/nouveau: don't call tt destroy callback on)
 /*
+=======
+/**
+>>>>>>> BRANCH (a6b2da Linux 4.14.235)
  * The bandwidth threshold below which the per-station CoDel parameters will be
  * scaled to be more lenient (to prevent starvation of slow stations). This
  * value will be scaled by the number of active stations when it is being

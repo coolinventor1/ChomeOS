@@ -20,6 +20,7 @@
 
 #define APU_PD_IPUIF_HW_CG		BIT(0)
 #define APU_PD_RPC_AUTO_BUCK		BIT(1)
+#define APU_PD_ACC			BIT(2)
 #define APU_PD_CAPS(_pd, _x)		((_pd)->data->caps & (_x))
 
 #define MTK_POLL_DELAY_US		10
@@ -49,6 +50,33 @@ static const struct reg_sequence mt8192_rpc_sw_type[] = {
 	{ MT8192_RPC_SW_TYPE6, 0x3 },
 };
 
+/* mt8195 acc_config  */
+#define MT8195_ACC_CFG_SET0	(0x000)
+#define MT8195_ACC_CFG_CLR0	(0x040)
+#define MT8195_ACC_CFG_SET7	(0x01C)
+#define MT8195_ACC_CFG_CLR7	(0x05C)
+
+#define BIT_CGEN_F26M		(0)
+#define BIT_CGEN_PARK		(1)
+#define BIT_CGEN_SOC		(2)
+#define BIT_CGEN_APU		(3)
+#define BIT_CGEN_OUT		(4)
+#define BIT_SEL_PARK		(8)
+#define BIT_SEL_F26M		(9)
+#define BIT_SEL_APU_DIV2	(10)
+#define BIT_SEL_APU		(11)
+#define BIT_SEL_PARK_SRC_OUT	(12)
+#define BIT_INVEN_OUT		(15)
+
+static const struct reg_sequence mt8195_acc_cfg[] = {
+	{ MT8195_ACC_CFG_SET0, BIT(BIT_SEL_APU) },
+	{ MT8195_ACC_CFG_CLR0, BIT(BIT_CGEN_SOC)  },
+	{ MT8195_ACC_CFG_SET0, BIT(BIT_SEL_APU_DIV2) },
+	{ MT8195_ACC_CFG_SET7, BIT(BIT_SEL_APU) },
+	{ MT8195_ACC_CFG_CLR7, BIT(BIT_CGEN_SOC) },
+	{ MT8195_ACC_CFG_SET7, BIT(BIT_SEL_APU_DIV2) },
+};
+
 struct apu_top_domain {
 	u32 spm_ext_buck_iso;
 	u32 spm_ext_buck_iso_mask;
@@ -66,6 +94,15 @@ struct apu_top_domain {
 	u32 pwr_rdy;
 	const struct reg_sequence *rpc_sw_type;
 	int rpc_sw_ntype;
+	u32 ao_ctrl_offset;
+	u32 ao_ctrl_offset_bits;
+	u32 acc_inverse;
+	u32 acc_set;
+	u32 acc_clr;
+	u32 acc2nd_set;
+	u32 acc2nd_clr;
+	const struct reg_sequence *acc_cfg;
+	int acc_cfg_ncfg;
 };
 
 static struct apu_top_domain mt8192_top_reg = {
@@ -86,6 +123,32 @@ static struct apu_top_domain mt8192_top_reg = {
 	.rpc_sw_ntype = ARRAY_SIZE(mt8192_rpc_sw_type),
 };
 
+static struct apu_top_domain mt8195_top_reg = {
+	.spm_ext_buck_iso = 0x3EC,
+	.spm_ext_buck_iso_mask = 0x21,
+	.spm_cross_wake_m01 = 0x670,
+	.wake_apu = BIT(0),
+	.spm_other_pwr = 0x198,
+	.pwr_status = BIT(4),
+	.conn_clr = 0x008,
+	.conn1_clr = 0x008,
+	.vcore_clr = 0x008,
+	.rpc_top_con = 0x000,
+	.rpc_top_con_init_mask = 0x9E,
+	.rpc_top_sel = 0x004,
+	.rpc_top_intf_pwr_rdy = 0x044,
+	.pwr_rdy = BIT(0),
+	.ao_ctrl_offset = 0x024,
+	.ao_ctrl_offset_bits = GENMASK(1, 0),
+	.acc_inverse = 0x0,
+	.acc_set = MT8195_ACC_CFG_SET0,
+	.acc_clr = MT8195_ACC_CFG_CLR0,
+	.acc2nd_set = MT8195_ACC_CFG_SET7,
+	.acc2nd_clr = MT8195_ACC_CFG_SET7,
+	.acc_cfg = mt8195_acc_cfg,
+	.acc_cfg_ncfg = ARRAY_SIZE(mt8195_acc_cfg),
+};
+
 struct apusys {
 	struct device *dev;
 	struct regmap *scpsys;
@@ -93,6 +156,8 @@ struct apusys {
 	struct regmap *conn1;
 	struct regmap *vcore;
 	struct regmap *rpc;
+	struct regmap *acc;
+	struct regmap *ao_ctrl;
 	struct regulator *vsram_supply;
 	const struct apu_pm_data *data;
 	struct genpd_onecell_data pd_data;
@@ -153,6 +218,16 @@ static int apu_top_init_hw(struct apu_domain *pd)
 		regmap_set_bits(apusys->rpc,
 				pd->data->topd->rpc_top_con, APU_BUCK_ELS_EN);
 
+	if (APU_PD_CAPS(pd, APU_PD_ACC)) {
+		ret = regmap_register_patch(apusys->acc,
+					    pd->data->topd->acc_cfg,
+					    pd->data->topd->acc_cfg_ncfg);
+		if (ret < 0) {
+			dev_err(apusys->dev, "Failed to rpc patch: %d\n", ret);
+			return ret;
+		}
+	}
+
 	return 0;
 }
 
@@ -165,9 +240,23 @@ static const struct apu_domain_data apu_domain_data_mt8192[] = {
 	}
 };
 
+static const struct apu_domain_data apu_domain_data_mt8195[] = {
+	{
+		.domain_idx = 0,
+		.name = "apu-top",
+		.caps = APU_PD_RPC_AUTO_BUCK | APU_PD_ACC,
+		.topd = &mt8195_top_reg,
+	}
+};
+
 static const struct apu_pm_data mt8192_apu_pm_data = {
 	.domains_data = apu_domain_data_mt8192,
 	.num_domains = ARRAY_SIZE(apu_domain_data_mt8192),
+};
+
+static const struct apu_pm_data mt8195_apu_pm_data = {
+	.domains_data = apu_domain_data_mt8195,
+	.num_domains = ARRAY_SIZE(apu_domain_data_mt8195),
 };
 
 static int apu_top_power_on(struct generic_pm_domain *genpd)
@@ -218,6 +307,11 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 			goto err_clk;
 	}
 
+	if (APU_PD_CAPS(pd, APU_PD_ACC)) {
+		regmap_write(apusys->acc, pd->data->topd->acc_set, BIT(3));
+		regmap_write(apusys->acc, pd->data->topd->acc2nd_set, BIT(3));
+	}
+
 	regmap_set_bits(apusys->scpsys,
 			pd->data->topd->spm_cross_wake_m01, pd->data->topd->wake_apu);
 
@@ -240,6 +334,10 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 		goto err_clk;
 	}
 
+	if (apusys->ao_ctrl)
+		regmap_clear_bits(apusys->ao_ctrl,
+					pd->data->topd->ao_ctrl_offset,
+					pd->data->topd->ao_ctrl_offset_bits);
 	if (apusys->vcore)
 		regmap_write(apusys->vcore, pd->data->topd->vcore_clr, CG_CLR);
 
@@ -313,6 +411,10 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 			return ret;
 		}
 	} else {
+		if (APU_PD_CAPS(pd, APU_PD_ACC)) {
+			regmap_write(apusys->acc, pd->data->topd->acc_clr, BIT(3));
+			regmap_write(apusys->acc, pd->data->topd->acc2nd_clr, BIT(3));
+		}
 		clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
 	}
 
@@ -522,6 +624,10 @@ static const struct of_device_id apu_pm_of_match[] = {
 		.compatible = "mediatek,mt8192-apu-pm",
 		.data = &mt8192_apu_pm_data,
 	},
+	{
+		.compatible = "mediatek,mt8195-apu-pm",
+		.data = &mt8195_apu_pm_data,
+	},
 	{ }
 };
 
@@ -590,6 +696,16 @@ static int apu_pm_probe(struct platform_device *pdev)
 	apusys->vcore = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-vcore");
 	if (IS_ERR(apusys->vcore))
 		dev_info(dev, "No optional phandle apu-vcore\n");
+
+	/* apusys acc */
+	apusys->acc = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-acc");
+	if (IS_ERR(apusys->acc))
+		dev_info(dev, "No optional phandle apu-acc\n");	
+
+	/* apusys apu-ao */
+	apusys->ao_ctrl = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-ao-ctrl");
+	if (IS_ERR(apusys->ao_ctrl))
+		dev_info(dev, "No optional phandle apu-ao-ctrl\n");
 
 	for_each_available_child_of_node(np, node) {
 		struct generic_pm_domain *domain;

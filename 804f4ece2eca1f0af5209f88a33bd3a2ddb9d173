@@ -171,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69d15e81_a2f73a8d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-04T18:16:44Z",
+      "side": 1,
+      "message": "Then I would like to see a // TODO comment that explains why you\u0027re doing this and how you plan to change it in the future. That way we can remember to follow up and fix this later.",
+      "parentUuid": "73894944_b017e1cc",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "930206fe_46839af6",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -335,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88a7578f_d61675e3",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-04T18:16:44Z",
+      "side": 1,
+      "message": "This looks good to me. One more nitpick: the retry count and the wait time should be #defines and documented.\n\ni.e.\n\n  // Wait up to 1000ms for MTK chip to recover from reset\n  #define RESET_WAIT_MS 100\n  #define RESET_NUM_TRIES 10",
+      "parentUuid": "06c3a5f9_51b229c1",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c0bf81b_8a6652aa",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -458,6 +494,24 @@
       "side": 1,
       "message": "We just reset Bluetooth, please check the following log.\n\n[ 1792.417558] Bluetooth: hci_cmd_timeout() hci0: command 0x0401 tx timeout\n[ 1792.425217] Bluetooth: btusb_mtk_cmd_timeout() hci0: Initiating reset mechanism via uhw\n[ 1792.435466] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d740003a0, value\u003d0x00000001\n[ 1792.445389] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d74000024, value\u003d0x00000000\n[ 1792.455016] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d74000308, value\u003d0x00000000\n[ 1792.467596] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d70002610, value\u003d0x00000000\n[ 1792.477012] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d70002510, value\u003d0x00000400\n[ 1792.486329] Bluetooth: btusb_mtk_cmd_timeout() hci0: Polling Bluetooth Reset CR\n[ 1792.601635] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d70002510, value\u003d0x00000500\n[ 1792.610967] Bluetooth: btusb_mtk_cmd_timeout() hci0: Bluetooth Reset Sucessfully\n[ 1792.618645] Bluetooth: btusb_mtk_cmd_timeout() hci0: device id (7961)\n[ 1795.565792] Bluetooth: btusb_mtk_setup() hci0: Device setup in 2871734 usecs",
       "parentUuid": "b37c9078_a174bf54",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b28fb9_82cfd8e5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-04T18:16:44Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize the USB wouldn\u0027t disconnect and reconnect. In that case, an earlier comment is wrong. \n\n         /*\n\t * Toggle the hard reset line if the platform provides one. The reset\n\t * is going to yank the device off the USB and then replug. So doing\n\t * once is enough. The cleanup is handled correctly on the way out\n\t * (standard USB disconnect), and the new device is detected cleanly\n\t * and bound to the driver again like it should be.\n\t */\n\t \n\nSince MTK\u0027s reset doesn\u0027t force a replug, you should rewrite this comment to describe what is going to happen.\n\nI\u0027m fairly sure this is free from races because cmd_timeout is work scheduled on the main workqueue and all command work + event handling goes through that. Upstream may comment on this further but this looks good to me from inspection.",
+      "parentUuid": "c900847b_17a44b0b",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

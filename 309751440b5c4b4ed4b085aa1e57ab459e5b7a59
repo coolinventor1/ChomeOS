@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367dccda_597e15cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-04T18:16:44Z",
+      "side": 1,
+      "message": "A few more comments but it mostly looks good to me.",
+      "revId": "309751440b5c4b4ed4b085aa1e57ab459e5b7a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06eedc8e_84d3871f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3654,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-06-04T18:16:44Z",
+      "side": 1,
+      "message": "Please change this to bt_dev_dbg",
+      "revId": "309751440b5c4b4ed4b085aa1e57ab459e5b7a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

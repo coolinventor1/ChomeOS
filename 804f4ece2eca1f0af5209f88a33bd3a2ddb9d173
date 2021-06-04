@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c2233b_8d4e0ecf",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3632,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "it means common register.",
+      "parentUuid": "3342df9e_1882ca0a",
+      "range": {
+        "startLine": 3632,
+        "startChar": 16,
+        "endLine": 3632,
+        "endChar": 18
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15533e79_948d0b53",
@@ -132,6 +156,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e3cc48_5e7cdea2",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "I add 1ms delay for bluetooth reset.\n\nBTW, if the read/write uhw failed, we need to do whole chip reset. It\u0027s a long-term reset improvement plan.\n\nFor example,\nerr \u003d btusb_mtk_uhw_reg_write(data, BT_SUBSYS_RST, 0);\nif (err \u003e 0)\n   do whole chip reset.",
+      "parentUuid": "930206fe_46839af6",
+      "range": {
+        "startLine": 3641,
+        "startChar": 1,
+        "endLine": 3641,
+        "endChar": 49
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eedf2c8a_b9982e69",
@@ -145,6 +193,24 @@
       "writtenOn": "2021-06-02T17:59:31Z",
       "side": 1,
       "message": "Why we read the reset pin back?",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dd4c64_e3f5ad90",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3644,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "it\u0027s for debugging purposes.",
+      "parentUuid": "eedf2c8a_b9982e69",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48187886_a2e03311",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "Actually, The procedure need more than 100ms, we poll the specific register until BT_RST_DONE. \n\n+               btusb_mtk_uhw_reg_read(data, BT_MISC, \u0026val);\n+               if ((val \u0026 0x00000100) \u003d\u003d BT_RST_DONE) {\n\n\n[  108.826888] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d70002510, value\u003d0x00000400\n[  108.836217] Bluetooth: btusb_mtk_cmd_timeout() hci0: Polling Bluetooth Reset CR\n[  108.945801] Bluetooth: btusb_mtk_uhw_reg_read() btusb_mtk_uhw_reg_read: reg\u003d70002510, value\u003d0x00000500\n[  108.955126] Bluetooth: btusb_mtk_cmd_timeout() hci0: Bluetooth Reset Sucessfully",
+      "parentUuid": "0ec19998_c59c8cd2",
+      "range": {
+        "startLine": 3646,
+        "startChar": 8,
+        "endLine": 3646,
+        "endChar": 11
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0bf81b_8a6652aa",
@@ -212,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f55be1_16eb624b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "As mentioned above",
+      "parentUuid": "0c0bf81b_8a6652aa",
+      "range": {
+        "startLine": 3647,
+        "startChar": 1,
+        "endLine": 3647,
+        "endChar": 45
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d2b5ae_a4d87b64",
@@ -225,6 +339,30 @@
       "writtenOn": "2021-06-02T17:59:31Z",
       "side": 1,
       "message": "Why read this again? This is not getting used later.",
+      "range": {
+        "startLine": 3651,
+        "startChar": 1,
+        "endLine": 3651,
+        "endChar": 45
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bfa518_48969533",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3651,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:00Z",
+      "side": 1,
+      "message": "I removed it",
+      "parentUuid": "c9d2b5ae_a4d87b64",
       "range": {
         "startLine": 3651,
         "startChar": 1,

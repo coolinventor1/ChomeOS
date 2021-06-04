@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf32b416_2d7ed88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-06-04T08:57:37Z",
+      "side": 1,
+      "message": "Hi Tinghan,\n\nCould you please help to fixup this CL with CL:2939542.\nThank you",
+      "revId": "8eec6641148af96e2e0a3fc57badf0439390d667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d3aab31_b6d3547d",

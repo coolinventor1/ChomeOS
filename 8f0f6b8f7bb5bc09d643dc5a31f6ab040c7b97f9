@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53278ed9_85ba2921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:13:04Z",
+      "side": 1,
+      "message": "Similar to CL:2935451, this actually picked cleanly for me. Same comments as there.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "8f0f6b8f7bb5bc09d643dc5a31f6ab040c7b97f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad75cc5b_a918bd26",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-06-03T15:32:34Z",
       "side": 1,
       "message": "The change resolves a conflict for the patch 8 of the series https://lore.kernel.org/patchwork/cover/1373809/.",
+      "revId": "8f0f6b8f7bb5bc09d643dc5a31f6ab040c7b97f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5147ed12_d0ce966f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:13:04Z",
+      "side": 1,
+      "message": "* Not really a backport, this picks cleanly for me. See comments on the commit message.\n* This was patch 2 of a 2-part series upstream. We took patch #1 in CL:2921712\n* Seems fine to take this.\n",
       "revId": "8f0f6b8f7bb5bc09d643dc5a31f6ab040c7b97f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

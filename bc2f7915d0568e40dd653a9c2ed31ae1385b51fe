@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c681e0df_08568288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:11:02Z",
+      "side": 1,
+      "message": "Interestingly enough, this picks cleanly for me. It may have to do with your \"inexact rename detection\" threshold.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "bc2f7915d0568e40dd653a9c2ed31ae1385b51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69329190_ced8cfeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:11:02Z",
+      "side": 1,
+      "message": "It would have been nice if you said more so I didn\u0027t have to redo the research that you (presumably) already did. Specifically: We earlier picked commit 22a550a306ad (\"coresight: etm4x: Allow etm4x to be built as a module\") which did this rename. Git was smart enough to understand the rename and consider it a clean pick even though we didn\u0027t have every last patch to the file that got renamed. Now we\u0027re picking a patch that landed upstream _before_ the rename.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "bc2f7915d0568e40dd653a9c2ed31ae1385b51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "404be3b1_b192d11d",
@@ -14,6 +60,23 @@
       "writtenOn": "2021-06-03T15:28:08Z",
       "side": 1,
       "message": "The change resolves a conflict for the patch series https://lore.kernel.org/patchwork/cover/1373809/.",
+      "revId": "bc2f7915d0568e40dd653a9c2ed31ae1385b51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5013d9f7_f651df8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:11:02Z",
+      "side": 1,
+      "message": "* Really this is a clean pick. See my comments on the commit message.\n* Fine to take this to make future picks clean--it just adds an entry to the table.\n",
       "revId": "bc2f7915d0568e40dd653a9c2ed31ae1385b51fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

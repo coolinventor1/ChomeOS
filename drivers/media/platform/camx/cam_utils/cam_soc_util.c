@@ -1710,6 +1710,11 @@ int cam_soc_util_release_platform_resource(struct cam_hw_soc_info *soc_info)
 		}
 	}
 
+	for (i = 0; i < soc_info->num_pds; i++) {
+		if (soc_info->pds[i])
+			pm_runtime_disable(soc_info->pds[i]);
+	}
+
 	for (i = soc_info->num_reg_map - 1; i >= 0; i--) {
 		iounmap(soc_info->reg_map[i].mem_base);
 		soc_info->reg_map[i].mem_base = NULL;

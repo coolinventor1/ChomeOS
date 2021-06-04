@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f2692d_1d85a022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-06-04T20:08:24Z",
+      "side": 1,
+      "message": "Hi tjiang@,\n\nThanks for the suggestion. Just FYI, I am going to take a second look at this entire patch sometime next week, refactor it if required, finalize it and send it for upstream review.\n\nRegards,\nManish.",
+      "revId": "dc0f3573a6ed6fd0683ab76ac87c9a0661e0a1e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed380ae4_df58c147",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3627,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-06-04T20:08:24Z",
+      "side": 1,
+      "message": "Instead of returning remaining bytes, it\u0027ll be better if dmp_hdr() returns the number of bytes written.\n\nSo, with that change, the code will look like:\n\nread \u003d hdev-\u003edmp_hdr(hdev, ptr, rem);\nrem -\u003d read;\nptr +\u003d read;",
+      "range": {
+        "startLine": 3625,
+        "startChar": 0,
+        "endLine": 3627,
+        "endChar": 0
+      },
+      "revId": "dc0f3573a6ed6fd0683ab76ac87c9a0661e0a1e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

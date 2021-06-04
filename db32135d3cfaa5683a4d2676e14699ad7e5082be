@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e60f1b5_3f512545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-04T21:07:30Z",
+      "side": 1,
+      "message": "This may cause some warnings until we resolve the component driver stuff and disable i2c irq at shutdown time.",
+      "revId": "db32135d3cfaa5683a4d2676e14699ad7e5082be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

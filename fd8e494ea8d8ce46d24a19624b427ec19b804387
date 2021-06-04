@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3eed17_c27d184a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:50:03Z",
+      "side": 1,
+      "message": "I guess I could plausibly see someone using this in the future on a Chromebook, but presumably if that ever happens they can revert this.",
+      "revId": "fd8e494ea8d8ce46d24a19624b427ec19b804387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

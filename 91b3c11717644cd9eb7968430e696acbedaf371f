@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "913b99af_1a7da7ef",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-04T00:58:44Z",
+      "side": 1,
+      "message": "We are to enable that thing only when we have the slc configured, thus factory shall not be a problem if we do things right within the startup script.\n\nDo you have an example of a vendor specific command we need now or may need within next year or two? By that time we may already have a more complex solution for integrity/encryption. I could add more comments around on why, but even the commit message is descriptive enough on what is going on. And adding vendor specific things should not be a big problem - we can always check some additional parameters in order to allow or prohibit certain types of operations. And in general, it doesn\u0027t sound like a great idea to create snowflakes in our system which would rely on a specific vendor.\n\nHaving this solution doesn\u0027t mean we are giving up on looking into other directions, but if we can convince ourselves it is a workable solution for now - that is good enough.",
+      "parentUuid": "d1ccc59f_71ce9ec8",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e867e8df_a9fa14f4",

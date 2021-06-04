@@ -413,6 +413,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a5e9c6_47234143",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3655,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:58Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c47a20eb_57ab5817",
+      "range": {
+        "startLine": 3655,
+        "startChar": 38,
+        "endLine": 3655,
+        "endChar": 41
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "601c8488_8da01947",
@@ -426,6 +450,30 @@
       "writtenOn": "2021-06-02T17:59:31Z",
       "side": 1,
       "message": "This line is not needed. \nBTUSB_HW_RESET_ACTIVE will be cleared if reset succeed. Otherwise, it should be stayed at 1 to indicate the last reset is failed or not finished.",
+      "range": {
+        "startLine": 3664,
+        "startChar": 1,
+        "endLine": 3664,
+        "endChar": 48
+      },
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01467600_a37803b5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-04T17:09:58Z",
+      "side": 1,
+      "message": "Yes, we need to clear the BTUSB_HW_RESET_ACTIVE if reset succeed.\nOtherwise, we will keep the flag if reset failed.",
+      "parentUuid": "601c8488_8da01947",
       "range": {
         "startLine": 3664,
         "startChar": 1,

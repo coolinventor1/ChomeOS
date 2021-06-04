@@ -22,6 +22,30 @@
       },
       "revId": "8eec6641148af96e2e0a3fc57badf0439390d667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0f1d3a_d78dcb95",
+        "filename": "drivers/gpu/arm/valhall/gpu/mali_kbase_gpu_id.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-06-04T06:43:29Z",
+      "side": 1,
+      "message": "Fixed in 2939542 thanks",
+      "parentUuid": "6d3aab31_b6d3547d",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "8eec6641148af96e2e0a3fc57badf0439390d667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

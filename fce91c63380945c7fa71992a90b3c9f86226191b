@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed57ddc_1f715dc1",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-06-04T02:39:18Z",
+      "side": 1,
+      "message": "Fixup in CL:2939542",
+      "parentUuid": "d06677cc_cea6c150",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "fce91c63380945c7fa71992a90b3c9f86226191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88ec250_9a1361d1",
@@ -71,6 +95,48 @@
       "writtenOn": "2021-06-02T09:21:52Z",
       "side": 1,
       "message": "GPU_ID2_VERSION",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "fce91c63380945c7fa71992a90b3c9f86226191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bf397e_7fcfe4e7",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-06-04T02:39:18Z",
+      "side": 1,
+      "message": "Fixup in CL:2939542",
+      "parentUuid": "e88ec250_9a1361d1",
+      "revId": "fce91c63380945c7fa71992a90b3c9f86226191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a178725c_61e80029",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-06-04T02:39:18Z",
+      "side": 1,
+      "message": "Fixup in CL:2939542",
+      "parentUuid": "6c43e2f9_3b7c6c05",
       "range": {
         "startLine": 51,
         "startChar": 3,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c837d1_e134aee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T22:12:02Z",
+      "side": 1,
+      "message": "This LGTM, but I think you need to change the ordering or squash this into the previous patch. Specifically our normal builds will yell about this and all warnings are considered errors. Thus if you try to compile the parent patch it will fail to compile in our build system. That\u0027s not ideal.",
+      "revId": "5bda36f0203113063da4bee8240f5646cf195463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "The change resolves a conflict for upcoming patch series https://lore.kernel.org/patchwork/cover/1373809/.",
       "revId": "9a9dc35560cf11d496ceeee704f461d25644409f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150e937c_8bfdde5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:10:22Z",
+      "side": 1,
+      "message": "* Singleton cleanup patch.\n* Easy to see that this is fine.\n* Nice to make future patches pick more cleanly.",
+      "revId": "9a9dc35560cf11d496ceeee704f461d25644409f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ccc59f_71ce9ec8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-04T00:43:21Z",
+      "side": 1,
+      "message": "allowlist is dicey: for instance, if we need to configure namespaces (for SLC swap) at factory time, you many need vendor specific commands. [it may be moot if we disable LSM during the factory flow].\nAlso, if in the future we need to report vendor specific log in debugd, you will open more commands that may do something else on other devices. In few years when the need arises, we will forget why we clamped them to begin with.",
+      "parentUuid": "654156c6_7e8340d3",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e867e8df_a9fa14f4",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 2

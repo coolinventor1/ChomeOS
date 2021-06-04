@@ -16,6 +16,23 @@
       "message": "[7/31] of the patch series https://lore.kernel.org/patchwork/cover/1373809/.",
       "revId": "4f589adbd9e32c2000d15e09726d12a9f2f0887d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaf2f33_218cc387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-04T21:12:46Z",
+      "side": 1,
+      "message": "* Patch 5 of a 28-part series posted to lists.\n* We previously picked patch #2 in CL:2930674 since it was a Fix.\n* In this review chain are patches 1, 3, 4, 5, 6.\n* No obvious missing dependencies.\n* I don\u0027t think we have a burning need for this series, but if it makes future patches that we care about easier to pick then it should be fine.\n",
+      "revId": "4f589adbd9e32c2000d15e09726d12a9f2f0887d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

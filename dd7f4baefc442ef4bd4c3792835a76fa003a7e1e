@@ -16,6 +16,24 @@
       "message": "Please add the second bug number here as well.",
       "revId": "dd7f4baefc442ef4bd4c3792835a76fa003a7e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b930f8_52877295",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-06-04T22:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112b86c7_1e3bae17",
+      "revId": "dd7f4baefc442ef4bd4c3792835a76fa003a7e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

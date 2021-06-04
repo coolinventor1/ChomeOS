@@ -16,6 +16,75 @@
       "message": "Per upstream maintainer\u0027s request, this patch is split out from the next patch \"PRE-UPSTREAM: Bluetooth: Support the quality report events\".",
       "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3422d0_7b19e5e5",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-06-04T08:02:17Z",
+      "side": 1,
+      "message": "should mask be printed in hex?",
+      "range": {
+        "startLine": 824,
+        "startChar": 41,
+        "endLine": 824,
+        "endChar": 43
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692b01a4_ba12f958",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-06-04T08:02:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 872,
+        "startChar": 41,
+        "endLine": 872,
+        "endChar": 43
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbdf48b_701ad862",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-06-04T08:02:17Z",
+      "side": 1,
+      "message": "should this log be printed after `trace_enable` is retrieved successfully by the next line?",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 872,
+        "endChar": 1
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

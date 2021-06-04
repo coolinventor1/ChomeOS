@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654156c6_7e8340d3",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-04T00:36:18Z",
+      "side": 1,
+      "message": "But do we use any of vendor specific codes and if so, we could have an allow list on those to? Adding allowlist filtering for standard commands is trivial, added some allow list, PTAL.",
+      "parentUuid": "2ad5ebec_7cfdd8c5",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e867e8df_a9fa14f4",

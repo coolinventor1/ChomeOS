@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc98adf9_479a9a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-04T21:22:17Z",
+      "side": 1,
+      "message": "33ecfe23b2982 (UPSTREAM: fs-verity: use smp_load_acquire() for -\u003ei_verity_info, 2020-08-04) is missing.",
+      "revId": "71e486075c965406fac2f6b91048042f0c100e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a492dd_557f31f4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1359576
+      },
+      "writtenOn": "2021-06-04T02:24:03Z",
+      "side": 1,
+      "message": "I am rather for locking down and if we later need custom commands we can re-enable as needed and as reviewed. In other words a black list means we don\u0027t have to discuss anything until there is a reason to open the list up for which we have no proof yet.",
+      "parentUuid": "913b99af_1a7da7ef",
+      "revId": "91b3c11717644cd9eb7968430e696acbedaf371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e867e8df_a9fa14f4",

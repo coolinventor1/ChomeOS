@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63e7afb_b9a453f3",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-06-05T07:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3422d0_7b19e5e5",
+      "range": {
+        "startLine": 824,
+        "startChar": 41,
+        "endLine": 824,
+        "endChar": 43
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "692b01a4_ba12f958",
@@ -77,6 +101,54 @@
       "writtenOn": "2021-06-04T08:02:17Z",
       "side": 1,
       "message": "should this log be printed after `trace_enable` is retrieved successfully by the next line?",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 872,
+        "endChar": 1
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7412de0_e3057628",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-06-05T07:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692b01a4_ba12f958",
+      "range": {
+        "startLine": 872,
+        "startChar": 41,
+        "endLine": 872,
+        "endChar": 43
+      },
+      "revId": "a71ade7e2cfc97b8382ee8fdce0b25e2ed1f22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267d913d_6ddbc10e",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-06-05T07:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbdf48b_701ad862",
       "range": {
         "startLine": 872,
         "startChar": 0,

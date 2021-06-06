@@ -16,6 +16,24 @@
       "message": "sanitize and format needed for factory RMA flow (see src/platform2/secure-wipe/secure-wipe.sh)",
       "revId": "f6721a4a1e4d49169cf4cce03c8f0740308b685d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d71058_77b37ea5",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2021-06-06T23:40:49Z",
+      "side": 1,
+      "message": "Please note, that this CL only adds a mechanism, it doesn\u0027t make the nvme locked down by default on its own. The actual lockdown would happen by issuing certain operation to securityfs during startup (with modified chromeos_startup script). While modifying the stratup script, we can add checks for all kind of situations: do we already have SLC configured, is it a factory flow, is it a recovery image and so on and trigger swap setup and lockdown only when certain conditions are met (e.g. production image with SLC configured).",
+      "parentUuid": "2c08dfc2_f6a97256",
+      "revId": "f6721a4a1e4d49169cf4cce03c8f0740308b685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

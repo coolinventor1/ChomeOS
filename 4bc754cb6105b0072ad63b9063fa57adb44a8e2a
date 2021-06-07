@@ -70,6 +70,30 @@
       },
       "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6088a5_83796771",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-07T17:50:03Z",
+      "side": 1,
+      "message": "It is on samus (EOL in 91) and dragon (pixel C/android).",
+      "parentUuid": "d86034f5_94fa14ef",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "4bc754cb6105b0072ad63b9063fa57adb44a8e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "This piece of code only exists in Chrome tree not upstream. Should we remove it from Chrome tree?",
       "revId": "01e4f5939d290dceeb40a98abe27ca483ab72ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c337cc02_e2d3db61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-07T19:48:48Z",
+      "side": 1,
+      "message": "Was that a local change in CrOS, or did it exist upstream and was subsequently removed? If the former, we should revert the CrOS patch. If the latter, we should sync up with upstream to get the change from there.",
+      "parentUuid": "839454d6_1ef728a6",
+      "revId": "01e4f5939d290dceeb40a98abe27ca483ab72ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

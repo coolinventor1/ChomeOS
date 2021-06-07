@@ -705,16 +705,23 @@ static void iommu_dma_sync_single_for_cpu(struct device *dev,
 	arch_sync_dma_for_cpu(phys, size, dir);
 }
 
-static void iommu_dma_sync_single_for_device(struct device *dev,
-		dma_addr_t dma_handle, size_t size, enum dma_data_direction dir)
+static void __iommu_dma_sync_single_for_device(struct device *dev,
+		phys_addr_t phys, dma_addr_t dma_handle,
+		size_t size, enum dma_data_direction dir)
 {
-	phys_addr_t phys;
-
 	if (dev_is_dma_coherent(dev))
 		return;
 
-	phys = iommu_iova_to_phys(iommu_get_dma_domain(dev), dma_handle);
+	if (phys == 0)
+		phys = iommu_iova_to_phys(iommu_get_dma_domain(dev),
+					  dma_handle);
 	arch_sync_dma_for_device(phys, size, dir);
+}
+
+static void iommu_dma_sync_single_for_device(struct device *dev,
+		dma_addr_t dma_handle, size_t size, enum dma_data_direction dir)
+{
+	__iommu_dma_sync_single_for_device(dev, 0, dma_handle, size, dir);
 }
 
 static void iommu_dma_sync_sg_for_cpu(struct device *dev,
@@ -755,9 +762,10 @@ static dma_addr_t iommu_dma_map_page(struct device *dev, struct page *page,
 	dma_addr_t dma_handle;
 
 	dma_handle = __iommu_dma_map(dev, phys, size, prot, dma_get_mask(dev));
-	if (!coherent && !(attrs & DMA_ATTR_SKIP_CPU_SYNC) &&
+	if (!(attrs & DMA_ATTR_SKIP_CPU_SYNC) &&
 	    dma_handle != DMA_MAPPING_ERROR)
-		arch_sync_dma_for_device(phys, size, dir);
+		__iommu_dma_sync_single_for_device(dev, phys,
+						   dma_handle, size, dir);
 	return dma_handle;
 }
 

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79acc490_9a816a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-07T18:06:24Z",
+      "side": 1,
+      "message": "Link the chromeos_startup change that enables the lockdown for reference.",
+      "revId": "f6721a4a1e4d49169cf4cce03c8f0740308b685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c08dfc2_f6a97256",

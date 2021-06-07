@@ -262,6 +262,7 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 	unsigned int offset;
 	unsigned int i;
 	unsigned int application;
+	bool dg_tsn_high_quirk = false;
 
 	application = hid_lookup_collection(parser, HID_COLLECTION_APPLICATION);
 
@@ -300,6 +301,19 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 	usages = max_t(unsigned, parser->local.usage_index,
 				 parser->global.report_count);
 
+	/* Recognize a Usage(Digitizers.Transducer Serial Number) of 64 bits,
+	 * and split it into a single 32-bit Transducer Serial Number followed
+	 * by a Transducer Serial Number Word 2.
+	 */
+	if (unlikely(usages == 1
+	    && parser->global.report_size == 64
+	    && parser->local.usage[0]== (HID_UP_DIGITIZER | 0x005b)
+	    && parser->global.report_count == 1
+	    && parser->local.usage_index == 1)) {
+	    dg_tsn_high_quirk = true;
+	    usages = 2;
+	}
+
 	field = hid_register_field(report, usages);
 	if (!field)
 		return 0;
@@ -314,6 +328,8 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 		if (i >= parser->local.usage_index)
 			j = parser->local.usage_index - 1;
 		field->usage[i].hid = parser->local.usage[j];
+		if (i >= parser->local.usage_index && dg_tsn_high_quirk)
+			field->usage[i].hid = (HID_UP_DIGITIZER | 0x006e);
 		field->usage[i].collection_index =
 			parser->local.collection_index[j];
 		field->usage[i].usage_index = i;
@@ -332,6 +348,11 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 	field->physical_maximum = parser->global.physical_maximum;
 	field->unit_exponent = parser->global.unit_exponent;
 	field->unit = parser->global.unit;
+
+	if (dg_tsn_high_quirk) {
+		field->report_size = 32;
+		field->report_count = 2;
+	}
 
 	return 0;
 }

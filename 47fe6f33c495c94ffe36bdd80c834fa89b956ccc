@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86344635_17d4949a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457792
+      },
+      "writtenOn": "2021-06-07T21:58:33Z",
+      "side": 1,
+      "message": "Error when running hook script:\n\n[COMMIT 4/5 47fe6f33c495] BACKPORT: FROMLIST: dma-buf: Rename dma_resv helpers from _rcu to _unlocked (v2)\n[FAILED] chromiumos/third_party/kernel: checkpatch_check\n    ./scripts/checkpatch.pl errors/warnings\n    \n    WARNING: Prefer \u0027unsigned int *\u0027 to bare use of \u0027unsigned *\u0027\n    #119: FILE: drivers/dma-buf/dma-resv.c:434:\n    +\t\t\t\t unsigned *pshared_count,\n    \n    WARNING: Prefer \u0027unsigned int *\u0027 to bare use of \u0027unsigned *\u0027\n    #870: FILE: include/linux/dma-resv.h:283:\n    +\t\t\t\t unsigned *pshared_count,\n    \n    total: 0 errors, 2 warnings, 599 lines checked\n    \n    NOTE: For some of the reported defects, checkpatch may be able to\n          mechanically convert to the typical style using --fix or --fix-inplace.\n    \n    \"[PATCH] BACKPORT: FROMLIST: dma-buf: Rename dma_resv helpers from\" has style problems, please review.\n    \n    NOTE: Ignored message types: FILE_PATH_CHANGES GERRIT_CHANGE_ID\n    \n    NOTE: If any of the errors are false positives, please report\n          them to the maintainer, see CHECKPATCH in MAINTAINERS.\n          them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "47fe6f33c495c94ffe36bdd80c834fa89b956ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

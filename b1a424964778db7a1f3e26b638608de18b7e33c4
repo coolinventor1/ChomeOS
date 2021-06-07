@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3d2ea6_49f26823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2021-06-07T04:30:50Z",
+      "side": 1,
+      "message": "Verified the full series on Brya I2S and SNDW with required FW / TPLG side laoded.",
+      "revId": "b1a424964778db7a1f3e26b638608de18b7e33c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

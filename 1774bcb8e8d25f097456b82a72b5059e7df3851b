@@ -16,6 +16,23 @@
       "message": "Hi Miguel / Marcheu, can you please review this patch?\n\nThanks,\n\nRajat",
       "revId": "1774bcb8e8d25f097456b82a72b5059e7df3851b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b707b59b_ffa73a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-06-07T18:18:07Z",
+      "side": 1,
+      "message": "Non-owner LGTM",
+      "revId": "1774bcb8e8d25f097456b82a72b5059e7df3851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

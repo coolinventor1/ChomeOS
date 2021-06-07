@@ -70,6 +70,24 @@
       "parentUuid": "f8b24a2a_1e005a66",
       "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cc4558_9fe0fb57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-07T21:03:55Z",
+      "side": 1,
+      "message": "I think the original claim of TEO was that it improved IO-bound tasks. See \u003chttps://crbug.com/1039194#c3\u003e. So it\u0027d be interesting to know if eMMC (b:162365396), USB (b:162092313), or WiFi (b:184764472) was faster. For power, it\u0027s more just verifying that we didn\u0027t take a nosedive on PLT because of this. Probably Matthias or Mengqi should just be aware and make sure PLT isn\u0027t terrible after this.\n\nGiven that this is UPSTREAM, though, it\u0027s probably fine to just take it assuming we don\u0027t see anything terrible?",
+      "parentUuid": "3cd3b453_77b56e24",
+      "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

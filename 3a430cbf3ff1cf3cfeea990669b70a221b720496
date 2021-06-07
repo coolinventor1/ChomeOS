@@ -16,6 +16,24 @@
       "message": "Did you notice any benefits of this? Better latency? Battery life? IO bandwidth?",
       "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0fc0a1_934ab40c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-07T20:36:12Z",
+      "side": 1,
+      "message": "I didn\u0027t run any tests to compare perf. Is there something I can do? I\u0027ll look in the TEO bug and maybe there\u0027s something in there.",
+      "parentUuid": "765b16d2_8686e01b",
+      "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

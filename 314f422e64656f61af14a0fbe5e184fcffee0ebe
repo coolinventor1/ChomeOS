@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b35471_80a14304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-07T19:58:24Z",
+      "side": 1,
+      "message": "The patch that was 1 patch earlier in the series and landed immediately before states that this patch and the next one won\u0027t work properly without it. Please pick the whole series:\n\n```\n060e3535adf5 cpuidle: menu: Take negative \"sleep length\" values into account\n030adec9f68e cpuidle: teo: Take negative \"sleep length\" values into account\nd3c33be1f350 cpuidle: teo: Adjust handling of very short idle times\n2ab80d46fead cpuidle: Use s64 as exit_latency_ns and target_residency_ns data type\n4c81cb7e6443 tick/nohz: Improve tick_nohz_get_next_hrtimer() kerneldoc\n```",
+      "revId": "314f422e64656f61af14a0fbe5e184fcffee0ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

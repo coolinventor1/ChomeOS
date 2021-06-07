@@ -2937,6 +2937,7 @@ static int btusb_setup_intel_newgen(struct hci_dev *hdev)
 	char ddcname[64];
 	int err;
 	struct intel_version_tlv version;
+	struct intel_offload_usecases usecases;
 
 	bt_dev_dbg(hdev, "");
 
@@ -2989,6 +2990,13 @@ static int btusb_setup_intel_newgen(struct hci_dev *hdev)
 	hci_dev_clear_flag(hdev, HCI_QUALITY_REPORT);
 	bt_dev_dbg(hdev, "HCI_QUALITY_REPORT cleared");
 #endif
+
+	err = btintel_read_offload_usecases(hdev, &usecases);
+	if (!err) {
+		/* set get_data_path callback if offload is supported */
+		if (usecases.preset[0] & 0x03)
+			hdev->get_data_path = btintel_get_data_path;
+	}
 
 	/* Read the Intel version information after loading the FW  */
 	err = btintel_read_version_tlv(hdev, &version);

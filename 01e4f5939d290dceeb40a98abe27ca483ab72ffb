@@ -51,6 +51,24 @@
       "parentUuid": "839454d6_1ef728a6",
       "revId": "01e4f5939d290dceeb40a98abe27ca483ab72ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353c4387_5ec99e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2021-06-08T06:15:41Z",
+      "side": 1,
+      "message": "Hello, the patch was a Android only patch which was never present in drm upstream code.",
+      "parentUuid": "c337cc02_e2d3db61",
+      "revId": "01e4f5939d290dceeb40a98abe27ca483ab72ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,7 @@
 #include <linux/platform_device.h>
 
 #include "mtk-eint.h"
+static int wakeup_num;
 
 #define MTK_EINT_EDGE_SENSITIVE           0
 #define MTK_EINT_LEVEL_SENSITIVE          1
@@ -331,6 +332,7 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 			offset = __ffs(status);
 			mask_offset = eint_num >> 5;
 			index = eint_num + offset;
+			wakeup_num = index;
 			virq = irq_find_mapping(eint->domain, index);
 			status &= ~BIT(offset);
 
@@ -394,6 +396,7 @@ EXPORT_SYMBOL_GPL(mtk_eint_do_suspend);
 int mtk_eint_do_resume(struct mtk_eint *eint)
 {
 	mtk_eint_chip_write_mask(eint, eint->base, eint->cur_mask);
+	pr_err("EINT: wakeup eint num is %d\n", wakeup_num);
 
 	return 0;
 }

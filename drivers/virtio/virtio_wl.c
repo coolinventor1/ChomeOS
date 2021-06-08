@@ -885,7 +885,7 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 	}
 #endif
 	ctrl_send_size = sizeof(*ctrl_send) + vfd_ids_size + len;
-	ctrl_send = kzalloc(ctrl_send_size, GFP_KERNEL);
+	ctrl_send = kvmalloc(ctrl_send_size, GFP_KERNEL | __GFP_ZERO);
 	if (!ctrl_send) {
 		ret = -ENOMEM;
 		goto put_files;
@@ -939,7 +939,7 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 	ret = virtwl_resp_err(ctrl_send->hdr.type);
 
 free_ctrl_send:
-	kfree(ctrl_send);
+	kvfree(ctrl_send);
 put_files:
 	for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
 		if (vfd_files[i].file)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feef71ca_a387c103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-06-08T21:41:37Z",
+      "side": 1,
+      "message": "This is ready to go on 5.4.  5.10 will take longer due to the need to stage a dependent chain of 22 patches that haven\u0027t been CP yet.",
+      "revId": "7cc7ef45f3dc9c4970aaf881e0eb877a679c9fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

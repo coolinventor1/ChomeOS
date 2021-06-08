@@ -33,6 +33,23 @@
       "message": "Soundwire codecs are not listed after adding this config changes",
       "revId": "b1a424964778db7a1f3e26b638608de18b7e33c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdea2ee8_e48a259e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2021-06-08T03:15:08Z",
+      "side": 1,
+      "message": "SNDW configs are added in new patch",
+      "revId": "b1a424964778db7a1f3e26b638608de18b7e33c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

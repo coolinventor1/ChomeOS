@@ -8,6 +8,7 @@
 #include <linux/context_tracking.h>
 #include <linux/ptrace.h>
 #include <linux/thread_info.h>
+#include <linux/ftrace.h>
 
 #include <asm/cpufeature.h>
 #include <asm/daifflags.h>

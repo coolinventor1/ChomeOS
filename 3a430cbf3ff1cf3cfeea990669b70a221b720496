@@ -124,6 +124,24 @@
       "parentUuid": "9ed12e76_29df38b3",
       "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3622e22c_748bc80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-06-08T06:51:45Z",
+      "side": 1,
+      "message": "In kukui, there were noticeable differences only in small size video decodings(e.g. CtsVideoTestCases::testMpeg4Goog0Perf0176x0144) or small/random sized IOs (hardware_StorageFio::16k_read_read_bw). Those should involve many many IO completion IRQs(so it affects mostly to cpu0\u0027s peripheral irq latencies) + system shouldn\u0027t be busy.\n\nMany benchmarks depends on timer sleeps which is easily predictable by all governors and most chromeos functional test cases make system too busy.\n\nMaybe I can do some quick tests on asurada /trogdor soon.",
+      "parentUuid": "74414c9d_5e496fb3",
+      "revId": "3a430cbf3ff1cf3cfeea990669b70a221b720496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Could you take a look? This should help us get rid of that \"cannot get a control value: Bitrate\" error. Thanks!",
       "revId": "cb5f31b3dcdb8c744e071c7ec503c4e4f459d5c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e752b2a5_5e8a898d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123360
+      },
+      "writtenOn": "2021-06-08T03:50:14Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "cb5f31b3dcdb8c744e071c7ec503c4e4f459d5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

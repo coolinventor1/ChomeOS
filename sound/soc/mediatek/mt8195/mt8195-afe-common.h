@@ -174,7 +174,7 @@ struct mt8195_afe_private {
 #endif
 	int afe_on_ref_cnt;
 	int top_cg_ref_cnt[MT8195_TOP_CG_NUM];
-	spinlock_t afe_ctrl_lock;
+	spinlock_t afe_ctrl_lock;	/* Lock for afe control */
 	struct mtk_dai_memif_irq_priv irq_priv[MT8195_AFE_IRQ_NUM];
 	struct mtkaif_param mtkaif_params;
 

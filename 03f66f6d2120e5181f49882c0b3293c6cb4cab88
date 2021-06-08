@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0b5ed9_efde6a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-08T07:35:07Z",
+      "side": 1,
+      "message": "Added the 2 following patches fixing the current commit (+cq-depend):\n6740de94 coresight: cti: Fix error handling in probe - CL:2942895\n984f37ef coresight: cti: Write regsiters directly in cti_enable_hw() - CL:2942896",
+      "revId": "03f66f6d2120e5181f49882c0b3293c6cb4cab88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

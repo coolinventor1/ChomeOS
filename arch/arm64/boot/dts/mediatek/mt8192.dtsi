@@ -1641,6 +1641,20 @@
 				 <&gce 1 CMDQ_THR_PRIO_HIGHEST 1>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			disp_ovl0 = <&ovl0>; /* debug only */
+			disp_ovl0_2l = <&ovl_2l0>; /* debug only */
+			disp_ovl2_2l = <&ovl_2l2>; /* debug only */
+			disp_rdma0 = <&rdma0>; /* debug only */
+			disp_rdma4 = <&rdma4>; /* debug only */
+			disp_color0 = <&color0>; /* debug only */
+			disp_ccorr0 = <&ccorr0>; /* debug only */
+			disp_aal0 = <&aal0>; /* debug only */
+			disp_gamma0 = <&gamma0>; /* debug only */
+			disp_postmask0 = <&postmask0>;
+			disp_dither0 = <&dither0>; /* debug only */
+			disp_dsi0 = <&dsi0>; /* debug only */
+			disp_dpi0 = <&dpi0>; /* debug only */
+			disp_mutex = <&mutex>; /* debug only */
 		};
 
 		mutex: mutex@14001000 {

@@ -16,6 +16,24 @@
       "message": "Didn\u0027t see you add the file.  In which CL?",
       "revId": "743479b7edfed39ceff0a4a22983bae73be971b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac865f51_d61fc3a1",
+        "filename": "drivers/watchdog/mtk_wdt.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1493632
+      },
+      "writtenOn": "2021-06-08T08:02:35Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2781412",
+      "parentUuid": "9f55c4fd_ea6566f3",
+      "revId": "743479b7edfed39ceff0a4a22983bae73be971b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

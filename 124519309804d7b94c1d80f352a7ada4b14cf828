@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84335c40_866d1c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T18:51:58Z",
+      "side": 1,
+      "message": "* We want this anyway since it fixes CL:2163987, which we picked.\n* Singleton fix. https://patchwork.kernel.org/project/linux-arm-kernel/patch/20200819211015.28448-2-mike.leach@linaro.org/\n",
+      "revId": "124519309804d7b94c1d80f352a7ada4b14cf828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

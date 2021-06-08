@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b62700a_751b2c8e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2439,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-06-08T07:43:26Z",
+      "side": 1,
+      "message": "I think we just can call create_freezable_workqueue() here.",
+      "range": {
+        "startLine": 2439,
+        "startChar": 24,
+        "endLine": 2439,
+        "endChar": 39
+      },
+      "revId": "56acbb07c972ba85547de694ac24be586f783d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

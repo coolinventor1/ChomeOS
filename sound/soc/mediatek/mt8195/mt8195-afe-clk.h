@@ -181,12 +181,12 @@ int mt8195_afe_enable_clk(struct mtk_base_afe *afe, struct clk *clk);
 void mt8195_afe_disable_clk(struct mtk_base_afe *afe, struct clk *clk);
 int mt8195_afe_prepare_clk(struct mtk_base_afe *afe, struct clk *clk);
 void mt8195_afe_unprepare_clk(struct mtk_base_afe *afe, struct clk *clk);
-int mt8195_afe_clk_enable(struct mtk_base_afe *afe, struct clk *clk);
-void mt8195_afe_clk_disable(struct mtk_base_afe *afe, struct clk *clk);
+int mt8195_afe_enable_clk_atomic(struct mtk_base_afe *afe, struct clk *clk);
+void mt8195_afe_disable_clk_atomic(struct mtk_base_afe *afe, struct clk *clk);
 int mt8195_afe_set_clk_rate(struct mtk_base_afe *afe, struct clk *clk,
-	unsigned int rate);
+			    unsigned int rate);
 int mt8195_afe_set_clk_parent(struct mtk_base_afe *afe, struct clk *clk,
-	struct clk *parent);
+			      struct clk *parent);
 int mt8195_afe_enable_main_clock(struct mtk_base_afe *afe);
 int mt8195_afe_disable_main_clock(struct mtk_base_afe *afe);
 int mt8195_afe_enable_top_cg(struct mtk_base_afe *afe, unsigned int cg_type);

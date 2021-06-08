@@ -51,8 +51,10 @@ static irqreturn_t ipi_nmi_handler(int irq, void *data)
 	if (nmi_cpu_backtrace(get_irq_regs()))
 		ret = IRQ_HANDLED;
 
+#ifdef CONFIG_KGDB
 	if (!kgdb_nmicallback(cpu, get_irq_regs()))
 		ret = IRQ_HANDLED;
+#endif
 
 	return ret;
 }

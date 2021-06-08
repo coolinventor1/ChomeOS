@@ -22,6 +22,30 @@
       },
       "revId": "56acbb07c972ba85547de694ac24be586f783d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95af473f_3db007d5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2439,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-06-08T08:11:03Z",
+      "side": 1,
+      "message": "From https://www.kernel.org/doc/html/latest/core-api/workqueue.html#application-programming-interface-api, `The original create_*workqueue() functions are deprecated and scheduled for removal.`, so I think it\u0027s better to just use alloc_workqueue.",
+      "parentUuid": "6b62700a_751b2c8e",
+      "range": {
+        "startLine": 2439,
+        "startChar": 24,
+        "endLine": 2439,
+        "endChar": 39
+      },
+      "revId": "56acbb07c972ba85547de694ac24be586f783d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

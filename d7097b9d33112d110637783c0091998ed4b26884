@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5492fc89_e593bb98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T18:54:26Z",
+      "side": 1,
+      "message": "* Patch 22 of a 28-part series posted to lists.\n* We\u0027ve already landed 1-5; 6+ are in this series and in order.\n* No obvious missing dependencies.\n* I don\u0027t think we have a burning need for this series, but if it makes future patches that we care about easier to pick then it should be fine.\n",
+      "revId": "d7097b9d33112d110637783c0091998ed4b26884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

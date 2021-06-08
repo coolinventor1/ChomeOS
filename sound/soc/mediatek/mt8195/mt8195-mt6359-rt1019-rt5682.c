@@ -118,6 +118,7 @@ static int mt8195_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 	int test_done_1, test_done_2, test_done_3;
 	int cycle_1, cycle_2, cycle_3;
 	int prev_cycle_1, prev_cycle_2, prev_cycle_3;
+	int chosen_phase_1, chosen_phase_2, chosen_phase_3;
 	int counter;
 	bool mtkaif_calibration_ok;
 	int mtkaif_chosen_phase[MT8195_MTKAIF_MISO_NUM];
@@ -136,7 +137,7 @@ static int mt8195_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 
 	if (IS_ERR(afe_priv->topckgen)) {
 		dev_info(afe->dev, "%s() Cannot find topckgen controller\n",
-			__func__);
+			 __func__);
 		return 0;
 	}
 
@@ -148,8 +149,9 @@ static int mt8195_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 	mtkaif_calibration_num_phase = 42;	/* mt6359: 0 ~ 42 */
 	mtkaif_calibration_ok = true;
 
-	for (phase = 0; phase <= mtkaif_calibration_num_phase &&
-		mtkaif_calibration_ok; phase++) {
+	for (phase = 0;
+	     phase <= mtkaif_calibration_num_phase && mtkaif_calibration_ok;
+	     phase++) {
 		mt6359_set_mtkaif_calibration_phase(cmpnt_codec,
 						    phase, phase, phase);
 
@@ -181,8 +183,8 @@ static int mt8195_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 			/* handle if never test done */
 			if (++counter > 10000) {
 				dev_info(afe->dev, "%s(), test fail, cycle_1 %d, cycle_2 %d, cycle_3 %d, monitor 0x%x\n",
-					__func__,
-					cycle_1, cycle_2, cycle_3, monitor);
+					 __func__,
+					 cycle_1, cycle_2, cycle_3, monitor);
 				mtkaif_calibration_ok = false;
 				break;
 			}
@@ -221,27 +223,40 @@ static int mt8195_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 			break;
 	}
 
-	if (mtkaif_chosen_phase[MT8195_MTKAIF_MISO_0] < 0 ||
-	    mtkaif_chosen_phase[MT8195_MTKAIF_MISO_1] < 0 ||
-	    mtkaif_chosen_phase[MT8195_MTKAIF_MISO_2] < 0)
+	if (mtkaif_chosen_phase[MT8195_MTKAIF_MISO_0] < 0) {
 		mtkaif_calibration_ok = false;
+		chosen_phase_1 = 0;
+	} else {
+		chosen_phase_1 = mtkaif_chosen_phase[MT8195_MTKAIF_MISO_0];
+	}
 
-	if (!mtkaif_calibration_ok)
-		mt6359_set_mtkaif_calibration_phase(cmpnt_codec,
-						    0, 0, 0);
-	else
-		mt6359_set_mtkaif_calibration_phase(cmpnt_codec,
-			mtkaif_chosen_phase[MT8195_MTKAIF_MISO_0],
-			mtkaif_chosen_phase[MT8195_MTKAIF_MISO_1],
-			mtkaif_chosen_phase[MT8195_MTKAIF_MISO_2]);
+	if (mtkaif_chosen_phase[MT8195_MTKAIF_MISO_1] < 0) {
+		mtkaif_calibration_ok = false;
+		chosen_phase_2 = 0;
+	} else {
+		chosen_phase_2 = mtkaif_chosen_phase[MT8195_MTKAIF_MISO_1];
+	}
+
+	if (mtkaif_chosen_phase[MT8195_MTKAIF_MISO_2] < 0) {
+		mtkaif_calibration_ok = false;
+		chosen_phase_3 = 0;
+	} else {
+		chosen_phase_3 = mtkaif_chosen_phase[MT8195_MTKAIF_MISO_2];
+	}
+
+	mt6359_set_mtkaif_calibration_phase(cmpnt_codec,
+					    chosen_phase_1,
+					    chosen_phase_2,
+					    chosen_phase_3);
 
 	mt6359_mtkaif_calibration_disable(cmpnt_codec);
 
 	param->mtkaif_calibration_ok = mtkaif_calibration_ok;
-	for (i = 0; i < MT8195_MTKAIF_MISO_NUM; i++) {
-		param->mtkaif_chosen_phase[i] = mtkaif_chosen_phase[i];
+	param->mtkaif_chosen_phase[MT8195_MTKAIF_MISO_0] = chosen_phase_1;
+	param->mtkaif_chosen_phase[MT8195_MTKAIF_MISO_1] = chosen_phase_2;
+	param->mtkaif_chosen_phase[MT8195_MTKAIF_MISO_2] = chosen_phase_3;
+	for (i = 0; i < MT8195_MTKAIF_MISO_NUM; i++)
 		param->mtkaif_phase_cycle[i] = mtkaif_phase_cycle[i];
-	}
 
 	dev_info(afe->dev, "%s(), end, calibration ok %d\n",
 		 __func__, param->mtkaif_calibration_ok);

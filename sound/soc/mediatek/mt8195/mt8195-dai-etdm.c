@@ -16,7 +16,7 @@
 #include "mt8195-reg.h"
 
 #define MT8195_ETDM_NORMAL_MAX_BCK_RATE 24576000
-#define ETDM_TO_DAI_ID(x) (x + MT8195_AFE_IO_ETDM_START)
+#define ETDM_TO_DAI_ID(x) ((x) + MT8195_AFE_IO_ETDM_START)
 #define ENUM_TO_STR(x)	#x
 
 enum {
@@ -114,7 +114,7 @@ struct mtk_dai_etdm_priv {
 	unsigned int mclk_dir;
 	int cowork_source_id; //dai id
 	unsigned int cowork_slv_count;
-	int cowork_slv_id[MT8195_AFE_IO_ETDM_NUM-1]; //dai_id
+	int cowork_slv_id[MT8195_AFE_IO_ETDM_NUM - 1]; //dai_id
 	bool in_disable_ch[MT8195_ETDM_MAX_CHANNELS];
 	unsigned int en_ref_cnt;
 };
@@ -531,33 +531,6 @@ static const char * const mt8195_etdm_clk_src_sel_text[] = {
 static SOC_ENUM_SINGLE_EXT_DECL(etdmout_clk_src_enum,
 	mt8195_etdm_clk_src_sel_text);
 
-static const char * const mt8195_etdmin_loopback_text[] = {
-	ENUM_TO_STR(ETDM_IN_FROM_PAD),
-	ENUM_TO_STR(ETDM_IN_FROM_ETDM_OUT1),
-	ENUM_TO_STR(ETDM_IN_FROM_ETDM_OUT2),
-};
-
-static SOC_ENUM_SINGLE_EXT_DECL(etdmin_loopback_src_enum,
-	mt8195_etdmin_loopback_text);
-
-static const char * const mt8195_etdmin_slv_clk_text[] = {
-	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_PAD),
-	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_ETDM_OUT1),
-	ENUM_TO_STR(ETDM_IN_SLAVE_FROM_ETDM_OUT2),
-};
-
-static SOC_ENUM_SINGLE_EXT_DECL(etdmin_slv_clk_enum,
-	mt8195_etdmin_slv_clk_text);
-
-static const char * const mt8195_etdmout_slv_clk_text[] = {
-	ENUM_TO_STR(ETDM_OUT_SLAVE_FROM_PAD),
-	ENUM_TO_STR(ETDM_OUT_SLAVE_FROM_ETDM_IN1),
-	ENUM_TO_STR(ETDM_OUT_SLAVE_FROM_ETDM_IN2),
-};
-
-static SOC_ENUM_SINGLE_EXT_DECL(etdmout_slv_clk_enum,
-	mt8195_etdmout_slv_clk_text);
-
 static const char * const hdmitx_dptx_mux_map[] = {
 	"Disconnect", "Connect",
 };
@@ -678,7 +651,7 @@ static const struct snd_kcontrol_new hdmi_ch7_mux_control =
 	SOC_DAPM_ENUM("HDMI_CH7_MUX", hdmi_ch7_mux_map_enum);
 
 static int mt8195_etdm_clk_src_sel_put(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
+				       struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
@@ -721,7 +694,7 @@ static int mt8195_etdm_clk_src_sel_put(struct snd_kcontrol *kcontrol,
 }
 
 static int mt8195_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
+				       struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component =
 		snd_soc_kcontrol_component(kcontrol);
@@ -763,21 +736,26 @@ static int mt8195_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
 }
 
 static const struct snd_kcontrol_new mtk_dai_etdm_controls[] = {
-	SOC_ENUM_EXT("ETDM_OUT1_Clock_Source", etdmout_clk_src_enum,
-		mt8195_etdm_clk_src_sel_get,
-		mt8195_etdm_clk_src_sel_put),
-	SOC_ENUM_EXT("ETDM_OUT2_Clock_Source", etdmout_clk_src_enum,
-		mt8195_etdm_clk_src_sel_get,
-		mt8195_etdm_clk_src_sel_put),
-	SOC_ENUM_EXT("ETDM_OUT3_Clock_Source", etdmout_clk_src_enum,
-		mt8195_etdm_clk_src_sel_get,
-		mt8195_etdm_clk_src_sel_put),
-	SOC_ENUM_EXT("ETDM_IN1_Clock_Source", etdmout_clk_src_enum,
-		mt8195_etdm_clk_src_sel_get,
-		mt8195_etdm_clk_src_sel_put),
-	SOC_ENUM_EXT("ETDM_IN2_Clock_Source", etdmout_clk_src_enum,
-		mt8195_etdm_clk_src_sel_get,
-		mt8195_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_OUT1_Clock_Source",
+		     etdmout_clk_src_enum,
+		     mt8195_etdm_clk_src_sel_get,
+		     mt8195_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_OUT2_Clock_Source",
+		     etdmout_clk_src_enum,
+		     mt8195_etdm_clk_src_sel_get,
+		     mt8195_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_OUT3_Clock_Source",
+		     etdmout_clk_src_enum,
+		     mt8195_etdm_clk_src_sel_get,
+		     mt8195_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_IN1_Clock_Source",
+		     etdmout_clk_src_enum,
+		     mt8195_etdm_clk_src_sel_get,
+		     mt8195_etdm_clk_src_sel_put),
+	SOC_ENUM_EXT("ETDM_IN2_Clock_Source",
+		     etdmout_clk_src_enum,
+		     mt8195_etdm_clk_src_sel_get,
+		     mt8195_etdm_clk_src_sel_put),
 };
 
 static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
@@ -819,109 +797,157 @@ static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
 
 	/* eTDM_OUT2 */
 	SND_SOC_DAPM_MIXER("O048", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o048_mix, ARRAY_SIZE(mtk_dai_etdm_o048_mix)),
+			   mtk_dai_etdm_o048_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o048_mix)),
 	SND_SOC_DAPM_MIXER("O049", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o049_mix, ARRAY_SIZE(mtk_dai_etdm_o049_mix)),
+			   mtk_dai_etdm_o049_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o049_mix)),
 	SND_SOC_DAPM_MIXER("O050", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o050_mix, ARRAY_SIZE(mtk_dai_etdm_o050_mix)),
+			   mtk_dai_etdm_o050_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o050_mix)),
 	SND_SOC_DAPM_MIXER("O051", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o051_mix, ARRAY_SIZE(mtk_dai_etdm_o051_mix)),
+			   mtk_dai_etdm_o051_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o051_mix)),
 	SND_SOC_DAPM_MIXER("O052", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o052_mix, ARRAY_SIZE(mtk_dai_etdm_o052_mix)),
+			   mtk_dai_etdm_o052_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o052_mix)),
 	SND_SOC_DAPM_MIXER("O053", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o053_mix, ARRAY_SIZE(mtk_dai_etdm_o053_mix)),
+			   mtk_dai_etdm_o053_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o053_mix)),
 	SND_SOC_DAPM_MIXER("O054", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o054_mix, ARRAY_SIZE(mtk_dai_etdm_o054_mix)),
+			   mtk_dai_etdm_o054_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o054_mix)),
 	SND_SOC_DAPM_MIXER("O055", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o055_mix, ARRAY_SIZE(mtk_dai_etdm_o055_mix)),
+			   mtk_dai_etdm_o055_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o055_mix)),
 	SND_SOC_DAPM_MIXER("O056", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o056_mix, ARRAY_SIZE(mtk_dai_etdm_o056_mix)),
+			   mtk_dai_etdm_o056_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o056_mix)),
 	SND_SOC_DAPM_MIXER("O057", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o057_mix, ARRAY_SIZE(mtk_dai_etdm_o057_mix)),
+			   mtk_dai_etdm_o057_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o057_mix)),
 	SND_SOC_DAPM_MIXER("O058", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o058_mix, ARRAY_SIZE(mtk_dai_etdm_o058_mix)),
+			   mtk_dai_etdm_o058_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o058_mix)),
 	SND_SOC_DAPM_MIXER("O059", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o059_mix, ARRAY_SIZE(mtk_dai_etdm_o059_mix)),
+			   mtk_dai_etdm_o059_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o059_mix)),
 	SND_SOC_DAPM_MIXER("O060", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o060_mix, ARRAY_SIZE(mtk_dai_etdm_o060_mix)),
+			   mtk_dai_etdm_o060_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o060_mix)),
 	SND_SOC_DAPM_MIXER("O061", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o061_mix, ARRAY_SIZE(mtk_dai_etdm_o061_mix)),
+			   mtk_dai_etdm_o061_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o061_mix)),
 	SND_SOC_DAPM_MIXER("O062", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o062_mix, ARRAY_SIZE(mtk_dai_etdm_o062_mix)),
+			   mtk_dai_etdm_o062_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o062_mix)),
 	SND_SOC_DAPM_MIXER("O063", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o063_mix, ARRAY_SIZE(mtk_dai_etdm_o063_mix)),
+			   mtk_dai_etdm_o063_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o063_mix)),
 	SND_SOC_DAPM_MIXER("O064", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o064_mix, ARRAY_SIZE(mtk_dai_etdm_o064_mix)),
+			   mtk_dai_etdm_o064_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o064_mix)),
 	SND_SOC_DAPM_MIXER("O065", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o065_mix, ARRAY_SIZE(mtk_dai_etdm_o065_mix)),
+			   mtk_dai_etdm_o065_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o065_mix)),
 	SND_SOC_DAPM_MIXER("O066", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o066_mix, ARRAY_SIZE(mtk_dai_etdm_o066_mix)),
+			   mtk_dai_etdm_o066_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o066_mix)),
 	SND_SOC_DAPM_MIXER("O067", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o067_mix, ARRAY_SIZE(mtk_dai_etdm_o067_mix)),
+			   mtk_dai_etdm_o067_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o067_mix)),
 	SND_SOC_DAPM_MIXER("O068", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o068_mix, ARRAY_SIZE(mtk_dai_etdm_o068_mix)),
+			   mtk_dai_etdm_o068_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o068_mix)),
 	SND_SOC_DAPM_MIXER("O069", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o069_mix, ARRAY_SIZE(mtk_dai_etdm_o069_mix)),
+			   mtk_dai_etdm_o069_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o069_mix)),
 	SND_SOC_DAPM_MIXER("O070", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o070_mix, ARRAY_SIZE(mtk_dai_etdm_o070_mix)),
+			   mtk_dai_etdm_o070_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o070_mix)),
 	SND_SOC_DAPM_MIXER("O071", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o071_mix, ARRAY_SIZE(mtk_dai_etdm_o071_mix)),
+			   mtk_dai_etdm_o071_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o071_mix)),
 
 	/* eTDM_OUT1 */
 	SND_SOC_DAPM_MIXER("O072", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o072_mix, ARRAY_SIZE(mtk_dai_etdm_o072_mix)),
+			   mtk_dai_etdm_o072_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o072_mix)),
 	SND_SOC_DAPM_MIXER("O073", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o073_mix, ARRAY_SIZE(mtk_dai_etdm_o073_mix)),
+			   mtk_dai_etdm_o073_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o073_mix)),
 	SND_SOC_DAPM_MIXER("O074", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o074_mix, ARRAY_SIZE(mtk_dai_etdm_o074_mix)),
+			   mtk_dai_etdm_o074_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o074_mix)),
 	SND_SOC_DAPM_MIXER("O075", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o075_mix, ARRAY_SIZE(mtk_dai_etdm_o075_mix)),
+			   mtk_dai_etdm_o075_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o075_mix)),
 	SND_SOC_DAPM_MIXER("O076", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o076_mix, ARRAY_SIZE(mtk_dai_etdm_o076_mix)),
+			   mtk_dai_etdm_o076_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o076_mix)),
 	SND_SOC_DAPM_MIXER("O077", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o077_mix, ARRAY_SIZE(mtk_dai_etdm_o077_mix)),
+			   mtk_dai_etdm_o077_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o077_mix)),
 	SND_SOC_DAPM_MIXER("O078", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o078_mix, ARRAY_SIZE(mtk_dai_etdm_o078_mix)),
+			   mtk_dai_etdm_o078_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o078_mix)),
 	SND_SOC_DAPM_MIXER("O079", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o079_mix, ARRAY_SIZE(mtk_dai_etdm_o079_mix)),
+			   mtk_dai_etdm_o079_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o079_mix)),
 	SND_SOC_DAPM_MIXER("O080", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o080_mix, ARRAY_SIZE(mtk_dai_etdm_o080_mix)),
+			   mtk_dai_etdm_o080_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o080_mix)),
 	SND_SOC_DAPM_MIXER("O081", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o081_mix, ARRAY_SIZE(mtk_dai_etdm_o081_mix)),
+			   mtk_dai_etdm_o081_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o081_mix)),
 	SND_SOC_DAPM_MIXER("O082", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o082_mix, ARRAY_SIZE(mtk_dai_etdm_o082_mix)),
+			   mtk_dai_etdm_o082_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o082_mix)),
 	SND_SOC_DAPM_MIXER("O083", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o083_mix, ARRAY_SIZE(mtk_dai_etdm_o083_mix)),
+			   mtk_dai_etdm_o083_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o083_mix)),
 	SND_SOC_DAPM_MIXER("O084", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o084_mix, ARRAY_SIZE(mtk_dai_etdm_o084_mix)),
+			   mtk_dai_etdm_o084_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o084_mix)),
 	SND_SOC_DAPM_MIXER("O085", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o085_mix, ARRAY_SIZE(mtk_dai_etdm_o085_mix)),
+			   mtk_dai_etdm_o085_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o085_mix)),
 	SND_SOC_DAPM_MIXER("O086", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o086_mix, ARRAY_SIZE(mtk_dai_etdm_o086_mix)),
+			   mtk_dai_etdm_o086_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o086_mix)),
 	SND_SOC_DAPM_MIXER("O087", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o087_mix, ARRAY_SIZE(mtk_dai_etdm_o087_mix)),
+			   mtk_dai_etdm_o087_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o087_mix)),
 	SND_SOC_DAPM_MIXER("O088", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o088_mix, ARRAY_SIZE(mtk_dai_etdm_o088_mix)),
+			   mtk_dai_etdm_o088_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o088_mix)),
 	SND_SOC_DAPM_MIXER("O089", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o089_mix, ARRAY_SIZE(mtk_dai_etdm_o089_mix)),
+			   mtk_dai_etdm_o089_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o089_mix)),
 	SND_SOC_DAPM_MIXER("O090", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o090_mix, ARRAY_SIZE(mtk_dai_etdm_o090_mix)),
+			   mtk_dai_etdm_o090_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o090_mix)),
 	SND_SOC_DAPM_MIXER("O091", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o091_mix, ARRAY_SIZE(mtk_dai_etdm_o091_mix)),
+			   mtk_dai_etdm_o091_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o091_mix)),
 	SND_SOC_DAPM_MIXER("O092", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o092_mix, ARRAY_SIZE(mtk_dai_etdm_o092_mix)),
+			   mtk_dai_etdm_o092_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o092_mix)),
 	SND_SOC_DAPM_MIXER("O093", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o093_mix, ARRAY_SIZE(mtk_dai_etdm_o093_mix)),
+			   mtk_dai_etdm_o093_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o093_mix)),
 	SND_SOC_DAPM_MIXER("O094", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o094_mix, ARRAY_SIZE(mtk_dai_etdm_o094_mix)),
+			   mtk_dai_etdm_o094_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o094_mix)),
 	SND_SOC_DAPM_MIXER("O095", SND_SOC_NOPM, 0, 0,
-		mtk_dai_etdm_o095_mix, ARRAY_SIZE(mtk_dai_etdm_o095_mix)),
+			   mtk_dai_etdm_o095_mix,
+			   ARRAY_SIZE(mtk_dai_etdm_o095_mix)),
 
 	/* eTDM_OUT3 */
 	SND_SOC_DAPM_MUX("HDMI_OUT_MUX", SND_SOC_NOPM, 0, 0,
-			&hdmi_out_mux_control),
+			 &hdmi_out_mux_control),
 	SND_SOC_DAPM_MUX("DPTX_OUT_MUX", SND_SOC_NOPM, 0, 0,
-			&dptx_out_mux_control),
+			 &dptx_out_mux_control),
 
 	SND_SOC_DAPM_MUX("HDMI_CH0_MUX", SND_SOC_NOPM, 0, 0,
 			 &hdmi_ch0_mux_control),
@@ -1268,7 +1294,7 @@ static int mt8195_afe_enable_edtm(struct mtk_base_afe *afe, int dai_id)
 		return ret;
 
 	regmap_update_bits(afe->regmap, etdm_reg.con0,
-		ETDM_CON0_EN, ETDM_CON0_EN);
+			   ETDM_CON0_EN, ETDM_CON0_EN);
 	return 0;
 }
 
@@ -1444,7 +1470,6 @@ static int mtk_dai_etdm_get_clk_id_by_dai_id(int dai_id)
 		clk_id = MT8195_CLK_TOP_I2SO2_M_SEL;
 		break;
 	case MT8195_AFE_IO_ETDM3_OUT:
-		break;
 	default:
 		break;
 	}
@@ -1508,7 +1533,7 @@ static int mtk_dai_etdm_disable_mclk(struct mtk_base_afe *afe, int dai_id)
 
 /* dai ops */
 static int mtk_dai_etdm_startup(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -1547,7 +1572,7 @@ static int mtk_dai_etdm_startup(struct snd_pcm_substream *substream,
 }
 
 static void mtk_dai_etdm_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				  struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -1582,7 +1607,7 @@ static void mtk_dai_etdm_shutdown(struct snd_pcm_substream *substream,
 }
 
 static int mtk_dai_etdm_fifo_mode(struct mtk_base_afe *afe,
-	int dai_id, unsigned int rate)
+				  int dai_id, unsigned int rate)
 {
 	unsigned int mode = 0;
 	unsigned int reg = 0;
@@ -1614,7 +1639,9 @@ static int mtk_dai_etdm_fifo_mode(struct mtk_base_afe *afe,
 }
 
 static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
-	unsigned int rate, unsigned int channels, int dai_id)
+				     unsigned int rate,
+				     unsigned int channels,
+				     int dai_id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
@@ -1665,7 +1692,7 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	mask |= ETDM_IN_CON3_DISABLE_OUT_MASK;
 	for (i = 0; i < channels; i += 2) {
 		if (etdm_data->in_disable_ch[i] &&
-		    etdm_data->in_disable_ch[i+1])
+		    etdm_data->in_disable_ch[i + 1])
 			val |= ETDM_IN_CON3_DISABLE_OUT(i >> 1);
 	}
 	if (!slave_mode) {
@@ -1701,11 +1728,11 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	mask |= ETDM_IN_CON5_ENABLE_ODD_MASK;
 	for (i = 0; i < channels; i += 2) {
 		if (etdm_data->in_disable_ch[i] &&
-		    !etdm_data->in_disable_ch[i+1]) {
+		    !etdm_data->in_disable_ch[i + 1]) {
 			val |= ETDM_IN_CON5_LR_SWAP(i >> 1);
 			val |= ETDM_IN_CON5_ENABLE_ODD(i >> 1);
 		} else if (!etdm_data->in_disable_ch[i] &&
-			   etdm_data->in_disable_ch[i+1]) {
+			   etdm_data->in_disable_ch[i + 1]) {
 			val |= ETDM_IN_CON5_ENABLE_ODD(i >> 1);
 		}
 	}
@@ -1714,7 +1741,9 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 }
 
 static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
-	unsigned int rate, unsigned int channels, int dai_id)
+				      unsigned int rate,
+				      unsigned int channels,
+				      int dai_id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
@@ -1838,8 +1867,11 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 	return ret;
 }
 
-static int mtk_dai_etdm_configure(struct mtk_base_afe *afe, unsigned int rate,
-	unsigned int channels, unsigned int bit_width, int dai_id)
+static int mtk_dai_etdm_configure(struct mtk_base_afe *afe,
+				  unsigned int rate,
+				  unsigned int channels,
+				  unsigned int bit_width,
+				  int dai_id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
@@ -1873,7 +1905,7 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe, unsigned int rate,
 	bck = rate * etdm_channels * wlen;
 	if (bck > MT8195_ETDM_NORMAL_MAX_BCK_RATE) {
 		dev_info(afe->dev, "%s bck rate %u not support\n",
-			__func__, bck);
+			 __func__, bck);
 		return -EINVAL;
 	}
 
@@ -1918,7 +1950,8 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe, unsigned int rate,
 }
 
 static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
-	struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
+				  struct snd_pcm_hw_params *params,
+				  struct snd_soc_dai *dai)
 {
 	int ret = 0;
 	unsigned int rate = params_rate(params);
@@ -1972,7 +2005,7 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 }
 
 static int mtk_dai_etdm_trigger(struct snd_pcm_substream *substream, int cmd,
-	struct snd_soc_dai *dai)
+				struct snd_soc_dai *dai)
 {
 	int ret = 0;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
@@ -2059,7 +2092,7 @@ static int mtk_dai_etdm_cal_mclk(struct mtk_base_afe *afe, int freq, int dai_id)
 }
 
 static int mtk_dai_etdm_set_sysclk(struct snd_soc_dai *dai,
-	int clk_id, unsigned int freq, int dir)
+				   int clk_id, unsigned int freq, int dir)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2079,7 +2112,8 @@ static int mtk_dai_etdm_set_sysclk(struct snd_soc_dai *dai,
 }
 
 static int mtk_dai_etdm_set_tdm_slot(struct snd_soc_dai *dai,
-	unsigned int tx_mask, unsigned int rx_mask, int slots, int slot_width)
+				     unsigned int tx_mask, unsigned int rx_mask,
+				     int slots, int slot_width)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2155,7 +2189,7 @@ static int mtk_dai_etdm_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 }
 
 static int mtk_dai_hdmitx_dptx_startup(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				       struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2172,7 +2206,7 @@ static int mtk_dai_hdmitx_dptx_startup(struct snd_pcm_substream *substream,
 }
 
 static void mtk_dai_hdmitx_dptx_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+					 struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2215,8 +2249,8 @@ static unsigned int mtk_dai_get_dptx_wlen(snd_pcm_format_t format)
 }
 
 static int mtk_dai_hdmitx_dptx_hw_params(struct snd_pcm_substream *substream,
-	struct snd_pcm_hw_params *params,
-	struct snd_soc_dai *dai)
+					 struct snd_pcm_hw_params *params,
+					 struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2230,14 +2264,14 @@ static int mtk_dai_hdmitx_dptx_hw_params(struct snd_pcm_substream *substream,
 	/* dptx configure */
 	if (dai->id == MT8195_AFE_IO_DPTX) {
 		regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-			AFE_DPTX_CON_CH_EN_MASK,
-			mtk_dai_get_dptx_ch_en(channels));
+				   AFE_DPTX_CON_CH_EN_MASK,
+				   mtk_dai_get_dptx_ch_en(channels));
 		regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-			AFE_DPTX_CON_CH_NUM_MASK,
-			mtk_dai_get_dptx_ch(channels));
+				   AFE_DPTX_CON_CH_NUM_MASK,
+				   mtk_dai_get_dptx_ch(channels));
 		regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-			AFE_DPTX_CON_16BIT_MASK,
-			mtk_dai_get_dptx_wlen(format));
+				   AFE_DPTX_CON_16BIT_MASK,
+				   mtk_dai_get_dptx_wlen(format));
 
 		if (mtk_dai_get_dptx_ch(channels) == AFE_DPTX_CON_CH_NUM_8CH) {
 			etdm_data->data_mode = MTK_DAI_ETDM_DATA_ONE_PIN;
@@ -2259,8 +2293,8 @@ static int mtk_dai_hdmitx_dptx_hw_params(struct snd_pcm_substream *substream,
 }
 
 static int mtk_dai_hdmitx_dptx_trigger(struct snd_pcm_substream *substream,
-	int cmd,
-	struct snd_soc_dai *dai)
+				       int cmd,
+				       struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	int ret = 0;
@@ -2273,7 +2307,8 @@ static int mtk_dai_hdmitx_dptx_trigger(struct snd_pcm_substream *substream,
 		/* enable dptx interface */
 		if (dai->id == MT8195_AFE_IO_DPTX)
 			regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-				AFE_DPTX_CON_ON_MASK, AFE_DPTX_CON_ON);
+					   AFE_DPTX_CON_ON_MASK,
+					   AFE_DPTX_CON_ON);
 
 		/* enable etdm_out3 */
 		ret = mt8195_afe_enable_edtm(afe, dai->id);
@@ -2286,7 +2321,7 @@ static int mtk_dai_hdmitx_dptx_trigger(struct snd_pcm_substream *substream,
 		/* disable dptx interface */
 		if (dai->id == MT8195_AFE_IO_DPTX)
 			regmap_update_bits(afe->regmap, AFE_DPTX_CON,
-				AFE_DPTX_CON_ON_MASK, 0);
+					   AFE_DPTX_CON_ON_MASK, 0);
 		break;
 	default:
 		return -EINVAL;
@@ -2296,7 +2331,9 @@ static int mtk_dai_hdmitx_dptx_trigger(struct snd_pcm_substream *substream,
 }
 
 static int mtk_dai_hdmitx_dptx_set_sysclk(struct snd_soc_dai *dai,
-	int clk_id, unsigned int freq, int dir)
+					  int clk_id,
+					  unsigned int freq,
+					  int dir)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -2345,7 +2382,7 @@ static int mtk_dai_etdm_probe(struct snd_soc_dai *dai)
 
 	if (etdm_data->mclk_freq) {
 		dev_dbg(afe->dev, "MCLK always on, rate %d\n",
-			 etdm_data->mclk_freq);
+			etdm_data->mclk_freq);
 		pm_runtime_get_sync(afe->dev);
 		mtk_dai_etdm_mclk_configure(afe, dai->id);
 		mtk_dai_etdm_enable_mclk(afe, dai->id);
@@ -2464,6 +2501,7 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 	int i, j;
 	char prop[32];
 	u8 disable_chn[MT8195_ETDM_MAX_CHANNELS];
+	int max_chn = MT8195_ETDM_MAX_CHANNELS;
 	u32 sel;
 	int ret;
 	int dai_id;
@@ -2487,7 +2525,7 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
 			dev_info(afe->dev, "%s snprintf err=%d\n",
-				__func__, ret);
+				 __func__, ret);
 			return;
 		}
 		ret = of_property_read_u32(of_node, prop, &sel);
@@ -2505,7 +2543,7 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
 			dev_info(afe->dev, "%s snprintf err=%d\n",
-				__func__, ret);
+				 __func__, ret);
 			return;
 		}
 		ret = of_property_read_u32(of_node, prop, &sel);
@@ -2520,7 +2558,7 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
 			dev_info(afe->dev, "%s snprintf err=%d\n",
-				__func__, ret);
+				 __func__, ret);
 			return;
 		}
 		ret = of_property_read_u32(of_node, prop, &sel);
@@ -2536,14 +2574,14 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
 			dev_info(afe->dev, "%s snprintf err=%d\n",
-				__func__, ret);
+				 __func__, ret);
 			return;
 		}
 		ret = of_property_read_u32(of_node, prop, &sel);
 		if (ret == 0) {
 			if (sel >= MT8195_AFE_IO_ETDM_NUM) {
 				dev_info(afe->dev, "%s invalid id=%d\n",
-					__func__, sel);
+					 __func__, sel);
 				etdm_data->cowork_source_id = COWORK_ETDM_NONE;
 			} else {
 				sync_id = of_afe_etdms[sel].sync_id;
@@ -2561,11 +2599,12 @@ static void mt8195_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
 			dev_info(afe->dev, "%s snprintf err=%d\n",
-				__func__, ret);
+				 __func__, ret);
 			return;
 		}
 		ret = of_property_read_variable_u8_array(of_node, prop,
-			disable_chn, 1, MT8195_ETDM_MAX_CHANNELS);
+							 disable_chn,
+							 1, max_chn);
 		if (ret < 0)
 			continue;
 

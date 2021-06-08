@@ -201,7 +201,7 @@ int mt8195_afe_init_clock(struct mtk_base_afe *afe)
 
 	afe_priv->clk =
 		devm_kcalloc(afe->dev, MT8195_CLK_NUM, sizeof(*afe_priv->clk),
-			GFP_KERNEL);
+			     GFP_KERNEL);
 	if (!afe_priv->clk)
 		return -ENOMEM;
 
@@ -270,7 +270,7 @@ void mt8195_afe_unprepare_clk(struct mtk_base_afe *afe, struct clk *clk)
 		dev_dbg(afe->dev, "NULL clk\n");
 }
 
-int mt8195_afe_clk_enable(struct mtk_base_afe *afe, struct clk *clk)
+int mt8195_afe_enable_clk_atomic(struct mtk_base_afe *afe, struct clk *clk)
 {
 	int ret;
 
@@ -287,7 +287,7 @@ int mt8195_afe_clk_enable(struct mtk_base_afe *afe, struct clk *clk)
 	return 0;
 }
 
-void mt8195_afe_clk_disable(struct mtk_base_afe *afe, struct clk *clk)
+void mt8195_afe_disable_clk_atomic(struct mtk_base_afe *afe, struct clk *clk)
 {
 	if (clk)
 		clk_disable(clk);
@@ -296,7 +296,7 @@ void mt8195_afe_clk_disable(struct mtk_base_afe *afe, struct clk *clk)
 }
 
 int mt8195_afe_set_clk_rate(struct mtk_base_afe *afe, struct clk *clk,
-	unsigned int rate)
+			    unsigned int rate)
 {
 	int ret;
 
@@ -313,7 +313,7 @@ int mt8195_afe_set_clk_rate(struct mtk_base_afe *afe, struct clk *clk,
 }
 
 int mt8195_afe_set_clk_parent(struct mtk_base_afe *afe, struct clk *clk,
-	struct clk *parent)
+			      struct clk *parent)
 {
 	int ret;
 
@@ -714,7 +714,7 @@ static const struct mt8195_afe_tuner_cfg *
 }
 
 static int mt8195_afe_init_apll_tuner(struct mtk_base_afe *afe,
-	unsigned int id)
+				      unsigned int id)
 {
 	const struct mt8195_afe_tuner_cfg *cfg =
 		mt8195_afe_found_apll_tuner(id);
@@ -723,19 +723,19 @@ static int mt8195_afe_init_apll_tuner(struct mtk_base_afe *afe,
 		return -EINVAL;
 
 	regmap_update_bits(afe->regmap,
-		cfg->apll_div_reg,
-		cfg->apll_div_maskbit << cfg->apll_div_shift,
-		cfg->apll_div_default << cfg->apll_div_shift);
+			   cfg->apll_div_reg,
+			   cfg->apll_div_maskbit << cfg->apll_div_shift,
+			   cfg->apll_div_default << cfg->apll_div_shift);
 
 	regmap_update_bits(afe->regmap,
-		cfg->ref_ck_sel_reg,
-		cfg->ref_ck_sel_maskbit << cfg->ref_ck_sel_shift,
-		cfg->ref_ck_sel_default << cfg->ref_ck_sel_shift);
+			   cfg->ref_ck_sel_reg,
+			   cfg->ref_ck_sel_maskbit << cfg->ref_ck_sel_shift,
+			   cfg->ref_ck_sel_default << cfg->ref_ck_sel_shift);
 
 	regmap_update_bits(afe->regmap,
-		cfg->upper_bound_reg,
-		cfg->upper_bound_maskbit << cfg->upper_bound_shift,
-		cfg->upper_bound_default << cfg->upper_bound_shift);
+			   cfg->upper_bound_reg,
+			   cfg->upper_bound_maskbit << cfg->upper_bound_shift,
+			   cfg->upper_bound_default << cfg->upper_bound_shift);
 
 	return 0;
 }
@@ -768,81 +768,83 @@ static int mt8195_afe_get_tuner_clk_id(unsigned int id)
 }
 
 static int mt8195_afe_enable_tuner_clk(struct mtk_base_afe *afe,
-	unsigned int id)
+				       unsigned int id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int clk_id = mt8195_afe_get_tuner_clk_id(id);
+	int pll_clk_id = -1;
 
 	if (clk_id >= 0)
 		mt8195_afe_enable_clk(afe, afe_priv->clk[clk_id]);
 
+	clk_id = -1;
 	switch (id) {
 	case MT8195_AUD_PLL1:
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL]);
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL1_TUNER]);
+		pll_clk_id = MT8195_CLK_AUD_APLL;
+		clk_id = MT8195_CLK_AUD_APLL1_TUNER;
 		break;
 	case MT8195_AUD_PLL2:
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL2]);
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL2_TUNER]);
+		pll_clk_id = MT8195_CLK_AUD_APLL2;
+		clk_id = MT8195_CLK_AUD_APLL2_TUNER;
 		break;
 	case MT8195_AUD_PLL3:
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_EARC_TUNER]);
+		clk_id = MT8195_CLK_AUD_EARC_TUNER;
 		break;
 	case MT8195_AUD_PLL4:
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_SPDIFIN_TUNER_APLL]);
+		clk_id = MT8195_CLK_AUD_SPDIFIN_TUNER_APLL;
 		break;
 	case MT8195_AUD_PLL5:
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_LINEIN_TUNER]);
+		clk_id = MT8195_CLK_AUD_LINEIN_TUNER;
 		break;
 	default:
 		break;
 	}
+
+	if (pll_clk_id >= 0)
+		mt8195_afe_enable_clk(afe, afe_priv->clk[pll_clk_id]);
+
+	if (clk_id >= 0)
+		mt8195_afe_enable_clk(afe, afe_priv->clk[clk_id]);
 
 	return 0;
 }
 
 static int mt8195_afe_disable_tuner_clk(struct mtk_base_afe *afe,
-	unsigned int id)
+					unsigned int id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-	int clk_id = mt8195_afe_get_tuner_clk_id(id);
+	int clk_id = -1;
+	int pll_clk_id = -1;
 
 	switch (id) {
 	case MT8195_AUD_PLL1:
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL1_TUNER]);
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL]);
+		clk_id = MT8195_CLK_AUD_APLL1_TUNER;
+		pll_clk_id = MT8195_CLK_AUD_APLL;
 		break;
 	case MT8195_AUD_PLL2:
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL2_TUNER]);
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_APLL2]);
+		clk_id = MT8195_CLK_AUD_APLL2_TUNER;
+		pll_clk_id = MT8195_CLK_AUD_APLL2;
 		break;
 	case MT8195_AUD_PLL3:
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_EARC_TUNER]);
+		clk_id = MT8195_CLK_AUD_EARC_TUNER;
 		break;
 	case MT8195_AUD_PLL4:
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_SPDIFIN_TUNER_APLL]);
+		clk_id = MT8195_CLK_AUD_SPDIFIN_TUNER_APLL;
 		break;
 	case MT8195_AUD_PLL5:
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_LINEIN_TUNER]);
+		clk_id = MT8195_CLK_AUD_LINEIN_TUNER;
 		break;
 	default:
 		break;
 	}
 
+	if (clk_id >= 0)
+		mt8195_afe_disable_clk(afe, afe_priv->clk[clk_id]);
+
+	if (pll_clk_id >= 0)
+		mt8195_afe_disable_clk(afe, afe_priv->clk[pll_clk_id]);
+
+	clk_id = mt8195_afe_get_tuner_clk_id(id);
 	if (clk_id >= 0)
 		mt8195_afe_disable_clk(afe, afe_priv->clk[clk_id]);
 
@@ -867,9 +869,9 @@ int mt8195_afe_enable_apll_tuner(struct mtk_base_afe *afe, unsigned int id)
 		return ret;
 
 	regmap_update_bits(afe->regmap,
-		cfg->tuner_en_reg,
-		cfg->tuner_en_maskbit << cfg->tuner_en_shift,
-		1 << cfg->tuner_en_shift);
+			   cfg->tuner_en_reg,
+			   cfg->tuner_en_maskbit << cfg->tuner_en_shift,
+			   1 << cfg->tuner_en_shift);
 
 	return ret;
 }
@@ -884,9 +886,9 @@ int mt8195_afe_disable_apll_tuner(struct mtk_base_afe *afe, unsigned int id)
 		return -EINVAL;
 
 	regmap_update_bits(afe->regmap,
-		cfg->tuner_en_reg,
-		cfg->tuner_en_maskbit << cfg->tuner_en_shift,
-		0 << cfg->tuner_en_shift);
+			   cfg->tuner_en_reg,
+			   cfg->tuner_en_maskbit << cfg->tuner_en_shift,
+			   0 << cfg->tuner_en_shift);
 
 	ret = mt8195_afe_disable_tuner_clk(afe, id);
 	if (ret)

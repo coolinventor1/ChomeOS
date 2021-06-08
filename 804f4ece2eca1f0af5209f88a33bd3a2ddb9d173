@@ -189,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddd372ab_9fef50ca",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-08T17:08:20Z",
+      "side": 1,
+      "message": "I add some comment for this, and we won\u0027t upstream the comment to linux kernel.",
+      "parentUuid": "69d15e81_a2f73a8d",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "930206fe_46839af6",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -371,6 +389,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1972052_385530a0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-08T17:08:20Z",
+      "side": 1,
+      "message": "thanks for your comment.",
+      "parentUuid": "88a7578f_d61675e3",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c0bf81b_8a6652aa",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -512,6 +548,24 @@
       "side": 1,
       "message": "Ah, I didn\u0027t realize the USB wouldn\u0027t disconnect and reconnect. In that case, an earlier comment is wrong. \n\n         /*\n\t * Toggle the hard reset line if the platform provides one. The reset\n\t * is going to yank the device off the USB and then replug. So doing\n\t * once is enough. The cleanup is handled correctly on the way out\n\t * (standard USB disconnect), and the new device is detected cleanly\n\t * and bound to the driver again like it should be.\n\t */\n\t \n\nSince MTK\u0027s reset doesn\u0027t force a replug, you should rewrite this comment to describe what is going to happen.\n\nI\u0027m fairly sure this is free from races because cmd_timeout is work scheduled on the main workqueue and all command work + event handling goes through that. Upstream may comment on this further but this looks good to me from inspection.",
       "parentUuid": "c900847b_17a44b0b",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edb04bf_09680390",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-06-08T17:08:20Z",
+      "side": 1,
+      "message": "Thanks for your comment, I think the CL look good for Google.\nSo I will upstream the change tomorrow, and we will have a further discussion on this.",
+      "parentUuid": "18b28fb9_82cfd8e5",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

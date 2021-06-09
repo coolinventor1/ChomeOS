@@ -16,6 +16,24 @@
       "message": "I think it\u0027s a oneoff patch, found a reference here: https://www.spinics.net/lists/stable-commits/msg184005.html",
       "revId": "37027554b619ff9ca6b9756fec2c979d13dbb209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b153fe74_bcc801fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-09T23:20:11Z",
+      "side": 1,
+      "message": "What oneoff means here?\nI selected the patches to add with:\ngit log --oneline --left-right --cherry-mark linux-upstream/master...HEAD -- drivers/md/dm-crypt.c\nand the \"fixes\" comments by Sean.",
+      "parentUuid": "33ba5b83_e9a15257",
+      "revId": "37027554b619ff9ca6b9756fec2c979d13dbb209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

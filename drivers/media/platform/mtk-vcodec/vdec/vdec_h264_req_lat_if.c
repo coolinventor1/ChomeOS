@@ -438,17 +438,18 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 		dec_err = 0;
 	}
 
-	/* wait decoder done interrupt */
-	timeout = mtk_vcodec_wait_for_comp_done_ctx(
-		inst->ctx, MTK_INST_IRQ_RECEIVED,
-		WAIT_INTR_TIMEOUT_MS, MTK_VDEC_CORE);
-	if (timeout)
-		mtk_vcodec_err(inst, "core decode timeout: pic_%d",
-			ctx->decoded_frame_cnt);
-	inst->vsi_core->dec.timeout = !!timeout;
+	if (!inst->ctx->dev->vdec_inter_in_scp) {
+		/* wait decoder done interrupt */
+		timeout = mtk_vcodec_wait_for_comp_done_ctx(
+			inst->ctx, MTK_INST_IRQ_RECEIVED,
+			WAIT_INTR_TIMEOUT_MS, MTK_VDEC_CORE);
+		if (timeout)
+			mtk_vcodec_err(inst, "core decode timeout: pic_%d",
+				ctx->decoded_frame_cnt);
+		inst->vsi_core->dec.timeout = !!timeout;
 
-	vpu_dec_core_end(vpu);
-
+		vpu_dec_core_end(vpu);
+	}
 	mtk_vcodec_debug(inst, "y_crc: 0x%x 0x%x 0x%x 0x%x",
 		inst->vsi_core->dec.crc[0],
 		inst->vsi_core->dec.crc[1],
@@ -565,15 +566,18 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		mtk_vcodec_debug(inst, "lat decode err: %d", err);
 		goto err_free_fb_out;
 	}
-
-	if (nal_type == NAL_NON_IDR_SLICE || nal_type == NAL_IDR_SLICE) {
-		/* wait decoder done interrupt */
-		timeout = mtk_vcodec_wait_for_comp_done_ctx(
-			inst->ctx, MTK_INST_IRQ_RECEIVED,
-			WAIT_INTR_TIMEOUT_MS, MTK_VDEC_LAT0);
-		inst->vsi->dec.timeout = !!timeout;
+	if (!inst->ctx->dev->vdec_inter_in_scp) {
+		if (nal_type == NAL_NON_IDR_SLICE ||
+			nal_type == NAL_IDR_SLICE) {
+			/* wait decoder done interrupt */
+			timeout = mtk_vcodec_wait_for_comp_done_ctx(
+				inst->ctx, MTK_INST_IRQ_RECEIVED,
+				WAIT_INTR_TIMEOUT_MS, MTK_VDEC_LAT0);
+			inst->vsi->dec.timeout = !!timeout;
+		}
+		err = vpu_dec_end(vpu);
 	}
-	err = vpu_dec_end(vpu);
+
 	if (err == SLICE_HEADER_FULL || timeout || (err == TRANS_BUFFER_FULL &&
 		inst->ctx->msg_queue.wdma_rptr_addr ==
 		inst->ctx->msg_queue.wdma_wptr_addr)) {

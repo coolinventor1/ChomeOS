@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a3ac26_6fad81c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T17:26:32Z",
+      "side": 1,
+      "message": "Got both patches in the series here: https://lore.kernel.org/dm-crypt/alpine.LRH.2.02.2101041204010.2157@file01.intranet.prod.int.rdu2.redhat.com/T/#t",
+      "revId": "51ca2d633e75b4569cc5d02521ea30f6860167ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

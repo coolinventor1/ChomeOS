@@ -172,7 +172,8 @@ static void mtk_vcodec_dec_enable_irq(struct mtk_vcodec_dev *vdec_dev,
 			mtk_v4l2_err("Failed to get hw dev\n");
 			return;
 		}
-		enable_irq(comp_dev->dec_irq);
+		if (!vdec_dev->vdec_inter_in_scp)
+			enable_irq(comp_dev->dec_irq);
 	} else {
 		enable_irq(vdec_dev->dec_irq);
 	}
@@ -189,7 +190,8 @@ static void mtk_vcodec_dec_disable_irq(struct mtk_vcodec_dev *vdec_dev,
 			mtk_v4l2_err("Failed to get hw dev\n");
 			return;
 		}
-		disable_irq(comp_dev->dec_irq);
+		if (!vdec_dev->vdec_inter_in_scp)
+			disable_irq(comp_dev->dec_irq);
 	} else {
 		disable_irq(vdec_dev->dec_irq);
 	}

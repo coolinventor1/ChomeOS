@@ -16,6 +16,23 @@
       "message": "* This was patch #1 in a 4-patch docs series. We don\u0027t have 2-4, but that\u0027s fine.\n* https://patchwork.kernel.org/project/linux-arm-kernel/patch/20191028172919.19662-2-mike.leach@linaro.org/\n* LGTM.\n",
       "revId": "02d7e25fefb4f135ab4a21bee0dd505c9dd09f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e185bd_fce5146d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-09T02:14:59Z",
+      "side": 1,
+      "message": "* This is a prerequisite for \"4211bfce coresight: etm4x: Expose trcdevarch via sysfs\".",
+      "revId": "02d7e25fefb4f135ab4a21bee0dd505c9dd09f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

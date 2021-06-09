@@ -82,6 +82,7 @@ struct cmdq {
 struct gce_plat {
 	u32 thread_nr;
 	u8 shift;
+	u32 gce_num;
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
@@ -557,15 +558,18 @@ static int cmdq_probe(struct platform_device *pdev)
 	dev_dbg(dev, "cmdq device: addr:0x%p, va:0x%p, irq:%d\n",
 		dev, cmdq->base, cmdq->irq);
 
-	cmdq->clock = devm_clk_get(dev, "gce0");
+	cmdq->clock = devm_clk_get(dev, "gce");
 	if (IS_ERR(cmdq->clock)) {
-		dev_err(dev, "failed to get gce0 clk\n");
+		dev_err(dev, "failed to get gce clk\n");
 		return PTR_ERR(cmdq->clock);
 	}
-	cmdq->clock1 = devm_clk_get(dev, "gce1");
-	if (IS_ERR(cmdq->clock1)) {
-		dev_err(dev, "failed to get gce1 clk\n");
-		return PTR_ERR(cmdq->clock1);
+
+	if (plat_data->gce_num > 1) {
+		cmdq->clock1 = devm_clk_get(dev, "gce1");
+		if (IS_ERR(cmdq->clock1)) {
+			dev_err(dev, "failed to get gce1 clk\n");
+			return PTR_ERR(cmdq->clock1);
+		}
 	}
 
 	cmdq->mbox.dev = dev;
@@ -617,12 +621,13 @@ static const struct dev_pm_ops cmdq_pm_ops = {
 static const struct gce_plat gce_plat_v2 = {.thread_nr = 16};
 static const struct gce_plat gce_plat_v3 = {.thread_nr = 24};
 static const struct gce_plat gce_plat_v4 = {.thread_nr = 24, .shift = 3};
+static const struct gce_plat gce_plat_v5 = {.thread_nr = 24, .shift = 3, .gce_num = 2};
 
 static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt8173-gce", .data = (void *)&gce_plat_v2},
 	{.compatible = "mediatek,mt8183-gce", .data = (void *)&gce_plat_v3},
 	{.compatible = "mediatek,mt6779-gce", .data = (void *)&gce_plat_v4},
-	{.compatible = "mediatek,mt8195-gce", .data = (void *)&gce_plat_v4},
+	{.compatible = "mediatek,mt8195-gce", .data = (void *)&gce_plat_v5},
 	{}
 };
 

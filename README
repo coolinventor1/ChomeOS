@@ -23,3 +23,4 @@ driver-iommu
 driver-display
 driver-vcodec
 config
+mt8195.dtsi

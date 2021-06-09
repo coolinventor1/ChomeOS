@@ -475,6 +475,13 @@ static void mtk_init_vdec_params(struct mtk_vcodec_ctx *ctx)
 		mtk_vcodec_add_formats(V4L2_PIX_FMT_MM21, ctx);
 	}
 
+	if (ctx->dev->dec_capability & MTK_VCODEC_INTER_IN_SCP)
+		ctx->dev->vdec_inter_in_scp = true;
+
+	mtk_v4l2_debug(3, "vdec_inter_in_scp:%d dec_capability: 0x%x",
+		ctx->dev->vdec_inter_in_scp,
+		ctx->dev->dec_capability);
+
 	/* Support request api for output plane */
 	src_vq->supports_requests = true;
 	src_vq->requires_requests = true;

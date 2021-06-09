@@ -1178,7 +1178,6 @@ static int cam_soc_util_get_dt_power_domain_info
 	if (count != -EINVAL) {
 		if (count <= 0) {
 			CAM_ERR(CAM_UTIL, "no power domains found");
-			count = 0;
 			return -EINVAL;
 		}
 
@@ -1186,6 +1185,20 @@ static int cam_soc_util_get_dt_power_domain_info
 
 	} else {
 		CAM_DBG(CAM_UTIL, "No power-domain node found");
+		return 0;
+	}
+
+	if (soc_info->num_pds == 1) {
+		rc = of_property_read_string_index(of_node,
+			"power-domain-names", 0, &soc_info->pds_name[0]);
+		if (rc) {
+			CAM_ERR(CAM_UTIL, "unable to read power-domain-names");
+			return -ENODEV;
+		}
+
+		pm_runtime_enable(soc_info->dev);
+		soc_info->pds[0] = soc_info->dev;
+
 		return 0;
 	}
 
@@ -1205,7 +1218,8 @@ static int cam_soc_util_get_dt_power_domain_info
 			rc = -ENODEV;
 		else
 			rc = IS_ERR(soc_info->pds[i]) ?
-				    PTR_ERR(soc_info->pds[i]) : 0;
+				PTR_ERR(soc_info->pds[i]) : 0;
+
 		if (rc == -EPROBE_DEFER) {
 			return rc;
 		} else if (rc < 0) {
@@ -1540,7 +1554,7 @@ int cam_soc_util_power_domain_enable_default(
 			dev_pm_genpd_set_performance_state(soc_info->pds[j],
 				INT_MAX);
 			rc = pm_runtime_get_sync(soc_info->pds[j]);
-			if (rc) {
+			if (rc < 0) {
 				CAM_ERR(CAM_UTIL, "%s enable failed",
 					soc_info->pds_name[j]);
 				goto disable_pds;
@@ -1548,7 +1562,7 @@ int cam_soc_util_power_domain_enable_default(
 		}
 	}
 
-	return rc;
+	return 0;
 
 disable_pds:
 	for (j--; j >= 0; j--) {
@@ -1712,6 +1726,14 @@ int cam_soc_util_release_platform_resource(struct cam_hw_soc_info *soc_info)
 			regulator_put(soc_info->rgltr[i]);
 			soc_info->rgltr[i] = NULL;
 		}
+	}
+
+	if (soc_info->num_pds == 1) {
+		if (soc_info->pds[0]) {
+			pm_runtime_disable(soc_info->pds[0]);
+			soc_info->pds[0] = NULL;
+		}
+		soc_info->num_pds = 0;
 	}
 
 	for (i = soc_info->num_reg_map - 1; i >= 0; i--) {

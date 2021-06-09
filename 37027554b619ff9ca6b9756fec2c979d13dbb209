@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ba5b83_e9a15257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T17:27:50Z",
+      "side": 1,
+      "message": "I think it\u0027s a oneoff patch, found a reference here: https://www.spinics.net/lists/stable-commits/msg184005.html",
+      "revId": "37027554b619ff9ca6b9756fec2c979d13dbb209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

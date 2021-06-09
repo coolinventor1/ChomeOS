@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf30a8b_84914a7f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-09T03:41:34Z",
+      "side": 1,
+      "message": "This can be upstreamed.",
+      "range": {
+        "startLine": 1861,
+        "startChar": 3,
+        "endLine": 1861,
+        "endChar": 51
+      },
+      "revId": "d3de01671a9d210d590e0849f7372efb2178cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

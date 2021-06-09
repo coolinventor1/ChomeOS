@@ -428,12 +428,19 @@ static int suspend_common(struct device *dev, bool do_wakeup)
 		/* Optimization: Don't suspend if a root-hub wakeup is
 		 * pending and it would cause the HCD to wake up anyway.
 		 */
-		if (do_wakeup && HCD_WAKEUP_PENDING(hcd))
-			return -EBUSY;
+		if (do_wakeup && HCD_WAKEUP_PENDING(hcd)) {
+			dev_warn(dev, "wakeup pending\n");
+			// return -EBUSY;
+		}
 		if (do_wakeup && hcd->shared_hcd &&
-				HCD_WAKEUP_PENDING(hcd->shared_hcd))
-			return -EBUSY;
+				HCD_WAKEUP_PENDING(hcd->shared_hcd)) {
+			dev_warn(dev, "shared hcd wakeup pending\n");
+			// return -EBUSY;
+		}
 		retval = hcd->driver->pci_suspend(hcd, do_wakeup);
+		if (retval)
+			dev_warn(dev, "pci_suspend bad: %d\n", retval);
+
 		suspend_report_result(hcd->driver->pci_suspend, retval);
 
 		/* Check again in case wakeup raced with pci_suspend */
@@ -442,7 +449,11 @@ static int suspend_common(struct device *dev, bool do_wakeup)
 				 HCD_WAKEUP_PENDING(hcd->shared_hcd))) {
 			if (hcd->driver->pci_resume)
 				hcd->driver->pci_resume(hcd, false);
-			retval = -EBUSY;
+			dev_warn(dev, "wakeup pending 2: %d %d\n",
+				 HCD_WAKEUP_PENDING(hcd),
+				 hcd->shared_hcd &&
+					 HCD_WAKEUP_PENDING(hcd->shared_hcd));
+			// retval = -EBUSY;
 		}
 		if (retval)
 			return retval;

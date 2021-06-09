@@ -4,6 +4,7 @@
  *
  * Copyright (c) 2010 Rafael J. Wysocki <rjw@sisk.pl>, Novell Inc.
  */
+#define DEBUG
 #define pr_fmt(fmt) "PM: " fmt
 
 #include <linux/device.h>
@@ -908,6 +909,7 @@ void pm_system_wakeup(void)
 {
 	atomic_inc(&pm_abort_suspend);
 	s2idle_wake();
+	dump_stack();
 }
 EXPORT_SYMBOL_GPL(pm_system_wakeup);
 

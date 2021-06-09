@@ -156,7 +156,6 @@ static int mtk_vdec_comp_probe(struct platform_device *pdev)
 	ret = mtk_vdec_comp_init_irq(dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register irq handler.\n");
-		goto err;
 	}
 
 	platform_set_drvdata(pdev, dev);

@@ -1026,12 +1026,6 @@
 			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <0>;
 		};
-
-		usbc_extcon: extcon@0 {
-			compatible = "google,extcon-usbc-cros-ec";
-			google,usb-port-id = <0>;
-			#extcon-cells = <0>;
-		};
 	};
 };
 

@@ -147,6 +147,7 @@ static int clkchk_syscore_suspend(void)
 {
 	pr_err("clkchk start\n");
 	check_pll_off();
+	pr_warn("clkchk end\n");
 
 	return 0;
 }

@@ -376,21 +376,23 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		return 0;
 	}
 
-	/* wait decoder done interrupt */
-	err = mtk_vcodec_wait_for_comp_done_ctx(
-			inst->ctx, MTK_INST_IRQ_RECEIVED,
-			50, MTK_VDEC_CORE);
-	if (err) {
-		mtk_vcodec_debug(inst, "error while waiting for core: %d", err);
-		vpu_dec_end(vpu);
-		goto error;
-	}
+	if (!inst->ctx->dev->vdec_inter_in_scp) {
+		/* wait decoder done interrupt */
+		err = mtk_vcodec_wait_for_comp_done_ctx(
+				inst->ctx, MTK_INST_IRQ_RECEIVED,
+				50, MTK_VDEC_CORE);
+		if (err) {
+			mtk_vcodec_debug(inst, "error while waiting for core: %d", err);
+			vpu_dec_end(vpu);
+			goto error;
+		}
 
-	err = vpu_dec_end(vpu);
-	if (err) {
-		mtk_vcodec_debug(inst, "error while calling vpu_dec_end: %d",
-			inst->ctx->decoded_frame_cnt, err);
-		goto error;
+		err = vpu_dec_end(vpu);
+		if (err) {
+			mtk_vcodec_debug(inst, "error while calling vpu_dec_end: %d",
+				inst->ctx->decoded_frame_cnt, err);
+			goto error;
+		}
 	}
 
 	mtk_vcodec_debug(inst, "y_crc: 0x%x 0x%x 0x%x 0x%x",

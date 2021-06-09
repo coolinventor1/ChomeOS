@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164a2859_0f178b0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2021-06-09T06:19:42Z",
+      "side": 1,
+      "message": "PTAL.\n\nAt least I confirmed ARCVM starts up and all relevant CTS tests pass.\nIf this change looked good, I\u0027ll also cherrypick to the 5.10-arcvm kernel.",
+      "revId": "c7e4e70440ea563a33f9dac87ba2dcc16ce574a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

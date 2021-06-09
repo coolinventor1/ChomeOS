@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad311d8_33336684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-09T17:00:31Z",
+      "side": 1,
+      "message": "1.21: 27f5411a718c43 (\"dm crypt: support using encrypted keys\")\n1.20: bbb1658461ac85 (\"dm crypt: Implement Elephant diffuser for Bitlocker compatibility\")\n\nfrom the commit, bbb1658461ac85 is for windows compatibility.\nThere is [a little] more explanation for 1.21 at https://marc.info/?l\u003dlinux-integrity\u0026m\u003d161203016425991\u0026w\u003d2\n\nUpstream of these CLs are clean, it will ease review.",
+      "parentUuid": "62e4f535_b47bbc9a",
+      "revId": "1a042ece8465a7def04ada1519d5d29f35f47839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0e7730_891b0de3",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "We should match whatever upstream has done.",
       "parentUuid": "af0e7730_891b0de3",
+      "range": {
+        "startLine": 3003,
+        "startChar": 18,
+        "endLine": 3003,
+        "endChar": 19
+      },
+      "revId": "1a042ece8465a7def04ada1519d5d29f35f47839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270166aa_8e3b8db5",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-09T17:00:31Z",
+      "side": 1,
+      "message": "clean upstream with 2 more CLs.",
+      "parentUuid": "ebf40b8e_6508045a",
       "range": {
         "startLine": 3003,
         "startChar": 18,

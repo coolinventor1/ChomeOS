@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9123b21e_9ff499b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T18:17:05Z",
+      "side": 1,
+      "message": "One-off patch here: https://www.spinics.net/lists/dm-devel/msg42403.html",
+      "revId": "d6384ab8f22363de30ac46aa28879a287701f6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

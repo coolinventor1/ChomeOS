@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc647541_96ccd8cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T17:19:46Z",
+      "side": 1,
+      "message": "This could be removed, right?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "30f12786d573bf6be8e617fa3b846a2715589238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a072420c_dbc3a5d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T17:19:46Z",
+      "side": 1,
+      "message": "Seanbot points out it\u0027s got fixes, but we have them all here. A cq-depend around the whole batch might be a good idea since even the bottom patch is going to have a Fixes commit.",
+      "revId": "30f12786d573bf6be8e617fa3b846a2715589238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

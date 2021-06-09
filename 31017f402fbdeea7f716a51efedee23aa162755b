@@ -22,6 +22,30 @@
       },
       "revId": "31017f402fbdeea7f716a51efedee23aa162755b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ff783d_dd2a3e88",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-09T03:30:27Z",
+      "side": 1,
+      "message": "okay, this is not needed upstream, but is needed in mdp_component_init#mdp_mm_init(...mediatek,mm-mutex)",
+      "parentUuid": "77cac1c6_8475da64",
+      "range": {
+        "startLine": 1836,
+        "startChar": 3,
+        "endLine": 1836,
+        "endChar": 66
+      },
+      "revId": "31017f402fbdeea7f716a51efedee23aa162755b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

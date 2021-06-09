@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b099d0_718a783d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-06-09T17:17:41Z",
+      "side": 1,
+      "message": "Something like \"Enable support for devices with a single power domain\" would be more meaningful.",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c8b7e4_ada5030b",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-06-09T17:17:41Z",
+      "side": 1,
+      "message": "Add a brief comment saying that for a single PD the driver core attached it to the device.",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9a32ec_2a7005c9",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-06-09T17:17:41Z",
+      "side": 1,
+      "message": "it would be clearer IMO if this code was in an \u0027else\u0027 branch, instead of relying on the return in the \u0027if\u0027 branch.",
+      "range": {
+        "startLine": 1205,
+        "startChar": 1,
+        "endLine": 1230,
+        "endChar": 2
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891d1ff4_2d98e2eb",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-06-09T17:17:41Z",
+      "side": 0,
+      "message": "nit: ideally this would be a completely separate patch, the fix is independent from  the single power domain",
+      "revId": "931a50a15c8873966fcb06bd688fe55018612924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

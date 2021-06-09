@@ -25,3 +25,4 @@ driver-vdosys
 driver-display
 driver-vcodec
 config
+mt8195.dtsi

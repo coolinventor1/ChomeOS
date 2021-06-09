@@ -26,6 +26,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f188c9d_3c4743fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T17:36:43Z",
+      "side": 1,
+      "message": "It wouldn\u0027t hurt to point to the function genpd_dev_pm_attach(), which documents this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00a5c36_a8685a2c",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T17:36:43Z",
+      "side": 1,
+      "message": "It would be better to use the same logic as in genpd_dev_pm_attach(), AKA:\n\n```\ncount \u003d of_count_phandle_with_args(dev-\u003eof_node, \"power-domains\", \n                                   \"#power-domain-cells\")\n```",
+      "range": {
+        "startLine": 1177,
+        "startChar": 9,
+        "endLine": 1177,
+        "endChar": 66
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5fe031_b52b5927",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T17:36:43Z",
+      "side": 1,
+      "message": "The special case for `num_pds \u003d\u003d 1` is unexpected enough that it deserves a comment in the code explaining why this needs a special case.\n\nAlso, I don\u0027t know the code very well, but I wonder if it\u0027s better to use dev_pm_domain_attach_by_id(). That seems to return -EEXIST if `dev-\u003epm_domain` is already set. Is that exactly the case you care about? Can you just check for -EEXIST?",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6c8b7e4_ada5030b",
         "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
         "patchSetId": 2
@@ -37,6 +100,52 @@
       "writtenOn": "2021-06-09T17:17:41Z",
       "side": 1,
       "message": "Add a brief comment saying that for a single PD the driver core attached it to the device.",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abc2283_f6e3a56a",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T17:36:43Z",
+      "side": 1,
+      "message": "IMO it would be better to just get rid of the \"pds_name\" and then remove the \"power-domain-names\" property. It\u0027s not providing any benefit and just makes the code longer / more complex / more error prone. The cases where it\u0027s used for an error message it would be fine to just say \"power domain %d\".",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1197,
+        "endChar": 3
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8deb232_c92a4b6a",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T17:36:43Z",
+      "side": 1,
+      "message": "I guess this is because genpd_dev_pm_attach_by_id() does a pm_runtime_enable() but genpd_dev_pm_attach() doesn\u0027t? There seem to be other differences too. I guess if there\u0027s a single power domain then it starts out powered on but if there\u0027s more than one it doesn\u0027t? See the `power_on` argument to __genpd_dev_pm_attach(). Does all that matter?\n\nSo, actually, rather than all of this, I wonder if upstream would accept a patch to let a driver \"opt-in\" to just always making things work the same. That seems like it\u0027d simplify a whole lot of code. Maybe we could add a flag to `struct device_driver` like `no_autoattach_genpd`. Then drivers could set this flag and genpd_dev_pm_attach() could look at it. If it\u0027s set then genpd_dev_pm_attach() would just be a no-op.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 2,
+        "endLine": 1199,
+        "endChar": 35
+      },
       "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

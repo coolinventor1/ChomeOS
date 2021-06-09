@@ -367,16 +367,18 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		return 0;
 	}
 
-	/* wait decoder done interrupt */
-	err = mtk_vcodec_wait_for_comp_done_ctx(
-			inst->ctx, MTK_INST_IRQ_RECEIVED,
-			50, MTK_VDEC_CORE);
-	if (err)
-		inst->vsi->dec.timeout = true;
-	else
-		inst->vsi->dec.timeout = false;
+	if (!inst->ctx->vdec_inter_in_scp) {
+		/* wait decoder done interrupt */
+		err = mtk_vcodec_wait_for_comp_done_ctx(
+				inst->ctx, MTK_INST_IRQ_RECEIVED,
+				50, MTK_VDEC_CORE);
+		if (err)
+			inst->vsi->dec.timeout = true;
+		else
+			inst->vsi->dec.timeout = false;
 
-	err = vpu_dec_end(vpu);
+		err = vpu_dec_end(vpu);
+	}
 	if (err || inst->vsi->dec.timeout)
 		goto error;
 

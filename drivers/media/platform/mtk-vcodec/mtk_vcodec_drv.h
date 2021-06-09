@@ -36,6 +36,8 @@
 #define WAIT_INTR_TIMEOUT_MS	1000
 #define VDEC_LAT_ARCH(hw_arch) ((hw_arch) >= MTK_VDEC_LAT_SINGLE_CORE)
 
+#define MTK_VCODEC_INTER_IN_SCP BIT(16)
+
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
  */
@@ -292,6 +294,7 @@ struct vdec_pic_info {
  * @max_height: hardware supported max height
  *
  * @msg_queue: msg queue used to store lat buffer information
+ * @vdec_inter_in_scp: hardwate irq handler in scp or not
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -344,6 +347,7 @@ struct mtk_vcodec_ctx {
 	unsigned int max_width;
 	unsigned int max_height;
 	struct vdec_msg_queue msg_queue;
+	int vdec_inter_in_scp;
 };
 
 enum mtk_chip {

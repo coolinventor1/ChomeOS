@@ -301,12 +301,12 @@
 			compatible = "qcom,pm8008-chip";
 			reg = <0x900>;
 
-			PM8008I_EN: pm8008-chip-en {
+			PM8008I_EN: qcom,pm8008-chip-en {
 				regulator-name = "pm8008i-chip-en";
 			};
 		};
 
-		revid@100 {
+		qcom,revid@100 {
 			compatible = "qcom,qpnp-revid";
 			reg = <0x100>;
 		};
@@ -318,7 +318,7 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		pm8008i-regulator {
+		qcom,pm8008i-regulator {
 			compatible = "qcom,pm8008-regulator";
 			#address-cells = <1>;
 			#size-cells = <0>;

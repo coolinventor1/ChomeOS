@@ -36,6 +36,8 @@
 #define WAIT_INTR_TIMEOUT_MS	1000
 #define VDEC_LAT_ARCH(hw_arch) ((hw_arch) >= MTK_VDEC_LAT_SINGLE_CORE)
 
+#define MTK_VCODEC_INTER_IN_SCP BIT(16)
+
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
  */
@@ -494,6 +496,8 @@ struct mtk_vcodec_enc_pdata {
  * core_queue: List of V4L2 lat_buf
  * core_lock: spin lock to protect the struct usage
  * num_core: number of buffers ready to be processed
+ *
+ * @vdec_inter_in_scp: hardwate irq handler in scp or not
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -542,6 +546,8 @@ struct mtk_vcodec_dev {
 	struct list_head core_queue;
 	spinlock_t core_lock;
 	int num_core;
+
+	int vdec_inter_in_scp;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

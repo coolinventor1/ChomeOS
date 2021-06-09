@@ -1790,6 +1790,7 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_ctx *ctx)
 		goto error_default_frame_ctx;
 
 	ctx->drv_handle = instance;
+	instance->irq = !ctx->dev->vdec_inter_in_scp;
 
 	return 0;
 

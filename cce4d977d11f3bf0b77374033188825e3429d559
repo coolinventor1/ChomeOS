@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec35bfa_ea7a52c8",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2703,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2021-06-09T09:00:54Z",
+      "side": 1,
+      "message": "maybe a dumb question but what if there is more than swapfile?",
+      "range": {
+        "startLine": 2701,
+        "startChar": 40,
+        "endLine": 2703,
+        "endChar": 39
+      },
+      "revId": "cce4d977d11f3bf0b77374033188825e3429d559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

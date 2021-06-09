@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de00fbb2_b570e48b",
+        "filename": "include/linux/mm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2021-06-09T09:00:54Z",
+      "side": 0,
+      "message": "nit: is that change intentional?\n\nI didn\u0027t see such a change in the original patch and not sure why it\u0027s necessary",
+      "range": {
+        "startLine": 766,
+        "startChar": 8,
+        "endLine": 766,
+        "endChar": 68
+      },
+      "revId": "823b04a75ed22a7ce5a4408e2e669c12b41e9020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

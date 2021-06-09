@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef698e4_df3b7837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-06-09T07:50:03Z",
+      "side": 1,
+      "message": "This CL will give compilation error. This CL is depends on this CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2948592",
+      "revId": "9086c690baa7ae2e3c43ea324176420515541bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

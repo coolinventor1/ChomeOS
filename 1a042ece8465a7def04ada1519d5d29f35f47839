@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e4f535_b47bbc9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T15:59:16Z",
+      "side": 1,
+      "message": "Can you enumerate the conflicts here, was it just the version number? If so, could you see how bad it would be to pull in the patches needed to make this a clean pick? My worry would be that we\u0027re bumping the version number from 19 to 22, but by skipping whatever 20 and 21 are we\u0027d have some franken-layout that wouldn\u0027t be recognized by an upstream kernel.",
+      "revId": "1a042ece8465a7def04ada1519d5d29f35f47839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0e7730_891b0de3",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-06-09T01:01:29Z",
       "side": 1,
       "message": "should we really bump this version? may be the third number would be better?",
+      "range": {
+        "startLine": 3003,
+        "startChar": 18,
+        "endLine": 3003,
+        "endChar": 19
+      },
+      "revId": "1a042ece8465a7def04ada1519d5d29f35f47839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf40b8e_6508045a",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-09T15:59:16Z",
+      "side": 1,
+      "message": "We should match whatever upstream has done.",
+      "parentUuid": "af0e7730_891b0de3",
       "range": {
         "startLine": 3003,
         "startChar": 18,

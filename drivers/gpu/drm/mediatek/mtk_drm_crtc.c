@@ -480,9 +480,30 @@ static void mtk_drm_crtc_hw_config(struct mtk_drm_crtc *mtk_crtc)
 
 static void mtk_crtc_ddp_irq(void *data)
 {
-	struct drm_crtc *crtc = data;
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
+
+	struct drm_crtc *crtc;
+	struct mtk_drm_crtc *mtk_crtc;
+	struct mtk_drm_private *priv;
+
+	if(!data)
+		DRM_ERROR("data is NULL\n");
+	
+	crtc = data;
+	mtk_crtc = to_mtk_crtc(crtc);
+	
+	if(!mtk_crtc)
+		DRM_ERROR("mtk_crtc is NULL\n");
+
+	if(!crtc->dev)
+		DRM_ERROR("crtc->dev is NULL\n");
+	
+	priv = crtc->dev->dev_private;
+	
+	if(!priv)
+		DRM_ERROR("priv is NULL\n");
+	
+	if(!priv->data)
+		DRM_ERROR("priv->data is NULL\n");
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client)
@@ -498,6 +519,8 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	
+	DRM_ERROR("0x%px,0x%px,0x%px,0x%px\n",crtc,mtk_crtc,comp,&mtk_crtc->base);
 
 	mtk_ddp_comp_enable_vblank(comp, mtk_crtc_ddp_irq, &mtk_crtc->base);
 
@@ -508,6 +531,8 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	
+	DRM_ERROR("0x%px,0x%px,0x%px\n",crtc,mtk_crtc,comp);
 
 	mtk_ddp_comp_disable_vblank(comp);
 }

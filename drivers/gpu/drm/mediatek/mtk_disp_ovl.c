@@ -4,6 +4,7 @@
  */
 
 #include <drm/drm_fourcc.h>
+#include <drm/drm_print.h>
 
 #include <linux/clk.h>
 #include <linux/component.h>
@@ -84,13 +85,21 @@ struct mtk_disp_ovl {
 
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
-	struct mtk_disp_ovl *priv = dev_id;
+	struct mtk_disp_ovl *priv;
+
+	if(!dev_id)
+		DRM_ERROR("dev_id is NULL\n");
+
+	priv = dev_id;
 
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
 
 	if (!priv->vblank_cb)
 		return IRQ_NONE;
+
+	if(!priv->vblank_cb_data)
+			DRM_ERROR("priv->vblank_cb_data is NULL\n");
 
 	priv->vblank_cb(priv->vblank_cb_data);
 
@@ -101,7 +110,21 @@ void mtk_ovl_enable_vblank(struct device *dev,
 			   void (*vblank_cb)(void *),
 			   void *vblank_cb_data)
 {
-	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+	struct mtk_disp_ovl *ovl;
+	
+	if(!dev)
+		DRM_ERROR("dev is NULL\n");
+
+	if(!vblank_cb)
+		DRM_ERROR("vblank_cb is NULL\n");
+
+	if(!vblank_cb_data)
+		DRM_ERROR("vblank_cb_data is NULL\n");
+
+	ovl = dev_get_drvdata(dev);
+
+	if(!ovl)
+		DRM_ERROR("ovl is NULL\n");
 
 	ovl->vblank_cb = vblank_cb;
 	ovl->vblank_cb_data = vblank_cb_data;
@@ -111,7 +134,15 @@ void mtk_ovl_enable_vblank(struct device *dev,
 
 void mtk_ovl_disable_vblank(struct device *dev)
 {
-	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+	struct mtk_disp_ovl *ovl;
+
+	if(!dev)
+		DRM_ERROR("dev is NULL\n");
+	
+	ovl = dev_get_drvdata(dev);
+	
+	if(!ovl)
+		DRM_ERROR("ovl is NULL\n");
 
 	ovl->vblank_cb = NULL;
 	ovl->vblank_cb_data = NULL;

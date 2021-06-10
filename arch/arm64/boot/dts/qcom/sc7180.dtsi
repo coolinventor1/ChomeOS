@@ -691,7 +691,7 @@
 		};
 
 		sdhc_1: sdhci@7c4000 {
-			compatible = "qcom,sc7180-sdhci", "qcom,sdhci-msm-v5";
+			compatible = "qcom,sc7180-sdhci-emmc", "qcom,sc7180-sdhci", "qcom,sdhci-msm-v5";
 			reg = <0 0x7c4000 0 0x1000>,
 				<0 0x07c5000 0 0x1000>;
 			reg-names = "hc", "cqhci";

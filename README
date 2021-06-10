@@ -22,3 +22,4 @@ driver-power
 driver-infra
 driver-iommu
 driver-vdosys
+driver-display

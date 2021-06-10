@@ -16,6 +16,24 @@
       "message": "The description is confusing. It might help to explain that the _backport_ of the original patch to v5.4.y does not fix the \u0027elephant diffuser\u0027 part of the problem because that is not in v5.4.y (but that this feature is added to chromeos-5.4), and that the complete upstream patch is submitted as next patch of the series.\nAlso, this CL should be tagged CHROMIUM:.",
       "revId": "486f4fa7f50621d9de5a0de1ff8a645f48ecf666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7fcd23_751408d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-10T01:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac7cf1f_dd4319a9",
+      "revId": "486f4fa7f50621d9de5a0de1ff8a645f48ecf666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,23 @@
       "message": "I wonder if rubber stamper could help us with these things.",
       "revId": "3a6ef7ef6b2ac13cdab67b637002c44fcf42c733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c4b1f2_85f4d2dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-06-10T13:09:48Z",
+      "side": 1,
+      "message": "The build seems to have failed because of:\n\nchromeos-kernel-5_10-5.10.42-r406: aarch64-cros-linux-gnu-nm: vmlinux: warning: sh_link not set for section `.init.data\u0027\nchromeos-kernel-5_10-5.10.42-r406: aarch64-cros-linux-gnu-nm: .tmp_vmlinux.kallsyms3: warning: sh_link not set for section `.init.data\u0027\nchromeos-kernel-5_10-5.10.42-r406: Inconsistent kallsyms data\n\ndunno what that actually means, how this patch \u0027causes\u0027 it and why it is only seen for arm64-generic ...\n\nGiving the CQ another shot for if this was somehow a temporary issue in our tree.",
+      "revId": "3a6ef7ef6b2ac13cdab67b637002c44fcf42c733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

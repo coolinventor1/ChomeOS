@@ -24,6 +24,7 @@ ap_h1_spi: &spi0 {};
 		compatible = "adi,adau7002";
 		IOVDD-supply = <&pp1800_l15a>;
 		#sound-dai-cells = <0>;
+		wakeup-delay-ms = <16>;
 	};
 
 	thermal-zones {

@@ -16,6 +16,24 @@
       "message": "Please review 95 IPA patches on v5.10. Original series from v5.4 had 98.\nBelow three IPA patches are not required on v5.10 as these are already present\n\nCHROMIUM: dt-bindings: net: qcom,ipa: Port Whitespace clean-ups fix\nUPSTREAM: net: ipa: fix init header command validation\nUPSTREAM: net: ipa: remove two unused register definitions",
       "revId": "81f4182d0af85e941d0e80cb3755f096c30c90f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c58ae0_1902d252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T21:55:04Z",
+      "side": 1,
+      "message": "I\u0027m not going to walk through and review every CL again since I already did it for 5.4. Here\u0027s what I did:\n\n\"git diff\" the top of this chain with the top of the 5.4 chain:\n\n```\ngit diff eedfd1c9acbb6057c29c6931bf53fa3c5163e8ac 6bd12e0e72841e6c15e16b111547897fe8bfad9d -- drivers/net/ipa\n```\n\nThat actually showed a difference. It turns out that 5.10 actually has a CL that we haven\u0027t got on 5.4 yet.\n\n```\nee67cbc13fc5 net: ipa: memory region array is variable size\n```\n\n...reverting that change makes the diff the same.\n\nI also did this:\n```\ngit log --oneline cros/chromeos-5.10..eedfd1c9acbb6057c29c6931bf53fa3c5163e8ac \u003e 510.patches\ngit log --oneline cros/chromeos-5.4..6bd12e0e72841e6c15e16b111547897fe8bfad9d \u003e 54.patches\n```\n\n...and I confirmed that the only diffs where the 3 CLs that you mentioned.",
+      "parentUuid": "63acaa09_fec559c7",
+      "revId": "81f4182d0af85e941d0e80cb3755f096c30c90f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

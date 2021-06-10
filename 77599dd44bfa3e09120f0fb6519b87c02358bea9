@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2217e028_fd38f47a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T15:27:46Z",
+      "side": 1,
+      "message": "This is not backward compatible with old hardware, right? So old hardware will lose touchscreen functionality after this change, right? ...but I guess perhaps that\u0027s better than the broken state of the panel today with old revisions. I guess maybe we should discuss in the bug.\n\nA few small nits, in any case.",
+      "revId": "77599dd44bfa3e09120f0fb6519b87c02358bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8545479c_718a0390",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T15:27:46Z",
+      "side": 1,
+      "message": "This one is the node name and should have a \"-\", not an \"_\".",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "77599dd44bfa3e09120f0fb6519b87c02358bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d30144_45dff89c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T15:27:46Z",
+      "side": 1,
+      "message": "Remove extra blank lines.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "77599dd44bfa3e09120f0fb6519b87c02358bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a23853_4f8a5ac6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T15:27:46Z",
+      "side": 1,
+      "message": "Your indentation is wrong here. Please fix.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 3
+      },
+      "revId": "77599dd44bfa3e09120f0fb6519b87c02358bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -216,8 +216,11 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	unsigned long package_size;
 	int err;
 
+<<<<<<< HEAD   (382ec2 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 	*len = 0;
 
+=======
+>>>>>>> BRANCH (e4a46f FROMGIT: arm64: dts: qcom: sc7180: Modify SPI_CLK voltage le)
 	reduce_power_efivar = kzalloc(sizeof(*reduce_power_efivar), GFP_KERNEL);
 	if (!reduce_power_efivar)
 		return ERR_PTR(-ENOMEM);
@@ -236,6 +239,10 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	package = kmalloc(package_size, GFP_KERNEL);
 	if (!package) {
 		package = ERR_PTR(-ENOMEM);
+<<<<<<< HEAD   (382ec2 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
+=======
+		*len = 0;
+>>>>>>> BRANCH (e4a46f FROMGIT: arm64: dts: qcom: sc7180: Modify SPI_CLK voltage le)
 		goto out;
 	}
 

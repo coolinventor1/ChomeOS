@@ -2641,6 +2641,7 @@ static inline bool cfg80211_any_usable_channels(struct wiphy *wiphy,
 #endif /* < 5.12.0 */
 
 #if LINUX_VERSION_IS_LESS(5,11,0)
+<<<<<<< HEAD   (382ec2 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 static inline u64 skb_get_kcov_handle(struct sk_buff *skb)
 {
 	return 0;
@@ -2656,6 +2657,23 @@ static inline void dev_sw_netstats_tx_add(struct net_device *dev,
 	tstats->tx_bytes += len;
 	tstats->tx_packets += packets;
 	u64_stats_update_end(&tstats->syncp);
+=======
+static inline void dev_sw_netstats_tx_add(struct net_device *dev,
+					  unsigned int packets,
+					  unsigned int len)
+{
+	struct pcpu_sw_netstats *tstats = this_cpu_ptr(dev->tstats);
+
+	u64_stats_update_begin(&tstats->syncp);
+	tstats->tx_bytes += len;
+	tstats->tx_packets += packets;
+	u64_stats_update_end(&tstats->syncp);
+}
+
+static inline u64 skb_get_kcov_handle(struct sk_buff *skb)
+{
+	return 0;
+>>>>>>> BRANCH (e4a46f FROMGIT: arm64: dts: qcom: sc7180: Modify SPI_CLK voltage le)
 }
 #endif
 

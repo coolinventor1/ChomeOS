@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19116b1d_1e26e4b5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-11T06:20:53Z",
+      "side": 1,
+      "message": "Where is this used?",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 6
+      },
+      "revId": "17aff2211b9a62f13d324ae7e2929928341c85a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

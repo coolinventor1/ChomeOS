@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82757470_efdbe0ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-11T14:37:05Z",
+      "side": 1,
+      "message": "Looks OK, but sounds as if we need to split this to keep from breaking old revisions.",
+      "revId": "193c895a648ee154bc2aa878e01ae437a5e6bffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c5b0be_75c4ec8e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-11T14:37:05Z",
+      "side": 1,
+      "message": "This one really should have had dashes too. It\u0027s weird, but that\u0027s the convention for device-tree.",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 238,
+        "endChar": 33
+      },
+      "revId": "193c895a648ee154bc2aa878e01ae437a5e6bffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

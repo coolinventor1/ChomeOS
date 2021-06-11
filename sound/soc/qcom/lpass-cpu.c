@@ -772,6 +772,47 @@ static struct regmap_config lpass_hdmi_regmap_config = {
 	.cache_type = REGCACHE_FLAT,
 };
 
+static bool lpass_wcd_regmap_writeable(struct device *dev, unsigned int reg)
+{
+	//struct lpass_data *drvdata = dev_get_drvdata(dev);
+	//struct lpass_variant *v = drvdata->variant;
+	return true;
+}
+
+static bool lpass_wcd_regmap_readable(struct device *dev, unsigned int reg)
+{
+	//struct lpass_data *drvdata = dev_get_drvdata(dev);
+	//struct lpass_variant *v = drvdata->variant;
+	return true;
+}
+
+static bool lpass_wcd_regmap_volatile(struct device *dev, unsigned int reg)
+{
+	//struct lpass_data *drvdata = dev_get_drvdata(dev);
+	//struct lpass_variant *v = drvdata->variant;
+	return true;
+}
+
+static struct regmap_config lpass_rxtx_regmap_config = {
+	.reg_bits = 32,
+	.reg_stride = 4,
+	.val_bits = 32,
+	.writeable_reg = lpass_wcd_regmap_writeable,
+	.readable_reg = lpass_wcd_regmap_readable,
+	.volatile_reg = lpass_wcd_regmap_volatile,
+	.cache_type = REGCACHE_FLAT,
+};
+
+static struct regmap_config lpass_va_regmap_config = {
+	.reg_bits = 32,
+	.reg_stride = 4,
+	.val_bits = 32,
+	.writeable_reg = lpass_wcd_regmap_writeable,  //need to change to va APIs if needed
+	.readable_reg = lpass_wcd_regmap_readable,
+	.volatile_reg = lpass_wcd_regmap_volatile,
+	.cache_type = REGCACHE_FLAT,
+};
+
 static unsigned int of_lpass_cpu_parse_sd_lines(struct device *dev,
 						struct device_node *node,
 						const char *name)
@@ -811,6 +852,19 @@ static unsigned int of_lpass_cpu_parse_sd_lines(struct device *dev,
 	}
 }
 
+static bool is_cdc_dma_port(int dai_id)
+{
+	switch(dai_id) {
+	case LPASS_CDC_DMA_RX0:
+	case LPASS_CDC_DMA_TX3:
+	case LPASS_CDC_DMA_VA_TX0:
+		return true;
+		break;
+	default:
+		return false;
+		break;
+	}
+}
 static void of_lpass_cpu_parse_dai_data(struct device *dev,
 					struct lpass_data *data)
 {
@@ -825,19 +879,22 @@ static void of_lpass_cpu_parse_dai_data(struct device *dev,
 
 	for_each_child_of_node(dev->of_node, node) {
 		ret = of_property_read_u32(node, "reg", &id);
-		if (ret || id < 0) {
+		if (ret || id < 0 || id > data->variant->num_dai) {
 			dev_err(dev, "valid dai id not found: %d\n", ret);
 			continue;
 		}
-		if (id == LPASS_DP_RX) {
+
+		if(is_cdc_dma_port(id)) {
+			data->wcd_codec_enable = 1;
+		} else if (id == LPASS_DP_RX) {
 			data->hdmi_port_enable = 1;
 		} else {
 			data->mi2s_playback_sd_mode[id] =
 				of_lpass_cpu_parse_sd_lines(dev, node,
-							    "qcom,playback-sd-lines");
+								"qcom,playback-sd-lines");
 			data->mi2s_capture_sd_mode[id] =
 				of_lpass_cpu_parse_sd_lines(dev, node,
-						    "qcom,capture-sd-lines");
+							"qcom,capture-sd-lines");
 		}
 	}
 }
@@ -871,16 +928,64 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
 	variant = drvdata->variant;
 
 	of_lpass_cpu_parse_dai_data(dev, drvdata);
+	drvdata->num_clks =  variant->num_clks;
+	/*CDC DMA code to update*/
+	if (drvdata->wcd_codec_enable) {
+		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-rxtx-lpaif");
+		drvdata->rxtx_lpaif = devm_ioremap_resource(dev, res);
+		if (IS_ERR((void const __force *)drvdata->rxtx_lpaif)) {
+			dev_err(dev, "error mapping reg resource: %ld\n",
+					PTR_ERR((void const __force *)drvdata->rxtx_lpaif));
+			return PTR_ERR((void const __force *)drvdata->rxtx_lpaif);
+		}
+		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-va-lpaif");
+		drvdata->va_lpaif = devm_ioremap_resource(dev, res);
+		if (IS_ERR((void const __force *)drvdata->va_lpaif)) {
+			dev_err(dev, "error mapping reg resource: %ld\n",
+					PTR_ERR((void const __force *)drvdata->va_lpaif));
+			return PTR_ERR((void const __force *)drvdata->va_lpaif);
+		}
+		lpass_rxtx_regmap_config.max_register = LPAIF_CDC_WRDMAPER_REG(variant,
+					variant->rxtx_wrdma_channels + variant->rxtx_wrdma_channel_start, LPASS_CDC_DMA_TX3);
 
+		drvdata->rxtx_lpaif_map = devm_regmap_init_mmio(dev, drvdata->rxtx_lpaif,
+					&lpass_rxtx_regmap_config);
+		if (IS_ERR(drvdata->rxtx_lpaif_map)) {
+			dev_err(dev, "error initializing regmap: %ld\n",
+			PTR_ERR(drvdata->rxtx_lpaif_map));
+			return PTR_ERR(drvdata->rxtx_lpaif_map);
+		}
+		lpass_va_regmap_config.max_register = LPAIF_CDC_WRDMAPER_REG(variant,
+					variant->va_wrdma_channels + variant->va_wrdma_channel_start, LPASS_CDC_DMA_VA_TX0);
+
+		drvdata->va_lpaif_map = devm_regmap_init_mmio(dev, drvdata->va_lpaif,
+					&lpass_va_regmap_config);
+		if (IS_ERR(drvdata->va_lpaif_map)) {
+			dev_err(dev, "error initializing regmap: %ld\n",
+			PTR_ERR(drvdata->va_lpaif_map));
+			return PTR_ERR(drvdata->va_lpaif_map);
+		}
+		drvdata->cdc_num_clks =  variant->cdc_dma_num_clks;
+		for(i = 0; i < variant->cdc_dma_num_clks; i++) {
+			drvdata->cdc_dma_clks[i] = devm_clk_get(dev,
+							variant->cdc_dma_clk_names[i]);
+			if (IS_ERR(drvdata->cdc_dma_clks[i])) {
+				dev_err(dev,
+					"error getting %s: %ld\n",
+					variant->cdc_dma_clk_names[i],
+					PTR_ERR(drvdata->cdc_dma_clks[i]));
+				return PTR_ERR(drvdata->cdc_dma_clks[i]);
+			}
+		}
+	}
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-lpaif");
 
 	drvdata->lpaif = devm_ioremap_resource(dev, res);
 	if (IS_ERR(drvdata->lpaif))
 		return PTR_ERR(drvdata->lpaif);
 
-	lpass_cpu_regmap_config.max_register = LPAIF_WRDMAPER_REG(variant,
-						variant->wrdma_channels +
-						variant->wrdma_channel_start);
+	lpass_cpu_regmap_config.max_register = LPAIF_RDMAPER_REG(variant,
+						variant->rdma_channels);
 
 	drvdata->lpaif_map = devm_regmap_init_mmio(dev, drvdata->lpaif,
 			&lpass_cpu_regmap_config);
@@ -918,7 +1023,10 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
 
 	for (i = 0; i < variant->num_dai; i++) {
 		dai_id = variant->dai_driver[i].id;
-		if (dai_id == LPASS_DP_RX)
+		if (dai_id == LPASS_DP_RX ||
+			dai_id == LPASS_CDC_DMA_RX0 ||
+			dai_id == LPASS_CDC_DMA_TX3 ||
+			dai_id == LPASS_CDC_DMA_VA_TX0)
 			continue;
 
 		drvdata->mi2s_osr_clk[dai_id] = devm_clk_get_optional(dev,

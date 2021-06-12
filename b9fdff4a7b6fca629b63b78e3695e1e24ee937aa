@@ -33,6 +33,24 @@
       "message": "BTW, when is Intel planning on uploading this for volteer? The userspace API changes with this series, so we need it to be consistent between kernel 5.4 and kernel 5.10 if our userspace components (fwupd etc) are to work correctly everywhere.",
       "revId": "b9fdff4a7b6fca629b63b78e3695e1e24ee937aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6221f6_14fe13c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-06-12T03:19:29Z",
+      "side": 1,
+      "message": "Hi Prashant, Casey will work on backporting to Chrome-5.4 Kernel. @Casey, Please open partner bug to track this on Chrome-5.4 Kernel. Thx.",
+      "parentUuid": "44f26f78_207494c1",
+      "revId": "b9fdff4a7b6fca629b63b78e3695e1e24ee937aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

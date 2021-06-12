@@ -51,6 +51,24 @@
       "parentUuid": "44f26f78_207494c1",
       "revId": "b9fdff4a7b6fca629b63b78e3695e1e24ee937aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5fc2b9_a2b19068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-12T03:33:38Z",
+      "side": 1,
+      "message": "Thanks Chintan. Let us also make sure we have userspace changes in space for this (I believe fwupd is going to need some changes to support the new API)",
+      "parentUuid": "fc6221f6_14fe13c3",
+      "revId": "b9fdff4a7b6fca629b63b78e3695e1e24ee937aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

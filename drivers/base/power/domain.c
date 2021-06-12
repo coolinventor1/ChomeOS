@@ -470,6 +470,7 @@ static int _genpd_power_off(struct generic_pm_domain *genpd, bool timed)
 					GENPD_NOTIFY_PRE_OFF, NULL, -1,
 					&nr_calls);
 	ret = notifier_to_errno(ret);
+
 	if (ret)
 		goto busy;
 
@@ -495,7 +496,7 @@ static int _genpd_power_off(struct generic_pm_domain *genpd, bool timed)
 
 	genpd->states[state_idx].power_off_latency_ns = elapsed_ns;
 	genpd->max_off_time_changed = true;
-	pr_debug("%s: Power-%s latency exceeded, new value %lld ns\n",
+	pr_err("%s: Power-%s latency exceeded, new value %lld ns\n",
 		 genpd->name, "off", elapsed_ns);
 
 out:
@@ -991,6 +992,7 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
 				 unsigned int depth)
 {
 	struct gpd_link *link;
+	printk("name %s status 0x%x flag 0x%x count 0x%x  device count 0x%x sd_count0x%x \n",genpd->name,genpd->status,genpd->flags,genpd->suspended_count,genpd->device_count,atomic_read(&genpd->sd_count));
 
 	if (!genpd_status_on(genpd) || genpd_is_always_on(genpd) || genpd_is_suspend_on(genpd))
 		return;
@@ -1003,20 +1005,24 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
 	genpd->state_idx = genpd->state_count - 1;
 	if (_genpd_power_off(genpd, false))
 		return;
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 	genpd->status = GENPD_STATE_OFF;
 
 	list_for_each_entry(link, &genpd->child_links, child_node) {
 		genpd_sd_counter_dec(link->parent);
+		printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 		if (use_lock)
 			genpd_lock_nested(link->parent, depth + 1);
+		printk("[%s][%d] Allen TRACE  link->parent name %s \n",__FUNCTION__,__LINE__,link->parent->name);
 
 		genpd_sync_power_off(link->parent, use_lock, depth + 1);
 
 		if (use_lock)
 			genpd_unlock(link->parent);
 	}
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 }
 
 /**
@@ -1147,10 +1153,12 @@ static int genpd_finish_suspend(struct device *dev, bool poweroff)
 	if (IS_ERR(genpd))
 		return -EINVAL;
 
-	if (poweroff)
+	if (poweroff) {
 		ret = pm_generic_poweroff_noirq(dev);
-	else
+	} else{
 		ret = pm_generic_suspend_noirq(dev);
+	}
+
 	if (ret)
 		return ret;
 
@@ -1159,8 +1167,14 @@ static int genpd_finish_suspend(struct device *dev, bool poweroff)
 
 	if (genpd->dev_ops.stop && genpd->dev_ops.start &&
 	    !pm_runtime_status_suspended(dev)) {
+		printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
+
 		ret = genpd_stop_dev(genpd, dev);
+		printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
+
 		if (ret) {
+			printk("[%s][%d] Allen TRACE poweroff %d  \n",__FUNCTION__,__LINE__,poweroff);
+
 			if (poweroff)
 				pm_generic_restore_noirq(dev);
 			else
@@ -1170,10 +1184,14 @@ static int genpd_finish_suspend(struct device *dev, bool poweroff)
 	}
 
 	genpd_lock(genpd);
+	printk("[%s][%d]  genpd_lock(genpd) \n",__FUNCTION__,__LINE__);
+
 	genpd->suspended_count++;
 	genpd_sync_power_off(genpd, true, 0);
-	genpd_unlock(genpd);
+	printk("[%s][%d]  genpd_lock(genpd) \n",__FUNCTION__,__LINE__);
 
+	genpd_unlock(genpd);
+	printk("[%s][%d] genpd_finish_suspend done \n",__FUNCTION__,__LINE__);
 	return 0;
 }
 
@@ -1295,7 +1313,7 @@ static int genpd_thaw_noirq(struct device *dev)
  */
 static int genpd_poweroff_noirq(struct device *dev)
 {
-	dev_dbg(dev, "%s()\n", __func__);
+	dev_dbg(dev, "%s()       \n", __func__);
 
 	return genpd_finish_suspend(dev, true);
 }
@@ -1312,7 +1330,7 @@ static int genpd_restore_noirq(struct device *dev)
 	struct generic_pm_domain *genpd;
 	int ret = 0;
 
-	dev_dbg(dev, "%s()\n", __func__);
+	dev_dbg(dev, "%s()   \n", __func__);
 
 	genpd = dev_to_genpd(dev);
 	if (IS_ERR(genpd))
@@ -1903,6 +1921,7 @@ int pm_genpd_init(struct generic_pm_domain *genpd,
 		  struct dev_power_governor *gov, bool is_off)
 {
 	int ret;
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 	if (IS_ERR_OR_NULL(genpd))
 		return -EINVAL;

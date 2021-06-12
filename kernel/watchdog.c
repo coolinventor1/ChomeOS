@@ -335,6 +335,7 @@ static int is_softlockup(unsigned long touch_ts)
 bool is_hardlockup(void)
 {
 	unsigned long hrint = __this_cpu_read(hrtimer_interrupts);
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 	if (__this_cpu_read(hrtimer_interrupts_saved) == hrint)
 		return true;

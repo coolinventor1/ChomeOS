@@ -395,10 +395,14 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	int error, last_dev;
 
 	error = platform_suspend_prepare(state);
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
+
 	if (error)
 		goto Platform_finish;
 
 	error = dpm_suspend_late(PMSG_SUSPEND);
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
+
 	if (error) {
 		last_dev = suspend_stats.last_failed_dev + REC_FAILED_NUM - 1;
 		last_dev %= REC_FAILED_NUM;
@@ -407,11 +411,16 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 			suspend_stats.failed_devs[last_dev]);
 		goto Platform_finish;
 	}
+
 	error = platform_suspend_prepare_late(state);
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
+
 	if (error)
 		goto Devices_early_resume;
 
 	error = dpm_suspend_noirq(PMSG_SUSPEND);
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
+
 	if (error) {
 		last_dev = suspend_stats.last_failed_dev + REC_FAILED_NUM - 1;
 		last_dev %= REC_FAILED_NUM;
@@ -421,6 +430,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 		goto Platform_early_resume;
 	}
 	error = platform_suspend_prepare_noirq(state);
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
 	if (error)
 		goto Platform_wake;
 
@@ -433,11 +443,12 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	}
 
 	error = suspend_disable_secondary_cpus();
+	printk("[%s][%d] Allen TRACE error %d  \n",__FUNCTION__,__LINE__,error);
 	if (error || suspend_test(TEST_CPUS)) {
 		log_suspend_abort_reason("Disabling non-boot cpus failed");
 		goto Enable_cpus;
 	}
-
+	printk("[%s][%d] Allen TRACE arch_suspend_disable_irqs \n",__FUNCTION__,__LINE__);
 	arch_suspend_disable_irqs();
 	BUG_ON(!irqs_disabled());
 
@@ -465,7 +476,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 
 	arch_suspend_enable_irqs();
 	BUG_ON(irqs_disabled());
-
+	printk("[%s][%d] Allen TRACE arch_suspend_enable_irqs \n",__FUNCTION__,__LINE__);
  Enable_cpus:
 	suspend_enable_secondary_cpus();
 
@@ -492,6 +503,7 @@ int suspend_devices_and_enter(suspend_state_t state)
 {
 	int error, last_dev;
 	bool wakeup = false;
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 	if (!sleep_state_supported(state))
 		return -ENOSYS;
@@ -571,7 +583,7 @@ static int enter_state(suspend_state_t state)
 	if (state == PM_SUSPEND_TO_IDLE) {
 #ifdef CONFIG_PM_DEBUG
 		if (pm_test_level != TEST_NONE && pm_test_level <= TEST_CPUS) {
-			pr_warn("Unsupported test mode for suspend to idle, please choose none/freezer/devices/platform.\n");
+			printk("Unsupported test mode for suspend to idle, please choose none/freezer/devices/platform.\n");
 			return -EAGAIN;
 		}
 #endif
@@ -590,7 +602,7 @@ static int enter_state(suspend_state_t state)
 		trace_suspend_resume(TPS("sync_filesystems"), 0, false);
 	}
 
-	pm_pr_dbg("Preparing system for sleep (%s)\n", mem_sleep_labels[state]);
+	printk("Preparing system for sleep (%s)\n", mem_sleep_labels[state]);
 	pm_suspend_clear_flags();
 	error = suspend_prepare(state);
 	if (error)
@@ -600,14 +612,14 @@ static int enter_state(suspend_state_t state)
 		goto Finish;
 
 	trace_suspend_resume(TPS("suspend_enter"), state, false);
-	pm_pr_dbg("Suspending system (%s)\n", mem_sleep_labels[state]);
+	printk("Suspending system (%s)\n", mem_sleep_labels[state]);
 	pm_restrict_gfp_mask();
 	error = suspend_devices_and_enter(state);
 	pm_restore_gfp_mask();
 
  Finish:
 	events_check_enabled = false;
-	pm_pr_dbg("Finishing wakeup.\n");
+	printk("Finishing wakeup.\n");
 	suspend_finish();
  Unlock:
 	mutex_unlock(&system_transition_mutex);

@@ -352,6 +352,7 @@ void device_wakeup_arm_wake_irqs(void)
 {
 	struct wakeup_source *ws;
 	int srcuidx;
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 
 	srcuidx = srcu_read_lock(&wakeup_srcu);
 	list_for_each_entry_rcu(ws, &wakeup_sources, entry)

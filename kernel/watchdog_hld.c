@@ -128,6 +128,8 @@ static void watchdog_overflow_callback(struct perf_event *event,
 	 * fired multiple times before we overflow'd.  If it hasn't
 	 * then this is a good indication the cpu is stuck
 	 */
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
+
 	if (is_hardlockup()) {
 		int this_cpu = smp_processor_id();
 

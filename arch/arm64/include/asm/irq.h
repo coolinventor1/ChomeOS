@@ -13,5 +13,10 @@ static inline int nr_legacy_irqs(void)
 	return 0;
 }
 
+extern void arch_trigger_cpumask_backtrace(const cpumask_t *mask,
+					   bool exclude_self);
+#define arch_trigger_cpumask_backtrace arch_trigger_cpumask_backtrace
+
+
 #endif /* !__ASSEMBLER__ */
 #endif

@@ -73,6 +73,8 @@ int pm_generic_prepare(struct device *dev)
 int pm_generic_suspend_noirq(struct device *dev)
 {
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+	if(pm && pm->suspend_noirq)
+		printk("[%s][%d] Allen TRACE -> 0x%x  \n",__FUNCTION__,__LINE__,pm->suspend_noirq);
 
 	return pm && pm->suspend_noirq ? pm->suspend_noirq(dev) : 0;
 }
@@ -145,6 +147,7 @@ EXPORT_SYMBOL_GPL(pm_generic_freeze);
 int pm_generic_poweroff_noirq(struct device *dev)
 {
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+	dev_err(dev, "%s[%d] Allen TRACE \n", __func__, __LINE__);
 
 	return pm && pm->poweroff_noirq ? pm->poweroff_noirq(dev) : 0;
 }

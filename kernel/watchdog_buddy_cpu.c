@@ -5,7 +5,8 @@
 #include <linux/kernel.h>
 #include <linux/nmi.h>
 #include <linux/percpu-defs.h>
-
+#include <linux/sched.h>
+#include <linux/sched/debug.h>
 static DEFINE_PER_CPU(bool, watchdog_touch);
 static DEFINE_PER_CPU(bool, hard_watchdog_warn);
 static cpumask_t __read_mostly watchdog_cpus;
@@ -110,17 +111,17 @@ void watchdog_check_hardlockup(void)
 		per_cpu(watchdog_touch, next_cpu) = false;
 		return;
 	}
-
 	if (is_hardlockup_buddy_cpu(next_cpu)) {
 		/* only warn once */
 		if (per_cpu(hard_watchdog_warn, next_cpu) == true)
 			return;
-
-		if (hardlockup_panic)
-			panic("Watchdog detected hard LOCKUP on cpu %u", next_cpu);
-		else
-			WARN(1, "Watchdog detected hard LOCKUP on cpu %u", next_cpu);
-
+		if (hardlockup_panic) {
+			trigger_allbutself_cpu_backtrace();
+			panic("panic Watchdog detected hard LOCKUP on cpu %u", next_cpu);
+		} else{
+			WARN(1, "WARN Watchdog detected hard LOCKUP on cpu %u", next_cpu);
+			trigger_allbutself_cpu_backtrace();
+		}
 		per_cpu(hard_watchdog_warn, next_cpu) = true;
 	} else {
 		per_cpu(hard_watchdog_warn, next_cpu) = false;

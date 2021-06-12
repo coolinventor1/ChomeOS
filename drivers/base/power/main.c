@@ -416,6 +416,7 @@ static pm_callback_t pm_noirq_op(const struct dev_pm_ops *ops, pm_message_t stat
 	switch (state.event) {
 #ifdef CONFIG_SUSPEND
 	case PM_EVENT_SUSPEND:
+		printk("[%s][%d] PM_EVENT_SUSPEND ops->suspend_noirq \n",__FUNCTION__,__LINE__);
 		return ops->suspend_noirq;
 	case PM_EVENT_RESUME:
 		return ops->resume_noirq;
@@ -1251,17 +1252,22 @@ static pm_callback_t dpm_subsys_suspend_noirq_cb(struct device *dev,
 
 	if (dev->pm_domain) {
 		info = "noirq power domain ";
+		dev_info(dev, "%s[%d]  noirq power domain ", __func__, __LINE__);
 		callback = pm_noirq_op(&dev->pm_domain->ops, state);
 	} else if (dev->type && dev->type->pm) {
 		info = "noirq type ";
+		dev_info(dev, "%s[%d]  noirq type  ", __func__, __LINE__);
 		callback = pm_noirq_op(dev->type->pm, state);
 	} else if (dev->class && dev->class->pm) {
 		info = "noirq class ";
+		dev_info(dev, "%s[%d] noirq class   ", __func__, __LINE__);
 		callback = pm_noirq_op(dev->class->pm, state);
 	} else if (dev->bus && dev->bus->pm) {
 		info = "noirq bus ";
+		dev_info(dev, "%s[%d] noirq bus   ", __func__, __LINE__);
 		callback = pm_noirq_op(dev->bus->pm, state);
 	} else {
+		dev_info(dev, "%s[%d]  return NULL ", __func__, __LINE__);
 		return NULL;
 	}
 
@@ -1329,16 +1335,15 @@ static int __device_suspend_noirq(struct device *dev, pm_message_t state, bool a
 		goto Run;
 
 	no_subsys_cb = !dpm_subsys_suspend_late_cb(dev, state, NULL);
-
 	if (dev_pm_smart_suspend_and_suspended(dev) && no_subsys_cb)
 		goto Skip;
-
 	if (dev->driver && dev->driver->pm) {
 		info = "noirq driver ";
+		dev_info(dev, "%s[%d] noirq driver  ", __func__, __LINE__);
 		callback = pm_noirq_op(dev->driver->pm, state);
 	}
-
 Run:
+	dev_info(dev, "%s[%d] dpm_run_callback  ", __func__, __LINE__);
 	error = dpm_run_callback(callback, dev, state, info);
 	if (error) {
 		async_error = error;
@@ -1399,26 +1404,30 @@ static int dpm_noirq_suspend_devices(pm_message_t state)
 
 	while (!list_empty(&dpm_late_early_list)) {
 		struct device *dev = to_device(dpm_late_early_list.prev);
-
 		get_device(dev);
-		mutex_unlock(&dpm_list_mtx);
 
+		mutex_unlock(&dpm_list_mtx);
+		dev_info(dev, "==== %s[%d] do device_suspend_noirq ", __func__, __LINE__);
 		error = device_suspend_noirq(dev);
 
 		mutex_lock(&dpm_list_mtx);
+		dev_info(dev, "%s[%d] mutex_lock device_suspend_noirq res %d  ", __func__, __LINE__,error);
 		if (error) {
 			pm_dev_err(dev, state, " noirq", error);
 			dpm_save_failed_dev(dev_name(dev));
 			put_device(dev);
 			break;
 		}
+
 		if (!list_empty(&dev->power.entry))
 			list_move(&dev->power.entry, &dpm_noirq_list);
+		dev_info(dev, "==== %s[%d] put_device ", __func__, __LINE__);
 		put_device(dev);
 
 		if (async_error)
 			break;
 	}
+	printk("%s[%d] *** done for dpm_late_early_list mutex_unlock  ", __func__, __LINE__);
 	mutex_unlock(&dpm_list_mtx);
 	async_synchronize_full();
 	if (!error)
@@ -1429,6 +1438,8 @@ static int dpm_noirq_suspend_devices(pm_message_t state)
 		dpm_save_failed_step(SUSPEND_SUSPEND_NOIRQ);
 	}
 	dpm_show_time(starttime, state, error, "noirq");
+	printk("%s[%d] ", __func__, __LINE__);
+
 	trace_suspend_resume(TPS("dpm_suspend_noirq"), state.event, false);
 	return error;
 }
@@ -1443,10 +1454,11 @@ static int dpm_noirq_suspend_devices(pm_message_t state)
 int dpm_suspend_noirq(pm_message_t state)
 {
 	int ret;
-
+	printk("[%s][%d] Allen TRACE do cpuidle_pause \n",__FUNCTION__,__LINE__);
 	cpuidle_pause();
-
+	printk("[%s][%d] Allen TRACE device_wakeup_arm_wake_irqs  \n",__FUNCTION__,__LINE__);
 	device_wakeup_arm_wake_irqs();
+	printk("[%s][%d] suspend_device_irqs : disable all currently enabled interrupt lines  \n",__FUNCTION__,__LINE__);
 	suspend_device_irqs();
 
 	ret = dpm_noirq_suspend_devices(state);

@@ -95,9 +95,10 @@ bool nmi_cpu_backtrace(struct pt_regs *regs)
 				cpu, (void *)instruction_pointer(regs));
 		} else {
 			pr_warn("NMI backtrace for cpu %d\n", cpu);
-			if (regs)
+			if (regs) {
 				show_regs(regs);
-			else
+				show_stack(NULL, NULL);
+			} else
 				dump_stack();
 		}
 		cpumask_clear_cpu(cpu, to_cpumask(backtrace_mask));

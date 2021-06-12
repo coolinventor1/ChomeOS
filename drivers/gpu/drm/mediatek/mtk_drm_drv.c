@@ -651,7 +651,7 @@ static int mtk_drm_sys_suspend(struct device *dev)
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
 	int ret;
-
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 	ret = drm_mode_config_helper_suspend(drm);
 	DRM_DEBUG_DRIVER("mtk_drm_sys_suspend\n");
 
@@ -663,7 +663,7 @@ static int mtk_drm_sys_resume(struct device *dev)
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
 	int ret;
-
+	printk("[%s][%d] Allen TRACE   \n",__FUNCTION__,__LINE__);
 	ret = drm_mode_config_helper_resume(drm);
 	DRM_DEBUG_DRIVER("mtk_drm_sys_resume\n");
 

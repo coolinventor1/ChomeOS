@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08ca64d_6a120bff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-06-14T18:01:23Z",
+      "side": 1,
+      "message": "Question: Shouldn\u0027t this patch be landed upstream first and\nthen brought back as a FROMGIT patch? (Maybe a FROMLIST?).\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/843d02be50f34cf2782888844ef19e90de7c2435/kernel_development.md#upstream_backport_fromlist_and-you",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "8f27407fe72bdbaaf3fc07fff3ae050a2a2aa027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85a11be5_1004570f",
@@ -14,6 +37,29 @@
       "writtenOn": "2021-06-14T17:18:12Z",
       "side": 1,
       "message": "mcasas@ tzungbi@ PTAL",
+      "revId": "8f27407fe72bdbaaf3fc07fff3ae050a2a2aa027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384840f6_e670e2b9",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-06-14T18:01:23Z",
+      "side": 1,
+      "message": "nit: no need for () around V4L2_VP9_SEGMENT_FEATURE_ENABLED_MASK.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 6,
+        "endLine": 1830,
+        "endChar": 7
+      },
       "revId": "8f27407fe72bdbaaf3fc07fff3ae050a2a2aa027",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1a9070_d2caee2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-14T19:26:22Z",
+      "side": 1,
+      "message": "Just replacing the CHROMIUM patch with it\u0027s upstream equivalent. No functional change expected.",
+      "revId": "b3d5fc59b8b396ec630f68055722d287fdad6d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3342e61_6044c2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T14:41:39Z",
+      "side": 1,
+      "message": "Two nits, but it\u0027d be good if you answered the larger question: can we just rip out support for \u003e 1 power domain?",
+      "revId": "8df9ba05e08aca24669eab77749cd6c75e6db3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae2764f_5c5cc364",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T14:41:39Z",
+      "side": 1,
+      "message": "no blank line?",
+      "range": {
+        "startLine": 1196,
+        "startChar": 3,
+        "endLine": 1197,
+        "endChar": 2
+      },
+      "revId": "8df9ba05e08aca24669eab77749cd6c75e6db3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbf4a5a_416ff009",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T14:41:39Z",
+      "side": 1,
+      "message": "why a tab here instead of a space?",
+      "range": {
+        "startLine": 1201,
+        "startChar": 43,
+        "endLine": 1201,
+        "endChar": 44
+      },
+      "revId": "8df9ba05e08aca24669eab77749cd6c75e6db3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

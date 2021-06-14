@@ -112,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b7e55b_e4859889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T14:41:39Z",
+      "side": 1,
+      "message": "\u003e Looking at CL:2936400, an even _better_ solution would be to totally axe all of this code. After CL:2936400 all of the devices seem to have at most one power domain each. That means you can totally get rid of all of this manually managing the power domain code and get rid of all the special cases, right? You\u0027d just have one domain per device and use normal pm_runtime calls to manage, right?\n\nSo you didn\u0027t address this comment at all. Are you _certain_ you need to handle multiple power domains here? It would simplify everything a whole lot more if you just made the \"\u003e 1 power domain\" an error case. It\u0027s not like the old code was working / tested / valuable because it clearly didn\u0027t work properly.  ...and there\u0027s a reason why the API for \u003e 1 power domain is awkward: it\u0027s really uncommon to actually need it. Most of the time people think they need more than one power domain they actually don\u0027t (as you just showed in CL:2936400 where you \"simplified\" everything and every device has at most one power domain).",
+      "parentUuid": "27a7965b_c8662371",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b00a5c36_a8685a2c",

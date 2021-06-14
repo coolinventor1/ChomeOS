@@ -1223,6 +1223,17 @@ struct hci_conn *hci_connect_le_scan(struct hci_dev *hdev, bdaddr_t *dst,
 		return ERR_PTR(-EOPNOTSUPP);
 	}
 
+	/* If the device is using a public address or if we don't have an IRK,
+	 * skip scanning and attempt to connect immediately
+	 */
+	if (dst_type == ADDR_LE_DEV_PUBLIC ||
+	    !hci_find_irk_by_addr(hdev, dst, dst_type)) {
+		return hci_connect_le(hdev, dst, dst_type,
+				sec_level,
+				HCI_LE_CONN_TIMEOUT,
+				HCI_ROLE_MASTER, NULL);
+	}
+
 	/* Some devices send ATT messages as soon as the physical link is
 	 * established. To be able to handle these ATT messages, the user-
 	 * space first establishes the connection and then starts the pairing

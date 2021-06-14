@@ -1499,13 +1499,14 @@ int cam_soc_util_power_domain_enable_default(
 		dev_pm_genpd_set_performance_state(soc_info->dev,
 			INT_MAX);
 		rc = pm_runtime_get_sync(soc_info->dev);
-		if (rc) {
+		if (rc < 0) {
 			CAM_ERR(CAM_UTIL, "pd enable failed");
 			dev_pm_genpd_set_performance_state(soc_info->dev, 0);
+			return rc;
 		}
 	}
 
-	return rc;
+	return 0;
 }
 
 int cam_soc_util_request_platform_resource(

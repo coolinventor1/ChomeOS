@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80f93be_6ac3a618",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b099d0_718a783d",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f188c9d_3c4743fc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-09T17:36:43Z",
       "side": 1,
       "message": "It wouldn\u0027t hurt to point to the function genpd_dev_pm_attach(), which documents this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579ee55d_f8806bb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f188c9d_3c4743fc",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b6be40_10037552",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00a5c36_a8685a2c",
+      "range": {
+        "startLine": 1177,
+        "startChar": 9,
+        "endLine": 1177,
+        "endChar": 66
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5fe031_b52b5927",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-06-09T17:36:43Z",
       "side": 1,
       "message": "The special case for `num_pds \u003d\u003d 1` is unexpected enough that it deserves a comment in the code explaining why this needs a special case.\n\nAlso, I don\u0027t know the code very well, but I wonder if it\u0027s better to use dev_pm_domain_attach_by_id(). That seems to return -EEXIST if `dev-\u003epm_domain` is already set. Is that exactly the case you care about? Can you just check for -EEXIST?",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa535e6_a9641deb",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5fe031_b52b5927",
       "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1cd0ec_af86cb6a",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c8b7e4_ada5030b",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abc2283_f6e3a56a",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-06-09T17:36:43Z",
       "side": 1,
       "message": "IMO it would be better to just get rid of the \"pds_name\" and then remove the \"power-domain-names\" property. It\u0027s not providing any benefit and just makes the code longer / more complex / more error prone. The cases where it\u0027s used for an error message it would be fine to just say \"power domain %d\".",
+      "range": {
+        "startLine": 1192,
+        "startChar": 2,
+        "endLine": 1197,
+        "endChar": 3
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8d8f14_2e3c0bbf",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abc2283_f6e3a56a",
       "range": {
         "startLine": 1192,
         "startChar": 2,
@@ -180,6 +312,30 @@
       "writtenOn": "2021-06-09T17:17:41Z",
       "side": 1,
       "message": "it would be clearer IMO if this code was in an \u0027else\u0027 branch, instead of relying on the return in the \u0027if\u0027 branch.",
+      "range": {
+        "startLine": 1205,
+        "startChar": 1,
+        "endLine": 1230,
+        "endChar": 2
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1e7eac_dab12b86",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T13:28:54Z",
+      "side": 1,
+      "message": "Merged if and else case.",
+      "parentUuid": "df9a32ec_2a7005c9",
       "range": {
         "startLine": 1205,
         "startChar": 1,

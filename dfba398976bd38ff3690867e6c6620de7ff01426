@@ -34,6 +34,24 @@
       "message": "Do we ship ARCVM on 4.4 boards? I thought 4.14 was the oldest host kernel we support.",
       "revId": "dfba398976bd38ff3690867e6c6620de7ff01426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cac114_1c4d40d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-06-14T12:33:29Z",
+      "side": 1,
+      "message": "Good question.\n\nChirantan pointed out that 4.4 probably also needs this backport, but looking at go/arc-r-rollout it seems that nami boards (which are currently on 4.4) will get 5.4 uprev. So, like you said, 4.14 is the oldest kernel we need to care about.\n\nI\u0027ll abandon these CLs.",
+      "parentUuid": "8a9e2a22_d3f0e084",
+      "revId": "dfba398976bd38ff3690867e6c6620de7ff01426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

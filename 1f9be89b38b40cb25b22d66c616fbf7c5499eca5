@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83115f36_9b5063cf",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T14:37:48Z",
+      "side": 1,
+      "message": "I believe this is incorrect. Even if pm_runtime_get() functions return an error you still need to call put() on them, so this should just be \"j\"",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 9
+      },
+      "revId": "1f9be89b38b40cb25b22d66c616fbf7c5499eca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

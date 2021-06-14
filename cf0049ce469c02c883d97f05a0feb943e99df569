@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4f2fc2_8fe53ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-14T23:08:06Z",
+      "side": 1,
+      "message": "Looking closer at this patch, I\u0027m pretty sure it\u0027s not functional without the two patches that were part of the original series, namely:\n\n```\ned54ef9878fe mmc: core: Set default power mode in mmc_alloc_host()\n0fcb031e52d7 mmc: sdhci: Allow platform controlled voltage switching\n```\n\nIt would also be good to confirm that we actually achieve \"LPM\" mode of the regulator even though `ppvar_l6c` in the trogdor.dtsi has \"HPM\" listed as an \"initial\" mode. Have you managed to confirm that?\n\nAs I mentioned in the bug, from the contents of this patch it seems like more than just power savings, so I\u0027m a little baffled why things are working as well as they are without this patch. Maybe Veera at Qualcomm can enlighten us. \n\nIn any case, if you add the two dependencies then I think this would be fine to land since it matches upstream. We should certainly confirm that SD card is robust in a bunch of situations. Did you test that?",
+      "revId": "cf0049ce469c02c883d97f05a0feb943e99df569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

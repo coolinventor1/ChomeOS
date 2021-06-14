@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e629b56_abde76f2",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-14T15:59:14Z",
+      "side": 1,
+      "message": "genpd_dev_pm_attach_by_id generates a warning if power-domain already attached. I will update this code to handle only 1 power domain.",
+      "parentUuid": "baa535e6_a9641deb",
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c8b7e4_ada5030b",

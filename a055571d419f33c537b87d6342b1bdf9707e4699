@@ -16,6 +16,24 @@
       "message": "* Patch 28/28 of the series \"coresight: etm4x: Support for system instructions\";\n* It resolves a conflict for the commit 8b481196 coresight: etm4x: Move ETM to prohibited region for disable.",
       "revId": "a055571d419f33c537b87d6342b1bdf9707e4699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f54e09_49fe74ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:16:18Z",
+      "side": 1,
+      "message": "\u003e * Patch 28/28 of the series \"coresight: etm4x: Support for system instructions\";\n\u003e * It resolves a conflict for the commit 8b481196 coresight: etm4x: Move ETM to prohibited region for disable.\n\nRight, and we have all the previous ones. See CL:2959175.\n\nLGTM to keep future picks cleaner.",
+      "parentUuid": "811724c0_6146e94d",
+      "revId": "a055571d419f33c537b87d6342b1bdf9707e4699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

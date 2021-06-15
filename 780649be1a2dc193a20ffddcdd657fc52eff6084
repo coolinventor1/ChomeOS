@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca199a13_5c8da6cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-15T10:13:32Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "780649be1a2dc193a20ffddcdd657fc52eff6084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ef6a79_af48b73a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-15T10:13:32Z",
+      "side": 1,
+      "message": "Would be better to have comments for addressing what mode each number stands for.",
+      "revId": "780649be1a2dc193a20ffddcdd657fc52eff6084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

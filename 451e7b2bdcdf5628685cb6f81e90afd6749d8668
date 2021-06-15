@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22700f34_09cda50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-15T06:28:32Z",
+      "side": 1,
+      "message": "* Patch 27/28 of the series \"coresight: etm4x: Support for system instructions\";\n* Needed for commit e5d51fbe coresight: Add support for v8.4 SelfHosted tracing.",
+      "revId": "451e7b2bdcdf5628685cb6f81e90afd6749d8668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

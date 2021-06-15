@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22787ae1_0d370dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-15T06:22:42Z",
+      "side": 1,
+      "message": "* Patch 1 of the 2-part series https://lore.kernel.org/lkml/20201029164559.1268531-1-mathieu.poirier@linaro.org/;\n* Fixes commit bb1860efc817, CL:2959173;\n* Patch 2 was already merged from 5.4 stable.",
+      "revId": "d19e5c5c452d62a4ea1a4bf67a2aa34bd42e8171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

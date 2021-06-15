@@ -16,6 +16,24 @@
       "message": "* Patch 27/28 of the series \"coresight: etm4x: Support for system instructions\";\n* Needed for commit e5d51fbe coresight: Add support for v8.4 SelfHosted tracing.",
       "revId": "451e7b2bdcdf5628685cb6f81e90afd6749d8668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fd208b_c0b521a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:16:13Z",
+      "side": 1,
+      "message": "\u003e * Patch 27/28 of the series \"coresight: etm4x: Support for system instructions\";\n\u003e * Needed for commit e5d51fbe coresight: Add support for v8.4 SelfHosted tracing.\n\nRight, and we already got _all_ the previous patches in that 28-part series. Patch 26 was at CL:2942985.\n\nWe don\u0027t really need this patch for anything except making future patches easier to pick, but it won\u0027t hurt and it\u0027s good to keep close to upstream. LGTM.",
+      "parentUuid": "22700f34_09cda50e",
+      "revId": "451e7b2bdcdf5628685cb6f81e90afd6749d8668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

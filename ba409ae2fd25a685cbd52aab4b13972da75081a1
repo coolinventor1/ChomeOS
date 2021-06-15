@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac46712_536c3c0c",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:42:26Z",
+      "side": 1,
+      "message": "I believe that now that we only support one power domain that your code can be simplified further. I believe that:\n* There would be no harm in calling pm_runtime_enable() even if you had no power domains.\n* There would be no harm in calling pm_runtime_get() / pm_runtime_put() even if you had no power domains.\n\nThus you remove the `num_pds` variable this function essentially becomes one line:\n\n```\npm_runtime_enable(soc_info-\u003edev);\n```\n\nThat points to fully removing this function and just having clients call that, but if we want to keep the wrapper for now I\u0027m fine with it.",
+      "range": {
+        "startLine": 1181,
+        "startChar": 2,
+        "endLine": 1181,
+        "endChar": 11
+      },
+      "revId": "ba409ae2fd25a685cbd52aab4b13972da75081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2278abc0_93c6750c",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:42:26Z",
+      "side": 1,
+      "message": "As per above, I think this code can be further axed. ...but just in case you find that you need to keep it, you should probably add:\n\n```\n|| count \u003d\u003d 0\n```",
+      "revId": "ba409ae2fd25a685cbd52aab4b13972da75081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba6ca8f_4d525ff8",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:42:26Z",
+      "side": 1,
+      "message": "As per above, I believe we should just remove `num_pds` and always do the `pm_runtime` action without needing to check whether we have 0 or 1 power domain.\n\n...but in case you have some reason to keep it, change this to just this, which is much more obvious:\n\n```\nsoc_info-\u003enum_pds \u003d 1;\n```",
+      "range": {
+        "startLine": 1190,
+        "startChar": 21,
+        "endLine": 1190,
+        "endChar": 26
+      },
+      "revId": "ba409ae2fd25a685cbd52aab4b13972da75081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d674b1ad_2e16322d",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:42:26Z",
+      "side": 1,
+      "message": "I\u0027d still prefer that you add in the `pm_runtime_put` in the error case. That may have been a pre-existing error, but there\u0027s just no reason to preserve it. You\u0027re essentially re-writing this function so why preserve and old bug?",
+      "revId": "ba409ae2fd25a685cbd52aab4b13972da75081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

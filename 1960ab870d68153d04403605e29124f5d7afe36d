@@ -16,6 +16,24 @@
       "message": "Hi Lucas,\nPlease wait for the .bin file update patch, then verify it like the TEST in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2035130",
       "revId": "1960ab870d68153d04403605e29124f5d7afe36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3c9a04_a0735948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-06-15T04:11:17Z",
+      "side": 1,
+      "message": "There was no uploaded CL of bin file for willow.\nThere were some relative updated in below link.\nhttps://partnerissuetracker.corp.google.com/issues/169031996#comment6\nAbandon this CL.",
+      "parentUuid": "1ebd5e05_35db2856",
+      "revId": "1960ab870d68153d04403605e29124f5d7afe36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

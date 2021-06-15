@@ -39,6 +39,30 @@
       },
       "revId": "193c895a648ee154bc2aa878e01ae437a5e6bffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daafa55_b6871977",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-06-15T11:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c5b0be_75c4ec8e",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 238,
+        "endChar": 33
+      },
+      "revId": "193c895a648ee154bc2aa878e01ae437a5e6bffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

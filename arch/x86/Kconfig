@@ -1562,6 +1562,18 @@ config X86_MKTME
 	  MKTME is a technology that allows transparent memory
 	  encryption in Intel platforms.
 
+config X86_MKTME_DRIVER
+	prompt "Multi-Key Total Memory Encryption Driver"
+	def_bool y
+	# Note: only available in 64-bit mode
+	depends on CPU_SUP_INTEL && X86_64 && X86_MKTME
+	help
+	  Intel Multi-Key Total Memory Encryption Driver to support hardware
+	  on-the-fly memory encryption with multiple keys. Main usage is
+	  virtual machine runtime memory isolation.
+
+	  If unsure, say N.
+
 # Common NUMA Features
 config NUMA
 	bool "NUMA Memory Allocation and Scheduler Support"

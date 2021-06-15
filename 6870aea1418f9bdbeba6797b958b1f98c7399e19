@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4f0242_dd75c6da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2021-06-15T13:44:12Z",
+      "side": 1,
+      "message": "I think the more correct way is to set coherent_pool (early_param) in a platform-specific approach.",
+      "revId": "6870aea1418f9bdbeba6797b958b1f98c7399e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a271eee_6516d9dc",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a271eee_6516d9dc",
+        "filename": "kernel/dma/remap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2021-06-15T13:39:46Z",
+      "side": 1,
+      "message": "I think this won\u0027t work if you remove the #",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "6870aea1418f9bdbeba6797b958b1f98c7399e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

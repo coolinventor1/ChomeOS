@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d3f495_b41009a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Should be \"rev2+\"",
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6b7e06_ff885983",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Remove this part. You want it so that any unknown revisions match this device tree file. See, for instance, `sc7180-trogdor-pompom-r2.dts`",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c744d492_e2620d94",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Move this to the common file and add this to the -rev0/-rev1 file:\n\n```\n/delete-node/\u0026pp3300_touch;\n```\n\nThe general rule is that the dtsi file describes the newest revision and the dts file for the newest revision contains almost nothing at all. Then older revisions make deletions / modifications as needed.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5d32ea_a0ecd710",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "This is in the common dtsi file, isn\u0027t it? You can just remove?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e18d7e_28246224",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Probably this should move to the dtsi file too. The extra pinctrl definition won\u0027t really hurt even if you\u0027re running it on \u0027-rev0\u0027 or \u0027-rev1\u0027",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 3
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02869f2_202cc017",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "remove extra blank line.",
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341d15ff_2dafa5d4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "This file should probably be renamed to `sc7180-trogdor-homestar-r0.dts`. It covers `-rev0` and `-rev1`, right?",
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1df38b_1adcc8c5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Should be: \"Google Homestar (rev0 - 1)\"",
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dd7be9_28cb1d0a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Should have the \"-rev0\" and \"-rev1\" special cases and _not_ \"google,homestar\". Only the newest (default for unknown revisions) should be lacking the revision suffix.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc0bffc_7e2f8289",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T14:55:05Z",
+      "side": 1,
+      "message": "Remove this whole section. Then, just add:\n\n```\n\u0026ap_ts {\n  vdd-supply \u003d \u003c\u0026pp3300_a\u003e;\n};\n```\n\nThat will let the main section be in the common dtsi file and you\u0027ll just override the one thing.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "7f828e0616e396244752fe0c218ae17058c36139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

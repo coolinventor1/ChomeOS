@@ -16,6 +16,23 @@
       "message": "* Patch 1 from 2-patch series https://patchwork.freedesktop.org/patch/373779/;\n* We don\u0027t need patch 2 since it just uses the new API and has no relation to coresight;\n* We need this patch for commit 2b921b671 which uses of_graph_is_present.",
       "revId": "efc9216c173117d552703c8e78fc67d6a4fc8ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb0878c_920fa026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T21:15:45Z",
+      "side": 1,
+      "message": "Thanks for the great research notes. LGTM.",
+      "revId": "efc9216c173117d552703c8e78fc67d6a4fc8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

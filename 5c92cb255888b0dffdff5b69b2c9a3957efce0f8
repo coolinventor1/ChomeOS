@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed5f973_9dcf4c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-15T06:59:06Z",
+      "side": 1,
+      "message": "* Singleton patch from https://lore.kernel.org/kernel-janitors/20210409094900.1902783-1-weiyongjun1@huawei.com/;\n* Resolves a conflict for the ETM strobing patch series https://lore.kernel.org/lkml/20210414191903.18349-1-mike.leach@linaro.org/. ",
+      "revId": "5c92cb255888b0dffdff5b69b2c9a3957efce0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

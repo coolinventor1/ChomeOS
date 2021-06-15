@@ -127,6 +127,7 @@ struct qcom_swrm_ctrl {
 	struct device *dev;
 	struct regmap *regmap;
 	void __iomem *mmio;
+	char __iomem *swrm_hctl_reg;
 	struct completion broadcast;
 	struct completion enumeration;
 	struct work_struct slave_work;
@@ -609,6 +610,13 @@ static int qcom_swrm_init(struct qcom_swrm_ctrl *ctrl)
 	/* Clear Rows and Cols */
 	val = FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK, ctrl->rows_index);
 	val |= FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK, ctrl->cols_index);
+
+	if (ctrl->swrm_hctl_reg)
+	{
+		val = ioread32(ctrl->swrm_hctl_reg);
+		val &= 0xFFFFFFFD;
+		iowrite32(val, ctrl->swrm_hctl_reg);
+	}
 
 	ctrl->reg_write(ctrl, SWRM_MCP_FRAME_CTRL_BANK_ADDR(0), val);
 
@@ -1132,12 +1140,10 @@ static int qcom_swrm_get_port_config(struct qcom_swrm_ctrl *ctrl)
 	/* Valid port numbers are from 1-14, so mask out port 0 explicitly */
 	set_bit(0, &ctrl->dout_port_mask);
 	set_bit(0, &ctrl->din_port_mask);
-
 	ret = of_property_read_u8_array(np, "qcom,ports-offset1",
 					off1, nports);
 	if (ret)
 		return ret;
-
 	ret = of_property_read_u8_array(np, "qcom,ports-offset2",
 					off2, nports);
 	if (ret)
@@ -1202,6 +1208,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	int ret;
 	u32 val;
 
+	pr_err("%s:[%d]+++++++++++++++++++++++++++++++++ \n", __func__, __LINE__);
 	ctrl = devm_kzalloc(dev, sizeof(*ctrl), GFP_KERNEL);
 	if (!ctrl)
 		return -ENOMEM;
@@ -1251,6 +1258,13 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	ctrl->bus.port_ops = &qcom_swrm_port_ops;
 	ctrl->bus.compute_params = &qcom_swrm_compute_params;
 
+	ret = of_property_read_u32(dev->of_node, "qcom,swrm-hctl-reg", &val);
+	if (ret) {
+		dev_err(dev, "Failed to get HW Ctl Register address\n");
+		return ret;
+	} else {
+		ctrl->swrm_hctl_reg = devm_ioremap(&pdev->dev,val, 0x4);
+	}
 	ret = qcom_swrm_get_port_config(ctrl);
 	if (ret)
 		goto err_clk;
@@ -1301,7 +1315,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	dev_info(dev, "Qualcomm Soundwire controller v%x.%x.%x Registered\n",
 		 (ctrl->version >> 24) & 0xff, (ctrl->version >> 16) & 0xff,
 		 ctrl->version & 0xffff);
-
+	pr_err("%s:[%d]--------------------------------- \n", __func__, __LINE__);
 	return 0;
 
 err_master_add:

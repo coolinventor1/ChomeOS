@@ -52,6 +52,9 @@
 /* horizontal-timings from sensor */
 #define OV8856_REG_HTS			0x380c
 
+/* manual vertical windowing offset */
+#define OV8856_V_WIN_OFF		0x3813
+
 /* Exposure controls from sensor */
 #define OV8856_REG_EXPOSURE		0x3500
 #define	OV8856_EXPOSURE_MIN		6
@@ -428,7 +431,7 @@ static const struct ov8856_reg mode_3264x2448_regs[] = {
 	{0x3810, 0x00},
 	{0x3811, 0x04},
 	{0x3812, 0x00},
-	{0x3813, 0x01},
+	{0x3813, 0x02},
 	{0x3814, 0x01},
 	{0x3815, 0x01},
 	{0x3816, 0x00},
@@ -821,7 +824,7 @@ static const struct ov8856_reg mode_1632x1224_regs[] = {
 	{0x3810, 0x00},
 	{0x3811, 0x02},
 	{0x3812, 0x00},
-	{0x3813, 0x01},
+	{0x3813, 0x02},
 	{0x3814, 0x03},
 	{0x3815, 0x01},
 	{0x3816, 0x00},
@@ -942,6 +945,11 @@ static const char * const ov8856_test_pattern_menu[] = {
 	"Bottom-Top Darker Color Bar"
 };
 
+static const u32 ov8856_mbus_codes[] = {
+	MEDIA_BUS_FMT_SBGGR10_1X10,
+	MEDIA_BUS_FMT_SGRBG10_1X10
+};
+
 static const s64 link_freq_menu_items[] = {
 	OV8856_LINK_FREQ_360MHZ,
 	OV8856_LINK_FREQ_180MHZ
@@ -1015,7 +1023,7 @@ static const struct ov8856_mode supported_modes[] = {
 
 struct ov8856 {
 	struct v4l2_subdev sd;
-	struct media_pad pad;
+	struct media_pad pads[2];
 	struct v4l2_ctrl_handler ctrl_handler;
 
 	struct clk		*xvclk;
@@ -1031,6 +1039,9 @@ struct ov8856 {
 
 	/* Current mode */
 	const struct ov8856_mode *cur_mode;
+
+	/* Application mbus format */
+	struct v4l2_mbus_framefmt format;
 
 	/* To serialize asynchronus callbacks */
 	struct mutex mutex;
@@ -1277,11 +1288,13 @@ static int ov8856_init_controls(struct ov8856 *ov8856)
 }
 
 static void ov8856_update_pad_format(const struct ov8856_mode *mode,
-				     struct v4l2_mbus_framefmt *fmt)
+				     struct v4l2_mbus_framefmt *fmt, int index)
 {
+	int i;
+
 	fmt->width = mode->width;
 	fmt->height = mode->height;
-	fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	fmt->code = ov8856_mbus_codes[index];
 	fmt->field = V4L2_FIELD_NONE;
 }
 
@@ -1463,6 +1476,7 @@ static int ov8856_set_format(struct v4l2_subdev *sd,
 	struct ov8856 *ov8856 = to_ov8856(sd);
 	const struct ov8856_mode *mode;
 	s32 vblank_def, h_blank;
+	int index = ARRAY_SIZE(ov8856_mbus_codes);
 
 	mode = v4l2_find_nearest_size(supported_modes,
 				      ARRAY_SIZE(supported_modes), width,
@@ -1470,11 +1484,19 @@ static int ov8856_set_format(struct v4l2_subdev *sd,
 				      fmt->format.height);
 
 	mutex_lock(&ov8856->mutex);
-	ov8856_update_pad_format(mode, &fmt->format);
+	while (--index)
+		if (ov8856_mbus_codes[index] == cfg->try_fmt.code)
+			break;
+	if (index < 0)
+		index = 0;
+	ov8856_update_pad_format(mode, &fmt->format, index);
+	fmt->format.code = ov8856_mbus_codes[index];
+
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
 		*v4l2_subdev_get_try_format(sd, cfg, fmt->pad) = fmt->format;
 	} else {
 		ov8856->cur_mode = mode;
+		ov8856->format = fmt->format;
 		__v4l2_ctrl_s_ctrl(ov8856->link_freq, mode->link_freq_index);
 		__v4l2_ctrl_s_ctrl_int64(ov8856->pixel_rate,
 					 to_pixel_rate(mode->link_freq_index));
@@ -1508,7 +1530,7 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
 		fmt->format = *v4l2_subdev_get_try_format(&ov8856->sd, cfg,
 							  fmt->pad);
 	else
-		ov8856_update_pad_format(ov8856->cur_mode, &fmt->format);
+		fmt->format = ov8856->format;
 
 	mutex_unlock(&ov8856->mutex);
 
@@ -1519,11 +1541,10 @@ static int ov8856_enum_mbus_code(struct v4l2_subdev *sd,
 				 struct v4l2_subdev_pad_config *cfg,
 				 struct v4l2_subdev_mbus_code_enum *code)
 {
-	/* Only one bayer order GRBG is supported */
-	if (code->index > 0)
+	if (code->index >= ARRAY_SIZE(ov8856_mbus_codes))
 		return -EINVAL;
 
-	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	code->code = ov8856_mbus_codes[code->index];
 
 	return 0;
 }
@@ -1535,7 +1556,8 @@ static int ov8856_enum_frame_size(struct v4l2_subdev *sd,
 	if (fse->index >= ARRAY_SIZE(supported_modes))
 		return -EINVAL;
 
-	if (fse->code != MEDIA_BUS_FMT_SGRBG10_1X10)
+	if ((fse->code != ov8856_mbus_codes[0]) &&
+		(fse->code != ov8856_mbus_codes[1]))
 		return -EINVAL;
 
 	fse->min_width = supported_modes[fse->index].width;
@@ -1549,10 +1571,12 @@ static int ov8856_enum_frame_size(struct v4l2_subdev *sd,
 static int ov8856_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
 	struct ov8856 *ov8856 = to_ov8856(sd);
+	int i;
 
 	mutex_lock(&ov8856->mutex);
-	ov8856_update_pad_format(&supported_modes[0],
-				 v4l2_subdev_get_try_format(sd, fh->pad, 0));
+	for (i = 0; i < ARRAY_SIZE(ov8856_mbus_codes); i++)
+		ov8856_update_pad_format(&supported_modes[0],
+					 v4l2_subdev_get_try_format(sd, fh->pad, i), i);
 	mutex_unlock(&ov8856->mutex);
 
 	return 0;
@@ -1786,12 +1810,14 @@ static int ov8856_probe(struct i2c_client *client)
 		goto probe_error_v4l2_ctrl_handler_free;
 	}
 
+	ov8856_update_pad_format(ov8856->cur_mode, &ov8856->format, 0);
 	ov8856->sd.internal_ops = &ov8856_internal_ops;
 	ov8856->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 	ov8856->sd.entity.ops = &ov8856_subdev_entity_ops;
 	ov8856->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-	ov8856->pad.flags = MEDIA_PAD_FL_SOURCE;
-	ret = media_entity_pads_init(&ov8856->sd.entity, 1, &ov8856->pad);
+	ov8856->pads[0].flags = MEDIA_PAD_FL_SOURCE;
+	ov8856->pads[1].flags = MEDIA_PAD_FL_SOURCE;
+	ret = media_entity_pads_init(&ov8856->sd.entity, 2, ov8856->pads);
 	if (ret) {
 		dev_err(&client->dev, "failed to init entity pads: %d", ret);
 		goto probe_error_v4l2_ctrl_handler_free;

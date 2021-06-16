@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "46880823_46cb6d4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-16T03:30:14Z",
+      "side": 1,
+      "message": "Hi, I don\u0027t think the code base is already in upstream kernel.\n\nIf you could find them in upstream kernel, then you could send to the mailing list.",
+      "parentUuid": "87cf242e_c67c4cd3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "8f27407fe72bdbaaf3fc07fff3ae050a2a2aa027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85a11be5_1004570f",

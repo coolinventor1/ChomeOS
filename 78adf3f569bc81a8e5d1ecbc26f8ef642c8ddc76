@@ -335,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf7f780_68e2cccf",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-06-16T07:11:22Z",
+      "side": 1,
+      "message": "Removed the code related to multiple PDs.",
+      "parentUuid": "d8deb232_c92a4b6a",
+      "range": {
+        "startLine": 1199,
+        "startChar": 2,
+        "endLine": 1199,
+        "endChar": 35
+      },
+      "revId": "78adf3f569bc81a8e5d1ecbc26f8ef642c8ddc76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df9a32ec_2a7005c9",

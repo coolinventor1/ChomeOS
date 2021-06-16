@@ -16,6 +16,46 @@
       "message": "miguel@ PTAL",
       "revId": "e142c03b16d0102178ba6e19c33a2778a16d9ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1504004_c2712a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-06-16T19:27:24Z",
+      "side": 1,
+      "message": "If this issue only affects Chromium it\u0027s fine to not\nsend it upstream but if it would fix e.g. v4l2-compliance\nthen we should send it to some mailing list so that\nthe world knows about it. Can be done afterwards.",
+      "revId": "e142c03b16d0102178ba6e19c33a2778a16d9ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe8515f_357a069c",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-06-16T19:27:24Z",
+      "side": 1,
+      "message": "This might fit in one line ?\n\n  if (seg-\u003efeature_enabled[i] \u0026 ~V4L2_VP9_SEGMENT_FEATURE_ENABLED_MASK)\n  \nJust a thought.",
+      "range": {
+        "startLine": 1829,
+        "startChar": 0,
+        "endLine": 1830,
+        "endChar": 44
+      },
+      "revId": "e142c03b16d0102178ba6e19c33a2778a16d9ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

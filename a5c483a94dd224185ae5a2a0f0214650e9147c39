@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683bc390_de101b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-06-16T22:36:21Z",
+      "side": 1,
+      "message": "my cl just passed the CQ and successfully merged. I have a feeling that the code we remove does affect the tests and they\u0027re failing because of it.",
+      "revId": "a5c483a94dd224185ae5a2a0f0214650e9147c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

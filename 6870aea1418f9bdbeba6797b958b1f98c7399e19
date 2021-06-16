@@ -39,6 +39,30 @@
       },
       "revId": "6870aea1418f9bdbeba6797b958b1f98c7399e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23767e7e_307664d1",
+        "filename": "kernel/dma/remap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1375644
+      },
+      "writtenOn": "2021-06-16T01:39:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a271eee_6516d9dc",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "6870aea1418f9bdbeba6797b958b1f98c7399e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

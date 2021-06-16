@@ -22,6 +22,30 @@
       },
       "revId": "65b3c2b064c0019dfc5d7eff159bb0ad9d4b2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7c00a4_496dd2a9",
+        "filename": "drivers/md/dm-crypt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3167,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-16T16:20:26Z",
+      "side": 1,
+      "message": "I will merge the changes from 5.4 that will increase the version to 1.22.",
+      "parentUuid": "82998f5f_1a4c185f",
+      "range": {
+        "startLine": 3167,
+        "startChar": 19,
+        "endLine": 3167,
+        "endChar": 20
+      },
+      "revId": "65b3c2b064c0019dfc5d7eff159bb0ad9d4b2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

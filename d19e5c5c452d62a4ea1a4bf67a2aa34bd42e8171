@@ -34,6 +34,24 @@
       "parentUuid": "22787ae1_0d370dde",
       "revId": "d19e5c5c452d62a4ea1a4bf67a2aa34bd42e8171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1b43f9_1849ccc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-16T03:40:00Z",
+      "side": 1,
+      "message": "Correct. My bad, it was patch 2.",
+      "parentUuid": "ff6fa9ce_d404f093",
+      "revId": "d19e5c5c452d62a4ea1a4bf67a2aa34bd42e8171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

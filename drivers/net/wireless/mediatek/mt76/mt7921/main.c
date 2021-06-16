@@ -1147,6 +1147,43 @@ static void mt7921_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 			   HZ / 2);
 }
 
+static int mt7921_set_sar_spec(struct ieee80211_hw *hw,
+			  const struct cfg80211_sar_specs *sar)
+{
+	struct mt7921_dev *dev = mt7921_hw_dev(hw);
+	struct mt76_dev *mdev = &dev->mt76;
+	struct mt76_phy *mphy = hw->priv;
+	u32 i = 0;
+	int err = 0;
+
+	mt7921_mutex_acquire(dev);
+
+	if (!sar || sar->type != NL80211_SAR_TYPE_POWER ||
+			sar->num_sub_specs == 0) {
+		err = -EINVAL;
+		goto out;
+	}
+
+	for (i = 0; i < sar->num_sub_specs; i++) {
+		s32 power = sar->sub_specs[i].power;
+		u32 freq_range_index = sar->sub_specs[i].freq_range_index;
+
+		if (power > 127 || power < -127)
+			power = 127;
+
+		if (freq_range_index >= ARRAY_SIZE(mdev->sar_power))
+			continue;
+
+		mdev->sar_power[freq_range_index] = power;
+	}
+
+	err = mt76_connac_mcu_set_rate_txpower(mphy);
+
+out:
+	mt7921_mutex_release(dev);
+	return err;
+}
+
 const struct ieee80211_ops mt7921_ops = {
 	.tx = mt7921_tx,
 	.start = mt7921_start,
@@ -1184,4 +1221,5 @@ const struct ieee80211_ops mt7921_ops = {
 	.set_rekey_data = mt7921_set_rekey_data,
 #endif /* CONFIG_PM */
 	.flush = mt7921_flush,
+	.set_sar_specs = mt7921_set_sar_spec,
 };

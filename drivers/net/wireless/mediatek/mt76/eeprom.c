@@ -330,9 +330,34 @@ s8 mt76_get_rate_power_limits(struct mt76_phy *phy,
 }
 EXPORT_SYMBOL_GPL(mt76_get_rate_power_limits);
 
+s8 mt76_get_sar_limit(struct mt76_phy *phy,
+			      struct ieee80211_channel *chan,
+			      s8 max_power)
+{
+	struct mt76_dev *dev = phy->dev;
+	int freq = ieee80211_channel_to_frequency(chan->hw_value, chan->band);
+	u8 index = 0;
+
+	if (!dev->sar_support)
+		return max_power;
+
+	for (index = 0; index < ARRAY_SIZE(mt76_sar_freq_ranges); index++) {
+		u32 start = mt76_sar_freq_ranges[index].start_freq;
+		u32 end = mt76_sar_freq_ranges[index].end_freq;
+
+		if (freq >= start && freq < end)
+			return dev->sar_power[index];
+	}
+
+	return max_power;
+}
+EXPORT_SYMBOL_GPL(mt76_get_sar_limit);
+
 int
 mt76_eeprom_init(struct mt76_dev *dev, int len)
 {
+	dev->sar_support = false;
+
 	dev->eeprom.size = len;
 	dev->eeprom.data = devm_kzalloc(dev->dev, len, GFP_KERNEL);
 	if (!dev->eeprom.data)

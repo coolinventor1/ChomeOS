@@ -679,6 +679,8 @@ struct mt76_dev {
 	struct debugfs_blob_wrapper otp;
 
 	struct mt76_rate_power rate_power;
+	bool sar_support;
+	s8 sar_power[5];
 
 	char alpha2[3];
 	enum nl80211_dfs_regions region;
@@ -778,6 +780,10 @@ extern struct ieee80211_rate mt76_rates[12];
 	__mt76_rmw(_dev, _reg, _field, FIELD_PREP(_field, _val))
 
 #define mt76_hw(dev) (dev)->mphy.hw
+
+extern const struct cfg80211_sar_freq_ranges mt76_sar_freq_ranges[5];
+
+void mt76_set_sar_caps(struct ieee80211_hw *hw);
 
 static inline struct ieee80211_hw *
 mt76_wcid_hw(struct mt76_dev *dev, u16 wcid)
@@ -1222,6 +1228,10 @@ s8 mt76_get_rate_power_limits(struct mt76_phy *phy,
 			      struct ieee80211_channel *chan,
 			      struct mt76_power_limits *dest,
 			      s8 target_power);
+
+s8 mt76_get_sar_limit(struct mt76_phy *phy,
+			      struct ieee80211_channel *chan,
+			      s8 max_power);
 
 struct mt76_txwi_cache *
 mt76_token_release(struct mt76_dev *dev, int token, bool *wake);

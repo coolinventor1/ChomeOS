@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22606f1_16a8325c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-16T16:06:53Z",
+      "side": 1,
+      "message": "Very close now!",
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869584c1_b3c496b4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-16T16:06:53Z",
+      "side": 1,
+      "message": "Add:\n\n```\n\u0026ap_ts {\n\tvdd-supply \u003d \u003c\u0026pp3300_ts\u003e;\n};\n```",
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bc9acb_cf11a030",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-16T16:06:53Z",
+      "side": 1,
+      "message": "Remove this and make the newest board the default in the dtsi.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9166730c_f3179b2b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-16T16:06:53Z",
+      "side": 1,
+      "message": "Change to: `pp3300_touch` The dtsi should most closely match with the newest board.",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

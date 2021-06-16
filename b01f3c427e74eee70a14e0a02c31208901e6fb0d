@@ -33,6 +33,24 @@
       "message": "Seems reasonable to me to skip the KVM patches. Since we\u0027re mostly picking this series for the purposes of avoiding merge conflicts on future patches and we don\u0027t need ETE/TRBE support, it seems fine to skip them. Nothing in the later patches appears to have any dependencies on the KVM ones.\n\nLGTM.\n\nBTW: I believe this won\u0027t affect the hardware we have, but logically do we need to re-apply \u003chttps://lists.linaro.org/pipermail/coresight/2020-September/004766.html\u003e before we land this one?",
       "revId": "b01f3c427e74eee70a14e0a02c31208901e6fb0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59714246_b6346d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-16T03:58:44Z",
+      "side": 1,
+      "message": "You are right, the two patches seem related.\nBut I think the patch in this CL does not require \"coresight: Make sysFS functional on topologies with per core sink\" because this change is not for sysfs.\nAnd as you noted, there is no impact on our HW.",
+      "parentUuid": "60e5bbda_a3ad3ba8",
+      "revId": "b01f3c427e74eee70a14e0a02c31208901e6fb0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

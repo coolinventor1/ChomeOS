@@ -518,6 +518,9 @@ static void mtk_i2c_init_hw(struct mtk_i2c *i2c)
 
 	mtk_i2c_writew(i2c, control_reg, OFFSET_CONTROL);
 	mtk_i2c_writew(i2c, I2C_DELAY_LEN, OFFSET_DELAY_LEN);
+	dev_err(i2c->dev, "[mtk_debug] %s OFFSET_EXT_CONF[0x%x]: 0x%x\n",
+		__func__, i2c->dev_comp->regs[OFFSET_EXT_CONF],
+		mtk_i2c_readw(i2c, OFFSET_EXT_CONF));
 }
 
 static const struct i2c_spec_values *mtk_i2c_get_spec(unsigned int speed)
@@ -627,6 +630,10 @@ static int mtk_i2c_check_ac_timing(struct mtk_i2c *i2c,
 			i2c->ac_timing.htiming = (sample_cnt << 8) | (high_cnt);
 			i2c->ac_timing.ltiming = (sample_cnt << 6) | (low_cnt);
 			i2c->ac_timing.ext = (su_sta_cnt << 8) | (1 << 0);
+			dev_err(i2c->dev, "[mtk_debug]sample_cnt(%d) sum(%d) clk_ns(%d) su_sta_cnt(0x%x)\n",
+				sample_cnt,
+				spec->min_su_sta_ns + i2c->clock_stretch_ns,
+				clk_ns,	su_sta_cnt);
 		} else {
 			i2c->ac_timing.scl_hl_ratio = (1 << 12) |
 				(high_cnt << 6) | low_cnt;
@@ -791,7 +798,8 @@ static int mtk_i2c_set_speed(struct mtk_i2c *i2c, unsigned int parent_clk)
 	}
 
 	i2c->ac_timing.inter_clk_div = clk_div - 1;
-
+	dev_err(i2c->dev, "[mtk_debug]l_sample_cnt(%d) l_step_cnt(%d) parent_clk(%d) clk_div(0x%x)\n",
+				l_sample_cnt,l_step_cnt,parent_clk, clk_div);
 	return 0;
 }
 
@@ -1220,6 +1228,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
 
 	strlcpy(i2c->adap.name, I2C_DRV_NAME, sizeof(i2c->adap.name));
 
+	dev_err(&pdev->dev, "[mtk_debug]clock_stretch_ns(%d)!\n", i2c->clock_stretch_ns);
 	ret = mtk_i2c_set_speed(i2c, clk_get_rate(clk));
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to set the speed.\n");

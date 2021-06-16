@@ -52,6 +52,24 @@
       "parentUuid": "e3261ca2_61e4759e",
       "revId": "256f0bc24cad85bb62faa64813dc014318a3cb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7c7c8d_f0b3a6d0",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-06-16T17:49:50Z",
+      "side": 1,
+      "message": "sg, will do.",
+      "parentUuid": "0090b199_aeb0e6cc",
+      "revId": "256f0bc24cad85bb62faa64813dc014318a3cb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

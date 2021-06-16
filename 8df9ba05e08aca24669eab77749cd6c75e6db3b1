@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d25c217_cb4edb27",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-16T02:48:09Z",
+      "side": 1,
+      "message": "Deleted this code",
+      "parentUuid": "4ae2764f_5c5cc364",
+      "range": {
+        "startLine": 1196,
+        "startChar": 3,
+        "endLine": 1197,
+        "endChar": 2
+      },
+      "revId": "8df9ba05e08aca24669eab77749cd6c75e6db3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efbf4a5a_416ff009",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-14T14:41:39Z",
       "side": 1,
       "message": "why a tab here instead of a space?",
+      "range": {
+        "startLine": 1201,
+        "startChar": 43,
+        "endLine": 1201,
+        "endChar": 44
+      },
+      "revId": "8df9ba05e08aca24669eab77749cd6c75e6db3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3056edd1_bf88d832",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2021-06-16T02:48:09Z",
+      "side": 1,
+      "message": "Deleted this code",
+      "parentUuid": "efbf4a5a_416ff009",
       "range": {
         "startLine": 1201,
         "startChar": 43,

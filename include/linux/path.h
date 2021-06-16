@@ -5,9 +5,12 @@
 struct dentry;
 struct vfsmount;
 
+#define PATH_LINK_COUNT_VALID 0x80000000
+
 struct path {
 	struct vfsmount *mnt;
 	struct dentry *dentry;
+	int link_count;
 } __randomize_layout;
 
 extern void path_get(const struct path *);

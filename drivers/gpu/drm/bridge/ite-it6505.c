@@ -2955,10 +2955,8 @@ static int it6505_bridge_attach(struct drm_bridge *bridge,
 	struct device *dev = &it6505->client->dev;
 	int err;
 
-	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR) {
-		DRM_ERROR("Fix bridge driver to make connector optional!");
-		return 0;
-	}
+	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
+		return -EINVAL;
 
 	if (!bridge->encoder) {
 		DRM_DEV_ERROR(dev, "Parent encoder object not found");

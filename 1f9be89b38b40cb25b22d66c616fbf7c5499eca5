@@ -22,6 +22,30 @@
       },
       "revId": "1f9be89b38b40cb25b22d66c616fbf7c5499eca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445d7f69_fb8add92",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-06-16T05:29:28Z",
+      "side": 1,
+      "message": "This code part is removed.",
+      "parentUuid": "83115f36_9b5063cf",
+      "range": {
+        "startLine": 1541,
+        "startChar": 6,
+        "endLine": 1541,
+        "endChar": 9
+      },
+      "revId": "1f9be89b38b40cb25b22d66c616fbf7c5499eca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

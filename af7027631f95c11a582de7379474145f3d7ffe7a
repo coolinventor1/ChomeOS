@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7d7214_1077c2a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-16T21:51:22Z",
+      "side": 1,
+      "message": "So I guess before this we might have been switching voltage slightly before the controller was ready. I didn\u0027t fully go through and analyze every bit of this CL but it\u0027s upstream and we\u0027ll end up using it eventually and it seems like it\u0027s more correct, so let\u0027s take it.",
+      "revId": "af7027631f95c11a582de7379474145f3d7ffe7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

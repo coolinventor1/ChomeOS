@@ -608,13 +608,18 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
 							&& pte_none(*pte))) {
 		page = find_get_entry(vma->vm_file->f_mapping,
 						linear_page_index(vma, addr));
-		if (!page)
+		if (!page) {
+			trace_printk("shmem pte_none find_get_entry failed\n");
 			return;
+		}
 
-		if (radix_tree_exceptional_entry(page))
+		if (radix_tree_exceptional_entry(page)) {
 			mss->swap += PAGE_SIZE;
-		else
+			trace_printk("shmem exceptional\n");
+		} else {
 			put_page(page);
+			trace_printk("shmem no exceptional\n");
+		}
 
 		return;
 	}
@@ -817,15 +822,16 @@ static void smap_gather_stats(struct vm_area_struct *vma,
 		 * Unless we know that the shmem object (or the part mapped by
 		 * our VMA) has no swapped out pages at all.
 		 */
-		unsigned long shmem_swapped = shmem_swap_usage(vma);
+		//unsigned long shmem_swapped = shmem_swap_usage(vma);
 
-		if (!shmem_swapped || (vma->vm_flags & VM_SHARED) ||
-					!(vma->vm_flags & VM_WRITE)) {
-			mss->swap += shmem_swapped;
-		} else {
+		//if (!shmem_swapped || (vma->vm_flags & VM_SHARED) ||
+		//			!(vma->vm_flags & VM_WRITE)) {
+		//	trace_printk("shmem_swapped %lu\n", shmem_swapped);
+		//	mss->swap += shmem_swapped;
+		//} else {
 			mss->check_shmem_swap = true;
 			smaps_walk.pte_hole = smaps_pte_hole;
-		}
+			//}
 	}
 #endif
 	/* mmap_sem is held in m_start */

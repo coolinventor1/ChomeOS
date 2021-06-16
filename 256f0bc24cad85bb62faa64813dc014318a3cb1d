@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14f0ac3_fc829643",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-16T17:40:46Z",
+      "side": 1,
+      "message": "I guess Alex didn\u0027t fix these up?",
+      "revId": "256f0bc24cad85bb62faa64813dc014318a3cb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -558,6 +558,28 @@ static void disable_mktme(void)
 
 #define TME_ACTIVATE_CRYPTO_KNOWN_ALGS	(TME_ACTIVATE_CRYPTO_AES_XTS_128 | \
 					 TME_ACTIVATE_CRYPTO_AES_XTS_256)
+bool no_hmat = false;
+static int __init mktme_cfg_setup(char *str)
+{
+	while (str) {
+		char *k = strchr(str, ',');
+		if (k)
+			*k++ = 0;
+		if (*str) {
+			if (!strcmp(str, "no_hmat")) {
+				no_hmat = true;
+			} else {
+				pr_err("mktme_cfg: Unknown option `%s'\n", str);
+			}
+		}
+		str = k;
+	}
+
+	pr_info("mktme_cfg: option no_hmat: %d\n", no_hmat);
+
+	return 0;
+}
+early_param("mktme_cfg", mktme_cfg_setup);
 
 /* Values for mktme_status (SW only construct) */
 #define MKTME_ENABLED			0

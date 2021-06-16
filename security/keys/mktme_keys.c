@@ -281,11 +281,14 @@ int mktme_instantiate_key(struct key *key, struct key_preparsed_payload *prep)
 	if (mktme_allow_keys)
 		goto get_key;
 
-	/* Topology unknown, check it. */
-	if (!mktme_hmat_evaluate()) {
-		ret = -EINVAL;
-		goto out_unlock;
-	}
+	if (!no_hmat) {
+		/* Topology unknown, check it. */
+		if (!mktme_hmat_evaluate()) {
+			ret = -EINVAL;
+			goto out_unlock;
+		}
+	} else
+		pr_info("%s: bypass HMAT evaluate\n", __func__);
 
 	/* Keys are now allowed. Update the programming targets. */
 	mktme_update_pconfig_targets();
@@ -539,11 +542,14 @@ static int __init init_mktme(void)
 
 	mktme_available_keyids = mktme_nr_keyids();
 
-	/* Require an ACPI HMAT to identify MKTME safe topologies */
-	if (!acpi_hmat_present()) {
-		pr_warn("MKTME: Registration failed. ACPI HMAT not present.\n");
-		return -EINVAL;
-	}
+	if (!no_hmat) {
+		/* Require an ACPI HMAT to identify MKTME safe topologies */
+		if (!acpi_hmat_present()) {
+			pr_warn("MKTME: Registration failed. ACPI HMAT not present.\n");
+			return -EINVAL;
+		}
+	} else
+		pr_info("%s: bypass HMAT check\n", __func__);
 
 	/* Mapping of Userspace Keys to Hardware KeyIDs */
 	mktme_map = kvzalloc((sizeof(*mktme_map) * (mktme_nr_keyids() + 1)),

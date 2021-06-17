@@ -2311,8 +2311,8 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 		data = it6505_get_sink_hpd_status(it6505);
 		DRM_DEV_DEBUG_DRIVER(dev, "hpd change interrupt, change to %s",
 				     data ? "high" : "low");
-		if (it6505->connector.dev)
-			drm_helper_hpd_irq_event(it6505->connector.dev);
+		if (it6505->bridge.dev)
+			drm_helper_hpd_irq_event(it6505->bridge.dev);
 		DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
 				     it6505->sink_count);
 
@@ -2552,63 +2552,9 @@ static int it6505_poweroff(struct it6505 *it6505)
 	return 0;
 }
 
-static inline struct it6505 *connector_to_it6505(struct drm_connector *c)
-{
-	return container_of(c, struct it6505, connector);
-}
-
-static int it6505_get_modes(struct drm_connector *connector)
-{
-	struct it6505 *it6505 = connector_to_it6505(connector);
-	int err, num_modes = 0, i;
-	struct device *dev = &it6505->client->dev;
-
-	if (it6505->edid)
-		return drm_add_edid_modes(connector, it6505->edid);
-
-	mutex_lock(&it6505->mode_lock);
-	reinit_completion(&it6505->wait_edid_complete);
-
-	for (i = 0; i < 3; i++) {
-		if (!it6505_get_sink_hpd_status(it6505))
-			goto unlock;
-
-		it6505->edid = drm_do_get_edid(&it6505->connector,
-					       it6505_get_edid_block, it6505);
-
-		if (it6505->edid)
-			break;
-	}
-	if (!it6505->edid) {
-		DRM_DEV_ERROR(dev, "Failed to read EDID");
-		num_modes = -EIO;
-		goto unlock;
-	}
-
-	err = drm_connector_update_edid_property(connector, it6505->edid);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Failed to update EDID property: %d", err);
-		num_modes = err;
-		goto unlock;
-	}
-
-	num_modes = drm_add_edid_modes(connector, it6505->edid);
-
-unlock:
-	complete(&it6505->wait_edid_complete);
-	mutex_unlock(&it6505->mode_lock);
-
-	return num_modes;
-}
-
-static const struct drm_connector_helper_funcs it6505_connector_helper_funcs = {
-	.get_modes = it6505_get_modes,
-};
-
-static enum drm_connector_status it6505_detect(struct drm_connector *connector,
+static enum drm_connector_status it6505_detect(struct it6505 *it6505,
 					       bool force)
 {
-	struct it6505 *it6505 = connector_to_it6505(connector);
 	struct device *dev = &it6505->client->dev;
 	enum drm_connector_status status = connector_status_disconnected;
 
@@ -2668,15 +2614,6 @@ unlock:
 	return status;
 }
 
-static const struct drm_connector_funcs it6505_connector_funcs = {
-	.fill_modes = drm_helper_probe_single_connector_modes,
-	.detect = it6505_detect,
-	.destroy = drm_connector_cleanup,
-	.reset = drm_atomic_helper_connector_reset,
-	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-};
-
 static int it6505_extcon_notifier(struct notifier_block *self,
 				  unsigned long event, void *ptr)
 {
@@ -2710,7 +2647,7 @@ static void it6505_extcon_work(struct work_struct *work)
 					     pwroffretry);
 		}
 
-		drm_helper_hpd_irq_event(it6505->connector.dev);
+		drm_helper_hpd_irq_event(it6505->bridge.dev);
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 		DRM_DEV_DEBUG_DRIVER(dev, "power off it6505 success!");
 	}
@@ -2930,13 +2867,14 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 
 	mutex_lock(&it6505->mode_lock);
 
-	err = drm_hdmi_avi_infoframe_from_display_mode(&frame,
+	// get connector
+	/*err = drm_hdmi_avi_infoframe_from_display_mode(&frame,
 						       &it6505->connector,
 						       adjusted_mode);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Failed to setup AVI infoframe: %d", err);
 		goto unlock;
-	}
+	}*/
 
 	it6505_update_video_parameter(it6505, adjusted_mode);
 
@@ -2944,7 +2882,7 @@ static void it6505_bridge_mode_set(struct drm_bridge *bridge,
 	if (err)
 		DRM_DEV_ERROR(dev, "Failed to send AVI infoframe: %d", err);
 
-unlock:
+//unlock:
 	mutex_unlock(&it6505->mode_lock);
 }
 
@@ -2963,45 +2901,13 @@ static int it6505_bridge_attach(struct drm_bridge *bridge,
 		return -ENODEV;
 	}
 
-	err = drm_connector_init(bridge->dev, &it6505->connector,
-				 &it6505_connector_funcs,
-				 DRM_MODE_CONNECTOR_DisplayPort);
-	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to initialize connector: %d", err);
-		return err;
-	}
-
-	drm_connector_helper_add(&it6505->connector,
-				 &it6505_connector_helper_funcs);
-
-	it6505->connector.polled = DRM_CONNECTOR_POLL_HPD;
-
-	err = drm_connector_attach_encoder(&it6505->connector, bridge->encoder);
-	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to link up connector to encoder: %d",
-			      err);
-		goto cleanup_connector;
-	}
-
-	err = drm_connector_register(&it6505->connector);
-	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to register connector: %d", err);
-		goto cleanup_connector;
-	}
-
 	if (it6505->extcon) {
 		err = it6505_use_notifier_module(it6505);
-		if (err < 0) {
-			drm_connector_unregister(&it6505->connector);
-			goto cleanup_connector;
-		}
+		if (err < 0)
+			return err;
 	}
 
 	return 0;
-
-cleanup_connector:
-	drm_connector_cleanup(&it6505->connector);
-	return err;
 }
 
 static void it6505_bridge_detach(struct drm_bridge *bridge)
@@ -3010,8 +2916,6 @@ static void it6505_bridge_detach(struct drm_bridge *bridge)
 
 	flush_work(&it6505->link_works);
 	it6505_remove_notifier_module(it6505);
-	drm_connector_unregister(&it6505->connector);
-	drm_connector_cleanup(&it6505->connector);
 }
 
 static enum drm_mode_status
@@ -3053,7 +2957,7 @@ it6505_bridge_detect(struct drm_bridge *bridge)
 {
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-	return it6505_detect(&it6505->connector, 0);
+	return it6505_detect(it6505, 0);
 }
 
 static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
@@ -3062,8 +2966,9 @@ static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 	struct device *dev = &it6505->client->dev;
 	struct edid *edid;
+	int ret;
 
-	edid = drm_do_get_edid(&it6505->connector, it6505_get_edid_block,
+	edid = drm_do_get_edid(connector, it6505_get_edid_block,
 			       it6505);
 
 	if (!edid) {
@@ -3365,6 +3270,8 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	}
 
 	it6505->bridge.funcs = &it6505_bridge_funcs;
+	it6505->bridge.type = DRM_MODE_CONNECTOR_DisplayPort;
+	it6505->bridge.ops = DRM_BRIDGE_OP_HPD; // this will set connector->polled = DRM_CONNECTOR_POLL_HPD;
 	drm_bridge_add(&it6505->bridge);
 
 	return 0;
@@ -3374,8 +3281,6 @@ static int it6505_i2c_remove(struct i2c_client *client)
 {
 	struct it6505 *it6505 = i2c_get_clientdata(client);
 
-	drm_connector_unregister(&it6505->connector);
-	drm_connector_cleanup(&it6505->connector);
 	drm_bridge_remove(&it6505->bridge);
 	drm_dp_aux_unregister(&it6505->aux);
 	sysfs_remove_files(&client->dev.kobj, it6505_attrs);

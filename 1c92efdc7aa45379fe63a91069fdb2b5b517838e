@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a50fcc_68657af9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-17T12:15:10Z",
+      "side": 1,
+      "message": "can be removed.",
+      "range": {
+        "startLine": 413,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 32
+      },
+      "revId": "1c92efdc7aa45379fe63a91069fdb2b5b517838e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f333b49a_6a2c001f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-17T12:15:10Z",
+      "side": 1,
+      "message": "refer mtk_hdmi to get connector from atomic_enable",
+      "range": {
+        "startLine": 2870,
+        "startChar": 1,
+        "endLine": 2877,
+        "endChar": 4
+      },
+      "revId": "1c92efdc7aa45379fe63a91069fdb2b5b517838e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

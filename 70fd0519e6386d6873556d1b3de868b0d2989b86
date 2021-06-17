@@ -16,6 +16,24 @@
       "message": "Do we need the other patches in this set (https://lore.kernel.org/linux-wireless/20200424112905.26770-2-sergey.matyukevich.os@quantenna.com/ and co)?",
       "revId": "70fd0519e6386d6873556d1b3de868b0d2989b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f483ea2a_5e4c7da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-06-17T08:37:49Z",
+      "side": 1,
+      "message": "It looks better with them.\nI will add them.",
+      "parentUuid": "f309edf0_95dfb301",
+      "revId": "70fd0519e6386d6873556d1b3de868b0d2989b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

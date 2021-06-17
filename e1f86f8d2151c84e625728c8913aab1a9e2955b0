@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9f9c71_2a52aa71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-17T11:36:54Z",
+      "side": 1,
+      "message": "maybe dumb question: why do we need the CL?  any bug ID?",
+      "revId": "e1f86f8d2151c84e625728c8913aab1a9e2955b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3501b328_c61bf603",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-06-17T00:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869584c1_b3c496b4",
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16bc9acb_cf11a030",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e18968_682e9fae",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar-r2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-06-17T00:58:48Z",
+      "side": 1,
+      "message": "Thank you for your help",
+      "parentUuid": "16bc9acb_cf11a030",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9166730c_f3179b2b",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-06-16T16:06:53Z",
       "side": 1,
       "message": "Change to: `pp3300_touch` The dtsi should most closely match with the newest board.",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "01b208e34731b4376853a068be192e05fbfbc3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2317585_61923a96",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-06-17T00:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9166730c_f3179b2b",
       "range": {
         "startLine": 54,
         "startChar": 17,

@@ -16,6 +16,24 @@
       "message": "need rebase? I saw there is a Merge Conflict.",
       "revId": "00068efd5c56f2577d4c4630743d5d52b9e255a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2398a759_7e6c9e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-06-17T01:25:15Z",
+      "side": 1,
+      "message": "I think the Merge Conflict is because it is diff\u0027d against ToT, and not against the commit it is based on.\nThe conflict should be resolved by itself by merging the earlier two patches in the relation chain. Therefore, we can just submit these CLs as it is.",
+      "parentUuid": "2f1db516_e9261d23",
+      "revId": "00068efd5c56f2577d4c4630743d5d52b9e255a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

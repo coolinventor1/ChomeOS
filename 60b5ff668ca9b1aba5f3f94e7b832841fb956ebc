@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ba257c_deea0f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-17T11:18:51Z",
+      "side": 1,
+      "message": "Looks good to me. It would be great to find a better solution for passing the link count along, but I don\u0027t immediately see one. I like this solution more than the previous one since it requires less changes and thus less maintenance. CR+1 for now to give others a chance to comment.\n",
+      "revId": "60b5ff668ca9b1aba5f3f94e7b832841fb956ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

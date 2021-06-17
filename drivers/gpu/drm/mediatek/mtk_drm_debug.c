@@ -64,6 +64,40 @@ do {								\
 } while (0)
 #endif
 
+#ifndef COLOR_DDP_STR_CONVERT
+static int COLOR_DDP_STR_CONVERT(char *p, unsigned int *val, unsigned int *pattern,
+								unsigned int *pos_x, unsigned int *pos_y)
+{
+	char *end;
+
+	*val = strtoul(p, &end, 10);
+
+	if(*end != '@')
+		return -EINVAL;
+
+	p = end + 1;
+
+	*pattern = strtoul(p, &end, 16);
+
+	if(*end != 'x')
+		return -EINVAL;
+
+	p = end + 1;
+
+	*pos_x = strtoul(p, &end, 10);
+
+	if(*end != 'y')
+		return -EINVAL;
+
+	p = end + 1;
+
+	*pos_y = strtoul(p, &end, 10);
+
+	return 0;
+}
+#endif
+
+
 struct mtk_drm_dbg_reg_def {
 	u32 offset;
 	const char *name;
@@ -738,20 +772,22 @@ static int mtk_drm_dbg_process_cmd(char *cmd)
 	} else if (strncmp(opt, "color:", 6) == 0) {
 		char *p = (char *)opt + 6;
 		unsigned enable = 0;
-		unsigned pattern = 0x920701;
+		unsigned pos_x = 0, pos_y = 0;
+		unsigned pattern = 0x0;
 		unsigned pattern_reg = 0x14009420;
+		unsigned POS_MAIN = 0x14009484;
+		
 
-		DDP_STR_CONVERT(&p, &enable, uint, goto errcode);
+		COLOR_DDP_STR_CONVERT(p, &enable, &pattern, &pos_x, &pos_y);
 
-		if (enable)
-			pattern = 0x920701;
-		else
+		if (!enable)
 			pattern = 0;
 
-		printk("color pattern enable 0x%X pattern 0x%X\n", enable, pattern);
+		printk("color pattern enable 0x%X pattern 0x%X pos_x%d pos_y%d\n", enable, pattern, pos_x, pos_y);
 
 		mtk_drm_dbg_write_reg(pattern_reg, pattern);
-
+		mtk_drm_dbg_write_reg(POS_MAIN, (pos_y << 16) | pos_x);
+		
 	} else if (strncmp(opt, "dither:", 7) == 0) {
 		char *p = (char *)opt + 7;
 		unsigned enable = 0;

@@ -106,6 +106,24 @@
       "parentUuid": "063167db_33e8516a",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd16f4a7_6bcf721b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-18T09:43:17Z",
+      "side": 1,
+      "message": "Only the mode is correct:\nfmt-\u003eformat.width,height is (3264, 2448).\nfmt-\u003epad is 0.\n(so patchset 2 is not right since if we change the order of BGGR and GRBG, it will break)\n\nHow to know application\u0027s requested format if it doens\u0027t pass in correct fmt-\u003eformat.code?",
+      "parentUuid": "a387e7d5_02f99e2b",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

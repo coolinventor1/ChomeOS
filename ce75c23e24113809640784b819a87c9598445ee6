@@ -16,6 +16,24 @@
       "message": "failure was from infra, fixed by the just landed https://crrev.com/c/2967861",
       "revId": "ce75c23e24113809640784b819a87c9598445ee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69a8696_a866ea05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-06-18T18:01:22Z",
+      "side": 1,
+      "message": "This was early but incorrect info from the Oncall chat.  Turns out the failure is still unknown/unresolved, but being worked on.",
+      "parentUuid": "2ead5f92_d073a964",
+      "revId": "ce75c23e24113809640784b819a87c9598445ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

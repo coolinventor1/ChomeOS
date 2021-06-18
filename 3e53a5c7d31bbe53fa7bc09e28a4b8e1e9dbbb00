@@ -16,6 +16,24 @@
       "message": "I think we should be doing it the other way around - have the driver advertise both bayer formats and then set the register according to the application selection. Note that AFAIK the order of writing most of the registers isn\u0027t relevant, so the driver could just write the array first and then perform additional single register writes for the controllable parameters. WDYT?",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ef06e5_668a2b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-18T07:49:52Z",
+      "side": 1,
+      "message": "The application seems doesn\u0027t call VIDIOC_SUBDEV_ENUM_MBUS_CODE to get available formats. It seems directly call VIDIOC_SUBDEV_S_FMT and only passed in valid mode but not valid mbus format. It seems to rely on VIDIOC_SUBDEV_S_FMT to fill in correct format.",
+      "parentUuid": "8340f80e_93d31a6b",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

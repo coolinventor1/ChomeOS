@@ -34,6 +34,24 @@
       "parentUuid": "8340f80e_93d31a6b",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f924f4_4d5dadd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-18T07:51:40Z",
+      "side": 1,
+      "message": "The full callbacks:\nlocalhost /sys/kernel/debug/tracing # cat trace_pipe \n           \u003c...\u003e-5324    [002] ....   283.683660: ov8856_open \u003c-subdev_open\n           \u003c...\u003e-5331    [003] ....   283.910995: ov8856_set_format \u003c-call_set_fmt\n           \u003c...\u003e-5331    [003] ....   283.911115: ov8856_get_format \u003c-call_get_fmt\n CameraDeviceOps-5331    [003] ....   283.995518: ov8856_get_format \u003c-call_get_fmt\n CameraDeviceOps-5331    [003] ....   284.006876: ov8856_set_stream \u003c-mtk_cam_sd_s_stream\n CameraDeviceOps-5331    [003] ....   284.006899: ov8856_start_streaming \u003c-ov8856_set_stream\n CameraDeviceOps-5331    [003] ....   284.006903: ov8856_write_reg_list \u003c-ov8856_start_streaming\n CameraDeviceOps-5331    [003] ....   284.007848: ov8856_write_reg_list \u003c-ov8856_start_streaming\n CameraDeviceOps-5331    [003] ....   284.037795: ov8856_set_ctrl \u003c-__v4l2_ctrl_handler_setup\n CameraDeviceOps-5331    [003] ....   284.037991: ov8856_set_ctrl \u003c-__v4l2_ctrl_handler_setup\n CameraDeviceOps-5331    [003] ....   284.038159: ov8856_set_ctrl \u003c-__v4l2_ctrl_handler_setup\n CameraDeviceOps-5331    [003] ....   284.039266: ov8856_set_ctrl \u003c-__v4l2_ctrl_handler_setup\n CameraDeviceOps-5331    [003] ....   284.039480: ov8856_set_ctrl \u003c-__v4l2_ctrl_handler_setup\n CameraDeviceOps-5331    [003] ....   284.040057: ov8856_get_format \u003c-call_get_fmt\n CameraDeviceOps-5348    [007] ....   284.951982: ov8856_set_ctrl \u003c-try_or_set_cluster\n CameraDeviceOps-5316    [001] ....   288.172568: ov8856_set_stream \u003c-mtk_cam_sd_s_stream\n CameraDeviceOps-5316    [001] ....   288.172586: ov8856_stop_streaming \u003c-ov8856_set_stream\n\n\nOnly ov8856_open is called before ov8856_set_format(VIDIOC_SUBDEV_S_FMT)",
+      "parentUuid": "38ef06e5_668a2b1b",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

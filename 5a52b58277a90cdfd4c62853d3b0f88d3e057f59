@@ -16,6 +16,23 @@
       "message": "Minor fix for 5.10 kernel.",
       "revId": "5a52b58277a90cdfd4c62853d3b0f88d3e057f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0b3ff5_beb9166c",
+        "filename": "drivers/gpu/arm/valhall/tests/kutf/kutf_suite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-18T08:24:24Z",
+      "side": 1,
+      "message": "Do we still need to preserve the #else part?\n\nGiven that it is at 5.10.",
+      "revId": "5a52b58277a90cdfd4c62853d3b0f88d3e057f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3907da_91f17512",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-06-18T12:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d66e8b8_0234ca53",
+      "revId": "50f180abc11ee5ba449a99ab50bd67c22bf707d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5525bb0_79250c18",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65acc1cb_b2c77c22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-06-18T12:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5525bb0_79250c18",
+      "revId": "50f180abc11ee5ba449a99ab50bd67c22bf707d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0500b434_b4bc697b",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-18T08:52:58Z",
       "side": 1,
       "message": "BUG\u003d\nTEST\u003d",
+      "revId": "50f180abc11ee5ba449a99ab50bd67c22bf707d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958dd75e_53aef7f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-06-18T12:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0500b434_b4bc697b",
       "revId": "50f180abc11ee5ba449a99ab50bd67c22bf707d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

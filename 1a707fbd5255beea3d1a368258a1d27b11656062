@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1798dee5_e71f303b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-06-18T16:44:07Z",
+      "side": 1,
+      "message": "Oops, looks like https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2966811/2 just landed. Please rebase and resolve conflicts.",
+      "revId": "1a707fbd5255beea3d1a368258a1d27b11656062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

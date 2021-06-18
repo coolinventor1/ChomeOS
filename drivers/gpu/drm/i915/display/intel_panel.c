@@ -33,6 +33,7 @@
 #include <linux/kernel.h>
 #include <linux/moduleparam.h>
 #include <linux/pwm.h>
+#include <linux/dmi.h>
 
 #include "intel_connector.h"
 #include "intel_display_types.h"
@@ -1274,6 +1275,24 @@ static void intel_panel_set_backlight(const struct drm_connector_state *conn_sta
 	mutex_unlock(&dev_priv->backlight_lock);
 }
 
+static int backlight_wa_callback(const struct dmi_system_id *id)
+{
+	DRM_DEBUG_KMS("This is WA to ignore backlight off to prevent OLED panel issue on %s device\n", id->ident);
+	return 1;
+}
+
+static const struct dmi_system_id backlight_enable_wa_list[] = {
+	{
+		.callback = backlight_wa_callback,
+		.ident = "Google Lillipup",
+		.matches = {
+			DMI_MATCH(DMI_BOARD_VENDOR, "Google"),
+			DMI_MATCH(DMI_BOARD_NAME, "Lillipup"),
+		},
+	},
+	{ }
+};
+
 static int intel_backlight_device_update_status(struct backlight_device *bd)
 {
 	struct intel_connector *connector = bl_get_data(bd);
@@ -1296,7 +1315,9 @@ static int intel_backlight_device_update_status(struct backlight_device *bd)
 		if (panel->backlight.power) {
 			bool enable = bd->props.power == FB_BLANK_UNBLANK &&
 				bd->props.brightness != 0;
-			panel->backlight.power(connector, enable);
+
+			if (enable || !dmi_check_system(backlight_enable_wa_list))
+				panel->backlight.power(connector, enable);
 		}
 	} else {
 		bd->props.power = FB_BLANK_POWERDOWN;

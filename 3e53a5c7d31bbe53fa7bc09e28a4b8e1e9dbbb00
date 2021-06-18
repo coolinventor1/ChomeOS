@@ -52,6 +52,24 @@
       "parentUuid": "38ef06e5_668a2b1b",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a7363b_78cbf477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-18T07:57:27Z",
+      "side": 1,
+      "message": "It seems that I can retrieve from v4l2_subdev_pad_config cfg passed to the function",
+      "parentUuid": "16f924f4_4d5dadd6",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

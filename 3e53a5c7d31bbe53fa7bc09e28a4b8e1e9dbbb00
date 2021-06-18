@@ -88,6 +88,24 @@
       "parentUuid": "38a7363b_78cbf477",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a387e7d5_02f99e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-18T09:02:51Z",
+      "side": 1,
+      "message": "fmt-\u003eformat.code is 378118475 (looks like an unset value)\n\ncfg-\u003etry_fmt.code is 12295 which is MEDIA_BUS_FMT_SBGGR10_1X10 if we adds 2 media_pads and set 1 for BGGR and 1 for GRBG",
+      "parentUuid": "063167db_33e8516a",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Thanks. I took a look at how hard it\u0027d be to forklift just amdgpu and it went pretty smoothly.\n\n\nI picked up these 4 changes, the merge is https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2969923\n\nAny chance you could verify it fixes your bug?",
       "revId": "f65e3d34d27bfaa7512d5bc1d6b65b40d67d5ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3976d6_f5a0b8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-06-18T00:04:25Z",
+      "side": 1,
+      "message": "I can confirm this fixes my bug. Thanks.",
+      "parentUuid": "bf04ebc0_b6be0935",
+      "revId": "f65e3d34d27bfaa7512d5bc1d6b65b40d67d5ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

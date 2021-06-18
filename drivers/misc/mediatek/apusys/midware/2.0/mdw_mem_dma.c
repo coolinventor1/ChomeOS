@@ -9,86 +9,177 @@
 #include <linux/slab.h>
 #include <linux/of_device.h>
 
+
+#include "mdw_mem_rsc.h"
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 
+/**
+ * dma_map_sgtable - Map the given buffer for DMA
+ * @dev:	The device for which to perform the DMA operation
+ * @sgt:	The sg_table object describing the buffer
+ * @dir:	DMA direction
+ * @attrs:	Optional DMA attributes for the map operation
+ *
+ * Maps a buffer described by a scatterlist stored in the given sg_table
+ * object for the @dir DMA operation by the @dev device. After success the
+ * ownership for the buffer is transferred to the DMA domain.  One has to
+ * call dma_sync_sgtable_for_cpu() or dma_unmap_sgtable() to move the
+ * ownership of the buffer back to the CPU domain before touching the
+ * buffer by the CPU.
+ *
+ * Returns 0 on success or -EINVAL on error during mapping the buffer.
+ */
+static inline int dma_map_sgtable(struct device *dev, struct sg_table *sgt,
+		enum dma_data_direction dir, unsigned long attrs)
+{
+	int nents;
+
+	nents = dma_map_sg_attrs(dev, sgt->sgl, sgt->orig_nents, dir, attrs);
+	if (nents <= 0)
+		return -EINVAL;
+	sgt->nents = nents;
+	return 0;
+}
+
+/**
+ * dma_unmap_sgtable - Unmap the given buffer for DMA
+ * @dev:	The device for which to perform the DMA operation
+ * @sgt:	The sg_table object describing the buffer
+ * @dir:	DMA direction
+ * @attrs:	Optional DMA attributes for the unmap operation
+ *
+ * Unmaps a buffer described by a scatterlist stored in the given sg_table
+ * object for the @dir DMA operation by the @dev device. After this function
+ * the ownership of the buffer is transferred back to the CPU domain.
+ */
+static inline void dma_unmap_sgtable(struct device *dev, struct sg_table *sgt,
+		enum dma_data_direction dir, unsigned long attrs)
+{
+	dma_unmap_sg_attrs(dev, sgt->sgl, sgt->orig_nents, dir, attrs);
+}
+
+struct mdw_mem_dma_attachment {
+	struct sg_table sgt;
+	struct device *dev;
+	struct list_head node;
+};
+
 struct mdw_mem_dma {
-	struct mdw_mem *parent;
-	struct sg_table *dma_sgt;
 	struct dma_buf *dbuf;
 	dma_addr_t dma_addr;
-	void *vaddr;
 	unsigned int dma_size;
-	int handle;
+	union {
+		struct {
+			int handle;
+			void *vaddr;
+			struct list_head attachments;
+		} a;
+		struct {
+			struct dma_buf_attachment *attach;
+			struct sg_table *sgt;
+		} m;
+	};
 
+	struct mutex mtx;
 	struct mdw_device *mdev;
+	struct mdw_mem *mmem;
+	struct device *mem_dev;
 };
+
+#define mdw_mem_dma_show(d) \
+	mdw_mem_debug("mem(%p/%d/0x%llx/0x%x/0x%llx/0x%x)(%d)\n", \
+	d->mmem, d->mmem->handle, (uint64_t)d->mmem->vaddr, d->mmem->size, \
+	d->dma_addr, d->dma_size, current->pid)
 
 static int mdw_dmabuf_attach(struct dma_buf *dbuf,
 	struct dma_buf_attachment *attach)
 {
-	attach->priv = dbuf->priv;
+	struct mdw_mem_dma_attachment *a = NULL;
+	struct mdw_mem_dma *mdbuf = dbuf->priv;
+	int ret = 0;
+
+	a = kzalloc(sizeof(*a), GFP_KERNEL);
+	if (!a)
+		return -ENOMEM;
+
+	ret = dma_get_sgtable(attach->dev, &a->sgt,
+		mdbuf->a.vaddr, mdbuf->dma_addr, mdbuf->dma_size);
+	if (ret < 0) {
+		mdw_drv_err("failed to get sgtable\n");
+		kfree(a);
+		return ret;
+	}
+	mdw_mem_debug("attach dev %s\n", dev_name(attach->dev));
 	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
+	a->dev = attach->dev;
+	attach->priv = a;
+	mutex_lock(&mdbuf->mtx);
+	list_add(&a->node, &mdbuf->a.attachments);
+	mutex_unlock(&mdbuf->mtx);
+
 	return 0;
 }
 
 static void mdw_dmabuf_detach(struct dma_buf *dbuf,
 	struct dma_buf_attachment *attach)
 {
-	attach->priv = NULL;
+	struct mdw_mem_dma_attachment *a = attach->priv;
+	struct mdw_mem_dma *mdbuf = dbuf->priv;
+
+	mdw_mem_debug("attach dev %s\n", dev_name(attach->dev));
 	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
+	mutex_lock(&mdbuf->mtx);
+	list_del(&a->node);
+	mutex_unlock(&mdbuf->mtx);
+	sg_free_table(&a->sgt);
+	kfree(a);
 }
 
 static struct sg_table *mdw_dmabuf_map_dma(struct dma_buf_attachment *attach,
-	enum dma_data_direction dma_dir)
+	enum dma_data_direction dir)
 {
-	struct mdw_mem_dma *mdbuf = attach->priv;
+	struct mdw_mem_dma_attachment *a = attach->priv;
+	struct sg_table *t = NULL;
+	int ret = 0;
 
 	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
-	if (!mdbuf)
-		return NULL;
-	dma_buf_get(mdbuf->handle);
 
-	return mdbuf->dma_sgt;
+	t = &a->sgt;
+	ret = dma_map_sgtable(attach->dev, &a->sgt, dir, 0);
+	if (ret)
+		t = ERR_PTR(ret);
+
+	return t;
 }
 
 static void mdw_dmabuf_unmap_dma(struct dma_buf_attachment *attach,
 				    struct sg_table *sgt,
-				    enum dma_data_direction dma_dir)
+				    enum dma_data_direction dir)
 {
-	/* nothing to be done here */
-	struct mdw_mem_dma *mdbuf = attach->priv;
-
-	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
-	dma_buf_put(mdbuf->dbuf);
+	dma_unmap_sgtable(attach->dev, sgt, dir, 0);
 }
 
 static void *mdw_dmabuf_vmap(struct dma_buf *dbuf)
 {
 	struct mdw_mem_dma *mdbuf = dbuf->priv;
 
-	mdw_mem_debug("dmabuf vmap:%p\n", mdbuf->vaddr);
-	return mdbuf->vaddr;
+	mdw_mem_debug("dmabuf vmap:%p\n", mdbuf->a.vaddr);
+	return mdbuf->a.vaddr;
 }
-
-#ifdef MDW_UP_POC_SUPPORT
-static void *mdw_dmabuf_kmap(struct dma_buf *dbuf, unsigned long pgnum)
-{
-	mdw_drv_warn("not support\n");
-	return NULL;
-}
-#endif
 
 static void mdw_dmabuf_release(struct dma_buf *dbuf)
 {
 	struct mdw_mem_dma *mdbuf = dbuf->priv;
-	/* drop reference obtained in dma_dc_get_dmabuf */
+	struct mdw_mem *m = mdbuf->mmem;
 
-	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
-	dma_free_coherent(&mdbuf->mdev->pdev->dev, mdbuf->dma_size,
-		mdbuf->vaddr, mdbuf->dma_addr);
-	kfree(mdbuf->dma_sgt);
+	mdw_mem_debug("mdbuf->mem_dev dev %s\n", dev_name(mdbuf->mem_dev));
+	mdw_mem_dma_show(mdbuf);
+	dma_free_coherent(mdbuf->mem_dev, mdbuf->dma_size,
+		mdbuf->a.vaddr, mdbuf->dma_addr);
+
 	kfree(mdbuf);
+	m->release(m);
 }
 
 static int mdw_dmabuf_mmap(struct dma_buf *dbuf,
@@ -98,8 +189,8 @@ static int mdw_dmabuf_mmap(struct dma_buf *dbuf,
 	int ret = 0;
 
 	mdw_mem_debug("%s: %d\n", __func__, __LINE__);
-
-	ret = dma_mmap_coherent(&mdbuf->mdev->pdev->dev, vma, mdbuf->vaddr,
+	mdw_mem_debug("mdbuf->mem_dev dev %s\n", dev_name(mdbuf->mem_dev));
+	ret = dma_mmap_coherent(mdbuf->mem_dev, vma, mdbuf->a.vaddr,
 				mdbuf->dma_addr, mdbuf->dma_size);
 	if (ret)
 		mdw_drv_err("mmap dma-buf error(%d)\n", ret);
@@ -113,50 +204,53 @@ static struct dma_buf_ops mdw_dmabuf_ops = {
 	.map_dma_buf = mdw_dmabuf_map_dma,
 	.unmap_dma_buf = mdw_dmabuf_unmap_dma,
 	.vmap = mdw_dmabuf_vmap,
-#ifdef MDW_UP_POC_SUPPORT
-	.map = mdw_dmabuf_kmap,
-//	.map_atomic = mdw_dmabuf_kmap,
-#endif
 	.mmap = mdw_dmabuf_mmap,
 	.release = mdw_dmabuf_release,
 };
 
-int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem, bool is_export)
+int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
 	struct mdw_device *mdev = mpriv->mdev;
 	struct mdw_mem_dma *mdbuf = NULL;
-	int ret = -1;
+	int ret = 0;
 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+	struct device *dev;
 
 	/* alloc mdw dma-buf container */
 	mdbuf = kzalloc(sizeof(*mdbuf), GFP_KERNEL);
 	if (!mdbuf)
 		return -ENOMEM;
 
-	mdbuf->parent = mem;
+	mutex_init(&mdbuf->mtx);
+	INIT_LIST_HEAD(&mdbuf->a.attachments);
 	mdbuf->mdev = mdev;
 
 	/* alloc buffer by dma */
 	mdbuf->dma_size = PAGE_ALIGN(mem->size);
-	mdw_mem_debug("alloc mem(%u/%u)\n", mem->size, mdbuf->dma_size);
+	mdw_mem_debug("alloc mem(%p)(%u/%u)\n",
+		mem, mem->size, mdbuf->dma_size);
+
+
+	if (mem->flags & (1ULL << MDW_MEM_IOCTL_ALLOC_32BIT)) {
+		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
+		mdw_mem_debug("Code %x dev %s\n", mem->flags, dev_name(dev));
+	} else {
+		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_DATA);
+		mdw_mem_debug("data %x dev %s\n", mem->flags, dev_name(dev));
+	}
+
+	if (!dev) {
+		mdw_drv_err("Dev Invalid\n");
+		ret = -ENOMEM;
+		goto free_mdw_dbuf;
+	}
+
 	/* TODO, handle cache */
-	mdbuf->vaddr = dma_alloc_coherent(&mdev->pdev->dev, mdbuf->dma_size,
+	mdbuf->a.vaddr = dma_alloc_coherent(dev, mdbuf->dma_size,
 		&mdbuf->dma_addr, GFP_KERNEL);
 
-	if (!mdbuf->vaddr)
-		goto free_mdw_dma_buf;
-
-	mdbuf->dma_sgt = kzalloc(sizeof(*mdbuf->dma_sgt), GFP_KERNEL);
-	if (!mdbuf->dma_sgt)
-		goto free_dma_buf;
-
-	ret = dma_get_sgtable(&mdev->pdev->dev, mdbuf->dma_sgt, mdbuf->vaddr,
-		mdbuf->dma_addr, mdbuf->dma_size);
-	if (ret)
-		goto free_sgt;
-
-	if (!is_export)
-		goto set_mem;
+	if (!mdbuf->a.vaddr)
+		goto free_mdw_dbuf;
 
 	/* export as dma-buf */
 	exp_info.ops = &mdw_dmabuf_ops;
@@ -166,74 +260,182 @@ int mdw_mem_dma_alloc(struct mdw_fpriv *mpriv, struct mdw_mem *mem, bool is_expo
 
 	mdbuf->dbuf = dma_buf_export(&exp_info);
 	if (IS_ERR(mdbuf->dbuf))
-		goto free_sgt;
+		goto free_dma_buf;
 
 	mdbuf->dbuf->priv = mdbuf;
+	mdbuf->mmem = mem;
+	mdbuf->mem_dev = dev;
+	mdw_mem_debug("mdbuf->mem_dev %s\n", dev_name(mdbuf->mem_dev));
 
 	/* create fd from dma-buf */
-	mdbuf->handle =  dma_buf_fd(mdbuf->dbuf,
+	mdbuf->a.handle =  dma_buf_fd(mdbuf->dbuf,
 		(O_RDWR | O_CLOEXEC) & ~O_ACCMODE);
-	if (mdbuf->handle < 0) {
+	if (mdbuf->a.handle < 0) {
 		dma_buf_put(mdbuf->dbuf);
 		mdw_drv_err("out of fd\n");
-		goto free_sgt;
+		return -EINVAL;
 	}
 
-set_mem:
 	/* access data to mdw_mem */
-	mem->priv = mdbuf;
 	mem->device_va = mdbuf->dma_addr;
-	mem->handle = mdbuf->handle;
-	mem->vaddr = mdbuf->vaddr;
+	mem->handle = mdbuf->a.handle;
+	mem->vaddr = mdbuf->a.vaddr;
+	mem->priv = mdbuf;
 
-	mdw_mem_debug("alloc mem(%p/0x%llx) done\n",
-		mem->vaddr, mem->device_va);
+
+	mdw_mem_dma_show(mdbuf);
 
 	return 0;
 
-free_sgt:
-	kfree(mdbuf->dma_sgt);
 free_dma_buf:
-	dma_free_coherent(&mdbuf->mdev->pdev->dev, mdbuf->dma_size,
-		mdbuf->vaddr, mdbuf->dma_addr);
-free_mdw_dma_buf:
+	dma_free_coherent(dev, mdbuf->dma_size,
+		mdbuf->a.vaddr, mdbuf->dma_addr);
+free_mdw_dbuf:
 	kfree(mdbuf);
 
 	return ret;
 }
 
-void mdw_mem_dma_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+int mdw_mem_dma_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
-	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+	struct mdw_mem_dma *mdbuf = mem->priv;
 
+	mdw_mem_dma_show(mdbuf);
+	put_unused_fd(mem->handle);
 	dma_buf_put(mdbuf->dbuf);
-}
 
-void mdw_mem_dma_release(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
-{
-	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
-
-	dma_free_coherent(&mdbuf->mdev->pdev->dev, mdbuf->dma_size,
-		mdbuf->vaddr, mdbuf->dma_addr);
+	return 0;
 }
 
 int mdw_mem_dma_map(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
-	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+	struct dma_buf *dbuf = NULL;
+	struct mdw_mem_dma *mdbuf = NULL;
 
-	/* TODO */
-	dma_buf_get(mdbuf->handle);
-	mem->device_va = mdbuf->dma_addr;
+	dbuf = dma_buf_get(mem->handle);
+	if (IS_ERR_OR_NULL(dbuf)) {
+		mdw_drv_err("mem invalid handle(%p/%llu)\n", mem, mem->handle);
+		return -EINVAL;
+	}
+
+	mdbuf = (struct mdw_mem_dma *)mem->priv;
+	mdw_mem_dma_show(mdbuf);
 
 	return 0;
 }
 
 int mdw_mem_dma_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
 {
-	struct mdw_mem_dma *mdbuf = (struct mdw_mem_dma *)mem->priv;
+	struct mdw_mem_dma *mdbuf = mem->priv;
+
+	mdw_mem_dma_show(mdbuf);
+	dma_buf_put(mdbuf->dbuf);
+
+	return 0;
+}
+
+int mdw_mem_dma_import(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+	int ret = 0;
+	struct mdw_mem_dma *mdbuf = NULL;
+	struct dma_buf *dbuf = NULL;
+	struct device *dev;
+
+	if (mem->device_va || mem->priv) {
+		mdw_drv_err("mem(%p) already has dva(0x%llx/%p)\n",
+			mem, mem->device_va, mem->priv);
+		return -EINVAL;
+	}
+
+	dbuf = dma_buf_get(mem->handle);
+	if (IS_ERR_OR_NULL(dbuf))
+		return -ENOMEM;
+
+	// Import Use 32 Bit Buffer
+	dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
+	mdw_mem_debug("Code %x dev %s\n", mem->flags, dev_name(dev));
+
+	if (!dev) {
+		mdw_drv_err("Dev Invalid\n");
+		ret = -ENOMEM;
+		goto put_dbuf;
+	}
+
+	mdbuf = kzalloc(sizeof(*mdbuf), GFP_KERNEL);
+	if (!mdbuf) {
+		ret = -ENOMEM;
+		goto put_dbuf;
+	}
+
+	mdbuf->mmem = mem;
+	mdbuf->dbuf = dbuf;
+	mdbuf->mem_dev = dev;
+
+	mdw_mem_debug("dev %s\n", dev_name(dev));
+
+	mdbuf->m.attach = dma_buf_attach(mdbuf->dbuf, dev);
+	if (IS_ERR(mdbuf->m.attach)) {
+		ret = PTR_ERR(mdbuf->m.attach);
+		mdw_drv_err("dma_buf_attach failed: %d\n", ret);
+		goto free_mdbuf;
+	}
+
+	mdbuf->m.sgt = dma_buf_map_attachment(mdbuf->m.attach,
+		DMA_BIDIRECTIONAL);
+	if (IS_ERR(mdbuf->m.sgt)) {
+		ret = PTR_ERR(mdbuf->m.sgt);
+		mdw_drv_err("dma_buf_map_attachment failed: %d\n", ret);
+		goto detach_dbuf;
+	}
+
+	mdbuf->dma_addr = sg_dma_address(mdbuf->m.sgt->sgl);
+	mdbuf->dma_size = sg_dma_len(mdbuf->m.sgt->sgl);
+	if (!mdbuf->dma_addr || !mdbuf->dma_size) {
+		mdw_drv_err("can't get mem(%p) dva(0x%llx/%u)\n",
+			mem, mdbuf->dma_addr, mdbuf->dma_size);
+		goto unmap_dbuf;
+	}
+	mem->device_va = mdbuf->dma_addr;
+	mem->priv = mdbuf;
+
+	mdw_mem_dma_show(mdbuf);
+
+	goto out;
+
+unmap_dbuf:
+	dma_buf_unmap_attachment(mdbuf->m.attach,
+		mdbuf->m.sgt, DMA_BIDIRECTIONAL);
+detach_dbuf:
+	dma_buf_detach(mdbuf->dbuf, mdbuf->m.attach);
+free_mdbuf:
+	kfree(mdbuf);
+put_dbuf:
+	dma_buf_put(dbuf);
+out:
+	return ret;
+}
+
+int mdw_mem_dma_unimport(struct mdw_fpriv *mpriv, struct mdw_mem *mem)
+{
+	struct mdw_mem_dma *mdbuf = NULL;
+
+	if (IS_ERR_OR_NULL(mem->priv))
+		return -EINVAL;
+
+	mdbuf = (struct mdw_mem_dma *)mem->priv;
+	mdw_mem_dma_show(mdbuf);
+
+	if (IS_ERR_OR_NULL(mdbuf->m.attach) ||
+		IS_ERR_OR_NULL(mdbuf->m.sgt))
+		return -EINVAL;
 
 	mem->device_va = 0;
-	/* TODO */
+	mem->priv = NULL;
+	dma_buf_unmap_attachment(mdbuf->m.attach,
+		mdbuf->m.sgt, DMA_BIDIRECTIONAL);
+	dma_buf_detach(mdbuf->dbuf, mdbuf->m.attach);
 	dma_buf_put(mdbuf->dbuf);
+	kfree(mdbuf);
+
 	return 0;
 }

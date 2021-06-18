@@ -86,7 +86,6 @@ int mdw_rv_dev_set_param(uint32_t idx, uint32_t val);
 uint32_t mdw_rv_dev_get_param(uint32_t idx);
 
 int mdw_rv_cmd_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
-int mdw_rv_cmd_sync_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 int mdw_rv_cmd_wait(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 
 #endif

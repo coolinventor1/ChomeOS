@@ -6,7 +6,7 @@
 #ifndef __APUSYS_MDW_H__
 #define __APUSYS_MDW_H__
 
-#include <linux/cdev.h>
+#include <linux/miscdevice.h>
 #include <linux/iopoll.h>
 #include <linux/irqreturn.h>
 #include <linux/dma-fence.h>
@@ -48,19 +48,26 @@ struct mdw_fpriv;
 struct mdw_device;
 
 struct mdw_mem {
+	/* in */
+	unsigned int size;
+	unsigned int align;
+	uint64_t flags;
+	struct mdw_fpriv *mpriv;
+
+	/* out */
 	int handle;
 	void *vaddr;
-	unsigned int size;
 	uint64_t device_va;
-	unsigned int align;
+	uint32_t dva_size;
+	void *priv;
 
-	uint64_t flags;
-	uint8_t cacheable;
-	struct kref ref;
+	/* control */
+	bool is_user;
+	bool is_released;
 	struct list_head u_item;
 	struct list_head m_item;
-
-	void *priv;
+	struct kref map_ref;
+	void (*release)(struct mdw_mem *m);
 };
 
 struct mdw_dinfo {
@@ -71,9 +78,7 @@ struct mdw_dinfo {
 
 struct mdw_device {
 	struct platform_device *pdev;
-	struct cdev cdev;
-	struct device *dev;
-	uint32_t major;
+	struct miscdevice misc_dev;
 
 	uint64_t vlm_start;
 	uint32_t vlm_size;
@@ -87,7 +92,6 @@ struct mdw_device {
 	struct mdw_dinfo *dinfos[MDW_DEV_MAX];
 
 	const struct mdw_dev_func *dev_funcs;
-	struct list_head iommu_tables;
 };
 
 struct mdw_fpriv {
@@ -99,56 +103,66 @@ struct mdw_fpriv {
 };
 
 struct mdw_subcmd_kinfo {
-	struct mdw_subcmd_info *info;
-	struct mdw_subcmd_cmdbuf *cmdbufs;
-	uint64_t *kvaddrs;
-	uint64_t *daddrs;
+	struct mdw_subcmd_info *info; //c->subcmds
+	struct mdw_subcmd_cmdbuf *cmdbufs; //from usr
+	struct mdw_mem **ori_mems; //pointer to original buf
+	uint64_t *kvaddrs; //pointer to duplicated buf
+	uint64_t *daddrs; //pointer to duplicated buf
 	void *priv; //mdw_ap_sc
 };
 
 enum mdw_cmd_state {
-	MDW_CMD_STATE_IDLE,
-	MDW_CMD_STATE_RUN,
-	MDW_CMD_STATE_DONE,
-	MDW_CMD_STATE_ABORT,
+	MDW_CMD_STATE_IDLE, //ready to exec
+	MDW_CMD_STATE_WAIT, //wait for other fence
+	MDW_CMD_STATE_RUN, //executing
+	MDW_CMD_STATE_DONE, //done
+};
+
+struct mdw_fence {
+	struct dma_fence base_fence;
+	struct mdw_device *mdev;
+	void *priv;
 };
 
 struct mdw_cmd {
+	pid_t pid;
+	pid_t tgid;
 	int id;
 	uint64_t kid;
-	pid_t exec_pid;
 	uint64_t uid;
+	uint64_t usr_id;
 	uint32_t priority;
 	uint32_t hardlimit;
 	uint32_t softlimit;
 	uint32_t power_save;
 	uint32_t num_subcmds;
-	struct mdw_subcmd_info *subcmds;
+	struct mdw_subcmd_info *subcmds; //from usr
 	struct mdw_subcmd_kinfo *ksubcmds;
 	uint32_t num_cmdbufs;
 	uint32_t size_cmdbufs;
-	int state;
-	//struct kref ref;
-	struct mutex mtx;
-	bool is_executed;
-	uint8_t *adj_matrix;
 	struct mdw_mem *cmdbufs;
-	void *priv;
+	uint8_t *adj_matrix;
+
+	int state;
+	struct mutex mtx;
+	struct kref ref;
+	spinlock_t fence_lock;
+
 	struct mdw_fpriv *mpriv;
 	int (*complete)(struct mdw_cmd *c, int ret);
 
-	struct dma_fence base_fence;
-	spinlock_t lock;
+	struct mdw_fence *fence;
+	struct work_struct t_wk;
+	struct dma_fence *wait_fence;
 };
 
 struct mdw_dev_func {
-	int (*sw_init)(struct mdw_device *mdev);
-	void (*sw_deinit)(struct mdw_device *mdev);
 	int (*late_init)(struct mdw_device *mdev);
 	void (*late_deinit)(struct mdw_device *mdev);
+	int (*sw_init)(struct mdw_device *mdev);
+	void (*sw_deinit)(struct mdw_device *mdev);
 
 	int (*run_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
-	int (*run_sync_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
 	int (*lock)(void);
 	int (*unlock)(void);
 	int (*set_power)(uint32_t type, uint32_t idx, uint32_t boost);
@@ -166,12 +180,13 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_cmd_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 
+void mdw_cmd_mpriv_release(struct mdw_fpriv *mpriv);
+void mdw_mem_mpriv_release(struct mdw_fpriv *mpriv);
+
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
-	uint32_t align, uint8_t cacheable, bool is_export);
-void mdw_mem_free(struct mdw_fpriv *mpriv, int handle);
-void mdw_mem_no_export_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
-int mdw_mem_map(struct mdw_fpriv *mpriv, int handle, uint64_t *device_va);
-int mdw_mem_unmap(struct mdw_fpriv *mpriv, int handle);
+	uint32_t align, uint64_t flags);
+int mdw_mem_free(struct mdw_fpriv *mpriv, struct mdw_mem *mem);
+struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle);
 
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);

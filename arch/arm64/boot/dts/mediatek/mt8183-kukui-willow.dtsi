@@ -6,10 +6,15 @@
 /dts-v1/;
 #include "mt8183-kukui-jacuzzi.dtsi"
 
+<<<<<<< HEAD   (673afa UPSTREAM: drm/bridge: anx7625: Tune K value for IVO panel)
 &i2c0 {
 	touchscreen@40 {
 		compatible = "hid-over-i2c";
 		reg = <0x40>;
+=======
+&i2c2 {
+	mediatek,default-timing-adjust;
+>>>>>>> CHANGE (62bc3e CHROMIUM: arm64: dts: mt8183: willow: add default-timing-adj)
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;

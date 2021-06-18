@@ -33,6 +33,24 @@
       "message": "Do we still need to preserve the #else part?\n\nGiven that it is at 5.10.",
       "revId": "5a52b58277a90cdfd4c62853d3b0f88d3e057f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6607fd_acc6c9d8",
+        "filename": "drivers/gpu/arm/valhall/tests/kutf/kutf_suite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-18T09:17:13Z",
+      "side": 1,
+      "message": "Just wanted to follow the code style, but sure let me drop them",
+      "parentUuid": "0f0b3ff5_beb9166c",
+      "revId": "5a52b58277a90cdfd4c62853d3b0f88d3e057f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

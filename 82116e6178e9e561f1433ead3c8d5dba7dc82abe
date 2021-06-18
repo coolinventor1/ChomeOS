@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cff92f0_12ed155d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-18T18:59:03Z",
+      "side": 1,
+      "message": "Not yet, I was planning on testing IGT before hitting the go button.",
+      "parentUuid": "d0d7766b_38cf70f2",
+      "revId": "82116e6178e9e561f1433ead3c8d5dba7dc82abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d2a37f5_87aa4683",
         "filename": "/MERGE_LIST",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-18T17:43:37Z",
       "side": 1,
       "message": "what is this file. Where does it eventually live?",
+      "revId": "82116e6178e9e561f1433ead3c8d5dba7dc82abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4881488_e4dc4758",
+        "filename": "/MERGE_LIST",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-18T18:59:03Z",
+      "side": 1,
+      "message": "The list of commits? It\u0027ll be in the git commit log (along with each individual commit). Gerrit shows everything lumped together, but each commit will be split out in the repository.",
+      "parentUuid": "5d2a37f5_87aa4683",
       "revId": "82116e6178e9e561f1433ead3c8d5dba7dc82abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

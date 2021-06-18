@@ -2107,6 +2107,19 @@
                         version = <2>;
                         dsp_mask = <0xff>;
                         dla_mask = <0xff>;
+		};
+
+		mtk_apu_mem_code: mtk_apu_mem_code {
+		        compatible = "mediatek, apu_mem_code";
+			type = <1>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+		};
+
+		mtk_apu_mem_data: mtk_apu_mem_data {
+		        compatible = "mediatek, apu_mem_data";
+			type = <2>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 		};
 

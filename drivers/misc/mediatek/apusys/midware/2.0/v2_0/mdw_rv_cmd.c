@@ -36,7 +36,8 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	cb_size += (c->num_cmdbufs * sizeof(struct mdw_rv_cmdbuf_v2));
 
 	/* allocate communicate buffer */
-	rc->cb = mdw_mem_alloc(mpriv, cb_size, MDW_DEFAULT_ALIGN, true, false);
+	rc->cb = mdw_mem_alloc(mpriv, cb_size, MDW_DEFAULT_ALIGN,
+		(1ULL << MDW_MEM_IOCTL_ALLOC_CACHEABLE));
 	if (!rc->cb) {
 		mdw_drv_err("c(0x%llx) alloc cb size(%u) fail\n",
 			c->kid, cb_size);
@@ -90,7 +91,7 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 		acc_cb += c->subcmds[i].num_cmdbufs;
 	}
 
-	c->priv = rc;
+	//c->priv = rc;
 
 	goto out;
 
@@ -106,37 +107,13 @@ static int mdw_rv_cmd_delete(struct mdw_fpriv *mpriv, struct mdw_rv_cmd *rc)
 	if (!rc)
 		return -EINVAL;
 
-	mdw_mem_no_export_free(mpriv, rc->cb);
+	mdw_mem_free(mpriv, rc->cb);
 	vfree(rc);
 
 	return 0;
 }
 
-struct mdw_fpriv *g_mpriv;
-struct mdw_rv_cmd *g_rc;
-
 int mdw_rv_cmd_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
-{
-	struct mdw_rv_cmd *rc = NULL;
-	int ret = 0;
-
-	g_mpriv = mpriv;
-	mdw_flw_debug("\n");
-	rc = mdw_rv_cmd_create(mpriv, c);
-	if (!rc)
-		return -ENOMEM;
-	mdw_flw_debug("\n");
-	g_rc = rc;
-
-	ret = mdw_rv_dev_run_cmd(rc);
-
-	mdw_flw_debug("\n");
-//	ret = mdw_rv_cmd_delete(mpriv, rc);
-	mdw_flw_debug("\n");
-	return ret;
-}
-
-int mdw_rv_cmd_sync_exec(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 {
 	struct mdw_rv_cmd *rc = NULL;
 	int ret = 0;

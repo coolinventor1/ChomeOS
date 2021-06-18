@@ -37,7 +37,7 @@ static struct mdw_ipi_msg_sync *mdw_rv_dev_get_msg(uint64_t sync_id)
 
 static int mdw_rv_dev_send_msg(struct mdw_ipi_msg_sync *s_msg)
 {
-	int ret = -1;
+	int ret = 0;
 
 	s_msg->msg.sync_id = (uint64_t)s_msg;
 	mdw_drv_debug("sync id(0x%llx)\n", s_msg->msg.sync_id);
@@ -96,6 +96,7 @@ static int mdw_rv_dev_send_sync(struct mdw_ipi_msg *msg)
 		if (ret)
 			mdw_drv_warn("up return fail(%d)\n", ret);
 	}
+
 	goto out;
 
 fail_send_sync:
@@ -149,7 +150,7 @@ int mdw_rv_dev_run_sync_cmd(struct mdw_rv_cmd *rc)
 	mutex_lock(&rdev.mtx);
 	if (atomic_read(&rdev.clock_flag)) {
 		list_add_tail(&rc->d_item, &rdev.c_list);
-		mutex_unlock(&rdev.mtx);
+	mutex_unlock(&rdev.mtx);
 	}
 	else {
 		rc->s_msg.msg.id = MDW_IPI_APU_CMD;
@@ -233,13 +234,11 @@ out:
 }
 
 #ifdef MDW_UP_POC_SUPPORT
-extern struct mdw_fpriv *g_mpriv;
-extern struct mdw_rv_cmd *g_rc;
 static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 {
 	struct mdw_ipi_msg *msg = (struct mdw_ipi_msg *)data;
 	struct mdw_ipi_msg_sync *s_msg = NULL;
-//	struct mdw_cmd *c;
+	//struct mdw_cmd *c = NULL;
 
 	mdw_drv_debug("callback msg(%d/0x%llx)\n", msg->id, msg->sync_id);
 
@@ -253,12 +252,6 @@ static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 		mutex_unlock(&rdev.msg_mtx);
 
 		complete(&s_msg->cmplt);
-
-		/* free mem from mdw_rv_cmd_exec and only support 1 thread for async */
-		if (g_mpriv && g_rc) {
-			mdw_mem_no_export_free(g_mpriv, g_rc->cb);
-			vfree(g_rc);
-		}
 	}
 }
 #endif

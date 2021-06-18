@@ -51,6 +51,24 @@
       "message": "We need sentences for commit messages.  Also please explain why do we need the patch.",
       "revId": "e28433c0d767349c2a86d68383d6aa57c859403a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac12a438_339c1aa0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-06-18T12:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1930c121_6f846573",
+      "revId": "e28433c0d767349c2a86d68383d6aa57c859403a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

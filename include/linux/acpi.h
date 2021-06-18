@@ -1391,9 +1391,18 @@ acpi_platform_notify(struct device *dev, enum kobject_action action)
 }
 #endif
 
-#ifdef CONFIG_X86_MKTME
+#if defined(CONFIG_X86_MKTME) && defined(CONFIG_ACPI_HMAT)
 extern bool acpi_hmat_present(void);
 extern bool mktme_hmat_evaluate(void);
-#endif /* CONFIG_X86_MKTME */
+#else
+static inline bool acpi_hmat_present(void)
+{
+	return false;
+}
+extern inline bool mktme_hmat_evaluate(void)
+{
+	return false;
+}
+#endif /* CONFIG_X86_MKTME && CONFIG_ACPI_HMAT */
 
 #endif	/*_LINUX_ACPI_H*/

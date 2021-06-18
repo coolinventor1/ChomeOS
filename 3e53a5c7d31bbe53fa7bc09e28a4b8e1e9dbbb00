@@ -70,6 +70,24 @@
       "parentUuid": "16f924f4_4d5dadd6",
       "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063167db_33e8516a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-18T08:44:36Z",
+      "side": 1,
+      "message": "There is no need to call ENUM_MBUS_CODE. Since the HAL already has per-board configuration, it should already know what format it needs. What value does it pass to the kernel in the S_FMT call?",
+      "parentUuid": "38a7363b_78cbf477",
+      "revId": "3e53a5c7d31bbe53fa7bc09e28a4b8e1e9dbbb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

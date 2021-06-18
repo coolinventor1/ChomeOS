@@ -15,6 +15,7 @@ Required Properties:
 	- "mediatek,mt7623-mmsys", "mediatek,mt2701-mmsys", "syscon"
 	- "mediatek,mt8173-mmsys", "syscon"
 	- "mediatek,mt8183-mmsys", "syscon"
+	- "mediatek,mt8195-vdosys", "syscon"
 - #clock-cells: Must be 1
 
 For the clock control, the mmsys controller uses the common clk binding from
@@ -26,5 +27,11 @@ Example:
 mmsys: syscon@14000000 {
 	compatible = "mediatek,mt8173-mmsys", "syscon";
 	reg = <0 0x14000000 0 0x1000>;
+	#clock-cells = <1>;
+};
+
+vdosys_config@1c01a000 {
+	compatible = "mediatek,mt8195-vdosys", "syscon";
+	reg = <0 0x1c01a000 0 0x1000>,<0 0x1c100000 0 0x1000>;
 	#clock-cells = <1>;
 };

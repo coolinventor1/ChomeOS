@@ -16,6 +16,24 @@
       "message": "maybe dumb question: why do we need the CL?  any bug ID?",
       "revId": "e1f86f8d2151c84e625728c8913aab1a9e2955b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072edd4e_e710b85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-18T07:36:29Z",
+      "side": 1,
+      "message": "KUTF is a Mali test module which stands for kenrel unit test framework.\n\nThe modules were unable to compile so I just dropped them when I was uprev\u0027ing Mali, which makes no production impact because they are just test-only modules.\n\nRecently I want to check Mali IRQ are properly set and Nick@MTK reminded me of them, that\u0027s why I\u0027m patching this.\n\nAlso checked with ARM that they\u0027ve fixed this in their upstream.",
+      "parentUuid": "ad9f9c71_2a52aa71",
+      "revId": "e1f86f8d2151c84e625728c8913aab1a9e2955b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

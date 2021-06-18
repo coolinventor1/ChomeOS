@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92f7348_8c1f3c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-18T20:12:01Z",
+      "side": 1,
+      "message": "- Singleton patch: https://lore.kernel.org/linux-pm/ed40e33c0b912abb271e5b884e4e4e518326ebe0.1605765973.git.viresh.kumar@linaro.org/\n- Looks sane to pick.\n- No obvious missing dependencies.",
+      "revId": "9742821fc3f3b429994c86be0d56e1bd22b38968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822453e9_4575b590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2021-06-18T23:44:23Z",
+      "side": 1,
+      "message": "Hi Guenter,\n\nI was planning on adding this to 4.4 for b/183542542: there are multiple states where we dump the regs state with different timeouts (10ms to 150ms). Having a global dumpregs rate limit would probably be the best way to reduce noise. What would be the best way to make this configurable?",
+      "revId": "9b6280e54657af091d206aa84693c51d88a32f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

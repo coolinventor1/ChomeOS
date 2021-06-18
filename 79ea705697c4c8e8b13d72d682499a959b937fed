@@ -16,6 +16,24 @@
       "message": "BUG\u003db:191122323",
       "revId": "79ea705697c4c8e8b13d72d682499a959b937fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015f225b_393ca9eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-18T07:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90fc296d_9c1bc4d3",
+      "revId": "79ea705697c4c8e8b13d72d682499a959b937fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

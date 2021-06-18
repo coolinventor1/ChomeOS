@@ -16,6 +16,24 @@
       "message": "Hey Vovoy,\n\nmerge/continuous is really a sandbox with no-history-rewrite added to it. You can push this directly to there.\n\nPlease note that that the continuous rebase team submits a new branch every other week (Based on linux rc release dates) and you landing this patch in 5.12 will not have impact on the latest rc (5.13-rc6).\n\nInstead, I would make sure Lukasz^2 (in the CC) know that this is needed an include this config option in every new rc.",
       "revId": "2d19efd246dd45434ff63d9ce35ff04737017307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9b0730_7bd2455f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2021-06-18T16:40:51Z",
+      "side": 1,
+      "message": "Thanks for your explanation.",
+      "parentUuid": "f0200950_9f923b37",
+      "revId": "2d19efd246dd45434ff63d9ce35ff04737017307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

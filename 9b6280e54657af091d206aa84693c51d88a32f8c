@@ -33,6 +33,24 @@
       "message": "Ah, the perils of self-inflicted damage. Are we trying to work around commit 13a8c5c6c227 (\"CHROMIUM: sdhci: Allow SHDCI Register Dump on Error\") after realizing that it isn\u0027t as valuable as originally thought ? I don\u0027t think reducing the frequency of error messages to once per second is going to resolve anything. Once the problem happens and the controller is no longer reachable, the messages will still fill up the log.\n",
       "revId": "9b6280e54657af091d206aa84693c51d88a32f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36af1311_ed01607a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2021-06-19T06:09:00Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that this was a CHROMIUM patch I was trying to counter so I was working under the assumption that atleast one reg. dump in a while might be useful. In controller reset loops (specially the ones we see in b/183542542, one reset every 10ms), the register dump quickly overwhelms the rest of the logs (and hence the crash reports become mostly unactionable).\n\nIf, as you point out, these register dumps aren\u0027t useful, then we should definitely revert that patch (I\u0027ll defer to Gwendal\u0027s expertise on whether these register dumps are actually useful on production devices.)",
+      "parentUuid": "3f75cfb8_a894896e",
+      "revId": "9b6280e54657af091d206aa84693c51d88a32f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

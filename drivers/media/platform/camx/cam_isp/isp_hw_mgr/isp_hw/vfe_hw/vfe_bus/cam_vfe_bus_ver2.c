@@ -889,16 +889,16 @@ static int cam_vfe_bus_acquire_wm(
 	uint32_t                              *client_done_mask,
 	uint32_t                               is_dual)
 {
-	uint32_t wm_idx = 0;
 	struct cam_isp_resource_node              *wm_res_local = NULL;
 	struct cam_vfe_bus_ver2_wm_resource_data  *rsrc_data = NULL;
+	u32 wm_idx;
 
 	*wm_res = NULL;
 	*client_done_mask = 0;
 
 	/* No need to allocate for BUS VER2. VFE OUT to WM is fixed. */
 	wm_idx = cam_vfe_bus_get_wm_idx(vfe_out_res_id, plane);
-	if (wm_idx < 0 || wm_idx >= ver2_bus_priv->num_client) {
+	if (wm_idx >= ver2_bus_priv->num_client) {
 		CAM_ERR(CAM_ISP, "Unsupported VFE out %d plane %d",
 			vfe_out_res_id, plane);
 		return -EINVAL;

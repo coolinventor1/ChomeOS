@@ -123,7 +123,7 @@ int cam_cdm_soc_load_dt_private(struct platform_device *pdev,
 		rc = -EINVAL;
 		return rc;
 	}
-	if (ptr->dt_num_supported_clients < 0) {
+	if (ptr->dt_num_supported_clients == 0) {
 		CAM_DBG(CAM_CDM, "No cdm client names found");
 		ptr->dt_num_supported_clients = 0;
 		ptr->dt_cdm_shared = false;

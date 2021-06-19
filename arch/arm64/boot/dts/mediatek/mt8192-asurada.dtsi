@@ -576,6 +576,7 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_pinmux>;
+	disable-dvfsrc-vlt-req;
 
 	pcie0: pcie@0,0 {
 		device_type = "pci";

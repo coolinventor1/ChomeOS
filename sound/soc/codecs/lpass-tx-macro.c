@@ -1686,7 +1686,7 @@ static int swclk_gate_enable(struct clk_hw *hw)
 {
 	struct tx_macro *tx = to_tx_macro(hw);
 	struct regmap *regmap = tx->regmap;
-	pm_runtime_get_sync(tx->dev);
+	//pm_runtime_get_sync(tx->dev);
 	clk_set_rate(tx->npl, 2*MCLK_FREQ);
 	clk_prepare_enable(tx->npl);
 	tx_macro_mclk_enable(tx, true);

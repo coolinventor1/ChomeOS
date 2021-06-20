@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4978d07_ba9349c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:25:55Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e Checkpatch Output:\n\nMaybe have the script add nothing if it has nothing to report ?",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a895d343_207bdb29",

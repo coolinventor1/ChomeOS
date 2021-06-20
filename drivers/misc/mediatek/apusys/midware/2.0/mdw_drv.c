@@ -110,7 +110,7 @@ static int mdw_probe(struct platform_device *pdev)
 	struct mdw_device *mdev = NULL;
 	int ret = 0;
 
-	g_mdw_klog = 0;
+	g_mdw_klog = 0xff;
 
 	/* create mdw device with fetal parameters */
 	mdev = mdw_drv_create_dev(pdev);
@@ -141,7 +141,7 @@ static int mdw_probe(struct platform_device *pdev)
 	if (ret)
 		goto deinit_mem;
 
-//	mdw_dbg_init(g_info);
+	mdw_dbg_init(g_info);
 
 	pr_info("%s done\n", __func__);
 

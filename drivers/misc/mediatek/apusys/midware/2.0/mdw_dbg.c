@@ -20,6 +20,8 @@ struct dentry *mdw_dbg_root;
 struct dentry *mdw_dbg_trace;
 struct dentry *mdw_dbg_device;
 
+#define APUSYS_DBG_DIR "apusys_midware"
+
 u32 g_mdw_klog;
 u8 cfg_apusys_trace;
 
@@ -40,7 +42,7 @@ int mdw_dbg_init(struct apusys_core_info *info)
 	g_mdw_klog = 0;
 
 	/* create debug root */
-	mdw_dbg_root = debugfs_create_dir("midware", info->dbg_root);
+	mdw_dbg_root = debugfs_create_dir(APUSYS_DBG_DIR, NULL);
 
 	/* create log level */
 	debugfs_create_u32("klog", 0644,

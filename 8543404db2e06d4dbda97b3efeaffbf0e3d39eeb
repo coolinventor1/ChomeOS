@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fde924_385a339e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T17:05:46Z",
+      "side": 1,
+      "message": "Not AFAIK. I have seen your patch, thanks 😊\n\nI have also reverted to the original version.\n\nThanks!",
+      "parentUuid": "69c054f0_16781bc2",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a895d343_207bdb29",

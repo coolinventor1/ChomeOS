@@ -208,6 +208,24 @@
       "message": "Same here. Just return EPOLLPRI here, and 0 below.",
       "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0a0356_485a56f0",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9786b4e_dceff3bf",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

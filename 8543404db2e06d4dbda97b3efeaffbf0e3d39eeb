@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c054f0_16781bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T15:37:03Z",
+      "side": 1,
+      "message": "The \"WARNING:USE_NEGATIVE_ERRNO\" should really be fixed in checkpatch, and it would be easy to fix. Does Joe Perches know about the problem ?",
+      "parentUuid": "4fe58170_740cb9bf",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a895d343_207bdb29",

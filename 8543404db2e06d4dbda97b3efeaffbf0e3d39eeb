@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe58170_740cb9bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:21Z",
+      "side": 1,
+      "message": "Actually the use of the rc variable is on purpose. Return something that starts with an E confuses checkpatch:\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#36: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:136:\n+static __poll_t cam_req_mgr_poll(struct file *f,\n\n \tstruct poll_table_struct *pll_table)\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)\n#43: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:141:\n+\t\treturn EPOLLNVAL;\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)\n#48: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:145:\n+\t\treturn EPOLLPRI;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#73: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:798:\n+static __poll_t cam_sync_poll(struct file *f,\n\n \tstruct poll_table_struct *pll_table)\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)\n#80: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:803:\n+\t\treturn EPOLLNVAL;\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)\n#86: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:808:\n+\t\treturn EPOLLPRI;\n\n\n\nI kicked around and the feature is not solved in the current linux master, and this is what people usually do.\n",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a895d343_207bdb29",
@@ -49,6 +66,24 @@
       "writtenOn": "2021-06-20T11:25:04Z",
       "side": 1,
       "message": "return EPOLLERR | EPOLLNVAL;",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b7816a_955c5bb0",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a895d343_207bdb29",
       "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efcbca8_f1504bc4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "203c49d0_cc6f3d53",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8af147c_c94b032a",
@@ -87,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "802f0e8a_1df09b45",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8af147c_c94b032a",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caee21e7_a1653d54",
@@ -100,6 +171,24 @@
       "writtenOn": "2021-06-20T11:25:04Z",
       "side": 1,
       "message": "rc isn\u0027t really useful here. Just return EPOLLERR | EPOLLNVAL.",
+      "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2e40cf_0f9f9ca2",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:07:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "caee21e7_a1653d54",
       "revId": "8543404db2e06d4dbda97b3efeaffbf0e3d39eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

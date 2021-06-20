@@ -132,6 +132,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct platform_device *drm;
 	struct mtk_mmsys *mmsys;
 	int ret;
+	void __iomem *topgen_base = ioremap(0x10000000, PAGE_SIZE);;
 
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
 	if (!mmsys)
@@ -176,6 +177,14 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		platform_device_unregister(clks);
 		return PTR_ERR(drm);
 	}
+
+	//Nancy test+
+	printk("Nancy %s-%s temp 4K clock", __func__, __LINE__);
+	writel(0xf0f, topgen_base+0x34);
+	writel(0x809, topgen_base+0x30);
+	writel(0x30, topgen_base+0x04);
+	//Nancy test-
+
 
 	return 0;
 }

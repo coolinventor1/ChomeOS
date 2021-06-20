@@ -674,7 +674,7 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	if (dpi->pinctrl && dpi->pins_dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
 
-	mtk_dpi_enable(dpi);
+	//mtk_dpi_enable(dpi);
 	return 0;
 
 err_pixel:
@@ -822,6 +822,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	pr_notice("[huijuan] 0xF00=0x%x\n", readl(dpi->regs + 0xF00));
 
 	pr_notice("[huijuan] %s +++\n", __func__);
+	mtk_dpi_enable(dpi);
 
 	return 0;
 }
@@ -882,7 +883,7 @@ static int mtk_dpi_bridge_atomic_check(struct drm_bridge *bridge,
 				       struct drm_crtc_state *crtc_state,
 				       struct drm_connector_state *conn_state)
 {
-	struct mtk_dpi *dpi = bridge->driver_private;
+	struct mtk_dpi *dpi = bridge_to_dpi(bridge);//bridge->driver_private;
 	unsigned int out_bus_format;
 
 	out_bus_format = bridge_state->output_bus_cfg.format;
@@ -962,18 +963,10 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 
 void mtk_dpi_start(struct device *dev)
 {
-	struct mtk_dpi *dpi = dev_get_drvdata(dev);
-	pr_notice("[huijuan] %s +++\n", __func__);
-
-	mtk_dpi_power_on(dpi);
-	pr_notice("[huijuan] %s ---\n", __func__);
 }
 
 void mtk_dpi_stop(struct device *dev)
 {
-	struct mtk_dpi *dpi = dev_get_drvdata(dev);
-
-	mtk_dpi_power_off(dpi);
 }
 
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
@@ -1215,7 +1208,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	dpi->bridge.type = DRM_MODE_CONNECTOR_DPI;
 
 	drm_bridge_add(&dpi->bridge);
-	
+
 	pr_notice("[huijuan] will call component_add\n");
 
 	ret = component_add(dev, &mtk_dpi_component_ops);

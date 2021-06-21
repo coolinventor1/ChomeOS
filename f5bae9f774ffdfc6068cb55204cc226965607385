@@ -16,6 +16,23 @@
       "message": "Verified on Nocturne.",
       "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb34fa5_32a35067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-21T13:50:26Z",
+      "side": 1,
+      "message": "Could this be sent upstream?\n\nIdeally we would want to fix our firmware, but not sure how easy it would be to get a new build qualified. Have you looked into it already?",
+      "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

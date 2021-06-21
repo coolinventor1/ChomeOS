@@ -316,6 +316,8 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 	err = readl_poll_timeout(port->base + PCIE_LINK_STATUS_REG, val,
 				 !!(val & PCIE_PORT_LINKUP), 20,
 				 50 * USEC_PER_MSEC);
+	val = readl_relaxed(port->base + PCIE_LTSSM_STATUS_REG);
+	dev_err(port->dev, " %d -->  PCIe link state: %#x\n", __LINE__, val);
 	if (err) {
 		val = readl_relaxed(port->base + PCIE_LTSSM_STATUS_REG);
 		dev_err(port->dev, "PCIe link down, ltssm reg val: %#x\n", val);

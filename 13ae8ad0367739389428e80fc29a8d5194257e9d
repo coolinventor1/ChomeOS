@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319bed13_3afb5e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-21T10:35:22Z",
+      "side": 1,
+      "message": "Hmm this is weird, CQ got the followings:\n  ERROR: \"kbase_gpu_irq_test_handler\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_reg_read\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_pm_context_idle\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_reg_write\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_set_custom_irq_handler\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_pm_wait_for_desired_state\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  ERROR: \"kbase_pm_context_active\" [drivers/gpu/arm/valhall/tests/mali_kutf_irq_test/mali_kutf_irq_test.ko] undefined!\n  \nBut I don\u0027t think the debug config was enabled - in mali_kutf_irq_test/Kconfig, MALI_VALHALL_IRQ_LATENCY depends on:\n\n  MALI_VALHALL \u0026\u0026 MALI_VALHALL_DEBUG \u0026\u0026 MALI_VALHALL_KUTF\n\nWhere MALI_VALHALL\u003dy, MALI_VALHALL_KUTF\u003dm and MALI_VALHALL_DEBUG\u003dn by default.\n\nLocally I can reproduce this by setting CONFIG_MALI_VALHALL_DEBUG\u003dy, but I just don\u0027t understand why the .ko can\u0027t link to the APIs.",
+      "revId": "13ae8ad0367739389428e80fc29a8d5194257e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

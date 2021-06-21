@@ -46,6 +46,30 @@
       },
       "revId": "1aca47d8e4822b5612898e8f59669fe063d15409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0a82f3_36b4c8a1",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-21T00:57:21Z",
+      "side": 1,
+      "message": "Abandoned this CL\n\nThe new TOT version (2781499 patchset:46) is fine to remove this config: CONFIG_MTK_CMDQ_MBOX\u003dy\n\nDone",
+      "parentUuid": "fed1f571_be3e568d",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "1aca47d8e4822b5612898e8f59669fe063d15409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

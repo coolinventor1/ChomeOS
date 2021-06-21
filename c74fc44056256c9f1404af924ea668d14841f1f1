@@ -22,6 +22,30 @@
       },
       "revId": "c74fc44056256c9f1404af924ea668d14841f1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143bdfa1_b84e0bf7",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-21T05:37:18Z",
+      "side": 1,
+      "message": "Change to get gce clk by for loop with gce_num.",
+      "parentUuid": "14f48d3e_63b19ccf",
+      "range": {
+        "startLine": 624,
+        "startChar": 73,
+        "endLine": 624,
+        "endChar": 85
+      },
+      "revId": "c74fc44056256c9f1404af924ea668d14841f1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

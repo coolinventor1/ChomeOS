@@ -16,6 +16,29 @@
       "message": "File b/191468689",
       "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd57185_39aec23c",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-21T06:44:44Z",
+      "side": 1,
+      "message": "I wonder if we should to set a default code, instead of using 0, when caller didn\u0027t set format.code when calling S_FMT or G_FMT.\nIt seems that many drivers didn\u0027t set format.code when calling S{G}_FMT. eg. \n\ndrivers/media/platform/qcom/camss/camss-video.c#video_get_subdev_format(), didn\u0027t set format.code before v4l2_subdev_call(..get_fmt..)\n\ndrivers/media/platform/s3c-camif/camif-core.c#camif_register_sensor().",
+      "range": {
+        "startLine": 1292,
+        "startChar": 1,
+        "endLine": 1293,
+        "endChar": 12
+      },
+      "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

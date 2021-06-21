@@ -16,6 +16,23 @@
       "message": "Looks good to me. It would be great to find a better solution for passing the link count along, but I don\u0027t immediately see one. I like this solution more than the previous one since it requires less changes and thus less maintenance. CR+1 for now to give others a chance to comment.\n",
       "revId": "60b5ff668ca9b1aba5f3f94e7b832841fb956ebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d6f3ce_1f9aa07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2021-06-21T07:52:42Z",
+      "side": 1,
+      "message": "Thanks for fixing this.\n\nSide note: With symlink traversal getting blocked already in many file system locations, we might eventually get to a point where we no longer need this. Right now, the various tmpfs instances are still symlink-enabled and hosting mount points, so we\u0027d have to figure something out for them first.",
+      "revId": "60b5ff668ca9b1aba5f3f94e7b832841fb956ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

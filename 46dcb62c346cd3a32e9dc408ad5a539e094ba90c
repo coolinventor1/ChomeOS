@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01361bc_9672e9a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418383
+      },
+      "writtenOn": "2021-06-21T14:25:41Z",
+      "side": 1,
+      "message": "We have verified this patch on OLED sku, and make sure this patch didn\u0027t affect non-OLED sku.Thanks",
+      "revId": "46dcb62c346cd3a32e9dc408ad5a539e094ba90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

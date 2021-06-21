@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3332db_a9f1ade0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-06-21T16:28:11Z",
+      "side": 1,
+      "message": "Removing Cq-depend since Cq doesn\u0027t approve that.",
+      "revId": "4012fe2df3ed54efc3f0d1d3f47cfee2a6b04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

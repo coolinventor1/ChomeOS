@@ -56,6 +56,24 @@
       "message": "I think you need to modify the value of 0x3813 according to the fmt. With you change above you\u0027ve set (or restored) the bayer order to BGGR. If GBRB is selected you\u0027d need to set 0x3813 to 0x2.",
       "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6515b5_f5e55559",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-21T17:10:22Z",
+      "side": 1,
+      "message": "Added a default bayer format. If caller has their preferred format, we can change it and update the 0x3813 register value. I think it\u0027s fine to just support bggr and grbg for this driver.",
+      "parentUuid": "b1447f6a_ebd92aa9",
+      "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

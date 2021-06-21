@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ccb2cb_ef34c021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-06-21T17:23:33Z",
+      "side": 1,
+      "message": "This is a duplicated patch that\u0027s already in chromeos-5.10 tree. Will be dropped from the merge commit.",
+      "revId": "1889b315c7103c9d12412c5026044d3db12221a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

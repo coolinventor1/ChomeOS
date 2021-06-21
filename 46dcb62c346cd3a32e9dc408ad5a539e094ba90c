@@ -16,6 +16,23 @@
       "message": "We have verified this patch on OLED sku, and make sure this patch didn\u0027t affect non-OLED sku.Thanks",
       "revId": "46dcb62c346cd3a32e9dc408ad5a539e094ba90c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eac58a_9d487e29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-21T17:06:24Z",
+      "side": 1,
+      "message": "I really don\u0027t want to merge a CHROMIUM patch without first trying to upstream a proper solution.\n\nI think something like this would be a better longterm solution:\n\n- add a quirk in intel_quirks.c for these devices with a new quirk flag\n- this new quirk flag would be checked in intel_pps_backlight_off() to make it a no-op",
+      "revId": "46dcb62c346cd3a32e9dc408ad5a539e094ba90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2990,6 +2990,11 @@ static int btusb_setup_intel_newgen(struct hci_dev *hdev)
 	bt_dev_dbg(hdev, "HCI_QUALITY_REPORT cleared");
 #endif
 
+#if IS_ENABLED(CONFIG_BT_OFFLOAD_CODECS)
+	/* Read supported usecases and set callbacks to fetch datapath id */
+	btintel_configure_offload_usecases(hdev);
+#endif
+
 	/* Read the Intel version information after loading the FW  */
 	err = btintel_read_version_tlv(hdev, &version);
 	if (err)

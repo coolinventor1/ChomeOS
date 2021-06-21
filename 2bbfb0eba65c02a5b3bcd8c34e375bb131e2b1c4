@@ -39,6 +39,23 @@
       },
       "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1447f6a_ebd92aa9",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2021-06-21T15:39:16Z",
+      "side": 1,
+      "message": "I think you need to modify the value of 0x3813 according to the fmt. With you change above you\u0027ve set (or restored) the bayer order to BGGR. If GBRB is selected you\u0027d need to set 0x3813 to 0x2.",
+      "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

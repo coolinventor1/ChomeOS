@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2aeea6_9986b003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-22T21:12:08Z",
+      "side": 1,
+      "message": "* Presumably we\u0027re picking exynos ASV patches to simplify future picks. Seems fine to me.\n* No link tag, but looks like a link is \u003chttps://patchwork.kernel.org/project/linux-samsung-soc/patch/20191029182742.GC17569@mwanda/\u003e\n* Easy to verify singleton fix.",
+      "revId": "9d933bece5505d1b406bc814b1367aae81bc984d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

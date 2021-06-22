@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e756c1_8315d56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-22T21:13:30Z",
+      "side": 1,
+      "message": "* Presumably we\u0027re picking exynos ASV patches to simplify future picks. Seems fine to me.\n* Patch 2 of 4 and a fix of another patch we\u0027re picking. Patch 1 in the series is the parent.",
+      "revId": "817b055434676baf38b7e12090d65efada880552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

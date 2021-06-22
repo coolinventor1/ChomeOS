@@ -217,6 +217,7 @@ struct ath11k_hw_params {
 	bool smp2p_wow_exit;
 	bool supports_multi_bssid;
 	bool hw_restart_disconnect;
+	bool is_qdss_support;
 };
 
 struct ath11k_hw_ops {

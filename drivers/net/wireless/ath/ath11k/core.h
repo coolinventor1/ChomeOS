@@ -947,6 +947,8 @@ struct ath11k_base {
 		const struct ath11k_pci_ops *ops;
 	} pci;
 
+	bool is_qdss_started;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };

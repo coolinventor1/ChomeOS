@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b99cf0_189cd9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-22T17:41:38Z",
+      "side": 1,
+      "message": "Another set of prereqs for the FROMLIST patch on top.",
+      "revId": "9bc6730a367f6cdd7cd74aa24b540dc9567e4735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

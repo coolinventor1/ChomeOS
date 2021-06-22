@@ -34,6 +34,24 @@
       "parentUuid": "319bed13_3afb5e86",
       "revId": "13ae8ad0367739389428e80fc29a8d5194257e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc3deec_b90ebf5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-22T08:08:51Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL is just good, but thanks for the inspiration :p",
+      "parentUuid": "22069b11_7e5c1256",
+      "revId": "13ae8ad0367739389428e80fc29a8d5194257e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

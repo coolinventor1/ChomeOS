@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e453e19d_7c2610b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-22T21:11:38Z",
+      "side": 1,
+      "message": "* Presumably we\u0027re picking exynos ASV patches to simplify future picks. Seems fine to me.\n* No link tag, but looks like a link is \u003chttps://lore.kernel.org/linux-devicetree/20190910123618.27985-4-s.nawrocki@samsung.com/\u003e. That shows this is patch #3, but patch #1 actually got squashed upstream and I believe we got the equivalent in CL:2233355. Patch #2 looks like it got deferred to later anyway, so I think there are no important prereqs here.\n* We have all fixes and Cq-Depend looks to be in good order.",
+      "revId": "f4b336fe85aeb60232bae63da1ef857cc972ab1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

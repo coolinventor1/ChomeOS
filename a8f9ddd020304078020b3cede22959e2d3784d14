@@ -52,6 +52,24 @@
       "parentUuid": "5f4c4965_f12128cd",
       "revId": "a8f9ddd020304078020b3cede22959e2d3784d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241eb315_90fa9ca4",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-06-22T11:39:03Z",
+      "side": -1,
+      "message": "Yes. Disabling TGL and ELK doesn\u0027t save much space because the sof_dev_desc tables for tgl/ehl/adl are all in pci-tgl.c. All of SND_SOC_SOF_* select SND_SOC_SOF_INTEL_TGL which builds pci-tgl.c. Some space is saved in intel-dsp-config.c by excluding the TGL/ELK related dmi match entries. Here are the current size of the two modules:\n\n-rw-r--r-- 1 root root  21600 Jun 21 18:12 snd-intel-dspcfg.ko\n-rw-r--r-- 1 root root   9088 Jun 21 18:12 snd-sof-pci-intel-tgl.ko",
+      "parentUuid": "43945ae9_784823bb",
+      "revId": "a8f9ddd020304078020b3cede22959e2d3784d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

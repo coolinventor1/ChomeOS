@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f3e964_29c39a00",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-22T14:56:19Z",
+      "side": 1,
+      "message": "krane doesn\u0027t have audio jack, so ts3a227e is not needed. They can be added and won\u0027t lead to any error (wov -19 only happens when mediatek,headset-codec \u003d \u003c\u0026ts3a227e\u003e; is set), but the ts3a227e node and ts3a227e_pin are redundant.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "659600a31e3bef8329eeeca6fca15d9314e8ff8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26e43a0_df4ff709",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-22T14:56:19Z",
+      "side": 1,
+      "message": "This is required and it\u0027s why we still see wov -19 even when mediatek,headset-codec is removed.\n\nhas to be same with https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10/sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c;l\u003d250?q\u003dbt-sco\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fthird_party%2Fkernel%2Fv5.10%2F\u0026start\u003d11\n\nso it also works if we change DAILINK_COMP_ARRAY(COMP_CODEC(\"bt-sco\", \"bt-sco-pcm\")), to DAILINK_COMP_ARRAY(COMP_CODEC(\"codec1\", \"bt-sco-pcm\")),",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "659600a31e3bef8329eeeca6fca15d9314e8ff8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a9acc9_402153e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-22T11:36:50Z",
+      "side": 1,
+      "message": "Do we have a bug tracking the camera issue on the new kernel?",
+      "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3e17a05_a2309cc8",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "To be honest - I doubt the upstream would accept such work around. I have also talked to FW guys and they say FW qualification might also take timeeeeee...",
       "parentUuid": "4bb34fa5_32a35067",
+      "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de4c34d_d1e7761b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-22T11:36:50Z",
+      "side": 1,
+      "message": "Let\u0027s wait a day or so for some insight in the email thread you started, but generally I don\u0027t think there would be any harm sending this upstream to raise the awareness of problems like this.",
+      "parentUuid": "15115708_eeabd7f8",
       "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

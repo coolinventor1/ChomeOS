@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t the settings here be overwritten by ov8856_start_streaming() below?\n\nAlso this may only work for the set of modes we have now. If somehow someone changes the register settings or adds new modes, the assumption we have for OV8856_V_WIN_OFF may not hold anymore.",
       "revId": "afa8a0f9d5c01efc78206da2fdc0dcafb3c4094a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bc22ec_747e7ae2",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-22T04:46:02Z",
+      "side": 1,
+      "message": "thanks, fixed the reg overwritten issue.\nv6 also supports that if someone wants to add new mode in the future, they can add their mipi_data_mbus_{format} array into bayer_offset_configs to adjust the offset regs.",
+      "parentUuid": "9dcd1b45_94da4f21",
+      "revId": "afa8a0f9d5c01efc78206da2fdc0dcafb3c4094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

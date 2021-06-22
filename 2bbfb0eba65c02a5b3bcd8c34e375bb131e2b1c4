@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a85e520_c8eafcb5",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-22T04:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd57185_39aec23c",
+      "range": {
+        "startLine": 1292,
+        "startChar": 1,
+        "endLine": 1293,
+        "endChar": 12
+      },
+      "revId": "2bbfb0eba65c02a5b3bcd8c34e375bb131e2b1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1447f6a_ebd92aa9",

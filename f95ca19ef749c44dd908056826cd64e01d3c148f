@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829d6706_107af808",
+        "filename": "/MERGE_LIST",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-06-22T01:23:51Z",
+      "side": 1,
+      "message": "Curious why this needed to be reverted.",
+      "revId": "f95ca19ef749c44dd908056826cd64e01d3c148f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425df722_bae51cdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-06-22T01:23:51Z",
+      "side": 1,
+      "message": "LGTM if config is correct. Otherwise 2 additional general comments\n\nSeems like a lot of HDA changes do we know the reason? is it just patch dependencies? Secondly wow im impressed that module wide change landed cleanly.",
+      "revId": "f95ca19ef749c44dd908056826cd64e01d3c148f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

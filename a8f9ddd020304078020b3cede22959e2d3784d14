@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b79c6a_c10a989f",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-06-22T01:23:51Z",
+      "side": -1,
+      "message": "isn\u0027t ADL the same as TGL?",
+      "revId": "a8f9ddd020304078020b3cede22959e2d3784d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

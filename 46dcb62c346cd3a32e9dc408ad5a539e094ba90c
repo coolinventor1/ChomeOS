@@ -33,6 +33,24 @@
       "message": "I really don\u0027t want to merge a CHROMIUM patch without first trying to upstream a proper solution.\n\nI think something like this would be a better longterm solution:\n\n- add a quirk in intel_quirks.c for these devices with a new quirk flag\n- this new quirk flag would be checked in intel_pps_backlight_off() to make it a no-op",
       "revId": "46dcb62c346cd3a32e9dc408ad5a539e094ba90c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29494ab2_70894ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2021-06-22T02:06:26Z",
+      "side": 1,
+      "message": "Hi Sean,\n\nWe\u0027ve asked ODM to request panel vendor (SDC) to fill proper sink OUI and device ID string into DPCD (0x400~0x408). Then we will add it into dpcd_quirk_list[] and send patch to upstream for review. In my opinion, it will be better to apply WA for this panel only instead of read DMI info to recognize particular board. Before that, this CL just a temporary WA for ODM to fix this panel\u0027s problem.\n\nPlease share to us if you have further suggestion. Thanks!",
+      "parentUuid": "77eac58a_9d487e29",
+      "revId": "46dcb62c346cd3a32e9dc408ad5a539e094ba90c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

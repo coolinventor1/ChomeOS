@@ -22,6 +22,23 @@
       },
       "revId": "fcca88915ec4aa7bce13947606d659cf55586a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb2eead_60b3baec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-22T14:35:40Z",
+      "side": 1,
+      "message": "This patch looks much better than the last, thank you for revising.\n\nI\u0027d like to get some feedback from upstream before merging to cros.",
+      "revId": "fcca88915ec4aa7bce13947606d659cf55586a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

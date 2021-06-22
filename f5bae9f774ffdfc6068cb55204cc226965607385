@@ -33,6 +33,24 @@
       "message": "Could this be sent upstream?\n\nIdeally we would want to fix our firmware, but not sure how easy it would be to get a new build qualified. Have you looked into it already?",
       "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15115708_eeabd7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-06-22T08:53:40Z",
+      "side": 1,
+      "message": "To be honest - I doubt the upstream would accept such work around. I have also talked to FW guys and they say FW qualification might also take timeeeeee...",
+      "parentUuid": "4bb34fa5_32a35067",
+      "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

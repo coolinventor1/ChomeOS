@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c413b025_94e40633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-22T03:42:41Z",
+      "side": 1,
+      "message": "Sorry didn\u0027t get rubber stamper in time",
+      "revId": "665ce2320e45d80e5d44aec8f39c2e934202d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

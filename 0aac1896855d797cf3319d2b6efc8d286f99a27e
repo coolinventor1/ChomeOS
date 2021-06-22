@@ -16,6 +16,24 @@
       "message": "Could you outline your thinking about switching back from UPSTREAM to BACKPORT? You had a clean UPSTREAM pick of this CL when you also took https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2950701 . What happened from there that made it too complicated?",
       "revId": "0aac1896855d797cf3319d2b6efc8d286f99a27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e30af85_fbaeadc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-22T16:19:40Z",
+      "side": 1,
+      "message": "Just as a note to myself or others: the missing hunk that makes this a backport is in kcryptd_crypt_write_convert(), and happens because kcryptd_crypt_write_inline() is introduced in the missing commit:\n\n+       if (!crypt_finished \u0026\u0026 kcryptd_crypt_write_inline(cc, ctx)) {\n+               /* Wait for completion signaled by kcryptd_async_done() */\n+               wait_for_completion(\u0026ctx-\u003erestart);\n+               crypt_finished \u003d 1;\n+       }\n\nThis should be ok since there are cases where kcryptd_crypt_write_inline() returns false, so the code should be prepared for this path where this hunk just never activated.",
+      "parentUuid": "299c1814_2d94c631",
+      "revId": "0aac1896855d797cf3319d2b6efc8d286f99a27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

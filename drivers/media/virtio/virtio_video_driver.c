@@ -20,6 +20,7 @@
 #include <linux/module.h>
 #include <linux/version.h>
 #include <linux/dma-mapping.h>
+#include <linux/dma-noncoherent.h>
 
 #include "virtio_video.h"
 
@@ -86,11 +87,27 @@ static int dma_phys_map_sg(struct device *dev, struct scatterlist *sgl,
 	return nents;
 }
 
+static int dma_phys_mmap(struct device *dev, struct vm_area_struct *vma,
+			 void *cpu_addr, dma_addr_t dma_addr, size_t size,
+			 unsigned long attrs)
+{
+	unsigned long pfn;
+
+	vma->vm_page_prot = dma_pgprot(dev, vma->vm_page_prot, attrs);
+
+	pfn = page_to_pfn(virt_to_page(cpu_addr));
+
+	return remap_pfn_range(vma, vma->vm_start, pfn + vma->vm_pgoff,
+			       vma->vm_end - vma->vm_start,
+			       vma->vm_page_prot);
+}
+
 const struct dma_map_ops dma_phys_ops = {
 	.alloc			= dma_phys_alloc,
 	.free			= dma_phys_free,
 	.map_page		= dma_phys_map_page,
 	.map_sg			= dma_phys_map_sg,
+	.mmap			= dma_phys_mmap,
 };
 
 static int virtio_video_query_cap_resp_buf(struct virtio_video *vv, void

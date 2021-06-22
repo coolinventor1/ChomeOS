@@ -106,6 +106,24 @@
       "parentUuid": "2c012a19_303c7d90",
       "revId": "a8f9ddd020304078020b3cede22959e2d3784d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31170ab_903a1e23",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-06-22T19:23:35Z",
+      "side": -1,
+      "message": "Just from an informational perspective, I see the following related configs in the /build/brya/var/cache/portage/sys-kernel/chromeos-kernel-5_10/.config file with the latest kernel:\nCONFIG_SND_SOC_SOF_BAYTRAIL\u003dm\nCONFIG_SND_SOC_SOF_BROADWELL\u003dm\nCONFIG_SND_SOC_SOF_MERRIFIELD\u003dm\nCONFIG_SND_SOC_SOF_INTEL_APL\u003dm\nCONFIG_SND_SOC_SOF_APOLLOLAKE\u003dm\nCONFIG_SND_SOC_SOF_GEMINILAKE\u003dm\nCONFIG_SND_SOC_SOF_INTEL_CNL\u003dm\nCONFIG_SND_SOC_SOF_CANNONLAKE\u003dm\nCONFIG_SND_SOC_SOF_COFFEELAKE\u003dm\nCONFIG_SND_SOC_SOF_COMETLAKE\u003dm\nCONFIG_SND_SOC_SOF_INTEL_ICL\u003dm\nCONFIG_SND_SOC_SOF_ICELAKE\u003dm\nCONFIG_SND_SOC_SOF_JASPERLAKE\u003dm\nCONFIG_SND_SOC_SOF_INTEL_TGL\u003dm\nCONFIG_SND_SOC_SOF_TIGERLAKE\u003dm\nCONFIG_SND_SOC_SOF_ELKHARTLAKE\u003dm\nCONFIG_SND_SOC_SOF_ALDERLAKE\u003dm\n\nManually disabling of these individual configs works as intended on a subsequent run of the ebuild\u0027s configuration stage.",
+      "parentUuid": "88d90307_6bf59fb9",
+      "revId": "a8f9ddd020304078020b3cede22959e2d3784d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

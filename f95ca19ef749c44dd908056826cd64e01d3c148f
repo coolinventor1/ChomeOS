@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c252f772_f4f4b3b7",
+        "filename": "/MERGE_LIST",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-06-22T02:15:48Z",
+      "side": 1,
+      "message": "I chose to revert this because I initially found that it was conflicting with upstream. Secondly, this was only a fix for v5.10, but since we brought this driver up to date with upstream, there\u0027s no reason to keep a fix for mutual exclusion:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2924713/5",
+      "parentUuid": "829d6706_107af808",
+      "revId": "f95ca19ef749c44dd908056826cd64e01d3c148f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "425df722_bae51cdd",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-22T01:23:51Z",
       "side": 1,
       "message": "LGTM if config is correct. Otherwise 2 additional general comments\n\nSeems like a lot of HDA changes do we know the reason? is it just patch dependencies? Secondly wow im impressed that module wide change landed cleanly.",
+      "revId": "f95ca19ef749c44dd908056826cd64e01d3c148f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c520e08d_063dc4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-06-22T02:15:48Z",
+      "side": 1,
+      "message": "It was just purely patch dependencies, I wanted to make it as clean as possible. 😊",
+      "parentUuid": "425df722_bae51cdd",
       "revId": "f95ca19ef749c44dd908056826cd64e01d3c148f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

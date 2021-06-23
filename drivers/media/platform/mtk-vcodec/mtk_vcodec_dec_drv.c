@@ -592,6 +592,11 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 	if (dev->vfd_dec)
 		video_unregister_device(dev->vfd_dec);
 
+	if (dev->hyfbc_header){
+		kfree(dev->hyfbc_header);
+		dev->hyfbc_header = NULL;
+	}
+
 	v4l2_device_unregister(&dev->v4l2_dev);
 	mtk_vcodec_release_dec_pm(&dev->pm);
 	mtk_vcodec_fw_release(dev->fw_handler);

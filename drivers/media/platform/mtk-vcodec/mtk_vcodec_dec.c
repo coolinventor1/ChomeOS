@@ -806,6 +806,7 @@ int vb2ops_vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ctx->state == MTK_STATE_FLUSH)
 		ctx->state = MTK_STATE_HEADER;
 
+	ctx->need_to_reset_hyfbc = TRUE;
 	return 0;
 }
 

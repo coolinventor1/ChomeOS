@@ -2027,7 +2027,7 @@ static int vdec_vp9_slice_core_decode(
 		goto err;
 	}
 	vdec_vp9_slice_vsi_to_remote(&pfc->vsi, instance->core_vsi);
-
+	vdec_msg_reset_hyfbc_header(fb, ctx);
 	ret = vpu_dec_core(&instance->vpu);
 	if (ret) {
 		mtk_vcodec_err(instance, "vpu_dec_core\n");

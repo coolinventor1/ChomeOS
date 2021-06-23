@@ -428,7 +428,7 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 
 	vdec_h264_slice_fill_decode_reflist(inst,
 		&inst->vsi_core->h264_slice_params, share_info);
-
+	vdec_msg_reset_hyfbc_header(fb, inst->ctx);
 	err = vpu_dec_core(vpu);
 	if (err) {
 		dec_err = 1;

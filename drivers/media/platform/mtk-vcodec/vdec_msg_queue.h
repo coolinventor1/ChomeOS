@@ -12,6 +12,7 @@
 #include <linux/slab.h>
 #include <media/videobuf2-v4l2.h>
 
+#include "mtk_vcodec_dec.h"
 #include "mtk_vcodec_util.h"
 
 #define NUM_BUFFER_COUNT 3
@@ -132,5 +133,13 @@ void vdec_msg_queue_deinit(
  * @data: private data used for each codec
  */
 int vdec_msg_queue_core_thead(void *data);
+
+/**
+ * vdec_msg_reset_hyfbc_header - reset hyfbc header data.
+ * @fb: decode frame buffer
+ * @ctx: v4l2 ctx
+ */
+void vdec_msg_reset_hyfbc_header(struct vdec_fb *fb,
+	struct mtk_vcodec_ctx *ctx);
 
 #endif

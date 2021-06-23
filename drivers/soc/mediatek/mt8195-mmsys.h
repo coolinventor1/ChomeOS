@@ -136,6 +136,10 @@
     #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1<<0)
     #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_DSC_DL_ASYNC_MOUT (2<<0)
 
+static const char *mmsys_mt8195_clk_drivers[] = {
+	"clk-mt8195-vdo0", "clk-mt8195-vdo1"
+};
+
 static const enum mtk_ddp_comp_id mmsys_mt8195_sub_disp_comp[] = {
 	DDP_COMPONENT_PSEUDO_OVL, DDP_COMPONENT_ETHDR,
 	DDP_COMPONENT_MERGE5, DDP_COMPONENT_DP_INTF1

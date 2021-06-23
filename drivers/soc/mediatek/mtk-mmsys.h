@@ -74,13 +74,29 @@ struct mtk_mmsys_routes {
 };
 
 struct mtk_mmsys_driver_data {
-	const char *clk_driver;
+	const char **clk_drivers;
+	const unsigned int num_clk_drivers;
 	const struct mtk_mmsys_routes *routes;
 	const unsigned int num_routes;
 	bool indep_sub_disp;
-	const char *clk_driver1;
 	const enum mtk_ddp_comp_id *indep_sub_disp_comp;
 	unsigned int indep_sub_disp_comp_len;
+};
+
+static const char *mmsys_mt2701_clk_drivers[] = {
+	"clk-mt2701-mm"
+};
+static const char *mmsys_mt2712_clk_drivers[] = {
+	"clk-mt2712-mm"
+};
+static const char *mmsys_mt6779_clk_drivers[] = {
+	"clk-mt6779-mm"
+};
+static const char *mmsys_mt6797_clk_drivers[] = {
+	"clk-mt6797-mm"
+};
+static const char *mmsys_mt8173_clk_drivers[] = {
+	"clk-mt8173-mm"
 };
 
 /*

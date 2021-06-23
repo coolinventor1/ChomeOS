@@ -34,6 +34,24 @@
       "parentUuid": "299c1814_2d94c631",
       "revId": "0aac1896855d797cf3319d2b6efc8d286f99a27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3bed7b_216eb2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-23T03:06:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2950701 \n\nis incomplete. It was working on my duts because CONFIG_BLK_DEV_ZONED is not set.\nBut once CONFIG_BLK_DEV_ZONED is set (during CQ testing on some builder (amd64-generic), it does not compile anymore: code in the storage stack for zoned device is not present in 5.4 - in particular definition of struct dm_report_zones_args.",
+      "parentUuid": "8e30af85_fbaeadc0",
+      "revId": "0aac1896855d797cf3319d2b6efc8d286f99a27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

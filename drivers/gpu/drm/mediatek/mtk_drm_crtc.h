@@ -134,6 +134,7 @@ struct mtk_drm_crtc {
 	u32 			cmdq_event;
 #endif
 
+	struct device			*dev;
 	struct device			*mmsys_dev;
 	struct mtk_mutex		*mutex;
 	struct mtk_crtc_ddp_ctx ddp_ctx[DDP_MODE_NR];

@@ -293,6 +293,7 @@ static int __drm_crtc_init_with_planes(struct drm_device *dev, struct drm_crtc *
 
 	list_add_tail(&crtc->head, &config->crtc_list);
 	crtc->index = config->num_crtc++;
+	pr_info("%s crtc->index=%d", __func__, crtc->index);
 
 	crtc->primary = primary;
 	crtc->cursor = cursor;
@@ -351,6 +352,8 @@ int drm_crtc_init_with_planes(struct drm_device *dev, struct drm_crtc *crtc,
 	int ret;
 
 	WARN_ON(!funcs->destroy);
+
+	pr_info("%s dev(%s)", __func__, dev_name(dev->dev));
 
 	va_start(ap, name);
 	ret = __drm_crtc_init_with_planes(dev, crtc, primary, cursor, funcs,

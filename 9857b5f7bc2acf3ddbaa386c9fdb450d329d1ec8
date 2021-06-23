@@ -16,6 +16,24 @@
       "message": "I would hope we use dummy codec instead of an addtionaly max98357 codec because this codec should not control anything. Creating it would be a waste of memory and extra work done by kernel.",
       "revId": "9857b5f7bc2acf3ddbaa386c9fdb450d329d1ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e9b5f6_be36d259",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-06-23T10:18:17Z",
+      "side": 1,
+      "message": "Thanks for the pointer to Mark\u0027s comment.\nFollowing his reasoning, I think we need to have 4 codec instance here.\nIt is a bit waste of memory, but it follows the idea that dts should describe hardware, not just describe drivers.",
+      "parentUuid": "cccf74ea_15c8497c",
+      "revId": "9857b5f7bc2acf3ddbaa386c9fdb450d329d1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

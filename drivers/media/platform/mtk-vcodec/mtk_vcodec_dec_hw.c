@@ -179,6 +179,9 @@ static const struct of_device_id mtk_vdec_comp_ids[] = {
 	{
 		.compatible = "mediatek,mtk-vcodec-core",
 	},
+	{
+		.compatible = "mediatek,mtk-vcodec-lat-soc",
+	},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_vdec_comp_ids);

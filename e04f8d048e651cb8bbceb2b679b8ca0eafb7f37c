@@ -22,6 +22,30 @@
       },
       "revId": "e04f8d048e651cb8bbceb2b679b8ca0eafb7f37c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7bf245_bd958990",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-06-23T21:42:57Z",
+      "side": 1,
+      "message": "I added this as there was a compilation dependency on the parent patch. I removed it now since it is already a parent CL.",
+      "parentUuid": "cb867021_bdcd5c64",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "e04f8d048e651cb8bbceb2b679b8ca0eafb7f37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

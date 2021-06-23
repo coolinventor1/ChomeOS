@@ -180,42 +180,6 @@ static void _cmm_cbuf_destroy(struct cmm_buffer *cbuf)
 	kfree(cbuf);
 }
 
-static void *_cmm_dma_kmap_get(struct cmm_buffer *cbuf)
-{
-	pgprot_t pgprot;
-
-	if (cbuf->kmap_cnt++)
-		return cbuf->vaddr;
-
-	if (cbuf->flags & CAM_MEM_FLAG_CACHE)
-		pgprot = PAGE_KERNEL;
-	else
-		pgprot = pgprot_writecombine(PAGE_KERNEL);
-
-	cbuf->vaddr = vmap(cbuf->pages, cbuf->num_pages, VM_MAP, pgprot);
-	if (IS_ERR_OR_NULL(cbuf->vaddr))
-		goto err_kmap_dec;
-
-	CAM_DBG(CAM_MEM, "Buffer vmap, map_cnt: %d", cbuf->kmap_cnt);
-
-	return cbuf->vaddr;
-
-err_kmap_dec:
-	cbuf->kmap_cnt--;
-	return ERR_CAST(cbuf->vaddr);
-}
-
-static void _cmm_dma_kmap_put(struct cmm_buffer *cbuf)
-{
-	if (cbuf->kmap_cnt && --cbuf->kmap_cnt)
-		return;
-
-	vunmap(cbuf->vaddr);
-	cbuf->vaddr = NULL;
-
-	CAM_DBG(CAM_MEM, "Buffer vunmap, map_cnt: %d", cbuf->kmap_cnt);
-}
-
 static struct sg_table *_cmm_dma_sg_table_new(struct sg_table *sgt)
 {
 	struct sg_table *new_sgt;
@@ -401,43 +365,6 @@ static void _op_dma_buf_release(struct dma_buf *dmabuf)
 	kfree(dmabuf->exp_name);
 }
 
-static void *_op_dma_buf_vmap(struct dma_buf *dmabuf)
-{
-	struct cmm_buffer *buffer = dmabuf->priv;
-	void *vaddr = ERR_PTR(-EINVAL);
-
-	mutex_lock(&buffer->b_lock);
-	vaddr = _cmm_dma_kmap_get(buffer);
-	mutex_unlock(&buffer->b_lock);
-
-	return vaddr;
-}
-
-static void _op_dma_buf_vunmap(struct dma_buf *dmabuf, void *vaddr)
-{
-	struct cmm_buffer *buffer = dmabuf->priv;
-
-	mutex_lock(&buffer->b_lock);
-	_cmm_dma_kmap_put(buffer);
-	mutex_unlock(&buffer->b_lock);
-}
-
-static void *_op_dma_buf_kmap(struct dma_buf *dmabuf, unsigned long offset)
-{
-	void *vaddr = _op_dma_buf_vmap(dmabuf);
-
-	if (IS_ERR_OR_NULL(vaddr))
-		return ERR_CAST(vaddr);
-
-	return vaddr + offset * PAGE_SIZE;
-}
-
-static void _op_dma_buf_kunmap(struct dma_buf *dmabuf, unsigned long offset,
-			       void *ptr)
-{
-	_op_dma_buf_vunmap(dmabuf, ptr);
-}
-
 static int _op_dma_buf_beg_cpu_access(struct dma_buf *dmabuf,
 				      enum dma_data_direction direction)
 {
@@ -468,15 +395,6 @@ static int _op_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
 	return ret;
 }
 
-static int _op_dma_buf_get_flags(struct dma_buf *dmabuf,
-				 unsigned long *flags)
-{
-	struct cmm_buffer *buffer = dmabuf->priv;
-	*flags = buffer->flags;
-
-	return 0;
-}
-
 static const struct dma_buf_ops cmm_dma_buf_ops = {
 	.map_dma_buf	  = _op_dma_buf_map,
 	.unmap_dma_buf	  = _op_dma_buf_unmap,
@@ -486,11 +404,6 @@ static const struct dma_buf_ops cmm_dma_buf_ops = {
 	.detach		  = _op_dma_buf_detatch,
 	.begin_cpu_access = _op_dma_buf_beg_cpu_access,
 	.end_cpu_access   = _op_dma_buf_end_cpu_access,
-	.map		  = _op_dma_buf_kmap,
-	.unmap		  = _op_dma_buf_kunmap,
-	.vmap		  = _op_dma_buf_vmap,
-	.vunmap		  = _op_dma_buf_vunmap,
-	.get_flags	  = _op_dma_buf_get_flags,
 };
 
 struct dma_buf *cmm_alloc_buffer(size_t len, unsigned int flags)

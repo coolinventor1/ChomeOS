@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dde4f44_2e8b47f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-23T02:03:45Z",
+      "side": 1,
+      "message": "ikjn, I would like to wait a bit for the rest of CLs to become FROMGIT.\n\nPlease refresh them once they are.",
+      "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

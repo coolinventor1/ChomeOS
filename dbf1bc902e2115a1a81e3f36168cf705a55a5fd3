@@ -16,6 +16,24 @@
       "message": "ikjn, I would like to wait a bit for the rest of CLs to become FROMGIT.\n\nPlease refresh them once they are.",
       "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a437df_4b1f9dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-06-23T03:08:12Z",
+      "side": 1,
+      "message": "Sure, will refresh them to FROMGIT with same change-ids. Thanks",
+      "parentUuid": "7dde4f44_2e8b47f2",
+      "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

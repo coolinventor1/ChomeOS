@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd71686_96f4e5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-06-23T17:13:51Z",
+      "side": 1,
+      "message": "Please review RMNet and IPA patches. These patches are required to enable inline checksum offload on SC7280.",
+      "revId": "b8c31e22031e34cf7533e3cd1b79c905e80444b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

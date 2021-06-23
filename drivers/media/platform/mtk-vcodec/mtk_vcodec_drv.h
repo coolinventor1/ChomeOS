@@ -295,6 +295,7 @@ struct vdec_pic_info {
  * @max_height: hardware supported max height
  *
  * @msg_queue: msg queue used to store lat buffer information
+ * @hyfbc_bitmap: used to record each frame buffer whether reset to default data
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -347,6 +348,8 @@ struct mtk_vcodec_ctx {
 	unsigned int max_width;
 	unsigned int max_height;
 	struct vdec_msg_queue msg_queue;
+
+	DECLARE_BITMAP(hyfbc_bitmap, VB2_MAX_FRAME);
 };
 
 enum mtk_chip {
@@ -498,6 +501,7 @@ struct mtk_vcodec_enc_pdata {
  * num_core: number of buffers ready to be processed
  *
  * @vdec_inter_in_scp: hardwate irq handler in scp or not
+ * @hyfbc_header: Default HyFbc header data
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -548,6 +552,7 @@ struct mtk_vcodec_dev {
 	int num_core;
 
 	int vdec_inter_in_scp;
+	unsigned char *hyfbc_header;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

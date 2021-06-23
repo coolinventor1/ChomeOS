@@ -34,6 +34,24 @@
       "parentUuid": "cccf74ea_15c8497c",
       "revId": "9857b5f7bc2acf3ddbaa386c9fdb450d329d1ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23ef480_36d112b9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-06-23T14:30:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42e9b5f6_be36d259",
+      "revId": "9857b5f7bc2acf3ddbaa386c9fdb450d329d1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "7dde4f44_2e8b47f2",
       "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0eea966_0a156d45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-23T03:22:35Z",
+      "side": 1,
+      "message": "You could use `fromupstream.py -r` on this CL that I thought you have used?",
+      "parentUuid": "d4a437df_4b1f9dbf",
+      "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

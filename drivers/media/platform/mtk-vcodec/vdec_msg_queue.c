@@ -266,3 +266,110 @@ int vdec_msg_queue_core_thead(void *data)
 	mtk_v4l2_debug(3, "Video Capture Thread End");
 	return 0;
 }
+
+static void vdec_msg_get_hyfbc_address(struct vdec_fb *frame_buffer,
+	struct mtk_vcodec_ctx *ctx)
+{
+	unsigned long y_header_size, c_header_size, y_header_offset;
+	unsigned long pic_sz_y, c_header_offset, y_data_offset, c_data_offset;
+	unsigned long iova_addr = frame_buffer->base_y.dma_addr;
+	unsigned long virt_addr = (unsigned long)frame_buffer->base_y.va;
+	unsigned int width, height;
+	unsigned char *hyfbc_header;
+
+	width = ctx->picinfo.pic_w;
+	height = ctx->picinfo.pic_h;
+	hyfbc_header = ctx->dev->hyfbc_header;
+
+	if (!hyfbc_header) {
+		mtk_v4l2_err("hyfbc_header is NULL");
+		return;
+	}
+
+	if (!virt_addr) {
+		mtk_v4l2_err("fb virtual address is NULL");
+		return;
+	}
+	pic_sz_y = ALIGN(width, 64) * ALIGN(height, 64);
+	y_header_size = pic_sz_y >> 6;
+	c_header_size = ALIGN((y_header_size >> 1), 64);
+
+	y_data_offset = ALIGN(y_header_size, 4096);
+	y_header_offset = y_data_offset - y_header_size;
+	c_data_offset = ALIGN(y_data_offset + pic_sz_y + c_header_size, 4096);
+	c_header_offset = c_data_offset - c_header_size;
+
+	mtk_v4l2_debug(1, "start:0x%lx:0x%lx header size:0x%lx 0x%lx",
+		iova_addr, virt_addr, y_header_size, c_header_size);
+	mtk_v4l2_debug(1, "hyfbc(0x%lx 0x%lx 0x%lx 0x%lx)w/h(%d %d)",
+		y_header_offset, y_data_offset,	c_header_offset,
+		c_data_offset, width, height);
+
+	memcpy((unsigned char *)(virt_addr + y_header_offset),
+		hyfbc_header, y_header_size);
+	memcpy((unsigned char *)(virt_addr + c_header_offset),
+		hyfbc_header, c_header_size);
+}
+
+static int vdec_msg_init_hyfbc_header(struct mtk_vcodec_ctx *ctx)
+{
+	unsigned int i, size = 147456;
+
+	if (ctx->dev->hyfbc_header)
+		return 0;
+
+	ctx->dev->hyfbc_header = kzalloc(size, GFP_KERNEL);
+	if (!ctx->dev->hyfbc_header)
+		return -ENOMEM;
+
+	for (i = 0; i < size / 4; i++)
+		((unsigned int *)ctx->dev->hyfbc_header)[i * 4] = 0x1fbf1fbf;
+
+	return 0;
+}
+
+void vdec_msg_reset_hyfbc_header(struct vdec_fb *fb,
+	struct mtk_vcodec_ctx *ctx)
+{
+	struct mtk_video_dec_buf *framebuf;
+	int ret, i, vb2buf_index;
+	struct device_node *comp_node;
+
+	comp_node = of_find_compatible_node(NULL, NULL,
+				"mediatek,mt8195-vcodec-dec");
+
+	/* Only HyFbc mode need to reset header data. */
+	if (ctx->capture_fourcc != V4L2_PIX_FMT_MT21C ||
+		comp_node == NULL)
+		return;
+
+	framebuf = container_of(fb, struct mtk_video_dec_buf, frame_buffer);
+	vb2buf_index = framebuf->m2m_buf.vb.vb2_buf.index;
+	if (ctx->need_to_reset_hyfbc) {
+		mtk_v4l2_debug(1, "capture_fourcc:0x%x 0x%x pic:%d %d",
+			ctx->capture_fourcc,
+			V4L2_PIX_FMT_MT21C,
+			ctx->picinfo.pic_w,
+			ctx->picinfo.pic_h);
+		for_each_set_bit(i, ctx->hyfbc_bitmap, VB2_MAX_FRAME)
+			clear_bit(i, ctx->hyfbc_bitmap);
+
+		ctx->need_to_reset_hyfbc = false;
+	}
+
+	if (test_bit(vb2buf_index, ctx->hyfbc_bitmap)) {
+		mtk_v4l2_debug(1, "vb2buf_index:%d already inited.",
+			vb2buf_index);
+		return;
+	}
+
+	ret = vdec_msg_init_hyfbc_header(ctx);
+	if (ret < 0)
+		mtk_v4l2_err("allocate hyfbc header buffer fail.");
+
+	set_bit(vb2buf_index, ctx->hyfbc_bitmap);
+	mtk_v4l2_debug(3, "set bitmap index: %d",
+		vb2buf_index);
+
+	vdec_msg_get_hyfbc_address(fb, ctx);
+}

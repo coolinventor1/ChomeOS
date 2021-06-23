@@ -364,6 +364,7 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 			&dst_buf_info->m2m_buf.vb, true);
 
 	vdec_vp8_slice_get_decode_parameters(inst);
+	vdec_msg_reset_hyfbc_header(fb, inst->ctx);
 	err = vpu_dec_start(vpu, &data, 1);
 	if (err) {
 		mtk_vcodec_debug(inst, "vp8 dec start err!");

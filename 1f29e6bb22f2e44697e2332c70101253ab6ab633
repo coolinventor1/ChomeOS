@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b23727_801f5c1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-06-23T09:10:01Z",
+      "side": 1,
+      "message": "The patch is included in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2775694.\nIt is already merged.",
+      "revId": "1f29e6bb22f2e44697e2332c70101253ab6ab633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

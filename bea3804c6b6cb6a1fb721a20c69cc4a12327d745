@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2050392e_5f86f360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-23T21:33:04Z",
+      "side": 1,
+      "message": "* These two patches covered by: `git log --oneline e5118f5723ee^..e5118f5723ee; git show e5118f5723ee`\n* I believe we have all the dependencies needed and we want this feature so LGTM.\n\n+1 because I think we should remove the confusing Cq-Depend here unless you can point out a reason for it?",
+      "revId": "bea3804c6b6cb6a1fb721a20c69cc4a12327d745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

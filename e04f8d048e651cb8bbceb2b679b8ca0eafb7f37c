@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb867021_bdcd5c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-23T21:33:04Z",
+      "side": 1,
+      "message": "Don\u0027t need this Cq-Depend since chromium:2979543 is a parent. I\u0027m also not sure why you picked that patch to depend on? I\u0027m not sure you depend on it any more than any of your other parent patches?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "e04f8d048e651cb8bbceb2b679b8ca0eafb7f37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

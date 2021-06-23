@@ -22,6 +22,30 @@
       },
       "revId": "823b04a75ed22a7ce5a4408e2e669c12b41e9020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872d2473_56efd37b",
+        "filename": "include/linux/mm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-06-23T17:30:32Z",
+      "side": 0,
+      "message": "Yes, there is a gap between what we have here and the upstream -- those patches are not really worth backporting given that we can easily work around the gap.\n\nIn the upstream, we have the following assertion in include/linux/page-flags-layout.h. But here, we need to do it at line 796. And the preprocessor can\u0027t handle sizeof.\n\n\n-#if ZONES_WIDTH + SECTIONS_WIDTH + NODES_WIDTH + KASAN_TAG_WIDTH + LAST_CPUPID_WIDTH \\\n-\t\u003e BITS_PER_LONG - NR_PAGEFLAGS\n+#if ZONES_WIDTH + LRU_GEN_WIDTH + LRU_USAGE_WIDTH + SECTIONS_WIDTH + NODES_WIDTH + \\\n+\tKASAN_TAG_WIDTH + LAST_CPUPID_WIDTH \u003e BITS_PER_LONG - NR_PAGEFLAGS\n #error \"Not enough bits in page flags\"\n #endif",
+      "parentUuid": "de00fbb2_b570e48b",
+      "range": {
+        "startLine": 766,
+        "startChar": 8,
+        "endLine": 766,
+        "endChar": 68
+      },
+      "revId": "823b04a75ed22a7ce5a4408e2e669c12b41e9020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

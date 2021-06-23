@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d05265_d95917c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 73
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-06-23T11:33:25Z",
+      "side": 1,
+      "message": "Rebase to tree c326572277fe009bc5b461e297e7db2c6a9f22ed",
+      "revId": "928ddd16b6fd0ae484275949cd0cbcc0a0b3ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

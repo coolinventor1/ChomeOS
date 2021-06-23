@@ -113,6 +113,7 @@ enum mtk_vdec_hw_id {
 	MTK_VDEC_CORE,
 	MTK_VDEC_LAT0,
 	MTK_VDEC_LAT1,
+	MTK_VDEC_LAT_SOC,
 	MTK_VDEC_HW_MAX,
 };
 
@@ -504,6 +505,7 @@ struct mtk_vcodec_enc_pdata {
  *
  * @vdec_inter_in_scp: hardwate irq handler in scp or not
  * @hyfbc_header: Default HyFbc header data
+ * @hardware_bitmap: used to record hardware is exist
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -555,6 +557,7 @@ struct mtk_vcodec_dev {
 
 	int vdec_inter_in_scp;
 	unsigned char *hyfbc_header;
+	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

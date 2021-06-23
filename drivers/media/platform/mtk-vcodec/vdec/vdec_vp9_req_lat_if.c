@@ -785,6 +785,7 @@ static void vdec_vp9_slice_setup_hdr(
 	uh->interpolation_filter = hdr->interpolation_filter;
 	uh->refresh_frame_context = HDR_FLAG(REFRESH_FRAME_CTX);
 	uh->frame_parallel_decoding_mode = HDR_FLAG(PARALLEL_DEC_MODE);
+	uh->frame_context_idx = hdr->frame_context_idx;
 
 	/* tile info */
 	uh->tile_cols_log2 = hdr->tile_cols_log2;
@@ -808,9 +809,8 @@ static void vdec_vp9_slice_setup_frame_ctx(
 	key_frame = HDR_FLAG(KEY_FRAME);
 	intra_only = HDR_FLAG(INTRA_ONLY);
 	error_resilient_mode = HDR_FLAG(ERROR_RESILIENT);
-	reset_frame_context = hdr->reset_frame_context;
+	reset_frame_context = uh->reset_frame_context;
 
-	uh->frame_context_idx = hdr->frame_context_idx;
 	/*
 	 * according to "6.2 Uncompressed header syntax" in
 	 * "VP9 Bitstream & Decoding Process Specification",

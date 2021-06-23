@@ -5747,5 +5747,4 @@
 
 };
 
-#include "pm7325b.dtsi"
 #include "sc7280-coresight.dtsi"

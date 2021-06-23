@@ -8,6 +8,7 @@
 /dts-v1/;
 
 #include "sc7280.dtsi"
+#include "pm7325b.dtsi"
 #include "sc7280-idp.dtsi"
 
 / {

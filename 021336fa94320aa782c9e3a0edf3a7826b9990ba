@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a6f946_92e1227e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-23T21:33:29Z",
+      "side": 1,
+      "message": "* These two patches covered by: `git log --oneline e5118f5723ee^..e5118f5723ee; git show e5118f5723ee`\n* I believe we have all the dependencies needed and we want this feature so LGTM.\n",
+      "revId": "021336fa94320aa782c9e3a0edf3a7826b9990ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

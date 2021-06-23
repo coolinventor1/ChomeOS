@@ -2366,7 +2366,7 @@
 		vcodec_lat: vcodec_lat@0x18010000 {
 			compatible = "mediatek,mtk-vcodec-lat";
 			reg = <0 0x18010000 0 0x800>;		/* VDEC_MISC */
-			interrupts = <GIC_SPI 708 IRQ_TYPE_LEVEL_HIGH 0>;
+			//interrupts = <GIC_SPI 708 IRQ_TYPE_LEVEL_HIGH 0>;
 			iommus = <&iommu_vdo M4U_PORT_L24_VDEC_LAT0_VLD_EXT>,
 				<&iommu_vdo M4U_PORT_L24_VDEC_LAT0_VLD2_EXT>,
 				<&iommu_vdo M4U_PORT_L24_VDEC_LAT0_AVC_MC_EXT>,
@@ -2387,7 +2387,7 @@
 		vcodec_core: vcodec_core@0x18025000 {
 			compatible = "mediatek,mtk-vcodec-core";
 			reg = <0 0x18025000 0 0x1000>;		/* VDEC_CORE_MISC */
-			interrupts = <GIC_SPI 707 IRQ_TYPE_LEVEL_HIGH 0>;
+			//interrupts = <GIC_SPI 707 IRQ_TYPE_LEVEL_HIGH 0>;
 			iommus = <&iommu_vdo M4U_PORT_L21_VDEC_MC_EXT>,
 				<&iommu_vdo M4U_PORT_L21_VDEC_UFO_EXT>,
 				<&iommu_vdo M4U_PORT_L21_VDEC_PP_EXT>,

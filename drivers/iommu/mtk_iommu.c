@@ -248,8 +248,17 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 
 	for_each_m4u(data, head) {
 		if (has_pm) {
-			if (pm_runtime_get_if_in_use(data->dev) <= 0)
+			ret = pm_runtime_get_sync(data->dev);
+			if (ret < 0) {
+				dev_info(data->dev, "pm get fail.%d.\n", ret);
+				//return ret;
+			}
+			/*
+			if (pm_runtime_get_if_in_use(data->dev) <= 0) {
+				dev_info(data->dev, "pm status is fail.\n");
 				continue;
+				}
+			*/
 		}
 
 		spin_lock_irqsave(&data->tlb_lock, flags);
@@ -288,6 +297,7 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	u32 int_state, regval, va34_32, pa34_32;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
+	phys_addr_t pa11;
 
 	/* Read error info from registers */
 	int_state = readl_relaxed(data->base + REG_MMU_FAULT_ST1);
@@ -324,11 +334,15 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 
 	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+		pa11 = iommu_iova_to_phys(&dom->domain, fault_iova);
 		dev_err_ratelimited(
 			data->dev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx larb=%d port=%d layer=%d %s\n",
-			int_state, fault_iova, fault_pa, fault_larb, fault_port,
-			layer, write ? "write" : "read");
+			"fault type=0x%x Yunfei iova=0x%llx pa=0x%llx(Yong %pad) larb=%d port=%d layer=%d yong %px pgt %x %s\n",
+			int_state, fault_iova, fault_pa, &pa11, fault_larb, fault_port,
+			layer,
+			&dom->domain,
+			readl_relaxed(data->base + REG_MMU_PT_BASE_ADDR),
+			write ? "write" : "read");
 	}
 
 	/* Interrupt clear */
@@ -428,13 +442,18 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 				     unsigned int domid)
 {
 	const struct mtk_iommu_iova_region *region;
+	struct list_head *head = data->plat_data->hw_list;
+	struct mtk_iommu_data *tmp_data;
 
-	/* Use the exist domain as there is only one pgtable here. */
-	if (data->m4u_dom) {
-		dom->iop = data->m4u_dom->iop;
-		dom->cfg = data->m4u_dom->cfg;
-		dom->domain.pgsize_bitmap = data->m4u_dom->cfg.pgsize_bitmap;
-		goto update_iova_region;
+	for_each_m4u(tmp_data, head) {
+		/* Use the exist domain as there is only one pgtable here. */
+		if (tmp_data->m4u_dom) {
+			dom->iop = tmp_data->m4u_dom->iop;
+			dom->cfg = tmp_data->m4u_dom->cfg;
+			dom->domain.pgsize_bitmap = tmp_data->m4u_dom->cfg.pgsize_bitmap;
+		    dev_info(data->dev, "use the exist domain %s.", dev_name(tmp_data->dev));
+			goto update_iova_region;
+		}
 	}
 
 	dom->cfg = (struct io_pgtable_cfg) {
@@ -497,7 +516,7 @@ static void mtk_iommu_domain_free(struct iommu_domain *domain)
 static int mtk_iommu_attach_device(struct iommu_domain *domain,
 				   struct device *dev)
 {
-	struct mtk_iommu_data *data = dev_iommu_priv_get(dev), *frst_data;
+	struct mtk_iommu_data *data = dev_iommu_priv_get(dev);
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 	struct device *m4udev = data->dev;
 	int ret, domid;
@@ -507,12 +526,13 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		return domid;
 
 	if (!dom->data) {
-		struct list_head *hw_list = data->plat_data->hw_list;
 
-		frst_data = mtk_iommu_get_list_frst_data(hw_list);
-		if (mtk_iommu_domain_finalise(dom, frst_data, domid))
+		if (mtk_iommu_domain_finalise(dom, data, domid))
 			return -ENODEV;
-		dom->data = frst_data;
+		dom->data = data;
+		dev_info(dev, "attach to frstdev %s domain frst %px..pg %x.\n",
+				dev_name(data->dev), data,
+				dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK);
 	}
 
 	if (!data->m4u_dom) { /* Initialize the M4U HW */
@@ -520,11 +540,15 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		if (ret < 0)
 			return ret;
 
+		dev_info(dev, "hw initsuc %s  to pg: %x.\n", dev_name(data->dev),
+			     dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK);
 		ret = mtk_iommu_hw_init(data);
 		if (ret) {
+			dev_info(dev, "hw init %s fail. %d.\n", dev_name(data->dev), ret);
 			pm_runtime_put(m4udev);
 			return ret;
 		}
+
 		data->m4u_dom = dom;
 		writel(dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK,
 		       data->base + REG_MMU_PT_BASE_ADDR);
@@ -833,11 +857,12 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 	}
 	writel_relaxed(regval, data->base + REG_MMU_MISC_CTRL);
 
-	if (devm_request_irq(data->dev, data->irq, mtk_iommu_isr, 0,
-			     dev_name(data->dev), (void *)data)) {
+	ret = devm_request_irq(data->dev, data->irq, mtk_iommu_isr, 0,
+			     dev_name(data->dev), (void *)data);
+	if (ret) {
 		writel_relaxed(0, data->base + REG_MMU_PT_BASE_ADDR);
 		clk_disable_unprepare(data->bclk);
-		dev_err(data->dev, "Failed @ IRQ-%d Request\n", data->irq);
+		dev_err(data->dev, "Failed @ IRQ-%d Request. ret %d.\n", data->irq, ret);
 		return -ENODEV;
 	}
 

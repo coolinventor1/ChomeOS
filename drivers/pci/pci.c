@@ -1583,6 +1583,13 @@ static void pci_restore_rebar_state(struct pci_dev *pdev)
 	}
 }
 
+void dump_state(void)
+{
+	void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+
+	pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+}
+
 /**
  * pci_restore_state - Restore the saved state of a PCI device
  * @dev: PCI device that we're dealing with
@@ -1611,10 +1618,13 @@ void pci_restore_state(struct pci_dev *dev)
 
 	pci_cleanup_aer_error_status_regs(dev);
 
+	dump_state();
 	pci_restore_config_space(dev);
+	dump_state();
 
 	pci_restore_pcix_state(dev);
 	pci_restore_msi_state(dev);
+	dump_state();
 
 	/* Restore ACS and IOV configuration state */
 	pci_enable_acs(dev);

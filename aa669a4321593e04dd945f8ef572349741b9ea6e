@@ -22,6 +22,30 @@
       },
       "revId": "aa669a4321593e04dd945f8ef572349741b9ea6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2e8512_cb623ab9",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2021-06-24T07:59:27Z",
+      "side": 1,
+      "message": "You\u0027re right, good catch!\n\nDo you mind if we make a separate fix and add it on top of this release?",
+      "parentUuid": "9b68e5dd_870bc57d",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 61
+      },
+      "revId": "aa669a4321593e04dd945f8ef572349741b9ea6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

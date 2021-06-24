@@ -24,3 +24,4 @@ driver-iommu
 driver-vdosys
 driver-display
 driver-vcodec
+config

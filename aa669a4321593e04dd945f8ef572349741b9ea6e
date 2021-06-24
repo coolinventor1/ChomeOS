@@ -46,6 +46,30 @@
       },
       "revId": "aa669a4321593e04dd945f8ef572349741b9ea6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d69cd44_878a36d9",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2021-06-24T10:07:24Z",
+      "side": 1,
+      "message": "The fix on top of core62 is here:\n\nhttps://chromium-review.googlesource.com/q/Ib75560b7794849c1a16dc854d48ac5772697a806",
+      "parentUuid": "1a2e8512_cb623ab9",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 61
+      },
+      "revId": "aa669a4321593e04dd945f8ef572349741b9ea6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

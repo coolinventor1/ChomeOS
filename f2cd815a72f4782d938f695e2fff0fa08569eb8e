@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d5dc07_35e3a7b7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-06-24T05:42:35Z",
+      "side": 1,
+      "message": "Following Mark\u0027s \"one codec instance for one codec hardware\" logic, we should have max98357a_1, max98357a_2, max98357a_3 nodes created here, and referred in sound_multimedia1_codec.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f2cd815a72f4782d938f695e2fff0fa08569eb8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

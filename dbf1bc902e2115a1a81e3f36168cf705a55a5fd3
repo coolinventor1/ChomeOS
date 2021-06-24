@@ -52,6 +52,24 @@
       "parentUuid": "d4a437df_4b1f9dbf",
       "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8a2cb5_d57c18d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-06-24T04:12:09Z",
+      "side": 1,
+      "message": "I usually use -c with manual copy/paste change-ids. 😊\nstill error-prone sometimes though..",
+      "parentUuid": "c0eea966_0a156d45",
+      "revId": "dbf1bc902e2115a1a81e3f36168cf705a55a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

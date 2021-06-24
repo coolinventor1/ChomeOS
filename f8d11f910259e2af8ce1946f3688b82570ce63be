@@ -16,6 +16,23 @@
       "message": "Added BACKPORT: prefix to the subject. LGTM for the camera. Doug, could you +2 if you\u0027re fine with it from the point of view of other subsystems?",
       "revId": "f8d11f910259e2af8ce1946f3688b82570ce63be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3f9dce_332c05be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-24T22:18:16Z",
+      "side": 1,
+      "message": "* Rob Clark has indicated that he thinks this\u0027ll be fine from a GPU perspective.\n* +Fritz as a heads up in case this causes any problems for video decode / encode, though the fact that this was already tested under camera use cases makes me believe that we\u0027ll have no problems here.\n* I\u0027ve personally tested eMMC here and it was fine.\n* Sai said \"We tested Wifi throughputs but didn\u0027t get any benefit with the patch for TLBIASID for all contexts\". That makes me believe that if there had been a regression that it would have already been noticed, but +Abhishek just in case as FYI.\n* Our USB speeds weren\u0027t amazing to begin with and that needs to be worked on (b:162092313). I\u0027m not terribly worried about this making it worse, but doing _very_ quick test it seems roughly the same after this patch.\n\nThough I won\u0027t pretend to have lots of knowledge here, Robin (who does) upstream has made noises indicating that he\u0027s fine with this and it seems likely it will actually land upstream. I\u0027m happy with it going in.\n\nCreated b:192011022 to track upstreaming.\n\nMaybe let\u0027s wait an extra day or two for Robin to scream about this patch upstream and then land it?",
+      "revId": "f8d11f910259e2af8ce1946f3688b82570ce63be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

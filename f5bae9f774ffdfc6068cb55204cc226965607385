@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "913060db_0f95cae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-24T08:08:00Z",
+      "side": 1,
+      "message": "Please add the BUG\u003d and TEST\u003d lines here and also your sign-off. (And move Change-Id to the bottom, as otherwise gerrit would complain.)",
+      "parentUuid": "124f431e_ecb830d5",
+      "revId": "f5bae9f774ffdfc6068cb55204cc226965607385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3e17a05_a2309cc8",

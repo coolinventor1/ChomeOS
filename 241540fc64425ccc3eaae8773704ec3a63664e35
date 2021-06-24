@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f52226_8cd4c2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-24T21:08:13Z",
+      "side": 1,
+      "message": "Please pick the binding patch as well. commit ff7f380d21d0e530c3501a007cec68da6dd4d650 and put it before this patch in the series.",
+      "revId": "241540fc64425ccc3eaae8773704ec3a63664e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c4f653_cb249d6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-25T01:56:14Z",
+      "side": 1,
+      "message": "Needs to be prefixed with \"CHROMIUM: \".",
+      "revId": "1d2560d505e686db31039159555ad27b295d275f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2f7e50_7bc01246",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-25T01:56:14Z",
+      "side": 1,
+      "message": "Not sure if just compatible to \"maxim,max98360a\" makes more sense.",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "1d2560d505e686db31039159555ad27b295d275f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b66b6041_f710983a",

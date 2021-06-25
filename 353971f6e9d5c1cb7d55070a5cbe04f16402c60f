@@ -16,6 +16,23 @@
       "message": "Let\u0027s land this and then get the FROMLIST later",
       "revId": "353971f6e9d5c1cb7d55070a5cbe04f16402c60f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a32e0ca_b2acc5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-25T22:53:38Z",
+      "side": 1,
+      "message": "LGTM. I can confirm that the merge conflict resolution is good (matches reverting the stable pick, picking this cleanly, then picking the upstream patch instead of the stable pick). ...and this seems fine to pick.",
+      "revId": "353971f6e9d5c1cb7d55070a5cbe04f16402c60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

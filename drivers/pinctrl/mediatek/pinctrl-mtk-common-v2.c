@@ -927,7 +927,14 @@ int mtk_pinconf_adv_pull_set(struct mtk_pinctrl *hw,
 			if (err)
 				return err;
 		} else if (hw->soc->bias_set_combo) {
-			err = hw->soc->bias_set_combo(hw, desc, pullup, arg);
+			err = mtk_pinconf_bias_set_pu_pd(hw, desc, pullup,
+							 MTK_ENABLE);
+			if (err)
+				return err;
+
+			err = mtk_pinconf_bias_set_pullsel_pullen(hw, desc,
+								  pullup,
+								  MTK_ENABLE);
 			if (err)
 				return err;
 		} else {

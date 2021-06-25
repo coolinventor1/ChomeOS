@@ -165,8 +165,19 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 	DDP_COMPONENT_OVL_ADAPTOR,
 	DDP_COMPONENT_MERGE5,
-	//DDP_COMPONENT_DP_INTF1,
-	DDP_COMPONENT_DPI1,
+};
+
+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext_routes_0[] = {
+	DDP_COMPONENT_DP_INTF1
+};
+
+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext_routes_1[] = {
+	DDP_COMPONENT_DPI1
+};
+
+static const struct mtk_drm_route mt8195_mtk_ddp_ext_routes[] = {
+	{ARRAY_SIZE(mt8195_mtk_ddp_ext_routes_0), mt8195_mtk_ddp_ext_routes_0},
+	{ARRAY_SIZE(mt8195_mtk_ddp_ext_routes_1), mt8195_mtk_ddp_ext_routes_1}
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -230,6 +241,8 @@ static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
 	.mmsys_id = 1,
 	.mmsys_dev_num = 2,
+	.ext_conn_routes = mt8195_mtk_ddp_ext_routes,
+	.ext_conn_routes_num = ARRAY_SIZE(mt8195_mtk_ddp_ext_routes),
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {
@@ -350,6 +363,7 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 	const struct mtk_mmsys_driver_data *drv_data = private->data;
 	int ret = false;
 	int i;
+	int j;
 
 	if (drv_data->mmsys_dev_num == 1)
 		return true;
@@ -369,6 +383,16 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 				ret |= true;
 
 		if (i == drv_data->ext_len)
+			ret |= false;
+	}
+
+	if (drv_data->ext_conn_routes_num) {
+		for (i = 0; i < drv_data->ext_conn_routes_num; i++) {
+			for (j = 0; j < drv_data->ext_conn_routes[i].route_len; j++)
+				if (drv_data->ext_conn_routes[i].route_ddp[j] == comp_id)
+					ret |= true;
+		}
+		if (i == drv_data->ext_conn_routes_num)
 			ret |= false;
 	}
 
@@ -468,7 +492,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 			if (i == 0 && priv_n->data->main_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->main_path,
-							  priv_n->data->main_len, j);
+							  priv_n->data->main_len, j, NULL, 0);
 				if (ret)
 					goto err_component_unbind;
 
@@ -478,7 +502,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				continue;
 			} else if (i == 1 && priv_n->data->ext_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
-							  priv_n->data->ext_len, j);
+							  priv_n->data->ext_len, j,
+							  priv_n->data->ext_conn_routes,
+							  priv_n->data->ext_conn_routes_num);
 				if (ret)
 					goto err_component_unbind;
 
@@ -488,7 +514,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				continue;
 			} else if (i == 2 && priv_n->data->third_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->third_path,
-							  priv_n->data->third_len, j);
+							  priv_n->data->third_len, j, NULL, 0);
 				if (ret)
 					goto err_component_unbind;
 

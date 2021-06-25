@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c0fe1a_bad23a46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-25T09:45:01Z",
+      "side": 1,
+      "message": "This commit has merge into CL:2820380, so it will be abandon.",
+      "parentUuid": "ca199a13_5c8da6cb",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "780649be1a2dc193a20ffddcdd657fc52eff6084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24ef6a79_af48b73a",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-15T10:13:32Z",
       "side": 1,
       "message": "Would be better to have comments for addressing what mode each number stands for.",
+      "revId": "780649be1a2dc193a20ffddcdd657fc52eff6084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6231b873_d5e3e8ac",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-25T09:45:01Z",
+      "side": 1,
+      "message": "This commit has merged into CL:2820380, so it will be abandon.",
+      "parentUuid": "24ef6a79_af48b73a",
       "revId": "780649be1a2dc193a20ffddcdd657fc52eff6084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

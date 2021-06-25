@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cad506_f8317984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-25T19:56:45Z",
+      "side": 1,
+      "message": "* Re-pick the fix we got from stable\n* First patch of two landed together upstream.\n* git log --oneline 0f57a1e522f4^..0f57a1e522f4; git show 0f57a1e522f4\n* What happened to the 2nd? Mentioned this in the bug.\n",
+      "revId": "09421de17cacece2cdf9cedcfa6395382992ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

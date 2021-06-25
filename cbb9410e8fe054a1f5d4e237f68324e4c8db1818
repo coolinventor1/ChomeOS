@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49255a8_046f18ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-25T15:02:26Z",
+      "side": 1,
+      "message": "From the bug it looks like this was verified, so sending it in.",
+      "revId": "cbb9410e8fe054a1f5d4e237f68324e4c8db1818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

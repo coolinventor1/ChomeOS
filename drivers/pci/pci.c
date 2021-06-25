@@ -1589,6 +1589,8 @@ static void pci_restore_rebar_state(struct pci_dev *pdev)
  */
 void pci_restore_state(struct pci_dev *dev)
 {
+	struct device *dev2 = &dev->dev;
+
 	if (!dev->state_saved)
 		return;
 
@@ -1612,6 +1614,14 @@ void pci_restore_state(struct pci_dev *dev)
 	pci_cleanup_aer_error_status_regs(dev);
 
 	pci_restore_config_space(dev);
+
+	if (strcmp(dev2->driver->name, "rtw_8822ce") == 0)
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+
+		writel(0x1f0100, pic_base + 0x140);
+		pr_crit( " 0x1050=0x%08x \n", readl(pic_base + 0x1050));
+	}
 
 	pci_restore_pcix_state(dev);
 	pci_restore_msi_state(dev);

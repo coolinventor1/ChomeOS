@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2a4876_2c3a65a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-25T09:59:33Z",
+      "side": 1,
+      "message": "This commit has merged into CL:2820380, so it will be abandoned.",
+      "revId": "2db49e8b3d9bab169f6a5d845e245bbf3ed933c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

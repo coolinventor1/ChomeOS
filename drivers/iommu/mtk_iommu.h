@@ -57,6 +57,7 @@ struct mtk_iommu_plat_data {
 	u32                 inv_sel_reg;
 	char		    *infra_str;
 	char		    *pericfg_str;
+	bool		    is_apu;
 	struct list_head    *hw_list;
 
 	unsigned int				iova_region_nr;

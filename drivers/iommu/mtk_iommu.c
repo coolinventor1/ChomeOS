@@ -184,6 +184,7 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data);
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
 static LIST_HEAD(infralist);
+static LIST_HEAD(apulist);
 
 #define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
 
@@ -206,6 +207,12 @@ static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
 	#endif
 };
 
+static const struct mtk_iommu_iova_region mt8192_multi_dom_apu[] = {
+	{ .iova_base = 0x0,		.size = SZ_4G},		/* APU DATA */
+	{ .iova_base = 0x4000000ULL,	.size = 0x4000000},	/* APU VLM */
+	{ .iova_base = 0x10000000ULL,	.size = 0x10000000},	/* APU VPU */
+	{ .iova_base = 0x70000000ULL,	.size = 0x12600000},	/* APU REG */
+};
 
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 {
@@ -381,6 +388,9 @@ static void mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
 	u32 infra_portid = 0, infra_peri_portid = 0;
 	int i;
 
+	if (data->plat_data->is_apu)
+		return;
+
 	for (i = 0; i < fwspec->num_ids; ++i) {
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[i]);
 		portid = MTK_M4U_TO_PORT(fwspec->ids[i]);
@@ -516,6 +526,8 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	}
 
 	if (!data->m4u_dom) { /* Initialize the M4U HW */
+		dev_info(dev, "attach dev. %s.\n", dev_name(m4udev));
+		
 		ret = pm_runtime_get_sync(m4udev);
 		if (ret < 0)
 			return ret;
@@ -621,19 +633,20 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 		return ERR_PTR(-ENODEV); /* Not a iommu client device */
 
 	data = dev_iommu_priv_get(dev);
-
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		/*
-		 * Link the consumer device with the smi-larb device(supplier)
-		 * The device in each a larb is a independent HW. thus only link
-		 * one larb here.
-		 */
-		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-		larbdev = data->larb_imu[larbid].dev;
-		link = device_link_add(dev, larbdev,
-				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-		if (!link)
-			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	if (!data->plat_data->is_apu) {
+		if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
+			/*
+			 * Link the consumer device with the smi-larb device(supplier)
+			 * The device in each a larb is a independent HW. thus only link
+			 * one larb here.
+			 */
+			larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+			larbdev = data->larb_imu[larbid].dev;
+			link = device_link_add(dev, larbdev,
+					DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+			if (!link)
+				dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+		}
 	}
 	return &data->iommu;
 }
@@ -649,11 +662,12 @@ static void mtk_iommu_release_device(struct device *dev)
 		return;
 
 	data = dev_iommu_priv_get(dev);
-
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-		larbdev = data->larb_imu[larbid].dev;
-		device_link_remove(dev, larbdev);
+	if (!data->plat_data->is_apu) {
+		if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
+			larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+			larbdev = data->larb_imu[larbid].dev;
+			device_link_remove(dev, larbdev);
+		}
 	}
 
 	iommu_fwspec_free(dev);
@@ -812,8 +826,10 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, DCM_DISABLE))
 		writel_relaxed(F_MMU_DCM, data->base + REG_MMU_DCM_DIS);
-	else
-		writel_relaxed(0, data->base + REG_MMU_DCM_DIS);
+	else {
+		regval = (data->plat_data->is_apu) ? F_MMU_DCM : 0;
+		writel_relaxed(regval, data->base + REG_MMU_DCM_DIS);
+	}
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, WR_THROT_EN)) {
 		/* write command throttling mode */
@@ -827,7 +843,8 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 		regval = 0;
 	} else {
 		regval = readl_relaxed(data->base + REG_MMU_MISC_CTRL);
-		regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
+		if (!data->plat_data->is_apu)
+			regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
 		if (MTK_IOMMU_HAS_FLAG(data->plat_data, OUT_ORDER_WR_EN))
 			regval &= ~F_MMU_IN_ORDER_WR_EN_MASK;
 	}
@@ -975,12 +992,50 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
+	if (data->plat_data->is_apu) {
+		struct device_node *apupower_node;
+		struct platform_device *apudev;
+		struct device_link *link;
+
+		dev_info(dev, "[apu] probe apu iommu done+\n");	
+
+		apupower_node = of_find_compatible_node(
+					NULL, NULL, "mediatek,apusys_power");
+		if (!apupower_node) {
+			dev_warn(dev, "Can't find apu power node!\n");
+			return -EINVAL;
+		}
+
+		if (!of_device_is_available(apupower_node)) {
+			of_node_put(apupower_node);
+			dev_err(dev, "[apu] apu power not available\n");
+			goto skip_smi;
+		}
+
+		apudev = of_find_device_by_node(apupower_node);
+		if (!apudev) {
+			of_node_put(apupower_node);
+			dev_info(dev, "[apu] apusys_power not ready EPROBE_DEFER\n");
+			return -EPROBE_DEFER;
+		}
+		link = device_link_add(&apudev->dev, dev, DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+		if (!link)
+			dev_err(dev, "Unable link %s.\n", apudev->name);
+
+		dev_info(dev, "[apu] probe apu iommu done-\n");
+		of_node_put(apupower_node);
+		goto skip_smi;
+	}
+
+skip_smi:
 	pm_runtime_enable(dev);
 
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		ret = mtk_iommu_mm_dts_parse(dev, &match, data);
-		if (ret)
-			goto out_runtime_disable;
+	if (!data->plat_data->is_apu) {
+		if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
+			ret = mtk_iommu_mm_dts_parse(dev, &match, data);
+			if (ret)
+				goto out_runtime_disable;
+		}
 	}
 
 	platform_set_drvdata(pdev, data);
@@ -1005,6 +1060,9 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		if (ret)
 			goto out_list_del;
 	}
+
+	if (data->plat_data->is_apu)
+		return 0;
 
 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA)) {
 		#ifdef CONFIG_PCI
@@ -1070,6 +1128,11 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
 	reg->ivrp_paddr = readl_relaxed(base + REG_MMU_IVRP_PADDR);
 	reg->vld_pa_rng = readl_relaxed(base + REG_MMU_VLD_PA_RNG);
 	clk_disable_unprepare(data->bclk);
+
+	if (data->plat_data->is_apu) {
+		dev_info(data->dev, "[apu] iommu in into suspend\n");
+	}
+
 	return 0;
 }
 
@@ -1080,6 +1143,10 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	struct mtk_iommu_domain *m4u_dom = data->m4u_dom;
 	void __iomem *base = data->base;
 	int ret;
+
+	if (data->plat_data->is_apu) {
+		dev_info(data->dev, "[apu] iommu in into resume +\n");;
+	}
 
 	/* Avoid first resume to affect the default value of registers below. */
 	if (!m4u_dom)
@@ -1098,6 +1165,11 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	writel_relaxed(reg->ivrp_paddr, base + REG_MMU_IVRP_PADDR);
 	writel_relaxed(reg->vld_pa_rng, base + REG_MMU_VLD_PA_RNG);
 	writel(m4u_dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK, base + REG_MMU_PT_BASE_ADDR);
+
+	if (data->plat_data->is_apu) {
+		dev_info(data->dev, "[apu] iommu in into resume -\n");;
+	}
+
 	return 0;
 }
 
@@ -1174,6 +1246,16 @@ static const struct mtk_iommu_plat_data mt8192_data = {
 			   {0, 14, 16}, {0, 13, 18, 17}},
 };
 
+static const struct mtk_iommu_plat_data mt8195_data_apu = {
+	.m4u_plat       = M4U_MT8195,
+	.is_apu         = true,
+	.hw_list        = &apulist,
+	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
+	.iova_region    = mt8192_multi_dom_apu,
+	.iova_region_nr = ARRAY_SIZE(mt8192_multi_dom_apu),
+	.larbid_remap   = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}},
+};
+
 static const struct mtk_iommu_plat_data mt8195_data_vdo = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_SUB_COMM | OUT_ORDER_WR_EN |
@@ -1223,7 +1305,7 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
 	{ .compatible = "mediatek,mt8195-iommu-vdo", .data = &mt8195_data_vdo},
 	{ .compatible = "mediatek,mt8195-iommu-vpp", .data = &mt8195_data_vdp},
-	{ .compatible = "mediatek,mt8195-iommu-apu", .data = &mt8195_data_vdp},
+	{ .compatible = "mediatek,mt8195-iommu-apu", .data = &mt8195_data_apu},
 	{ .compatible = "mediatek,mt8195-iommu-infra", .data = &mt8195_data_infra},
 	{}
 };

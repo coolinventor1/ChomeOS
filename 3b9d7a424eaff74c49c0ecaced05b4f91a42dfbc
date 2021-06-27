@@ -34,6 +34,42 @@
       "parentUuid": "62eefda3_9d42773f",
       "revId": "3b9d7a424eaff74c49c0ecaced05b4f91a42dfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705a1213_a59a467b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434457
+      },
+      "writtenOn": "2021-06-27T08:35:49Z",
+      "side": 1,
+      "message": "In fact, I didn\u0027t change anything. It\u0027s just that the cherry-pick command didn\u0027t work correctly, probably because of the branches having diverged too far apart, so I had to create a patch manually by doing git format-patch and then apply the changes by git am.\nI\u0027m not sure I should have used BACKPORT in this case, please let me know if UPSTREAM is the correct keyword here.",
+      "parentUuid": "e95b0ba9_ac2f0736",
+      "revId": "3b9d7a424eaff74c49c0ecaced05b4f91a42dfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e40bec1_3c847a74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434457
+      },
+      "writtenOn": "2021-06-27T08:35:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e95b0ba9_ac2f0736",
+      "revId": "3b9d7a424eaff74c49c0ecaced05b4f91a42dfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -184,6 +184,7 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data);
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
 static LIST_HEAD(infralist);
+static LIST_HEAD(apulist);
 
 #define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
 
@@ -206,6 +207,12 @@ static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
 	#endif
 };
 
+static const struct mtk_iommu_iova_region mt8195_multi_dom_apu[] = {
+	{ .iova_base = 0x0,		.size = SZ_4G},		/* APU DATA */
+	{ .iova_base = 0x8000000ULL,	.size = 0x8000000},	/* APU VLM */
+	{ .iova_base = 0x10000000ULL,	.size = 0x10000000},	/* APU VPU */
+	{ .iova_base = 0x70000000ULL,	.size = 0x12600000},	/* APU REG */
+};
 
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 {
@@ -516,6 +523,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	}
 
 	if (!data->m4u_dom) { /* Initialize the M4U HW */
+		dev_info(dev, "attach dev. %s.\n", dev_name(m4udev));
 		ret = pm_runtime_get_sync(m4udev);
 		if (ret < 0)
 			return ret;
@@ -812,8 +820,13 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, DCM_DISABLE))
 		writel_relaxed(F_MMU_DCM, data->base + REG_MMU_DCM_DIS);
-	else
-		writel_relaxed(0, data->base + REG_MMU_DCM_DIS);
+	else {
+		regval = 0;
+		if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU))
+			regval = F_MMU_DCM;
+
+		writel_relaxed(regval, data->base + REG_MMU_DCM_DIS);
+	}
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, WR_THROT_EN)) {
 		/* write command throttling mode */
@@ -827,7 +840,8 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 		regval = 0;
 	} else {
 		regval = readl_relaxed(data->base + REG_MMU_MISC_CTRL);
-		regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
+		if (!MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU))
+			regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
 		if (MTK_IOMMU_HAS_FLAG(data->plat_data, OUT_ORDER_WR_EN))
 			regval &= ~F_MMU_IN_ORDER_WR_EN_MASK;
 	}
@@ -975,6 +989,37 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
+		struct device_node *apupower_node;
+		struct platform_device *apudev;
+		struct device_link *link;
+
+		apupower_node = of_find_compatible_node(
+					NULL, NULL, "mediatek,apusys_power");
+		if (!apupower_node) {
+			dev_warn(dev, "Can't find apu power node!\n");
+			return -EINVAL;
+		}
+
+		if (!of_device_is_available(apupower_node)) {
+			of_node_put(apupower_node);
+			goto skip_smi;
+		}
+
+		apudev = of_find_device_by_node(apupower_node);
+		if (!apudev) {
+			of_node_put(apupower_node);
+			return -EPROBE_DEFER;
+		}
+		link = device_link_add(&apudev->dev, dev, DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+		if (!link)
+			dev_err(dev, "Unable link %s.\n", apudev->name);
+
+		of_node_put(apupower_node);
+		goto skip_smi;
+	}
+
+skip_smi:
 	pm_runtime_enable(dev);
 
 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
@@ -1005,6 +1050,9 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		if (ret)
 			goto out_list_del;
 	}
+
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU))
+		return 0;
 
 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA)) {
 		#ifdef CONFIG_PCI
@@ -1174,6 +1222,16 @@ static const struct mtk_iommu_plat_data mt8192_data = {
 			   {0, 14, 16}, {0, 13, 18, 17}},
 };
 
+static const struct mtk_iommu_plat_data mt8195_data_apu = {
+	.m4u_plat       = M4U_MT8195,
+	.flags          = MTK_IOMMU_TYPE_APU,
+	.hw_list        = &apulist,
+	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
+	.iova_region    = mt8195_multi_dom_apu,
+	.iova_region_nr = ARRAY_SIZE(mt8195_multi_dom_apu),
+	.larbid_remap   = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}},
+};
+
 static const struct mtk_iommu_plat_data mt8195_data_vdo = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_SUB_COMM | OUT_ORDER_WR_EN |
@@ -1223,7 +1281,7 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
 	{ .compatible = "mediatek,mt8195-iommu-vdo", .data = &mt8195_data_vdo},
 	{ .compatible = "mediatek,mt8195-iommu-vpp", .data = &mt8195_data_vdp},
-	{ .compatible = "mediatek,mt8195-iommu-apu", .data = &mt8195_data_vdp},
+	{ .compatible = "mediatek,mt8195-iommu-apu", .data = &mt8195_data_apu},
 	{ .compatible = "mediatek,mt8195-iommu-infra", .data = &mt8195_data_infra},
 	{}
 };

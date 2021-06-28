@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95b99fe_33a09c42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-06-28T01:03:26Z",
+      "side": 1,
+      "message": "If I\u0027m understanding the code correctly, we\u0027re not really sharing memory with the host device (which IMO implies concurrent access by the guest and host). We\u0027re really just sending data to the host. In that case, what benefits does this provide over just using vsock?",
+      "range": {
+        "startLine": 13,
+        "startChar": 68,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "81229d60664e774ede56e52d112843a0e58cfced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cf732fe_2d4e9b9c",

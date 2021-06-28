@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f36c0f0_fbb0735a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-28T07:39:34Z",
+      "side": 0,
+      "message": "the change in this file should be in previous CL.",
+      "revId": "f365b1ce43092ee994fe676d48b2b0f49765fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

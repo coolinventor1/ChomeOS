@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57730938_2189722a",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-28T14:07:46Z",
+      "side": 1,
+      "message": "Yes, it\u0027s intentionally reversed.\nDPI1 is for HDMI_TX\nDPI0 is for digital video  out\n\nHere is the HW register definition of DISP_MUTEX0_CTL:\n[MSB:LSB]\u003d[2:0] is for Display Mutex0 SOF Source\n[MSB:LSB]\u003d[9:7] is for Display Mutex0 EOF Source\nTheir enumeration are the same as below:\n1 : DSI-0  (from VDOSYS0)\n2 : DSI-1  (from VDOSYS0)\n3 : DP_INTF (for eDP)  (from VDOSYS0)\n4 : DP_INTF (for DP)  (from VDOSYS1)\n5 : DPI (for HDMI_TX) (from VDOSYS1)\n6 : DPI (for digital video out) (from VDOSYS1)",
+      "parentUuid": "98ca1479_27b238a5",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "e43fa950bd7cffbba9dbe0df47858c3d6424dcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20143e2c_67624466",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-28T10:27:05Z",
       "side": 1,
       "message": "I may not get the full idea here so please correct me if I\u0027m wrong, but if we\u0027re doing bit-wise operations on top of them, shouldn\u0027t we use something like the following?\n\n  #define MT8195_MUTEX_SOF_DSI0\t\t\tBIT(1)\n  #define MT8195_MUTEX_SOF_DSI1\t\t\tBIT(2)\n  #define MT8195_MUTEX_SOF_DP_INTF0\t\tBIT(3)\n  ...\n  \n  #define MT8195_MUTEX_EOF_DSI0\t\t\t(MT8195_MUTEX_SOF_DSI0 \u003c\u003c 7)\n  #define MT8195_MUTEX_EOF_DSI1\t\t\t(MT8195_MUTEX_SOF_DSI1 \u003c\u003c 7)\n  ...\n\nAnd a side question, how is 7 determined? One nit is to make define it as well, e.g. MT8195_MUTEX_EOF_SHIFT",
+      "revId": "e43fa950bd7cffbba9dbe0df47858c3d6424dcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902524a2_d883e1e3",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-28T14:07:46Z",
+      "side": 1,
+      "message": "Because and MUTEX_SOF and MUTEX_EOF are on the same register but different field:\nMUTEX_SOF is from bit 0 to bit 2\nMUTEX_EOF is from bit 7 to bit 9\n\nAnd they have the same enumeration, so left shift 7 MUTEX_SOF is just equal to MUTE_EOF.\n\n\nMaybe replace it below is much better for reading:\n#define MT8195_MUTEX_EOF_CONVERT(val) (val \u003c\u003c 7)\n\n#define MT8195_MUTEX_EOF_DSI0\tMT8195_MUTEX_EOF_CONVERT(MT8195_MUTEX_SOF_DSI0)\n#define MT8195_MUTEX_EOF_DSI1\tMT8195_MUTEX_EOF_CONVERT(MT8195_MUTEX_SOF_DSI1)\n...\n\n\nShould I change this?",
+      "parentUuid": "20143e2c_67624466",
       "revId": "e43fa950bd7cffbba9dbe0df47858c3d6424dcbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

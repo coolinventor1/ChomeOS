@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd65472_be1f64bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-28T07:42:01Z",
+      "side": 1,
+      "message": "Extend commit message. For example: List the codec that each model uses.",
+      "revId": "d9e3a7b52484532f3be4d75cd6fe4605a033d06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

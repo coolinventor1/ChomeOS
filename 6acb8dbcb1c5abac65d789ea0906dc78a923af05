@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cd2fd8_75703592",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:28:03Z",
+      "side": 1,
+      "message": "Please fix the indentation before upstreaming.",
+      "revId": "6acb8dbcb1c5abac65d789ea0906dc78a923af05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4888f8_ded2024c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:28:03Z",
+      "side": 1,
+      "message": "nit: and short descriptions for other members since you\u0027re already adding the documentation here.",
+      "revId": "6acb8dbcb1c5abac65d789ea0906dc78a923af05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

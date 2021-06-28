@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd9bc27_160adf06",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-28T14:29:26Z",
+      "side": 1,
+      "message": "Maybe just re-use the settings of mt8183.\nBecause compatible name in the dts CL:2852859 is also use mt8183.\n\nI think the reason should ask the eDP owner: @Jitao.\nThis part will upstream by eDP owner.",
+      "parentUuid": "e5a0e35b_e98ede28",
+      "range": {
+        "startLine": 508,
+        "startChar": 27,
+        "endLine": 508,
+        "endChar": 33
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2589e2e_3a3abdf3",
@@ -65,6 +89,54 @@
         "startChar": 2,
         "endLine": 526,
         "endChar": 3
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8e80d1_ae5ed19d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-28T14:29:26Z",
+      "side": 1,
+      "message": "This issue is fix recently by CL:2982217.\nI\u0027ll fix it on upstream patch.",
+      "parentUuid": "c2c28e47_114151e6",
+      "range": {
+        "startLine": 526,
+        "startChar": 2,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8406aceb_d10ba4fa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-06-28T14:29:26Z",
+      "side": 1,
+      "message": "This issue is fix recently by CL:2982217.\nI\u0027ll fix it on upstream patch.\n\nThe mmsys is only indicated vdosys0 in the chip before, such as mt8183, mt8192, ...\nIn mt8195, mmsys is indicated vdosys0 and vdosys1, so we have to change the compatible name and also the behavior of mmsys.",
+      "parentUuid": "f2589e2e_3a3abdf3",
+      "range": {
+        "startLine": 526,
+        "startChar": 33,
+        "endLine": 526,
+        "endChar": 39
       },
       "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

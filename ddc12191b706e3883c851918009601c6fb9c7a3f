@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d095faa7_57cdc4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-06-28T15:11:33Z",
+      "side": 1,
+      "message": "Got test result from George that the test bitstream is passing with this fix.",
+      "revId": "ddc12191b706e3883c851918009601c6fb9c7a3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

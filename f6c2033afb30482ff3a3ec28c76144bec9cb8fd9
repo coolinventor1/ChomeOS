@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c270be15_0153f54b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-28T22:41:42Z",
+      "side": 1,
+      "message": "Pending verification on 4.14 target.",
+      "revId": "f6c2033afb30482ff3a3ec28c76144bec9cb8fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73641ccf_03337054",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-06-28T17:58:55Z",
       "side": 1,
       "message": "Tiny nit: looks like this isn\u0027t quite wrapped properly?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 32
+      },
+      "revId": "f6c2033afb30482ff3a3ec28c76144bec9cb8fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd91574_1a488f30",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-28T22:41:42Z",
+      "side": 1,
+      "message": "It was stylistic, I didn\u0027t want to leave an orphan or two.",
+      "parentUuid": "73641ccf_03337054",
       "range": {
         "startLine": 346,
         "startChar": 0,

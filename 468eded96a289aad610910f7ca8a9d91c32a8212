@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d072126_6f1754eb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:53:50Z",
+      "side": 0,
+      "message": "Don\u0027t delete it.",
+      "revId": "468eded96a289aad610910f7ca8a9d91c32a8212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

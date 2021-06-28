@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a0e35b_e98ede28",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:53:50Z",
+      "side": 1,
+      "message": "mt8195?",
+      "range": {
+        "startLine": 508,
+        "startChar": 27,
+        "endLine": 508,
+        "endChar": 33
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2589e2e_3a3abdf3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:53:50Z",
+      "side": 1,
+      "message": "mmsys? Otherwise the it\u0027d be better to name the data as mt8195_vdosys_driver_data",
+      "range": {
+        "startLine": 526,
+        "startChar": 33,
+        "endLine": 526,
+        "endChar": 39
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c28e47_114151e6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-28T10:53:50Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 526,
+        "startChar": 2,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "c533be4d50ad752623f47e2a8a03e51c076dd84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

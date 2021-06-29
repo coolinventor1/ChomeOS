@@ -1010,6 +1010,7 @@ static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
 	}
 
 	dev_dbg(port->dev, "resume done\n");
+	mdelay(100);
 
 	return 0;
 }

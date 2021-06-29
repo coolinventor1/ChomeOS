@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8d9cf1_dbac68bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-29T10:53:07Z",
+      "side": 1,
+      "message": "kakadu-sku22 is not in this change. remove this line or add kakadu-sku22.dts",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "d7baeba78d58ecc356169e111aeedf2467a9a35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

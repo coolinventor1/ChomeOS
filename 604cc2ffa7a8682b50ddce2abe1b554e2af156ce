@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3fc411_91d49e06",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1340192
+      },
+      "writtenOn": "2021-06-29T10:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d9f193_00db3930",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 57
+      },
+      "revId": "604cc2ffa7a8682b50ddce2abe1b554e2af156ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f215ffe_8fc19841",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "AFAIR, The error is: mt8183_mt6358_ts3a227 mt8183-mt6358-ts3a227e-max98357a: mt8183_mt6358_ts3a227_max98357_dev_probe Can\u0027t find pin state wov -19",
       "parentUuid": "2f215ffe_8fc19841",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "604cc2ffa7a8682b50ddce2abe1b554e2af156ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646707d1_2b1a4a8a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1340192
+      },
+      "writtenOn": "2021-06-29T10:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca3bd41_5e223e51",
       "range": {
         "startLine": 133,
         "startChar": 2,

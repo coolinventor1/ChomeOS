@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38896ea6_47677dfc",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-29T07:59:52Z",
+      "side": 1,
+      "message": "Could we just write the register directly without the single-entry array?",
+      "revId": "5a3074d0c3e340cfdd5a218d73037207b05d2f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f481d78_9de81c3d",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-29T07:59:52Z",
+      "side": 1,
+      "message": "nit: cur_mbus_index to make it consistent with cur_mode? Would it also make sense to put it just below cur_mode?",
+      "revId": "5a3074d0c3e340cfdd5a218d73037207b05d2f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87262529_1b1285cc",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-29T07:59:52Z",
+      "side": 1,
+      "message": "Should it be ARRAY_SIZE() - 1?\n\nAlso nit, personally I\u0027d just fold the initialization into the loop.",
+      "revId": "5a3074d0c3e340cfdd5a218d73037207b05d2f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a436c5_3fafb3cc",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-29T07:59:52Z",
+      "side": 1,
+      "message": "Do we need the per-mode default mbus? If not, we could change the loop above to index \u003e 0, so that [0] is used naturally as a fallback.",
+      "revId": "5a3074d0c3e340cfdd5a218d73037207b05d2f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17f7686_e59f0f55",
+        "filename": "drivers/media/i2c/ov8856.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-29T07:59:52Z",
+      "side": 1,
+      "message": "nit: We could have a loop to make the code future proof.",
+      "revId": "5a3074d0c3e340cfdd5a218d73037207b05d2f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

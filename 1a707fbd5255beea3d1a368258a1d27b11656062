@@ -34,6 +34,24 @@
       "parentUuid": "1798dee5_e71f303b",
       "revId": "1a707fbd5255beea3d1a368258a1d27b11656062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d909459_a546bded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-06-29T16:09:39Z",
+      "side": 1,
+      "message": "More merge conflicts - please fix them. And please hit CQ Dry Run (CQ+1) to test your patch series.",
+      "parentUuid": "baf15020_d0966047",
+      "revId": "1a707fbd5255beea3d1a368258a1d27b11656062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

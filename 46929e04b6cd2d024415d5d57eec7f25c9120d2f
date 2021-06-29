@@ -69,6 +69,24 @@
       "message": "\"mediatek,pull-up{down}-adv\" is used for i2c specail pins.\nbias-disable, bias-pull-down, bias-pull-up, is used for generic pins.",
       "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6645562_75fd4468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-29T04:13:00Z",
+      "side": 1,
+      "message": "Right, the issue we see is on i2c pin.\nI tried to switch these i2c pin ctrl to bias-pull-up and it seems works. \nCan you help us check if mt8183 i2c pin control supports PUPD register. Based on our boards, they all fail on err \u003d mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_PUPD, arg); thus ends up in the fallback path. \n\nIf mt8183 i2c pin doesn\u0027t support PUPD, perhaps we should change in dts.",
+      "parentUuid": "2ff30573_0ce937f4",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

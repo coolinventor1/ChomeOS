@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2ce498_9b626342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2021-06-29T08:27:38Z",
+      "side": 1,
+      "message": "hi @Fei Shao,\nthis patch is also related to b:188612934",
+      "revId": "a38a4c3776d446d5477f2b400e1ada67372860e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

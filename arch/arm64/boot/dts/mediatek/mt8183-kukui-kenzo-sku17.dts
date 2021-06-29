@@ -12,6 +12,7 @@
 	compatible = "google,juniper-sku17", "google,juniper", "mediatek,mt8183";
 };
 
+<<<<<<< HEAD   (673afa UPSTREAM: drm/bridge: anx7625: Tune K value for IVO panel)
 &i2c0 {
 	touchscreen@40 {
 		compatible = "hid-over-i2c";
@@ -26,4 +27,8 @@
 		post-power-on-delay-ms = <70>;
 		hid-descr-addr = <0x0001>;
 	};
+=======
+&i2c2 {
+	mediatek,default-timing-adjust;
+>>>>>>> CHANGE (d6cbfd CHROMIUM: arm64: dts: mt8183: kenzo: add default-timing-adju)
 };

@@ -16,6 +16,24 @@
       "message": "case MTK_PIN_CONFIG_PU_ADV:\n\tcase MTK_PIN_CONFIG_PD_ADV:\n\t\tif (hw-\u003esoc-\u003eadv_pull_set) {\n\t\t\tbool pullup;\n\n\t\t\tpullup \u003d param \u003d\u003d MTK_PIN_CONFIG_PU_ADV;\n\t\t\terr \u003d hw-\u003esoc-\u003eadv_pull_set(hw, desc, pullup,\n\t\t\t\t\t\t    arg);\n\t\t} else\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\nmtk_pinconf_adv_pull_set is used only for PUPD/R0/R1 type. the blow flow in the function is not execute in 8183.\n\nNormal generic type, it will use the flow:\n\ncase PIN_CONFIG_BIAS_DISABLE:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 0, MTK_DISABLE);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\tcase PIN_CONFIG_BIAS_PULL_UP:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 1, arg);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\tcase PIN_CONFIG_BIAS_PULL_DOWN:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 0, arg);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\n.bias_set_combo \u003d mtk_pinconf_bias_set_combo,\n.bias_get_combo \u003d mtk_pinconf_bias_get_combo,\n\nso we don\u0027t need add the patch",
       "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ce0eb0_7698ba4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-29T03:24:25Z",
+      "side": 1,
+      "message": "In mt8183, we have these nodes, so this path is executed on mt8183:\n\ti2c0_pins: i2c0 {\n\t\tpins_bus {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO82__FUNC_SDA0\u003e,\n\t\t\t\t \u003cPINMUX_GPIO83__FUNC_SCL0\u003e;\n\t\t\tmediatek,pull-up-adv \u003d \u003c3\u003e;\n\t\t\tmediatek,drive-strength-adv \u003d \u003c00\u003e;\n\t\t};\n\t};\n\n\ti2c1_pins: i2c1 {\n\t\tpins_bus {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO81__FUNC_SDA1\u003e,\n\t\t\t\t \u003cPINMUX_GPIO84__FUNC_SCL1\u003e;\n\t\t\tmediatek,pull-up-adv \u003d \u003c3\u003e;\n\t\t\tmediatek,drive-strength-adv \u003d \u003c00\u003e;\n\t\t};\n\t};\n\n...\n\n\ti2c3_pins: i2c3 {\n\t\tpins_bus {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO50__FUNC_SCL3\u003e,\n\t\t\t\t \u003cPINMUX_GPIO51__FUNC_SDA3\u003e;\n\t\t\tmediatek,pull-up-adv \u003d \u003c3\u003e;\n\t\t\tmediatek,drive-strength-adv \u003d \u003c00\u003e;\n\t\t};\n\t};\n\n...\n\n\ti2c5_pins: i2c5 {\n\t\tpins_bus {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO48__FUNC_SCL5\u003e,\n\t\t\t\t \u003cPINMUX_GPIO49__FUNC_SDA5\u003e;\n\t\t\tmediatek,pull-up-adv \u003d \u003c3\u003e;\n\t\t\tmediatek,drive-strength-adv \u003d \u003c00\u003e;\n\t\t};\n\t};",
+      "parentUuid": "5f1ef2e1_1a0c2571",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

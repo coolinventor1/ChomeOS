@@ -34,6 +34,24 @@
       "parentUuid": "ef2ce498_9b626342",
       "revId": "a38a4c3776d446d5477f2b400e1ada67372860e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cf7a42_e131c4f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-29T09:49:20Z",
+      "side": 1,
+      "message": "You can\u0027t just edit the message.  The stack needs to rebase.",
+      "parentUuid": "d1cbc128_ad29fad6",
+      "revId": "a38a4c3776d446d5477f2b400e1ada67372860e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

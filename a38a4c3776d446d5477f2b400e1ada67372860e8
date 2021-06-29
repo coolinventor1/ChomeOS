@@ -52,6 +52,24 @@
       "parentUuid": "d1cbc128_ad29fad6",
       "revId": "a38a4c3776d446d5477f2b400e1ada67372860e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83997720_4b2dc645",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-29T10:10:59Z",
+      "side": 1,
+      "message": "Oh I thought CQ will just pick up the edited commit messages after examining the patches, maybe I had a wrong impression.",
+      "parentUuid": "25cf7a42_e131c4f9",
+      "revId": "a38a4c3776d446d5477f2b400e1ada67372860e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

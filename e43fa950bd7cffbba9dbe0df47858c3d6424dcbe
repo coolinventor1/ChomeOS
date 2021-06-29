@@ -81,6 +81,24 @@
       "parentUuid": "20143e2c_67624466",
       "revId": "e43fa950bd7cffbba9dbe0df47858c3d6424dcbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7463e8d4_f37f450a",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-29T04:55:55Z",
+      "side": 1,
+      "message": "Oh got it, so for example the binary form of \"MT8195_MUTEX_SOF_DPI0 | MT8195_MUTEX_EOF_DPI0\" is expected to be 0b1100000110.\n(I was imagining something like 0b10000001000000)\n\n\nJust changed my mind on the nit thing - it\u0027s up to you to stay unchanged or use \"MT8195_MUTEX_EOF_CONVERT\" instead.\nThe current \"\u003c\u003c 7\" approach at least keeps the definition style consistent so I\u0027m good with it too.",
+      "parentUuid": "902524a2_d883e1e3",
+      "revId": "e43fa950bd7cffbba9dbe0df47858c3d6424dcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

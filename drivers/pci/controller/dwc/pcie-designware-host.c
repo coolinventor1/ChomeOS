@@ -61,6 +61,11 @@ irqreturn_t dw_handle_msi_irq(struct pcie_port *pp)
 	irqreturn_t ret = IRQ_NONE;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 
+	if (pci->suspending) {
+		dev_dbg(pci->dev, "PCIe is currently suspending.\n");
+		return IRQ_HANDLED;
+	}
+
 	num_ctrls = pp->num_vectors / MAX_MSI_IRQS_PER_CTRL;
 
 	for (i = 0; i < num_ctrls; i++) {
@@ -301,12 +306,14 @@ int dw_pcie_host_init(struct pcie_port *pp)
 
 	raw_spin_lock_init(&pci->pp.lock);
 
-	cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
-	if (cfg_res) {
-		pp->cfg0_size = resource_size(cfg_res);
-		pp->cfg0_base = cfg_res->start;
-	} else if (!pp->va_cfg0_base) {
-		dev_err(dev, "Missing *config* reg space\n");
+	if (pp->suspending != true) {
+		cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
+		if (cfg_res) {
+			pp->cfg0_size = resource_size(cfg_res);
+			pp->cfg0_base = cfg_res->start;
+		} else if (!pp->va_cfg0_base) {
+			dev_err(dev, "Missing *config* reg space\n");
+		}
 	}
 
 	if (!pci->dbi_base) {
@@ -407,6 +414,9 @@ int dw_pcie_host_init(struct pcie_port *pp)
 			}
 		}
 	}
+
+	if (pp->suspending == true)
+		bridge = pp->bridge;
 
 	/* Set default bus ops */
 	bridge->ops = &dw_pcie_ops;

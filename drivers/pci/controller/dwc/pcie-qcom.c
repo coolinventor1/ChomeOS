@@ -32,6 +32,9 @@
 #include "pcie-designware.h"
 
 #define PCIE20_PARF_SYS_CTRL			0x00
+#define PCIE20_PARF_PM_STTS			0x24
+#define PCIE20_PARF_PM_CTRL			0x20
+
 #define MST_WAKEUP_EN				BIT(13)
 #define SLV_WAKEUP_EN				BIT(12)
 #define MSTR_ACLK_CGC_DIS			BIT(10)
@@ -44,10 +47,13 @@
 #define PCIE20_PARF_PHY_CTRL			0x40
 #define PHY_CTRL_PHY_TX0_TERM_OFFSET_MASK	GENMASK(20, 16)
 #define PHY_CTRL_PHY_TX0_TERM_OFFSET(x)		((x) << 16)
+#define PHY_POWER_DOWN_CONTROL			0x04
 
 #define PCIE20_PARF_PHY_REFCLK			0x4C
 #define PHY_REFCLK_SSP_EN			BIT(16)
 #define PHY_REFCLK_USE_PAD			BIT(12)
+
+#define PORT_LOGIC_MSI_CTRL_INT_0_EN	0x828
 
 #define PCIE20_PARF_DBI_BASE_ADDR		0x168
 #define PCIE20_PARF_SLV_ADDR_SPACE_SIZE		0x16C
@@ -199,6 +205,7 @@ struct qcom_pcie {
 	struct phy *phy;
 	struct gpio_desc *reset;
 	const struct qcom_pcie_ops *ops;
+	u32 msi_ctrl_int;
 };
 
 #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
@@ -1553,6 +1560,8 @@ static int qcom_pcie_probe(struct platform_device *pdev)
 		goto err_pm_runtime_put;
 	}
 
+	pp->suspending = false;
+
 	return 0;
 
 err_pm_runtime_put:
@@ -1561,6 +1570,140 @@ err_pm_runtime_put:
 
 	return ret;
 }
+
+static void qcom_pcie_host_disable(struct device *dev)
+{
+	struct qcom_pcie *pcie = dev_get_drvdata(dev);
+	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+	int ret = 0;
+
+	qcom_ep_reset_assert(pcie);
+
+	ret = reset_control_assert(res->pci_reset);
+	if (ret < 0) {
+		dev_err(dev, "cannot deassert pci reset\n");
+	}
+
+	usleep_range(1000, 1500);
+
+	ret = reset_control_deassert(res->pci_reset);
+	if (ret < 0) {
+		dev_err(dev, "cannot deassert pci reset\n");
+	}
+
+	/* Put PHY into POWER DOWN state: active low  */
+	phy_power_off(pcie->phy);
+
+	/* deinit pcie host */
+	pcie->ops->deinit(pcie);
+
+	/* pipe-clk mux to switch between pipe_clk and XO in
+	 * system suspend and phy init/resume.
+	 */
+	clk_set_parent(res->gcc_pcie_1_pipe_clk_src, res->ref_clk_src);
+}
+
+static int __maybe_unused qcom_pcie_pm_suspend(struct device *dev)
+{
+	int ret = 0;
+	u32 val = 0, poll_val = 0;
+	uint64_t l23_rdy_poll_timeout = 100000;
+	unsigned long irqsave_flags;
+	struct qcom_pcie *pcie = dev_get_drvdata(dev);
+	struct dw_pcie *pci = pcie->pci;
+	struct pcie_port *pp = &pci->pp;
+
+	if (pci->suspending == true) {
+		dev_err(dev, "PCIe: Already suspended %s () \n", __func__);
+		return 0;
+	}
+
+	if (!dw_pcie_link_up(pci)) {
+		dev_dbg(dev, "PCIe: power has been turned off already.\n");
+		return ret;
+	}
+
+	dw_pcie_host_deinit(pp);
+
+
+	/* Save MSI interrupt vector */
+	pcie->msi_ctrl_int = readl(pci->dbi_base + PORT_LOGIC_MSI_CTRL_INT_0_EN);
+
+	/* Clear PARF PM control bit to enter L1 state */
+	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
+	val &= ~BIT(5);
+	writel(val, pcie->parf + PCIE20_PARF_PM_CTRL);
+
+	/* Send PME_TURNOFF_MSG */
+	val = readl(pcie->elbi + PCIE20_ELBI_SYS_CTRL);
+	val |= BIT(4);
+	writel(val, pcie->elbi + PCIE20_ELBI_SYS_CTRL);
+
+	dev_err(dev, "PCIe: PME_TURNOFF_MSG is sent out\n");
+
+	ret = readl_poll_timeout((pcie->parf + PCIE20_PARF_PM_STTS), poll_val,
+					(poll_val & BIT(5)), 10000, l23_rdy_poll_timeout);
+
+	dev_info(dev, "PCIe: PCIE20_PARF_PM_STTS is 0x%x.\n",
+		readl_relaxed(pcie->parf + PCIE20_PARF_PM_STTS));
+
+	if(!ret)
+		dev_err(dev, "PCIe: PM_Enter_L23 is received\n");
+	else
+		dev_dbg(dev, "PCIe: PM_Enter_L23 is NOT received\n");
+
+	dev_err(dev, "PCIe: Exited %s () \n", __func__);
+
+	pm_runtime_disable(dev);
+
+	qcom_pcie_host_disable(dev);
+
+	qcom_ep_reset_deassert(pcie);
+
+	pci->suspending = true;
+	pp->suspending = true;
+
+	return ret;
+}
+
+/* Resume the PCIe link */
+static int __maybe_unused qcom_pcie_pm_resume(struct device *dev)
+{
+	int ret = 0;
+	struct qcom_pcie *pcie = dev_get_drvdata(dev);
+	struct dw_pcie *pci = pcie->pci;
+	struct pcie_port *pp = &pci->pp;
+	struct pci_bus *child;
+	struct pci_host_bridge *bridge = pp->bridge;
+
+	dev_dbg(dev, "PCIe: PM : Resume callback called\n");
+
+	if (pci->suspending == false) {
+		dev_err(dev, "PCIe: Already resume %s () \n", __func__);
+		return 0;
+	}
+
+	ret = phy_init(pcie->phy);
+	if (ret) {
+		dev_err(dev,"Failed to init PHY\n");
+	}
+
+	ret = dw_pcie_host_init(pp);
+	if (ret) {
+		dev_err(dev, "cannot initialize host\n");
+ 	}
+
+	/* restore MSI state */
+	writel(pcie->msi_ctrl_int, pci->dbi_base + PORT_LOGIC_MSI_CTRL_INT_0_EN);
+
+	pci->suspending = false;
+
+	return ret;
+}
+
+static const struct dev_pm_ops qcom_pcie_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(qcom_pcie_pm_suspend, qcom_pcie_pm_resume)
+};
 
 static const struct of_device_id qcom_pcie_match[] = {
 	{ .compatible = "qcom,pcie-apq8084", .data = &ops_1_0_0 },
@@ -1592,6 +1735,7 @@ static struct platform_driver qcom_pcie_driver = {
 	.probe = qcom_pcie_probe,
 	.driver = {
 		.name = "qcom-pcie",
+		.pm	= &qcom_pcie_pm_ops,
 		.suppress_bind_attrs = true,
 		.of_match_table = qcom_pcie_match,
 	},

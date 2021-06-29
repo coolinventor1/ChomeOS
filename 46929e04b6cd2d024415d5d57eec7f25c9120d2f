@@ -34,6 +34,24 @@
       "parentUuid": "5f1ef2e1_1a0c2571",
       "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b411c249_002a4f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-06-29T03:46:13Z",
+      "side": 1,
+      "message": "This is in Documentation/devicetree/bindings/pinctrl/pinctrl-mt8183.txt:\n\n```\n- GENERIC_PINCONFIG: is the generic pinconfig options to use, bias-disable,\n    bias-pull-down, bias-pull-up, input-enable, input-disable, output-low,\n    output-high, input-schmitt-enable, input-schmitt-disable\n    and drive-strength are valid.\n\n    Some special pins have extra pull up strength, there are R0 and R1 pull-up\n    resistors available, but for user, it\u0027s only need to set R1R0 as 00, 01,\n    10 or 11. So It needs config \"mediatek,pull-up-adv\" or\n    \"mediatek,pull-down-adv\" to support arguments for those special pins.\n    Valid arguments are from 0 to 3.\n    \n``` \nShould mt8183 use mediatek,pull-up{down}-adv? If not, this should be removed from documentation?",
+      "parentUuid": "31ce0eb0_7698ba4d",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

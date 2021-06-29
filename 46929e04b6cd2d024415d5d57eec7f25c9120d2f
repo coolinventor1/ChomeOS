@@ -52,6 +52,23 @@
       "parentUuid": "31ce0eb0_7698ba4d",
       "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff30573_0ce937f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-06-29T04:10:13Z",
+      "side": 1,
+      "message": "\"mediatek,pull-up{down}-adv\" is used for i2c specail pins.\nbias-disable, bias-pull-down, bias-pull-up, is used for generic pins.",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

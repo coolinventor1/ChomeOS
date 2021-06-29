@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1ef2e1_1a0c2571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-06-29T01:08:19Z",
+      "side": 1,
+      "message": "case MTK_PIN_CONFIG_PU_ADV:\n\tcase MTK_PIN_CONFIG_PD_ADV:\n\t\tif (hw-\u003esoc-\u003eadv_pull_set) {\n\t\t\tbool pullup;\n\n\t\t\tpullup \u003d param \u003d\u003d MTK_PIN_CONFIG_PU_ADV;\n\t\t\terr \u003d hw-\u003esoc-\u003eadv_pull_set(hw, desc, pullup,\n\t\t\t\t\t\t    arg);\n\t\t} else\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\nmtk_pinconf_adv_pull_set is used only for PUPD/R0/R1 type. the blow flow in the function is not execute in 8183.\n\nNormal generic type, it will use the flow:\n\ncase PIN_CONFIG_BIAS_DISABLE:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 0, MTK_DISABLE);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\tcase PIN_CONFIG_BIAS_PULL_UP:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 1, arg);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\tcase PIN_CONFIG_BIAS_PULL_DOWN:\n\t\tif (hw-\u003esoc-\u003ebias_set_combo)\n\t\t\terr \u003d hw-\u003esoc-\u003ebias_set_combo(hw, desc, 0, arg);\n\t\telse\n\t\t\terr \u003d -ENOTSUPP;\n\t\tbreak;\n\n.bias_set_combo \u003d mtk_pinconf_bias_set_combo,\n.bias_get_combo \u003d mtk_pinconf_bias_get_combo,\n\nso we don\u0027t need add the patch",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

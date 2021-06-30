@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd62512b_d8da69cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2021-06-30T07:25:29Z",
+      "side": 1,
+      "message": "Drew - could you please help us verify that this doesn\u0027t break anything on Monkey Island?",
+      "revId": "e6bd6a740f1819cc8e4d506833fac60b82d02165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

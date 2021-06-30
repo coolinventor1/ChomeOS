@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa402ec_1ce85e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-06-30T23:17:14Z",
+      "side": 1,
+      "message": "Thanks for this. seems fine. Please see Sean\u0027s comments (I would advise looking at git log for examples)",
+      "revId": "025def41e150f1419c7b052a6041fbac261910c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

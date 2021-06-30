@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f95fcddb_4436075a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#45: FILE: drivers/media/platform/camx/cam_cdm/cam_cdm_util.c:369:\n+\tif (!reg_cont-\u003ecount ||\n \t\t(((reg_cont-\u003ecount * sizeof(uint32_t)) +\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#54: FILE: drivers/media/platform/camx/cam_cdm/cam_cdm_util.c:400:\n+\tif (!reg_random-\u003ecount ||\n \t\t(((reg_random-\u003ecount * (sizeof(uint32_t) * 2)) +\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#66: FILE: drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c:1231:\n+\tuint32_t client_indx;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027\n#67: FILE: drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c:1232:\n+\tint32_t idx \u003d -1;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#88: FILE: drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c:1265:\n+\tif (rc || idx \u003c 0 || !CAM_CPAS_CLIENT_VALID(client_indx) ||\n \t\tCAM_CPAS_CLIENT_REGISTERED(cpas_core, client_indx)) {\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#133: FILE: drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c:237:\n+\tuint32_t rm_idx;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#155: FILE: drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c:892:\n+\tuint32_t wm_idx;\n\ntotal: 0 errors, 0 warnings, 7 checks, 141 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c61e2272_0e058a2f",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9cb6de9a_79915406",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "76465df8_10ad1f8a",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "87b130a4_3758ae86",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "abe40234_a4bf9386",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1296fcac_0f7b388d",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ad16bc3_1b170876",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-30T13:14:55Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "aa2a03504502c2cd118eb448bee59a0bacbc7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

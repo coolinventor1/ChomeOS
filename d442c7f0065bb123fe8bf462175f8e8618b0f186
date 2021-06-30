@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d30e05_10695340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-06-30T20:05:37Z",
+      "side": 1,
+      "message": "Hmm... it seems strange the __weak version of the function isn\u0027t considered a prototype too,\n\nThis doesn\u0027t seem to be a problem on v4.14, otherwise lkp should report the same error for kvm_arch_pre_destroy_vm().\n\n$ git grep kvm_arch_pre_destroy_vm\narch/x86/kvm/x86.c:void kvm_arch_pre_destroy_vm(struct kvm *kvm)\nvirt/kvm/kvm_main.c:void __weak kvm_arch_pre_destroy_vm(struct kvm *kvm)\nvirt/kvm/kvm_main.c:    kvm_arch_pre_destroy_vm(kvm);",
+      "revId": "d442c7f0065bb123fe8bf462175f8e8618b0f186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

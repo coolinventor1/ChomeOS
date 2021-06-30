@@ -105,6 +105,24 @@
       "parentUuid": "b6645562_75fd4468",
       "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662a4054_119a94a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-06-30T03:41:04Z",
+      "side": 1,
+      "message": "These i2c pins don\u0027t support PUPD register.",
+      "parentUuid": "2263a5c2_401d5efe",
+      "revId": "46929e04b6cd2d024415d5d57eec7f25c9120d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

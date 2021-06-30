@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a88e0d_fe924c0b",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T05:41:39Z",
+      "side": 1,
+      "message": "Why not just obj-$(CONFIG_MTK_DPTX_SUPPORT) +\u003d ... ?\n\nIf MTK_DPTX_SUPPORT doesn\u0027t support modules, it should be a bool but not tristate.",
+      "revId": "9ac114780ce54bfa128bc212df50552148548df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

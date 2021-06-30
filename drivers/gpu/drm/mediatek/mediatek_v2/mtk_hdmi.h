@@ -318,4 +318,6 @@ struct mtk_hdmi_info {
 
 int mtk_hdmi_update_hdmi_info_property(struct mtk_hdmi *hdmi);
 
+extern struct drm_display_mode mode_1920x1080_60hz_16v9;
+
 #endif /* _MTK_HDMI_CTRL_H */

@@ -874,6 +874,10 @@ static int mtk_hdmi_video_change_vpll(struct mtk_hdmi *hdmi, u32 clock)
 	unsigned long rate;
 	int ret;
 
+	if (__clk_is_enabled(hdmi->clk[MTK_HDMI_CLK_HDMI_TXPLL]) == true)
+		clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_TXPLL]);
+	udelay(10);
+
 	/* The DPI driver already should have set TVDPLL to the correct rate */
 	ret = clk_set_rate(hdmi->clk[MTK_HDMI_CLK_HDMI_TXPLL], clock);
 	if (ret) {
@@ -2584,6 +2588,9 @@ static const struct drm_connector_helper_funcs
 static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge, enum drm_bridge_attach_flags flags)
 {
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
+	struct drm_bridge *hdmi_bridge = &hdmi->bridge;
+	const struct drm_bridge_funcs *bridge_funs = hdmi->bridge.funcs;
+	struct drm_display_mode *mode;
 	int ret;
 
 	HDMI_LOG("start\n");
@@ -2612,7 +2619,13 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge, enum drm_bridge_att
 	mtk_hdmi_connetor_init_property(bridge->dev, &hdmi->conn);
 
 	pm_runtime_enable(hdmi->dev);
-	mtk_hdmi_enable_disable(hdmi, true);
+	ret = pm_runtime_get_sync(hdmi->dev);
+	HDMI_LOG("[pm]Power Domain On %d\n", ret);
+	mtk_hdmi_clk_enable(hdmi);
+	mode = &mode_1920x1080_60hz_16v9;
+	hdmi_bridge->funcs->mode_set(hdmi_bridge, NULL, mode);
+	clk_set_rate(hdmi->clk[MTK_HDMI_CLK_HDMI_TXPLL], mode_1920x1080_60hz_16v9.clock * 1000);
+	clk_prepare_enable(hdmi->clk[MTK_HDMI_CLK_HDMI_TXPLL]);
 
 	HDMI_LOG("end\n");
 

@@ -1530,8 +1530,6 @@
 				 <&pericfg_ao CLK_PERI_AO_FLASHIF_FLASH>,
 				 <&pericfg_ao CLK_PERI_AO_FLASHIF_BUS>;
 			clock-names = "spi", "sf", "axi";
-			assigned-clocks = <&topckgen CLK_TOP_SPINOR_SEL>;
-			assigned-clock-parents = <&clk26m>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4b8025_12f43209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-06-30T03:27:24Z",
+      "side": 1,
+      "message": "This one got dropped from the list because of CQ failure. Apparently the linux/relay.h does not has this recent change, probably we will need this patch later when a kernel sync happens.\n\nAuthor: Jani Nikula \u003cjani.nikula@intel.com\u003e\nDate:   Tue Dec 15 20:45:57 2020 -0800\n\n    relay: allow the use of const callback structs\n    \n    None of the relay users require the use of mutable structs for callbacks,\n    however the relay code does.  Instead of assigning the default callback\n    for subbuf_start, add a wrapper to conditionally call the client callback\n    if available, and fall back to default behaviour otherwise.\n    \n    This lets all relay users make their struct rchan_callbacks const data.\n    \n    [jani.nikula@intel.com: cleanups, per Christoph]\n      Link: https://lkml.kernel.org/r/20201124115412.32402-1-jani.nikula@intel.com\n",
+      "revId": "1484b4d6b1faa2b9873a0a7e4670dc2c35db99c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

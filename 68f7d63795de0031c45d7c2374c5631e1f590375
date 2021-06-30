@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4f1a51_a9dd8ab7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "Note: Drop this if this will not be used in the end.",
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac8694c_b7c1272a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "duplicated?",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 25
+      },
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5d4fac_5d547518",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 343,
+        "startChar": 31,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d9c8c9_0d66b87f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "nit: space (and for other mtk_ddp_write_relaxed() here and there)",
+      "range": {
+        "startLine": 347,
+        "startChar": 31,
+        "endLine": 347,
+        "endChar": 32
+      },
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340a3efa_9e599c07",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "(x+2)/3*3 makes sense, however I\u0027m don\u0027t know if 128*3 is intended.\n\n(Just a soft reminder that be careful with the calculation here)",
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715dea52_fd155428",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "Is one of init_delay_height_min or init_delay_height unnecessary?",
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea578450_5f08694c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T04:02:27Z",
+      "side": 1,
+      "message": "I\u0027m don\u0027t know if this is normal in the DRM drivers, but it\u0027d be better to define these magic values with meaningful names.",
+      "range": {
+        "startLine": 459,
+        "startChar": 24,
+        "endLine": 459,
+        "endChar": 34
+      },
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

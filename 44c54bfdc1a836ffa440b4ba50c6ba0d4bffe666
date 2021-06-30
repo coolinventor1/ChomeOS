@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acebfdd_d65d3ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-06-30T02:57:30Z",
+      "side": 1,
+      "message": "The BDF has been pushed by Qcom to upstream so now we can take this change. Cong, I see merge conflict on this change. Can you fix the conflict and upload a new patch.",
+      "revId": "44c54bfdc1a836ffa440b4ba50c6ba0d4bffe666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

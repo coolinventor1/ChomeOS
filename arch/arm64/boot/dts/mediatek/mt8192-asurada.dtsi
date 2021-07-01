@@ -438,7 +438,7 @@
 		vdd10-supply = <&pp1000_mipibrdg>;
 		vdd18-supply = <&pp1800_mipibrdg>;
 		vdd33-supply = <&pp3300_mipibrdg>;
-
+		force_dsi_end_without_null;
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;

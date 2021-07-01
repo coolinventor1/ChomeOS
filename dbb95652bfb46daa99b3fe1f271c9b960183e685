@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf4eaa9_63932552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-01T02:18:33Z",
+      "side": 1,
+      "message": "Hi, what is the motivation for the patch?  Do you have an associated bug?",
+      "revId": "dbb95652bfb46daa99b3fe1f271c9b960183e685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

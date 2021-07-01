@@ -325,6 +325,7 @@
 
 &dsi0 {
 	status = "okay";
+	force_dsi_end_without_null;
 	#address-cells = <1>;
 	#size-cells = <0>;
 
@@ -438,7 +439,6 @@
 		vdd10-supply = <&pp1000_mipibrdg>;
 		vdd18-supply = <&pp1800_mipibrdg>;
 		vdd33-supply = <&pp3300_mipibrdg>;
-
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;

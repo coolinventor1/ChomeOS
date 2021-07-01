@@ -16,6 +16,23 @@
       "message": "Here\u0027s the backport to chromeos-5.4. Low priority, just landing per earlier discussion in crrev/c/2827023 to avoid diverging virtgpu in general.",
       "revId": "bfa8692e94514d33d84c9a55487329d651f78deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad3d664_875302a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443168
+      },
+      "writtenOn": "2021-07-01T18:55:42Z",
+      "side": 1,
+      "message": "Something hit the Arc tests hard recently on a few boards (I think b/192019034). The problem seems to persist today. I think we\u0027ll have to wait a few days to submit this once the blocking issue is worked out.",
+      "revId": "bfa8692e94514d33d84c9a55487329d651f78deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

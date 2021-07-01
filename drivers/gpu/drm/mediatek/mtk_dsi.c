@@ -198,6 +198,8 @@ struct mtk_dsi {
 
 	u32 data_rate;
 	u32 da_trail_delta;
+	/* force dsi line end without dsi_null data */
+	bool force_dsi_end_without_null;
 
 	unsigned long mode_flags;
 	enum mipi_dsi_pixel_format format;
@@ -521,6 +523,13 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	} else if (signed_hbp_byte < MIN_HBP_BYTE) {
 		horizontal_frontporch_byte -= MIN_HBP_BYTE - signed_hbp_byte;
 		horizontal_backporch_byte = MIN_HBP_BYTE;
+	}
+
+	if (dsi->force_dsi_end_without_null) {
+		horizontal_sync_active_byte = roundup(horizontal_sync_active_byte, dsi->lanes) - 2;
+		horizontal_frontporch_byte = roundup(horizontal_frontporch_byte, dsi->lanes) - 2;
+		horizontal_backporch_byte = roundup(horizontal_backporch_byte, dsi->lanes) - 2;
+		horizontal_backporch_byte -= (vm->hactive * dsi_tmp_buf_bpp + 2) % dsi->lanes;
 	}
 
 	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
@@ -1125,6 +1134,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.funcs = &mtk_dsi_bridge_funcs;
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
+
+	dsi->force_dsi_end_without_null = of_property_read_bool(dev->of_node,
+								"force_dsi_end_without_null");
 
 	drm_bridge_add(&dsi->bridge);
 

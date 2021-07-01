@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5135770c_46c4ea21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-01T23:53:06Z",
+      "side": 1,
+      "message": "Nit: Patch at least does not apply on Linus tree with minor macro merge confict:\n\n++\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n +#define KVM_FEATURE_ASYNC_PF_INT      14\n +#define KVM_FEATURE_MSI_EXT_DEST_ID   15\n +#define KVM_FEATURE_HC_MAP_GPA_RANGE  16\n +#define KVM_FEATURE_MIGRATION_CONTROL 17\n++\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n+ #define KVM_FEATURE_PREEMPT_COUNT     16\n++\u003e\u003e\u003e\u003e\u003e\u003e\u003e ee56ba66598d ([RFC] kvm,x86: Report preempt_count to host.)\n\n  #define KVM_HINTS_REALTIME      0\n\n@@@ -54,9 -51,7 +58,13 @@@\n  #define MSR_KVM_STEAL_TIME  0x4b564d03\n  #define MSR_KVM_PV_EOI_EN      0x4b564d04\n  #define MSR_KVM_POLL_CONTROL  0x4b564d05\n++\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n +#define MSR_KVM_ASYNC_PF_INT  0x4b564d06\n +#define MSR_KVM_ASYNC_PF_ACK  0x4b564d07\n +#define MSR_KVM_MIGRATION_CONTROL     0x4b564d08\n++\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n+ #define MSR_KVM_PREEMPT_COUNT 0x4b564d09\n++\u003e\u003e\u003e\u003e\u003e\u003e\u003e ee56ba66598d ([RFC] kvm,x86: Report preempt_count to host.)",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70216119_6bbb4802",

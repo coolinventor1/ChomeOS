@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cc45d1_76bcf318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-01T18:23:59Z",
+      "side": 1,
+      "message": "Should\u0027ve cherry-picked to factory-strongbad-13963.B",
+      "revId": "1455dce095570ecec8fb73e902bb0fe832d9c3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

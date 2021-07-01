@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99eb97eb_ada4a47d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-07-01T11:45:44Z",
+      "side": 1,
+      "message": "Guest IRQ state is already tracked by KVM, so we don\u0027t need any additional code for it.",
+      "parentUuid": "a7f4d49d_5c00b670",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70216119_6bbb4802",

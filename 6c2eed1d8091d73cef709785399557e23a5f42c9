@@ -16,6 +16,24 @@
       "message": "1.For I2c pins, there are two pull type to select.\nFor generic pull type, if you use \"bias-pull-up\", it means that the pull-up/down resistance is 75K.\nFor I2c Pins Rsel(pull-up/down resistance selection),\n/* Switch internal resistor */\n  /* 0x0:75k 0x1:5k */\n  /* 0x2:15k 0x3:1k */ \n \"mediatek,pull-up-adv \u003d \u003c3\u003e\" means that the pull-up/down resistance is 1K.\nWhich pull type do you want to use in your project?\n",
       "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c1b40f_ee46ea4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-01T02:47:21Z",
+      "side": 1,
+      "message": "The issue we notice is that err \u003d mtk_hw_set_value(hw, desc, PINCTRL_PIN_REG_PUPD, arg); returns error and it will fallback to general bias control. So I asked in another CL to see if the mt8183\u0027s i2c pinctrl supports PUPD:https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2988279\n\nCan you help us check if it supports PUPD?",
+      "parentUuid": "feb677bd_466f7f44",
+      "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

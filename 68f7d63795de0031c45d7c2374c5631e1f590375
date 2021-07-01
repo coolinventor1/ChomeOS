@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84f014e7_27f3d15b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-01T02:21:28Z",
+      "side": 1,
+      "message": "replaced by CL:2988990",
+      "revId": "68f7d63795de0031c45d7c2374c5631e1f590375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e4f1a51_a9dd8ab7",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
         "patchSetId": 18

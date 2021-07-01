@@ -124,6 +124,24 @@
       "parentUuid": "d7394e08_b264bacd",
       "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e70b8e9_b218350f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-01T05:54:31Z",
+      "side": 1,
+      "message": "What do you mean I don\u0027t use the CL?\n\nThe r1 r0 can be set, the error only happens in setting PUPD.",
+      "parentUuid": "3d3f5868_7a1f9d9e",
+      "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

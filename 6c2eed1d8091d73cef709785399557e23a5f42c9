@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb677bd_466f7f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-07-01T01:45:06Z",
+      "side": 1,
+      "message": "1.For I2c pins, there are two pull type to select.\nFor generic pull type, if you use \"bias-pull-up\", it means that the pull-up/down resistance is 75K.\nFor I2c Pins Rsel(pull-up/down resistance selection),\n/* Switch internal resistor */\n  /* 0x0:75k 0x1:5k */\n  /* 0x2:15k 0x3:1k */ \n \"mediatek,pull-up-adv \u003d \u003c3\u003e\" means that the pull-up/down resistance is 1K.\nWhich pull type do you want to use in your project?\n",
+      "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516ca2e4_73d215a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-07-01T12:00:42Z",
+      "side": 1,
+      "message": "\u003e is the preempt_disable reporting in a separate CL?\n\npreempt_count on x86 is in per_cpu, so all that is need is to tell the host where the guest\u0027s CPUs\u0027 preempt_count-s are located, so that host can read them.",
+      "parentUuid": "99eb97eb_ada4a47d",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70216119_6bbb4802",

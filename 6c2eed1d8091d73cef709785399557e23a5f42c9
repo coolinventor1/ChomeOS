@@ -70,6 +70,24 @@
       "parentUuid": "47c1b40f_ee46ea4c",
       "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3d55be_68ea45af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-01T03:16:04Z",
+      "side": 1,
+      "message": "\u003e In kernel-5.10, it will revert all setting if it fail in PINCTRL_PIN_REG_PUPD.\n\nSo we should fix this in 5.10, right? I tried to remove bias_set_combo() in this change: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2988279, so it won\u0027t revert all setting. What should we do to reach the same way as prophase kernel?",
+      "parentUuid": "b72e2f7f_b067acac",
+      "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

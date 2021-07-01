@@ -88,6 +88,24 @@
       "parentUuid": "b72e2f7f_b067acac",
       "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7394e08_b264bacd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-01T03:29:35Z",
+      "side": 1,
+      "message": "In prophase (4.19?) kernel, if PINCTRL_PIN_REG_PUPD fails, it will call bias_set, which is mtk_pinconf_bias_set_rev1() or mtk_pinconf_bias_set(). I suppose calling either function won\u0027t reset r0, r1? If this is correct, than this is what this CL does: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2988279",
+      "parentUuid": "aa3d55be_68ea45af",
+      "revId": "6c2eed1d8091d73cef709785399557e23a5f42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

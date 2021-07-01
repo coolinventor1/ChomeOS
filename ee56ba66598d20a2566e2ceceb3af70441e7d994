@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f4d49d_5c00b670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-01T11:43:32Z",
+      "side": 1,
+      "message": "I may have missed it but this CL does not just initializes the MSR, is the preempt_disable reporting in a separate CL?  Also the IRQ disabling, that needs to be reported too somewhere?",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70216119_6bbb4802",

@@ -33,6 +33,24 @@
       "message": "I was wondering if we should finally make the time to come up with a arch-independent way of communicating these flags. That way, ARM can also benefit. I have it in my list to do this but did not get time. Would it be feasible for me to work on that before the upstream posting?",
       "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51185d39_c3a8996f",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-07-01T11:35:16Z",
+      "side": 1,
+      "message": "A side note:\nwhen I first looked into it a long while ago (see arm64 patches at the bottom https://buganizer.corp.google.com/issues/142777321#comment35), there were some massive differences on the client side: x86 has preempt_count in per-cpu zone, arm64 still keeps preempt_count in thread-info. So on the client side arm64 support is significantly more intrusive ATM, since we need to patch preempt_sub/preempt_add/preempt_set, which are inlined.\n\nSo we probably would need to move preempt_count out of thread_info into per-cpu on arm64, before we can make this pv-preempt thing arch independent and universal.",
+      "parentUuid": "70216119_6bbb4802",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

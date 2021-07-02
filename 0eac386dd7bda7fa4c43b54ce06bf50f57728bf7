@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16be721_add86f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-02T01:13:38Z",
+      "side": 1,
+      "message": "Kind of a weird patch. I wonder if this was only theoretical, or if the code is really intended to account for a possible NULL here.",
+      "revId": "0eac386dd7bda7fa4c43b54ce06bf50f57728bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

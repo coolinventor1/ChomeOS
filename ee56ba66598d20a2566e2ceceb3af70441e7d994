@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "622eb2fe_2bd0ae66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-02T00:06:08Z",
+      "side": 1,
+      "message": "Thanks for the clarifications, I understand it now.\n\nSome reason I misread the patch (I initially thought the MSR write was to communicate the state at preempt toggle time, which obviously would be much heavier than having the host read the guest\u0027s memory).",
+      "parentUuid": "516ca2e4_73d215a7",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70216119_6bbb4802",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "A side note:\nwhen I first looked into it a long while ago (see arm64 patches at the bottom https://buganizer.corp.google.com/issues/142777321#comment35), there were some massive differences on the client side: x86 has preempt_count in per-cpu zone, arm64 still keeps preempt_count in thread-info. So on the client side arm64 support is significantly more intrusive ATM, since we need to patch preempt_sub/preempt_add/preempt_set, which are inlined.\n\nSo we probably would need to move preempt_count out of thread_info into per-cpu on arm64, before we can make this pv-preempt thing arch independent and universal.",
       "parentUuid": "70216119_6bbb4802",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7be9e1_15a99322",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-02T00:06:08Z",
+      "side": 1,
+      "message": "\u003e A side note:\n\u003e when I first looked into it a long while ago (see arm64 patches at the bottom https://buganizer.corp.google.com/issues/142777321#comment35), there were some massive differences on the client side: x86 has preempt_count in per-cpu zone, arm64 still keeps preempt_count in thread-info. So on the client side arm64 support is significantly more intrusive ATM, since we need to patch preempt_sub/preempt_add/preempt_set, which are inlined.\n\u003e \n\u003e So we probably would need to move preempt_count out of thread_info into per-cpu on arm64, before we can make this pv-preempt thing arch independent and universal.\n\nI see, that\u0027s a good point. However, another way could be to just hook into preempt_disable/enable as we do with tracing. Then that could write to an arch-independent memory location. That would bloat the preempt_disable/enable callers a bit a but its only one additional memory write in both arches right?",
+      "parentUuid": "51185d39_c3a8996f",
       "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

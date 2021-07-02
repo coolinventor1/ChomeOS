@@ -34,6 +34,24 @@
       "parentUuid": "eaa402ec_1ce85e40",
       "revId": "025def41e150f1419c7b052a6041fbac261910c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e35284_5812f28f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-07-02T18:47:15Z",
+      "side": 1,
+      "message": "That\u0027s because this patch is not upstream yet. It\u0027s in the drm-intel/drm-intel-gt-next tree.",
+      "parentUuid": "0db79a0a_960ad999",
+      "revId": "025def41e150f1419c7b052a6041fbac261910c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

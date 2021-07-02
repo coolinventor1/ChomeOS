@@ -16,6 +16,24 @@
       "message": "Hi Stephen, could you please rebase to the latest chromeos-kernel-upstream  (chromeos-kernelupstream-5.13). I know it is confusing, as we are \"releasing\" these branches on weekly basis, but we are working on establishing a process for this, that will allow us to carry patches for next kernels",
       "revId": "b201af47fd7c689d47b295d66e8e3fe4f595bcd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb7128d_11d37a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-02T07:40:30Z",
+      "side": 1,
+      "message": "Sure. See CL:3002927",
+      "parentUuid": "f01abda1_d20a3739",
+      "revId": "b201af47fd7c689d47b295d66e8e3fe4f595bcd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7530eee_c05fdfc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-02T04:36:30Z",
+      "side": 1,
+      "message": "Do we also need commit e610e072c87a (\"regulator: qcom-rpmh: Correct the pmic5_hfsmps515 buck\")? ",
+      "revId": "800b9313ae356ee75ad2e36f08364c8f2a178bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

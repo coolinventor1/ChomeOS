@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff5be1d_f926df3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:23:43Z",
+      "side": 1,
+      "message": "Curious of how did you find this. Just by looking at the code? or your compiler screamed?",
+      "revId": "5bf56484f46f1680f2faabde0f4ade6e64498745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

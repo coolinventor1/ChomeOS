@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58626f70_780bd116",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-02T04:42:08Z",
+      "side": 0,
+      "message": "I need to nuke this from 5.4 too",
+      "range": {
+        "startLine": 314,
+        "startChar": 25,
+        "endLine": 314,
+        "endChar": 38
+      },
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

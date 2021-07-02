@@ -16,6 +16,24 @@
       "message": "Please also help to evaluate whether it needs in R92 or not.",
       "revId": "03a68d7627839a19a354dda76e1a4e0efd84b816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df5ec32_0195f502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-07-02T03:00:19Z",
+      "side": 1,
+      "message": "Not critical but let\u0027s apply this to R92.\n\nNot critical as this can be seen as \"possible\" compatibility issues with some USB audio devices.",
+      "parentUuid": "8b179322_6d09d5d1",
+      "revId": "03a68d7627839a19a354dda76e1a4e0efd84b816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

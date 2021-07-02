@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6622d314_1b83f561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-07-02T03:59:01Z",
+      "side": 1,
+      "message": "Are you using fromupstream.py ? Funny it didn\u0027t pick up the Reviewed-by tags from patchwork.",
+      "revId": "fc549795f43b024d9ccc39617b9d83566de89b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

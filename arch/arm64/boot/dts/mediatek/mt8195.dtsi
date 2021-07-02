@@ -2470,8 +2470,7 @@
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* power-domains = <&apuspm MT8195_POWER_DOMAIN_APUSYS_TOP>; */
-			status = "disabled";
+			power-domains = <&apuspm 0>;
 		};
 
 		iommu_apu1: iommu@19015000 {
@@ -2481,8 +2480,7 @@
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* power-domains = <&apuspm MT8195_POWER_DOMAIN_APUSYS_TOP>; */
-			status = "disabled";
+			power-domains = <&apuspm 0>;
 		};
 
 		apu_conn: syscon@19020000 {

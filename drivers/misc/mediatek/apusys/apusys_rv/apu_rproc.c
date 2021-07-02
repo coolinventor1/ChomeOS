@@ -106,13 +106,18 @@ static void apu_dram_boot_remove(struct mtk_apu *apu)
 {
 	void *domain = iommu_get_domain_for_dev(apu->dev);
 
+#if !BYPASS_IOMMU
 	iommu_unmap(domain, DRAM_IOVA_ADDR, DRAM_SIZE);
+#else
+	/* bypass iommu */
+#endif
 	dma_free_coherent(apu->dev, DRAM_SIZE, apu->code_buf, apu->code_da);
 }
 
 static int apu_dram_boot_init(struct mtk_apu *apu)
 {
 	int ret = 0;
+#if !BYPASS_IOMMU
 	int map_sg_sz = 0;
 	void *domain = iommu_get_domain_for_dev(apu->dev);
 	struct sg_table sgt;
@@ -122,7 +127,9 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 		pr_err("%s: iommu_get_domain_for_dev fail\n", __func__);
 		return -ENOMEM;
 	}
-
+#else
+	/* bypass iommu */
+#endif
 	/* Allocate code buffer */
 	apu->code_buf = dma_alloc_coherent(apu->dev, DRAM_SIZE,
 					&apu->code_da, GFP_KERNEL);
@@ -132,6 +139,7 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	}
 	memset(apu->code_buf, 0, DRAM_SIZE);
 
+#if !BYPASS_IOMMU
 	sgt.sgl = NULL;
 	/* Convert IOVA to sgtable */
 	ret = dma_get_sgtable(apu->dev, &sgt, apu->code_buf,
@@ -157,6 +165,9 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	if (!pa) // pa should not be null
 		pr_err("%s: check pa fail(%d)\n", __func__, pa);
 
+#else
+	/* bypass iommu */
+#endif
 	pr_info("%s: apu->code_buf = 0x%llx, apu->code_da = 0x%llx\n",
 		__func__, apu->code_buf, apu->code_da);
 
@@ -173,6 +184,8 @@ static int apu_probe(struct platform_device *pdev)
 	int ret = 0;
 	struct device_node *apupower_node;
 	struct platform_device *apupower_pdev;
+
+	pr_info("%s: enter\n", __func__);
 
 	ret = device_rename(dev, "apusys_rv");
 	if(ret) {

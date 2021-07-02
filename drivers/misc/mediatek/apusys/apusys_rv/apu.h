@@ -72,6 +72,9 @@ struct mtk_apu {
 	struct platform_device *apupower_pdev;
 };
 
+/* For test usage */
+#define BYPASS_IOMMU (1)
+
 #define TCM_SIZE (128UL * 1024UL)
 #define DRAM_SIZE (1024UL * 1024UL)
 /* first 128kB is only for bootstrap */

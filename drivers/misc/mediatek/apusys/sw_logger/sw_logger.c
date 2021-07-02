@@ -118,9 +118,13 @@ static ssize_t show_debuglv(struct file *filp, char __user *buffer,
 
 static void sw_logger_buf_invalidate(void)
 {
+#if !BYPASS_IOMMU
 	if (sw_logger_dev)
 		dma_sync_single_for_cpu(
 			sw_logger_dev, handle, APU_LOG_SIZE, DMA_FROM_DEVICE);
+#else
+	/* bypass iommu */
+#endif
 }
 
 static int sw_logger_buf_alloc(struct device *dev)
@@ -133,12 +137,17 @@ static int sw_logger_buf_alloc(struct device *dev)
 		return -ENOMEM;
 	}
 
+#if !BYPASS_IOMMU
 	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(64));
+#else
+	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+#endif
 	if (ret) {
 		pr_err("%s: dma_set_coherent_mask fail(%d)\n", __func__, ret);
 		return -ENOMEM;
 	}
 
+#if !BYPASS_IOMMU
 	sw_log_buf = kmalloc(APU_LOG_SIZE, GFP_KERNEL);
 	pr_info("%s: sw_log_buf = 0x%x\n", __func__, sw_log_buf);
 	if (!sw_log_buf)
@@ -152,6 +161,18 @@ static int sw_logger_buf_alloc(struct device *dev)
 		pr_err("%s: dma_map_single fail\n", __func__);
 		return -ENOMEM;
 	}
+#else
+	sw_log_buf = dma_alloc_coherent(dev, APU_LOG_SIZE,
+					&handle, GFP_KERNEL);
+	if (sw_log_buf == NULL || handle == 0) {
+		pr_err("%s: dma_alloc_coherent fail\n", __func__);
+		return -ENOMEM;
+	}
+	memset(sw_log_buf, 0, APU_LOG_SIZE);
+#endif
+
+	pr_info("%s: sw_log_buf = 0x%llx, handle = 0x%llx\n",
+		__func__, (uint64_t)sw_log_buf, (uint64_t) handle);
 
 	return 0;
 }

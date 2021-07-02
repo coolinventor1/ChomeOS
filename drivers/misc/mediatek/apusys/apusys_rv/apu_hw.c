@@ -29,7 +29,11 @@ void apu_reset_mp(struct mtk_apu *apu)
 	iowrite32(0, apu->md32_sysctrl);
 	mdelay(100);
 	/* Enable IOMMU only(iommu_tr_en = 1/acp_en = 0) */
+#if !BYPASS_IOMMU
 	iowrite32(0xEA9, apu->md32_sysctrl);
+#else
+	iowrite32(0xC01, apu->md32_sysctrl);
+#endif
 	pr_info("%s: apu->md32_sysctrl = 0x%x\n", __func__, ioread32(apu->md32_sysctrl));
 }
 
@@ -46,8 +50,11 @@ void apu_setup_boot(struct mtk_apu *apu)
 	 * If boot from tcm == 1, boot addr will always map to
 	 * 0x1d700000 no matter what value boot_addr is
 	 */
+#if !BYPASS_IOMMU
 	iowrite32((u32)DRAM_IOVA_ADDR|boot_from_tcm, apu->apu_ao_ctl + 0x4);
-
+#else
+	iowrite32((u32)apu->code_da, apu->apu_ao_ctl + 0x4);
+#endif
 	pr_info("%s: apu->apu_ao_ctl + 0x4 = 0x%x\n", __func__, ioread32(apu->apu_ao_ctl + 0x4));
 
 	/* set predefined MPU region for cache access */

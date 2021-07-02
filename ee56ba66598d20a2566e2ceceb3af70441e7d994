@@ -157,6 +157,24 @@
       "parentUuid": "51185d39_c3a8996f",
       "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0791b7_9dc62e34",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-07-02T01:25:29Z",
+      "side": 1,
+      "message": "I think it\u0027s an indirect function call + write to memory per preempt_count modification. We need to wire in paravirt stuff.\n\nSomething like\n\npreempt_disable()\n  pv_ops-\u003epreempt_disable();\n  \npreempt_enable()\n  pv_ops-\u003epreempt_enable();",
+      "parentUuid": "7e7be9e1_15a99322",
+      "revId": "ee56ba66598d20a2566e2ceceb3af70441e7d994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

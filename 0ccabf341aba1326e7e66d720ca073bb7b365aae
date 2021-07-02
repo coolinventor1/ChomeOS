@@ -16,6 +16,24 @@
       "message": "The #include \"reg.h\" is already in the file drivers/net/wireless/realtek/rtw88/debug.c. so it explains the diffs from the source commit.\n\nPlease resolve the merge conflict.",
       "revId": "0ccabf341aba1326e7e66d720ca073bb7b365aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484796a6_aefb4c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-02T22:08:16Z",
+      "side": 1,
+      "message": "\u003e Please resolve the merge conflict.\n\nSame note as elsewhere: that\u0027s probably just Gerrit being wrong.",
+      "parentUuid": "9781d266_81d71879",
+      "revId": "0ccabf341aba1326e7e66d720ca073bb7b365aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

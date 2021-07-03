@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bbe78e_79033a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 74
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-07-03T03:52:39Z",
+      "side": 1,
+      "message": "Rebase onto 40900e5eb342",
+      "revId": "7303d9b23f13c041e6cc1e17c6f42cff3f8dc578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

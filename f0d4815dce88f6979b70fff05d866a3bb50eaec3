@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e03ce4_a7073685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-05T18:30:27Z",
+      "side": 1,
+      "message": "CHROMIUM + any other label is a contradiction. Chromium is a CL that does not exist on any other tree and is not a modification of an upstream CL, so using it in conjunction with BACKPORT and FROMGIT does not make sense, please fix these CLs",
+      "revId": "f0d4815dce88f6979b70fff05d866a3bb50eaec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

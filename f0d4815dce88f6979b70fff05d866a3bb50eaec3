@@ -16,6 +16,24 @@
       "message": "CHROMIUM + any other label is a contradiction. Chromium is a CL that does not exist on any other tree and is not a modification of an upstream CL, so using it in conjunction with BACKPORT and FROMGIT does not make sense, please fix these CLs",
       "revId": "f0d4815dce88f6979b70fff05d866a3bb50eaec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0b36b5_75d5f088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-07-05T18:55:54Z",
+      "side": 1,
+      "message": "Hi Brent, this doc has more info on when to apply the different tags: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you",
+      "parentUuid": "c7e03ce4_a7073685",
+      "revId": "f0d4815dce88f6979b70fff05d866a3bb50eaec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

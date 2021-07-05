@@ -18,6 +18,1013 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 33 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "34022cf7_8575dbb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  UPD     include/config/kernel.release\n  UPD     include/generated/utsrelease.h\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  CHECK   drivers/base/firmware_loader/main.c\n  CHECK   kernel/sys.c\n  CC      drivers/base/firmware_loader/main.o\n  CC      kernel/sys.o\n  AR      drivers/base/firmware_loader/built-in.a\n  AR      drivers/base/built-in.a\n  CHECK   drivers/media/platform/camx/cam_cdm/cam_cdm_util.c\n  CHECK   drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/cam_vfe_dev.c\n  CHECK   drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/ife_csid_hw/cam_ife_csid_dev.c\n  CC      drivers/media/platform/camx/cam_cdm/cam_cdm_util.o\n  CC      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/cam_vfe_dev.o\n  CC      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/ife_csid_hw/cam_ife_csid_dev.o\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/built-in.a\n  CHECK   drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c\n  AR      drivers/media/platform/camx/cam_cdm/built-in.a\n  CHECK   kernel/trace/trace.c\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/ife_csid_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/built-in.a\n  CC      drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.o\n  CHECK   kernel/module.c\n  CC      kernel/trace/trace.o\n  CC      kernel/module.o\n  CHECK   drivers/gpu/drm/msm/msm_gpu.c\n  CC      drivers/gpu/drm/msm/msm_gpu.o\n  AR      drivers/media/platform/camx/cam_req_mgr/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n  AR      drivers/gpu/drm/msm/built-in.a\n  AR      drivers/gpu/drm/built-in.a\n  AR      drivers/gpu/built-in.a\n  AR      drivers/built-in.a\n  AR      kernel/trace/built-in.a\n  AR      kernel/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "13770c03_69cd207d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "drivers/base/firmware_loader/main.c:268:9: warning: context imbalance in \u0027free_fw_priv\u0027 - wrong count at exit\nkernel/sys.c:1877:17: warning: incorrect type in assignment (different address spaces)\nkernel/sys.c:1877:17:    expected struct file *old_exe\nkernel/sys.c:1877:17:    got struct file [noderef] \u003casn:4\u003e *[assigned] __ret\nkernel/sys.c:1048:32: warning: incorrect type in argument 1 (different address spaces)\nkernel/sys.c:1048:32:    expected struct task_struct *p1\nkernel/sys.c:1048:32:    got struct task_struct [noderef] \u003casn:4\u003e *real_parent\ndrivers/media/platform/camx/cam_cdm/cam_cdm_util.c:230:57: warning: incorrect type in argument 2 (different address spaces)\ndrivers/media/platform/camx/cam_cdm/cam_cdm_util.c:230:57:    expected void [noderef] \u003casn:2\u003e *src_addr\ndrivers/media/platform/camx/cam_cdm/cam_cdm_util.c:230:57:    got unsigned int [usertype] *[assigned] data\nkernel/trace/trace.c:2834:20: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:2834:20:    expected int [noderef] \u003casn:3\u003e *__p\nkernel/trace/trace.c:2834:20:    got int *\nkernel/trace/trace.c:2834:20: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:2834:20:    expected int [noderef] \u003casn:3\u003e *__p\nkernel/trace/trace.c:2834:20:    got int *\nkernel/trace/trace.c:2834:20: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:2834:20:    expected int [noderef] \u003casn:3\u003e *__p\nkernel/trace/trace.c:2834:20:    got int *\nkernel/trace/trace.c:2834:20: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:2834:20:    expected int [noderef] \u003casn:3\u003e *__p\nkernel/trace/trace.c:2834:20:    got int *\nkernel/trace/trace.c:2740:28: warning: incorrect type in argument 1 (different address spaces)\nkernel/trace/trace.c:2740:28:    expected struct trace_export **list\nkernel/trace/trace.c:2740:28:    got struct trace_export [noderef] \u003casn:4\u003e **\nkernel/trace/trace.c:2754:33: warning: incorrect type in argument 1 (different address spaces)\nkernel/trace/trace.c:2754:33:    expected struct trace_export **list\nkernel/trace/trace.c:2754:33:    got struct trace_export [noderef] \u003casn:4\u003e **\nkernel/trace/trace.c:3011:46: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3011:46:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3011:46:    got struct trace_buffer_struct *\nkernel/trace/trace.c:3027:9: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3027:9:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3027:9:    got int *\nkernel/trace/trace.c:3027:9: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3027:9:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3027:9:    got int *\nkernel/trace/trace.c:3027:9: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3027:9:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3027:9:    got int *\nkernel/trace/trace.c:3027:9: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3027:9:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3027:9:    got int *\nkernel/trace/trace.c:3027:9: warning: incorrect type in initializer (different address spaces)\nkernel/trace/trace.c:3027:9:    expected void const [noderef] \u003casn:3\u003e *__vpp_verify\nkernel/trace/trace.c:3027:9:    got int *\nkernel/trace/trace.c:3037:17: warning: incorrect type in assignment (different address spaces)\nkernel/trace/trace.c:3037:17:    expected struct trace_buffer_struct *buffers\nkernel/trace/trace.c:3037:17:    got struct trace_buffer_struct [noderef] \u003casn:3\u003e *\nkernel/trace/trace.c: note: in included file:\nkernel/trace/trace.h:1450:38: warning: incorrect type in argument 1 (different address spaces)\nkernel/trace/trace.h:1450:38:    expected struct event_filter *filter\nkernel/trace/trace.h:1450:38:    got struct event_filter [noderef] \u003casn:4\u003e *filter\nkernel/trace/trace.c:2692:9: error: incompatible types in comparison expression (different address spaces):\nkernel/trace/trace.c:2692:9:    struct trace_export [noderef] \u003casn:4\u003e *\nkernel/trace/trace.c:2692:9:    struct trace_export *\nkernel/trace/trace.c:2707:9: error: incompatible types in comparison expression (different address spaces):\nkernel/trace/trace.c:2707:9:    struct trace_export [noderef] \u003casn:4\u003e *\nkernel/trace/trace.c:2707:9:    struct trace_export *\nkernel/module.c:3767:9: error: incompatible types in comparison expression (different address spaces):\nkernel/module.c:3767:9:    struct mod_kallsyms [noderef] \u003casn:4\u003e *\nkernel/module.c:3767:9:    struct mod_kallsyms *\nkernel/module.c:4227:41: error: incompatible types in comparison expression (different address spaces):\nkernel/module.c:4227:41:    struct mod_kallsyms [noderef] \u003casn:4\u003e *\nkernel/module.c:4227:41:    struct mod_kallsyms *\nkernel/module.c:4370:28: error: incompatible types in comparison expression (different address spaces):\nkernel/module.c:4370:28:    struct mod_kallsyms [noderef] \u003casn:4\u003e *\nkernel/module.c:4370:28:    struct mod_kallsyms *\nkernel/module.c:4392:41: error: incompatible types in comparison expression (different address spaces):\nkernel/module.c:4392:41:    struct mod_kallsyms [noderef] \u003casn:4\u003e *\nkernel/module.c:4392:41:    struct mod_kallsyms *\nkernel/module.c: note: in included file (through include/linux/hrtimer.h, include/linux/sched.h, arch/arm64/include/asm/compat.h, arch/arm64/include/asm/stat.h, include/linux/stat.h, include/linux/module.h, ...):\n./include/linux/rbtree.h:84:9: error: incompatible types in comparison expression (different address spaces):\n./include/linux/rbtree.h:84:9:    struct rb_node [noderef] \u003casn:4\u003e *\n./include/linux/rbtree.h:84:9:    struct rb_node *\n./include/linux/rbtree.h:84:9: error: incompatible types in comparison expression (different address spaces):\n./include/linux/rbtree.h:84:9:    struct rb_node [noderef] \u003casn:4\u003e *\n./include/linux/rbtree.h:84:9:    struct rb_node *\ndrivers/gpu/drm/msm/msm_gpu.c: note: in included file (through drivers/gpu/drm/msm/msm_gpu.h):\n./include/linux/adreno-smmu-priv.h:36:33: warning: no newline at end of file\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:105: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_find_pd_tbl\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:129: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_inc_idx\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:143: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_dec_idx\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:161: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_inject_delay\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:196: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_traverse\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:280: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_in_q_skip_idx\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:297: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_tbl_set_id\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:321: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_tbl_set_all_skip_cnt\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:348: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reset_req_slot\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:391: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_for_lower_pd_devices\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:416: warning: Function parameter or member \u0027link\u0027 not described in \u0027__cam_req_mgr_check_next_req_slot\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:416: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_next_req_slot\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:416: warning: Excess function parameter \u0027in_q\u0027 description in \u0027__cam_req_mgr_check_next_req_slot\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:458: warning: Function parameter or member \u0027trigger\u0027 not described in \u0027__cam_req_mgr_send_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:458: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_send_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:593: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_link_is_ready\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:663: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_find_slot_for_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:700: warning: Function parameter or member \u0027request_id\u0027 not described in \u0027__cam_req_mgr_check_sync_for_mslave\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:700: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_sync_for_mslave\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:951: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_sync_req_is_ready\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1190: warning: Function parameter or member \u0027trigger_data\u0027 not described in \u0027__cam_req_mgr_process_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1190: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_process_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1378: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_add_tbl_to_link\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1421: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_create_pd_tbl\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1440: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_all_tbl\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1462: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_setup_in_q\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1498: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reset_in_q\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1527: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_notify_sof_freeze\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1553: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_process_sof_freeze\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1597: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_sof_freeze\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1633: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_create_subdevs\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1653: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_subdev\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1667: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_disconnect_link\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1708: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_link_info\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1730: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reserve_link\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1833: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_unreserve_link\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1880: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_flush_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:1971: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_sched_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2036: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_add_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2140: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_error\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2274: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_trigger\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2372: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_dev_handle_to_name\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2398: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_add_req\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2476: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_notify_err\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2539: warning: Function parameter or member \u0027trigger_data\u0027 not described in \u0027cam_req_mgr_cb_notify_trigger\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2539: warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_notify_trigger\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2539: warning: Excess function parameter \u0027sof_data\u0027 description in \u0027cam_req_mgr_cb_notify_trigger\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2631: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_setup_link_info\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:2854: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_unlink\u0027\ndrivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c:3281: warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_set_master_link\u0027\nkernel/trace/trace.c:311: warning: Function parameter or member \u0027this_tr\u0027 not described in \u0027trace_array_put\u0027\nWARNING: \"cam_bps_hw_info\" [vmlinux] is a static EXPORT_SYMBOL\nWARNING: \"cam_ipe_hw_info\" [vmlinux] is a static EXPORT_SYMBOL\nWARNING: \"cam_jpeg_dma_hw_info\" [vmlinux] is a static EXPORT_SYMBOL\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.o: in function `cam_cdm_get_ops\u0027:\n/opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:106: undefined reference to `CDM170_ops\u0027\naarch64-linux-gnu-ld: drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `CDM170_ops\u0027 which may bind externally can not be used when making a shared object; recompile with -fPIC\n/opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:106:(.text+0x16c): dangerous relocation: unsupported relocation\naarch64-linux-gnu-ld: /opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:106: undefined reference to `CDM170_ops\u0027\naarch64-linux-gnu-ld: /opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:86: undefined reference to `CDM170_ops\u0027\naarch64-linux-gnu-ld: drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.o: relocation R_AARCH64_ADR_PREL_PG_HI21 against symbol `CDM170_ops\u0027 which may bind externally can not be used when making a shared object; recompile with -fPIC\n/opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:86:(.text+0x320): dangerous relocation: unsupported relocation\naarch64-linux-gnu-ld: /opt/builder/drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c:86: undefined reference to `CDM170_ops\u0027\nmake: *** [Makefile:1118: vmlinux] Error 1\n",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07244483_c6a0d0c5",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: incorrect type in argument 2 (different address spaces)",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "67541b90_aa4aeabe",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_find_pd_tbl\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ec1756a_42e8f417",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_inc_idx\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dadd1e0e_b2d00d19",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_dec_idx\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1498d423_9077dd02",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_inject_delay\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a9fa98e_f9fd848f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_traverse\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d6c1a2d3_3ff3c106",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_in_q_skip_idx\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b8b82a1_6a7e41a4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_tbl_set_id\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa130ba2_e0cd4438",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_tbl_set_all_skip_cnt\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "03e41223_8ff2d8b0",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reset_req_slot\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d6a3862b_f4f5ffeb",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_for_lower_pd_devices\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dae7fdb2_ea59be2a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Function parameter or member \u0027link\u0027 not described in \u0027__cam_req_mgr_check_next_req_slot\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7bbbde96_fdea9832",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_next_req_slot\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3260320d_3d9cae92",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027in_q\u0027 description in \u0027__cam_req_mgr_check_next_req_slot\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebb565c5_c61b751a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_send_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d86411e8_a8cdcb73",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Function parameter or member \u0027trigger\u0027 not described in \u0027__cam_req_mgr_send_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2a8d6316_f453db2d",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_link_is_ready\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65d2d26a_957d6660",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_find_slot_for_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4c2ff9b_b0a64023",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_sync_for_mslave\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "58372d8c_b781bb26",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Function parameter or member \u0027request_id\u0027 not described in \u0027__cam_req_mgr_check_sync_for_mslave\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac903fac_37e80449",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_check_sync_req_is_ready\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "82a0d941_43c24630",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_process_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ea3cc2f_c0460ce6",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Function parameter or member \u0027trigger_data\u0027 not described in \u0027__cam_req_mgr_process_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "918b2024_12144d58",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_add_tbl_to_link\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8cdedbb5_18bf770b",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_create_pd_tbl\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "013c4fd8_a099e832",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_all_tbl\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e2b0b9ec_d1715f05",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_setup_in_q\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ee0afc4_4d268117",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reset_in_q\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "480ef209_406ceeeb",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_notify_sof_freeze\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef20b4d9_839a9f67",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_process_sof_freeze\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8cbcb39f_d263c545",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_sof_freeze\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7258354f_f8b88a29",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_create_subdevs\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "088e77b1_33a16171",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_subdev\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60322ab7_1a6c9fe4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_disconnect_link\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "18253372_fe967e24",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_destroy_link_info\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "636c420c_fd039025",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_reserve_link\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f7d4486_74c7a13a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_unreserve_link\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8cbb30b_2cf5b195",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_flush_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "47ca6428_d8600aa8",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_sched_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da368be2_88dc9ba2",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_add_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0e6b903a_77a00035",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_error\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "10ca38a2_b99675ad",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_process_trigger\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ffeb26ae_f1a011ed",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_dev_handle_to_name\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a504982_999c771c",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_add_req\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0a669c30_6166895c",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_notify_err\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eedabb88_047768e2",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027cam_req_mgr_cb_notify_trigger\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "56c771c3_ae35addb",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Function parameter or member \u0027trigger_data\u0027 not described in \u0027cam_req_mgr_cb_notify_trigger\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "57a14521_3ebe65ba",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027sof_data\u0027 description in \u0027cam_req_mgr_cb_notify_trigger\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f2da05eb_74197a1a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_setup_link_info\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ade41cfa_3c026034",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_unlink\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "01168bcc_c63c427c",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 3281,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T21:49:50Z",
+      "side": 1,
+      "message": "warning: Excess function parameter \u0027brief\u0027 description in \u0027__cam_req_mgr_set_master_link\u0027",
+      "revId": "39b7e9788aad3a4c71db68a91b4a6001b3d7ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

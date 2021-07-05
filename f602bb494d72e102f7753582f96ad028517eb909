@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f21a03c_8b9c4329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2021-07-05T02:27:46Z",
+      "side": 1,
+      "message": "@jitao,\nplease also add b:192424440 as BUG.\nthanks.",
+      "revId": "f602bb494d72e102f7753582f96ad028517eb909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "19994970_aab1b6f0",
       "revId": "5bf56484f46f1680f2faabde0f4ade6e64498745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3820aef_cfee23aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-05T04:14:45Z",
+      "side": 1,
+      "message": "Thanks Suresh. Are you able to set Core-Review +1?",
+      "parentUuid": "fba39bd7_033aa72b",
+      "revId": "5bf56484f46f1680f2faabde0f4ade6e64498745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

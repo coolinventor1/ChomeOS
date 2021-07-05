@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58807100_1bc2a540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-05T08:26:45Z",
+      "side": 1,
+      "message": "I think it looks okay now, so sent here: https://lore.kernel.org/patchwork/patch/1454076/",
+      "revId": "25a01a7891007dc340a306288cdcd406406cf3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

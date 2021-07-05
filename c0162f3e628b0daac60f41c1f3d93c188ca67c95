@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d068ce87_c3a4f153",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#64: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_debug.c:68:\n+static ssize_t session_info_read(struct file *t_file, char __user *t_char,\n \tsize_t t_size_t, loff_t *t_loff_t)\n\nCHECK:SPACING: No space is necessary after a cast\n#89: FILE: drivers/media/platform/camx/cam_utils/cam_io_util.c:85:\n+\tuint32_t __iomem *d \u003d (uint32_t __iomem *) dest_addr;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#89: FILE: drivers/media/platform/camx/cam_utils/cam_io_util.c:85:\n+\tuint32_t __iomem *d \u003d (uint32_t __iomem *) dest_addr;\n\nCHECK:SPACING: No space is necessary after a cast\n#102: FILE: drivers/media/platform/camx/cam_utils/cam_io_util.c:105:\n+\tuint32_t __iomem *d \u003d (uint32_t __iomem *) dest_addr;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#102: FILE: drivers/media/platform/camx/cam_utils/cam_io_util.c:105:\n+\tuint32_t __iomem *d \u003d (uint32_t __iomem *) dest_addr;\n\ntotal: 0 errors, 0 warnings, 5 checks, 83 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a97fc45_81a87374",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_debug.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e9987d35_7c1091ed",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_io_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bbda4929_f3901878",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_io_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da52196d_c5fe395b",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_io_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a17155fb_5198a1b1",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_io_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T13:32:01Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "c0162f3e628b0daac60f41c1f3d93c188ca67c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

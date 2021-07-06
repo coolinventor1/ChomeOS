@@ -25,8 +25,8 @@ MODULE_PARM_DESC(acp_power_gating, "Enable acp power gating");
  *                 = 1 - Assumes that platform has DMIC support and skips ACPI
  *                       method check
  */
-//static int dmic_acpi_check = ACP_DMIC_AUTO;
-static int dmic_acpi_check = 1;
+static int dmic_acpi_check = ACP_DMIC_AUTO;
+//static int dmic_acpi_check = 1;
 module_param(dmic_acpi_check, bint, 0644);
 MODULE_PARM_DESC(dmic_acpi_check, "checks Dmic hardware runtime");
 

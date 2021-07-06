@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "646bbe1e_9868f495",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "477a6b48_45aebbc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Moudy Ho \u003cmoudy.ho@mediatek.com\u003e\u0027",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0821d1ea_86314e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#27: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#42: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 12)\n#63: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:239:\n+\tif (config-\u003enum_components \u003c 1)\n+\t    return -EINVAL;\n\nWARNING:TABSTOP: Statements should start on a tabstop\n#64: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:240:\n+\t    return -EINVAL;\n\nWARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?\n#112: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:496:\n+\t\tgoto err_destory_pkt;\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)\n#115: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:499:\n+\tfor (i \u003d 0; i \u003c param-\u003econfig-\u003enum_components; i++)\n+\t\t\tmdp_comp_clock_on(\u0026mdp-\u003epdev-\u003edev, path.comps[i].comp);\n\nWARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?\n#124: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:505:\n+\t\tgoto err_destory_pkt;\n\nWARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?\n#153: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:527:\n+\t\t\tgoto err_destory_pkt;\n\nWARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?\n#163: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:535:\n+\t\t\tgoto err_destory_pkt;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#195: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:566:\n+\t\tmdp_comp_clocks_off(\u0026mdp-\u003epdev-\u003edev, cb_param-\u003ecomps,\n+\t\t\t\t\t    cb_param-\u003enum_comps);\n\nWARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?\n#197: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:568:\n+err_destory_pkt:\n\nWARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required\n#203: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:574:\n+\tif (comps)\n+\t\tkfree(comps);\n\nWARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required\n#205: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:576:\n+\tif (cb_param)\n+\t\tkfree(cb_param);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#212: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#248: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Moudy Ho \u003cmoudy.ho@mediatek.com\u003e\u0027\n\ntotal: 4 errors, 11 warnings, 1 checks, 197 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6331a090_c0938dc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "99a31610_a0285e38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53fb4e5e_95c58b60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37e69eb6_32ee5631",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 12)",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c75eccda_18db3ad6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TABSTOP: Statements should start on a tabstop",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "94e77ba3_49fb7e6d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a729a04c_65312de1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86a51288_045ca54e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c9c75d3f_e2cd35ca",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d1d207ea_adacc4b6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6797662d_78517a00",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0a68f2e_645e4171",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027destory\u0027 may be misspelled - perhaps \u0027destroy\u0027?",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37cdcc1f_27af2062",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dda8c948_ae1e8c4a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:02:22Z",
+      "side": 1,
+      "message": "WARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required",
+      "revId": "a83d0ced955660b909086de2e3c05c481de0bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,1011 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d4acf5d_da128ebf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:COMMIT_LOG_LONG_LINE: Possible unwrapped commit description (prefer a maximum 75 chars per line)\n#9: \nimplement standard V4L2 video driver that utilizes V4L2 and media framework APIs.\n\nWARNING:BAD_SIGN_OFF: Duplicate signature\n#47: \nSigned-off-by: Bibby Hsieh \u003cbibby.hsieh@mediatek.com\u003e\n\nWARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#51: \nnew file mode 100644\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#56: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr10.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#128: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr10f.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#225: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr12.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#292: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr12f.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#409: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr14.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#489: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr14f.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#606: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr8.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#664: FILE: Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr8f.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#749: FILE: Documentation/media/uapi/v4l/pixfmt-rgb.rst:1:\n+.. -*- coding: utf-8; mode: rst -*-\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3459: FILE: drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c:1560:\n+\tret \u003d v4l2_async_notifier_parse_fwnode_endpoints(dev,\n+\t\t\u0026cam-\u003enotifier, sizeof(struct v4l2_async_subdev), NULL);\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4242: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1351:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR8: descr \u003d \"8-bit Bayer BGGR MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4243: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1352:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG8: descr \u003d \"8-bit Bayer GBRG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4244: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1353:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG8: descr \u003d \"8-bit Bayer GRBG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4245: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1354:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB8: descr \u003d \"8-bit Bayer RGGB MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4246: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1355:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR10: descr \u003d \"10-bit Bayer BGGR MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4247: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1356:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG10: descr \u003d \"10-bit Bayer GBRG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4248: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1357:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG10: descr \u003d \"10-bit Bayer GRBG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4249: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1358:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB10: descr \u003d \"10-bit Bayer RGGB MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4250: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1359:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR12: descr \u003d \"12-bit Bayer BGGR MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4251: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1360:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG12: descr \u003d \"12-bit Bayer GBRG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4252: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1361:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG12: descr \u003d \"12-bit Bayer GRBG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4253: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1362:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB12: descr \u003d \"12-bit Bayer RGGB MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4254: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1363:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR14: descr \u003d \"14-bit Bayer BGGR MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4255: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1364:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG14: descr \u003d \"14-bit Bayer GBRG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4256: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1365:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG14: descr \u003d \"14-bit Bayer GRBG MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4257: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1366:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB14: descr \u003d \"14-bit Bayer RGGB MTISP Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4258: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1367:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR8F: descr \u003d \"8-bit Full-G Bayer BGGR Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4259: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1368:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG8F: descr \u003d \"8-bit Full-G Bayer GBRG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4260: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1369:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG8F: descr \u003d \"8-bit Full-G Bayer GRBG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4261: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1370:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB8F: descr \u003d \"8-bit Full-G Bayer RGGB Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4262: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1371:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR10F: descr \u003d \"10-bit Full-G Bayer BGGR Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4263: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1372:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG10F: descr \u003d \"10-bit Full-G Bayer GBRG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4264: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1373:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG10F: descr \u003d \"10-bit Full-G Bayer GRBG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4265: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1374:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB10F: descr \u003d \"10-bit Full-G Bayer RGGB Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4266: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1375:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR12F: descr \u003d \"12-bit Full-G Bayer BGGR Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4267: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1376:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG12F: descr \u003d \"12-bit Full-G Bayer GBRG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4268: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1377:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG12F: descr \u003d \"12-bit Full-G Bayer GRBG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4269: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1378:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB12F: descr \u003d \"12-bit Full-G Bayer RGGB Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4270: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1379:\n+\tcase V4L2_PIX_FMT_MTISP_SBGGR14F: descr \u003d \"14-bit Full-G Bayer BGGR Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4271: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1380:\n+\tcase V4L2_PIX_FMT_MTISP_SGBRG14F: descr \u003d \"14-bit Full-G Bayer GBRG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4272: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1381:\n+\tcase V4L2_PIX_FMT_MTISP_SGRBG14F: descr \u003d \"14-bit Full-G Bayer GRBG Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4273: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1382:\n+\tcase V4L2_PIX_FMT_MTISP_SRGGB14F: descr \u003d \"14-bit Full-G Bayer RGGB Packed\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4281: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1400:\n+\tcase V4L2_META_FMT_MTISP_3A:\tdescr \u003d \"AE/AWB Histogram\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4282: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1401:\n+\tcase V4L2_META_FMT_MTISP_AF:\tdescr \u003d \"AF Histogram\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4283: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1402:\n+\tcase V4L2_META_FMT_MTISP_LCS:\tdescr \u003d \"Local Contrast Enhancement Stat\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4284: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1403:\n+\tcase V4L2_META_FMT_MTISP_LMV:\tdescr \u003d \"Local Motion Vector Histogram\"; break;\n\nERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n#4285: FILE: drivers/media/v4l2-core/v4l2-ioctl.c:1404:\n+\tcase V4L2_META_FMT_MTISP_PARAMS: descr \u003d \"MTK ISP Tuning Metadata\"; break;\n\nWARNING:LONG_LINE_COMMENT: line length of 106 exceeds 100 columns\n#4340: FILE: include/uapi/linux/videodev2.h:814:\n+#define V4L2_META_FMT_MTISP_LCS   v4l2_fourcc(\u0027M\u0027, \u0027T\u0027, \u0027f\u0027, \u0027c\u0027) /* Local contrast enhanced statistics */\n\nWARNING:LONG_LINE_COMMENT: line length of 101 exceeds 100 columns\n#4341: FILE: include/uapi/linux/videodev2.h:815:\n+#define V4L2_META_FMT_MTISP_LMV   v4l2_fourcc(\u0027M\u0027, \u0027T\u0027, \u0027f\u0027, \u0027m\u0027) /* Local motion vector histogram */\n\ntotal: 37 errors, 14 warnings, 1 checks, 4158 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30a35a1e_dcd23598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:COMMIT_LOG_LONG_LINE: Possible unwrapped commit description (prefer a maximum 75 chars per line)",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0013f2d_e8c04e8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f1a55ac0_45c54545",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:BAD_SIGN_OFF: Duplicate signature",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80016d03_5472f94a",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr10.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a215d9ad_a5a60df5",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr10f.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a5b8249_9a9036c2",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr12.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4dd5edc6_038e7014",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr12f.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fca817ac_9c591afb",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr14.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a3635877_5af7ffc8",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr14f.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b717f136_88615cc1",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr8.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "213821e0_4176436f",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-mtisp-sbggr8f.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "680ad403_f9b38ce9",
+        "filename": "Documentation/media/uapi/v4l/pixfmt-rgb.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ac6c375_ac49ab85",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "29c68f93_fcf26705",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "346310e9_5aad1915",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc763c49_3600afc7",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cef7754e_54649f14",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c86dd92_51f6ad63",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a05811a_0e8d860f",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2ed38380_d3949bd3",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f2848b9_b1e5d339",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "43ac9bda_5cb7425e",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "939b0f1f_954e63ee",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6dae611_2c9568d8",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6b957c37_d87375d6",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5b82b46b_54623190",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "841fb4a8_645e0250",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7af0b629_3a5fa7e3",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80350127_b7dd7dac",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6e5c1a3f_c58621b1",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89f8cd5b_81454332",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4e4e5b6_7b48117c",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ec22d2e_7530fb51",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0db685e5_a6b7942c",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f1aea0fb_5a09b2bd",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "52d310a9_e82fbdfb",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b135a5c4_c10a7005",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b50c632f_dbb39ccf",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4b8b56e_e8932dd0",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f3364ad7_54ba6415",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ae43a03c_cd07cc5e",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d0e767a_9c4dac99",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f01e8018_28af58ee",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e0463e9_85f6d51c",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "467d9d1a_8b17002a",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c90fa62d_789c845b",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "632b371d_e0c7828f",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fef513fc_87712a53",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c779795f_626a6f1c",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "163732fa_b014df56",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_STATEMENTS: trailing statements should be on next line",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "db80110f_ad7c8ea2",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line length of 106 exceeds 100 columns",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8482d59_b2903a67",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:14:20Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line length of 101 exceeds 100 columns",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

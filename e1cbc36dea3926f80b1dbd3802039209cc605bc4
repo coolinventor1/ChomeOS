@@ -56,6 +56,63 @@
       "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
       "revId": "e1cbc36dea3926f80b1dbd3802039209cc605bc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "09c7a1f6_e2c85ac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:16:03Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "e1cbc36dea3926f80b1dbd3802039209cc605bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "73fd9a75_2172ea97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:16:03Z",
+      "side": 1,
+      "message": "WARNING:DT_SCHEMA_BINDING_PATCH: DT bindings should be in DT schema format. See: Documentation/devicetree/writing-schema.rst",
+      "revId": "e1cbc36dea3926f80b1dbd3802039209cc605bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4cb581f_60964423",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:16:03Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#30: \nnew file mode 100644\n\nWARNING:DT_SCHEMA_BINDING_PATCH: DT bindings should be in DT schema format. See: Documentation/devicetree/writing-schema.rst\n\ntotal: 0 errors, 2 warnings, 0 checks, 30 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "e1cbc36dea3926f80b1dbd3802039209cc605bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

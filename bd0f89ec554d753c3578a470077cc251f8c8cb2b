@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e6070c_7e9d3b30",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-06T17:21:54Z",
+      "side": 1,
+      "message": "\u003e ERROR:TRAILING_STATEMENTS: trailing statements should be on next line\n\nThese newly added fmt are matching with the existed coding style.",
+      "parentUuid": "29c68f93_fcf26705",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98384106_16c980cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T19:43:00Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Moudy Ho \u003cmoudy.ho@mediatek.com\u003e\u0027",
+      "revId": "ffe663603a305c6dbb38e12dfdce2b5e302a54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5af4b346_8afac10b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T19:43:00Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "ffe663603a305c6dbb38e12dfdce2b5e302a54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ca3af87_e7637d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T19:43:00Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#14: FILE: arch/arm64/boot/dts/mediatek/mt8183.dtsi\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Moudy Ho \u003cmoudy.ho@mediatek.com\u003e\u0027\n\ntotal: 1 errors, 1 warnings, 0 checks, 7 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "ffe663603a305c6dbb38e12dfdce2b5e302a54d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

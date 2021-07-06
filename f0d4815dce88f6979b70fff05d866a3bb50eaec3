@@ -34,6 +34,24 @@
       "parentUuid": "c7e03ce4_a7073685",
       "revId": "f0d4815dce88f6979b70fff05d866a3bb50eaec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54e8b10_aef1a3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-06T01:45:59Z",
+      "side": 1,
+      "message": "Fixed. Thanks for reminding.",
+      "parentUuid": "ef0b36b5_75d5f088",
+      "revId": "f0d4815dce88f6979b70fff05d866a3bb50eaec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

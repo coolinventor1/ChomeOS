@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23af01ce_7c4417e2",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-06T11:34:41Z",
+      "side": 1,
+      "message": "Ack， yes， ignore it. Thanks",
+      "parentUuid": "00643ecb_d79d09c0",
+      "revId": "d28fbbafb20455baa8f09683192e4aa07512ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d6e2d03_ef45abd1",
@@ -91,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abcc3a6c_f59ea435",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-06T11:34:41Z",
+      "side": 1,
+      "message": "Whether it is still needed, discussed in the chat writel and then readl.",
+      "parentUuid": "b0f9c18b_21702c09",
+      "revId": "d28fbbafb20455baa8f09683192e4aa07512ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc31ab8_107b9a5a",
         "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
         "patchSetId": 1
@@ -102,6 +138,24 @@
       "writtenOn": "2021-07-06T08:30:06Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "d28fbbafb20455baa8f09683192e4aa07512ea57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de9abe8_6c691a12",
+        "filename": "drivers/pci/controller/pcie-mediatek-gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-06T11:34:41Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "0bc31ab8_107b9a5a",
       "revId": "d28fbbafb20455baa8f09683192e4aa07512ea57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

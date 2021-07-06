@@ -29,7 +29,6 @@ struct mtk_mmsys_driver_data {
 	unsigned int third_len;
 
 	bool shadow_register;
-	unsigned int indep_sub_disp_path;
 };
 
 struct mtk_drm_private {
@@ -52,13 +51,7 @@ extern struct platform_driver mtk_disp_color_driver;
 extern struct platform_driver mtk_disp_gamma_driver;
 extern struct platform_driver mtk_disp_ovl_driver;
 extern struct platform_driver mtk_disp_rdma_driver;
-extern struct platform_driver mtk_disp_merge_driver;
-extern struct platform_driver mtk_disp_dsc_driver;
 extern struct platform_driver mtk_dpi_driver;
 extern struct platform_driver mtk_dsi_driver;
-extern struct platform_driver mtk_dpintf_driver;
-extern struct platform_driver mtk_dp_tx_driver;
-extern struct platform_driver mtk_disp_pseudo_ovl_driver;
-extern struct platform_driver mtk_ethdr_driver;
 
 #endif /* MTK_DRM_DRV_H */

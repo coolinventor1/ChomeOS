@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4582d753_34ee75f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-06T17:42:09Z",
+      "side": 1,
+      "message": "Hi Ricardo, \n\n\nThanks for adding a bot to check this CL. A lot of comments in those 520 comments seems are duplicated. eg:\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1706.31-1714.5: Warning (unique_unit_address): /soc/mdp_wdma@14006000: duplicate unit-address (also used in node /soc/mdp_path1_sout@14006000)\n\nAnd several comments are not related to this CL.",
+      "revId": "ba2f3b5f55679de80fc366d3b5c43cbfee1d8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

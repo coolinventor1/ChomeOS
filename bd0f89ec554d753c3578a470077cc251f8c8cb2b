@@ -3,6 +3,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa918cf1_41f3c913",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-06T17:45:29Z",
+      "side": 1,
+      "message": "Since the open parenthesis is already at column 58, is it necessary to align with it?",
+      "parentUuid": "4ac6c375_ac49ab85",
+      "revId": "bd0f89ec554d753c3578a470077cc251f8c8cb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e6070c_7e9d3b30",
         "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
         "patchSetId": 8

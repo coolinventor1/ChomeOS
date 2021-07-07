@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ffc349_22443975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T10:45:48Z",
+      "side": 1,
+      "message": "\u003e scripts/kconfig/conf  --olddefconfig Kconfig\n\u003e #\n\u003e # configuration written to .config\n\u003e #\n\u003e scripts/kconfig/conf  --syncconfig Kconfig\n\u003e   CALL    scripts/atomic/check-atomics.sh\n\u003e   CALL    scripts/checksyscalls.sh\n\u003e   CHK     include/generated/compile.h\n\u003e   CHECK   drivers/media/platform/camx/cam_smmu/cam_smmu_api.c\n\u003e   CC      drivers/media/platform/camx/cam_smmu/cam_smmu_api.o\n\u003e   AR      drivers/media/platform/camx/cam_smmu/built-in.a\n\u003e   AR      drivers/media/platform/camx/built-in.a\n\u003e   AR      drivers/media/platform/built-in.a\n\u003e   AR      drivers/media/built-in.a\n\u003e   AR      drivers/built-in.a\n\u003e   GEN     .version\n\u003e   CHK     include/generated/compile.h\n\u003e   UPD     include/generated/compile.h\n\u003e   CHECK   init/version.c\n\u003e   CC      init/version.o\n\u003e   AR      init/built-in.a\n\u003e   LD      vmlinux.o\n\u003e   MODPOST vmlinux.o\n\u003e   MODINFO modules.builtin.modinfo\n\u003e   LD      .tmp_vmlinux.kallsyms1\n\u003e   KSYM    .tmp_vmlinux.kallsyms1.o\n\u003e   LD      .tmp_vmlinux.kallsyms2\n\u003e   KSYM    .tmp_vmlinux.kallsyms2.o\n\u003e   LD      vmlinux\n\u003e   SORTEX  vmlinux\n\u003e   SYSMAP  System.map\n\u003e   Building modules, stage 2.\n\u003e   MODPOST 263 modules\n\u003e   OBJCOPY arch/arm64/boot/Image\n\u003e   GZIP    arch/arm64/boot/Image.gz\n\u003e \n\nHmm",
+      "parentUuid": "397f9c82_dff39d8c",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5921f651_bb939ad1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T10:45:48Z",
+      "side": 1,
+      "message": "\u003e drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "509857e5_dbb4cf44",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e28370_261533df",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T10:45:48Z",
+      "side": 1,
+      "message": "\u003e drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "1fe35def_d2ec7a97",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

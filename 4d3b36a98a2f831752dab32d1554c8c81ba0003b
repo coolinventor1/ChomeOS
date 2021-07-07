@@ -18,6 +18,82 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 475 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "4d3b36a98a2f831752dab32d1554c8c81ba0003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ab17b5e_602d9775",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T09:48:27Z",
+      "side": 1,
+      "message": "In file included from drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:31:\ndrivers/media/platform/camx/cam_smmu/cam_smmu_api.c: In function ‘cam_smmu_map_buffer_validate’:\ndrivers/media/platform/camx/cam_smmu/cam_smmu_api.c:1359:20: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 5 has type ‘dma_addr_t’ {aka ‘long long unsigned int’} [-Wformat\u003d]\n 1359 |  CAM_DBG(CAM_SMMU, \"cam_smmu_map_to_pool returned iova\u003d%x, size\u003d%zu\",\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n 1360 |   *paddr_ptr, *len_ptr);\n      |   ~~~~~~~~~~        \n      |   |\n      |   dma_addr_t {aka long long unsigned int}\n./drivers/media/platform/camx/cam_utils/cam_debug_util.h:155:46: note: in definition of macro ‘CAM_DBG’\n  155 |  cam_debug_log(__module, __func__, __LINE__, fmt, ##args)\n      |                                              ^~~\ndrivers/media/platform/camx/cam_smmu/cam_smmu_api.c:1359:57: note: format string is defined here\n 1359 |  CAM_DBG(CAM_SMMU, \"cam_smmu_map_to_pool returned iova\u003d%x, size\u003d%zu\",\n      |                                                        ~^\n      |                                                         |\n      |                                                         unsigned int\n      |                                                        %llx\ndrivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n",
+      "revId": "4d3b36a98a2f831752dab32d1554c8c81ba0003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e603c0e5_54d69908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T09:48:27Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   drivers/media/platform/camx/cam_smmu/cam_smmu_api.c\n  CC      drivers/media/platform/camx/cam_smmu/cam_smmu_api.o\n  AR      drivers/media/platform/camx/cam_smmu/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "4d3b36a98a2f831752dab32d1554c8c81ba0003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "344991f7_0769c7e0",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T09:48:27Z",
+      "side": 1,
+      "message": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n",
+      "revId": "4d3b36a98a2f831752dab32d1554c8c81ba0003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "765edbdb_dec85fa6",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T09:48:27Z",
+      "side": 1,
+      "message": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:1359:20: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 5 has type ‘dma_addr_t’ {aka ‘long long unsigned int’} [-Wformat\u003d]\n 1359 |  CAM_DBG(CAM_SMMU, \"cam_smmu_map_to_pool returned iova\u003d%x, size\u003d%zu\",\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n 1360 |   *paddr_ptr, *len_ptr);\n      |   ~~~~~~~~~~        \n      |   |\n      |   dma_addr_t {aka long long unsigned int}\n./drivers/media/platform/camx/cam_utils/cam_debug_util.h:155:46: note: in definition of macro ‘CAM_DBG’\n  155 |  cam_debug_log(__module, __func__, __LINE__, fmt, ##args)\n      |                                              ^~~\ndrivers/media/platform/camx/cam_smmu/cam_smmu_api.c:1359:57: note: format string is defined here\n 1359 |  CAM_DBG(CAM_SMMU, \"cam_smmu_map_to_pool returned iova\u003d%x, size\u003d%zu\",\n      |                                                        ~^\n      |                                                         |\n      |                                                         unsigned int\n      |                                                        %llx\n",
+      "revId": "4d3b36a98a2f831752dab32d1554c8c81ba0003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

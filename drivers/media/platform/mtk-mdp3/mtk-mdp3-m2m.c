@@ -133,7 +133,6 @@ static void mdp_m2m_worker(struct work_struct *work)
 	task.config = ctx->vpu.config;
 	task.param = &param;
 	task.composes[0] = &frame->compose;
-	task.wait = 0;
 	task.cmdq_cb = NULL;
 	task.cb_data = NULL;
 	task.mdp_ctx = ctx;
@@ -161,11 +160,6 @@ static void mdp_m2m_device_run(void *priv)
 static int mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
-	int ret;
-
-	ret = 0;//pm_runtime_get_sync(&ctx->mdp_dev->pdev->dev);
-	if (ret < 0)
-		mdp_dbg(1, "[%d] pm_runtime_get_sync failed:%d", ctx->id, ret);
 
 	ctx->frame_count = 0;
 
@@ -193,8 +187,6 @@ static void mdp_m2m_stop_streaming(struct vb2_queue *q)
 		v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);
 		vb = mdp_m2m_buf_remove(ctx, q->type);
 	}
-
-	//pm_runtime_put(&ctx->mdp_dev->pdev->dev);
 }
 
 static int mdp_m2m_queue_setup(struct vb2_queue *q,

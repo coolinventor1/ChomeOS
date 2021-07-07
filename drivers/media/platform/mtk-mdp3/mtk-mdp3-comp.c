@@ -45,8 +45,8 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	/* Reset RDMA */
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000001,
 		     0x00000001);
-	MM_REG_POLL(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00600100,
-		    0x00600100);
+	MM_REG_POLL(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00000100,
+		    0x00000100);
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000000,
 		     0x00000001);
 	return 0;
@@ -1035,7 +1035,7 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 		err = pm_runtime_get_sync(comp->comp_dev);
 		if (err < 0)
 			dev_err(dev,
-				"Failed to get larb, err %d. type:%d id:%d\n",
+				"Failed to get power, err %d. type:%d id:%d\n",
 				err, comp->type, comp->id);
 	}
 
@@ -1186,8 +1186,8 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 	mdp->comp[id] = comp;
 
 	dev_info(dev, "%s type:%d alias:%d id:%d base:%#x regs:%p\n",
-		dev->of_node->name, comp->type, comp->alias_id, id,
-		(u32)comp->reg_base, comp->regs);
+            dev->of_node->name, comp->type, comp->alias_id, id,
+            (u32)comp->reg_base, comp->regs);
 	return comp;
 }
 

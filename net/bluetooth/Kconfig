@@ -95,7 +95,7 @@ config BT_LEDS
 config BT_OFFLOAD_CODECS
 	bool "Enables offload codecs"
 	depends on BT && BT_BREDR
-	default n
+	default y
 	help
 	  This option enables offload codecs if controller supports.
 	  If enabled, user space audio modules can query offload codecs and

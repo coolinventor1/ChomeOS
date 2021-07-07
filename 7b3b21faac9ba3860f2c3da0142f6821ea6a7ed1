@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc49fe44_8eb96d49",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T09:32:33Z",
+      "side": 1,
+      "message": "That\u0027s a common misunderstanding of the API. orig_nents is the number of the entries describing the physical memory, nents is the number of entries describing the DMA mapping. Here we\u0027re looking for the physical memory.\n\nSee iommu_map_sgtable():\nhttps://elixir.bootlin.com/linux/v5.13/source/include/linux/iommu.h#L1004",
+      "parentUuid": "a9ca40d3_78020699",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3cb9719_82bb60a9",

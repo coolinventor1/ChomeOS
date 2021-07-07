@@ -18,6 +18,63 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 475 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "397f9c82_dff39d8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T10:12:16Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   drivers/media/platform/camx/cam_smmu/cam_smmu_api.c\n  CC      drivers/media/platform/camx/cam_smmu/cam_smmu_api.o\n  AR      drivers/media/platform/camx/cam_smmu/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "509857e5_dbb4cf44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T10:12:16Z",
+      "side": 1,
+      "message": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1fe35def_d2ec7a97",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T10:12:16Z",
+      "side": 1,
+      "message": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:583: warning: Function parameter or member \u0027idx\u0027 not described in \u0027cam_smmu_create_iommu_handle\u0027\n",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

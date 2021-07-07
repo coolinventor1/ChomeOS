@@ -140,6 +140,24 @@
       "parentUuid": "cea575a1_ce494b55",
       "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7656e9c_999b1391",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T09:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9725d2a4_d2fd812a",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

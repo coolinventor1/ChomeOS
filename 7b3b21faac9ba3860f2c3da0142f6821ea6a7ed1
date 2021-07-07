@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fd08583_7741654d",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T09:09:55Z",
+      "side": 1,
+      "message": "What the IOMMU API takes as input are the physical segments, count of which is stored in orig_nents.\n\nfor_each_sgtable_dma_sg() is not present in 5.4. We could pick it, but then this is a downstream driver anyway.\n\nYeah, I was also annoyed that there is no ready function to do it. Maybe I should bite the bullet and send a patch to add it...",
+      "parentUuid": "5104cafa_3f5d34fe",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3cb9719_82bb60a9",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 4
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88b3e1d8_92c3962e",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T09:09:55Z",
+      "side": 1,
+      "message": "This is a good question. This function can be called on behalf of huge proprietary userspace, so it\u0027s not clear to me. The intention was to avoid breaking the compatibility with the userspace.",
+      "parentUuid": "c3cb9719_82bb60a9",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cea575a1_ce494b55",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2021-07-07T08:21:39Z",
       "side": 1,
       "message": "No need to free the shared_mem_pool?",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9725d2a4_d2fd812a",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-07T09:09:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cea575a1_ce494b55",
       "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

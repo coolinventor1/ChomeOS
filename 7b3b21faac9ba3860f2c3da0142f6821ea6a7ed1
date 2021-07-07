@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5104cafa_3f5d34fe",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T08:21:39Z",
+      "side": 1,
+      "message": "Why not -\u003enents instead of orign_nents? The sg is been mapped already with dma_buf_map_attachment()\n\nYou also have  for_each_sgtable_dma_sg() if you prefer that.\n\nInteresting that there is no core function to calculate the size (or at least I could not find it)\n\n(FWIW, I hate the orig_nents and nets api...)",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cb9719_82bb60a9",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T08:21:39Z",
+      "side": 1,
+      "message": "When this happens?\n\nCan we just say:\n\nif (WARN(buffer_size!\u003d*size))\n   return -EIVAL?",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea575a1_ce494b55",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T08:21:39Z",
+      "side": 1,
+      "message": "No need to free the shared_mem_pool?",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

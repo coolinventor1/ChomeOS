@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e6c2ab_2ffccdfe",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-07-07T05:57:25Z",
+      "side": 1,
+      "message": "Is this just for testing ? Because there is problem with this logic. If the power pushed through update_channel_list is lower than SAR power, then it will overwritten by SAR .. So probably thwe power here needs to be routed through, \nath10k_mac_txpower_recalc",
+      "revId": "d55497ef3a35c1f110ebc7111ea1afd7a8cb5571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

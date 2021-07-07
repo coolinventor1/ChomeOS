@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9ca40d3_78020699",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-07T09:28:25Z",
+      "side": 1,
+      "message": "I believe once you map the sg you have to use nents. \n\nIf you take a look to \nhttps://elixir.bootlin.com/linux/latest/source/drivers/dma-buf/dma-buf.c#L986\n\nYou can see that it is using dma_sg(), not _sg()\n\nduring initialization, they have the same value.\nhttps://elixir.bootlin.com/linux/latest/source/lib/scatterlist.c#L318\n\nMy uderstanding to the api is that orig_nents is there only to be used by sg_free_table. It shall be called __orig_nets_do_not_use_i_will_break_your_code.",
+      "parentUuid": "8fd08583_7741654d",
+      "revId": "7b3b21faac9ba3860f2c3da0142f6821ea6a7ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3cb9719_82bb60a9",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 4

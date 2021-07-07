@@ -101,6 +101,12 @@ static __always_inline struct devres * alloc_dr(dr_release_t release,
 static void add_dr(struct device *dev, struct devres_node *node)
 {
 	devres_log(dev, node, "ADD");
+	dev_crit(dev, "DEVRES %3s %p %s (%lu bytes)\n",
+			"ADD", node, node->name, (unsigned long)node->size);
+	if (strcmp(dev_name(dev), "spi-PRP0001:02") == 0) {
+		dev_crit(dev, "We matched spi-PRP0001:02. Dumping backtrace.\n");
+		WARN_ON(true);
+	}
 	BUG_ON(!list_empty(&node->entry));
 	list_add_tail(&node->entry, &dev->devres_head);
 }
@@ -332,6 +338,8 @@ void * devres_remove(struct device *dev, dr_release_t release,
 	dr = find_dr(dev, release, match, match_data);
 	if (dr) {
 		list_del_init(&dr->node.entry);
+		dev_crit(dev, "DEVRES %3s %p %s (%lu bytes)\n",
+			"REM", (&dr->node), (&dr->node)->name, (unsigned long)(&dr->node)->size);
 		devres_log(dev, &dr->node, "REM");
 	}
 	spin_unlock_irqrestore(&dev->devres_lock, flags);

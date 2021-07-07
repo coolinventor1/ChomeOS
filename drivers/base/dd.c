@@ -310,6 +310,11 @@ static int really_probe(struct device *dev, struct device_driver *drv)
 		 drv->bus->name, __func__, drv->name, dev_name(dev));
 	if (!list_empty(&dev->devres_head)) {
 		dev_crit(dev, "Resources present before probing\n");
+		dev_crit(dev, "Offending drv: %s\n", drv->name);
+		dev_crit(dev, "Offending dev_name(dev): %s\n", dev_name(dev));
+		dev_crit(dev, "Pointer to node: %p\n", dev->devres_head);
+		WARN_ON(true);
+		// dev_crit(dev, "Offending driver: %s\n", dev->devres_head->driver.name);
 		ret = -EBUSY;
 		goto done;
 	}

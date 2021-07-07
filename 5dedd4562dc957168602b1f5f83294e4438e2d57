@@ -22,6 +22,30 @@
       },
       "revId": "5dedd4562dc957168602b1f5f83294e4438e2d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7f3bf1_d3908608",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-07T22:06:18Z",
+      "side": 1,
+      "message": "Seems like it is \"We have commit 29300e3ca9f1 (\"CHROMIUM: media: uapi: Add VP9 stateless decoder controls\") and that isn\u0027t upstream",
+      "parentUuid": "6b14d28a_53f082ba",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "5dedd4562dc957168602b1f5f83294e4438e2d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

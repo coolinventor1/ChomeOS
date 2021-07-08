@@ -214,7 +214,7 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		goto deinit_mem;
 
-	//mdw_dbg_init(g_info);
+	mdw_dbg_init(g_info);
 
 	pr_info("%s done\n", __func__);
 

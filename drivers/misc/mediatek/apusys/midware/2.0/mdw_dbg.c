@@ -40,7 +40,7 @@ int mdw_dbg_init(struct apusys_core_info *info)
 	g_mdw_klog = 0;
 
 	/* create debug root */
-	mdw_dbg_root = debugfs_create_dir("midware", info->dbg_root);
+	mdw_dbg_root = debugfs_create_dir("midware", NULL);
 
 	/* create log level */
 	debugfs_create_u32("klog", 0644,

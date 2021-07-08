@@ -31,8 +31,6 @@
 
 #include "drm_crtc_internal.h"
 
-#define MAX_BLOB_PROP_COUNT	250
-
 /**
  * DOC: overview
  *
@@ -800,9 +798,6 @@ int drm_mode_createblob_ioctl(struct drm_device *dev,
 	list_for_each_entry(bt, &file_priv->blobs, head_file)
 		count++;
 	mutex_unlock(&dev->mode_config.blob_lock);
-
-	if (count >= MAX_BLOB_PROP_COUNT)
-		return -EOPNOTSUPP;
 
 	blob = drm_property_create_blob(dev, out_resp->length, NULL);
 	if (IS_ERR(blob))

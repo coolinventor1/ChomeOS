@@ -759,7 +759,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 
 	dpi->dev = dev;
 	dpi->conf = (struct mtk_dpi_conf *)of_device_get_match_data(dev);
-	dpi->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
+	dpi->output_fmt = MEDIA_BUS_FMT_RGB888_2X12_LE;
 
 	dpi->pinctrl = devm_pinctrl_get(&pdev->dev);
 	if (IS_ERR(dpi->pinctrl)) {

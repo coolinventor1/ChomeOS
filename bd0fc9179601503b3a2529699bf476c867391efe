@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058f3775_f3649a34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T16:22:37Z",
+      "side": 1,
+      "message": "Don\u0027t need these bits for UPSTREAM. On this patch and others in the series.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 75
+      },
+      "revId": "bd0fc9179601503b3a2529699bf476c867391efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e2e0d4_5fc177be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T16:22:37Z",
+      "side": 1,
+      "message": "This is the 5.10 version. We need the 5.4 version.\n\nCq-Depend: chromium:3003861",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "bd0fc9179601503b3a2529699bf476c867391efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

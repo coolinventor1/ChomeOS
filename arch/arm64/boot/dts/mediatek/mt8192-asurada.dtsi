@@ -325,7 +325,7 @@
 
 &dsi0 {
 	status = "okay";
-	force_dsi_end_without_null;
+	da_trail_delta = <9>;
 	#address-cells = <1>;
 	#size-cells = <0>;
 

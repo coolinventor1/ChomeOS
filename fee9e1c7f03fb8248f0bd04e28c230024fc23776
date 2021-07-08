@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1850606b_657a5f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T20:11:25Z",
+      "side": 1,
+      "message": "For future reference, I didn\u0027t get any notification about your new version since there were unresolved comments and I believe that takes me out of the attention set.",
+      "revId": "fee9e1c7f03fb8248f0bd04e28c230024fc23776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

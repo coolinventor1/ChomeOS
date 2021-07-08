@@ -871,6 +871,14 @@ static int qca_enqueue(struct hci_uart *hu, struct sk_buff *skb)
 	/* Prepend skb with frame type */
 	memcpy(skb_push(skb, 1), &hci_skb_pkt_type(skb), 1);
 
+	if (hci_skb_pkt_type(skb) == 0x01 && skb->len == 5 && skb->data[1]== 0x0C && skb->data[2]==0xFC) {
+		bt_dev_info(hu->hdev, "Triggering ssr....");
+		set_bit(QCA_SSR_TRIGGERED, &qca->flags);
+		set_bit(QCA_MEMDUMP_COLLECTION, &qca->flags);
+		queue_delayed_work(qca->workqueue, &qca->ctrl_memdump_timeout,
+				   msecs_to_jiffies(MEMDUMP_TIMEOUT_MS));
+	}
+
 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
 
 	/* Don't go to sleep in middle of patch download or

@@ -16,6 +16,23 @@
       "message": "my cl just passed the CQ and successfully merged. I have a feeling that the code we remove does affect the tests and they\u0027re failing because of it.",
       "revId": "a5c483a94dd224185ae5a2a0f0214650e9147c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc35715_d18d3721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2021-07-08T15:24:29Z",
+      "side": 1,
+      "message": "Hello Mark, Kindly try this https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3015875\nThis just removes the restriction of max blobs without reverting the patch. Thank you.",
+      "revId": "a5c483a94dd224185ae5a2a0f0214650e9147c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

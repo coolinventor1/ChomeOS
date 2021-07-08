@@ -33,6 +33,24 @@
       "message": "Hello Mark, Kindly try this https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3015875\nThis just removes the restriction of max blobs without reverting the patch. Thank you.",
       "revId": "a5c483a94dd224185ae5a2a0f0214650e9147c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c94fb28_7de45676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-07-08T15:26:50Z",
+      "side": 1,
+      "message": "hey - thanks! I\u0027m running the CQ now.🤞",
+      "parentUuid": "bbc35715_d18d3721",
+      "revId": "a5c483a94dd224185ae5a2a0f0214650e9147c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

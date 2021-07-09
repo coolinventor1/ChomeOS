@@ -16,6 +16,24 @@
       "message": "Why is this lost in the first place? Since you\u0027re not re-establishing the UART, I\u0027d be curious to know why just the flow control setting is lost.",
       "revId": "ccf6bb74876e2680bc082ad1cacd42fcd685731f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b9eed0_0117d78f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T05:17:16Z",
+      "side": 1,
+      "message": "Before suspend, the flow control is always set to false. I don\u0027t precisely know the reason why, but it is also what intel and bcm do.\n\nIf I had to take a guess, it is to always enable the host to send packets to the controller, thus waking the controller up. Otherwise if the flow control is still in place, the host should wait until the controller pull the RTS pin, which might not happen because it is suspended.",
+      "parentUuid": "653cead3_643e570a",
+      "revId": "ccf6bb74876e2680bc082ad1cacd42fcd685731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653cead3_643e570a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-07-09T01:13:48Z",
+      "side": 1,
+      "message": "Why is this lost in the first place? Since you\u0027re not re-establishing the UART, I\u0027d be curious to know why just the flow control setting is lost.",
+      "revId": "ccf6bb74876e2680bc082ad1cacd42fcd685731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

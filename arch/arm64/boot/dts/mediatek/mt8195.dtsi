@@ -745,6 +745,11 @@
 			#clock-cells = <1>;
 		};
 
+		ddr_emi: dvfsrc@10012000 {
+			compatible = "mediatek,mt8195-dvfsrc";
+			reg = <0 0x10012000 0 0x1000>;
+		};
+
 		cec: cec@10014000 {
 			compatible = "mediatek,mt8195-cec";
 			reg = <0 0x10014000 0 0x100>;

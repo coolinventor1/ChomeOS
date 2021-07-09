@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "14e7b528_08f3040b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:05:34Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027happend\u0027 may be misspelled - perhaps \u0027happened\u0027?\n#7: \nwill happend when instruction time-out for wait and poll\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#24: FILE: drivers/mailbox/mtk-cmdq-mailbox.c\n\nWARNING:REPEATED_WORD: Possible repeated word: \u0027cycles\u0027\n#42: FILE: drivers/mailbox/mtk-cmdq-mailbox.c:57:\n+ * instruction time-out cycles\n+ * cycles to issue instruction time-out interrupt for wait and poll instructions\n\nERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027\n\ntotal: 2 errors, 2 warnings, 0 checks, 69 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "5e5c58b6765f56439babfeca04acf5511d4478cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b121fcf4_695a5f57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:05:34Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027",
+      "revId": "5e5c58b6765f56439babfeca04acf5511d4478cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8428cd8b_89500c97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:05:34Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027happend\u0027 may be misspelled - perhaps \u0027happened\u0027?",
+      "revId": "5e5c58b6765f56439babfeca04acf5511d4478cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0378e10c_30b26449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:05:34Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "5e5c58b6765f56439babfeca04acf5511d4478cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "496f71a5_0c119768",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:05:34Z",
+      "side": 1,
+      "message": "WARNING:REPEATED_WORD: Possible repeated word: \u0027cycles\u0027",
+      "revId": "5e5c58b6765f56439babfeca04acf5511d4478cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

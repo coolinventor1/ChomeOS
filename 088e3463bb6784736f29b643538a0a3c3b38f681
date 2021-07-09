@@ -16,6 +16,24 @@
       "message": "Should this be BACKPORT: FROMLIST: rather than CHROMIUM:?\nAlso, is it the latest revision from the linux-media mailing list?",
       "revId": "088e3463bb6784736f29b643538a0a3c3b38f681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a5112b_3ffd849e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-09T05:50:23Z",
+      "side": 1,
+      "message": "Since it also contains several fixups and chromium patches, we thought we should merge as chromium. But we can change to BACKPORT: FROMLIST as well.\nThe latest I found is v3 (this version).",
+      "parentUuid": "38a62438_2acf4066",
+      "revId": "088e3463bb6784736f29b643538a0a3c3b38f681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

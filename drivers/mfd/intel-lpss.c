@@ -491,7 +491,7 @@ int intel_lpss_suspend(struct device *dev)
 	 * reset. UART cannot be put into reset since S3/S0ix fail when
 	 * no_console_suspend flag is enabled.
 	 */
-	if (lpss->type != LPSS_DEV_UART)
+	if ((!console_suspend_enabled) && (lpss->type != LPSS_DEV_UART))
 		writel(0, lpss->priv + LPSS_PRIV_RESETS);
 
 	return 0;

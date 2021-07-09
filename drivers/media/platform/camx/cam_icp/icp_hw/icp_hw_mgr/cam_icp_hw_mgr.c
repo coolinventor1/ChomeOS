@@ -4555,7 +4555,7 @@ hw_dump:
 	tm = ktime_to_timespec64(frm_process->submit_timestamp[i]);
 	cur_tm = ktime_to_timespec64(cur_time);
 	if (diff < CAM_ICP_CTX_RESPONSE_TIME_THRESHOLD) {
-		CAM_INFO(CAM_ICP, "No Error req %lld %ld:%06ld %ld:%06ld",
+		CAM_INFO(CAM_ICP, "No Error req %lld %lld:%06ld %lld:%06ld",
 			dump_args->request_id,
 			tm.tv_sec,
 			tm.tv_nsec / NSEC_PER_USEC,
@@ -4563,7 +4563,7 @@ hw_dump:
 			cur_tm.tv_nsec / NSEC_PER_USEC);
 		return 0;
 	}
-	CAM_INFO(CAM_ICP, "Error req %lld %ld:%06ld %ld:%06ld",
+	CAM_INFO(CAM_ICP, "Error req %lld %lld:%06ld %lld:%06ld",
 		dump_args->request_id,
 		tm.tv_sec,
 		tm.tv_nsec / NSEC_PER_USEC,

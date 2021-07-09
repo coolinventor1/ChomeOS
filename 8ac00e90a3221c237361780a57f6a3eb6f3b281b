@@ -16,6 +16,24 @@
       "message": "Hi ikjoon, this CL will make camera process terminate with error 254, should we set special value in baseboard overlay? thanks\n",
       "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f42cdd6_5447c5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-09T11:04:45Z",
+      "side": 1,
+      "message": "CL:2981472",
+      "parentUuid": "f071935d_90ed2837",
+      "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -432,18 +432,11 @@ int virtio_video_cmd_stream_create(struct virtio_video *vv, uint32_t stream_id,
 {
 	struct virtio_video_stream_create *req_p;
 	struct virtio_video_vbuffer *vbuf;
-	int resource_type;
-
-	switch (vv->res_type) {
-	case RESOURCE_TYPE_GUEST_PAGES:
-		resource_type = VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES;
-		break;
-	case RESOURCE_TYPE_VIRTIO_OBJECT:
-		resource_type = VIRTIO_VIDEO_MEM_TYPE_VIRTIO_OBJECT;
-		break;
-	default:
-		return -EINVAL;
-	}
+	/*
+	 * Use guest pages by default ; future versions of the virtio-video spec
+	 * will very likely drop this parameter in the future.
+	 */
+	int resource_type = VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES;
 
 	req_p = virtio_video_alloc_req(vv, &vbuf, sizeof(*req_p));
 	if (IS_ERR(req_p))
@@ -818,6 +811,7 @@ virtio_video_cmd_get_params_cb(struct virtio_video *vv,
 	if (!format_info)
 		return;
 
+	format_info->resource_type = le32_to_cpu(params->resource_type);
 	format_info->frame_rate = le32_to_cpu(params->frame_rate);
 	format_info->frame_width = le32_to_cpu(params->frame_width);
 	format_info->frame_height = le32_to_cpu(params->frame_height);
@@ -914,6 +908,7 @@ virtio_video_cmd_set_params(struct virtio_video *vv,
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_SET_PARAMS);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->params.queue_type = cpu_to_le32(queue_type);
+	req_p->params.resource_type = cpu_to_le32(format_info->resource_type);
 	req_p->params.frame_rate = cpu_to_le32(format_info->frame_rate);
 	req_p->params.frame_width = cpu_to_le32(format_info->frame_width);
 	req_p->params.frame_height = cpu_to_le32(format_info->frame_height);

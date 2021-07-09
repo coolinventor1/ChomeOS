@@ -823,8 +823,6 @@
 			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "l1tcm", "cfg";
 			interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH 0>;
-			/* clocks = <&infracfg CLK_SCP_ADSP_AUDIODSP>; */
-			/* clock-names = "main"; */
 			status = "okay";
 		};
 

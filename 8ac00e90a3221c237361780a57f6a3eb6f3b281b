@@ -52,6 +52,24 @@
       "parentUuid": "6f42cdd6_5447c5b9",
       "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7ea883_2a9a5229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-09T13:24:00Z",
+      "side": 1,
+      "message": "It can be tested with kukui-kernelnext image and the kukui-isp tot CLs. they are rebased to latest 5.10 ToT today.\n\nfiled in https://buganizer.corp.google.com/issues/193224965",
+      "parentUuid": "3514db36_10c7a804",
+      "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

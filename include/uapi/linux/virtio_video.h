@@ -351,6 +351,7 @@ struct virtio_video_crop {
 
 struct virtio_video_params {
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__le32 resource_type; /* One of VIRTIO_VIDEO_MEM_TYPE_* types */
 	__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* types */
 	__le32 frame_width;
 	__le32 frame_height;

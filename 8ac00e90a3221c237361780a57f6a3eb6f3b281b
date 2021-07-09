@@ -34,6 +34,24 @@
       "parentUuid": "f071935d_90ed2837",
       "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3514db36_10c7a804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-07-09T13:17:49Z",
+      "side": 1,
+      "message": "This shouldn\u0027t make any process terminated no matter whether the thread writes its latency_sensitive as 1 or 0. It just touches a scheduler a bit.\n\nCan I just use kukui-kernelnext / latest-dev with latest kernel for now? \n\nwill you file a bug for this?",
+      "parentUuid": "6f42cdd6_5447c5b9",
+      "revId": "8ac00e90a3221c237361780a57f6a3eb6f3b281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

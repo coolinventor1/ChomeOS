@@ -69,20 +69,36 @@ static dma_addr_t dma_phys_map_page(struct device *dev, struct page *page,
 	return translate_phys_to_dma(dev, page_to_phys(page) + offset);
 }
 
+/*
+ * This function is called by VB2 to map a DMABUF into the device's address
+ * space. In our case however it is not us, but the host that takes care of
+ * giving the buffer to the hardware, so as much as we are concerned this is
+ * a no-op.
+ *
+ * However, in case the host does not support non-contiguous guest buffers,
+ * the dma_contig vb2 memory ops will be used to make sure that contiguous
+ * memory is allocated for MMAP buffers. These ops also check at runtime that
+ * when a DMABUF is mapped, its layout on the device's space is also contiguous.
+ *
+ * So in this op we present the DMABUF as being contiguously mapped from the
+ * physical address of its first page - this is definitely not true, but will
+ * make the dma_contig ops happy and won't matter since we don't have a physical
+ * device here.
+ */
 static int dma_phys_map_sg(struct device *dev, struct scatterlist *sgl,
 			   int nents, enum dma_data_direction dir,
 			   unsigned long attrs)
 {
 	int i;
 	struct scatterlist *sg;
+	void *va = sg_virt(sgl);
+	dma_addr_t base_address = translate_phys_to_dma(dev, (dma_addr_t)virt_to_phys(va));
 
 	for_each_sg(sgl, sg, nents, i) {
-		void *va;
-
 		BUG_ON(!sg_page(sg));
-		va = sg_virt(sg);
-		sg_dma_address(sg) = translate_phys_to_dma(dev, (dma_addr_t)virt_to_phys(va));
+		sg_dma_address(sg) = base_address;
 		sg_dma_len(sg) = sg->length;
+		base_address += sg->length;
 	}
 
 	return nents;

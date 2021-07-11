@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9920ec98_a2bea67e",
+        "filename": "include/dt-bindings/memory/mt8195-memory-port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-07-11T09:58:26Z",
+      "side": 1,
+      "message": "the name changes..",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 30
+      },
+      "revId": "1305073936e12f212e919313f1f340e22981226e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

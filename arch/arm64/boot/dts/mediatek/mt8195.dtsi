@@ -1210,7 +1210,7 @@
 				 <0x82000000 0 0x20200000
 				  0x0 0x20200000 0 0x3e00000>;
 
-			iommu-map = <0 &iommu_infra M4U_PORT_INFRA_PCIE0_R 0x2>;
+			iommu-map = <0 &iommu_infra M4U_PORT_INFRA_PCIE0 0x2>;
 			iommu-map-mask = <0x0>;
 
 			status = "disabled";
@@ -1256,7 +1256,7 @@
 				 <0x82000000 0 0x24200000
 				  0x0 0x24200000 0 0x3e00000>;
 
-			iommu-map = <0 &iommu_infra M4U_PORT_INFRA_PCIE1_R 0x2>;
+			iommu-map = <0 &iommu_infra M4U_PORT_INFRA_PCIE1 0x2>;
 			iommu-map-mask = <0x0>;
 
 			status = "disabled";

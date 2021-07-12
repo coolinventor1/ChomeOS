@@ -614,8 +614,11 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
 		}
 
 		if (radix_tree_exceptional_entry(page)) {
+			swp_entry_t swpent = radix_to_swp_entry(page);
+			int mapcount = swp_swapcount(swpent);
 			mss->swap += PAGE_SIZE;
-			trace_printk("shmem exceptional\n");
+			trace_printk("shmem exceptional swpent.val = %lx type 0x%lx offset 0x%lx count %d\n", swpent.val, swp_type(swpent), swp_offset(swpent), mapcount);
+
 		} else {
 			put_page(page);
 			trace_printk("shmem no exceptional\n");

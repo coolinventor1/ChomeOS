@@ -7630,6 +7630,20 @@ void __kvm_request_immediate_exit(struct kvm_vcpu *vcpu)
 }
 EXPORT_SYMBOL_GPL(__kvm_request_immediate_exit);
 
+static void verify_vcpu_scheduling_starvation(struct kvm_vcpu *vcpu)
+{
+	unsigned long ts;
+
+	ts = vcpu->arch.vmexit_ts + CONFIG_RCU_CPU_STALL_TIMEOUT * HZ;
+	if (vcpu->arch.vmexit_ts && time_after(jiffies, ts)) {
+		pr_warn("VCPU%d sched starvation detected: %lu sec\n",
+			vcpu->vcpu_id,
+			(jiffies - vcpu->arch.vmexit_ts) / HZ);
+
+		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
+	}
+}
+
 /*
  * Returns 1 to let vcpu_run() continue the guest execution loop without
  * exiting to the userspace.  Otherwise, the value will be returned to the
@@ -7643,6 +7657,8 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 		kvm_cpu_accept_dm_intr(vcpu);
 
 	bool req_immediate_exit = false;
+
+	verify_vcpu_scheduling_starvation(vcpu);
 
 	if (kvm_request_pending(vcpu)) {
 		if (kvm_check_request(KVM_REQ_GET_VMCS12_PAGES, vcpu))

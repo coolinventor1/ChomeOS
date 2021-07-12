@@ -738,6 +738,9 @@ struct kvm_vcpu_arch {
 
 	/* Flush the L1 Data cache for L1TF mitigation on VMENTER */
 	bool l1tf_flush_l1d;
+
+	/* Host jiffies value of the VMEXIT event */
+	unsigned long vmexit_ts;
 };
 
 struct kvm_lpage_info {

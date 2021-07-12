@@ -814,9 +814,12 @@
 
 		iommu_infra: infra-iommu@10315000 {
 			compatible = "mediatek,mt8195-iommu-infra";
-			reg = <0 0x10315000 0 0x1000>,
-			      <0 0x11003000 0 0x1000>;
-			interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH 0>;
+			reg = <0 0x10315000 0 0x5000>;
+			interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 796 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 797 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 798 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 799 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158445fb_14f0a10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-12T15:23:39Z",
+      "side": 1,
+      "message": "This is a 2-patch series upstream supporting a SoC that we care about. We have both patches and there are no obvious missing dependencies. LGTM.",
+      "revId": "3428b95c1616b6cacc2dbc7863b4a2a87ba21ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

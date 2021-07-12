@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612fcc92_571452f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-12T19:32:48Z",
+      "side": 1,
+      "message": "This is just documentation and making future patches easier to pick; self-+2ing.",
+      "revId": "b40dc049da44efbcabc0964d63f11ee517b35123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1401,12 +1401,15 @@ int swp_swapcount(swp_entry_t entry)
 		return 0;
 
 	offset = swp_offset(entry);
-
+	trace_printk("entry 0x%lx offset 0x%lx\n", entry.val, offset);
 	ci = lock_cluster_or_swap_info(p, offset);
 
 	count = swap_count(p->swap_map[offset]);
-	if (!(count & COUNT_CONTINUED))
+	trace_printk("count 0x%lx\n", count);
+	if (!(count & COUNT_CONTINUED)) {
+		trace_printk("count 0x%lx going to out\n", count);
 		goto out;
+	}
 
 	count &= ~COUNT_CONTINUED;
 	n = SWAP_MAP_MAX + 1;
@@ -1415,11 +1418,14 @@ int swp_swapcount(swp_entry_t entry)
 	offset &= ~PAGE_MASK;
 	VM_BUG_ON(page_private(page) != SWP_CONTINUED);
 
+	trace_printk("starting loop page = %p\n", page);
 	do {
 		page = list_next_entry(page, lru);
+		trace_printk("page = %p\n", page);
 		map = kmap_atomic(page);
 		tmp_count = map[offset];
 		kunmap_atomic(map);
+		trace_printk("tmp_count = %d\n", tmp_count);
 
 		count += (tmp_count & ~COUNT_CONTINUED) * n;
 		n *= (SWAP_CONT_MAX + 1);

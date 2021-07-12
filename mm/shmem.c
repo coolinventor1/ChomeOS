@@ -1156,10 +1156,14 @@ static int shmem_unuse_inode(struct shmem_inode_info *info,
 	gfp_t gfp;
 	int error = 0;
 
+	trace_printk("%s: info %p swp_entry_t 0x%lx\n", __func__, info, swap.val);
+	
 	radswap = swp_to_radix_entry(swap);
 	index = find_swap_entry(&mapping->i_pages, radswap);
-	if (index == -1)
+	if (index == -1) {
+		trace_printk("%s: radswap %p not found\n", __func__, radswap);
 		return -EAGAIN;	/* tell shmem_unuse we found nothing */
+	}
 
 	/*
 	 * Move _head_ to start search for next from here.

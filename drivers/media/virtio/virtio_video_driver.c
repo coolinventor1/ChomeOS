@@ -258,6 +258,10 @@ static int virtio_video_probe(struct virtio_device *vdev)
 		goto err_config;
 	}
 
+	virtio_cread_bytes(vdev,
+			   offsetof(struct virtio_video_config, device_name),
+			   vv->device_name, sizeof(vv->device_name));
+
 	virtio_cread(vdev, struct virtio_video_config, max_resp_length,
 		     &vv->max_resp_len);
 	if (!vv->max_resp_len) {

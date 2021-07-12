@@ -16,6 +16,24 @@
       "message": "Hi Dinesh, please see the latest Sean Paul reply on this patch. It appears there is an additional patch (89212e160b81 net: wwan: Fix WWAN config symbols) that refers to this patch and may be necessary. Do we need it?\n\nAlso, please edit the rest of the patches in this series to remove the \"\u003c\u003e\" around the commit hash.",
       "revId": "2515bff6f0c37c41b3b6571e81cc189a018c61fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8da9031_1c6b5c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135154
+      },
+      "writtenOn": "2021-07-12T17:34:56Z",
+      "side": 1,
+      "message": "Hi Daniel,\n\nFor the time being we are just landing the patches from 5.13 kernel. As you might be aware the 5.14.rc1 is out yesterday and the latest Sean Paul reply is referring to that. Will address that when backporting the 5.14.rc1 patches by next week.\n\nI will fix the issue the cosmetic issue around the commit hash. I admit I should have been more careful on this one.\n\nRegards,\n-Dinesh",
+      "parentUuid": "06cc79d9_ddeffaf7",
+      "revId": "2515bff6f0c37c41b3b6571e81cc189a018c61fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

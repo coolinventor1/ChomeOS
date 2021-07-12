@@ -1503,6 +1503,8 @@ static void anx7625_usb_two_ports_update(struct anx7625_data *ctx)
 	usleep_range(10000, 12000);
 }
 
+#define HERE DRM_DEV_ERROR(dev, "%d count = %d\n", __LINE__, atomic_read(&dev->power.usage_count))
+
 static int anx7625_usb_mux_set(struct typec_mux *mux,
 			       struct typec_mux_state *state)
 {
@@ -1519,14 +1521,20 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
 
 	/* dp on, power on first */
-	if (!old_has_dp && new_has_dp)
+	if (!old_has_dp && new_has_dp) {
+		HERE;
 		pm_runtime_get_sync(dev);
+		HERE;
+	}
 
 	anx7625_usb_two_ports_update(ctx);
 
 	/* dp off, power off last */
-	if (old_has_dp && !new_has_dp)
+	if (old_has_dp && !new_has_dp) {
+		HERE;
 		pm_runtime_put_sync(dev);
+		HERE;
+	}
 
 	return 0;
 }
@@ -1669,9 +1677,13 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 		return (struct edid *)edid;
 	}
 
+	HERE;
 	pm_runtime_get_sync(dev);
+	HERE;
 	edid_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
+	HERE;
 	pm_runtime_put_sync(dev);
+	HERE;
 
 	if (edid_num < 1) {
 		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", edid_num);
@@ -1984,7 +1996,9 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm enable\n");
 
+	HERE;
 	pm_runtime_get_sync(dev);
+	HERE;
 
 	anx7625_dp_start(ctx);
 }
@@ -1998,7 +2012,9 @@ static void anx7625_bridge_disable(struct drm_bridge *bridge)
 
 	anx7625_dp_stop(ctx);
 
+	HERE;
 	pm_runtime_put_sync(dev);
+	HERE;
 }
 
 static void

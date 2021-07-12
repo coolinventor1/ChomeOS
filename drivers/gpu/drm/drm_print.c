@@ -41,14 +41,14 @@
  * __drm_debug_syslog: Enable debug output to system logs
  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
  */
-unsigned int __drm_debug_syslog;
+unsigned int __drm_debug_syslog = 0x6;
 EXPORT_SYMBOL(__drm_debug_syslog);
 
 /*
  * __drm_debug_trace: Enable debug output in drm tracing instance.
  * Bitmask of DRM_UT_x. See include/drm/drm_print.h for details.
  */
-unsigned int __drm_debug_trace;
+unsigned int __drm_debug_trace = 0x6;
 EXPORT_SYMBOL(__drm_debug_trace);
 
 #define DEBUG_PARM_DESC(dst) \

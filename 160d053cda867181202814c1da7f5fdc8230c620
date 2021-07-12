@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55429fe0_293326a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-07-12T13:00:10Z",
+      "side": 1,
+      "message": "LGTM\nUpdate to the DUT for verification,if the test result is passed, please mark as Verified+1",
+      "revId": "160d053cda867181202814c1da7f5fdc8230c620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

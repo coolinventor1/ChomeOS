@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748a263b_d189a1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2021-07-12T17:04:06Z",
+      "side": 1,
+      "message": "SeanPaul had approved an identical one, this was just rebased.",
+      "revId": "2025cfcaaf76734f25daf786eb0bdb9d4a015470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

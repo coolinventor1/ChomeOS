@@ -25,6 +25,7 @@ static void seq_set_overflow(struct seq_file *m)
 
 static void *seq_buf_alloc(unsigned long size)
 {
+<<<<<<< HEAD   (3f2220 CHROMIUM: drm/mst: More hacks on mst connector destroy)
 	void *buf;
 	gfp_t gfp = GFP_KERNEL;
 
@@ -40,6 +41,12 @@ static void *seq_buf_alloc(unsigned long size)
 	if (!buf && size > PAGE_SIZE)
 		buf = vmalloc(size);
 	return buf;
+=======
+	if (unlikely(size > MAX_RW_COUNT))
+		return NULL;
+
+	return kvmalloc(size, GFP_KERNEL);
+>>>>>>> CHANGE (b3c27f BACKPORT: seq_file: disallow extremely large seq buffer allo)
 }
 
 /**

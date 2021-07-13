@@ -117,6 +117,7 @@ ap_h1_spi: &spi14 {};
 };
 
 &dsi0 {
+	status = "disabled";
 	panel@0 {
 		vdda-supply = <&vreg_l12c_1p8>;
 		vdispp-supply = <&disp_bias>;
@@ -124,6 +125,14 @@ ap_h1_spi: &spi14 {};
 
 		backlight = <&backlight>;
 	};
+};
+
+&dsi_phy {
+	status = "disabled";
+};
+
+&msm_edp {
+	status = "okay";
 };
 
 &ap_ec_spi {

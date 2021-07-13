@@ -325,9 +325,11 @@
 				compatible = "ti,syscon-reset";
 				#reset-cells = <1>;
 				ti,reset-bits = <
-					0x140 26 0x144 26 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
+					0x140 26 0x144 26 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* PCIe port0 MAC */
 					0x120 1 0x124 1 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
 					0x730 1 0x734 1 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
+					0x140 18 0x144 18 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* PCIe port1 PHY */
+					0x140 27 0x144 27 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* PCIe port1 MAC */
 				>;
 			};
 		};
@@ -1547,8 +1549,9 @@
 			phy-names = "pcie-phy";
 			power-domains = <&spm MT8195_POWER_DOMAIN_PCIE_MAC_P1>;
 
-			resets = <&infracfg_rst 0>;
-			reset-names = "phy";
+			resets = <&infracfg_rst 3>,
+			         <&infracfg_rst 4>;
+			reset-names = "phy", "mac";
 
 			#interrupt-cells = <1>;
 			interrupt-map-mask = <0 0 0 7>;

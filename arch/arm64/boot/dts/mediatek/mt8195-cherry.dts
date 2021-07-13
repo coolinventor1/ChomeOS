@@ -21,6 +21,7 @@
 		i2c5 = &i2c5;
 		i2c7 = &i2c7;
 		mmc0 = &mmc0;
+		mmc1 = &mmc1;
 	};
 
 	backlight_lcd0: backlight_lcd0 {

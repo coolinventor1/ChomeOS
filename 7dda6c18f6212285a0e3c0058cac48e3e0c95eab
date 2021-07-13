@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b809fb54_f2c0cb61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516177
+      },
+      "writtenOn": "2021-07-13T13:18:38Z",
+      "side": 1,
+      "message": "local build verify pass",
+      "revId": "7dda6c18f6212285a0e3c0058cac48e3e0c95eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

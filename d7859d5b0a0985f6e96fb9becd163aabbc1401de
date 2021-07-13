@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae0f610_547e8f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-07-13T09:32:30Z",
+      "side": 1,
+      "message": "please create a bug to track the revert/upstream of this patch.",
+      "revId": "d7859d5b0a0985f6e96fb9becd163aabbc1401de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

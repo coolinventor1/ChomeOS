@@ -39,6 +39,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "01acee1d_a1229e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-07-13T03:35:41Z",
+      "side": 1,
+      "message": "FW hangdump is working with this CL. Validated to generate hangdump incase of error using \"close lid two times issue\"\n\nupdated enableIPEHangDump\u003d0x2 in camxoverride file and rebooted the target\nafter target reboor issued below command\necho 1 \u003e /sys/kernel/debug/camera_icp/a5_fw_dump_lvl\n\nrun test and after failure, hangdumps are collected in /var/run/camera/\n",
+      "revId": "b28c540543893a47c4b4914c82291ecb94ec7fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8e28370_261533df",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 6

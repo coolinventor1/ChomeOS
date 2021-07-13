@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e674d96_ecc64899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340192
+      },
+      "writtenOn": "2021-07-13T10:41:28Z",
+      "side": 1,
+      "message": "Hi,\n\nI reverted the kcmp change from v5.10 as well.\nCan you review that?",
+      "revId": "e5b3c0c664590618a03302a108b2ea7b5d91680e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

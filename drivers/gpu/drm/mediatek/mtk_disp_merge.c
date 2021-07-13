@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/reset.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -26,6 +27,7 @@
 #define DISP_MERGE_CFG_12		0x040
 #define CFG_10_10_1PI_2PO_BUF_MODE	6
 #define CFG_10_10_2PI_2PO_BUF_MODE	8
+
 #define DISP_MERGE_CFG_24		0x070
 #define DISP_MERGE_CFG_25		0x074
 
@@ -50,6 +52,9 @@
 #define DISP_MERGE_CFG_41_FLD_PREULTRA_TH_LOW GENMASK(15, 0)
 #define DISP_MERGE_CFG_41_FLD_PREULTRA_TH_HIGH GENMASK(31, 16)
 
+#define DISP_MERGE_CFG2_0	0x160
+#define DISP_MERGE_CFG2_2	0x168
+
 struct mtk_disp_merge {
 	void __iomem *regs;
 	struct clk *clk;
@@ -70,6 +75,9 @@ void mtk_merge_stop(struct device *dev)
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
 
 	mtk_ddp_write(NULL, 0x0, &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CTRL);
+
+	if (priv->async_clk)
+		device_reset_optional(dev);
 }
 
 static void mtk_merge_fifo_setting(struct mtk_disp_merge *priv,

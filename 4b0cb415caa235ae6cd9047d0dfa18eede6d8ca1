@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b264a18c_643d9737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-13T06:35:12Z",
+      "side": 1,
+      "message": "On ARCVM during video playback, v4l2 calls dma_map_attachment [1]. Because virtgpu_vram doesn\u0027t implement get_sg_table, this ends up crashing in drm_gem_map_dma_buf.\n\nDoes this change make sense? If so, I\u0027ll send it upstream.\n\n[1] https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10-arcvm/drivers/media/common/videobuf2/videobuf2-dma-sg.c;rcl\u003d463c43fcd97e493d8a17242f4f000c86fe642ed6;l\u003d552",
+      "revId": "4b0cb415caa235ae6cd9047d0dfa18eede6d8ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

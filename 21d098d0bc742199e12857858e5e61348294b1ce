@@ -16,6 +16,24 @@
       "message": "+acourbot, akahuang, dstaessens\n\nDid we ever consider using a custom vb2_mem_ops for the virtio object case in virtio-video?",
       "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5592f0_b7c57428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-14T12:04:14Z",
+      "side": 1,
+      "message": "I am not on first-name basis with the DMA API, but can\u0027t this also be achieved by defining a custom map_sg dma_map_ops? I had to do a similar hack in order to support guest-allocated memory with virtio-video (crrev.com/c/3023911, probably wrong in a few ways though) and I wonder whether we could not use the same solution for this as well.\n\nAnother related question: what happens when we call dma_map_resource() on the virtio device? Does this trigger mapping the buffer on the host\u0027s hardware? Because since the guest does not have any hardware to use I am not sure why we would do it otherwise...",
+      "parentUuid": "dce90c58_c927dfa2",
+      "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,41 @@
       "message": "Hi Lukasz (and Sonny on CC),\n\nCan you confirm that I\u0027m submitting this in the right place?\n\n1. This change can\u0027t go upstream because it affects our chromeos-specific scripts.\n\n2. This change doesn\u0027t need to go into a regular chromeos branch (e.g., src/third_party/kernel/v5.10) because it addresses an issue that was introduced in 5.12.\n\n3. I\u0027ve confirmed that merge/continuous/chromeos-kernelupstream-5.13 is the latest upstream branch (http://cs/chromeos_internal/manifest-internal/_kernel_upstream.xml?rcl\u003d967926b407da9f9d0c0a19f0cd187f161cb6290d)\n\nMany thanks,\n\nEizan",
       "revId": "b3aced26e6cc8b4b0815328862897366e8b1cbec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff71fca8_37469ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-07-14T12:10:08Z",
+      "side": 1,
+      "message": "LGTM, although I don\u0027t have permission for CR+2. ",
+      "revId": "b3aced26e6cc8b4b0815328862897366e8b1cbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db5f210_a3fb24b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-07-14T12:10:08Z",
+      "side": 1,
+      "message": "Great! Thank you Eizan for this detailed explanation.",
+      "parentUuid": "d83feab5_46d64271",
+      "revId": "b3aced26e6cc8b4b0815328862897366e8b1cbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

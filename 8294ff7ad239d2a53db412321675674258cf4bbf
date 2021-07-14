@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8774d53_dbb53c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-07-14T08:13:02Z",
+      "side": 1,
+      "message": "timlee@realtek.com",
+      "revId": "8294ff7ad239d2a53db412321675674258cf4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

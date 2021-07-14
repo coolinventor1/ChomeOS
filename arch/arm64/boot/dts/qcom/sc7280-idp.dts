@@ -76,6 +76,18 @@
 	pins = "gpio19";
 };
 
+&pm7325_gpios {
+        vbus_default: vbus-default {
+                pins = "gpio8";
+                function = "normal";
+                output-high;
+
+                bias-pull-up;
+                power-source = <0>;
+                qcom,drive-strength = <3>;
+        };
+};
+
 &pmk8350_vadc {
 	pmr735a_die_temp {
 		reg = <PMR735A_ADC7_DIE_TEMP>;
@@ -90,4 +102,13 @@
 
 &usb_2_dwc3 {
 	dr_mode = "host";
+};
+
+/ {
+vbus: vbus {
+	compatible = "regulator-fixed";
+	regulator-name = "vbus_usb";
+	pinctrl-names = "default";
+	pinctrl-0 = <&vbus_default>;
+	};
 };

@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ab0d6fd_d45d6654",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:29:08Z",
+      "side": 1,
+      "message": "these can be put into non required properties. Don\u0027t list them in requried:",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6487a1f_49526e43",
         "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
         "patchSetId": 1

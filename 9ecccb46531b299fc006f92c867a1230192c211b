@@ -33,6 +33,29 @@
       "message": "include mt8183-power.h to avoid example error",
       "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef6b25f_62805d34",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:14:15Z",
+      "side": 1,
+      "message": "space in yaml example.",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 5
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

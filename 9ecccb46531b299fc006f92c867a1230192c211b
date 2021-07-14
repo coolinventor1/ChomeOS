@@ -129,6 +129,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a863f9c7_a6946b04",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:47:50Z",
+      "side": 1,
+      "message": "Subcomponent",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a677f285_b139751b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:47:50Z",
+      "side": 1,
+      "message": "are list in",
+      "range": {
+        "startLine": 131,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ab0d6fd_d45d6654",
         "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
         "patchSetId": 1

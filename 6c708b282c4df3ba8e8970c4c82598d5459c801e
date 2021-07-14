@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0873ead_f7953ce1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-07-14T09:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t think the \u0027FROMGIT\u0027 label applies here.\n\nThis is NOT from the maintainer tree but from a random adhoc branch (even though Mathias also happens to be the xhci maintainer)\n\nThe rule reads:\n`FROMGIT: use this tag for cherry-picks of patches from maintainer trees, which have been applied in preparation for an upcoming release.`",
+      "revId": "6c708b282c4df3ba8e8970c4c82598d5459c801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a9ebe764_22167363",

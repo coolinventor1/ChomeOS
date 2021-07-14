@@ -80,6 +80,27 @@
 	};
 };
 
+&pm7325_gpios {
+	vbus_default: vbus-default {
+		pins = "gpio8";
+		function = "normal";
+		output-high;
+
+		bias-pull-up;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+	};
+};
+
+/ {
+vbus: vbus {
+	compatible = "regulator-fixed";
+	regulator-name = "vbus_usb";
+	pinctrl-names = "default";
+	pinctrl-0 = <&vbus_default>;
+	};
+};
+
 &usb_2_dwc3 {
 	dr_mode = "host";
 };

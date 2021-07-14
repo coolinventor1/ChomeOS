@@ -1,6 +1,115 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd8776e_e20b96de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:45:32Z",
+      "side": 1,
+      "message": "There\u0027s also several indentation errors:\n\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:21:9: [warning] wrong indentation: expected 10 but found 8 (indentation)\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:23:11: [warning] wrong indentation: expected 12 but found 10 (indentation)\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:26:9: [warning] wrong indentation: expected 10 but found 8 (indentation)\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:27:11: [warning] wrong indentation: expected 12 but found 10 (indentation)\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:83:7: [warning] wrong indentation: expected 2 but found 6 (indentation)\n./Documentation/devicetree/bindings/media/mediatek-mdp3.yaml:89:7: [warning] wrong indentation: expected 2 but found 6 (indentation)\n./Documentation/devicetree/bindings/net/dsa/nxp,sja1105.yaml:70:17: [warning] wrong indentation: expected 18 but found 16 (indentation)\n",
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50dee0a_49a705b7",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:45:32Z",
+      "side": 1,
+      "message": "need to give this property a type:\n$ref: \u0027/schemas/types.yaml#/definitions/uint32\u0027",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78353f1_e29b6abe",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:45:32Z",
+      "side": 1,
+      "message": "description: |",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8326c4a7_6df157bc",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:45:32Z",
+      "side": 1,
+      "message": "power-domains is defined in other place, you can just leave `maxItems: 1` here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d41907_bde5b21f",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T13:45:32Z",
+      "side": 1,
+      "message": "clocks are also very common, just give it a max/min items",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44736028_f3bc5fe6",

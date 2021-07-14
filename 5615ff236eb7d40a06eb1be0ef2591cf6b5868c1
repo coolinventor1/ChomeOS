@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1b9165_cf81b2d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-14T19:27:52Z",
+      "side": 1,
+      "message": "Why no UPSTREAM tag?",
+      "revId": "5615ff236eb7d40a06eb1be0ef2591cf6b5868c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8d7281_d257ec5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-14T19:27:52Z",
+      "side": 1,
+      "message": "FYI that \"fromupstream.py\" has logic to pull the Change-Id out of the Message-Id for any patches that were sent with patman. If you add that to whatever script you\u0027re running you can actually get the same Change-Id I used, which would actually link this better to the 5.4 change. AKA:\n\nChange-Id: I98bf729846c37c4c143f6ab88b1e299280e2fe26",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "5615ff236eb7d40a06eb1be0ef2591cf6b5868c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

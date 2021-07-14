@@ -67,6 +67,16 @@ config IOSM
 
 	  If unsure, say N.
 
+config CCCI
+        tristate "CCCI driver for Mediatek M.2 WWAN Devices"
+        help
+	  This driver enables Mediatek M.2 WWAN Device communication.
+
+	  If you have one of those Mediatek M.2 WWAN Modules and wish to use it in
+	  Linux say Y/M here.
+
+	  If unsure, say N.
+
 endif # WWAN
 
 endmenu

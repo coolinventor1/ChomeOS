@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fedcbcc_73192b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2021-07-14T08:14:03Z",
+      "side": 1,
+      "message": "Dear Hsin-yi: this is the fix we discussed a few weeks ago to get the IMG driver to work.\n\nDear Lukasz: Can you confirm that this change, if submitted into chromos-5.10 will be carried forward into chromeos-kernelupstream-5.13 the next time it\u0027s updated?\n\nThanks :)",
+      "revId": "0428ddc15540c036ab7b372b28d59d6e4163cafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

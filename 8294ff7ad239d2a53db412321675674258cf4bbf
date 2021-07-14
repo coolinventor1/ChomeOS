@@ -16,6 +16,24 @@
       "message": "timlee@realtek.com",
       "revId": "8294ff7ad239d2a53db412321675674258cf4bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cacde64_3a7a0fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-07-14T08:21:59Z",
+      "side": 1,
+      "message": "Operation error, please ignore this comment.",
+      "parentUuid": "e8774d53_dbb53c7a",
+      "revId": "8294ff7ad239d2a53db412321675674258cf4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

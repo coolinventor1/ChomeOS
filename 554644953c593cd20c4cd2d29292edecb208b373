@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbb68e9_935e55e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481347
+      },
+      "writtenOn": "2021-07-14T07:45:01Z",
+      "side": 1,
+      "message": "Hi Google sirs,\n\nAccording to our RF team verification, after adding this solution to the Drallion unit, the WWAN noise problem be solved.\n\nPlease refer to RD\u0027s comment [1] and review/merge this CL into R93\n\n \n[1]https://partnerissuetracker.corp.google.com/issues/189560187#comment42 \nThank you very much!",
+      "revId": "554644953c593cd20c4cd2d29292edecb208b373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

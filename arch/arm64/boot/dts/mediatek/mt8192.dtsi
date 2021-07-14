@@ -65,7 +65,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <1701000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
+			cpu-idle-states = <&cpuoff_l>;
 			next-level-cache = <&l2_0>;
 			capacity-dmips-mhz = <530>;
 			#cooling-cells = <2>;
@@ -78,7 +78,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <1701000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
+			cpu-idle-states = <&cpuoff_l>;
 			next-level-cache = <&l2_0>;
 			capacity-dmips-mhz = <530>;
 			#cooling-cells = <2>;
@@ -91,7 +91,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <1701000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
+			cpu-idle-states = <&cpuoff_l>;
 			next-level-cache = <&l2_0>;
 			capacity-dmips-mhz = <530>;
 			#cooling-cells = <2>;
@@ -104,7 +104,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <1701000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
+			cpu-idle-states = <&cpuoff_l>;
 			next-level-cache = <&l2_0>;
 			capacity-dmips-mhz = <530>;
 			#cooling-cells = <2>;
@@ -117,7 +117,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2171000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+			cpu-idle-states = <&cpuoff_b>;
 			next-level-cache = <&l2_1>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;
@@ -130,7 +130,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2171000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+			cpu-idle-states = <&cpuoff_b>;
 			next-level-cache = <&l2_1>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;
@@ -143,7 +143,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2171000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+			cpu-idle-states = <&cpuoff_b>;
 			next-level-cache = <&l2_1>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;
@@ -156,7 +156,7 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2171000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+			cpu-idle-states = <&cpuoff_b>;
 			next-level-cache = <&l2_1>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;

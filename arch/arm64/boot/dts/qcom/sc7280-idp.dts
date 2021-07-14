@@ -23,6 +23,14 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	vbus: vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus_usb";
+		pinctrl-names = "default";
+		pinctrl-0 = <&vbus_default>;
+		};
+	};
 };
 
 &apps_rsc {
@@ -70,6 +78,18 @@
 &ipa {
 	status = "okay";
 	modem-init;
+};
+
+&pm7325_gpios {
+	vbus_default: vbus-default {
+		pins = "gpio8";
+		function = "normal";
+		output-high;
+
+		bias-pull-up;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+	};
 };
 
 &pmk8350_vadc {

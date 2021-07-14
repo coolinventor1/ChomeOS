@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b679d2_b3a01270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-14T09:51:50Z",
+      "side": 1,
+      "message": "Hi Vincent\n\nCould you kindly suggest which tag we should use? FROMLIST(but it is not in the patchwork list)?\n\nthanks",
+      "parentUuid": "d0873ead_f7953ce1",
+      "revId": "6c708b282c4df3ba8e8970c4c82598d5459c801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a9ebe764_22167363",

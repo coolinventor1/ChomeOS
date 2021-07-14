@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dd1e15e_c393f078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-07-14T20:29:26Z",
+      "side": 1,
+      "message": "Thanks for catching this was a mistake on my part :/\n\nUltimately this set will go through a merge commit, I was just uploading to get review coverage.",
+      "parentUuid": "ef1b9165_cf81b2d6",
+      "revId": "5615ff236eb7d40a06eb1be0ef2591cf6b5868c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd8d7281_d257ec5d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-14T19:27:52Z",
       "side": 1,
       "message": "FYI that \"fromupstream.py\" has logic to pull the Change-Id out of the Message-Id for any patches that were sent with patman. If you add that to whatever script you\u0027re running you can actually get the same Change-Id I used, which would actually link this better to the 5.4 change. AKA:\n\nChange-Id: I98bf729846c37c4c143f6ab88b1e299280e2fe26",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "5615ff236eb7d40a06eb1be0ef2591cf6b5868c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f998cb36_b634dc6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-07-14T20:29:26Z",
+      "side": 1,
+      "message": "I did this one by hand, but I\u0027ll try to remember that in the future.\n\nFor most of the set I used the forklift utility I wrote [1], I\u0027ll look into adding the Change-Id parsing in a future update, thanks for the tip!\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/platform/dev-util/+/2989688/2",
+      "parentUuid": "cd8d7281_d257ec5d",
       "range": {
         "startLine": 24,
         "startChar": 11,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce90c58_c927dfa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-14T02:11:25Z",
+      "side": 1,
+      "message": "+acourbot, akahuang, dstaessens\n\nDid we ever consider using a custom vb2_mem_ops for the virtio object case in virtio-video?",
+      "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

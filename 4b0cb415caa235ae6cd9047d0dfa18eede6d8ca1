@@ -33,6 +33,24 @@
       "message": "General approach lgtm.  A few other options:\n\n1) Return the vram offset and size as an one-element sg-table.  I think this what CMA dma-bufs already do:\n\nhttps://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_gem_cma_helper.c#L397\n\nThe importer (virtio-video) can choose to ignore the sg-table (like for shmem based objects) and use the UUID. \n\n2) Can modify have own set of vb2_mem_ops *\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10-arcvm/drivers/media/virtio/virtio_video.h;l\u003d236\n\nSince virtio-video necessitates the UUID versus sg-table distinction, this could be a better place to place (only call map_dma_buf if UUID isn\u0027t exported).\n",
       "revId": "4b0cb415caa235ae6cd9047d0dfa18eede6d8ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b8e135_74e02d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-14T02:11:25Z",
+      "side": 1,
+      "message": "\u003e General approach lgtm.  A few other options:\n\u003e \n\u003e 1) Return the vram offset and size as an one-element sg-table.  I think this what CMA dma-bufs already do:\n\u003e \n\u003e https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_gem_cma_helper.c#L397\n\u003e \n\u003e The importer (virtio-video) can choose to ignore the sg-table (like for shmem based objects) and use the UUID. \n\nCMA has underlying pages, so it\u0027s a little different. I changed this to take the same approach as AMD\u0027s driver:\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10-arcvm/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c",
+      "parentUuid": "aa7742d2_b71e156b",
+      "revId": "4b0cb415caa235ae6cd9047d0dfa18eede6d8ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

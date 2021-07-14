@@ -50,6 +50,24 @@
       "message": "Should we make a bug for this user space changes?",
       "revId": "207d93ed6d42f15141cf793d3dd41645fa2ff47c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d149b95_1126d231",
+        "filename": "include/uapi/drm/virtgpu_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-14T08:36:41Z",
+      "side": 1,
+      "message": "I think the only uses in ARCVM are VIRTGPU_RESOURCE_INFO_TYPE_EXTENDED, so it should be fine.",
+      "parentUuid": "d97d31fb_89c98673",
+      "revId": "207d93ed6d42f15141cf793d3dd41645fa2ff47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

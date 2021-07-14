@@ -34,6 +34,24 @@
       "parentUuid": "dce90c58_c927dfa2",
       "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8e21c1_7f0c019e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-14T13:19:02Z",
+      "side": 1,
+      "message": "Urrk actually that made me take a closer look at the DMA API and crrev.com/c/3023911 and realize how wrong that CL is. :) But my question about the effect of dma_map_resource() on a virtio device still stands - I haven\u0027t yet seen in crosvm where the mapping would be propagated to the host.",
+      "parentUuid": "5d5592f0_b7c57428",
+      "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

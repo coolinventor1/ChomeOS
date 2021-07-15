@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b595f4_4bf736ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-15T17:12:40Z",
+      "side": 1,
+      "message": "the build errors were for a new driver, not with this patch. retrying without that driver for now",
+      "revId": "836e0ae26f12af47fca48147cfe8abcf6e4cf776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

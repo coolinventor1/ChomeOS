@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371ff746_0d48f2e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-15T09:23:03Z",
+      "side": 1,
+      "message": "We can just re-land the corresponding upstream change:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d92590966fe5b6cc1930b1ad36d4f84e9bc88b982\u0026head\u003dmaster",
+      "revId": "9e874ef920e89515dce383e044966ec8539a6ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

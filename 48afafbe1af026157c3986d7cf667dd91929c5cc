@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b3eca5_6adf5a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-15T15:06:42Z",
+      "side": 1,
+      "message": "Has anyone bothered to compare the subject of this CL against the actual changes made by it ?\n",
+      "revId": "48afafbe1af026157c3986d7cf667dd91929c5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d972d49d_6c47421c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-15T09:28:11Z",
+      "side": 1,
+      "message": "We also need to add Cq-Depend: on the HAL CL to avoid landing the CLs separately and regressing things.",
+      "revId": "184ebd99074c9d9c7cdea1d1ec624912d9a76d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "875c41ff_3dba572c",

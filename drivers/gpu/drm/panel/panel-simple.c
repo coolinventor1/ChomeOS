@@ -3011,7 +3011,7 @@ static const struct panel_desc samsung_atna33xc20 = {
 	},
 	.delay = {
 		.disable = 200,
-		.power_to_enable = 400,
+		.power_to_enable = 550,
 		.hpd_absent_delay = 200,
 		.unprepare = 500,
 	},

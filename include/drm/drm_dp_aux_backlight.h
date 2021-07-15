@@ -11,12 +11,14 @@
  * @dev: the device to register
  * @aux: the DisplayPort aux channel
  * @bd: the backlight device
+ * @enable_gpio: GPIO to set for enabling, or NULL.
  * @enabled: true if backlight is enabled else false.
  */
 struct drm_dp_aux_backlight {
 	struct device *dev;
 	struct drm_dp_aux *aux;
 	struct backlight_device *bd;
+	struct gpio_desc *enable_gpio;
 	bool enabled;
 };
 

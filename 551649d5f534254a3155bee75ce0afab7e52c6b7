@@ -16,6 +16,24 @@
       "message": "PLs add tag - fromgit/upstream etc.",
       "revId": "551649d5f534254a3155bee75ce0afab7e52c6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbc02ea_b9d58037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424529
+      },
+      "writtenOn": "2021-07-15T07:04:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "06cc3bc3_d2920bfe",
+      "revId": "551649d5f534254a3155bee75ce0afab7e52c6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

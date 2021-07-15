@@ -2,6 +2,7 @@
 
 #include <linux/backlight.h>
 #include <linux/err.h>
+#include <linux/gpio/consumer.h>
 #include <drm/drm_dp_aux_backlight.h>
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_print.h>
@@ -105,6 +106,8 @@ int drm_dp_aux_backlight_enable(struct drm_dp_aux_backlight *aux_bl)
 	if (ret < 0)
 		return ret;
 
+	gpiod_set_value_cansleep(aux_bl->enable_gpio, 1);
+
 	return 0;
 }
 EXPORT_SYMBOL(drm_dp_aux_backlight_enable);
@@ -122,6 +125,8 @@ int drm_dp_aux_backlight_disable(struct drm_dp_aux_backlight *aux_bl)
 
 	if (!aux_bl || !aux_bl->enabled)
 		return 0;
+
+	gpiod_set_value_cansleep(aux_bl->enable_gpio, 0);
 
 	ret = backlight_disable(aux_bl->bd);
 	if (ret < 0)
@@ -163,6 +168,12 @@ int drm_dp_aux_backlight_register(const char *name,
 
 	if (!name || !aux_bl || !aux_bl->aux)
 		return -EINVAL;
+
+	aux_bl->enable_gpio = devm_gpiod_get_optional(aux_bl->dev, "backlight-enable",
+						      GPIOD_OUT_LOW);
+	if (IS_ERR(aux_bl->enable_gpio))
+		return dev_err_probe(aux_bl->dev, PTR_ERR(aux_bl->enable_gpio),
+				     "err getting backlight GPIO\n");
 
 	max_brightness = 0xffff;
 

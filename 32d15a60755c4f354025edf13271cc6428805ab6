@@ -67,6 +67,23 @@
       "message": "Patches touching sound/ look good to me. SOF_RT715_DAI_ID_FIX was already merged so no change to sound/soc/intel/boards/sof_sdw.c as expected.",
       "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d125b9_59cdaaaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-15T19:18:19Z",
+      "side": 1,
+      "message": "Moving forward: The next big merge is already underway. Any merge damage will need to be handled manually.",
+      "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

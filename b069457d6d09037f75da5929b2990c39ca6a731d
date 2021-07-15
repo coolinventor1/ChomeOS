@@ -33,6 +33,23 @@
       "message": "Hi Vincent, \n\nPlease help us merge this CL after the review results are good!\n\nOEM target is R93(BP:7/15)",
       "revId": "b069457d6d09037f75da5929b2990c39ca6a731d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959b4637_692c0e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-07-15T15:33:38Z",
+      "side": 1,
+      "message": "Tested by ODM",
+      "revId": "b069457d6d09037f75da5929b2990c39ca6a731d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

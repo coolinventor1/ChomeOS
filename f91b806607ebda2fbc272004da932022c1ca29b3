@@ -16,6 +16,24 @@
       "message": "iwl7000 can\u0027t build again, of course...",
       "revId": "f91b806607ebda2fbc272004da932022c1ca29b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135cc3cf_db6f68df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-15T01:26:01Z",
+      "side": 1,
+      "message": "fixed, PTAL",
+      "parentUuid": "670c6819_d115b1c0",
+      "revId": "f91b806607ebda2fbc272004da932022c1ca29b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

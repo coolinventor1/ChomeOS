@@ -16,6 +16,23 @@
       "message": "Verified on Brya proto1 ",
       "revId": "a57dcce02094b9336004890d5a07d33cdacdb110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab569863_be8050ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292589
+      },
+      "writtenOn": "2021-07-15T12:00:46Z",
+      "side": 1,
+      "message": "Verified it on ADL RVP",
+      "revId": "a57dcce02094b9336004890d5a07d33cdacdb110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

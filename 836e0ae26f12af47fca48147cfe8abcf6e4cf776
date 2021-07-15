@@ -16,6 +16,24 @@
       "message": "the build errors were for a new driver, not with this patch. retrying without that driver for now",
       "revId": "836e0ae26f12af47fca48147cfe8abcf6e4cf776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b7085a_da722aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-15T17:13:10Z",
+      "side": 1,
+      "message": "s/the build errors/the latest build errors/\n\n(the errors on v1 were iwl7000)",
+      "parentUuid": "43b595f4_4bf736ef",
+      "revId": "836e0ae26f12af47fca48147cfe8abcf6e4cf776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

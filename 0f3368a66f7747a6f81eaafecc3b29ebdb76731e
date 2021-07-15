@@ -16,6 +16,23 @@
       "message": "Any reason this hasn\u0027t merged yet? I assume you just forgot about it?",
       "revId": "0f3368a66f7747a6f81eaafecc3b29ebdb76731e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9c814a_140d3511",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2021-07-15T17:38:08Z",
+      "side": 1,
+      "message": "Looks like the dev_groups feature is not available in 4.19. Can we still port the next patch back to work without dev_groups?",
+      "revId": "0f3368a66f7747a6f81eaafecc3b29ebdb76731e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

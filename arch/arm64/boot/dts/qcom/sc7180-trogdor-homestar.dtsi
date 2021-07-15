@@ -82,7 +82,6 @@ ap_ts_pen_1v8: &i2c4 {
 
 &panel {
 	compatible = "samsung,atna33xc20";
-	enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
 	/delete-property/ backlight;
 };
 
@@ -99,7 +98,12 @@ ap_ts_pen_1v8: &i2c4 {
 };
 
 &sn65dsi86_bridge {
-		use-aux-backlight;
+	/*
+	 * WARNING: Downstream only properties; backlight-enable-gpios
+	 * probably belongs in the panel node upstream.
+	 */
+	use-aux-backlight;
+	backlight-enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
 };
 
 &sound_multimedia1_codec {

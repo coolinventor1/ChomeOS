@@ -16,6 +16,23 @@
       "message": "drivers/media/platform/qcom/venus/core.c\n    Conflict:\n        76aa051871387 FROMLIST: venus: Check for valid device instance\n    against\n        e23dc4a3e8ff7 media: venus: Rework error fail recover logic\n    [ merge both patches ]\n    frkoenig@\n    \ndrivers/thunderbolt/test.c\n    Conflict:\n        52623393d3233 FROMGIT: thunderbolt: Add KUnit tests for credit allocation\n    against:\n        2abfa5294717d thunderbolt: Bond lanes only when dual_link_port !\u003d NULL in alloc_dev_default()\n    [ align with upstream code ]\n    pmalani@\n    \nnet/bluetooth/hci_event.c\n        097569a9153f4 CHROMIUM: Track adv state correctly when extended adv available\n    against:\n        7d97522e6e35b Bluetooth: Fix handling of HCI_LE_Advertising_Set_Terminated event\n    [ Both seems to address a similar problem. Picking combination of both\n    patches. ]\n    danielwinkler@, alainm@\n    \nnet/bluetooth/hci_request.c\n    Conflicts:\n        5d8e25cf070d0 BACKPORT: Bluetooth: Rename get_adv_instance_scan_rsp\n        c74e953702059 UPSTREAM: Bluetooth: Fix not sending Set Extended Scan Response\n    against:\n        c5fedfcc2046a Bluetooth: Fix not sending Set Extended Scan Response\n        4f5fc3be2cca7 Bluetooth: Fix Set Extended (Scan Response) Data\n    [ pick local code plus 4f5fc3be2cca7 ]\n    danielwinkler@, alainm@\n    \nsound/soc/intel/boards/sof_sdw.c\n    Conflicts:\n        23b2b412b3a93 FROMGIT: ASoC: Intel: sof_sdw: add quirk support for Brya and BT-offload\n        4f6618203aae7 FROMGIT: ASoC: Intel: sof_sdw: add SOF_RT715_DAI_ID_FIX for AlderLake\n    against:\n        4ac5823083fa0 ASoC: Intel: sof_sdw: add quirk for new ADL-P Rvp\n    [ keep local code (no changes) ]\n    benzh@\n",
       "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a095d931_e8317e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-15T02:43:49Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/ast/ast_main.c\n    Context conflict:\n        263bebb3b93ef UPSTREAM: drm/ast: Remove references to struct drm_device.pdev\n    against:\n        1655266d91eda drm/ast: Fix missing conversions to managed API\n    [ pick stable release version ]\n    seanpaul@\n\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c\n    Context conflict:\n        c5d00cc3779e FROMLIST: media: mtk-vcodec: Use pm_runtime_resume_and_get for PM get_sync\n    against:\n        3c90c3fbdc960 media: mtk-vcodec: fix PM runtime get logic\n    [ pick stable release version ]\n    hsinyi@\n\nOther conflicts please see previous comment.",
+      "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

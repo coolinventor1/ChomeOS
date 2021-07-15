@@ -113,7 +113,8 @@ struct panel_desc {
 		 *
 		 * In other words:
 		 *   prepare()
-		 *     ...
+		 *     // power on (regulator and/or GPIO)
+		 *     // start counting for power_to_enable
 		 *     // do fixed prepare delay
 		 *     // wait for HPD GPIO if applicable
 		 *     // start counting for prepare_to_enable
@@ -121,6 +122,7 @@ struct panel_desc {
 		 *   enable()
 		 *     // do fixed enable delay
 		 *     // enforce prepare_to_enable min time
+		 *     // enforce power_to_enable min time
 		 */
 		unsigned int prepare_to_enable;
 
@@ -128,17 +130,10 @@ struct panel_desc {
 		 * @delay.power_to_enable: Time for the power to enable the display on.
 		 *
 		 * The time (in milliseconds) to wait after powering up the display
-		 * before asserting its enable pin.
+		 * before running enable. See the description of prepare_to_enable
+		 * for details.
 		 */
 		unsigned int power_to_enable;
-
-		/**
-		 * @delay.disable_to_power_off: Time for the disable to power the display off.
-		 *
-		 * The time (in milliseconds) to wait before powering off the display
-		 * after deasserting its enable pin.
-		 */
-		unsigned int disable_to_power_off;
 
 		/**
 		 * @delay.enable: Time for the panel to display a valid frame.
@@ -183,6 +178,7 @@ struct panel_simple {
 
 	bool prepared;
 
+	ktime_t powered_time;
 	ktime_t prepared_time;
 	ktime_t unprepared_time;
 
@@ -352,9 +348,6 @@ static int panel_simple_suspend(struct device *dev)
 
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 
-	if (p->desc->delay.disable_to_power_off)
-		msleep(p->desc->delay.disable_to_power_off);
-
 	regulator_disable(p->supply);
 	p->unprepared_time = ktime_get();
 
@@ -415,10 +408,9 @@ static int panel_simple_prepare_once(struct panel_simple *p)
 		return err;
 	}
 
-	if (p->desc->delay.power_to_enable)
-		msleep(p->desc->delay.power_to_enable);
-
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
+
+	p->powered_time = ktime_get();
 
 	delay = p->desc->delay.prepare;
 	if (p->no_hpd)
@@ -514,6 +506,7 @@ static int panel_simple_enable(struct drm_panel *panel)
 	if (p->desc->delay.enable)
 		msleep(p->desc->delay.enable);
 
+	panel_simple_wait(p->powered_time, p->desc->delay.power_to_enable);
 	panel_simple_wait(p->prepared_time, p->desc->delay.prepare_to_enable);
 
 	p->enabled = true;
@@ -679,11 +672,6 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 
 	if (!of_get_display_timing(dev->of_node, "panel-timing", &dt))
 		panel_simple_parse_panel_timing_node(dev, panel, &dt);
-
-	if (!panel->enable_gpio && desc->delay.disable_to_power_off)
-		dev_warn(dev, "Need a delay after disabling panel GPIO, but a GPIO wasn't provided\n");
-	if (!panel->enable_gpio && desc->delay.power_to_enable)
-		dev_warn(dev, "Need a delay before enabling panel GPIO, but a GPIO wasn't provided\n");
 
 	dev_set_drvdata(dev, panel);
 
@@ -3022,7 +3010,7 @@ static const struct panel_desc samsung_atna33xc20 = {
 		.height = 165,
 	},
 	.delay = {
-		.disable_to_power_off = 200,
+		.disable = 200,
 		.power_to_enable = 400,
 		.hpd_absent_delay = 200,
 		.unprepare = 500,

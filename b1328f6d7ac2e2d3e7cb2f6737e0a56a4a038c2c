@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b931af3b_45832f3f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-15T08:24:27Z",
+      "side": 1,
+      "message": "nit: prefer this, you could consider to use the way next time.\n\n\nexit:\n    if (ctx-\u003elink)\n        device_link_del(...);\n    if (ctx-\u003edsi) {\n    \n        ...\n    }",
+      "range": {
+        "startLine": 1812,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 2
+      },
+      "revId": "b1328f6d7ac2e2d3e7cb2f6737e0a56a4a038c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

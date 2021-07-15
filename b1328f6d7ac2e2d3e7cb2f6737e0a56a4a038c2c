@@ -22,6 +22,30 @@
       },
       "revId": "b1328f6d7ac2e2d3e7cb2f6737e0a56a4a038c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7345ed0_a91b6ffb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-07-15T08:30:08Z",
+      "side": 1,
+      "message": "I think the more common way in linux kernel is actually having multiple exit labels corresponds to each error step?",
+      "parentUuid": "b931af3b_45832f3f",
+      "range": {
+        "startLine": 1812,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 2
+      },
+      "revId": "b1328f6d7ac2e2d3e7cb2f6737e0a56a4a038c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

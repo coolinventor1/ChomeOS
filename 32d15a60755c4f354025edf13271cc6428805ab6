@@ -50,6 +50,23 @@
       "message": "for drivers/media/platform/qcom/venus/core.c",
       "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae7fd07_4d78b4f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-07-15T18:06:07Z",
+      "side": 1,
+      "message": "Patches touching sound/ look good to me. SOF_RT715_DAI_ID_FIX was already merged so no change to sound/soc/intel/boards/sof_sdw.c as expected.",
+      "revId": "32d15a60755c4f354025edf13271cc6428805ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

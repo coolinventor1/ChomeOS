@@ -16,6 +16,24 @@
       "message": "chromeos-kernel-5_10-5.10.49-r544: ERROR: modpost: \"__aeabi_uldivmod\" [drivers/net/wireless/realtek/rtw89/rtw89_core.ko] undefined!\n\n\nmust be doing some larger division which is illegal on arm32. probably need to switch to a do_div() or similar somewhere.",
       "revId": "8e767743ff293ce0feee41b83241b32613f07a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09aeccc6_7429738e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-15T19:00:25Z",
+      "side": 1,
+      "message": "noted this in upstream review:\n\nhttps://lore.kernel.org/linux-wireless/YPCFABiygQbiMqcB@google.com/\n\nand fixed locally here:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3031848",
+      "parentUuid": "7e6d48dc_848426aa",
+      "revId": "8e767743ff293ce0feee41b83241b32613f07a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

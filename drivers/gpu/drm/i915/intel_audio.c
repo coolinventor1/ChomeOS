@@ -21,6 +21,7 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define DEBUG
 #include <linux/kernel.h>
 #include <linux/component.h>
 #include <drm/i915_component.h>
@@ -509,7 +510,14 @@ void intel_audio_codec_enable(struct intel_encoder *intel_encoder)
 	struct i915_audio_component *acomp = dev_priv->audio_component;
 	enum port port = intel_encoder->port;
 
-	connector = drm_select_eld(encoder);
+	/* copy from drm_select_eld to avoid warning */
+	drm_for_each_connector(connector, encoder->dev)
+		if (connector->encoder == encoder && connector->eld[0])
+			goto found;
+	connector = NULL;
+found:
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s\n", __func__,
+		connector ? connector->name : "UNKNOWN");
 	if (!connector)
 		return;
 
@@ -538,6 +546,9 @@ void intel_audio_codec_enable(struct intel_encoder *intel_encoder)
 
 	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+	else
+		dev_dbg(dev_priv->drm.dev, "%s: pin_eld_notify not registered\n",
+				__func__);
 }
 
 /**
@@ -552,7 +563,17 @@ void intel_audio_codec_disable(struct intel_encoder *intel_encoder)
 	struct drm_encoder *encoder = &intel_encoder->base;
 	struct drm_i915_private *dev_priv = to_i915(encoder->dev);
 	struct i915_audio_component *acomp = dev_priv->audio_component;
+	struct drm_connector *connector;
 	enum port port = intel_encoder->port;
+
+	/* copy from drm_select_eld to avoid warning */
+	drm_for_each_connector(connector, encoder->dev)
+		if (connector->encoder == encoder && connector->eld[0])
+			goto found;
+	connector = NULL;
+found:
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s\n", __func__,
+		connector ? connector->name : "UNKNOWN");
 
 	if (dev_priv->display.audio_codec_disable)
 		dev_priv->display.audio_codec_disable(intel_encoder);
@@ -564,6 +585,9 @@ void intel_audio_codec_disable(struct intel_encoder *intel_encoder)
 
 	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+	else
+		dev_dbg(dev_priv->drm.dev, "%s: pin_eld_notify not registered\n",
+				__func__);
 }
 
 /**

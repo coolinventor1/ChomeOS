@@ -25,6 +25,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/export.h>
@@ -1766,6 +1767,10 @@ found:
 		intel_dp_set_clock(encoder, pipe_config);
 
 	intel_psr_compute_config(intel_dp, pipe_config);
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d\n",
+		__func__, intel_connector->base.name,
+		pipe_config->has_audio);
 
 	return true;
 }
@@ -4488,6 +4493,8 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
 static void
 intel_dp_set_edid(struct intel_dp *intel_dp)
 {
+	struct intel_digital_port *dig_port = dp_to_dig_port(intel_dp);
+	struct drm_i915_private *dev_priv = to_i915(dig_port->base.base.dev);
 	struct intel_connector *intel_connector = intel_dp->attached_connector;
 	struct edid *edid;
 
@@ -4500,6 +4507,9 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
 	else
 		intel_dp->has_audio = drm_detect_monitor_audio(edid);
 	cec_s_phys_addr_from_edid(intel_dp->aux.cec_adap, edid);
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d\n",
+		__func__, intel_connector->base.name, intel_dp->has_audio);
 }
 
 static void

@@ -26,6 +26,7 @@
  *	Jesse Barnes <jesse.barnes@intel.com>
  */
 
+#define DEBUG
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/delay.h>
@@ -1587,6 +1588,7 @@ bool intel_hdmi_compute_config(struct intel_encoder *encoder,
 	struct intel_hdmi *intel_hdmi = enc_to_intel_hdmi(&encoder->base);
 	struct drm_i915_private *dev_priv = to_i915(encoder->base.dev);
 	struct drm_display_mode *adjusted_mode = &pipe_config->base.adjusted_mode;
+	struct drm_connector *connector = conn_state->connector;
 	int clock_8bpc = pipe_config->base.adjusted_mode.crtc_clock;
 	int clock_12bpc = clock_8bpc * 3 / 2;
 	int desired_bpp;
@@ -1654,6 +1656,9 @@ bool intel_hdmi_compute_config(struct intel_encoder *encoder,
 	adjusted_mode->picture_aspect_ratio = intel_hdmi->aspect_ratio;
 
 	pipe_config->lane_count = 4;
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d\n",
+		__func__, connector->name, pipe_config->has_audio);
 
 	return true;
 }
@@ -1756,6 +1761,10 @@ intel_hdmi_set_edid(struct drm_connector *connector, bool force)
 	}
 
 	cec_notifier_set_phys_addr_from_edid(intel_hdmi->cec_notifier, edid);
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d, has_hdmi_sink %d, connected %d\n",
+		__func__, connector->name, intel_hdmi->has_audio,
+		intel_hdmi->has_hdmi_sink, connected);
 
 	return connected;
 }

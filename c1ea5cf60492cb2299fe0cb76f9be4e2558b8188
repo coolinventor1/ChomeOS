@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ca241982_84f49cd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-15T14:28:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027happend\u0027 may be misspelled - perhaps \u0027happened\u0027?",
+      "revId": "c1ea5cf60492cb2299fe0cb76f9be4e2558b8188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d85004cf_d6fc9b34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-15T14:28:22Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027happend\u0027 may be misspelled - perhaps \u0027happened\u0027?\n#7: \nwill happend when instruction time-out for wait and poll\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#24: FILE: drivers/mailbox/mtk-cmdq-mailbox.c\n\nWARNING:REPEATED_WORD: Possible repeated word: \u0027cycles\u0027\n#42: FILE: drivers/mailbox/mtk-cmdq-mailbox.c:57:\n+ * instruction time-out cycles\n+ * cycles to issue instruction time-out interrupt for wait and poll instructions\n\nERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027\n\ntotal: 2 errors, 2 warnings, 0 checks, 69 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c1ea5cf60492cb2299fe0cb76f9be4e2558b8188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2bf30e3f_926a2ce2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-15T14:28:22Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Moudy Ho \u003cmoudy.ho@mediatek.corp-partner.google.com\u003e\u0027",
+      "revId": "c1ea5cf60492cb2299fe0cb76f9be4e2558b8188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "381e5641_7fa661ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-15T14:28:22Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "c1ea5cf60492cb2299fe0cb76f9be4e2558b8188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b906c3a9_258d4d5f",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-15T14:28:22Z",
+      "side": 1,
+      "message": "WARNING:REPEATED_WORD: Possible repeated word: \u0027cycles\u0027",
+      "revId": "c1ea5cf60492cb2299fe0cb76f9be4e2558b8188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

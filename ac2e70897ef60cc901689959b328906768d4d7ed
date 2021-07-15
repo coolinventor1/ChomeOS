@@ -33,6 +33,23 @@
       "message": "Hi Vincent, \n\nPlease help us merge this CL after the review results are good!\n\nOEM target is R93(BP:7/15)",
       "revId": "ac2e70897ef60cc901689959b328906768d4d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3b6cc6_3591f234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-07-15T15:32:35Z",
+      "side": 1,
+      "message": "I\u0027m mildly happy with the subject prefix\nbut it\u0027s time to go for it. ",
+      "revId": "ac2e70897ef60cc901689959b328906768d4d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

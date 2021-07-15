@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae709dd_b072ae99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-15T19:24:59Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-wireless/f5b69f1b-cd52-9b30-0301-4454fc825a8c@nbd.name/T/#t",
+      "revId": "1d9ba53478062fc6623b421095d27ab2329d926f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

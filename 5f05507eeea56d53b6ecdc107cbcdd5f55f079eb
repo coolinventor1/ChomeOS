@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db91d7d_54ee3594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-07-15T02:59:35Z",
+      "side": 1,
+      "message": "Note that the CL is sent to list at lore.kernel.org/patchwork/patch/1459569/\n\nLooks like the suspend resume order issue should be solved in drm_bridge.c instead, I\u0027ll try to have a CL for that.",
+      "revId": "5f05507eeea56d53b6ecdc107cbcdd5f55f079eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

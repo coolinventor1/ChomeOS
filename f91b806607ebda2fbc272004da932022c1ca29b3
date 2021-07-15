@@ -34,6 +34,24 @@
       "parentUuid": "670c6819_d115b1c0",
       "revId": "f91b806607ebda2fbc272004da932022c1ca29b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d02370_1191d969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-15T01:28:33Z",
+      "side": 1,
+      "message": "filed https://b.corp.google.com/issues/193727702 to follow up with Intel",
+      "parentUuid": "135cc3cf_db6f68df",
+      "revId": "f91b806607ebda2fbc272004da932022c1ca29b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

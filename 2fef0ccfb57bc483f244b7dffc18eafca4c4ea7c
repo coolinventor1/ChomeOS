@@ -16,6 +16,24 @@
       "message": "Is there a bug number?",
       "revId": "2fef0ccfb57bc483f244b7dffc18eafca4c4ea7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e991d2a1_0f957bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2021-07-16T15:08:30Z",
+      "side": 1,
+      "message": "There is no Chrome bug number available. This issue we noticed internally and up streamed the fix. May I submit and merge this patch ?",
+      "parentUuid": "8684f1d4_6e1d5682",
+      "revId": "2fef0ccfb57bc483f244b7dffc18eafca4c4ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

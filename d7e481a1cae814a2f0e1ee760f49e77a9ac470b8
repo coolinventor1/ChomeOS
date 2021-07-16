@@ -16,6 +16,23 @@
       "message": "Hi Google sirs,\n\nBased on RD verification, the long-term solution has solved this issue(b/187099195).\nplease help us merge this CL and the relation chains.\n\nOEM target is R93(BP:7/15)",
       "revId": "d7e481a1cae814a2f0e1ee760f49e77a9ac470b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2e3248_7adb7281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2021-07-16T03:57:18Z",
+      "side": 1,
+      "message": "Hi Googles sirs,\n\nplease help us CQ+2/merge this CL and chains.\n\nthanks",
+      "revId": "d7e481a1cae814a2f0e1ee760f49e77a9ac470b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "5e8e21c1_7f0c019e",
       "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d3b02c_cf415a7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2021-07-16T00:34:38Z",
+      "side": 1,
+      "message": "If possible, I think a custom vb2_mem_ops may be the simplest.  If you are going to use the UUID anyways, I would avoid adding the complication of \"looking\" like a real device and just not call _map_dmabuf callback when possible.  In addition, virtio-video is Google/OpSys owned so simpler feedback loop.\n\nIf not possible, it depends on the particular aesthetics of virtio-gpu maintainers.  Then it makes just to send stuff to the list until those aesthetics are satisfied.",
+      "parentUuid": "597956b7_6b2248b7",
+      "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

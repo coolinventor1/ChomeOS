@@ -50,6 +50,23 @@
       "message": "Tested by ODM",
       "revId": "b069457d6d09037f75da5929b2990c39ca6a731d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf575d7_dd410415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-16T02:59:45Z",
+      "side": 1,
+      "message": "It was built passed on my local with kernel 4.14 by \"repo sync\" today",
+      "revId": "b069457d6d09037f75da5929b2990c39ca6a731d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

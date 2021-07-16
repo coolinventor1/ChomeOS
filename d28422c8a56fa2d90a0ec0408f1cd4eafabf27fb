@@ -1,0 +1,612 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c766b74a_e9aa2264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b06e600d_175573e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#65: \nnew file mode 100644\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1080: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?\n#1097: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:13:\n+#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \\\n+\tMM_REG_WRITE_MASK(cmd, id, base, ofst, val, \\\n+\t\t(((mask) \u0026 (ofst##_MASK)) \u003d\u003d (ofst##_MASK)) ? \\\n+\t\t\t(0xffffffff) : (mask), ##__VA_ARGS__)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1102: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:18:\n+#define MM_REG_WAIT(cmd, evt) \\\n+\tcmdq_pkt_wfe((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)], true)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1105: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:21:\n+#define MM_REG_WAIT_NO_CLEAR(cmd, evt) \\\n+\tcmdq_pkt_wait_no_clear((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1108: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:24:\n+#define MM_REG_CLEAR(cmd, evt) \\\n+\tcmdq_pkt_clear_event((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1111: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:27:\n+#define MM_REG_SET_EVENT(cmd, evt) \\\n+\tcmdq_pkt_set_event((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?\n#1117: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:33:\n+#define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \\\n+\tMM_REG_POLL_MASK((cmd), id, base, ofst, val, \\\n+\t\t(((mask) \u0026 (ofst##_MASK)) \u003d\u003d (ofst##_MASK)) ? \\\n+\t\t\t(0xffffffff) : (mask), ##__VA_ARGS__)\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#1166: FILE: drivers/media/platform/mtk-mdp3/mtk-img-ipi.h:38:\n+\n+\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1412: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?\n#1447: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:31:\n+#define has_op(ctx, op) \\\n+\t(ctx-\u003ecomp-\u003eops \u0026\u0026 (ctx)-\u003ecomp-\u003eops-\u003e(op))\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027ctx\u0027 may be better as \u0027(ctx)\u0027 to avoid precedence issues\n#1447: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:31:\n+#define has_op(ctx, op) \\\n+\t(ctx-\u003ecomp-\u003eops \u0026\u0026 (ctx)-\u003ecomp-\u003eops-\u003e(op))\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?\n#1449: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:33:\n+#define call_op(ctx, op, ...) \\\n+\t(has_op(ctx, op) ? (ctx)-\u003ecomp-\u003eops-\u003e(op)(ctx, ##__VA_ARGS__) : 0)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?\n#1449: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:33:\n+#define call_op(ctx, op, ...) \\\n+\t(has_op(ctx, op) ? (ctx)-\u003ecomp-\u003eops-\u003e(op)(ctx, ##__VA_ARGS__) : 0)\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)\n#1868: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:452:\n+\tfor (i \u003d 0; i \u003c param-\u003econfig-\u003enum_components; i++)\n+\t\t\tmdp_comp_clock_on(\u0026mdp-\u003epdev-\u003edev, path.comps[i].comp);\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#1913: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:497:\n+^I^I^I^I    ^Icb_param-\u003enum_comps);$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1913: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:497:\n+^I^I^I^I    ^Icb_param-\u003enum_comps);$\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1913: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:497:\n+\tmdp_comp_clocks_off(\u0026mdp-\u003epdev-\u003edev, cb_param-\u003ecomps,\n+\t\t\t\t    \tcb_param-\u003enum_comps);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#2000: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3222: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1218:\n+\tdev_info(dev, \"%s type:%d alias:%d id:%d base:%#x regs:%p\\n\",\n+\t\t\tdev-\u003eof_node-\u003ename, comp-\u003etype, comp-\u003ealias_id, id,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3243: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1239:\n+\t\t\tif (of_compat_cmp(name, matches-\u003ecompatible,\n+\t\t\t\t\t\t\tstrlen(matches-\u003ecompatible)) \u003d\u003d 0) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3250: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1246:\n+\t\tret \u003d of_property_read_u32_index(node, \"mdp3-comp-ids\",\n+\t\t\t\t\t\t\t\t\t\tindex, \u0026alias_id);\n\nWARNING:SPLIT_STRING: quoted string split across lines\n#3259: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1255:\n+\t\t\tdev_err(dev, \"Failed to get component id: \"\n+\t\t\t\t\t\"%s type %d, alias %d\\n\", name, type, alias_id);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#3608: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027level\u0027 - possible side-effects?\n#3943: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h:64:\n+#define mdp_dbg(level, fmt, ...)\\\n+\tdo {\\\n+\t\tif (mtk_mdp_debug \u003e\u003d (level))\\\n+\t\t\tpr_info(\"[MTK-MDP3] %d %s:%d: \" fmt,\\\n+\t\t\t\tlevel, __func__, __LINE__, ##__VA_ARGS__);\\\n+\t} while (0)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?\n#5617: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:43:\n+#define MDP_COLOR_IS_UV_COPLANE(c)\t((MDP_COLOR_GET_PLANE_COUNT(c) \u003d\u003d 2) \u0026\u0026\\\n+\t\t\t\t\t MDP_COLOR_IS_YUV(c))\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#5949: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c\n\nWARNING:LONG_LINE: line length of 115 exceeds 100 columns\n#6095: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c:142:\n+\t\t\t\t\t\t\t\t\tmsecs_to_jiffies(MDP_VPU_MESSAGE_TIMEOUT));\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#6095: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c:142:\n+\tret \u003d wait_for_completion_timeout(\u0026vpu-\u003eipi_acked,\n+\t\t\t\t\t\t\t\t\tmsecs_to_jiffies(MDP_VPU_MESSAGE_TIMEOUT));\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#6268: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#6343: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h:71:\n+\t\t     struct mutex *lock);\n\ntotal: 7 errors, 5 warnings, 19 checks, 6177 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "57dc9196_9ac78fdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "038a9873_bdb1d7dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aeed0d45_7a1876a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "78d58ee3_7544a64f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "037b0b40_e6c5412b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c99f20ca_90055ec1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44cad8f4_a3a1fdae",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1311be48_9db89646",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16b32f44_a9d4b20a",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fd200252_830fd6f1",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "23462220_b4f45dcf",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "70b4c5cd_c5120073",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "997db176_a1568371",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-img-ipi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ba4d4f79_f06db827",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e08252dd_636e7a00",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027ctx\u0027 may be better as \u0027(ctx)\u0027 to avoid precedence issues",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ca35ea2_a66b4837",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ac2d952_d954cf14",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "83d7a633_6d58433d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "120a3a4d_fc7cb83c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "97ceaa48_d2e80ecb",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff4d4a3e_83b742ca",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ac6e14f_169b289e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f4a1227_ea8c6c97",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "babc7bc3_f2875a19",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "45c2db0a_c8a5309e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:SPLIT_STRING: quoted string split across lines",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "706fcc2f_3e49c24e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027level\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "142824b3_d7a78bac",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e034af4f_6ff5c18e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "47e2ef7a_815e29b1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 115 exceeds 100 columns",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f2b009c0_d82f1d1a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T07:27:18Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "d28422c8a56fa2d90a0ec0408f1cd4eafabf27fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

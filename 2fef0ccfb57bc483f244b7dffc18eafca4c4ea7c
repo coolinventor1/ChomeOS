@@ -34,6 +34,24 @@
       "parentUuid": "8684f1d4_6e1d5682",
       "revId": "2fef0ccfb57bc483f244b7dffc18eafca4c4ea7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8825e497_033889a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-07-16T17:07:46Z",
+      "side": 1,
+      "message": "Ack. Seems ok to me, thanks Sumeet.",
+      "parentUuid": "e991d2a1_0f957bb9",
+      "revId": "2fef0ccfb57bc483f244b7dffc18eafca4c4ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

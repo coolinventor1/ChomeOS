@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62d82fa_ddf7db3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-07-16T02:55:32Z",
+      "side": 1,
+      "message": "Merge approve to R92. https://partnerissuetracker.corp.google.com/issues/182970495#comment21",
+      "revId": "1db0c36cb6ab57462d5b97696b8dec4bf667b1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

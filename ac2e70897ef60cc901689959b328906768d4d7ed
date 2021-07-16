@@ -67,6 +67,23 @@
       "message": "Tested by ODM",
       "revId": "ac2e70897ef60cc901689959b328906768d4d7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd506558_2fef6bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2021-07-16T03:54:36Z",
+      "side": 1,
+      "message": "The CL still has not been merged, and the \"failed build\" message is found in the comments. Can you help us?",
+      "revId": "ac2e70897ef60cc901689959b328906768d4d7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

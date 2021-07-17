@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285e3c33_33a2f554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-07-17T03:51:45Z",
+      "side": 1,
+      "message": "Hi,\n\nThis CL applies cleanly in my local top of tree w/o any issues and hunks and still it is showing the merge conflicts.\nI think that it will be resolved only when the dependency CL gets merged.",
+      "revId": "a89f9e0270c631839f5d916e7c1da0f884e0cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

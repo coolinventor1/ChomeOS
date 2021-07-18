@@ -33,6 +33,23 @@
       "message": "Hi Googles sirs,\n\nplease help us CQ+2/merge this CL and chains.\n\nthanks",
       "revId": "d7e481a1cae814a2f0e1ee760f49e77a9ac470b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff7c536_e8cb06a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-18T00:53:50Z",
+      "side": 1,
+      "message": "Dear Shou-Chieh\nCould you try to CQ+2 on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2967910?\n\nthanks",
+      "revId": "d7e481a1cae814a2f0e1ee760f49e77a9ac470b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

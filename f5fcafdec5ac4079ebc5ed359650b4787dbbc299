@@ -16,6 +16,24 @@
       "message": "this patch may get rejected by the bot, if it does, please rebase out the abandoned changes",
       "revId": "f5fcafdec5ac4079ebc5ed359650b4787dbbc299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d877f651_c62d636a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-18T06:33:55Z",
+      "side": 1,
+      "message": "Dear Curtis,\n\nI reased it done, please check , thanks",
+      "parentUuid": "b5d981ee_7c93a99b",
+      "revId": "f5fcafdec5ac4079ebc5ed359650b4787dbbc299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

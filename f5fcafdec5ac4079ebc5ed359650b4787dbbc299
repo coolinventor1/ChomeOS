@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d981ee_7c93a99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-18T02:48:16Z",
+      "side": 1,
+      "message": "this patch may get rejected by the bot, if it does, please rebase out the abandoned changes",
+      "revId": "f5fcafdec5ac4079ebc5ed359650b4787dbbc299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

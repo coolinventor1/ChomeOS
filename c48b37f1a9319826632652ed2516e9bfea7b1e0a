@@ -1,0 +1,460 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7b374e51_12528a55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12129bc9_09c26b40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#65: \nnew file mode 100644\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?\n#1097: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:13:\n+#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \\\n+\tMM_REG_WRITE_MASK(cmd, id, base, ofst, val, \\\n+\t\t(((mask) \u0026 (ofst##_MASK)) \u003d\u003d (ofst##_MASK)) ? \\\n+\t\t\t(0xffffffff) : (mask), ##__VA_ARGS__)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1102: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:18:\n+#define MM_REG_WAIT(cmd, evt) \\\n+\tcmdq_pkt_wfe((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)], true)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1105: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:21:\n+#define MM_REG_WAIT_NO_CLEAR(cmd, evt) \\\n+\tcmdq_pkt_wait_no_clear((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1108: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:24:\n+#define MM_REG_CLEAR(cmd, evt) \\\n+\tcmdq_pkt_clear_event((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?\n#1111: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:27:\n+#define MM_REG_SET_EVENT(cmd, evt) \\\n+\tcmdq_pkt_set_event((cmd)-\u003epkt, (cmd)-\u003eevent[(evt)])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?\n#1117: FILE: drivers/media/platform/mtk-mdp3/mmsys_reg_base.h:33:\n+#define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \\\n+\tMM_REG_POLL_MASK((cmd), id, base, ofst, val, \\\n+\t\t(((mask) \u0026 (ofst##_MASK)) \u003d\u003d (ofst##_MASK)) ? \\\n+\t\t\t(0xffffffff) : (mask), ##__VA_ARGS__)\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#1166: FILE: drivers/media/platform/mtk-mdp3/mtk-img-ipi.h:38:\n+\n+\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?\n#1447: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:31:\n+#define has_op(ctx, op) \\\n+\t(ctx-\u003ecomp-\u003eops \u0026\u0026 (ctx)-\u003ecomp-\u003eops-\u003eop)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027ctx\u0027 may be better as \u0027(ctx)\u0027 to avoid precedence issues\n#1447: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:31:\n+#define has_op(ctx, op) \\\n+\t(ctx-\u003ecomp-\u003eops \u0026\u0026 (ctx)-\u003ecomp-\u003eops-\u003eop)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027op\u0027 may be better as \u0027(op)\u0027 to avoid precedence issues\n#1447: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:31:\n+#define has_op(ctx, op) \\\n+\t(ctx-\u003ecomp-\u003eops \u0026\u0026 (ctx)-\u003ecomp-\u003eops-\u003eop)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?\n#1449: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:33:\n+#define call_op(ctx, op, ...) \\\n+\t(has_op(ctx, op) ? (ctx)-\u003ecomp-\u003eops-\u003eop(ctx, ##__VA_ARGS__) : 0)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?\n#1449: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:33:\n+#define call_op(ctx, op, ...) \\\n+\t(has_op(ctx, op) ? (ctx)-\u003ecomp-\u003eops-\u003eop(ctx, ##__VA_ARGS__) : 0)\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)\n#1868: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:452:\n+\tfor (i \u003d 0; i \u003c param-\u003econfig-\u003enum_components; i++)\n+\t\t\tmdp_comp_clock_on(\u0026mdp-\u003epdev-\u003edev, path.comps[i].comp);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1913: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:497:\n+\tmdp_comp_clocks_off(\u0026mdp-\u003epdev-\u003edev, cb_param-\u003ecomps,\n+\t\t\t\t\t\tcb_param-\u003enum_comps);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3222: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1218:\n+\tdev_info(dev, \"%s type:%d alias:%d id:%d base:%#x regs:%p\\n\",\n+\t\tdev-\u003eof_node-\u003ename, comp-\u003etype, comp-\u003ealias_id, id,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3243: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1239:\n+\t\t\tif (of_compat_cmp(name, matches-\u003ecompatible,\n+\t\t\t\t\t strlen(matches-\u003ecompatible)) \u003d\u003d 0) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#3250: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1246:\n+\t\tret \u003d of_property_read_u32_index(node, \"mdp3-comp-ids\",\n+\t\t\t\t\t\tindex, \u0026alias_id);\n\nWARNING:SPLIT_STRING: quoted string split across lines\n#3259: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1255:\n+\t\t\tdev_err(dev, \"Failed to get component id: \"\n+\t\t\t\t\"%s type %d, alias %d\\n\", name, type, alias_id);\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027level\u0027 - possible side-effects?\n#3943: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h:64:\n+#define mdp_dbg(level, fmt, ...)\\\n+\tdo {\\\n+\t\tif (mtk_mdp_debug \u003e\u003d (level))\\\n+\t\t\tpr_info(\"[MTK-MDP3] %d %s:%d: \" fmt,\\\n+\t\t\t\tlevel, __func__, __LINE__, ##__VA_ARGS__);\\\n+\t} while (0)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?\n#5617: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:43:\n+#define MDP_COLOR_IS_UV_COPLANE(c)\t((MDP_COLOR_GET_PLANE_COUNT(c) \u003d\u003d 2) \u0026\u0026\\\n+\t\t\t\t\t MDP_COLOR_IS_YUV(c))\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#6095: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c:142:\n+\tret \u003d wait_for_completion_timeout(\u0026vpu-\u003eipi_acked,\n+\t\t\t\tmsecs_to_jiffies(MDP_VPU_MESSAGE_TIMEOUT));\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#6343: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h:71:\n+\t\t     struct mutex *lock);\n\ntotal: 0 errors, 3 warnings, 20 checks, 6177 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f424d31_1d9763d6",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c275db2_17f36696",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "15c2b56c_f01ab77d",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "13cd75d3_2996b427",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fcab248e_c58d12e1",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027cmd\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8bed85cb_05af91ef",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mask\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "20607665_8161f98d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-img-ipi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ec51da3b_84615199",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027ctx\u0027 may be better as \u0027(ctx)\u0027 to avoid precedence issues",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d13f0d5b_00465d69",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027op\u0027 may be better as \u0027(op)\u0027 to avoid precedence issues",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa6ef1dc_86cd8977",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2fad9ccd_6b38522d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ctx\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f158673_a558ead8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "698df26f_053447b4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e04be4c1_16ba58c5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9b3d2e01_908a881b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "589e384a_a5c4ed1c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02c71392_f0a57985",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "59b201fe_2274bd5f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "WARNING:SPLIT_STRING: quoted string split across lines",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2634576a_bd5a60be",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027level\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e8b17ab_85aaef1d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53a1c360_8175e064",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c7a365fa_71be6153",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-19T06:23:07Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "c48b37f1a9319826632652ed2516e9bfea7b1e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

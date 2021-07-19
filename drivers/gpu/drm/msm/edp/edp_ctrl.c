@@ -145,6 +145,7 @@ struct edp_ctrl_tu {
 	u32 valid_boundary2;
 };
 
+#define MAX_PIXEL_RATE 285550
 #define MAX_TU_TABLE 3
 static const struct edp_ctrl_tu tu[MAX_TU_TABLE] = {
 	{285550, 0x20, 0x13001B, 0x920035}, /* 1920x1080@120Hz CVT RB1 */
@@ -1569,7 +1570,7 @@ bool msm_edp_ctrl_pixel_clock_valid(struct edp_ctrl *ctrl, u32 pixel_rate)
 	link_bw = link_clock * ctrl->lane_cnt;
 	stream_bw = pixel_rate * ctrl->color_depth * 3 / 8;
 
-	if (stream_bw > link_bw) {
+	if ((pixel_rate > MAX_PIXEL_RATE) || (stream_bw > link_bw)) {
 		DRM_ERROR("pixel clock %d(kHz) not supported", pixel_rate);
 		return false;
 	}

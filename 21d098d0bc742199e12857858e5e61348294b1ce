@@ -88,6 +88,24 @@
       "parentUuid": "597956b7_6b2248b7",
       "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9328e9a9_9e2468d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-19T02:11:56Z",
+      "side": 1,
+      "message": "I sent this upstream last week. Haven\u0027t got any feedback, but for now we\u0027ll go with this. If upstream doesn\u0027t like it, we can go with the virtio-video approach later.",
+      "parentUuid": "10d3b02c_cf415a7d",
+      "revId": "21d098d0bc742199e12857858e5e61348294b1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

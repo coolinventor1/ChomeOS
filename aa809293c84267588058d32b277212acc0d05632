@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81ee538_597829e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-07-19T11:19:24Z",
+      "side": 1,
+      "message": "Conflicts:\n  1. kernel/cpu.c\n     solution: The conflict is caused by two different commits, keep both.\n     \n  2. drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c\n     solution: chromeos branch did the revert for e99f38b81107c5 on purpose (7c3e77dc8ac91b), so keep the chromeos branch version.\n     ",
+      "revId": "aa809293c84267588058d32b277212acc0d05632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fdc04a_0ef09b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-07-19T16:55:36Z",
+      "side": 1,
+      "message": "Hello, reviewers:\n\nThis is the only patch that is currently needed to brought up WCN6856 BT on MI, so I decide to hand pick it to 5.10 to enable BT for more audiences.  ",
+      "revId": "49178e73f023a842cd42c2a691a54c275faf24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6,7 +6,6 @@
 #ifndef __MTK_DISP_ETHDR_H__
 #define __MTK_DISP_ETHDR_H__
 
-#include <linux/uaccess.h>
 #include <drm/mediatek_drm.h>
 
 void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,

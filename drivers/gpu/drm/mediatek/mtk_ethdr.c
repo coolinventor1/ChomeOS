@@ -16,53 +16,31 @@
 #include "mtk_drm_drv.h"
 #include "mtk_ethdr.h"
 
-#define MIX_EN		0xc
-#define MIX_RST		0x14
-#define MIX_ROI_SIZE	0x18
+#define MIX_EN			0xc
+#define MIX_RST			0x14
+#define MIX_ROI_SIZE		0x18
 #define MIX_DATAPATH_CON	0x1c
-#define MIX_ROI_BGCLR	0x20
-#define MIX_SRC_CON	0x24
-#define MIX_L0_CON	0x28
-#define MIX_L0_SRC_SIZE	0x30
-#define MIX_L0_OFFSET	0x34
-#define MIX_L1_CON	0x40
-#define MIX_L1_SRC_SIZE	0x48
-#define MIX_L1_OFFSET	0x4c
-#define MIX_L2_CON	0x58
-#define MIX_L2_SRC_SIZE	0x60
-#define MIX_L2_OFFSET	0x64
-#define MIX_L3_CON	0x70
-#define MIX_L3_SRC_SIZE	0x78
-#define MIX_L3_OFFSET	0x7c
-#define MIX_FUNC_DCM0	0x120
-#define MIX_FUNC_DCM1	0x124
+	#define OUTPUT_NO_RND	BIT(3)
+	#define SOURCE_RGB_SEL	BIT(7)
+	#define BACKGROUND_RELAY	(4 << 9)
+#define MIX_ROI_BGCLR		0x20
+	#define BGCLR_BLACK	0xff000000
+#define MIX_SRC_CON		0x24
+	#define MIX_SRC_L0_EN	BIT(0)
+#define MIX_L_SRC_CON(n)	(0x28 + 0x18 * (n))
+	#define NON_PREMULTI_SOURCE (2 << 12)
+#define MIX_L_SRC_SIZE(n)	(0x30 + 0x18 * (n))
+#define MIX_L_SRC_OFFSET(n)	(0x34 + 0x18 * (n))
+#define MIX_FUNC_DCM0		0x120
+#define MIX_FUNC_DCM1		0x124
+	#define MIX_FUNC_DCM_ENABLE 0xffffffff
 
 #define HDR_VDO_FE_0804_HDR_DM_FE	0x804
-#define HDR_VDO_FE_081C_HDR_DM_FE	0x81c
-#define HDR_VDO_FE_09EC_HDR_DM_FE	0x9ec
-#define HDR_VDO_FE_0618_HDR_TOP_FE	0x618
-#define HDR_VDO_FE_061C_HDR_TOP_FE	0x61c
-#define HDR_VDO_FE_06D0_HDR_TOP_FE	0x6d0
-#define HDR_VDO_FE_0634_HDR_TOP_FE	0x634
-
-#define HDR_GFX_FE_0100_GFX_DV_WP	0x100
-#define HDR_GFX_FE_012C_GFX_DV_WP	0x12c
-#define HDR_GFX_FE_0134_GFX_DV_WP	0x134
-#define HDR_GFX_FE_0138_GFX_DV_WP	0x138
-#define HDR_GFX_FE_013C_GFX_DV_WP	0x13c
-#define HDR_GFX_FE_0140_GFX_DV_WP	0x140
-#define HDR_GFX_FE_0144_GFX_DV_WP	0x144
-#define HDR_GFX_FE_0148_GFX_DV_WP	0x148
-#define HDR_GFX_FE_014C_GFX_DV_WP	0x14c
-#define HDR_GFX_FE_0150_GFX_DV_WP	0x150
-#define HDR_GFX_FE_0154_GFX_DV_WP	0x154
+	#define HDR_VDO_FE_0804_BYPASS_ALL	0xfd
 #define HDR_GFX_FE_0204_GFX_HDR_FE	0x204
-#define HDR_GFX_FE_021C_GFX_HDR_FE	0x21c
-#define HDR_GFX_FE_03EC_GFX_HDR_FE	0x3ec
-
+	#define HDR_GFX_FE_0204_BYPASS_ALL	0xfd
 #define HDR_VDO_BE_0204_VDO_DM_BE	0x204
-#define HDR_VDO_BE_0320_VDO_DM_BE	0x320
-#define HDR_VDO_BE_03C8_VDO_DM_BE	0x3c8
+	#define HDR_VDO_BE_0204_BYPASS_ALL	0x7e
 
 #define VDO1_CONFIG_SW0_RST_B 0x1d0
 #define VDO1_CONFIG_SW1_RST_B 0x1d4
@@ -77,6 +55,7 @@
 #define VDO1_CONFIG_MIXER_IN2_ALPHA 0xd34
 #define VDO1_CONFIG_MIXER_IN3_ALPHA 0xd38
 #define VDO1_CONFIG_MIXER_IN4_ALPHA 0xd3c
+	#define DEFAULT_9BIT_ALPHA 0x01000100
 #define VDO1_CONFIG_MIXER_IN4_PAD   0xd4c
 
 #define	MIXER_ALPHA_AEN		BIT(8)
@@ -162,27 +141,8 @@ void mtk_ethdr_layer_off(struct device *dev, unsigned int idx,
 
 	dev_dbg(dev, "%s+ idx:%d", __func__, idx);
 
-	switch (idx) {
-	case 0:
-		mtk_ddp_write_mask(cmdq_pkt, 0, &mixer->cmdq_base,
-				   mixer->regs, MIX_L0_SRC_SIZE, ~0);
-		break;
-	case 1:
-		mtk_ddp_write_mask(cmdq_pkt, 0, &mixer->cmdq_base,
-				   mixer->regs, MIX_L1_SRC_SIZE, ~0);
-		break;
-	case 2:
-		mtk_ddp_write_mask(cmdq_pkt, 0, &mixer->cmdq_base,
-				   mixer->regs, MIX_L2_SRC_SIZE, ~0);
-		break;
-	case 3:
-		mtk_ddp_write_mask(cmdq_pkt, 0, &mixer->cmdq_base,
-				   mixer->regs, MIX_L3_SRC_SIZE, ~0);
-		break;
-	default:
-		dev_dbg(dev, "%s Wrong layer ID\n", __func__);
-		break;
-	}
+	if (idx < 4)
+		mtk_ddp_write(cmdq_pkt, 0, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(idx));
 }
 
 void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
@@ -197,8 +157,6 @@ void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
 	unsigned int alpha_con = 0;
 	unsigned int fmt = 0;
 
-	fmt = state->pending.format;
-
 	if (state->base.fb && state->base.fb->format->has_alpha) {
 		alpha_con = MIXER_ALPHA_AEN | MIXER_ALPHA;
 		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->top_cmdq_base, priv->top_regs,
@@ -208,70 +166,17 @@ void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
 				   VDO1_CONFIG_HDR_TOP_CFG, alpha_source_sel[idx]);
 	}
 
-	switch (idx) {
-	case 0:
-		mtk_ddp_write_mask(cmdq_pkt, src_size, &mixer->cmdq_base,
-				   mixer->regs, MIX_L0_SRC_SIZE, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, offset, &mixer->cmdq_base,
-				   mixer->regs, MIX_L0_OFFSET, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base,
-				   mixer->regs, MIX_L0_CON, 0x1ff);
-		break;
-	case 1:
-		mtk_ddp_write_mask(cmdq_pkt, src_size, &mixer->cmdq_base,
-				   mixer->regs, MIX_L1_SRC_SIZE, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, offset, &mixer->cmdq_base,
-				   mixer->regs, MIX_L1_OFFSET, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base,
-				   mixer->regs, MIX_L1_CON, 0x1ff);
-		break;
-	case 2:
-		mtk_ddp_write_mask(cmdq_pkt, src_size, &mixer->cmdq_base,
-				   mixer->regs, MIX_L2_SRC_SIZE, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, offset, &mixer->cmdq_base,
-				   mixer->regs, MIX_L2_OFFSET, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base,
-				   mixer->regs, MIX_L2_CON, 0x1ff);
-		break;
-	case 3:
-		mtk_ddp_write_mask(cmdq_pkt, src_size, &mixer->cmdq_base,
-				   mixer->regs, MIX_L3_SRC_SIZE, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, offset, &mixer->cmdq_base,
-				   mixer->regs, MIX_L3_OFFSET, ~0);
-		mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base,
-				   mixer->regs, MIX_L3_CON, 0x1ff);
-		break;
-	default:
-		dev_dbg(dev, "%s Wrong layer ID\n", __func__);
-		break;
-	}
+	if (idx >= 4)
+		return;
+
+	mtk_ddp_write(cmdq_pkt, src_size, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(idx));
+	mtk_ddp_write(cmdq_pkt, offset, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_OFFSET(idx));
+	mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(idx), 0x1ff);
 }
 
 void mtk_ethdr_config(struct device *dev, unsigned int w,
 		      unsigned int h, unsigned int vrefresh,
 		      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
-{
-	struct mtk_ethdr *priv = dev_get_drvdata(dev);
-	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
-
-	dev_dbg(dev, "%s-w:%d, h:%d\n", __func__, w, h);
-	mtk_ddp_write_mask(cmdq_pkt, (h << 16) | (w / 2), &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_HDR_BE_ASYNC_CFG_WD, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, 0, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_MIXER_IN4_PAD, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, (h << 16 | w), &mixer->cmdq_base,
-			   mixer->regs, MIX_ROI_SIZE, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, 0x01000100, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_MIXER_IN1_ALPHA, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, 0x01000100, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_MIXER_IN2_ALPHA, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, 0x01000100, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_MIXER_IN3_ALPHA, ~0);
-	mtk_ddp_write_mask(cmdq_pkt, 0x01000100, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_MIXER_IN4_ALPHA, ~0);
-}
-
-void mtk_ethdr_start(struct device *dev)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	struct mtk_ethdr_comp *vdo_fe0 = &priv->ethdr_comp[ETHDR_VDO_FE0];
@@ -281,129 +186,57 @@ void mtk_ethdr_start(struct device *dev)
 	struct mtk_ethdr_comp *vdo_be = &priv->ethdr_comp[ETHDR_VDO_BE];
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
-	mtk_ddp_write_mask(NULL, 0xfd, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_0804_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x80, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_09EC_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x12e, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_081C_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_0618_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x2, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_061C_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x8001, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_06D0_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x8000, &vdo_fe0->cmdq_base, vdo_fe0->regs,
-			   HDR_VDO_FE_0634_HDR_TOP_FE, ~0);
+	dev_dbg(dev, "%s-w:%d, h:%d\n", __func__, w, h);
 
-	mtk_ddp_write_mask(NULL, 0xfd, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_0804_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x80, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_09EC_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x12e, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_081C_HDR_DM_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_0618_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x2, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_061C_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x8001, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_06D0_HDR_TOP_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x8000, &vdo_fe1->cmdq_base, vdo_fe1->regs,
-			   HDR_VDO_FE_0634_HDR_TOP_FE, ~0);
+	mtk_ddp_write(cmdq_pkt, HDR_VDO_FE_0804_BYPASS_ALL, &vdo_fe0->cmdq_base,
+		      vdo_fe0->regs, HDR_VDO_FE_0804_HDR_DM_FE);
 
-	mtk_ddp_write_mask(NULL, 0x8001, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0100_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xe030, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_012C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1c0, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0134_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1e69, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0138_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1fd7, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_013C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xba, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0140_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x275, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0144_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x3f, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0148_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1f99, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_014C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1ea6, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0150_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1c2, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0154_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xfd, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_0204_GFX_HDR_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x80, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_03EC_GFX_HDR_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x20, &gfx_fe0->cmdq_base, gfx_fe0->regs,
-			   HDR_GFX_FE_021C_GFX_HDR_FE, ~0);
+	mtk_ddp_write(cmdq_pkt, HDR_VDO_FE_0804_BYPASS_ALL, &vdo_fe1->cmdq_base,
+		      vdo_fe1->regs, HDR_VDO_FE_0804_HDR_DM_FE);
 
-	mtk_ddp_write_mask(NULL, 0x8001, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0100_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xe030, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_012C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1c0, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0134_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1e69, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0138_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1fd7, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_013C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xba, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0140_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x275, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0144_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x3f, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0148_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1f99, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_014C_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1ea6, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0150_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0x1c2, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0154_GFX_DV_WP, ~0);
-	mtk_ddp_write_mask(NULL, 0xfd, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_0204_GFX_HDR_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x80, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_03EC_GFX_HDR_FE, ~0);
-	mtk_ddp_write_mask(NULL, 0x20, &gfx_fe1->cmdq_base, gfx_fe1->regs,
-			   HDR_GFX_FE_021C_GFX_HDR_FE, ~0);
+	mtk_ddp_write(cmdq_pkt, HDR_GFX_FE_0204_BYPASS_ALL, &gfx_fe0->cmdq_base,
+		      gfx_fe0->regs, HDR_GFX_FE_0204_GFX_HDR_FE);
 
-	mtk_ddp_write_mask(NULL, 0x7e, &vdo_be->cmdq_base, vdo_be->regs,
-			   HDR_VDO_BE_0204_VDO_DM_BE, ~0);
-	mtk_ddp_write_mask(NULL, 0x00, &vdo_be->cmdq_base, vdo_be->regs,
-			   HDR_VDO_BE_0320_VDO_DM_BE, ~0);
-	mtk_ddp_write_mask(NULL, 0x01, &vdo_be->cmdq_base, vdo_be->regs,
-			   HDR_VDO_BE_03C8_VDO_DM_BE, ~0);
+	mtk_ddp_write(cmdq_pkt, HDR_GFX_FE_0204_BYPASS_ALL, &gfx_fe1->cmdq_base,
+		      gfx_fe1->regs, HDR_GFX_FE_0204_GFX_HDR_FE);
 
-	mtk_ddp_write_mask(NULL, 0xffffffff, &mixer->cmdq_base, mixer->regs,
-			   MIX_FUNC_DCM0, ~0);
-	mtk_ddp_write_mask(NULL, 0xffffffff, &mixer->cmdq_base, mixer->regs,
-			   MIX_FUNC_DCM1, ~0);
-	mtk_ddp_write_mask(NULL, 0x00000888, &mixer->cmdq_base, mixer->regs,
-			   MIX_DATAPATH_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0x000021ff, &mixer->cmdq_base, mixer->regs,
-			   MIX_L0_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0x000021ff, &mixer->cmdq_base, mixer->regs,
-			   MIX_L1_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0x000021ff, &mixer->cmdq_base, mixer->regs,
-			   MIX_L2_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0x000021ff, &mixer->cmdq_base, mixer->regs,
-			   MIX_L3_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &mixer->cmdq_base, mixer->regs,
-			   MIX_L0_SRC_SIZE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &mixer->cmdq_base, mixer->regs,
-			   MIX_L1_SRC_SIZE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &mixer->cmdq_base, mixer->regs,
-			   MIX_L2_SRC_SIZE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0, &mixer->cmdq_base, mixer->regs,
-			   MIX_L3_SRC_SIZE, ~0);
-	mtk_ddp_write_mask(NULL, 0x0fa50001, &mixer->cmdq_base, mixer->regs,
-			   MIX_SRC_CON, ~0);
-	mtk_ddp_write_mask(NULL, 0xFF000000, &mixer->cmdq_base, mixer->regs,
-			   MIX_ROI_BGCLR, ~0);
-	mtk_ddp_write_mask(NULL, 0x00000001, &mixer->cmdq_base, mixer->regs,
-			   MIX_EN, ~0);
+	mtk_ddp_write(cmdq_pkt, HDR_VDO_BE_0204_BYPASS_ALL, &vdo_be->cmdq_base,
+		      vdo_be->regs, HDR_VDO_BE_0204_VDO_DM_BE);
+
+	mtk_ddp_write(cmdq_pkt, MIX_FUNC_DCM_ENABLE, &mixer->cmdq_base, mixer->regs, MIX_FUNC_DCM0);
+	mtk_ddp_write(cmdq_pkt, MIX_FUNC_DCM_ENABLE, &mixer->cmdq_base, mixer->regs, MIX_FUNC_DCM1);
+	mtk_ddp_write(cmdq_pkt, (h << 16 | w), &mixer->cmdq_base, mixer->regs, MIX_ROI_SIZE);
+	mtk_ddp_write(cmdq_pkt, BGCLR_BLACK, &mixer->cmdq_base, mixer->regs, MIX_ROI_BGCLR);
+	mtk_ddp_write(cmdq_pkt, NON_PREMULTI_SOURCE, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(0));
+	mtk_ddp_write(cmdq_pkt, NON_PREMULTI_SOURCE, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(1));
+	mtk_ddp_write(cmdq_pkt, NON_PREMULTI_SOURCE, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(2));
+	mtk_ddp_write(cmdq_pkt, NON_PREMULTI_SOURCE, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(3));
+	mtk_ddp_write(cmdq_pkt, 0x0, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(0));
+	mtk_ddp_write(cmdq_pkt, OUTPUT_NO_RND | SOURCE_RGB_SEL | BACKGROUND_RELAY,
+		      &mixer->cmdq_base, mixer->regs, MIX_DATAPATH_CON);
+	mtk_ddp_write_mask(cmdq_pkt, MIX_SRC_L0_EN, &mixer->cmdq_base, mixer->regs,
+		      MIX_SRC_CON, MIX_SRC_L0_EN);
+
+	mtk_ddp_write(cmdq_pkt, (h << 16) | (w / 2), &priv->top_cmdq_base,
+		      priv->top_regs, VDO1_CONFIG_HDR_BE_ASYNC_CFG_WD);
+	mtk_ddp_write(cmdq_pkt, 0, &priv->top_cmdq_base, priv->top_regs,
+		      VDO1_CONFIG_MIXER_IN4_PAD);
+	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
+		      VDO1_CONFIG_MIXER_IN1_ALPHA);
+	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
+		      VDO1_CONFIG_MIXER_IN2_ALPHA);
+	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
+		      VDO1_CONFIG_MIXER_IN3_ALPHA);
+	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
+		      VDO1_CONFIG_MIXER_IN4_ALPHA);
+}
+
+void mtk_ethdr_start(struct device *dev)
+{
+	struct mtk_ethdr *priv = dev_get_drvdata(dev);
+	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+
+	mtk_ddp_write(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_EN);
 }
 
 void mtk_ethdr_stop(struct device *dev)
@@ -411,13 +244,13 @@ void mtk_ethdr_stop(struct device *dev)
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
-	mtk_ddp_write_mask(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_EN, ~0);
-	mtk_ddp_write_mask(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_RST, ~0);
+	mtk_ddp_write(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_EN);
+	mtk_ddp_write(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_RST);
 	mtk_ddp_write_mask(NULL, 0, &priv->top_cmdq_base, priv->top_regs,
 			   VDO1_CONFIG_SW1_RST_B, HDR_ASYNC_RESET_BIT);
 	mtk_ddp_write_mask(NULL, 0, &priv->top_cmdq_base, priv->top_regs,
 			   VDO1_CONFIG_SW0_RST_B, BIT(29));
-	mtk_ddp_write_mask(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_RST, ~0);
+	mtk_ddp_write(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_RST);
 	mtk_ddp_write_mask(NULL, HDR_ASYNC_RESET_BIT, &priv->top_cmdq_base,
 			   priv->top_regs, VDO1_CONFIG_SW1_RST_B,
 			   HDR_ASYNC_RESET_BIT);

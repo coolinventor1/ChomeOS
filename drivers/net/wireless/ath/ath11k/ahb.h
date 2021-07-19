@@ -26,6 +26,7 @@ struct ath11k_ahb {
 		struct iommu_domain *iommu_domain;
 		dma_addr_t msa_paddr;
 		u32 msa_size;
+		void *msa_vaddr;
 		dma_addr_t ce_paddr;
 		u32 ce_size;
 		bool use_tz;
@@ -41,4 +42,5 @@ static inline struct ath11k_ahb *ath11k_ahb_priv(struct ath11k_base *ab)
 {
 	return (struct ath11k_ahb *)ab->drv_priv;
 }
+
 #endif

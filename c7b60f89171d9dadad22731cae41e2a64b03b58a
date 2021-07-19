@@ -16,6 +16,23 @@
       "message": "It compiles but no idea if it\u0027s proper.",
       "revId": "c7b60f89171d9dadad22731cae41e2a64b03b58a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1591ee09_1769c9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-19T18:26:03Z",
+      "side": 1,
+      "message": "I need to pick some more sdio patches to get compile to work on generic kernel",
+      "revId": "c7b60f89171d9dadad22731cae41e2a64b03b58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

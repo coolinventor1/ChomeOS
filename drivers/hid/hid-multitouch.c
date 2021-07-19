@@ -70,6 +70,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_CONTACT_CNT_ACCURATE	(1 << 12)
 #define MT_QUIRK_FORCE_GET_FEATURE	(1 << 13)
 #define MT_QUIRK_TOUCH_SIZE_SCALING	(1 << 15)
+#define MT_QUIRK_VENDOR_DEBUG		(1 << 21)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -102,6 +103,9 @@ struct mt_fields {
 	unsigned int length;
 };
 
+#define MT_VENDOR_DEBUG_REPORT_CNT	0x1
+#define MT_VENDOR_DEBUG_TIMESTAMP	0x2
+
 struct mt_device {
 	struct mt_slot curdata;	/* placeholder of incoming data */
 	struct mt_class mtclass;	/* our mt device class */
@@ -113,6 +117,9 @@ struct mt_device {
 	int cc_value_index;	/* contact count value index in the field */
 	unsigned last_slot_field;	/* the last field of a slot */
 	unsigned mt_report_id;	/* the report ID of the multitouch device */
+	__u32 report_cnt;	/* report count received so far */
+	__u32 last_timestamp;	/* chip's tick when last report issued */
+	__u32 errflags;		/* errflags of the last report */
 	__s16 inputmode;	/* InputMode HID feature, -1 if non-existent */
 	__s16 inputmode_index;	/* InputMode HID feature index in the report */
 	__s16 maxcontact_report_id;	/* Maximum Contact Number HID feature,
@@ -125,6 +132,7 @@ struct mt_device {
 				* 1 means we should use a serial protocol
 				* > 1 means hybrid (multitouch) protocol */
 	__u8 buttons_count;	/* number of physical buttons per touchpad */
+	__u8 debug_received;	/* are debug stored values valid? */
 	bool is_buttonpad;	/* is this device a button pad? */
 	bool serial_maybe;	/* need to check for serial protocol */
 	bool curvalid;		/* is the current contact valid? */
@@ -301,7 +309,9 @@ static struct mt_class mt_classes[] = {
 		.quirks = MT_QUIRK_ALWAYS_VALID |
 			MT_QUIRK_IGNORE_DUPLICATES |
 			MT_QUIRK_HOVERING |
-			MT_QUIRK_CONTACT_CNT_ACCURATE },
+			MT_QUIRK_CONTACT_CNT_ACCURATE |
+			MT_QUIRK_VENDOR_DEBUG
+	},
 	{ }
 };
 
@@ -937,6 +947,57 @@ static void mt_process_mt_event(struct hid_device *hid, struct hid_field *field,
 	}
 }
 
+static void mt_process_mt_vendor_debug(struct hid_device *hid,
+				       struct hid_field *field,
+				       struct hid_usage *usage, __u32 value)
+{
+	struct mt_device *td = hid_get_drvdata(hid);
+	__u32 min = (__u32)field->logical_minimum;
+	__u32 max = (__u32)field->logical_maximum;
+	__s32 quirks = td->mtclass.quirks;
+
+	if ((quirks & MT_QUIRK_VENDOR_DEBUG) &&
+	    (usage->hid & HID_USAGE_PAGE) == 0xff000000) {
+		switch (usage->hid & HID_USAGE) {
+		case 0x0002:
+			if (value < min || value > max)
+				hid_err(hid, "Received invalid report_cnt: %u (min: %u, max %u)\n",
+					value, min, max);
+			if (td->debug_received & MT_VENDOR_DEBUG_REPORT_CNT) {
+				if ((value != td->report_cnt + 1) &&
+				    !(value == min && td->report_cnt == max))
+					hid_err(hid, "Report counter: %u, previous: %u\n",
+						value, td->report_cnt);
+			} else {
+				td->debug_received |=
+						     MT_VENDOR_DEBUG_REPORT_CNT;
+			}
+			td->report_cnt = value;
+			break;
+		case 0x0003:
+			if (value < min || value > max)
+				hid_err(hid, "Received invalid timestamp: %u (min: %u, max %u)\n",
+					value, min, max);
+			if (td->debug_received & MT_VENDOR_DEBUG_TIMESTAMP) {
+				if (value < td->last_timestamp)
+					hid_err(hid, "Timestamp: %u, previous: %u\n",
+						value, td->last_timestamp);
+			} else {
+				td->debug_received |= MT_VENDOR_DEBUG_TIMESTAMP;
+			}
+			td->last_timestamp = value;
+			break;
+		case 0x0004:
+			if (value)
+				hid_err(hid, "Error flags: %#x\n", value);
+			td->errflags = value;
+			break;
+		default:
+			break;
+		}
+	}
+}
+
 static void mt_touch_report(struct hid_device *hid, struct hid_report *report)
 {
 	struct mt_device *td = hid_get_drvdata(hid);
@@ -962,9 +1023,13 @@ static void mt_touch_report(struct hid_device *hid, struct hid_report *report)
 		if (!(HID_MAIN_ITEM_VARIABLE & field->flags))
 			continue;
 
-		for (n = 0; n < count; n++)
+		for (n = 0; n < count; n++) {
 			mt_process_mt_event(hid, field, &field->usage[n],
 					field->value[n]);
+			mt_process_mt_vendor_debug(hid, field,
+						   &field->usage[n],
+						   (__u32)field->value[n]);
+		}
 	}
 
 	if (td->num_received >= td->num_expected)
@@ -1328,6 +1393,9 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	ret = hid_parse(hdev);
 	if (ret != 0)
 		return ret;
+
+	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG)
+		td->debug_received = 0;
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 	if (ret)

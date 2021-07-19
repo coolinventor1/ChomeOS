@@ -34,6 +34,24 @@
       "parentUuid": "f23ddff4_3172dd18",
       "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f1356d_a93a81b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-07-19T04:55:28Z",
+      "side": 1,
+      "message": "Aren\u0027t the two patches:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?id\u003d59dd33f82dc0975c55d3d46801e7ca45532d7673\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?id\u003d7883490cba002121a5870e786a1dc0acce5e1caf\n\nBoth are in broonie\u0027s tree. Are there more patches?",
+      "parentUuid": "9dfb64b1_fdd0092e",
+      "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

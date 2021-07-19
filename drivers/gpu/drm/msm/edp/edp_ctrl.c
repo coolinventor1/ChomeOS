@@ -145,9 +145,11 @@ struct edp_ctrl_tu {
 	u32 valid_boundary2;
 };
 
-#define MAX_TU_TABLE 1
+#define MAX_TU_TABLE 3
 static const struct edp_ctrl_tu tu[MAX_TU_TABLE] = {
 	{285550, 0x20, 0x13001B, 0x920035}, /* 1920x1080@120Hz CVT RB1 */
+	{346500, 0x21, 0x0d0021, 0x380041}, /* 1920x1080@144Hz CVT RB */
+	{144370, 0x26, 0x3e0010, 0x8f001f}, /* 1920x1080@60Hz Custom */
 };
 
 static inline bool edp_check_prefix(const char *clk_prefix,

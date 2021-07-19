@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb2b63a_6380f94e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-19T13:36:29Z",
+      "side": 0,
+      "message": "While the revert was on purpose, this device was added by the stable release patch and is now missing.\nThe revert seems odd - it affects a whole lot of devices because one of them presumably doesn\u0027t support wideband. But that is a different issue.",
+      "revId": "adfc62d55325a699377114c7704113cc05b496d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

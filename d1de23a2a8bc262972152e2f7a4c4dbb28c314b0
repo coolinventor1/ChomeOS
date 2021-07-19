@@ -70,6 +70,24 @@
       "parentUuid": "18f1356d_a93a81b4",
       "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c1c598_d12e53ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497903
+      },
+      "writtenOn": "2021-07-19T05:42:09Z",
+      "side": 1,
+      "message": "We need to back port below patches also.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/sound/soc/amd/acp-da7219-max98357a.c?id\u003d7e71b48f9e27e437ca523432ea285c2585a539dc\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/sound/soc/amd/acp-da7219-max98357a.c?id\u003d23f23db29ac996a824dce2b3a800c7a002f1c480\n\nOn top of it, we have to apply DAI Stop sequence ordering patches.",
+      "parentUuid": "c354b767_b8008921",
+      "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

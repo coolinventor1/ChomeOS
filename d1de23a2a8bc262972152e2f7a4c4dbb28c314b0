@@ -88,6 +88,24 @@
       "parentUuid": "c354b767_b8008921",
       "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b7e8c4_2b83b162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497903
+      },
+      "writtenOn": "2021-07-19T07:23:13Z",
+      "side": 1,
+      "message": "Backported fixes to V5.10 kernel. Below is the CL list\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3037663\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3037664\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3037665\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3037666",
+      "parentUuid": "e1c1c598_d12e53ec",
+      "revId": "d1de23a2a8bc262972152e2f7a4c4dbb28c314b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -117,6 +117,7 @@ struct mt_device {
 	int cc_value_index;	/* contact count value index in the field */
 	unsigned last_slot_field;	/* the last field of a slot */
 	unsigned mt_report_id;	/* the report ID of the multitouch device */
+	unsigned mt_debug_report_id;	/* the debug report ID of the device */
 	__u32 report_cnt;	/* report count received so far */
 	__u32 last_timestamp;	/* chip's tick when last report issued */
 	__u32 errflags;		/* errflags of the last report */
@@ -572,7 +573,9 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 		case HID_DG_CONTACTID:
 			mt_store_field(usage, td, hi);
 			td->touches_by_report++;
-			td->mt_report_id = field->report->id;
+			dev_info(&hdev->dev, "Setting report id\n");
+			if (td->mt_report_id == -1)
+				td->mt_report_id = field->report->id;
 			return 1;
 		case HID_DG_WIDTH:
 			hid_map_usage(hi, usage, bit, max,
@@ -1198,6 +1201,102 @@ static void mt_set_input_mode(struct hid_device *hdev)
 	}
 }
 
+static void mt_setup_debug(struct hid_device *hdev)
+{
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report;
+	struct hid_field *field;
+	int f, u;
+
+	td->debug_received = 0;
+	td->mt_debug_report_id = -1;
+	list_for_each_entry(report,
+			    &hdev->report_enum[HID_INPUT_REPORT].report_list,
+			    list) {
+
+		if (!report->maxfield)
+			continue;
+
+		for (f = 0; f < report->maxfield; f++) {
+			field = report->field[f];
+
+			for (u = 0; u < field->report_count; u++) {
+				switch (field->usage[u].hid) {
+				case 0xff000002:
+				case 0xff000003:
+				case 0xff000004:
+					td->mt_debug_report_id = report->id;
+					dev_info(&hdev->dev, "Debug: 0x%x\n",
+						report->id);
+					goto out;
+				default:
+					break;
+				}
+			}
+		}
+	}
+out:	return;
+}
+
+static void mt_set_debug_report(struct hid_device *hdev)
+{
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report, *set_debug_report;
+	struct mt_class *cls = &td->mtclass;
+	struct hid_field *field;
+	char *buf;
+	u32 report_len;
+	int f, u;
+
+	if (!(cls->quirks & MT_QUIRK_VENDOR_DEBUG))
+		return;
+
+	if (td->mt_debug_report_id < 0)
+		return;
+
+	set_debug_report = NULL;
+	list_for_each_entry(report,
+			    &hdev->report_enum[HID_FEATURE_REPORT].report_list,
+			    list) {
+
+		if (!report->maxfield)
+			continue;
+
+		for (f = 0; f < report->maxfield; f++) {
+			field = report->field[f];
+
+			for (u = 0; u < field->report_count; u++) {
+				switch (field->usage[u].hid) {
+				case 0xff000005:
+					set_debug_report = report;
+					goto out;
+				default:
+					break;
+				}
+			}
+		}
+	}
+out:
+	if (set_debug_report) {
+		if (cls->quirks & MT_QUIRK_FORCE_GET_FEATURE) {
+			report_len = hid_report_len(set_debug_report);
+			buf = hid_alloc_report_buf(set_debug_report,
+						   GFP_KERNEL);
+			if (!buf) {
+				hid_err(hdev, "failed to allocate buffer for report\n");
+				return;
+			}
+			hid_hw_raw_request(hdev, set_debug_report->id, buf,
+					   report_len, HID_FEATURE_REPORT,
+					   HID_REQ_GET_REPORT);
+			kfree(buf);
+		}
+		set_debug_report->field[0]->value[0] = 1;
+		hid_hw_request(hdev, set_debug_report, HID_REQ_SET_REPORT);
+		td->mt_report_id = td->mt_debug_report_id;
+	}
+}
+
 static void mt_set_maxcontacts(struct hid_device *hdev)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
@@ -1395,7 +1494,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 		return ret;
 
 	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG)
-		td->debug_received = 0;
+		mt_setup_debug(hdev);
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 	if (ret)
@@ -1405,6 +1504,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 	mt_set_maxcontacts(hdev);
 	mt_set_input_mode(hdev);
+	mt_set_debug_report(hdev);
 
 	/* release .fields memory as it is not used anymore */
 	devm_kfree(&hdev->dev, td->fields);
@@ -1441,6 +1541,7 @@ static int mt_reset_resume(struct hid_device *hdev)
 	mt_release_contacts(hdev);
 	mt_set_maxcontacts(hdev);
 	mt_set_input_mode(hdev);
+	mt_set_debug_report(hdev);
 	return 0;
 }
 

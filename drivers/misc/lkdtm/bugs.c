@@ -70,6 +70,11 @@ void lkdtm_WARNING(void)
 	WARN(1, "Warning message trigger count: %d\n", warn_counter++);
 }
 
+void lkdtm_WARNING_ONCE(void)
+{
+	WARN_ON_ONCE(1);
+}
+
 void lkdtm_EXCEPTION(void)
 {
 	*((volatile int *) 0) = 0;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63ce56b_be363eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-20T01:40:38Z",
+      "side": 1,
+      "message": "The whole patch set should go to factory-strongbad-13963.B instead.",
+      "revId": "531de0f5251aa173316a49ec7e439bc703ecdd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

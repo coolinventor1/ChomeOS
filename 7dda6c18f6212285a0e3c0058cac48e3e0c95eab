@@ -16,6 +16,23 @@
       "message": "local build verify pass",
       "revId": "7dda6c18f6212285a0e3c0058cac48e3e0c95eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976f5523_b1f652d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516177
+      },
+      "writtenOn": "2021-07-20T03:24:39Z",
+      "side": 1,
+      "message": "Hi Shouchieh, this build failed, can you help me see it again",
+      "revId": "7dda6c18f6212285a0e3c0058cac48e3e0c95eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

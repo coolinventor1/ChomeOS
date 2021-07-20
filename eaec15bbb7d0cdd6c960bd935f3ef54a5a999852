@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b74b79_1a759f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-20T18:15:27Z",
+      "side": 1,
+      "message": "This is being picked in another CL chain CL:2966585 but this is upstream so sounds good to me!",
+      "revId": "eaec15bbb7d0cdd6c960bd935f3ef54a5a999852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Since this is RVP code, please mark V+1 once you test, I don\u0027t think Ben or I can test",
       "revId": "9d2b7afc482cc070ddea6cf0274dde0b4ad47574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b35166b_0458657a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2021-07-20T03:10:26Z",
+      "side": 1,
+      "message": "yes. will do. @jairaj can you verify and mark V+1 ?",
+      "parentUuid": "aefdf554_e212efa4",
+      "revId": "9d2b7afc482cc070ddea6cf0274dde0b4ad47574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

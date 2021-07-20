@@ -892,6 +892,49 @@ static int i2c_hid_fetch_hid_descriptor(struct i2c_hid *ihid)
 	return 0;
 }
 
+static ssize_t hid_desc_show(struct device *dev, struct device_attribute *attr,
+			     char *buf)
+{
+	const unsigned int max_dsize = sizeof(struct i2c_hid_desc);
+	union {
+		struct i2c_hid_desc hdesc;
+		__u8 hdesc_buffer[sizeof(struct i2c_hid_desc)];
+	} hdesc_u;
+	struct i2c_client *client = to_i2c_client(dev);
+	unsigned int dsize;
+	int ret;
+
+	/* We cannot check I2C connectivity this way as HID DESC comes from
+	 * override.
+	 */
+
+	ret = i2c_hid_command(client, &hid_descr_cmd, &hdesc_u.hdesc_buffer[0],
+			      max_dsize);
+	if (ret)
+		return ret;
+
+	/* Descriptor length should be 30 bytes as per the specification */
+	dsize = le16_to_cpu(hdesc_u.hdesc.wHIDDescLength);
+	if (dsize != max_dsize) {
+		dev_err(&client->dev, "weird size of HID descriptor (%u)\n",
+			dsize);
+		return -ENODEV;
+	}
+	return sprintf(buf, "%*ph\n", dsize, &hdesc_u);
+}
+
+
+static DEVICE_ATTR_RO(hid_desc);
+
+static struct attribute *i2c_hid_sysfs_entries[] = {
+	&dev_attr_hid_desc.attr,
+	NULL,
+};
+
+static const struct attribute_group i2c_hid_sysfs_group = {
+	.attrs = i2c_hid_sysfs_entries,
+};
+
 #ifdef CONFIG_ACPI
 
 /* Default GPIO mapping */
@@ -1120,6 +1163,14 @@ static int i2c_hid_probe(struct i2c_client *client,
 	if (ret < 0)
 		goto err_pm;
 
+	/* Add sysfs group here */
+	ret = sysfs_create_group(&client->dev.kobj, &i2c_hid_sysfs_group);
+	if (ret < 0) {
+		dev_err(&client->dev,
+			"Failed to create sysfs entries: %d\n", ret);
+		goto err_pm;
+	}
+
 	ret = i2c_hid_init_irq(client);
 	if (ret < 0)
 		goto err_pm;
@@ -1184,6 +1235,8 @@ static int i2c_hid_remove(struct i2c_client *client)
 	pm_runtime_disable(&client->dev);
 	pm_runtime_set_suspended(&client->dev);
 	pm_runtime_put_noidle(&client->dev);
+
+	sysfs_remove_group(&client->dev.kobj, &i2c_hid_sysfs_group);
 
 	hid = ihid->hid;
 	hid_destroy_device(hid);

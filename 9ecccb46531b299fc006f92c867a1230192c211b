@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec6ee2a_b257be75",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50dee0a_49a705b7",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a78353f1_e29b6abe",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-14T13:45:32Z",
       "side": 1,
       "message": "description: |",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d981f_81e3c32f",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a78353f1_e29b6abe",
       "range": {
         "startLine": 44,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5705b1d8_bf9a63a6",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8326c4a7_6df157bc",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d41907_bde5b21f",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-14T13:45:32Z",
       "side": 1,
       "message": "clocks are also very common, just give it a max/min items",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766839f4_1f5d3e02",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d41907_bde5b21f",
       "range": {
         "startLine": 58,
         "startChar": 4,
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30693da9_aad66ae5",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44736028_f3bc5fe6",
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a863f9c7_a6946b04",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-07-14T13:47:50Z",
       "side": 1,
       "message": "Subcomponent",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba287777_b4304cdc",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a863f9c7_a6946b04",
       "range": {
         "startLine": 130,
         "startChar": 10,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d548d4_04a26db3",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a677f285_b139751b",
+      "range": {
+        "startLine": 131,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab0d6fd_d45d6654",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-07-14T13:29:08Z",
       "side": 1,
       "message": "these can be put into non required properties. Don\u0027t list them in requried:",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1dc3e27_0737b4ff",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ab0d6fd_d45d6654",
       "range": {
         "startLine": 128,
         "startChar": 6,
@@ -213,6 +399,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b133d337_bdf6d69a",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6487a1f_49526e43",
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef6b25f_62805d34",
@@ -226,6 +430,30 @@
       "writtenOn": "2021-07-14T13:14:15Z",
       "side": 1,
       "message": "space in yaml example.",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 5
+      },
+      "revId": "9ecccb46531b299fc006f92c867a1230192c211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ab1187_8c38d7fb",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-07-20T04:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef6b25f_62805d34",
       "range": {
         "startLine": 207,
         "startChar": 4,

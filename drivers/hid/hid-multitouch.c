@@ -1378,6 +1378,8 @@ static void mt_setup_debug(struct hid_device *hdev)
 			field = report->field[f];
 
 			for (u = 0; u < field->report_count; u++) {
+				dev_info(&hdev->dev, "Report %u, usage 0x%x\n",
+					 report->id, field->usage[u].hid);
 				switch (field->usage[u].hid) {
 				case 0xff000002:
 				case 0xff000003:
@@ -1458,8 +1460,10 @@ static void mt_set_debug_report(struct hid_device *hdev)
 	if (!(cls->quirks & MT_QUIRK_VENDOR_DEBUG))
 		return;
 
-	if (td->mt_debug_report_id < 0)
+	if (td->mt_debug_report_id < 0) {
+		dev_info(&hdev->dev, "No debug report id, exit.\n");
 		return;
+	}
 
 	set_debug_report = NULL;
 	list_for_each_entry(report,
@@ -1473,9 +1477,14 @@ static void mt_set_debug_report(struct hid_device *hdev)
 			field = report->field[f];
 
 			for (u = 0; u < field->report_count; u++) {
+				dev_info(&hdev->dev,
+					 "Search for set mode report, id %u, usage 0x%x\n",
+					 report->id, field->usage[u].hid);
 				switch (field->usage[u].hid) {
 				case 0xff000005:
 					set_debug_report = report;
+					dev_info(&hdev->dev, "Found set mode report, id %u\n",
+						 report->id);
 					goto out;
 				default:
 					break;
@@ -1493,14 +1502,18 @@ out:
 				hid_err(hdev, "failed to allocate buffer for report\n");
 				return;
 			}
+			dev_info(&hdev->dev, "Getting default report id.\n");
 			hid_hw_raw_request(hdev, set_debug_report->id, buf,
 					   report_len, HID_FEATURE_REPORT,
 					   HID_REQ_GET_REPORT);
 			kfree(buf);
 		}
 		set_debug_report->field[0]->value[0] = 1;
+		dev_info(&hdev->dev, "Requesting to turn debug mode on.\n");
 		hid_hw_request(hdev, set_debug_report, HID_REQ_SET_REPORT);
 		td->mt_report_id = td->mt_debug_report_id;
+	} else {
+		dev_info(&hdev->dev, "No set mode report.\n");
 	}
 }
 

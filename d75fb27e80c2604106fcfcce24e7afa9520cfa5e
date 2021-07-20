@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23619dcd_902c590b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-20T21:58:43Z",
+      "side": 1,
+      "message": "This was merged in https://chromium-review.googlesource.com/q/Ia038ad9d14aa8be78e5228c2083e028e9d97794b and should be removed from the series.",
+      "revId": "d75fb27e80c2604106fcfcce24e7afa9520cfa5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

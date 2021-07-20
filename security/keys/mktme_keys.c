@@ -17,6 +17,8 @@
 #include <asm/mktme.h>
 #include <keys/mktme-type.h>
 #include <keys/user-type.h>
+#include <linux/sysfs.h>
+#include <linux/kobject.h>
 
 #include "internal.h"
 
@@ -37,7 +39,7 @@ enum mktme_keyid_state {
 /* 1:1 Mapping between Userspace Keys (struct key) and Hardware KeyIDs */
 struct mktme_mapping {
 	struct key		*key;
-	int 			alg;
+	int			alg;
 	enum mktme_keyid_state	state;
 };
 
@@ -532,9 +534,101 @@ static struct notifier_block mktme_memory_nb = {
 	.priority = 99,				/* priority ? */
 };
 
+/*
+ * Sysfs support for MKTME.
+ *   Create an mktme directory under /sys/kernel/mm
+ *   Create four mktme entries under /sys/kernel/mm/mktme:
+ *     active - returns 0 if not active, 1 if active
+ *     key_cnt - returns the number of keys available
+ *     key_len - return the length of the key
+ *     active_algo - return currently active encryption algo
+ */
+static ssize_t active_show(struct kobject *kobj, struct kobj_attribute *attr,
+			   char *buf)
+{
+	int val = mktme_nr_keyids() > 0;
+
+	return sprintf(buf, "%u\n", val);
+}
+
+static struct kobj_attribute active_attr = __ATTR_RO(active);
+
+static ssize_t keycnt_show(struct kobject *kobj,
+				    struct kobj_attribute *attr, char *buf)
+{
+	unsigned int nr_keyids = mktme_nr_keyids();
+
+	return sprintf(buf, "%u\n", nr_keyids);
+}
+static struct kobj_attribute keycnt_attr = __ATTR_RO(keycnt);
+
+static ssize_t keylen_show(struct kobject *kobj,
+				    struct kobj_attribute *attr, char *buf)
+{
+	int keylen = 0;
+
+	switch (tme_policy) {
+	case TME_ACTIVATE_POLICY_AES_XTS_128:
+		keylen = 128;
+		break;
+	case TME_ACTIVATE_POLICY_AES_XTS_256:
+		keylen = 256;
+		break;
+	default:
+		keylen = 0;
+		break;
+
+	}
+	return sprintf(buf, "%u\n", keylen);
+}
+static struct kobj_attribute keylen_attr = __ATTR_RO(keylen);
+
+static ssize_t active_algo_show(struct kobject *kobj,
+				    struct kobj_attribute *attr, char *buf)
+{
+	switch (tme_policy) {
+	case TME_ACTIVATE_POLICY_AES_XTS_128:
+		return sprintf(buf, "AES_XTS_128\n");
+	case TME_ACTIVATE_POLICY_AES_XTS_256:
+		return sprintf(buf, "AES_XTS_256\n");
+	default:
+		return sprintf(buf, "UNKNOWN CRYPTO\n");
+
+	}
+}
+static struct kobj_attribute active_algo_attr = __ATTR_RO(active_algo);
+
+static struct attribute *mktme_attrs[] = {
+	&active_attr.attr,
+	&keycnt_attr.attr,
+	&keylen_attr.attr,
+	&active_algo_attr.attr,
+	NULL
+};
+
+static struct attribute_group mktme_attr_group = {
+	.attrs = mktme_attrs,
+	.name = "mktme",
+};
+
 static int __init init_mktme(void)
 {
 	int ret, cpuhp;
+
+	/* sysfs entries for MKTME. sysfs entries should be loaded
+	 * even if mktme_nr_keyids < 1
+	 */
+	if (!mm_kobj) {
+		pr_err("MKTME sysfs initialization failed: NO mm sysfs group\n");
+		return -ENOMEM;
+	}
+
+	ret = sysfs_create_group(mm_kobj, &mktme_attr_group);
+	if (ret) {
+		pr_err("MKTME sysfs initialization failed\n");
+		goto remove_sysfs;
+
+	}
 
 	/* Verify keys are present */
 	if (mktme_nr_keyids() < 1)
@@ -600,6 +694,8 @@ free_cache:
 	kmem_cache_destroy(mktme_prog_cache);
 free_map:
 	kvfree(mktme_map);
+remove_sysfs:
+	sysfs_remove_group(mm_kobj, &mktme_attr_group);
 
 	return -ENOMEM;
 }

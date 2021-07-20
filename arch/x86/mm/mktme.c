@@ -11,6 +11,7 @@ int mktme_nr_keyids(void)
 }
 
 unsigned int mktme_algs;
+unsigned int tme_policy;
 
 /*
  * Create the mask and shift helpers out-of-line

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5793ec_c5a0ae15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-07-20T18:15:40Z",
+      "side": 1,
+      "message": "why is there a TOREVERT tag? why do we plan to revert this?",
+      "revId": "5a9aa6e3152fcf199f69078754f22293bad55392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

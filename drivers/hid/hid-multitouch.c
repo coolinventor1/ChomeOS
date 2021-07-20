@@ -1715,14 +1715,12 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG) {
 		mt_setup_debug(hdev);
-		if (td->mt_debug_report_id != -1) {
-			ret = sysfs_create_group(&hdev->dev.kobj,
-						 &mt_debug_attribute_group);
-			if (ret)
-				dev_warn(&hdev->dev,
-					 "Cannot allocate debug sysfs for %s\n",
-					 hdev->name);
-		}
+		ret = sysfs_create_group(&hdev->dev.kobj,
+					 &mt_debug_attribute_group);
+		if (ret)
+			dev_warn(&hdev->dev,
+				 "Cannot allocate debug sysfs for %s\n",
+				 hdev->name);
 		mt_setup_status(hdev);
 		if (td->mt_status_report_id != -1) {
 			ret = sysfs_create_group(&hdev->dev.kobj,
@@ -1801,9 +1799,7 @@ static void mt_remove(struct hid_device *hdev)
 
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
 	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG) {
-		if (td->mt_debug_report_id != -1)
-			sysfs_remove_group(&hdev->dev.kobj,
-					   &mt_debug_attribute_group);
+		sysfs_remove_group(&hdev->dev.kobj, &mt_debug_attribute_group);
 		if (td->mt_status_report_id != -1) {
 			sysfs_remove_group(&hdev->dev.kobj,
 					   &mt_status_attribute_group);

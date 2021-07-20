@@ -119,6 +119,7 @@ struct mt_device {
 	unsigned last_slot_field;	/* the last field of a slot */
 	unsigned mt_report_id;	/* the report ID of the multitouch device */
 	unsigned mt_debug_report_id;	/* the debug report ID of the device */
+	unsigned mt_status_report_id;	/* the status report ID of the device */
 	atomic_t report_cnt;	/* report count received so far */
 	atomic_t last_timestamp;/* chip's tick when last report issued */
 	atomic_t errflags;	/* errflags of the last report */
@@ -1289,6 +1290,43 @@ static void mt_setup_debug(struct hid_device *hdev)
 out:	return;
 }
 
+static void mt_setup_status(struct hid_device *hdev)
+{
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report;
+	struct hid_field *field;
+	int f, u;
+
+	td->mt_status_report_id = -1;
+	list_for_each_entry(report,
+			    &hdev->report_enum[HID_FEATURE_REPORT].report_list,
+			    list) {
+
+		if (!report->maxfield)
+			continue;
+
+		for (f = 0; f < report->maxfield; f++) {
+			field = report->field[f];
+
+			for (u = 0; u < field->report_count; u++) {
+				switch (field->usage[u].hid) {
+				case 0xff000006:
+				case 0xff000007:
+				case 0xff000008:
+					td->mt_status_report_id = report->id;
+					dev_info(&hdev->dev, "Status: 0x%x\n",
+						report->id);
+					goto out;
+				default:
+					break;
+				}
+			}
+		}
+	}
+out:	return;
+}
+
+
 static void mt_set_debug_report(struct hid_device *hdev)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
@@ -1554,6 +1592,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 					 "Cannot allocate debug sysfs for %s\n",
 					 hdev->name);
 		}
+		mt_setup_status(hdev);
 	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);

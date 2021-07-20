@@ -1620,7 +1620,8 @@ static bool mt_need_to_apply_feature(struct hid_device *hdev,
 				     enum latency_mode latency,
 				     bool surface_switch,
 				     bool button_switch,
-				     bool *inputmode_found)
+				     bool *inputmode_found,
+				     int *setmode_report_id)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
 	struct mt_class *cls = &td->mtclass;
@@ -1686,6 +1687,7 @@ static bool mt_need_to_apply_feature(struct hid_device *hdev,
 		if (cls->quirks & MT_QUIRK_VENDOR_DEBUG) {
 			if (td->mt_debug_report_id == -1)
 				return false;
+			*setmode_report_id = report->id;
 			td->debug_received = 0;
 			field->value[index] = 1;
 			td->mt_report_id = td->mt_debug_report_id;
@@ -1708,6 +1710,7 @@ static void mt_set_modes(struct hid_device *hdev, enum latency_mode latency,
 	int i, j;
 	bool update_report;
 	bool inputmode_found = false;
+	int setmode_report_id = -1;
 
 	rep_enum = &hdev->report_enum[HID_FEATURE_REPORT];
 	list_for_each_entry(rep, &rep_enum->report_list, list) {
@@ -1727,13 +1730,21 @@ static void mt_set_modes(struct hid_device *hdev, enum latency_mode latency,
 							     latency,
 							     surface_switch,
 							     button_switch,
-							     &inputmode_found))
+							     &inputmode_found,
+							    &setmode_report_id))
 					update_report = true;
 			}
 		}
 
 		if (update_report)
 			hid_hw_request(hdev, rep, HID_REQ_SET_REPORT);
+	}
+
+	if (setmode_report_id != -1) {
+		dev_info(&hdev->dev, "Found set mode report, id %d\n",
+			 setmode_report_id);
+	} else {
+		dev_info(&hdev->dev, "No set mode report found.\n");
 	}
 }
 
@@ -1892,6 +1903,8 @@ static void mt_setup_debug(struct hid_device *hdev, struct mt_device *td)
 			field = report->field[f];
 
 			for (u = 0; u < field->report_count; u++) {
+				dev_info(&hdev->dev, "Report %u, usage 0x%x\n",
+					 report->id, field->usage[u].hid);
 				switch (field->usage[u].hid) {
 				case 0xff000002:
 				case MT_VENDOR_DEBUG_SECOND_USAGE_PAGE | 0x0002:

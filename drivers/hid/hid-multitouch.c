@@ -1416,7 +1416,10 @@ static void mt_setup_status(struct hid_device *hdev)
 		for (f = 0; f < report->maxfield; f++) {
 			field = report->field[f];
 
+			dev_info(&hdev->dev, "Searching for status report\n");
 			for (u = 0; u < field->report_count; u++) {
+				dev_info(&hdev->dev, "Report %u, usage 0x%x\n",
+					 report->id, field->usage[u].hid);
 				switch (field->usage[u].hid) {
 				case 0xff000006:
 				case 0xff000007:

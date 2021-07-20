@@ -34,6 +34,24 @@
       "parentUuid": "a7530eee_c05fdfc8",
       "revId": "800b9313ae356ee75ad2e36f08364c8f2a178bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1ede61_bb8cd008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-20T20:01:24Z",
+      "side": 1,
+      "message": "I see it came through a stable merge.",
+      "parentUuid": "6fe3b4b3_c7ef325f",
+      "revId": "800b9313ae356ee75ad2e36f08364c8f2a178bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

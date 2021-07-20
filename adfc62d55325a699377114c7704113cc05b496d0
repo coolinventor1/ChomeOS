@@ -70,6 +70,24 @@
       "parentUuid": "45b0f4fb_8b23edd6",
       "revId": "adfc62d55325a699377114c7704113cc05b496d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52934788_40e56171",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-20T14:33:52Z",
+      "side": 0,
+      "message": "\"Simple\" is relative. This won\u0027t be carried forward in the next kernel rebase, and you created forever technical debt.",
+      "parentUuid": "0671a843_538a8b46",
+      "revId": "adfc62d55325a699377114c7704113cc05b496d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -114,6 +114,9 @@ struct mt_device {
 					   multitouch fields */
 	unsigned long *pending_palm_slots; /* slots where we reported palm
 						and need to release */
+	struct hid_report *status_report;
+	u32 status_report_len;
+	char *status_buf; /* status buffer for HW requests */
 	int cc_index;	/* contact count field index in the report */
 	int cc_value_index;	/* contact count value index in the field */
 	unsigned last_slot_field;	/* the last field of a slot */
@@ -401,6 +404,69 @@ static struct attribute *debug_sysfs_attrs[] = {
 
 static const struct attribute_group mt_debug_attribute_group = {
 	.attrs = debug_sysfs_attrs
+};
+
+static ssize_t status_show(struct device *dev, struct device_attribute *attr,
+			   char *buf)
+{
+	struct hid_device *hdev = container_of(dev, struct hid_device, dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report = td->status_report;
+	struct hid_field *field;
+	int f, u, ret, len = 0, len_left = PAGE_SIZE;
+
+	/* Mutex is not needed as sysfs has one for reads and writes. */
+	ret = hid_hw_raw_request(hdev, td->mt_status_report_id, td->status_buf,
+				 td->status_report_len, HID_FEATURE_REPORT,
+				 HID_REQ_GET_REPORT);
+
+	if (ret < 0)
+		return ret;
+
+	hid_input_report(hdev, report->type, td->status_buf, ret, 0);
+	for (f = 0; f < report->maxfield; f++) {
+		field = report->field[f];
+
+		for (u = 0; u < field->report_count && len_left > 0; u++) {
+			switch (field->usage[u].hid) {
+			case 0xff000006:
+				ret = snprintf(&buf[len], len_left,
+					       "Err_cnt[%u]: %u\n",
+					       u, field->value[u]);
+				if (ret < 0)
+					return ret;
+				len += ret;
+				len_left -= ret;
+				break;
+			case 0xff000007:
+			case 0xff000008:
+				ret = snprintf(&buf[len], len_left,
+					       "0x%x: %u\n",
+					       field->usage[u].hid,
+					       field->value[u]);
+				if (ret < 0)
+					return ret;
+				len += ret;
+				len_left -= ret;
+				break;
+			default:
+				break;
+			}
+		}
+	}
+
+	return len;
+}
+
+static DEVICE_ATTR_RO(status);
+
+static struct attribute *status_sysfs_attrs[] = {
+	&dev_attr_status.attr,
+	NULL
+};
+
+static const struct attribute_group mt_status_attribute_group = {
+	.attrs = status_sysfs_attrs
 };
 
 static void mt_get_feature(struct hid_device *hdev, struct hid_report *report)
@@ -1298,6 +1364,7 @@ static void mt_setup_status(struct hid_device *hdev)
 	int f, u;
 
 	td->mt_status_report_id = -1;
+	td->status_buf = NULL;
 	list_for_each_entry(report,
 			    &hdev->report_enum[HID_FEATURE_REPORT].report_list,
 			    list) {
@@ -1323,7 +1390,19 @@ static void mt_setup_status(struct hid_device *hdev)
 			}
 		}
 	}
-out:	return;
+out:
+	if (td->mt_status_report_id != -1) {
+		td->status_buf = hid_alloc_report_buf(report, GFP_KERNEL);
+		if (!td->status_buf) {
+			dev_err(&hdev->dev,
+				"Failed to allocate status report buffer\n");
+			td->mt_status_report_id = -1;
+			return;
+		}
+		td->status_report_len = hid_report_len(report);
+		td->status_report = report;
+	}
+	return;
 }
 
 
@@ -1593,6 +1672,14 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 					 hdev->name);
 		}
 		mt_setup_status(hdev);
+		if (td->mt_status_report_id != -1) {
+			ret = sysfs_create_group(&hdev->dev.kobj,
+						 &mt_status_attribute_group);
+			if (ret)
+				dev_warn(&hdev->dev,
+					 "cannot allocate status sysfs group for %s\n",
+					 hdev->name);
+		}
 	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
@@ -1661,9 +1748,17 @@ static void mt_remove(struct hid_device *hdev)
 	struct mt_device *td = hid_get_drvdata(hdev);
 
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
-	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG &&
-	    td->mt_debug_report_id != -1)
-		sysfs_remove_group(&hdev->dev.kobj, &mt_debug_attribute_group);
+	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG) {
+		if (td->mt_debug_report_id != -1)
+			sysfs_remove_group(&hdev->dev.kobj,
+					   &mt_debug_attribute_group);
+		if (td->mt_status_report_id != -1) {
+			sysfs_remove_group(&hdev->dev.kobj,
+					   &mt_status_attribute_group);
+			kfree(td->status_buf);
+			td->status_buf = NULL;
+		}
+	}
 	hid_hw_stop(hdev);
 }
 

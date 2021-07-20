@@ -38,6 +38,7 @@
  * [3] https://github.com/bentiss/hid-devices
  */
 
+#include <linux/atomic.h>
 #include <linux/device.h>
 #include <linux/hid.h>
 #include <linux/module.h>
@@ -118,9 +119,9 @@ struct mt_device {
 	unsigned last_slot_field;	/* the last field of a slot */
 	unsigned mt_report_id;	/* the report ID of the multitouch device */
 	unsigned mt_debug_report_id;	/* the debug report ID of the device */
-	__u32 report_cnt;	/* report count received so far */
-	__u32 last_timestamp;	/* chip's tick when last report issued */
-	__u32 errflags;		/* errflags of the last report */
+	atomic_t report_cnt;	/* report count received so far */
+	atomic_t last_timestamp;/* chip's tick when last report issued */
+	atomic_t errflags;	/* errflags of the last report */
 	__s16 inputmode;	/* InputMode HID feature, -1 if non-existent */
 	__s16 inputmode_index;	/* InputMode HID feature index in the report */
 	__s16 maxcontact_report_id;	/* Maximum Contact Number HID feature,
@@ -355,6 +356,50 @@ static struct attribute *sysfs_attrs[] = {
 
 static struct attribute_group mt_attribute_group = {
 	.attrs = sysfs_attrs
+};
+
+static ssize_t report_cnt_show(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct hid_device *hdev = container_of(dev, struct hid_device, dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+
+	return sprintf(buf, "%u\n", atomic_read(&td->report_cnt));
+}
+
+static DEVICE_ATTR_RO(report_cnt);
+
+static ssize_t last_timestamp_show(struct device *dev,
+				   struct device_attribute *attr, char *buf)
+{
+	struct hid_device *hdev = container_of(dev, struct hid_device, dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+
+	return sprintf(buf, "%u\n", atomic_read(&td->last_timestamp));
+}
+
+static DEVICE_ATTR_RO(last_timestamp);
+
+static ssize_t last_errflags_show(struct device *dev,
+				  struct device_attribute *attr, char *buf)
+{
+	struct hid_device *hdev = container_of(dev, struct hid_device, dev);
+	struct mt_device *td = hid_get_drvdata(hdev);
+
+	return sprintf(buf, "%#x\n", atomic_read(&td->errflags));
+}
+
+static DEVICE_ATTR_RO(last_errflags);
+
+static struct attribute *debug_sysfs_attrs[] = {
+	&dev_attr_report_cnt.attr,
+	&dev_attr_last_timestamp.attr,
+	&dev_attr_last_errflags.attr,
+	NULL
+};
+
+static const struct attribute_group mt_debug_attribute_group = {
+	.attrs = debug_sysfs_attrs
 };
 
 static void mt_get_feature(struct hid_device *hdev, struct hid_report *report)
@@ -958,6 +1003,7 @@ static void mt_process_mt_vendor_debug(struct hid_device *hid,
 	__u32 min = (__u32)field->logical_minimum;
 	__u32 max = (__u32)field->logical_maximum;
 	__s32 quirks = td->mtclass.quirks;
+	__u32 prev_value;
 
 	if ((quirks & MT_QUIRK_VENDOR_DEBUG) &&
 	    (usage->hid & HID_USAGE_PAGE) == 0xff000000) {
@@ -967,33 +1013,35 @@ static void mt_process_mt_vendor_debug(struct hid_device *hid,
 				hid_err(hid, "Received invalid report_cnt: %u (min: %u, max %u)\n",
 					value, min, max);
 			if (td->debug_received & MT_VENDOR_DEBUG_REPORT_CNT) {
-				if ((value != td->report_cnt + 1) &&
-				    !(value == min && td->report_cnt == max))
+				prev_value = atomic_read(&td->report_cnt);
+				if ((value != prev_value + 1) &&
+				    !(value == min && prev_value == max))
 					hid_err(hid, "Report counter: %u, previous: %u\n",
-						value, td->report_cnt);
+						value, prev_value);
 			} else {
 				td->debug_received |=
 						     MT_VENDOR_DEBUG_REPORT_CNT;
 			}
-			td->report_cnt = value;
+			atomic_set(&td->report_cnt, value);
 			break;
 		case 0x0003:
 			if (value < min || value > max)
 				hid_err(hid, "Received invalid timestamp: %u (min: %u, max %u)\n",
 					value, min, max);
 			if (td->debug_received & MT_VENDOR_DEBUG_TIMESTAMP) {
-				if (value < td->last_timestamp)
+				prev_value = atomic_read(&td->last_timestamp);
+				if (value < prev_value)
 					hid_err(hid, "Timestamp: %u, previous: %u\n",
-						value, td->last_timestamp);
+						value, prev_value);
 			} else {
 				td->debug_received |= MT_VENDOR_DEBUG_TIMESTAMP;
 			}
-			td->last_timestamp = value;
+			atomic_set(&td->last_timestamp, value);
 			break;
 		case 0x0004:
 			if (value)
 				hid_err(hid, "Error flags: %#x\n", value);
-			td->errflags = value;
+			atomic_set(&td->errflags, value);
 			break;
 		default:
 			break;
@@ -1210,6 +1258,9 @@ static void mt_setup_debug(struct hid_device *hdev)
 
 	td->debug_received = 0;
 	td->mt_debug_report_id = -1;
+	atomic_set(&td->report_cnt, 0);
+	atomic_set(&td->last_timestamp, 0);
+	atomic_set(&td->errflags, 0);
 	list_for_each_entry(report,
 			    &hdev->report_enum[HID_INPUT_REPORT].report_list,
 			    list) {
@@ -1493,8 +1544,17 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	if (ret != 0)
 		return ret;
 
-	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG)
+	if (mtclass->quirks & MT_QUIRK_VENDOR_DEBUG) {
 		mt_setup_debug(hdev);
+		if (td->mt_debug_report_id != -1) {
+			ret = sysfs_create_group(&hdev->dev.kobj,
+						 &mt_debug_attribute_group);
+			if (ret)
+				dev_warn(&hdev->dev,
+					 "Cannot allocate debug sysfs for %s\n",
+					 hdev->name);
+		}
+	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
 	if (ret)
@@ -1559,7 +1619,12 @@ static int mt_resume(struct hid_device *hdev)
 
 static void mt_remove(struct hid_device *hdev)
 {
+	struct mt_device *td = hid_get_drvdata(hdev);
+
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
+	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG &&
+	    td->mt_debug_report_id != -1)
+		sysfs_remove_group(&hdev->dev.kobj, &mt_debug_attribute_group);
 	hid_hw_stop(hdev);
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e6a85b_2e12213b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-21T05:10:22Z",
+      "side": 1,
+      "message": "Probably easier to look at the diff from ToT to this patch stack.",
+      "revId": "409bf0b5d5a284c2249e53adc1e3347a778b3849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

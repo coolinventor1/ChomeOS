@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6463ab5_da5ed3ff",
+        "filename": "drivers/media/pci/intel/ipu-trace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-07-21T05:41:44Z",
+      "side": 1,
+      "message": "A nit: not sure if ppos is relevant to this function",
+      "range": {
+        "startLine": 610,
+        "startChar": 5,
+        "endLine": 610,
+        "endChar": 17
+      },
+      "revId": "100e89d17c6b44f73f483aae5610df200ac67b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

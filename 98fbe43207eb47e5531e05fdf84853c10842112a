@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edd7b79_72baf5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-21T01:47:47Z",
+      "side": 1,
+      "message": "Looks like it needs to be rebased to ToT to get all the pmic dtsi files\n\n chromeos-kernel-5_10-5.10.51-r576: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.51-r576/work/chromeos-kernel-5_10-5.10.51/arch/arm64/boot/dts/qcom/sc7280-idp.dts:15:10: fatal error: \nchromeos-kernel-5_10-5.10.51-r576:       \u0027pm7325.dtsi\u0027 file not found\nchromeos-kernel-5_10-5.10.51-r576: #include \"pm7325.dtsi\"",
+      "revId": "98fbe43207eb47e5531e05fdf84853c10842112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

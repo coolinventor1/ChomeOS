@@ -48,6 +48,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a407de4_bc5dde21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-21T03:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5820047b_82d6e008",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24acba28_d1e3b44c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-21T03:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5820047b_82d6e008",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f93a59_246cec2b",
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513d6c99_5fe11178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-21T03:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f93a59_246cec2b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a994f5bd_e54e170d",
@@ -84,6 +156,30 @@
       "writtenOn": "2021-07-21T03:21:43Z",
       "side": 1,
       "message": "I think we should not touch arm64",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4db7aa_14a703bc",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-21T03:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a994f5bd_e54e170d",
       "range": {
         "startLine": 100,
         "startChar": 0,

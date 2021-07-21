@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d9ec3e5_6c7872af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-21T08:59:29Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#81: \nnew file mode 100644\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#327: FILE: drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c:230:\n+\t\twritel(0xfffffffe \u0026 readl(pmipi_rx + MIPI_RX_ANA00_CSI0B),\n+\t\t\tpmipi_rx + MIPI_RX_ANA00_CSI0B);\n\ntotal: 0 errors, 1 warnings, 1 checks, 1961 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "f34ac11ae84002327ab827c60da446edda5c1c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b44033b_01e908b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-21T08:59:29Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "f34ac11ae84002327ab827c60da446edda5c1c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40804482_6ac37046",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-21T08:59:29Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f34ac11ae84002327ab827c60da446edda5c1c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

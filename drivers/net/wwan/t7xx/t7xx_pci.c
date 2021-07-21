@@ -10,6 +10,7 @@
 #include <linux/list.h>
 #include <linux/module.h>
 #include <linux/pci.h>
+#include <linux/pm_runtime.h>
 #include <linux/spinlock.h>
 
 #include "t7xx_mhccif.h"
@@ -77,6 +78,8 @@ void mtk_pci_pm_init_late(struct mtk_pci_dev *mtk_dev)
 			D2H_INT_RESUME_ACK_AP);
 	iowrite32(L1_DISABLE_BIT(0), IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_CLR_0);
 	atomic_inc(&mtk_dev->md_pm_init_done);
+
+	pm_runtime_put_noidle(&mtk_dev->pdev->dev);
 }
 
 static int mtk_pci_pm_reinit(struct mtk_pci_dev *mtk_dev)
@@ -86,6 +89,8 @@ static int mtk_pci_pm_reinit(struct mtk_pci_dev *mtk_dev)
 	 */
 	atomic_set(&mtk_dev->md_pm_init_done, 0);
 	atomic_set(&mtk_dev->md_pm_resumed, 1);
+
+	pm_runtime_get_noresume(&mtk_dev->pdev->dev);
 
 	iowrite32(L1_DISABLE_BIT(0), IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_SET_0);
 	return mtk_wait_pm_config(mtk_dev);
@@ -308,7 +313,7 @@ static int mtk_send_fsm_command(struct mtk_pci_dev *mtk_dev, u32 event)
 	return ret;
 }
 
-static int __mtk_pci_pm_resume(struct pci_dev *pdev, bool state_check)
+static int __mtk_pci_pm_resume(struct pci_dev *pdev, bool state_check, bool is_runtime)
 {
 	struct mtk_pci_dev *mtk_dev = pci_get_drvdata(pdev);
 	struct md_pm_entity *entity;
@@ -419,6 +424,9 @@ static int __mtk_pci_pm_resume(struct pci_dev *pdev, bool state_check)
 	atomic_set(&mtk_dev->rgu_pci_irq_en, 1);
 	mtk_pcie_mac_set_int(mtk_dev, SAP_RGU_INT);
 
+	if (is_runtime)
+		pm_runtime_mark_last_busy(&pdev->dev);
+
 resume_complete:
 	iowrite32(L1_DISABLE_BIT(0), IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_CLR_0);
 	atomic_inc(&mtk_dev->md_pm_resumed);
@@ -450,12 +458,29 @@ static int mtk_pci_pm_suspend(struct device *dev)
 
 static int mtk_pci_pm_resume(struct device *dev)
 {
-	return __mtk_pci_pm_resume(to_pci_dev(dev), true);
+	return __mtk_pci_pm_resume(to_pci_dev(dev), true, false);
 }
 
 static int mtk_pci_pm_thaw(struct device *dev)
 {
-	return __mtk_pci_pm_resume(to_pci_dev(dev), false);
+	return __mtk_pci_pm_resume(to_pci_dev(dev), false, false);
+}
+
+static int mtk_pci_pm_runtime_suspend(struct device *dev)
+{
+	return __mtk_pci_pm_suspend(to_pci_dev(dev));
+}
+
+static int mtk_pci_pm_runtime_resume(struct device *dev)
+{
+	return __mtk_pci_pm_resume(to_pci_dev(dev), true, true);
+}
+
+static int mtk_pci_pm_runtime_idle(struct device *dev)
+{
+	pm_schedule_suspend(dev, RT_IDLE_DELAY * MSEC_PER_SEC);
+
+	return -EBUSY;
 }
 
 static const struct dev_pm_ops mtk_pci_pm_ops = {
@@ -467,6 +492,9 @@ static const struct dev_pm_ops mtk_pci_pm_ops = {
 	.poweroff = mtk_pci_pm_suspend,
 	.restore = mtk_pci_pm_resume,
 	.restore_noirq = mtk_pci_pm_resume_noirq,
+	.runtime_suspend = mtk_pci_pm_runtime_suspend,
+	.runtime_resume = mtk_pci_pm_runtime_resume,
+	.runtime_idle = mtk_pci_pm_runtime_idle
 };
 
 static int mtk_pcie_bar_init(struct mtk_pci_dev *mtk_dev)

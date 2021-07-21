@@ -300,6 +300,7 @@ static void cldma_rx_done(struct work_struct *work)
 	/* enable RX_DONE && EMPTY interrupt */
 	cldma_hw_dismask_txrxirq(&md_ctrl->hw_info, queue->index, true);
 	cldma_hw_dismask_eqirq(&md_ctrl->hw_info, queue->index, true);
+	pm_runtime_put(md_ctrl->dev);
 }
 
 /* this function may be called from both workqueue and ISR (timer) */
@@ -434,6 +435,7 @@ static void cldma_tx_done(struct work_struct *work)
 		cldma_hw_dismask_txrxirq(hw_info, queue->index, false);
 	}
 	spin_unlock_irqrestore(&md_ctrl->cldma_lock, flags);
+	pm_runtime_put(md_ctrl->dev);
 }
 
 static void cldma_ring_free(struct cldma_ctrl *md_ctrl,
@@ -654,6 +656,7 @@ static void cldma_irq_work_cb(struct cldma_ctrl *md_ctrl)
 		if (l2_tx_int & (TXRX_STATUS_BITMASK | EMPTY_STATUS_BITMASK)) {
 			for (i = 0; i < CLDMA_TXQ_NUM; i++) {
 				if (l2_tx_int & BIT(i)) {
+					pm_runtime_get(md_ctrl->dev);
 					/* disable TX_DONE interrupt */
 					cldma_hw_mask_eqirq(hw_info, i, false);
 					cldma_hw_mask_txrxirq(hw_info, i, false);
@@ -680,6 +683,7 @@ static void cldma_irq_work_cb(struct cldma_ctrl *md_ctrl)
 		if (l2_rx_int & (TXRX_STATUS_BITMASK | EMPTY_STATUS_BITMASK)) {
 			for (i = 0; i < CLDMA_RXQ_NUM; i++) {
 				if (l2_rx_int & (BIT(i) | EQ_STA_BIT(i))) {
+					pm_runtime_get(md_ctrl->dev);
 					/* disable RX_DONE and QUEUE_EMPTY interrupt */
 					cldma_hw_mask_eqirq(hw_info, i, true);
 					cldma_hw_mask_txrxirq(hw_info, i, true);
@@ -1052,6 +1056,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 	unsigned long flags;
 	int ret = 0;
 
+	pm_runtime_get_sync(md_ctrl->dev);
 	if (qno >= CLDMA_TXQ_NUM) {
 		ret = -EINVAL;
 		goto exit;
@@ -1114,6 +1119,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 	} while (!ret);
 
 exit:
+	pm_runtime_put_sync(md_ctrl->dev);
 	return ret;
 }
 

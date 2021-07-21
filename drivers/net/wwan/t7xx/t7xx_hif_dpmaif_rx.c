@@ -1055,7 +1055,9 @@ static void dpmaif_rxq_work_tasklet(struct dpmaif_rx_queue *rxq, bool is_work)
 		return;
 	}
 
+	pm_runtime_get(dpmaif_ctrl->dev);
 	dpmaif_do_rx(dpmaif_ctrl, rxq);
+	pm_runtime_put(dpmaif_ctrl->dev);
 	atomic_set(&rxq->rx_processing, 0);
 }
 
@@ -1412,6 +1414,8 @@ static void dpmaif_bat_release_work(struct work_struct *work)
 
 	dpmaif_ctrl = container_of(work, struct md_dpmaif_ctrl, bat_release_work);
 
+	pm_runtime_get_sync(dpmaif_ctrl->dev);
+
 	/* ALL RXQ use one bat table, so choose DPF_RX_QNO_DFT */
 	rxq = &dpmaif_ctrl->rxq[DPF_RX_QNO_DFT];
 
@@ -1420,6 +1424,8 @@ static void dpmaif_bat_release_work(struct work_struct *work)
 
 	/* frag bat release and add */
 	dpmaif_dl_frag_bat_release_and_add(rxq);
+
+	pm_runtime_put_sync(dpmaif_ctrl->dev);
 }
 
 int dpmaif_bat_release_work_alloc(struct md_dpmaif_ctrl *dpmaif_ctrl)

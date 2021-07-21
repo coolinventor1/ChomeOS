@@ -152,6 +152,8 @@ static void dpmaif_tx_done(struct work_struct *work)
 	txq = container_of(work, struct dpmaif_tx_queue, dpmaif_tx_work);
 	dpmaif_ctrl = txq->dpmaif_ctrl;
 
+	pm_runtime_get_sync(dpmaif_ctrl->dev);
+
 	value = dpmaif_tx_release(dpmaif_ctrl, txq->index, txq->drb_size_cnt);
 	if (value == -EAGAIN ||
 	    (dpmaif_hw_check_clr_ul_done_status(&dpmaif_ctrl->hif_hw_info, txq->index) &&
@@ -164,6 +166,7 @@ static void dpmaif_tx_done(struct work_struct *work)
 		dpmaif_clr_ip_busy_sts(&dpmaif_ctrl->hif_hw_info);
 		dpmaif_unmask_ul_que_interrupt(dpmaif_ctrl, txq->index);
 	}
+	pm_runtime_put_sync(dpmaif_ctrl->dev);
 }
 
 static void set_drb_msg(struct md_dpmaif_ctrl *dpmaif_ctrl,
@@ -485,6 +488,7 @@ static void do_tx_hw_push(struct md_dpmaif_ctrl *dpmaif_ctrl)
 static int dpmaif_tx_hw_push_thread(void *arg)
 {
 	struct md_dpmaif_ctrl *dpmaif_ctrl = arg;
+	int ret;
 
 	while (!kthread_should_stop()) {
 		if (tx_lists_are_all_empty(dpmaif_ctrl) ||
@@ -499,7 +503,15 @@ static int dpmaif_tx_hw_push_thread(void *arg)
 		if (kthread_should_stop())
 			break;
 
+		ret = pm_runtime_get_sync(dpmaif_ctrl->dev);
+		if (ret < 0) {
+			pm_runtime_put_noidle(dpmaif_ctrl->dev);
+			dev_err(dpmaif_ctrl->dev, "device resume fail, ret:%d\n", ret);
+			return ret;
+		}
+
 		do_tx_hw_push(dpmaif_ctrl);
+		pm_runtime_put_sync(dpmaif_ctrl->dev);
 	}
 
 	return 0;

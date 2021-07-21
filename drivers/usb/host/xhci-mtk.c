@@ -237,10 +237,10 @@ static int xhci_mtk_host_disable(struct xhci_hcd_mtk *mtk)
 	ret = readl_poll_timeout(&ippc->ip_pw_sts1, value,
 			  (value & STS1_IP_SLEEP_STS), 100, 100000);
 	if (ret) {
-		dev_err(mtk->dev, "ip sleep failed!!!\n");
-		return ret;
-	} else
-		usleep_range(200, 250);
+		dev_err(mtk->dev, "ip sleep failed => temp test!!!\n");
+		//return ret;
+	}
+	usleep_range(200, 250);
 
 	return 0;
 }

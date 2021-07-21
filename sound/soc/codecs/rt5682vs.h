@@ -15,8 +15,6 @@
 #include <linux/clkdev.h>
 #include <linux/clk-provider.h>
 
-#define DEVICE_ID 0x6749
-
 /* Info */
 #define RT5682VS_RESET				0x0000
 #define RT5682VS_VERSION_ID			0x00fd
@@ -1492,5 +1490,8 @@ struct rt5682vs_priv {
 	int jack_type;
 	int irq_work_delay_time;
 };
+
+int rt5682vs_sel_asrc_clk_src(struct snd_soc_component *component,
+		unsigned int filter_mask, unsigned int clk_src);
 
 #endif /* __RT5682VS_H__ */

@@ -32,6 +32,8 @@
 
 #include "rt5682vs.h"
 
+#define DEVICE_ID 0x6749
+
 
 static const struct rt5682vs_platform_data i2s_default_platform_data = {
 	.jd_src = RT5682VS_JD1,
@@ -706,6 +708,7 @@ int rt5682vs_sel_asrc_clk_src(struct snd_soc_component *component,
 
 	return 0;
 }
+EXPORT_SYMBOL_GPL(rt5682vs_sel_asrc_clk_src);
 
 static int rt5682vs_button_detect(struct snd_soc_component *component)
 {

@@ -52,6 +52,24 @@
       "parentUuid": "e89a9489_c39b74a7",
       "revId": "409bf0b5d5a284c2249e53adc1e3347a778b3849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38261e73_5ca85d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-21T16:59:59Z",
+      "side": 1,
+      "message": "\u003e Yeah DP audio hasn\u0027t landed. We can kick this stack in or wait for them to resolve upstream.\n\nI\u0027m good with getting things matching up sooner and taking the DP audio later when it\u0027s ready, so I\u0027d say send it in.",
+      "parentUuid": "fdf9d2c4_af5cc86a",
+      "revId": "409bf0b5d5a284c2249e53adc1e3347a778b3849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

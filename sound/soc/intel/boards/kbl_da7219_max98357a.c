@@ -667,3 +667,7 @@ module_platform_driver(kabylake_audio)
 MODULE_DESCRIPTION("Audio Machine driver-DA7219 & MAX98357A in I2S mode");
 MODULE_AUTHOR("Naveen Manohar <naveen.m@intel.com>");
 MODULE_LICENSE("GPL v2");
+<<<<<<< HEAD   (1dc3ee FROMLIST: drm/mediatek: add dither 6 setting)
+=======
+MODULE_ALIAS("platform:kbl_da7219_mx98357a");
+>>>>>>> BRANCH (9afc0c Linux 5.4.134)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2b0d79_6f130d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-07-21T20:56:31Z",
+      "side": 1,
+      "message": "Oddly, after a rebase I\u0027m no longer seeing the error with my local setup. I\u0027m trying a dry run again to see if something changed.",
+      "revId": "d66ac5559394d380c472ff6fdb6edfd1a16f5c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

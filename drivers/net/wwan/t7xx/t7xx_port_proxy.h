@@ -69,6 +69,7 @@ struct port_msg {
 #define PORT_ENUM_VER_MISMATCH 0x00657272
 
 /* port ops mapping */
+extern struct port_ops char_port_ops;
 extern struct port_ops wwan_sub_port_ops;
 extern struct port_ops ctl_port_ops;
 

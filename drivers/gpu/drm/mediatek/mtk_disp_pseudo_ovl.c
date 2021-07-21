@@ -5,6 +5,7 @@
 
 #include <drm/drm_fourcc.h>
 #include <linux/clk.h>
+#include <linux/reset.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_address.h>
@@ -35,8 +36,6 @@
 #define DISP_MERGE_CFG_26	0x78
 #define DISP_MERGE_CFG_27	0x7c
 #define DISP_MERGE_MUTE_0	0xf00
-
-#define VDO1_CONFIG_SW0_RST_B 0x1d0
 
 #define MTK_PSEUDO_OVL_SINGLE_PIPE_MAX_WIDTH 1920
 
@@ -132,9 +131,6 @@ static const struct pseudo_ovl_comp_match comp_matches[PSEUDO_OVL_ID_MAX] = {
 	[PSEUDO_OVL_MERGE2] =	{ PSEUDO_OVL_TYPE_MERGE, 3 },
 	[PSEUDO_OVL_MERGE3] =	{ PSEUDO_OVL_TYPE_MERGE, 4 },
 };
-
-static const unsigned int merge_async_reset_bit[] = {
-	BIT(25), BIT(26), BIT(27), BIT(28)};
 
 static int mtk_pseudo_ovl_fifo_setting(struct mtk_disp_pseudo_ovl *pseudo_ovl,
 				       struct cmdq_pkt *handle)
@@ -320,13 +316,7 @@ void mtk_pseudo_ovl_stop(struct device *dev)
 		reg = reg & ~MERGE_ENABLE;
 		writel_relaxed(reg, merge->regs + DISP_MERGE_ENABLE);
 
-		mtk_ddp_write_mask(NULL, 0, &pseudo_ovl->top_cmdq_base,
-				   pseudo_ovl->top_regs, VDO1_CONFIG_SW0_RST_B,
-				   merge_async_reset_bit[i]);
-		mtk_ddp_write_mask(NULL, merge_async_reset_bit[i],
-				   &pseudo_ovl->top_cmdq_base,
-				   pseudo_ovl->top_regs, VDO1_CONFIG_SW0_RST_B,
-				   merge_async_reset_bit[i]);
+		device_reset_optional(merge->dev);
 	}
 }
 

@@ -5,6 +5,7 @@
 
 #include <drm/drm_fourcc.h>
 #include <linux/clk.h>
+#include <linux/reset.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_address.h>
@@ -46,10 +47,6 @@
 	#define HDR_GFX_FE_0204_BYPASS_ALL	0xfd
 #define HDR_VDO_BE_0204_VDO_DM_BE	0x204
 	#define HDR_VDO_BE_0204_BYPASS_ALL	0x7e
-
-#define VDO1_CONFIG_SW0_RST_B 0x1d0
-#define VDO1_CONFIG_SW1_RST_B 0x1d4
-	#define HDR_ASYNC_RESET_BIT (BIT(19) | BIT(20) | BIT(21) | BIT(22) | BIT(23))
 
 #define DEFAULT_9BIT_ALPHA	0x100
 #define	MIXER_ALPHA_AEN		BIT(8)
@@ -268,16 +265,9 @@ void mtk_ethdr_stop(struct device *dev)
 
 	mtk_ddp_write(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_EN);
 	mtk_ddp_write(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_RST);
-	mtk_ddp_write_mask(NULL, 0, &priv->top_cmdq_base, priv->top_regs,
-			   VDO1_CONFIG_SW1_RST_B, HDR_ASYNC_RESET_BIT);
-	mtk_ddp_write_mask(NULL, 0, &priv->top_cmdq_base, priv->top_regs,
-			   VDO1_CONFIG_SW0_RST_B, BIT(29));
 	mtk_ddp_write(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_RST);
-	mtk_ddp_write_mask(NULL, HDR_ASYNC_RESET_BIT, &priv->top_cmdq_base,
-			   priv->top_regs, VDO1_CONFIG_SW1_RST_B,
-			   HDR_ASYNC_RESET_BIT);
-	mtk_ddp_write_mask(NULL, BIT(29), &priv->top_cmdq_base, priv->top_regs,
-			   VDO1_CONFIG_SW0_RST_B, BIT(29));
+
+	reset_control_reset(devm_reset_control_array_get(dev, true, true));
 }
 
 int mtk_ethdr_clk_enable(struct device *dev)

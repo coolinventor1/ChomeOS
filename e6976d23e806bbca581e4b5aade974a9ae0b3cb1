@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d459a3ba_3b1268d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2021-07-21T03:21:43Z",
+      "side": 1,
+      "message": "this may be confusing because the patch actually only enables JUMP_LABEL.\n\nMaybe rephrase as\n\n enable CONFIG_JUMP_LABEL for LSE atomics\n\n Starting from ARM v8.1 we can use the LSE atomic instructions\n to improve atomic operation performance (especially the\n spinlocks) by preventing the failure in the exclusive load/save \n instructions.\n \n The CONFIG_ARM64_LSE_ATOMICS is by default enabled, but it\n depends on CONFIG_JUMP_LABEL so we have to enable that option.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f93a59_246cec2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2021-07-21T03:21:43Z",
+      "side": 1,
+      "message": "remove this (should be auto-detected)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a994f5bd_e54e170d",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2021-07-21T03:21:43Z",
+      "side": 1,
+      "message": "I think we should not touch arm64",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "e6976d23e806bbca581e4b5aade974a9ae0b3cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

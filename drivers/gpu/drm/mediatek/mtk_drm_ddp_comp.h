@@ -34,12 +34,6 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_MUTEX,
 	MTK_DISP_OD,
 	MTK_DISP_BLS,
-	MTK_DISP_MERGE,
-	MTK_DISP_DSC,
-	MTK_DP_INTF,
-	MTK_DISP_DPTX,
-	MTK_DISP_PSEUDO_OVL,
-	MTK_DISP_ETHDR,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
@@ -71,16 +65,13 @@ struct mtk_ddp_comp_funcs {
 	void (*bgclr_in_off)(struct device *dev);
 	void (*ctm_set)(struct device *dev,
 			struct drm_crtc_state *state);
-	int (*encoder_index)(struct device *dev);
 };
 
 struct mtk_ddp_comp {
 	struct device *dev;
 	int irq;
 	enum mtk_ddp_comp_id id;
-	struct mtk_drm_crtc *mtk_crtc;
 	const struct mtk_ddp_comp_funcs *funcs;
-	int encoder_index;
 };
 
 static inline int mtk_ddp_comp_clk_enable(struct mtk_ddp_comp *comp)
@@ -118,24 +109,18 @@ static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp)
 		comp->funcs->stop(comp->dev);
 }
 
-static inline bool mtk_ddp_comp_enable_vblank(struct mtk_ddp_comp *comp,
+static inline void mtk_ddp_comp_enable_vblank(struct mtk_ddp_comp *comp,
 					      void (*vblank_cb)(void *),
 					      void *vblank_cb_data)
 {
-	if (comp->funcs && comp->funcs->enable_vblank) {
+	if (comp->funcs && comp->funcs->enable_vblank)
 		comp->funcs->enable_vblank(comp->dev, vblank_cb, vblank_cb_data);
-		return true;
-	}
-	return false;
 }
 
-static inline bool mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp)
+static inline void mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp)
 {
-	if (comp->funcs && comp->funcs->disable_vblank) {
+	if (comp->funcs && comp->funcs->disable_vblank)
 		comp->funcs->disable_vblank(comp->dev);
-		return true;
-	}
-	return false;
 }
 
 static inline
@@ -197,12 +182,6 @@ static inline void mtk_ddp_ctm_set(struct mtk_ddp_comp *comp,
 {
 	if (comp->funcs && comp->funcs->ctm_set)
 		comp->funcs->ctm_set(comp->dev, state);
-}
-
-static inline void mtk_ddp_comp_encoder_index_set(struct mtk_ddp_comp *comp)
-{
-	if (comp->funcs && comp->funcs->encoder_index)
-		comp->encoder_index = comp->funcs->encoder_index(comp->dev);
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,

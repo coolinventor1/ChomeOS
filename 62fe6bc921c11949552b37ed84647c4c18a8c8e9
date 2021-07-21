@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c048f0_4c76fe7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-07-21T03:15:32Z",
+      "side": 1,
+      "message": "QCOM, please review and CR+1 ASAP. we are running out of time. ",
+      "revId": "62fe6bc921c11949552b37ed84647c4c18a8c8e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

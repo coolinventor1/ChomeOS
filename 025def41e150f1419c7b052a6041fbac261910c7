@@ -87,6 +87,24 @@
       "message": "If it\u0027s not urgent, you should wait for it to land upstream and flow back to CrOS with the rest of the upstream i915 patches.",
       "revId": "025def41e150f1419c7b052a6041fbac261910c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e78341_2817ab68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2021-07-21T19:12:25Z",
+      "side": 1,
+      "message": "@Alex to suggest if urgent/not from brya CTS point of view. Thanks.",
+      "parentUuid": "394f474d_eb83a1e2",
+      "revId": "025def41e150f1419c7b052a6041fbac261910c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

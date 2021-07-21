@@ -1057,6 +1057,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 	int ret = 0;
 
 	pm_runtime_get_sync(md_ctrl->dev);
+	mtk_pci_l_resource_lock(md_ctrl->mtk_dev);
 	if (qno >= CLDMA_TXQ_NUM) {
 		ret = -EINVAL;
 		goto exit;
@@ -1091,6 +1092,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 			queue->tx_xmit = cldma_ring_step_forward(queue->tr_ring, tx_req);
 			spin_unlock_irqrestore(&queue->ring_lock, flags);
 
+			mtk_pci_l_resource_wait_complete(md_ctrl->mtk_dev);
 			spin_lock_irqsave(&md_ctrl->cldma_lock, flags);
 			cldma_hw_start_send(md_ctrl, qno);
 			spin_unlock_irqrestore(&md_ctrl->cldma_lock, flags);
@@ -1098,6 +1100,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 		}
 
 		spin_unlock_irqrestore(&queue->ring_lock, flags);
+		mtk_pci_l_resource_wait_complete(md_ctrl->mtk_dev);
 
 		/* check CLDMA status */
 		if (!cldma_hw_queue_status(&md_ctrl->hw_info, qno, false)) {
@@ -1119,6 +1122,7 @@ int cldma_send_skb(enum cldma_id hif_id, int qno, struct sk_buff *skb,
 	} while (!ret);
 
 exit:
+	mtk_pci_l_resource_unlock(md_ctrl->mtk_dev);
 	pm_runtime_put_sync(md_ctrl->dev);
 	return ret;
 }

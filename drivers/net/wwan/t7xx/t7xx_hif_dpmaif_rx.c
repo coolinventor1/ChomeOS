@@ -26,6 +26,8 @@
 #define DPMAIF_RX_PUSH_THRESHOLD_MASK	0x7
 #define DPMAIF_NOTIFY_RELEASE_COUNT	128
 #define DPMAIF_POLL_PIT_TIME_US		20
+#define DPMAIF_POLL_RX_TIME_US		10
+#define DPMAIF_POLL_RX_TIMEOUT_US	200
 #define DPMAIF_POLL_PIT_MAX_TIME_US	2000
 #define DPMAIF_WQ_TIME_LIMIT_MS		2
 #define DPMAIF_CS_RESULT_PASS		0
@@ -1020,6 +1022,7 @@ static int dpmaif_rx_data_collect(struct md_dpmaif_ctrl *dpmaif_ctrl,
 	return 0;
 }
 
+/* call after mtk_pci_l_resource_lock */
 static void dpmaif_do_rx(struct md_dpmaif_ctrl *dpmaif_ctrl, struct dpmaif_rx_queue *rxq)
 {
 	int ret = dpmaif_rx_data_collect(dpmaif_ctrl, rxq->index, rxq->budget);
@@ -1056,7 +1059,34 @@ static void dpmaif_rxq_work_tasklet(struct dpmaif_rx_queue *rxq, bool is_work)
 	}
 
 	pm_runtime_get(dpmaif_ctrl->dev);
-	dpmaif_do_rx(dpmaif_ctrl, rxq);
+	mtk_pci_l_resource_lock(dpmaif_ctrl->mtk_dev);
+
+	if (is_work) {
+		/* we can try blocking wait for lock resource here in process context */
+		mtk_pci_l_resource_wait_complete(dpmaif_ctrl->mtk_dev);
+		dpmaif_do_rx(dpmaif_ctrl, rxq);
+	} else {
+		/* We check the wait result with one or several "try wait"
+		 * for not blocking in interrupt context.
+		 */
+		bool wait_complete;
+
+		read_poll_timeout_atomic(mtk_pci_l_resource_try_wait_complete,
+					 wait_complete, wait_complete, DPMAIF_POLL_RX_TIME_US,
+					 DPMAIF_POLL_RX_TIMEOUT_US, 0, dpmaif_ctrl->mtk_dev);
+
+		if (!wait_complete) {
+			/* It's better not to try more times in interrupt context.
+			 * We defer it to workqueue.
+			 */
+			queue_work(rxq->worker, &rxq->dpmaif_rxq_work);
+			dpmaif_clr_ip_busy_sts(&dpmaif_ctrl->hif_hw_info);
+		} else {
+			dpmaif_do_rx(dpmaif_ctrl, rxq);
+		}
+	}
+	mtk_pci_l_resource_unlock(dpmaif_ctrl->mtk_dev);
+
 	pm_runtime_put(dpmaif_ctrl->dev);
 	atomic_set(&rxq->rx_processing, 0);
 }
@@ -1416,14 +1446,20 @@ static void dpmaif_bat_release_work(struct work_struct *work)
 
 	pm_runtime_get_sync(dpmaif_ctrl->dev);
 
+	mtk_pci_l_resource_lock(dpmaif_ctrl->mtk_dev);
+
 	/* ALL RXQ use one bat table, so choose DPF_RX_QNO_DFT */
 	rxq = &dpmaif_ctrl->rxq[DPF_RX_QNO_DFT];
+
+	mtk_pci_l_resource_wait_complete(dpmaif_ctrl->mtk_dev);
 
 	/* normal bat release and add */
 	dpmaif_dl_pkt_bat_release_and_add(rxq);
 
 	/* frag bat release and add */
 	dpmaif_dl_frag_bat_release_and_add(rxq);
+
+	mtk_pci_l_resource_unlock(dpmaif_ctrl->mtk_dev);
 
 	pm_runtime_put_sync(dpmaif_ctrl->dev);
 }

@@ -42,6 +42,8 @@ static irqreturn_t mhccif_isr_thread(int irq, void *data)
 	/* Clear 2 & 1 level interrupts */
 	mhccif_clear_interrupts(mtk_dev, int_sts);
 
+	if (int_sts & D2H_INT_DS_LOCK_ACK)
+		complete_all(&mtk_dev->l_res_acquire);
 	if (int_sts & D2H_INT_SUSPEND_ACK)
 		complete(&mtk_dev->pm_suspend_ack);
 	if (int_sts & D2H_INT_RESUME_ACK)

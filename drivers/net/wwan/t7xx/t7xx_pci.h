@@ -53,7 +53,10 @@ struct mtk_pci_dev {
 
 	/* Low Power Items */
 	struct list_head	md_pm_entities;
+	spinlock_t		md_pm_lock;		/* protects PCI resource lock */
 	struct mutex		md_pm_entity_mtx;	/* protects md_pm_entities list */
+	atomic_t		l_res_lock_count;	/* PCIe L1.2 lock counter */
+	struct completion	l_res_acquire;
 	struct completion	pm_suspend_ack;		/* MD suspend work completion */
 	struct completion	pm_resume_ack;		/* MD resume work completion */
 	struct completion	pm_suspend_ack_sap;	/* sAP suspend work completion */
@@ -85,6 +88,10 @@ struct md_pm_entity {
 	void			*entity_param;
 };
 
+void mtk_pci_l_resource_lock(struct mtk_pci_dev *mtk_dev);
+void mtk_pci_l_resource_unlock(struct mtk_pci_dev *mtk_dev);
+void mtk_pci_l_resource_wait_complete(struct mtk_pci_dev *mtk_dev);
+bool mtk_pci_l_resource_try_wait_complete(struct mtk_pci_dev *mtk_dev);
 int mtk_pci_pm_entity_register(struct mtk_pci_dev *mtk_dev, struct md_pm_entity *pm_entity);
 int mtk_pci_pm_entity_unregister(struct mtk_pci_dev *mtk_dev, struct md_pm_entity *pm_entity);
 void mtk_pci_pm_init_late(struct mtk_pci_dev *mtk_dev);

@@ -27,6 +27,29 @@
 
 #define MTK_IRQ_COUNT 8
 
+static void mtk_dev_sleep_ctrl(struct mtk_pci_dev *mtk_dev, bool enable)
+{
+	void __iomem *ctrl_reg = IREG_BASE(mtk_dev) + PCIE_MISC_CTRL;
+	u32 value;
+
+	value = ioread32(ctrl_reg);
+	if (enable)
+		value &= ~PCIE_MISC_MAC_SLEEP_DIS;
+	else
+		value |= PCIE_MISC_MAC_SLEEP_DIS;
+	iowrite32(value, ctrl_reg);
+}
+
+static inline void mtk_dev_sleep_disable(struct mtk_pci_dev *mtk_dev)
+{
+	mtk_dev_sleep_ctrl(mtk_dev, 0);
+}
+
+static inline void mtk_dev_sleep_enable(struct mtk_pci_dev *mtk_dev)
+{
+	mtk_dev_sleep_ctrl(mtk_dev, 1);
+}
+
 static int mtk_wait_pm_config(struct mtk_pci_dev *mtk_dev)
 {
 	int ret, val;
@@ -47,13 +70,18 @@ static int mtk_pci_pm_init(struct mtk_pci_dev *mtk_dev)
 
 	INIT_LIST_HEAD(&mtk_dev->md_pm_entities);
 
+	spin_lock_init(&mtk_dev->md_pm_lock);
+
 	mutex_init(&mtk_dev->md_pm_entity_mtx);
+
+	init_completion(&mtk_dev->l_res_acquire);
 
 	init_completion(&mtk_dev->pm_suspend_ack);
 	init_completion(&mtk_dev->pm_resume_ack);
 	init_completion(&mtk_dev->pm_suspend_ack_sap);
 	init_completion(&mtk_dev->pm_resume_ack_sap);
 
+	atomic_set(&mtk_dev->l_res_lock_count, 0);
 	device_init_wakeup(&pdev->dev, true);
 
 	dev_pm_set_driver_flags(&pdev->dev, pdev->dev.power.driver_flags |
@@ -71,7 +99,9 @@ static int mtk_pci_pm_init(struct mtk_pci_dev *mtk_dev)
 
 void mtk_pci_pm_init_late(struct mtk_pci_dev *mtk_dev)
 {
+	/* enable the PCIe Resource Lock only after MD deep sleep is done */
 	mhccif_mask_clr(mtk_dev,
+			D2H_INT_DS_LOCK_ACK |
 			D2H_INT_SUSPEND_ACK |
 			D2H_INT_RESUME_ACK |
 			D2H_INT_SUSPEND_ACK_AP |
@@ -135,6 +165,61 @@ int mtk_pci_pm_entity_unregister(struct mtk_pci_dev *mtk_dev, struct md_pm_entit
 	mutex_unlock(&mtk_dev->md_pm_entity_mtx);
 
 	return -ENXIO;
+}
+
+void mtk_pci_l_resource_wait_complete(struct mtk_pci_dev *mtk_dev)
+{
+	wait_for_completion(&mtk_dev->l_res_acquire);
+}
+
+bool mtk_pci_l_resource_try_wait_complete(struct mtk_pci_dev *mtk_dev)
+{
+	return try_wait_for_completion(&mtk_dev->l_res_acquire);
+}
+
+void mtk_pci_l_resource_lock(struct mtk_pci_dev *mtk_dev)
+{
+	unsigned long flags;
+
+	if (atomic_read(&mtk_dev->md_pm_init_done) < 1 ||
+	    !atomic_read(&mtk_dev->md_pm_resumed)) {
+		atomic_inc(&mtk_dev->l_res_lock_count);
+		complete_all(&mtk_dev->l_res_acquire);
+		return;
+	}
+
+	spin_lock_irqsave(&mtk_dev->md_pm_lock, flags);
+	if (atomic_inc_return(&mtk_dev->l_res_lock_count) == 1) {
+		reinit_completion(&mtk_dev->l_res_acquire);
+		mtk_dev_sleep_disable(mtk_dev);
+
+		if ((ioread32(IREG_BASE(mtk_dev) + PCIE_RESOURCE_STATUS) &
+		     PCIE_RESOURCE_STATUS_MSK) == PCIE_RESOURCE_STATUS_MSK) {
+			spin_unlock_irqrestore(&mtk_dev->md_pm_lock, flags);
+			complete_all(&mtk_dev->l_res_acquire);
+			return;
+		}
+
+		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_DS_LOCK);
+	}
+	spin_unlock_irqrestore(&mtk_dev->md_pm_lock, flags);
+}
+
+void mtk_pci_l_resource_unlock(struct mtk_pci_dev *mtk_dev)
+{
+	unsigned long flags;
+
+	if (atomic_read(&mtk_dev->md_pm_init_done) < 1 ||
+	    !atomic_read(&mtk_dev->md_pm_resumed)) {
+		atomic_dec(&mtk_dev->l_res_lock_count);
+		return;
+	}
+
+	if (atomic_dec_and_test(&mtk_dev->l_res_lock_count)) {
+		spin_lock_irqsave(&mtk_dev->md_pm_lock, flags);
+		mtk_dev_sleep_enable(mtk_dev);
+		spin_unlock_irqrestore(&mtk_dev->md_pm_lock, flags);
+	}
 }
 
 static int __mtk_pci_wait_suspend_ack(struct mtk_pci_dev *mtk_dev)

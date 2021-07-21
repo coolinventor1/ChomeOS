@@ -5281,6 +5281,19 @@ static void hci_le_ext_adv_term_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 	if (ev->status)
 		goto cleanup_instance;
+	if (ev->status) {
+		struct adv_info *adv;
+
+		adv = hci_find_adv_instance(hdev, ev->handle);
+		if (!adv)
+			return;
+
+		/* Remove advertising as it has been terminated */
+		hci_remove_adv_instance(hdev, ev->handle);
+		mgmt_advertising_removed(NULL, hdev, ev->handle);
+
+		return;
+	}
 
 	conn = hci_conn_hash_lookup_handle(hdev, __le16_to_cpu(ev->conn_handle));
 	if (conn) {
@@ -5303,11 +5316,13 @@ cleanup_instance:
 	/* Since the controller tells us this instance is no longer active, we
 	 * remove it.
 	 */
-	hci_remove_adv_instance(hdev, ev->handle);
+  if (ev->status != HCI_ERROR_CANCELLED_BY_HOST) {
+    hci_remove_adv_instance(hdev, ev->handle);
 
-	/* If we are no longer advertising, clear HCI_LE_ADV */
-	if (list_empty(&hdev->adv_instances) && !hdev->ext_directed_advertising)
-		hci_dev_clear_flag(hdev, HCI_LE_ADV);
+    /* If we are no longer advertising, clear HCI_LE_ADV */
+    if (list_empty(&hdev->adv_instances) && !hdev->ext_directed_advertising)
+      hci_dev_clear_flag(hdev, HCI_LE_ADV);
+  }
 }
 
 static void hci_le_conn_update_complete_evt(struct hci_dev *hdev,

@@ -16,6 +16,24 @@
       "message": "i think you linked the wrong bug",
       "revId": "1703d8c6faa70dc96c69113e9695c4bbdb5d496f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1924d77b_11dab099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-22T10:36:52Z",
+      "side": 1,
+      "message": "Thank you, I will correct it",
+      "parentUuid": "9cc719f2_21803d13",
+      "revId": "1703d8c6faa70dc96c69113e9695c4bbdb5d496f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

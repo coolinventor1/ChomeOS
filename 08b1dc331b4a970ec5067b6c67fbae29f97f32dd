@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb61482_b4bb3b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-22T17:09:39Z",
+      "side": 1,
+      "message": "Since there is only no Wifi-only SKU for Pazquel, why don\u0027t you just work on sc7180-trogdor-pazquel.dts?",
+      "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

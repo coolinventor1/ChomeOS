@@ -16,6 +16,24 @@
       "message": "if these are ready to land, please mark ready for review and CC the respective SIE",
       "revId": "a021dbf4ba0479cc806ad1a7a70a719cc3813fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa736ba_cfdea549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-22T11:17:38Z",
+      "side": 1,
+      "message": "I mark them as Active for review,  add yuhsuan@chromium.org , yuhsuan@chromium.org as well.\n\nthanks",
+      "parentUuid": "b044f64d_20978a0c",
+      "revId": "a021dbf4ba0479cc806ad1a7a70a719cc3813fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

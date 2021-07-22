@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2112afb0_238982c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444986
+      },
+      "writtenOn": "2021-07-22T10:53:59Z",
+      "side": 1,
+      "message": "Functionality Test:\nAfter the Iperf traffic:\ncat /sys/kernel/debug/ieee80211/phy1/memory_stats       \nmemory stats: malloc_size: 25568\n\ncat /sys/kernel/debug/ieee80211/phy0/memory_stats                                                                               \nmemory stats: malloc_size: 11680\n\n\nSanity Test\n\nWe have carried Sanity test and below are the tests which we have carried with the results:\n\nConnected a wireless STA on 5Ghz and 2.4Ghz to Mistral and run connect/disconnect test from wireless STA’s on both 5GHz and 2.4Ghz - Test duration 1hr\n\nRun bi-directional traffic between the wirelessly connected 5GHz and 2.4Ghz station with wired STA connected to Mistral LAN0 - Test duration 2 days\n\nTest results: There was no kernel panic, reboot etc observed during this period.\n",
+      "revId": "952751c37032a3c878394cedbe1576163ee9625d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

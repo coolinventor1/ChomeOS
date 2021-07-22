@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c649f75a_df563666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-22T00:09:13Z",
+      "side": 1,
+      "message": "merge notes:\n                                                                                                                                     [0/10]\ndrivers/gpu/drm/ingenic/ingenic-drm-drv.c:\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n    addr \u003d drm_fb_cma_get_gem_addr(newstate-\u003efb, newstate, 0);         \n    width \u003d newstate-\u003esrc_w \u003e\u003e 16;                                     \n    height \u003d newstate-\u003esrc_h \u003e\u003e 16;                                    \n    cpp \u003d newstate-\u003efb-\u003eformat-\u003ecpp[0];                                \n\n    if (!priv-\u003esoc_info-\u003ehas_osd || plane \u003d\u003d \u0026priv-\u003ef0)                \n      hwdesc \u003d \u0026priv-\u003edma_hwdescs-\u003ehwdesc_f0;                          \n||||||| f68261346518                                                   \n    if (priv-\u003esoc_info-\u003ehas_osd \u0026\u0026 plane-\u003etype \u003d\u003d DRM_PLANE_TYPE_OVERLAY)\n      hwdesc \u003d priv-\u003edma_hwdesc_f0;                                    \n\u003d\u003d\u003d\u003d\u003d\u003d\u003d                                                                \n    if (!priv-\u003esoc_info-\u003ehas_osd || plane \u003d\u003d \u0026priv-\u003ef0)                \n      hwdesc \u003d priv-\u003edma_hwdesc_f0;                                    \n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.52                                    \n\n\nOpting to keep head as-is.     ",
+      "revId": "57cb3db5d8bf5dc3bd44733d5987e31b5bd95bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

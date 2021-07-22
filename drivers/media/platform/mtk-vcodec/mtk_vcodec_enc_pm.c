@@ -11,6 +11,7 @@
 
 #include "mtk_vcodec_enc_pm.h"
 #include "mtk_vcodec_util.h"
+#include "mtk_vcodec_enc_hw.h"
 
 int mtk_vcodec_init_enc_pm(struct platform_device *pdev,
 								struct mtk_vcodec_pm *pm)
@@ -89,4 +90,64 @@ void mtk_vcodec_enc_clock_off(struct mtk_vcodec_pm *pm)
 
 	for (i = enc_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(enc_clk->clk_info[i].vcodec_clk);
+}
+
+int mtk_vcodec_enc_power_on(struct mtk_vcodec_dev *dev)
+{
+	int i, ret;
+	struct mtk_venc_comp_dev *venc;
+
+	if (dev->venc_pdata->hw_mode == VENC_FRAME_RACING_MODE) {
+		 /*power on all available component device*/
+		for (i = 0; i < MTK_VENC_HW_MAX; i++) {
+			venc = (struct mtk_venc_comp_dev *)dev->enc_comp_dev[i];
+			if (!venc)
+				return 0;
+
+			ret = pm_runtime_resume_and_get(&venc->plat_dev->dev);
+			if (ret < 0) {
+				mtk_v4l2_err("power on core[%d] fail %d",
+					     i, ret);
+				goto pw_err;
+			}
+		}
+	} else {
+		ret = pm_runtime_resume_and_get(&dev->plat_dev->dev);
+		if (ret < 0) {
+			mtk_v4l2_err("pm_runtime_resume_and_get fail %d", ret);
+			return ret;
+		}
+	}
+	return 0;
+
+pw_err:
+	for (i -= 1; i >= 0; i--) {
+		venc = (struct mtk_venc_comp_dev *)dev->enc_comp_dev[i];
+		pm_runtime_put(&venc->plat_dev->dev);
+	}
+	return ret;
+}
+
+int mtk_vcodec_enc_power_off(struct mtk_vcodec_dev *dev)
+{
+	int i, ret;
+	struct mtk_venc_comp_dev *venc;
+
+	if (dev->venc_pdata->hw_mode == VENC_FRAME_RACING_MODE) {
+		for (i = 0; i < MTK_VENC_HW_MAX; i++) {
+			venc = (struct mtk_venc_comp_dev *)dev->enc_comp_dev[i];
+			if (!venc)
+				return 0;
+
+			ret = pm_runtime_put(&venc->plat_dev->dev);
+			if (ret < 0)
+				mtk_v4l2_err("power off core[%d] fail %d",
+					     i, ret);
+		}
+	} else {
+		ret = pm_runtime_put(&dev->plat_dev->dev);
+		if (ret < 0)
+			mtk_v4l2_err("pm_runtime_put fail %d", ret);
+	}
+	return ret;
 }

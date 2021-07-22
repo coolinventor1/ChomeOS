@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e8a3d5_787941ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444986
+      },
+      "writtenOn": "2021-07-22T11:03:16Z",
+      "side": 1,
+      "message": "Functionality Test:\n\nThe results are taken while running the iperf traffic.\n\ncat  /sys/kernel/debug/ieee80211/phy1/netdev\\:wlan-5000mhz/stations/\nXX\\:XX\\:XX\\:XX\\:XX\\:XX/per_sta_rx_stats\n\nper sta rx stats:\nRx packets : 1811636\nRx multi-cast/broad-cast packets:\nmc_pkts: 496\nbc_pkts: 22\ndropped rx_pkts: 17779\nrx forwarded_pkts: 0\n\nSanity Test\nWe have carried Sanity test and below are the tests which we have carried with the results:\n\n- Connected a wireless STA on 5Ghz and 2.4Ghz to Mistral and run connect/disconnect test from wireless STA’s on both 5GHz and 2.4Ghz - Test duration 1hr\n- Run bi-directional traffic between the wirelessly connected 5GHz and 2.4Ghz station with wired STA connected to Mistral LAN0 - Test duration 2 days\n\n\u003e Test results: There was no kernel panic, reboot etc observed during this period.",
+      "revId": "524ab9e90898af07ddda84200feeebe95f4322ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -14,6 +14,77 @@
 #include "debug.h"
 #include "wow.h"
 
+/* Used for restore RADAR flags and then replace with NO_IR
+ * to do beacon hit
+ */
+#define MAX_SCAN_CONUT_FOR_BCN_HIT 4
+
+static void rtw_store_flag(struct ieee80211_hw *hw)
+{
+	struct wiphy *wiphy = hw->wiphy;
+	struct rtw_dev *rtwdev = hw->priv;
+	struct ieee80211_channel *ch;
+	struct ieee80211_supported_band *sband;
+	u32 size;
+	int i;
+
+	if (!wiphy || !wiphy->bands[NL80211_BAND_5GHZ])
+		return;
+
+	if (rtwdev->rtw_dfc_channels_flags)
+		return;
+
+	sband = wiphy->bands[NL80211_BAND_5GHZ];
+	size = sband->n_channels * sizeof(u32);
+
+	rtwdev->rtw_dfc_channels_flags = kzalloc(size, GFP_KERNEL);
+	if (!rtwdev->rtw_dfc_channels_flags)
+		return;
+
+	for (i = 0; i < sband->n_channels; i++) {
+		ch = &sband->channels[i];
+		if (ch->flags & IEEE80211_CHAN_RADAR) {
+			rtw_info(rtwdev, "set ch:%d flags %x from radar to passive",
+				 ch->hw_value, ch->flags);
+			rtwdev->rtw_dfc_channels_flags[i] =  ch->flags & (IEEE80211_CHAN_NO_IR | IEEE80211_CHAN_RADAR);
+			ch->flags &= ~IEEE80211_CHAN_RADAR;
+			ch->flags |= IEEE80211_CHAN_NO_IR;
+		}
+	}
+}
+
+static void rtw_restore_flag(struct ieee80211_hw *hw)
+{
+	struct wiphy *wiphy = hw->wiphy;
+	struct rtw_dev *rtwdev = hw->priv;
+	struct ieee80211_supported_band *sband;
+	struct ieee80211_channel *ch;
+	int i;
+
+	if (!wiphy || !wiphy->bands[NL80211_BAND_5GHZ])
+		return;
+
+	if (!rtwdev->rtw_dfc_channels_flags)
+		return;
+
+	rtwdev->count++;
+	if (rtwdev->count != MAX_SCAN_CONUT_FOR_BCN_HIT)
+		return;
+
+	sband = wiphy->bands[NL80211_BAND_5GHZ];
+	for (i = 0; i < sband->n_channels; i++) {
+		if (rtwdev->rtw_dfc_channels_flags[i] & IEEE80211_CHAN_RADAR) {
+			ch = &sband->channels[i];
+			rtw_info(rtwdev, "restore ch:%d", ch->hw_value);
+			ch->flags &= ~IEEE80211_CHAN_NO_IR;
+			ch->flags |= IEEE80211_CHAN_RADAR;
+		}
+	}
+	kfree(rtwdev->rtw_dfc_channels_flags);
+	rtwdev->rtw_dfc_channels_flags = 0;
+	rtwdev->count = 0;
+}
+
 static void rtw_ops_tx(struct ieee80211_hw *hw,
 		       struct ieee80211_tx_control *control,
 		       struct sk_buff *skb)
@@ -579,6 +650,8 @@ static void rtw_ops_sw_scan_start(struct ieee80211_hw *hw,
 
 	rtw_leave_lps(rtwdev);
 
+	rtw_store_flag(hw);
+
 	ether_addr_copy(rtwvif->mac_addr, mac_addr);
 	config |= PORT_SET_MAC_ADDR;
 	rtw_vif_port_config(rtwdev, rtwvif, config);
@@ -611,6 +684,8 @@ static void rtw_ops_sw_scan_complete(struct ieee80211_hw *hw,
 	rtw_vif_port_config(rtwdev, rtwvif, config);
 
 	rtw_coex_scan_notify(rtwdev, COEX_SCAN_FINISH);
+
+	rtw_restore_flag(hw);
 
 	mutex_unlock(&rtwdev->mutex);
 }

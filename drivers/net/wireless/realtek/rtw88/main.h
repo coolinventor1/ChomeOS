@@ -1931,6 +1931,9 @@ struct rtw_dev {
 
 	struct completion fw_scan_density;
 
+	u32 *rtw_dfc_channels_flags;
+	u8 count;
+
 	/* hci related data, must be last */
 	u8 priv[0] __aligned(sizeof(void *));
 };

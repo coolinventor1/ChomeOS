@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6fe321_0701cc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-07-22T23:35:12Z",
+      "side": 1,
+      "message": "looks good, the other patches of the series (https://lore.kernel.org/linux-arm-msm/1615461961-17716-8-git-send-email-rnayak@codeaurora.org/) already landed.",
+      "revId": "32854ce9f02c3e0bda75d72e7087d2a8467d7e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

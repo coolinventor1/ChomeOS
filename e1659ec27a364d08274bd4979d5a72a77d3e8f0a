@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52122b8_87c55e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-07-23T23:57:28Z",
+      "side": 1,
+      "message": "There are bunch of other dwc changes in upstream that aren\u0027t part of this stack:\n\n74081de4a1f7 PCI: dwc: Add support to program ATU for \u003e4GB memory\n\na2f882d84406 PCI: dwc: Don\u0027t assume the ops in dw_pcie always exist\n5b4cf0f65324 PCI: dwc: Add upper limit address for outbound iATU\n3856e1c5b88e PCI: dwc: Change size to u64 for EP outbound iATU\n2f5ab5afe018 PCI: dwc: Drop support for config space in \u0027ranges\u0027\n6104033bd25e PCI: dwc: Work around ECRC configuration issue\nad1cc6b75a79 PCI: dwc: Remove IRQ handler and data in one go\n99e629f14b47 PCI: dwc: Fix inverted condition of DMA mask setup warning\n660c486590aa PCI: dwc: Set 32-bit DMA mask for MSI target address allocation\n\nI wonder if we should pick these too, unless they require picking a ton of non-dwc changes.",
+      "revId": "e1659ec27a364d08274bd4979d5a72a77d3e8f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

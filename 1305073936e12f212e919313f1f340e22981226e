@@ -22,6 +22,30 @@
       },
       "revId": "1305073936e12f212e919313f1f340e22981226e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3a7e4b_76489709",
+        "filename": "include/dt-bindings/memory/mt8195-memory-port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-07-23T09:06:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9920ec98_a2bea67e",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 30
+      },
+      "revId": "1305073936e12f212e919313f1f340e22981226e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

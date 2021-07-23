@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9f58aa_4ccb392b",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-07-23T06:10:05Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 987,
+        "startChar": 3,
+        "endLine": 987,
+        "endChar": 21
+      },
+      "revId": "fa56c98b7cf3b7f6c20cbf92b82294ccaf39ab9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1863585e_ae0eae78",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-07-23T06:10:05Z",
+      "side": 1,
+      "message": "SHARE_PGTABLE",
+      "revId": "fa56c98b7cf3b7f6c20cbf92b82294ccaf39ab9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -214,9 +214,10 @@ static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
 };
 
 static const struct mtk_iommu_iova_region mt8195_multi_dom_apu[] = {
-	{ .iova_base = 0x70000000, .size = 0x12600000}, /* APU CODE */
-	{ .iova_base = 0x20000000, .size = 0xe0000000}, /* APU DATA */
+	{ .iova_base = 0x0,             .size = SZ_4G}, /* APU DATA */
 	{ .iova_base = 0x8000000,  .size = 0x8000000},  /* APU VLM */
+	{ .iova_base = 0x20000000, .size = 0xe0000000}, /* APU VPU */
+	{ .iova_base = 0x70000000, .size = 0x12600000}, /* APU REG */
 };
 
 /* If 2 M4U share a domain(use the same hwlist), Put the corresponding info in first data.*/

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539be604_1ebbd909",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-23T20:16:42Z",
+      "side": 1,
+      "message": "I\u0027d probably sort this up higher since \"[a]p_tp_i2c\" sorts earlier than \"[p]anel\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "d1804f85e9193f8472de5a4e75dff0d3a9817bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47626772_1aaa9f34",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-23T20:16:42Z",
+      "side": 1,
+      "message": "Is it 2c, or 15? The \"@xx\" is supposed to match the \"reg\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "d1804f85e9193f8472de5a4e75dff0d3a9817bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4adc1c0_e00bde18",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-23T20:16:42Z",
+      "side": 1,
+      "message": "Whitespace damage",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "d1804f85e9193f8472de5a4e75dff0d3a9817bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

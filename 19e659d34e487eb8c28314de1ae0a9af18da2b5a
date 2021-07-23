@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9b8d94_0c3224a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-23T23:01:31Z",
+      "side": 1,
+      "message": "We\u0027ll reply about somethings in $BUG too",
+      "parentUuid": "89980098_900e8911",
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "079e14eb_b4232c93",

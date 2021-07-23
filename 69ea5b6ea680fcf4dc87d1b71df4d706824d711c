@@ -16,6 +16,23 @@
       "message": "Sean-bot yells are because it doesn\u0027t handle auto-rename detection like git can do. Ignoring.",
       "revId": "69ea5b6ea680fcf4dc87d1b71df4d706824d711c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02cb623_b7df3373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-07-23T21:11:25Z",
+      "side": 1,
+      "message": "Stamping land from upstream.",
+      "revId": "69ea5b6ea680fcf4dc87d1b71df4d706824d711c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

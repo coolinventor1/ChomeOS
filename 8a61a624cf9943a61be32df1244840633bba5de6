@@ -16,6 +16,24 @@
       "message": "I suspect that for this specific series we\u0027re fine, but in the future I\u0027d appreciate if camera drivers were reviewed by someone from the camera team before landing. Thanks.",
       "revId": "8a61a624cf9943a61be32df1244840633bba5de6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d919a8_5056d294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-23T07:34:04Z",
+      "side": 1,
+      "message": "Noted, thanks.",
+      "parentUuid": "e13cc730_3be6a461",
+      "revId": "8a61a624cf9943a61be32df1244840633bba5de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,47 @@
       "parentUuid": "db19d6e9_f21be533",
       "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8d18c1_03fcf04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-23T19:51:24Z",
+      "side": 1,
+      "message": "If there are two SKUs then you need to have more things shared between the WiFi and LTE SKU. You\u0027ve already got the `sc7180-trogdor-pazquel.dts` file, so I think you just want to make `sc7180-trogdor-pazquel-lte.dts` this:\n\n```\n// SPDX-License-Identifier: (GPL-2.0+ OR MIT)\n/*\n * Google Pompom board device tree source\n *\n * Copyright 2021 Google LLC.\n */\n\n#include \"sc7180-trogdor-pazquel.dts\"\n#include \"sc7180-trogdor-lte-sku.dtsi\"\n\n/ {\n        model \u003d \"Google Pazquel with LTE\";\n        compatible \u003d \"google,pazquel-sku0\", \"qcom,sc7180\";\n};\n\n```",
+      "parentUuid": "98949697_98915b26",
+      "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b94e0d3_6c13ed59",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-23T19:51:24Z",
+      "side": 1,
+      "message": "Is this true only of the LTE SKU? I notice this isn\u0027t in the normal pazquel dts file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

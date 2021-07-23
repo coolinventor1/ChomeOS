@@ -256,6 +256,10 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 	int ret;
 	u32 tmp;
 
+	if (MTK_IOMMU_IS_TYPE(bank->pdata->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_info(bank->pdata->dev,
+			 "FF tlb_flush iova=0x%llx, size=0x%x\n", iova, size);
+	}
 
 	for_each_m4u(data, head) {
 		if (has_pm) {
@@ -288,6 +292,8 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 		/* Clear the CPE status */
 		writel_relaxed(0, base + REG_MMU_CPE_DONE);
 		spin_unlock_irqrestore(&bank->tlb_lock, flags);
+
+		dev_err(data->dev, "done\n");
 
 		if (has_pm)
 			pm_runtime_put(data->dev);
@@ -565,12 +571,16 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	}
 
 	if (!bank->m4u_dom) { /* Initialize the M4U HW for each a BANK */
+		dev_info(dev, "attach dev. %s.\n", dev_name(m4udev));
 		ret = pm_runtime_resume_and_get(m4udev);
-		if (ret < 0)
+		if (ret < 0) {
+			dev_info(dev, "FF attach %s fail 1. %d.\n", ret, dev_name(m4udev));
 			return ret;
+		}
 
 		ret = mtk_iommu_hw_init(data, bankid);
 		if (ret) {
+			dev_info(dev, "FF attach $s  fail 2. %d.\n", ret, dev_name(m4udev));
 			pm_runtime_put(m4udev);
 			return ret;
 		}
@@ -578,6 +588,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		writel(dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK,
 		       bank->base + REG_MMU_PT_BASE_ADDR);
 
+		dev_info(dev, "FF attach success dom=0x%x.\n", bank->m4u_dom);
 		pm_runtime_put(m4udev);
 	}
 
@@ -597,6 +608,11 @@ static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 
+	if (MTK_IOMMU_IS_TYPE(dom->bank->pdata->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_err(dom->bank->pdata->dev,
+			"FF mtk_iommu_map iova=0x%llx, size=0x%x\n", iova, size);
+	}
+
 	/* The "4GB mode" M4U physically can not use the lower remap of Dram. */
 	if (dom->bank->pdata->enable_4GB)
 		paddr |= BIT_ULL(32);
@@ -611,6 +627,11 @@ static size_t mtk_iommu_unmap(struct iommu_domain *domain,
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 	unsigned long end = iova + size - 1;
+
+	if (MTK_IOMMU_IS_TYPE(dom->bank->pdata->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_err(dom->bank->pdata->dev,
+			"FF mtk_iommu_unmap iova=0x%llx, size=0x%x\n", iova, size);
+	}
 
 	if (gather->start > iova)
 		gather->start = iova;
@@ -640,6 +661,11 @@ static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
 			       size_t size)
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+
+	if (MTK_IOMMU_IS_TYPE(dom->bank->pdata->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_err(dom->bank->pdata->dev,
+				 "FF mtk_iommu_sync_map iova=0x%llx, size=0x%x\n", iova, size);
+	}
 
 	mtk_iommu_tlb_flush_range_sync(iova, size, size, dom->bank);
 }
@@ -967,6 +993,8 @@ static int mtk_iommu_apu_prepare(struct device *dev)
 	struct platform_device *apudev;
 	struct device_link *link;
 
+	dev_warn(dev, "FF go link apusys_power!\n");
+
 	apupower_node = of_find_compatible_node(NULL, NULL, "mediatek,apusys_power");
 	if (!apupower_node) {
 		dev_warn(dev, "Can't find apu power node!\n");
@@ -980,6 +1008,7 @@ static int mtk_iommu_apu_prepare(struct device *dev)
 
 	apudev = of_find_device_by_node(apupower_node);
 	if (!apudev) {
+		dev_warn(dev, "FF go link apusys_power defer!\n");
 		of_node_put(apupower_node);
 		return -EPROBE_DEFER;
 	}
@@ -988,6 +1017,8 @@ static int mtk_iommu_apu_prepare(struct device *dev)
 			DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
 	if (!link)
 		dev_err(dev, "Unable link %s.\n", apudev->name);
+
+	dev_warn(dev, "FF go link apusys_power done!\n");
 
 	of_node_put(apupower_node);
 	return 0;
@@ -1101,15 +1132,19 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 
 	ret = iommu_device_sysfs_add(&data->iommu, dev, NULL,
 				     "mtk-iommu.%pa", &ioaddr);
-	if (ret)
+	if (ret) {
+		dev_warn(dev, "FF apusys_power Err 1 !\n");
 		goto out_link_remove;
+	}
 
 	iommu_device_set_ops(&data->iommu, &mtk_iommu_ops);
 	iommu_device_set_fwnode(&data->iommu, &pdev->dev.of_node->fwnode);
 
 	ret = iommu_device_register(&data->iommu);
-	if (ret)
+	if (ret) {
+		dev_warn(dev, "FF apusys_power Err 2 !\n");
 		goto out_sysfs_remove;
+	}
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, SHARE_PGTABLE)) {
 		list_add_tail(&data->list, data->plat_data->hw_list);
@@ -1122,8 +1157,10 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 
 	if (!iommu_present(&platform_bus_type)) {
 		ret = bus_set_iommu(&platform_bus_type, &mtk_iommu_ops);
-		if (ret)
+		if (ret) {
+			dev_warn(dev, "FF apusys_power Err 3 !\n");
 			goto out_list_del;
+		}
 	}
 
 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
@@ -1197,6 +1234,11 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
 	void __iomem *base = data->bank[0].base;
 	int i = 0;
 
+
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_warn(data->dev, "FF mtk_iommu_runtime_suspend\n");
+	}
+
 	reg->wr_len_ctrl = readl_relaxed(base + REG_MMU_WR_LEN_CTRL);
 	reg->misc_ctrl = readl_relaxed(base + REG_MMU_MISC_CTRL);
 	reg->dcm_dis = readl_relaxed(base + REG_MMU_DCM_DIS);
@@ -1222,6 +1264,11 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	void __iomem *base = data->bank[0].base;
 	int ret, i = 0;
 
+
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_APU)) {
+		dev_warn(data->dev, "FF mtk_iommu_runtime_resume\n");
+	}
+
 	ret = clk_prepare_enable(data->bclk);
 	if (ret) {
 		dev_err(data->dev, "Failed to enable clk(%d) in resume\n", ret);
@@ -1232,8 +1279,10 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	 * Uppon first resume, only enable the clk and return, since the values of the
 	 * registers are not yet set.
 	 */
-	if (!m4u_dom)
+	if (!m4u_dom) {
+		dev_err(data->dev, "FF m4u_dom null\n");
 		return 0;
+	}
 
 	writel_relaxed(reg->wr_len_ctrl, base + REG_MMU_WR_LEN_CTRL);
 	writel_relaxed(reg->misc_ctrl, base + REG_MMU_MISC_CTRL);

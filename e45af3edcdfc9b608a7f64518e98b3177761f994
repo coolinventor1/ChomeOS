@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df070d35_a49717dd",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2021-07-23T06:55:25Z",
+      "side": 1,
+      "message": "continue comment from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2787723/comments/cb785872_83320342\nResolved in this CL.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "e45af3edcdfc9b608a7f64518e98b3177761f994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0429dd_9e070392",
+        "filename": "drivers/media/pci/intel/ipu-mmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2021-07-23T06:55:25Z",
+      "side": 1,
+      "message": "continue comment from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2787723/comments/a657ede4_9c935712\n\nComment resolved in this CL.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "e45af3edcdfc9b608a7f64518e98b3177761f994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,75 @@
       "message": "Hi Brain, \n\nThe patch is used for you to review our thought, and we will refine the work flow if you think it is workable.\nThanks",
       "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079e14eb_b4232c93",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-23T23:01:05Z",
+      "side": 1,
+      "message": "what\u0027s the magic in \"4\"? is this an attempt to time-limit how long we accept a beacon hint? I\u0027m not sure this is great, because we\u0027re not guaranteed to scan at any particular interval.\n\nCan we kick some kind of timer with whatever time frame is \"good enough\"? Maybe |schedule_delayed_work()|? (Or we could do both -- a count + a delay?)",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a765f90a_5a6ded4b",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-23T23:01:05Z",
+      "side": 1,
+      "message": "COUNT",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3659071f_89a2a272",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-07-23T23:01:05Z",
+      "side": 1,
+      "message": "NULL",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

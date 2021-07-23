@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8c344b_cf84ace4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-23T23:33:07Z",
+      "side": 1,
+      "message": "please sync and rebase as bot is rejecting it",
+      "revId": "72f59f640a361bb8a40908d81517b7681e9a4718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

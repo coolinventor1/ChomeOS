@@ -16,6 +16,23 @@
       "message": "This is just documentation and making future patches easier to pick; self-+2ing.",
       "revId": "b40dc049da44efbcabc0964d63f11ee517b35123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0a0f12_9d690f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-07-23T21:12:10Z",
+      "side": 1,
+      "message": "Conflict res LGTM",
+      "revId": "b40dc049da44efbcabc0964d63f11ee517b35123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

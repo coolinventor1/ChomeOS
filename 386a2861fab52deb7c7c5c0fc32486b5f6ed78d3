@@ -33,6 +33,23 @@
       "message": "I can build it pass on my local, but this error show Retrying SSH connection: dial tcp: i/o timeout.",
       "revId": "386a2861fab52deb7c7c5c0fc32486b5f6ed78d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c498bb_c629cce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-24T06:33:03Z",
+      "side": 1,
+      "message": "Dear Vincent,\n\nCould you re-run CQ+2 again? I think build server have some trouble yesterday.\n\nThis below CL also have the same problem \" Command(s) did not complete within 120 seconds\"\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2967916\n\nBut it builded successfully when google Curtis re-run it again.\n\nthanks ",
+      "revId": "386a2861fab52deb7c7c5c0fc32486b5f6ed78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

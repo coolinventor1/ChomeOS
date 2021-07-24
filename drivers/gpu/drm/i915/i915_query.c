@@ -477,7 +477,8 @@ int i915_query_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
 			func_idx = array_index_nospec(func_idx,
 						      ARRAY_SIZE(i915_query_funcs));
 			ret = i915_query_funcs[func_idx](dev_priv, &item);
-		}
+		} else
+			return ENOSYS;
 
 		/* Only write the length back to userspace if they differ. */
 		if (ret != item.length && put_user(ret, &user_item_ptr->length))

@@ -34,6 +34,24 @@
       "parentUuid": "7c8c344b_cf84ace4",
       "revId": "72f59f640a361bb8a40908d81517b7681e9a4718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd36fdf_ee3f6c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-24T02:47:49Z",
+      "side": 1,
+      "message": "I abandoned this one, it had been submitted by linux foundation at 7/20, please help to cq the remaining CLs, thanks.",
+      "parentUuid": "458f2645_eed27f1a",
+      "revId": "72f59f640a361bb8a40908d81517b7681e9a4718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

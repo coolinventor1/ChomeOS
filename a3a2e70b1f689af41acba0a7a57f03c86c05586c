@@ -50,6 +50,23 @@
       "message": "and again ...",
       "revId": "a3a2e70b1f689af41acba0a7a57f03c86c05586c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78532c3_5b32271a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-24T14:09:03Z",
+      "side": 1,
+      "message": "Wow, someone else needs to CR+2 because I added Disallow-recycled-builds to the commit description. wklin@, mfaltesek@, whoever checks first please CR+2 and CQ+2. Thanks!",
+      "revId": "a3a2e70b1f689af41acba0a7a57f03c86c05586c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

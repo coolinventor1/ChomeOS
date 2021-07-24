@@ -16,6 +16,24 @@
       "message": "please sync and rebase as bot is rejecting it",
       "revId": "72f59f640a361bb8a40908d81517b7681e9a4718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458f2645_eed27f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-24T02:31:09Z",
+      "side": 1,
+      "message": "This commit is included in v4.14.240, we should abandon it.",
+      "parentUuid": "7c8c344b_cf84ace4",
+      "revId": "72f59f640a361bb8a40908d81517b7681e9a4718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

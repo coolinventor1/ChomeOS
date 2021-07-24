@@ -152,6 +152,30 @@
       },
       "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd474f8_644e95fe",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-07-24T18:35:25Z",
+      "side": 1,
+      "message": "This section has been deleted",
+      "parentUuid": "1593d930_19ccb495",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

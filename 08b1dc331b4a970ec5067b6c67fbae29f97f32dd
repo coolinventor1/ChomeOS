@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fd9cc6_b33ae74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-07-25T13:36:47Z",
+      "side": 1,
+      "message": "This is a more concise approach.\nＴhe code has updated as your advice.\ntks.",
+      "parentUuid": "0f7f5461_e7ace3bc",
+      "revId": "08b1dc331b4a970ec5067b6c67fbae29f97f32dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b94e0d3_6c13ed59",

@@ -367,6 +367,10 @@ static const struct usb_device_id blacklist_table[] = {
 
 	/* Realtek 8822CE Bluetooth devices */
 	{ USB_DEVICE(0x0bda, 0xb00c), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
+						     BTUSB_WIDEBAND_SPEECH },
+	{ USB_DEVICE(0x0bda, 0x3053), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 
 	/* Realtek 8852AE Bluetooth devices */
@@ -424,22 +428,31 @@ static const struct usb_device_id blacklist_table[] = {
 
 	/* Additional Realtek 8822CE Bluetooth devices */
 	{ USB_DEVICE(0x04ca, 0x4005), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x04c5, 0x161f), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x0b05, 0x18ef), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x13d3, 0x3548), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x13d3, 0x3549), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x13d3, 0x3553), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x13d3, 0x3555), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x2ff8, 0x3051), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 	{ USB_DEVICE(0x1358, 0xc123), .driver_info = BTUSB_REALTEK |
+						     BTUSB_QUALITY_REPORT |
 						     BTUSB_WIDEBAND_SPEECH },
 
 	/* Silicon Wave based devices */
@@ -4640,6 +4653,11 @@ static int btusb_probe(struct usb_interface *intf,
 			hdev->wbs_pkt_len = hci_packet_size_usb_alt[3];
 		else
 			bt_dev_err(hdev, "Device does not support ALT setting 3");
+
+#ifdef CONFIG_BT_FEATURE_QUALITY_REPORT
+		if (id->driver_info & BTUSB_QUALITY_REPORT)
+			hdev->set_quality_report = btandroid_set_quality_report;
+#endif
 	}
 
 	if (!reset)

@@ -16,6 +16,23 @@
       "message": "Duplicate of CL:3022944.",
       "revId": "24137c3715a4534e57252c3d107c384ad1137dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832ee4fa_d97c417b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-25T16:30:15Z",
+      "side": 1,
+      "message": "Duplicate of CL:3022944",
+      "revId": "24137c3715a4534e57252c3d107c384ad1137dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

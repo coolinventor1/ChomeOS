@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892fcbf8_fdba3016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-07-26T02:33:21Z",
+      "side": 1,
+      "message": "Conflicts:\nmm/huge_memory.c:\nCaused by the upstream patch 0ebc4f3806d25d and the function call parameter change of 9e1cf2d1ed37c9(mm/userfaultfd: fix uffd-wp special cases for fork()) from v5.10.53 release.\nSolution: Change the used parameter name of the upstream patch to adapt. 8f34f1eac3820 can be a reference.",
+      "revId": "030b2435f126d55022df8a5200d3bcc39b136a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

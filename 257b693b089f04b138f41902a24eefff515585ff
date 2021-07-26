@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb025e8_bce4b5c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-26T10:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19cd986e_85512d5e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "257b693b089f04b138f41902a24eefff515585ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a16c21cf_cc131edb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49f273c_ce1a95f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-26T10:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16c21cf_cc131edb",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "257b693b089f04b138f41902a24eefff515585ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00eb2ef0_9d8e024e",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-03T08:01:32Z",
       "side": 1,
       "message": "\"which fixes the DMIC noise issue\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "257b693b089f04b138f41902a24eefff515585ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f198fe_224a8205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-26T10:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00eb2ef0_9d8e024e",
       "range": {
         "startLine": 14,
         "startChar": 0,

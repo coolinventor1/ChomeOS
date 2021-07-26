@@ -427,16 +427,12 @@ int mt8195_afe_disable_afe_on(struct mtk_base_afe *afe)
 	return 0;
 }
 
-int mt8195_afe_enable_main_clock(struct mtk_base_afe *afe)
+int mt8195_afe_enable_timing_sys(struct mtk_base_afe *afe)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int i;
 	unsigned int clk_array[] = {
-		MT8195_CLK_TOP_A1SYS_HP_SEL,
-		MT8195_CLK_TOP_AUD_INTBUS_SEL,
-		MT8195_CLK_AUD_A1SYS_HP,
 		MT8195_CLK_AUD_A1SYS,
-		MT8195_CLK_AUD_AFE,
 		MT8195_CLK_AUD_A2SYS,
 	};
 	unsigned int cg_array[] = {
@@ -451,22 +447,17 @@ int mt8195_afe_enable_main_clock(struct mtk_base_afe *afe)
 	for (i = 0; i < ARRAY_SIZE(cg_array); i++)
 		mt8195_afe_enable_top_cg(afe, cg_array[i]);
 
-	mt8195_afe_enable_afe_on(afe);
 
 	return 0;
 }
 
-int mt8195_afe_disable_main_clock(struct mtk_base_afe *afe)
+int mt8195_afe_disable_timing_sys(struct mtk_base_afe *afe)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int i;
 	unsigned int clk_array[] = {
 		MT8195_CLK_AUD_A2SYS,
-		MT8195_CLK_AUD_AFE,
 		MT8195_CLK_AUD_A1SYS,
-		MT8195_CLK_AUD_A1SYS_HP,
-		MT8195_CLK_TOP_AUD_INTBUS_SEL,
-		MT8195_CLK_TOP_A1SYS_HP_SEL,
 	};
 	unsigned int cg_array[] = {
 		MT8195_TOP_CG_26M_TIMING,
@@ -474,13 +465,29 @@ int mt8195_afe_disable_main_clock(struct mtk_base_afe *afe)
 		MT8195_TOP_CG_A1SYS_TIMING,
 	};
 
-	mt8195_afe_disable_afe_on(afe);
-
 	for (i = 0; i < ARRAY_SIZE(cg_array); i++)
 		mt8195_afe_disable_top_cg(afe, cg_array[i]);
 
 	for (i = 0; i < ARRAY_SIZE(clk_array); i++)
 		mt8195_afe_disable_clk(afe, afe_priv->clk[clk_array[i]]);
+
+	return 0;
+}
+
+int mt8195_afe_enable_main_clock(struct mtk_base_afe *afe)
+{
+	mt8195_afe_enable_timing_sys(afe);
+
+	mt8195_afe_enable_afe_on(afe);
+
+	return 0;
+}
+
+int mt8195_afe_disable_main_clock(struct mtk_base_afe *afe)
+{
+	mt8195_afe_disable_afe_on(afe);
+
+	mt8195_afe_disable_timing_sys(afe);
 
 	return 0;
 }

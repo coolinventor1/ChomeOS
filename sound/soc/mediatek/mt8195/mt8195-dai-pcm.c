@@ -216,8 +216,6 @@ static int mtk_dai_pcm_startup(struct snd_pcm_substream *substream,
 	if (dai->component->active)
 		return 0;
 
-	mt8195_afe_enable_main_clock(afe);
-
 	mt8195_afe_enable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC11]);
 	mt8195_afe_enable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC12]);
 	mt8195_afe_enable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_PCMIF]);
@@ -239,8 +237,6 @@ static void mtk_dai_pcm_shutdown(struct snd_pcm_substream *substream,
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_PCMIF]);
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC12]);
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC11]);
-
-	mt8195_afe_disable_main_clock(afe);
 }
 
 static int mtk_dai_pcm_prepare(struct snd_pcm_substream *substream,

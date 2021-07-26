@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa345b0a_2d3c65ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2021-07-26T23:39:13Z",
+      "side": 1,
+      "message": "I think this fine.  In fact, Intel has something similar already for PCI passthru (when an IOMMU is available): crrev.com/c/3040683",
+      "revId": "a6e06fb7468b66699be5eedf1346c6ba53893ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

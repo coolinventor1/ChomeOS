@@ -346,8 +346,6 @@ static int mt8195_afe_fe_startup(struct snd_pcm_substream *substream,
 	int id = asoc_rtd_to_cpu(rtd, 0)->id;
 	int ret = 0;
 
-	mt8195_afe_enable_main_clock(afe);
-
 	mt8195_afe_paired_memif_clk_prepare(substream, dai, 1);
 
 	ret = mtk_afe_fe_startup(substream, dai);
@@ -376,7 +374,6 @@ static void mt8195_afe_fe_shutdown(struct snd_pcm_substream *substream,
 
 	mtk_afe_fe_shutdown(substream, dai);
 	mt8195_afe_paired_memif_clk_prepare(substream, dai, 0);
-	mt8195_afe_disable_main_clock(afe);
 }
 
 static int mt8195_afe_fe_hw_params(struct snd_pcm_substream *substream,
@@ -2919,6 +2916,8 @@ static int mt8195_afe_runtime_suspend(struct device *dev)
 	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
 		goto skip_regmap;
 
+	mt8195_afe_disable_main_clock(afe);
+
 	regcache_cache_only(afe->regmap, true);
 	regcache_mark_dirty(afe->regmap);
 
@@ -2940,6 +2939,8 @@ static int mt8195_afe_runtime_resume(struct device *dev)
 
 	regcache_cache_only(afe->regmap, false);
 	regcache_sync(afe->regmap);
+
+	mt8195_afe_enable_main_clock(afe);
 skip_regmap:
 	return 0;
 }

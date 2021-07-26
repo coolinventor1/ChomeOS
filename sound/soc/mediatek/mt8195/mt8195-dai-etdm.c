@@ -2195,8 +2195,6 @@ static int mtk_dai_hdmitx_dptx_startup(struct snd_pcm_substream *substream,
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int cg_id = mtk_dai_etdm_get_cg_id_by_dai_id(dai->id);
 
-	mt8195_afe_enable_main_clock(afe);
-
 	if (cg_id >= 0)
 		mt8195_afe_enable_clk(afe, afe_priv->clk[cg_id]);
 
@@ -2216,8 +2214,6 @@ static void mtk_dai_hdmitx_dptx_shutdown(struct snd_pcm_substream *substream,
 
 	if (cg_id >= 0)
 		mt8195_afe_disable_clk(afe, afe_priv->clk[cg_id]);
-
-	mt8195_afe_disable_main_clock(afe);
 }
 
 static unsigned int mtk_dai_get_dptx_ch_en(unsigned int channel)

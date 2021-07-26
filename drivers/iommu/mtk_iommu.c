@@ -899,7 +899,7 @@ static int mtk_iommu_mm_dts_parse(struct device *dev,
 {
 	struct platform_device	*plarbdev;
 	struct device_link	*link;
-	struct device_node *larbnode, *smicomm_node;
+	struct device_node *larbnode, *smicomm_node, *smi_subcomm_node;
 	int i, larb_nr, ret;
 
 	larb_nr = of_count_phandle_with_args(dev->of_node, "mediatek,larbs", NULL);
@@ -934,9 +934,18 @@ static int mtk_iommu_mm_dts_parse(struct device *dev,
 	}
 
 	/* Get smi-common dev from the last larb. */
-	smicomm_node = of_parse_phandle(larbnode, "mediatek,smi", 0);
-	if (!smicomm_node)
+	smi_subcomm_node = of_parse_phandle(larbnode, "mediatek,smi", 0);
+	if (!smi_subcomm_node)
 		return -EINVAL;
+
+	smicomm_node = of_parse_phandle(smi_subcomm_node, "mediatek,smi", 0);
+	if (!smicomm_node) { /* smi-common */
+		smicomm_node = smi_subcomm_node;
+		dev_err(dev, "this is smi-common.\n");
+	} else { /* smi sub common */
+		dev_err(dev, "sub common find again.\n");
+		of_node_put(smi_subcomm_node);
+	}
 
 	plarbdev = of_find_device_by_node(smicomm_node);
 	of_node_put(smicomm_node);
@@ -1309,7 +1318,7 @@ static const struct mtk_iommu_plat_data mt8195_data_vdo = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN | WR_THROT_EN |
 			  NOT_STD_AXI_MODE | IOVA_34_EN | SHARE_PGTABLE |
-			  MTK_IOMMU_TYPE_MM,
+			  MTK_IOMMU_TYPE_MM | HAS_BCLK,
 	.hw_list        = &m4ulist,
 	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
 	.bank_nr	= 1,
@@ -1320,11 +1329,11 @@ static const struct mtk_iommu_plat_data mt8195_data_vdo = {
 			   {13, 17, 15/* 17b */, 25}, {5}},
 };
 
-static const struct mtk_iommu_plat_data mt8195_data_vdp = {
+static const struct mtk_iommu_plat_data mt8195_data_vpp = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_SUB_COMM_3BITS | OUT_ORDER_WR_EN | WR_THROT_EN |
 			  NOT_STD_AXI_MODE | IOVA_34_EN | SHARE_PGTABLE |
-			  MTK_IOMMU_TYPE_MM,
+			  MTK_IOMMU_TYPE_MM | HAS_BCLK,
 	.hw_list        = &m4ulist,
 	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
 	.bank_nr	= 1,
@@ -1347,7 +1356,7 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
 	{ .compatible = "mediatek,mt8195-iommu-infra", .data = &mt8195_data_infra},
 	{ .compatible = "mediatek,mt8195-iommu-vdo",   .data = &mt8195_data_vdo},
-	{ .compatible = "mediatek,mt8195-iommu-vpp",   .data = &mt8195_data_vdp},
+	{ .compatible = "mediatek,mt8195-iommu-vpp",   .data = &mt8195_data_vpp},
 	{}
 };
 

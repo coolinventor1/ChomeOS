@@ -25,6 +25,7 @@
 #include <linux/pci.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
@@ -250,12 +251,12 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 {
 	struct list_head *head = bank->pdata->hw_list;
 	bool has_pm = !!bank->pdev->pm_domain;
+	struct mtk_iommu_bank_data *curbank;
 	struct mtk_iommu_data *data;
 	void __iomem *base;
 	unsigned long flags;
 	int ret;
-	u32 tmp;
-
+	u32 tmp, clkreg = 0;
 
 	for_each_m4u(data, head) {
 		if (has_pm) {
@@ -265,10 +266,10 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 				continue;
 			}
 		}
+		curbank = &data->bank[bank->id];
+		base = curbank->base;
 
-		base = data->bank[bank->id].base;
-
-		spin_lock_irqsave(&bank->tlb_lock, flags);
+		spin_lock_irqsave(&curbank->tlb_lock, flags);
 		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
 			       base + data->plat_data->inv_sel_reg);
 
@@ -281,13 +282,26 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 		ret = readl_poll_timeout_atomic(base + REG_MMU_CPE_DONE,
 						tmp, tmp != 0, 10, 1000);
 		if (ret) {
+
+			struct generic_pm_domain *genpd = pd_to_genpd(data->dev->pm_domain);
+
+			ret = regmap_read(data->clk_cfg, data->clk_offset, &clkreg);
+
 			dev_warn(data->dev,
-				 "Partial TLB flush timed out, falling back to full flush\n");
-			_mtk_iommu_tlb_flush_all(bank);
+				 "Partial TLB timed out. iova %lx-%lx. clk %x(%d). pm_sta %s. reg %x-%x, inv %x 0x%x. base %px.%d.\n",
+				 iova, size, clkreg, ret,
+				 ((genpd->status == GENPD_STATE_OFF) ? "off" : "on"),
+				 readl_relaxed(base + REG_MMU_INVLD_START_A),
+				 readl_relaxed(base + REG_MMU_INVLD_END_A),
+				 readl_relaxed(base + REG_MMU_INVALIDATE),
+				 readl_relaxed(base + REG_MMU_CPE_DONE),
+				 base, bank->id
+				 );
+			_mtk_iommu_tlb_flush_all(curbank);
 		}
 		/* Clear the CPE status */
 		writel_relaxed(0, base + REG_MMU_CPE_DONE);
-		spin_unlock_irqrestore(&bank->tlb_lock, flags);
+		spin_unlock_irqrestore(&curbank->tlb_lock, flags);
 
 		if (has_pm)
 			pm_runtime_put(data->dev);
@@ -1020,6 +1034,23 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		data->enable_4GB = !!(val & F_DDR_4GB_SUPPORT_EN);
 	}
 
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)
+	    && data->plat_data->m4u_plat == M4U_MT8195) {
+		char *p;
+
+		if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_SUB_COMM_2BITS)) {
+			p = "mediatek,mt8195-vdosys0";
+			data->clk_offset = 0x110;
+		} else if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_SUB_COMM_3BITS)) {
+			p = "mediatek,mt8195-vppsys0";
+			data->clk_offset = 0x2c;
+		}
+		infracfg = syscon_regmap_lookup_by_compatible(p);
+		if (IS_ERR(infracfg))
+			return PTR_ERR(infracfg);
+		data->clk_cfg = infracfg;
+		dev_err(dev, "clkbase %s, cfg %px.\n", p, data->clk_cfg);
+	}
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	size = resource_size(res);
 	if (size < data->plat_data->bank_nr * MTK_IOMMU_BANK_SZ) {

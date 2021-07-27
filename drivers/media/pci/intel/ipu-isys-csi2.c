@@ -17,6 +17,10 @@
 #include "ipu-isys-subdev.h"
 #include "ipu-isys-video.h"
 #include "ipu-platform-regs.h"
+#define CREATE_TRACE_POINTS
+#define IPU_SOF_SEQID_TRACE
+#define IPU_EOF_SEQID_TRACE
+#include "ipu-trace-event.h"
 
 static const u32 csi2_supported_codes_pad_sink[] = {
 	MEDIA_BUS_FMT_Y10_1X10,
@@ -567,6 +571,7 @@ void ipu_isys_csi2_sof_event(struct ipu_isys_csi2 *csi2)
 	ev.u.frame_sync.frame_sequence = atomic_inc_return(&ip->sequence) - 1;
 	spin_unlock_irqrestore(&csi2->isys->lock, flags);
 
+	trace_ipu_sof_seqid(ev.u.frame_sync.frame_sequence, csi2->index, 0);
 	v4l2_event_queue(vdev, &ev);
 	dev_dbg(&csi2->isys->adev->dev,
 		"sof_event::csi2-%i sequence: %i\n",
@@ -596,6 +601,7 @@ void ipu_isys_csi2_eof_event(struct ipu_isys_csi2 *csi2)
 	if (ip) {
 		frame_sequence = atomic_read(&ip->sequence);
 		spin_unlock_irqrestore(&csi2->isys->lock, flags);
+		trace_ipu_eof_seqid(frame_sequence, csi2->index, 0);
 
 		dev_dbg(&csi2->isys->adev->dev,
 			"eof_event::csi2-%i sequence: %i\n",

@@ -364,6 +364,8 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	unsigned int dma_mask = IPU_DMA_MASK;
 	int rval;
 
+	trace_printk("B|%d|TMWK\n", current->pid);
+
 	isp = devm_kzalloc(&pdev->dev, sizeof(*isp), GFP_KERNEL);
 	if (!isp)
 		return -ENOMEM;
@@ -376,6 +378,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (rval) {
 		dev_err(&pdev->dev, "Failed to enable CI ISP device (%d)\n",
 			rval);
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
 	}
 
@@ -390,6 +393,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (rval) {
 		dev_err(&pdev->dev, "Failed to I/O memory remapping (%d)\n",
 			rval);
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
 	}
 	dev_info(&pdev->dev, "physical base address 0x%llx\n", phys);
@@ -397,6 +401,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	iomap = pcim_iomap_table(pdev);
 	if (!iomap) {
 		dev_err(&pdev->dev, "Failed to iomap table (%d)\n", rval);
+		trace_printk("E|%d|TMWK\n", rval);
 		return -ENODEV;
 	}
 
@@ -438,14 +443,17 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 						   DMA_BIT_MASK(dma_mask));
 	if (rval) {
 		dev_err(&pdev->dev, "Failed to set DMA mask (%d)\n", rval);
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
 	}
 
 	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
 
 	rval = ipu_pci_config_setup(pdev);
-	if (rval)
+	if (rval) {
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
+	}
 
 	rval = devm_request_threaded_irq(&pdev->dev, pdev->irq,
 					 ipu_buttress_isr,
@@ -453,18 +461,22 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 					 IRQF_SHARED, IPU_NAME, isp);
 	if (rval) {
 		dev_err(&pdev->dev, "Requesting irq failed(%d)\n", rval);
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
 	}
 
 	rval = ipu_buttress_init(isp);
-	if (rval)
+	if (rval) {
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
+	}
 
 	dev_info(&pdev->dev, "cpd file name: %s\n", isp->cpd_fw_name);
 
 	rval = request_cpd_fw(&isp->cpd_fw, isp->cpd_fw_name, &pdev->dev);
 	if (rval) {
 		dev_err(&isp->pdev->dev, "Requesting signed firmware failed\n");
+		trace_printk("E|%d|TMWK\n", rval);
 		return rval;
 	}
 
@@ -579,6 +591,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	dev_info(&pdev->dev, "IPU driver version %d.%d\n", IPU_MAJOR_VERSION,
 		 IPU_MINOR_VERSION);
 
+	trace_printk("E|%d|TMWK\n", rval);
 	return 0;
 
 out_ipu_bus_del_devices:
@@ -599,6 +612,7 @@ out_ipu_bus_del_devices:
 	ipu_buttress_exit(isp);
 	release_firmware(isp->cpd_fw);
 
+	trace_printk("E|%d|TMWK\n", rval);
 	return rval;
 }
 

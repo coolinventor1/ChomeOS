@@ -34,8 +34,6 @@ struct atana33xc20_panel {
 
 	struct edid *edid;
 
-	struct backlight_device *backlight;
-
 	ktime_t powered_off_time;
 	ktime_t powered_on_time;
 	ktime_t el_on3_time;
@@ -120,7 +118,6 @@ static int atana33xc20_resume(struct device *dev)
 static int atana33xc20_disable(struct drm_panel *panel)
 {
 	struct atana33xc20_panel *p = to_atana33xc20(panel);
-	int ret;
 
 	/*
 	 * Purposely asymmetric compared to enable.
@@ -135,11 +132,6 @@ static int atana33xc20_disable(struct drm_panel *panel)
 	 * So it's non-symmetric, but that's just how the panel is designed
 	 * to work.
 	 */
-	ret = backlight_disable(p->backlight);
-	if (ret < 0) {
-		dev_err(panel->dev, "failed to disable backlight: %d\n", ret);
-		return ret;
-	}
 
 	return 0;
 }
@@ -147,19 +139,6 @@ static int atana33xc20_disable(struct drm_panel *panel)
 static int atana33xc20_enable(struct drm_panel *panel)
 {
 	struct atana33xc20_panel *p = to_atana33xc20(panel);
-	int ret;
-
-	/*
-	 * This can happen before the 400 ms delay below but should be before
-	 * we actually set the EL_ON3 the first time through this after each
-	 * power cycle. The fact that we want to do this before setting EL_ON3
-	 * is why we don't use the built-in backlight control of drm_panel.
-	 */
-	ret = backlight_enable(p->backlight);
-	if (ret < 0) {
-		dev_err(panel->dev, "failed to enable backlight: %d\n", ret);
-		return ret;
-	}
 
 	/* If we didn't power cycle since the last enable then we're done */
 	if (p->el_on3_enabled)
@@ -323,11 +302,7 @@ static int atana33xc20_probe(struct dp_aux_ep_device *aux_ep)
 			return dev_err_probe(dev, ret,
 					     "failed to register dp aux backlight\n");
 
-		/*
-		 * Purposely _don't_ put this in panel->base.backlight so we
-		 * can coordinate setting up the backlight with the el_on3 GPIO.
-		 */
-		panel->backlight = aux_bl->bd;
+		panel->base.backlight = aux_bl->bd;
 	}
 
 	return drm_panel_add(&panel->base);

@@ -3104,7 +3104,6 @@ struct ipi_cmd_s {
 static int mtk_hdmi_suspend(struct device *dev)
 {
 #ifdef CONFIG_DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
-
 	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
 	struct mtk_cec *cec = mtk_global_cec;
 

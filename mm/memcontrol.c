@@ -2011,7 +2011,7 @@ struct mem_cgroup *lock_page_memcg(struct page *page)
 	rcu_read_lock();
 
 	if (mem_cgroup_disabled())
-		return NULL
+		return NULL;
 again:
 	memcg = page_memcg(head);
 	if (unlikely(!memcg))

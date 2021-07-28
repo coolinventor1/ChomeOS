@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bc114b3_af68b3bf",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:38:07Z",
+      "side": 1,
+      "message": "I meant, return true if so.",
+      "parentUuid": "f6798c62_2d18fcd9",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427af796_a3782120",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1

@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf9a5ceb_2e089991",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T22:38:07Z",
+      "side": 1,
+      "message": "Could you elaborate more what you mean that TIF flag setting is not enough?\n\nAlso, I\u0027m wondering if the initial schedule() can ever be called *without* the preempt parameter set, but the boost flags set. In this case, you probably want to ignore the boost in schedule() , if I understood the patch correctly.",
+      "parentUuid": "f140972c_06a31aa1",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec5ea243_92a9f870",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

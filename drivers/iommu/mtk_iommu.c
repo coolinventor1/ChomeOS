@@ -222,15 +222,24 @@ static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 	return container_of(dom, struct mtk_iommu_domain, domain);
 }
 
-static void mtk_iommu_tlb_flush_all(struct mtk_iommu_bank_data *bank)
+static void _mtk_iommu_tlb_flush_all(struct mtk_iommu_bank_data *bank)
 {
-	if (pm_runtime_get_if_in_use(bank->pdev) <= 0)
-		return;
-
 	writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
 		       bank->base + bank->pdata->plat_data->inv_sel_reg);
 	writel_relaxed(F_ALL_INVLD, bank->base + REG_MMU_INVALIDATE);
 	wmb(); /* Make sure the tlb flush all done */
+}
+
+static void mtk_iommu_tlb_flush_all(struct mtk_iommu_bank_data *bank)
+{
+	unsigned long flags;
+
+	if (pm_runtime_get_if_in_use(bank->pdev) <= 0)
+		return;
+
+	spin_lock_irqsave(&bank->tlb_lock, flags);
+	_mtk_iommu_tlb_flush_all(bank);
+	spin_unlock_irqrestore(&bank->tlb_lock, flags);
 
 	pm_runtime_put(bank->pdev);
 }
@@ -274,7 +283,7 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 		if (ret) {
 			dev_warn(data->dev,
 				 "Partial TLB flush timed out, falling back to full flush\n");
-			mtk_iommu_tlb_flush_all(bank);
+			_mtk_iommu_tlb_flush_all(bank);
 		}
 		/* Clear the CPE status */
 		writel_relaxed(0, base + REG_MMU_CPE_DONE);

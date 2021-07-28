@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bb6800_a8a30447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "Patch itself LGTM even though the upstream issues. Just a few more comments below and let us also address some of the KVM related comments from upstream?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c419aa9b_63180491",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "There is a time window here where if the boosted vCPU releases the lock, schedule() will be called only on next VMEXIT right? Do we know how much of a window that might be?\n\nAlso, instead of calling schedule(), could we just set the TIF flags back if possible?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5ea243_92a9f870",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "Sorry if it is a silly question, but what would happen without the PF disable?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42402f01_307c9cc6",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10053,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "This line is not needed I guess since it increases chance of conflict with upstream",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6798c62_2d18fcd9",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "Check for PF_VCPU flag here and return false if so?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427af796_a3782120",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4683,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "What about just checking if prev-\u003esched_class \u003d\u003d fair_sched_class, that way you can rule out sched deadline as well. So basically, you boost only fair_sched lock holders.",
+      "range": {
+        "startLine": 4683,
+        "startChar": 6,
+        "endLine": 4683,
+        "endChar": 20
+      },
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e780b934_13a28eb8",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4685,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T18:37:10Z",
+      "side": 1,
+      "message": "I spoke to PeterZ on IRC, and he said he\u0027s concerned clearing these TIF flags this way breaks the preemption model. I need to think more about this (which I\u0027ll do while we discuss other comments).",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

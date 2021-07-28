@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "910e6ff8_7b7828bd",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T19:30:26Z",
+      "side": 1,
+      "message": "One difference is, setting the TIF flags will do an in-kernel preemption. So __schedule() will be called with preempt \u003d true. Instead what you are doing is calling __schedule() indirectly with preempt \u003d false. If you see the __schedule function, it does different things with different preempt argument. I\u0027d like to keep it as close to the original kernel behavior as possible to keep the risk low.",
+      "parentUuid": "aa498aa1_eb6bf317",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec5ea243_92a9f870",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I think we can remove it.",
       "parentUuid": "ec5ea243_92a9f870",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a741c483_63907dab",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T19:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8d03af4_befe7d0f",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +225,24 @@
       "side": 1,
       "message": "We can but only VCPUs will have a non-empty preempt_notifier list, as kvm is the only user of preempt_notifiers, so I\u0027m not sure would gain much from it.",
       "parentUuid": "6bc114b3_af68b3bf",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66687dfc_b2a2f5b0",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T19:30:26Z",
+      "side": 1,
+      "message": "Yeah I thought about that. I was thinking if at all the hlist traversal is more costly than just checking the flag and bailing. Also, prevents non-VM users from (ab)using the notifiers. I am Ok either way though.",
+      "parentUuid": "a09ffc83_6acdfff0",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

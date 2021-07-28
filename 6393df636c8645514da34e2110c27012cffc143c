@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1079820_d14f728f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1484568
+      },
+      "writtenOn": "2021-07-28T02:41:59Z",
+      "side": 1,
+      "message": "Add BUG\u003d and TEST\u003d to commit message",
+      "revId": "6393df636c8645514da34e2110c27012cffc143c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

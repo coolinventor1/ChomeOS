@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98598a47_98a0001d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T20:17:33Z",
+      "side": 1,
+      "message": "Given the response I\u0027ve gotten so far I don\u0027t think I want to post it upstream as a v2.\nI\u0027ll make it CHROMIUM then.",
+      "parentUuid": "a9388cd2_470bfb0f",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419aa9b_63180491",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "One difference is, setting the TIF flags will do an in-kernel preemption. So __schedule() will be called with preempt \u003d true. Instead what you are doing is calling __schedule() indirectly with preempt \u003d false. If you see the __schedule function, it does different things with different preempt argument. I\u0027d like to keep it as close to the original kernel behavior as possible to keep the risk low.",
       "parentUuid": "aa498aa1_eb6bf317",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f140972c_06a31aa1",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T20:17:33Z",
+      "side": 1,
+      "message": "Just setting the TIF flags isn\u0027t enough.\nI\u0027ll make it so that it calls __schedule(true).",
+      "parentUuid": "910e6ff8_7b7828bd",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -260,6 +296,24 @@
       "side": 1,
       "message": "Yeah I thought about that. I was thinking if at all the hlist traversal is more costly than just checking the flag and bailing. Also, prevents non-VM users from (ab)using the notifiers. I am Ok either way though.",
       "parentUuid": "a09ffc83_6acdfff0",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa874f61_b53265b5",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T20:17:33Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any traversal when the list is empty.",
+      "parentUuid": "66687dfc_b2a2f5b0",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

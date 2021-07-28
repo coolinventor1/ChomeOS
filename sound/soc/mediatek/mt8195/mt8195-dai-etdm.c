@@ -1804,6 +1804,9 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 	unsigned int mask = 0;
 	int ret = 0;
 
+	if (clk_id < 0 || clkdiv_id < 0)
+		return 0;
+
 	ret = get_etdm_reg(dai_id, &etdm_reg);
 	if (ret < 0)
 		return ret;
@@ -1818,9 +1821,6 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 		apll_clk_id = mt8195_afe_get_mclk_source_clk_id(apll);
 		if (apll_clk_id < 0)
 			return apll_clk_id;
-
-		if (clk_id < 0 || clkdiv_id < 0)
-			return -EINVAL;
 
 		/* select apll */
 		ret = mt8195_afe_set_clk_parent(afe, afe_priv->clk[clk_id],

@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b76220_29debe07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T23:18:44Z",
+      "side": 1,
+      "message": "By the way, we should really be discussing in this CL instead: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3056249 as it\u0027s the one that\u0027s actually going to be used in the host. I\u0027ll add a link to this CL in that one\u0027s commit message so that the discussion isn\u0027t lost.\n\nThis branch is the guest kernel branch. I cherry-picked this CL into it because the next one depends on the ABI #defines. I should probably abandon this CL and just include the defines in the next CL directly.",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419aa9b_63180491",
@@ -155,6 +172,24 @@
       "side": 1,
       "message": "Could you elaborate more what you mean that TIF flag setting is not enough?\n\nAlso, I\u0027m wondering if the initial schedule() can ever be called *without* the preempt parameter set, but the boost flags set. In this case, you probably want to ignore the boost in schedule() , if I understood the patch correctly.",
       "parentUuid": "f140972c_06a31aa1",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e08bf67_61de2ebc",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T23:18:44Z",
+      "side": 1,
+      "message": "Looking more into it, I think you might be right that it\u0027s possible to only set the TIF flag. We just have to make sure it\u0027s done before the preempt_enable() above, which should make it call __preempt_schedule(). Let me try it.\n\nAre you asking if it\u0027s possible for a thread that has may_boost\u003d1 to call __schedule(false)? If so, it\u0027s possible. In those situations we will not boost if the task\u0027s state isn\u0027t RUNNING (it\u0027s sleeping, for example waiting for I/O).",
+      "parentUuid": "bf9a5ceb_2e089991",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

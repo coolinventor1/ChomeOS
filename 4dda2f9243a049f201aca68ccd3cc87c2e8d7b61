@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7ab491_a3f4a33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "How do we do this? Do I make a separate CHROMIUM change on top of this one that addresses your concerns or do I make the changes directly in this FROMLIST CL?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419aa9b_63180491",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-07-28T18:37:10Z",
       "side": 1,
       "message": "There is a time window here where if the boosted vCPU releases the lock, schedule() will be called only on next VMEXIT right? Do we know how much of a window that might be?\n\nAlso, instead of calling schedule(), could we just set the TIF flags back if possible?",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa498aa1_eb6bf317",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9108,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "Yes. I tried making the guest immediately yield back the CPU through a hypercall when going from preempt_count 1 to 0 and from interrupt disabled to enabled if it was boosted, but ran into issues that made it hard to do.\nIn practice, we seem to VMEXIT often enough that the extra time doesn\u0027t seem to be a big issue.\n\nWhat do we gain by setting the TIF flags here instead of calling schedule()? It would give us chances to miss yielding back the CPU immediately. For example for exits that don\u0027t have an interrupt in the host (thus not checking the TIF flags).",
+      "parentUuid": "c419aa9b_63180491",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8d03af4_befe7d0f",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "I think we can remove it.",
+      "parentUuid": "ec5ea243_92a9f870",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42402f01_307c9cc6",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -65,6 +118,24 @@
       "writtenOn": "2021-07-28T18:37:10Z",
       "side": 1,
       "message": "This line is not needed I guess since it increases chance of conflict with upstream",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f9f2a5_eed4d5fe",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10053,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42402f01_307c9cc6",
       "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a09ffc83_6acdfff0",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "We can but only VCPUs will have a non-empty preempt_notifier list, as kvm is the only user of preempt_notifiers, so I\u0027m not sure would gain much from it.",
+      "parentUuid": "6bc114b3_af68b3bf",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427af796_a3782120",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -117,6 +206,30 @@
       "writtenOn": "2021-07-28T18:37:10Z",
       "side": 1,
       "message": "What about just checking if prev-\u003esched_class \u003d\u003d fair_sched_class, that way you can rule out sched deadline as well. So basically, you boost only fair_sched lock holders.",
+      "range": {
+        "startLine": 4683,
+        "startChar": 6,
+        "endLine": 4683,
+        "endChar": 20
+      },
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d811e17_132d1822",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4683,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-28T19:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427af796_a3782120",
       "range": {
         "startLine": 4683,
         "startChar": 6,

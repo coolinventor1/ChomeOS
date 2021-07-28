@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d5bd2d_1c0df466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-28T10:19:10Z",
+      "side": 1,
+      "message": "Hi, please review this CL and the corresponding cherry-picks, thanks!",
+      "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

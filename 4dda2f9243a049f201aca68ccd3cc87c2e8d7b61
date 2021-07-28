@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9388cd2_470bfb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-07-28T19:32:10Z",
+      "side": 1,
+      "message": "I think posting it to list as a v2, and FROMLIST\u0027ing that would be Ok with me. Or making it CHROMIUM: with a link to the FROMLIST post.",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419aa9b_63180491",

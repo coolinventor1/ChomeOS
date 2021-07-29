@@ -85,6 +85,24 @@
       "message": "Thanks for reviewing!",
       "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4563bea3_ac479358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-07-29T06:06:40Z",
+      "side": 1,
+      "message": "SGTM. The upstream merge process takes a few days (releases are fairly regular). Since you\u0027re taking this patch with no changes, there shouldn\u0027t be any issues when the stable merge happens (or will be trivially resolved).\n\nThanks for staying on top of this.",
+      "parentUuid": "65733bbd_0196b3de",
+      "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

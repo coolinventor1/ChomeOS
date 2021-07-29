@@ -16,6 +16,24 @@
       "message": "Conflicts:\n drivers/usb/host/xhci-ring.c:\n    414db9b738c76 FROMGIT: xhci: add xhci_virt_ep_to_ring() helper\n    c0f2eb1c8d251 FROMGIT: xhci: add xhci_get_virt_ep() helper\n    These two commits are the sources of the conflicts. v5.4.136 stable release has the patch of c0f2eb1c8d251, but the patch of 414db9b738c76 is not yet there. The result is we don\u0027t make changes to this file.\n    \n drivers/usb/core/hub.c:\n    The following commits are responsible for the conflicts, theoretically I should revert the two commits and before doing the merge, instead I resolved the conflicts directly to make the net result is the same as above described.\nccd6c46892997 FROMGIT: usb: hub: Disable device initiated lpm if latency is too high\n625f5b7661c7f FROMGIT: usb: hub: Fix Link power management max exit latency (MEL) calculations.",
       "revId": "7f0976ef75ce3e3617529697ce397e8be587fa1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40006903_dfaeaed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-07-29T10:25:32Z",
+      "side": 1,
+      "message": "For chromeos-5.4, the SHAs caused the conflict of drivers/usb/host/xhci-ring.c should be the followings:\n1f9a2420ccdd2 FROMGIT: xhci: add xhci_virt_ep_to_ring() helper\n587f86b7a2a09 xhci: add xhci_get_virt_ep() helper\nd42237e913602 FROMGIT: xhci: add xhci_get_virt_ep() helper",
+      "parentUuid": "707a567f_f26bbb5b",
+      "revId": "7f0976ef75ce3e3617529697ce397e8be587fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe9cca_190afe76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-29T07:35:42Z",
+      "side": 1,
+      "message": "This is cherry picked from 5.10, perhaps you want to add your bug id?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "49c6477b33ce4acbc4fe7d8aa4eacd875336b0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

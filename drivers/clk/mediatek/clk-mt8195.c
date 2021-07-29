@@ -1452,12 +1452,18 @@ static struct mtk_composite top_muxes[] = {
 };
 
 static const struct mtk_composite top_adj_divs[] = {
-	DIV_GATE(CLK_TOP_APLL12_DIV0, "apll12_div0", "i2si1_m_sel", 0x0320, 0, 0x0328, 8, 0),
-	DIV_GATE(CLK_TOP_APLL12_DIV1, "apll12_div1", "i2si2_m_sel", 0x0320, 1, 0x0328, 8, 8),
-	DIV_GATE(CLK_TOP_APLL12_DIV2, "apll12_div2", "i2so1_m_sel", 0x0320, 2, 0x0328, 8, 16),
-	DIV_GATE(CLK_TOP_APLL12_DIV3, "apll12_div3", "i2so2_m_sel", 0x0320, 3, 0x0328, 8, 24),
-	DIV_GATE(CLK_TOP_APLL12_DIV4, "apll12_div4", "aud_iec_sel", 0x0320, 4, 0x0334, 8, 0),
-	DIV_GATE(CLK_TOP_APLL12_DIV9, "apll12_div9", "dptx_m_sel", 0x0320, 9, 0x0338, 8, 8),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV0, "apll12_div0", "i2si1_m_sel", 0x0320, 0, 0x0328, 8, 0,
+		       CLK_SET_RATE_PARENT),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV1, "apll12_div1", "i2si2_m_sel", 0x0320, 1, 0x0328, 8, 8,
+		       CLK_SET_RATE_PARENT),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV2, "apll12_div2", "i2so1_m_sel", 0x0320, 2, 0x0328, 8, 16,
+		       CLK_SET_RATE_PARENT),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV3, "apll12_div3", "i2so2_m_sel", 0x0320, 3, 0x0328, 8, 24,
+		       CLK_SET_RATE_PARENT),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV4, "apll12_div4", "aud_iec_sel", 0x0320, 4, 0x0334, 8, 0,
+		       CLK_SET_RATE_PARENT),
+	DIV_GATE_FLAGS(CLK_TOP_APLL12_DIV9, "apll12_div9", "dptx_m_sel", 0x0320, 9, 0x0338, 8, 8,
+		       CLK_SET_RATE_PARENT),
 };
 
 static const struct mtk_gate_regs infra_ao0_cg_regs = {

@@ -247,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689f3cff_1326f48a",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-29T11:02:41Z",
+      "side": 1,
+      "message": "It turns out it\u0027s needed because otherwise kvm_read_guest_cached() can sleep, which we can\u0027t do in this context.",
+      "parentUuid": "a741c483_63907dab",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42402f01_307c9cc6",

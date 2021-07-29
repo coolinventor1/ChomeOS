@@ -373,6 +373,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daeb8aa5_6ca0d0e2",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-29T06:32:46Z",
+      "side": 1,
+      "message": "I tried checking for PF_VCPU here but it turns out it doesn\u0027t work because PF_VCPU isn\u0027t always set.",
+      "parentUuid": "aa874f61_b53265b5",
+      "revId": "4dda2f9243a049f201aca68ccd3cc87c2e8d7b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427af796_a3782120",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1

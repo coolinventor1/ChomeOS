@@ -33,6 +33,23 @@
       "message": "Woohoo!",
       "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c292312_dbdda80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-07-29T02:48:33Z",
+      "side": 1,
+      "message": "On second though, should we wait a couple of days for a stable merge? Given this broke due to a stable merge, I hope this patch will also get merged into stable and we\u0027ll get it for \u0027free\u0027. WDYT?",
+      "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

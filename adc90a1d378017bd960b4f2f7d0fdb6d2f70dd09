@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2ea581_2268faed",
+        "filename": "drivers/clk/mediatek/clk-mt8195.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-29T08:19:26Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 1090,
+        "startChar": 8,
+        "endLine": 1090,
+        "endChar": 12
+      },
+      "revId": "adc90a1d378017bd960b4f2f7d0fdb6d2f70dd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd03f7a_c9004b4e",
+        "filename": "drivers/clk/mediatek/clk-mt8195.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-29T08:19:26Z",
+      "side": 1,
+      "message": "a switch case block could for the rest of code look better",
+      "revId": "adc90a1d378017bd960b4f2f7d0fdb6d2f70dd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c353ef8d_36af3ab0",
+        "filename": "drivers/clk/mediatek/clk-mt8195.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-29T08:19:26Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "adc90a1d378017bd960b4f2f7d0fdb6d2f70dd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa89e0c_6c58570b",
+        "filename": "drivers/clk/mediatek/clk-mt8195.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-29T08:19:26Z",
+      "side": 1,
+      "message": "to be neat, \u003ctab\u003e",
+      "range": {
+        "startLine": 1135,
+        "startChar": 50,
+        "endLine": 1135,
+        "endChar": 51
+      },
+      "revId": "adc90a1d378017bd960b4f2f7d0fdb6d2f70dd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

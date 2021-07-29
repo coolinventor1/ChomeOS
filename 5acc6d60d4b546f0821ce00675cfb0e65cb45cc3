@@ -103,6 +103,24 @@
       "parentUuid": "65733bbd_0196b3de",
       "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368c1bd4_d7a24f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-29T09:07:19Z",
+      "side": 1,
+      "message": "FYI, upstream maintainers made some comment modifications and rewrote history so the stable merge patch won\u0027t be applied cleanly. This CL can be easily be reverted though by that time.",
+      "parentUuid": "4563bea3_ac479358",
+      "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

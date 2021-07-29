@@ -1932,6 +1932,15 @@ static int clk_mt8195_top_probe(struct platform_device *pdev)
 	if (r)
 		return r;
 
+	/* Set sane parents for audio interface clocks */
+	clk_set_parent(top_clk_data->clks[CLK_TOP_I2SO1_M_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+	clk_set_parent(top_clk_data->clks[CLK_TOP_I2SO2_M_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+	clk_set_parent(top_clk_data->clks[CLK_TOP_I2SI1_M_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+	clk_set_parent(top_clk_data->clks[CLK_TOP_I2SI2_M_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+	clk_set_parent(top_clk_data->clks[CLK_TOP_DPTX_M_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+	clk_set_parent(top_clk_data->clks[CLK_TOP_AUD_IEC_SEL], top_clk_data->clks[CLK_TOP_APLL1]);
+
+
 	return of_clk_add_provider(node, of_clk_src_onecell_get, top_clk_data);
 }
 

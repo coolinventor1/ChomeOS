@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132f20c5_b8fbd366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-29T08:38:16Z",
+      "side": 1,
+      "message": "Somehow the maintainers made changes and rewrote history...",
+      "revId": "62f8f54793a611fff095d5ef4686f38bb90d00d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -129,8 +129,8 @@ struct mtk_composite {
 		.flags = _flags,				\
 	}
 
-#define DIV_GATE(_id, _name, _parent, _gate_reg, _gate_shift, _div_reg,	\
-					_div_width, _div_shift) {	\
+#define DIV_GATE_FLAGS(_id, _name, _parent, _gate_reg, _gate_shift, 	\
+		       _div_reg, _div_width, _div_shift, _flags) {	\
 		.id = _id,						\
 		.parent = _parent,					\
 		.name = _name,						\
@@ -140,8 +140,13 @@ struct mtk_composite {
 		.gate_reg = _gate_reg,					\
 		.gate_shift = _gate_shift,				\
 		.mux_shift = -1,					\
-		.flags = 0,						\
+		.flags = _flags,					\
 	}
+
+#define DIV_GATE(_id, _name, _parent, _gate_reg, _gate_shift, 		\
+		 _div_reg, _div_width, _div_shift)			\
+	DIV_GATE_FLAGS(_id, _name, _parent, _gate_reg, _gate_shift,	\
+		       _div_reg, _div_width, _div_shift, 0)
 
 struct clk *mtk_clk_register_composite(const struct mtk_composite *mc,
 		void __iomem *base, spinlock_t *lock);

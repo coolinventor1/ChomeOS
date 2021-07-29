@@ -50,6 +50,24 @@
       "message": "On second though, should we wait a couple of days for a stable merge? Given this broke due to a stable merge, I hope this patch will also get merged into stable and we\u0027ll get it for \u0027free\u0027. WDYT?",
       "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65733bbd_0196b3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-29T05:52:10Z",
+      "side": 1,
+      "message": "Yes, I think we could also do that.\nHowever I am not familiar though with the upstream\u0027s process of stable merge. Are they doing the merging on a timely basis or only when they feel something is worth merging? I afraid waiting doesn\u0027t do us any good.\n\nThere are at least 3 reports from different users that is related to issue, so I think we should solve this quickly to unblock others. Hopefully merging this in advance would not cause additional problem when we merge the stable merge.",
+      "parentUuid": "2c292312_dbdda80e",
+      "revId": "5acc6d60d4b546f0821ce00675cfb0e65cb45cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

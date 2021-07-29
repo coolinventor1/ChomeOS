@@ -1069,6 +1069,76 @@ static const char * const aud_iec_parents[] = {
 	"hdmirx_apll_ck"
 };
 
+/*
+ * Special requirements for audio MCLK sources:
+ *
+ * 1. Allow switching between apll1 and apll2. These are standard PLLs for audio use.
+ *    apll1 is for 48kHz family; apll2 is for 44.1kHz family
+ * 2. Disallow reparenting from all other PLLs. These are designed to be trained from
+ *    external sources. They should be used if external sources are used, even if the
+ *    clock rate matches apll1 or apll2. This is to avoid jitter or phase differences.
+ *
+ * Use a special determine_rate callback to do this.
+ */
+
+static int mt8195_audio_clk_determine_rate(struct clk_hw *hw,
+					   struct clk_rate_request *req)
+{
+	int parent = clk_hw_get_parent_index(hw);
+	struct clk_hw *parent_hw = clk_hw_get_parent(hw);
+	unsigned long parent_rate = clk_hw_get_rate(parent_hw);
+	int ret = 0;
+
+	/* clk26m will not work for anything. Switch to standard PLLs. */
+	if (parent == 0)
+		parent = 1;
+
+	if (parent != 1 && parent != 2) {
+		if (clk_hw_can_set_rate_parent(hw)) {
+			struct clk_rate_request parent_req = *req;
+
+			ret = __clk_determine_rate(parent_hw, &parent_req);
+			if (ret)
+				return ret;
+
+			req->best_parent_hw = parent_hw;
+			req->rate = req->best_parent_rate = parent_req.rate;
+		} else {
+			req->best_parent_hw = parent_hw;
+			req->rate = req->best_parent_rate = parent_rate;
+		}
+
+		return ret;
+	}
+
+	/* apll1 (1) for 48 kHz family / apll2 (2) for 44.1 kHz family */
+	if (req->rate % 8000) {
+		req->best_parent_hw = clk_hw_get_parent_by_index(hw, 1);
+	} else {
+		req->best_parent_hw = clk_hw_get_parent_by_index(hw, 2);
+	}
+	req->rate = req->best_parent_rate = clk_hw_get_rate(req->best_parent_hw);
+
+	return 0;
+}
+
+/* This is a special case of mtk_mux_gate_clr_set_upd_ops. */
+static struct clk_ops mt8195_audio_clk_ops;
+
+static void mt8195_audio_clk_ops_init() {
+	/* Initialize mt8195_audio_clk_ops before registering clocks */
+	mt8195_audio_clk_ops = mtk_mux_gate_clr_set_upd_ops;
+	mt8195_audio_clk_ops.determine_rate = mt8195_audio_clk_determine_rate;
+}
+
+#define MT8195_AUDIO_MUX(_id, _name, _parents, _mux_ofs, _mux_set_ofs,	\
+			 _mux_clr_ofs, _shift, _width, _gate, _upd_ofs, \
+			 _upd)	\
+		GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents, _mux_ofs,		\
+			_mux_set_ofs, _mux_clr_ofs, _shift, _width,		\
+			_gate, _upd_ofs, _upd, CLK_SET_RATE_PARENT,		\
+			mt8195_audio_clk_ops)
+
 static const char * const a1sys_hp_parents[] = {
 	"clk26m",
 	"apll1_d4"
@@ -1402,19 +1472,19 @@ static const struct mtk_mux top_mtk_muxes[] = {
 	/* CLK_CFG_24 */
 	MUX_GATE_CLR_SET_UPD(CLK_TOP_APLL5_SEL, "apll5_sel",
 		apll5_parents, 0x0140, 0x0144, 0x0148, 0, 1, 7, 0x010, 0),
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2SO1_M_SEL, "i2so1_m_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_I2SO1_M_SEL, "i2so1_m_sel",
 		i2so1_m_parents, 0x0140, 0x0144, 0x0148, 8, 3, 15, 0x010, 1),
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2SO2_M_SEL, "i2so2_m_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_I2SO2_M_SEL, "i2so2_m_sel",
 		i2so2_m_parents, 0x0140, 0x0144, 0x0148, 16, 3, 23, 0x010, 2),
 	/* CLK_CFG_25 */
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2SI1_M_SEL, "i2si1_m_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_I2SI1_M_SEL, "i2si1_m_sel",
 		i2si1_m_parents, 0x014C, 0x0150, 0x0154, 8, 3, 15, 0x010, 5),
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2SI2_M_SEL, "i2si2_m_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_I2SI2_M_SEL, "i2si2_m_sel",
 		i2si2_m_parents, 0x014C, 0x0150, 0x0154, 16, 3, 23, 0x010, 6),
 	/* CLK_CFG_26 */
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_DPTX_M_SEL, "dptx_m_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_DPTX_M_SEL, "dptx_m_sel",
 		dptx_m_parents, 0x0158, 0x015C, 0x0160, 8, 3, 15, 0x010, 9),
-	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_IEC_SEL, "aud_iec_sel",
+	MT8195_AUDIO_MUX(CLK_TOP_AUD_IEC_SEL, "aud_iec_sel",
 		aud_iec_parents, 0x0158, 0x015C, 0x0160, 16, 3, 23, 0x010, 10),
 	MUX_GATE_CLR_SET_UPD(CLK_TOP_A1SYS_HP_SEL, "a1sys_hp_sel",
 		a1sys_hp_parents, 0x0158, 0x015C, 0x0160, 24, 1, 31, 0x010, 11),
@@ -1847,6 +1917,7 @@ static int clk_mt8195_top_probe(struct platform_device *pdev)
 	if (IS_ERR(base))
 		return PTR_ERR(base);
 
+	mt8195_audio_clk_ops_init();
 	mtk_clk_register_fixed_clks(top_fixed_clks, ARRAY_SIZE(top_fixed_clks),
 			top_clk_data);
 	mtk_clk_register_factors(top_early_divs, ARRAY_SIZE(top_early_divs), top_clk_data);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5155ac52_2eb330a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-07-29T09:05:55Z",
+      "side": 1,
+      "message": "Just came across this while looking at configs for 5.10. This CL is a no-op since the config was renamed in https://chromium.googlesource.com/chromiumos/third_party/kernel/+/395af861377d14616c221831430f58e5786b92f1. Regenerating the config on 5.10 actually reverts this CL.",
+      "revId": "ddce82aa8133e1df86eb3237ecf03215a00da863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

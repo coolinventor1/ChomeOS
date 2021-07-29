@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ee4ed3_6e86b38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-07-29T19:45:12Z",
+      "side": 1,
+      "message": "I guess we could defer this until it lands upstream, but it seems like a safe bet to land with the rest.",
+      "revId": "b1215bdd7e2d19f1a92334a5aaa31ea197ac5c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "The commit message is a bit confusing. The improvement happens because a non-RT vCPU is preempted by an RT one. So the non-RT workload is suffering, not the RT one. The RT workload is not suffering, because it is running on an RT vCPU.  Did I miss something?\n\nOtherwise, CL lgtm.",
       "revId": "182cc97e05cf5ff28e0a7a578cdbf579646e43ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8ddbb0_2c5ed099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-30T02:07:36Z",
+      "side": 1,
+      "message": "What I mean is that without this CL we can\u0027t use a RT VCPU without dedicating a whole core to it.",
+      "parentUuid": "f37a21e9_833bc90d",
+      "revId": "182cc97e05cf5ff28e0a7a578cdbf579646e43ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -423,9 +423,6 @@ void mtk_merge_clk_disable(struct device *dev)
 	if (priv->async_clk != NULL)
 		clk_disable_unprepare(priv->async_clk);
 
-	if (priv->async_clk != NULL)
-		clk_disable_unprepare(priv->async_clk);
-
 	if (priv->clk != NULL)
 		clk_disable_unprepare(priv->clk);
 

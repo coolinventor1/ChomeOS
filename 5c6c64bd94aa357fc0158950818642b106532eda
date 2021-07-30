@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b186329_03d94390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-30T13:38:37Z",
+      "side": 1,
+      "message": "Either of you guys have time to review these patches? Should be short.\n* It\u0027s one series upstream.\n* The patches are the equivalent of what\u0027s been running in the ANDROID tree for a while, just with the bugfixes squashed in (see abandoned patches) and landed upstream.",
+      "revId": "5c6c64bd94aa357fc0158950818642b106532eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

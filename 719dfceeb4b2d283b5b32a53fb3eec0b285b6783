@@ -16,6 +16,23 @@
       "message": "cherry pick to factory branch",
       "revId": "719dfceeb4b2d283b5b32a53fb3eec0b285b6783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2798ddba_0d61f9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466678
+      },
+      "writtenOn": "2021-07-30T15:02:24Z",
+      "side": 1,
+      "message": "local build kernel and verified, not reproduced , please help push it land to factory branch",
+      "revId": "719dfceeb4b2d283b5b32a53fb3eec0b285b6783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -135,6 +135,7 @@ static void intel_timeline_fini(struct rcu_head *rcu)
 	 * the syncmap on fini.
 	 */
 	i915_syncmap_free(&timeline->sync);
+
 	kfree(timeline);
 }
 

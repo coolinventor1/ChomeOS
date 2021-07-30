@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5712ae92_dc7a543f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-30T21:07:39Z",
+      "side": 1,
+      "message": "Merge notes:\n\n-- Makefile\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\nKBUILD_CFLAGS +\u003d $(call cc-option, -no-integrated-as)\nKBUILD_AFLAGS +\u003d $(call cc-option, -no-integrated-as)\nelse\n||||||| 788437ba4c80\nelse\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nendif\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.4.277\n\n\nchanged our else to endif\n\n\n-- drivers/usb/core/quirks.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  /* Google - Plankton */\n  { USB_DEVICE(0x18d1, 0x501e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n||||||| 788437ba4c80\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  /* Lenovo ThinkPad USB-C Dock Gen2 Ethernet (RTL8153 GigE) */\n  { USB_DEVICE(0x17ef, 0xa387), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.4.277\n\n\naccepted both.\n\n\n-- fs/fs-writeback.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  if (unlikely(block_dump \u003e 1))\n    block_dump___mark_inode_dirty(inode);\n\n||||||| 788437ba4c80\n  if (unlikely(block_dump))\n    block_dump___mark_inode_dirty(inode);\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.4.277\n\nours is modified but removed it to match upstream.\n\n\n\n-- kernel/trace/trace.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n\n  map \u003d savedcmd-\u003emap_pid_to_cmdline[pid];\n  if (map !\u003d NO_CMDLINE_MAP)\n    strlcpy(comm, get_saved_cmdlines(map), TASK_COMM_LEN);\n  else\n    strcpy(comm, \"\u003c...\u003e\");\n||||||| 788437ba4c80\n\n  map \u003d savedcmd-\u003emap_pid_to_cmdline[pid];\n  if (map !\u003d NO_CMDLINE_MAP)\n    strcpy(comm, get_saved_cmdlines(map));\n  else\n    strcpy(comm, \"\u003c...\u003e\");\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  strcpy(comm, \"\u003c...\u003e\");\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.4.277\n\n\naccepted upstream of just strcpy\n\n\n",
+      "revId": "ea67165250bf311af426934981218042c52bc200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c751fff_5ae26476",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-30T07:07:08Z",
+      "side": 1,
+      "message": "Remove \" a \".",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54269fa_606d057a",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-30T07:07:08Z",
+      "side": 1,
+      "message": "Use KVM_MSR_ENABLED, also for the ~1ULL below.",
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72748fd8_53580369",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-07-30T07:07:08Z",
+      "side": 1,
+      "message": "The other similar things in kvm save the value that was written in the msr and return it exactly as written, instead of only returning 0 or 1.",
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

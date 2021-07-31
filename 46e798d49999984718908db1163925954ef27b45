@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35058c03_7dd965ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-07-31T19:47:08Z",
+      "side": 1,
+      "message": "there is a chain of CLs to be backported to fix all issues I believe. \nthe CQ is just being too slow. \n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3039020/1",
+      "revId": "46e798d49999984718908db1163925954ef27b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

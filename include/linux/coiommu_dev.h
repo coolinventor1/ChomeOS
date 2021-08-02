@@ -12,6 +12,7 @@ struct pin_pages_info {
 struct coiommu_dev_ops {
 	int (*execute_request)(unsigned long pfn, unsigned short bdf);
 	int (*execute_requests)(struct pin_pages_info *pin_info);
+	void (*park_unpin)(bool park);
 };
 
 extern void coiommu_init(unsigned short ep_count, unsigned short *endpoints);

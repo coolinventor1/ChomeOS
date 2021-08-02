@@ -384,4 +384,12 @@ config DRM_PANEL_VISIONOX_RM69299
 	  Say Y here if you want to enable support for Visionox
 	  RM69299  DSI Video Mode panel.
 
+config DRM_PANEL_AUO_HX8279
+	tristate "AUO HX8279"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	help
+	  Say Y here if you want to enable support for AUO HX8279  
+	  DSI Video Mode panel.
+
 endmenu

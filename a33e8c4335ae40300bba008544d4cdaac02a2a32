@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729e3d7c_51240116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-08-02T07:39:07Z",
+      "side": 1,
+      "message": "Hi Michael \u0026 Archie,\nCould you help to review the patch?",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

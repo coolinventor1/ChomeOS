@@ -16,6 +16,23 @@
       "message": "Hi Michael \u0026 Archie,\nCould you help to review the patch?",
       "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da66ce26_b1f3a8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-02T18:30:07Z",
+      "side": 1,
+      "message": "LGTM. \nHowever, we will have to invest more time to abstract MTK specifica code into btmtk.c if upstream strongly prefer that way. ",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

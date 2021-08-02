@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e3bf2f_3fd2a148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-08-02T16:32:48Z",
+      "side": 1,
+      "message": "Verified, here is the report https://b.corp.google.com/issues/193279753#comment26",
+      "revId": "0efa8850fbabb9c196aed7fe75d853b6f7e52c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

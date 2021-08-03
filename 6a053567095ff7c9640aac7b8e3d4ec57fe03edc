@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4182323b_561240fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-08-03T08:23:09Z",
+      "side": 1,
+      "message": "dianders: Since you reviewed https://crrev.com/c/425397 originally.",
+      "revId": "6a053567095ff7c9640aac7b8e3d4ec57fe03edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

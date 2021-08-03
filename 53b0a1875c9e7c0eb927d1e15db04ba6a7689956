@@ -34,6 +34,24 @@
       "parentUuid": "ef376c5b_544e9411",
       "revId": "53b0a1875c9e7c0eb927d1e15db04ba6a7689956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e45c3e_2823e550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-03T09:54:31Z",
+      "side": 1,
+      "message": "Hi Hilda, it makes more sense to use the (btrtl_dev-\u003eproject_id) of btrtl_set_quirks function to enable BTUSB_QUALITY_REPORT. I have fixed the code. Please take a look. Thanks!",
+      "parentUuid": "05f9c93f_bf024969",
+      "revId": "53b0a1875c9e7c0eb927d1e15db04ba6a7689956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

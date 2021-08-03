@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fec6cbc_7c66225d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2021-08-03T09:09:42Z",
+      "side": 1,
+      "message": "Sean, Stéphane. Could you please help to review the CL? Thanks!",
+      "revId": "2277a7bf358ed3faa8fc845677f9e3d9c98eddc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -101,6 +101,24 @@
       "message": "Do we want to handle the condition where we use up all the retries? Maybe at least an error message?",
       "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730acef7_51bb4eab",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3654,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-08-03T11:44:22Z",
+      "side": 1,
+      "message": "if we can\u0027t get device id from controller, it means subsys reset failed.\nWe should toggle the whole chip reset pin to recovery the failure. (it\u0027s long-term plan)",
+      "parentUuid": "e5db7f54_027b7830",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

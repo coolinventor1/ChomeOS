@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c123d4cd_80f52d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-03T16:44:56Z",
+      "side": 1,
+      "message": "LGTM. Pending on Archie to +1 to have two names signed. ",
+      "revId": "d4470f7efd00ed532240e7a97a9b825a4b596e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

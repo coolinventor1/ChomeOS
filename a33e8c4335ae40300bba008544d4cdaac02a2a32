@@ -33,6 +33,74 @@
       "message": "LGTM. \nHowever, we will have to invest more time to abstract MTK specifica code into btmtk.c if upstream strongly prefer that way. ",
       "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75da5600_04c8c902",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-03T09:14:58Z",
+      "side": 1,
+      "message": "nit: align the tabs after the addition of MTK_* prefix",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f527b814_d160b635",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-03T09:14:58Z",
+      "side": 1,
+      "message": "usually the upstream maintainers don\u0027t like sleep without comments",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91f7fbe_6c907a99",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-03T09:14:58Z",
+      "side": 1,
+      "message": "MTK_BT_RST_DONE is 0x00000100, so this line can just be\n\n  if (val \u0026 MTK_BT_RST_DONE) {",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5db7f54_027b7830",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3654,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-03T09:14:58Z",
+      "side": 1,
+      "message": "Do we want to handle the condition where we use up all the retries? Maybe at least an error message?",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -336,6 +336,7 @@ static inline bool mdp_target_is_compose(u32 target)
 
 struct mdp_frameparam {
 	struct list_head	list;
+	struct mdp_m2m_ctx	*ctx;
 	/* synchronization protect for m2m context state */
 	struct mutex		state_lock;
 	u32			state;
@@ -370,4 +371,3 @@ void mdp_set_dst_config(struct img_output *out,
 int mdp_frameparam_init(struct mdp_frameparam *param);
 
 #endif  /* __MTK_MDP3_REGS_H__ */
-

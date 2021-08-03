@@ -8,10 +8,10 @@
 #define __ADSP_HELPER_H__
 
 #include "adsp_ipc.h"
-#include "adsp_reg.h"
 #include "adsp_pcm.h"
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+
 /*
  * Global important adsp data structure.
  */

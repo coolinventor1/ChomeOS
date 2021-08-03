@@ -2989,7 +2989,7 @@
 			};
 
 			dsi_phy: dsi-phy@ae94400 {
-				compatible = "qcom,dsi-phy-7nm-7280";
+				compatible = "qcom,sc7280-dsi-phy-7nm";
 
 				status = "disabled";
 

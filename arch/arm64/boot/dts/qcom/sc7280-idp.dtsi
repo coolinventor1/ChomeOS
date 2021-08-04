@@ -271,11 +271,6 @@
 	panel@0 {
 		compatible = "truly,nt36672e-fhd-plus-display";
 		reg = <0>;
-		vdda-supply = <&vreg_l8c_1p8>;
-		vdispp-supply = <&lcdb_ldo_vreg>;
-		vdispn-supply = <&lcdb_ncp_vreg>;
-
-		backlight = <&pm7325b_wled>;
 
 		reset-gpios = <&tlmm 44 GPIO_ACTIVE_HIGH>;
 
@@ -787,5 +782,3 @@
                 iommus = <&apps_smmu 0x1C02 0x1>;
         };
 };
-
-#include "pm7325b.dtsi"

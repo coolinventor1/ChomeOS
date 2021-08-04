@@ -79,3 +79,7 @@
 		qcom,pre-scaling = <1 1>;
 	};
 };
+
+&usb_2_dwc3 {
+	dr_mode = "host";
+};

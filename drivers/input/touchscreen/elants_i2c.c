@@ -1212,6 +1212,7 @@ static void elants_i2c_power_off(void *_data)
 	}
 }
 
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 /*
  * Relm Chromebook uses hardcoded IRQ for the touchscreen.
  * It has been noticed that after resuming the touchscreen does not work.
@@ -1230,6 +1231,8 @@ static const struct dmi_system_id irqflags_low_level_override[] = {
 	{}
 };
 
+=======
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id i2c_hid_ids[] = {
 	{"ACPI0C50", 0 },

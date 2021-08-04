@@ -707,7 +707,10 @@ int verity_fec_ctr(struct dm_verity *v)
 	int r;
 	struct dm_verity_fec *f = v->fec;
 	struct dm_target *ti = v->ti;
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 	struct mapped_device *md = dm_table_get_md(ti->table);
+=======
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 	u64 hash_blocks, fec_blocks;
 	int ret;
 

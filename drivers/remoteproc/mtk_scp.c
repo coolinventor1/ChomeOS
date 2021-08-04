@@ -333,9 +333,20 @@ static int mt8192_scp_clk_get(struct mtk_scp *scp)
 
 static int mt8195_scp_clk_get(struct mtk_scp *scp)
 {
+	struct device *dev = scp->dev;
+	struct clk *clk;
+	int ret = 0;
+
 	scp->clk = NULL;
 
-	return 0;
+	clk = devm_clk_get_optional(dev, "dma");
+	if (clk) {
+		ret = clk_prepare_enable(clk);
+		if (ret)
+			dev_err(dev, "failed to enable dma clock\n");
+	}
+
+	return ret;
 }
 
 static int mt8183_scp_before_load(struct mtk_scp *scp)

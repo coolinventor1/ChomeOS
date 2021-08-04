@@ -12,6 +12,7 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/apusys_rv/
 obj-y := apusys_power.o
 apusys_power-y += apusys_power_driver.o \
 		apusys_power_table.o \
+		apu_combo_iommu.o \
 		$(PDIR)/apusys_platform_driver.o \
 		$(PDIR)/apusys_dvfs_table.o \
 		$(PDIR)/apu_power_table.o \

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e252fcf9_7cdeb519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-08-04T08:34:09Z",
+      "side": 1,
+      "message": "I can\u0027t see a good reason why this is a built-in driver. There is a USB_SERIAL_CONSOLE option which needs this built-in, but we don\u0027t enable it (and it\u0027s likely a security problem). Also, I don\u0027t think there are any pre-login use cases for USB serial (post login, we have WebSerial and chrome.serial app APIs which make use of this).",
+      "revId": "6a1b6fe247ca2fbb68bbf9610bcefc0908fb59e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

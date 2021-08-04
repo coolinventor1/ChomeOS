@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8684d05e_109d9b68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-04T02:42:54Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: spinlock_t definition without comment\n#25: FILE: drivers/media/pci/intel/ipu-psys.h:63:\n+\tspinlock_t queues_lock;\n\ntotal: 0 errors, 0 warnings, 1 checks, 71 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d2930069_a8576dc8",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-04T02:42:54Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: spinlock_t definition without comment",
+      "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

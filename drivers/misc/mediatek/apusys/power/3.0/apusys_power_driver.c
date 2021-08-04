@@ -12,6 +12,7 @@
 #include <linux/workqueue.h>
 #include <linux/pm_runtime.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
 
 #include "apusys_log.h"
 #include "apusys_power.h"
@@ -242,6 +243,10 @@ static int apu_power_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_exit;
 	apusys_power_debugfs_init(apusys_power);
+
+	ret = devm_of_platform_populate(&pdev->dev);
+	if (ret  < 0)
+		dev_err(&pdev->dev, "Fail to populate child nodes: %d\n", ret);
 
 	LOG_INF("%s pm_runtime_enable \n", __func__);
 	pm_runtime_enable(dev);

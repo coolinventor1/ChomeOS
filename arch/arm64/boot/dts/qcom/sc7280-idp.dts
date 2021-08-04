@@ -83,3 +83,7 @@
 &remoteproc_wpss {
 	status = "okay";
 };
+
+&usb_2_dwc3 {
+	dr_mode = "host";
+};

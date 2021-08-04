@@ -1195,6 +1195,10 @@ bool snd_usb_get_sample_rate_quirk(struct snd_usb_audio *chip)
 	case USB_ID(0x21B4, 0x0081): /* AudioQuest DragonFly */
 	case USB_ID(0x2912, 0x30c8): /* Audioengine D1 */
 	case USB_ID(0x413c, 0xa506): /* Dell AE515 sound bar */
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
+=======
+	case USB_ID(0x046d, 0x084c): /* Logitech ConferenceCam Connect */
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 		return true;
 	}
 

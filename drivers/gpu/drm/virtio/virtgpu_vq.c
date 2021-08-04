@@ -1208,7 +1208,11 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 	}
 
 	/* gets freed when the ring has consumed it */
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 	ents = kvmalloc_array(nents,
+=======
+	ents = kvmalloc_array(obj->pages->nents,
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 			      sizeof(struct virtio_gpu_mem_entry),
 			      GFP_KERNEL);
 	if (!ents) {

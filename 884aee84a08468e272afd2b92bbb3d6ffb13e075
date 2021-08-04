@@ -34,6 +34,24 @@
       "parentUuid": "35a772cb_c6ebb826",
       "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212e1f9f_5c7324eb",
+        "filename": "drivers/media/pci/intel/ipu6/ipu-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-04T03:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de30e88a_339058a7",
+      "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

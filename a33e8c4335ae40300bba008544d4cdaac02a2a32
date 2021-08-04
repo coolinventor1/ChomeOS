@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6b394d_dbee0614",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-04T06:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75da5600_04c8c902",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f527b814_d160b635",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2da68f_dcdff104",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-04T06:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f527b814_d160b635",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c91f7fbe_6c907a99",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-08-03T09:14:58Z",
       "side": 1,
       "message": "MTK_BT_RST_DONE is 0x00000100, so this line can just be\n\n  if (val \u0026 MTK_BT_RST_DONE) {",
+      "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32232667_db82e522",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-04T06:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c91f7fbe_6c907a99",
       "revId": "a33e8c4335ae40300bba008544d4cdaac02a2a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -59,6 +59,16 @@
 	};
 };
 
+&dsi0 {
+       panel@0 {
+               vdda-supply = <&vreg_l8c_1p8>;
+               vdispp-supply = <&lcdb_ldo_vreg>;
+               vdispn-supply = <&lcdb_ncp_vreg>;
+
+               backlight = <&pm7325b_wled>;
+       };
+};
+
 &pm7325_gpios {
 	vbus_default: vbus-default {
 		pins = "gpio8";

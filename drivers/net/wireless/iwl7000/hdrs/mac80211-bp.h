@@ -2388,7 +2388,6 @@ LINUX_BACKPORT(cfg80211_ch_switch_started_notify)(struct net_device *dev,
 {
 	cfg80211_ch_switch_started_notify(dev, chandef, count);
 }
-#define cfg80211_ch_switch_started_notify LINUX_BACKPORT(cfg80211_ch_switch_started_notify)
 #endif /* < 5.11 */
 
 #ifndef ETH_TLEN

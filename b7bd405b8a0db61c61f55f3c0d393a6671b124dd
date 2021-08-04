@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0774c47_7e907971",
+        "filename": "drivers/media/pci/intel/ipu6/ipu-resources.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-04T02:45:46Z",
+      "side": 1,
+      "message": "nit: I believe hweight32() is preferred (which most likely will result in __builtin_pocount)",
+      "revId": "b7bd405b8a0db61c61f55f3c0d393a6671b124dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

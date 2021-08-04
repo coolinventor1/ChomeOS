@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01939d63_376e5903",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/imgsys/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2021-08-04T14:46:26Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-isp/   \"isp_70/\"   mtk-hcp",
+      "range": {
+        "startLine": 6,
+        "startChar": 26,
+        "endLine": 6,
+        "endChar": 64
+      },
+      "revId": "6ab26c007459658c2c317969471d97b221f82abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e17cdd8_a6e4ec99",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/imgsys/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2021-08-04T14:46:26Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-isp/   \"isp_70/\"   imgsys/platforms/$(MTK_IMGSYS_VER)",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 91
+      },
+      "revId": "6ab26c007459658c2c317969471d97b221f82abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a222798_5d860199",
         "filename": "drivers/media/platform/mtk-isp/isp_70/imgsys/Makefile",
         "patchSetId": 3

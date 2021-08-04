@@ -16,6 +16,24 @@
       "message": "Don\u0027t forget \" CONFIG_MTK_IMGSYS_VER\u003d\"isp70\" \"",
       "revId": "7d82d32b38ca9a515e8e7acff0839f8462d7b762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2521555f_cb700a7d",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1453317
+      },
+      "writtenOn": "2021-08-04T14:46:26Z",
+      "side": 0,
+      "message": "\u003e Don\u0027t forget \" CONFIG_MTK_IMGSYS_VER\u003d\"isp70\" \"\ntypo XD isp_70",
+      "parentUuid": "73bfa3e8_77c30ac4",
+      "revId": "7d82d32b38ca9a515e8e7acff0839f8462d7b762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

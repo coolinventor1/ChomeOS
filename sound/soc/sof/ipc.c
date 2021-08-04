@@ -17,9 +17,14 @@
 #include "sof-priv.h"
 #include "sof-audio.h"
 #include "ops.h"
+#include "mediatek/mt8192/mt8192-ipc.h"
 
 static void ipc_trace_message(struct snd_sof_dev *sdev, u32 msg_id);
 static void ipc_stream_message(struct snd_sof_dev *sdev, u32 msg_cmd);
+
+#if defined(demo_ipc_test)
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_cmd);
+#endif
 
 /*
  * IPC message Tx/Rx message handling.
@@ -172,6 +177,7 @@ static void ipc_log_header(struct device *dev, u8 *text, u32 cmd)
 		break;
 	case SOF_IPC_GLB_TRACE_MSG:
 		str = "GLB_TRACE_MSG"; break;
+#if defined(demo_ipc_test)
 	case SOF_IPC_GLB_TEST_MSG:
 		str = "GLB_TEST_MSG";
 		switch (type) {
@@ -181,6 +187,7 @@ static void ipc_log_header(struct device *dev, u8 *text, u32 cmd)
 			str2 = "unknown type"; break;
 		}
 		break;
+#endif
 	case SOF_IPC_GLB_DEBUG:
 		str = "GLB_DEBUG";
 		switch (type) {
@@ -411,6 +418,11 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 	case SOF_IPC_GLB_TRACE_MSG:
 		ipc_trace_message(sdev, type);
 		break;
+#if defined(demo_ipc_test)
+	case SOF_IPC_GLB_TEST_MSG:
+		ipc_test_message(sdev, type);
+		break;
+#endif
 	default:
 		dev_err(sdev->dev, "error: unknown DSP message 0x%x\n", cmd);
 		break;
@@ -420,6 +432,24 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 }
 EXPORT_SYMBOL(snd_sof_ipc_msgs_rx);
 
+#if defined(demo_ipc_test)
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_id)
+{
+	struct sof_ipc_test test;
+	switch (msg_id) {
+	case SOF_IPC_TEST_IPC_FLOOD:
+		/* read back full message */
+		snd_sof_ipc_msg_data(sdev, NULL, &test, sizeof(test));
+		dev_info(sdev->dev, "SOF_IPC_TEST_IPC_FLOOD count:%x\n", test.count);
+		break;
+	default:
+		dev_err(sdev->dev, "error: unhandled trace message %x\n",
+			msg_id);
+		break;
+	}
+}
+#endif
+
 /*
  * IPC trace mechanism.
  */
@@ -427,7 +457,6 @@ EXPORT_SYMBOL(snd_sof_ipc_msgs_rx);
 static void ipc_trace_message(struct snd_sof_dev *sdev, u32 msg_id)
 {
 	struct sof_ipc_dma_trace_posn posn;
-
 	switch (msg_id) {
 	case SOF_IPC_TRACE_DMA_POSITION:
 		/* read back full message */
@@ -452,7 +481,6 @@ static void ipc_period_elapsed(struct snd_sof_dev *sdev, u32 msg_id)
 	struct sof_ipc_stream_posn posn;
 	struct snd_sof_pcm *spcm;
 	int direction;
-
 	spcm = snd_sof_find_spcm_comp(scomp, msg_id, &direction);
 	if (!spcm) {
 		dev_err(sdev->dev,
@@ -482,7 +510,6 @@ static void ipc_xrun(struct snd_sof_dev *sdev, u32 msg_id)
 	struct sof_ipc_stream_posn posn;
 	struct snd_sof_pcm *spcm;
 	int direction;
-
 	spcm = snd_sof_find_spcm_comp(scomp, msg_id, &direction);
 	if (!spcm) {
 		dev_err(sdev->dev, "error: XRUN for unknown stream, msg_id %d\n",
@@ -509,7 +536,6 @@ static void ipc_stream_message(struct snd_sof_dev *sdev, u32 msg_cmd)
 	/* get msg cmd type and msd id */
 	u32 msg_type = msg_cmd & SOF_CMD_TYPE_MASK;
 	u32 msg_id = SOF_IPC_MESSAGE_ID(msg_cmd);
-
 	switch (msg_type) {
 	case SOF_IPC_STREAM_POSITION:
 		ipc_period_elapsed(sdev, msg_id);
@@ -532,7 +558,6 @@ int snd_sof_ipc_stream_posn(struct snd_soc_component *scomp,
 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
 	struct sof_ipc_stream stream;
 	int err;
-
 	/* read position via slower IPC */
 	stream.hdr.size = sizeof(stream);
 	stream.hdr.cmd = SOF_IPC_GLB_STREAM_MSG | SOF_IPC_STREAM_POSITION;
@@ -596,7 +621,6 @@ static int sof_set_get_large_ctrl_data(struct snd_sof_dev *sdev,
 	size_t pl_size;
 	int err;
 	int i;
-
 	/* allocate max ipc size because we have at least one */
 	partdata = kzalloc(SOF_IPC_MSG_MAX_SIZE, GFP_KERNEL);
 	if (!partdata)
@@ -672,7 +696,6 @@ int snd_sof_ipc_set_get_comp_data(struct snd_sof_control *scontrol,
 	struct sof_ipc_ctrl_data_params sparams;
 	size_t send_bytes;
 	int err;
-
 	/* read or write firmware volume */
 	if (scontrol->readback_offset != 0) {
 		/* write/read value header via mmaped region */
@@ -780,7 +803,6 @@ int snd_sof_ipc_valid(struct snd_sof_dev *sdev)
 {
 	struct sof_ipc_fw_ready *ready = &sdev->fw_ready;
 	struct sof_ipc_fw_version *v = &ready->version;
-
 	dev_info(sdev->dev,
 		 "Firmware info: version %d:%d:%d-%s\n",  v->major, v->minor,
 		 v->micro, v->tag);
@@ -835,7 +857,6 @@ struct snd_sof_ipc *snd_sof_ipc_init(struct snd_sof_dev *sdev)
 	ipc = devm_kzalloc(sdev->dev, sizeof(*ipc), GFP_KERNEL);
 	if (!ipc)
 		return NULL;
-
 	mutex_init(&ipc->tx_mutex);
 	ipc->sdev = sdev;
 	msg = &ipc->msg;

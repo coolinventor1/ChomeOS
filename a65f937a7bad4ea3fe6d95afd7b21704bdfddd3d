@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fa04ee_de048d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-08-04T04:41:02Z",
+      "side": 1,
+      "message": "As discussed in b/193932088, some commits below this chain have been identified as the source of a regression affecting CTS.\n\nGiven the timeline of the M93 release branch and the number of fix up patches from the original commit (https://crrev.com/c/3021782), I\u0027m not super comfortable with fixing forward in this case and would prefer to revert what we have so far, and cherry-pick the reverts back to M93.\n\nOnce we\u0027ve confirmed that CTS is good, we can re-land the original commits and those in this chain as a set.\n\n",
+      "revId": "a65f937a7bad4ea3fe6d95afd7b21704bdfddd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

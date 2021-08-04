@@ -721,7 +721,12 @@ KBUILD_CFLAGS += -Wno-constant-conversion
 # CLANG uses a _MergedGlobals as optimization, but this breaks modpost, as the
 # source of a reference will be _MergedGlobals and not on of the whitelisted names.
 # See modpost pattern 2
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 KBUILD_CFLAGS += -mno-global-merge
+=======
+KBUILD_CFLAGS += $(call cc-option, -mno-global-merge,)
+KBUILD_CFLAGS += $(call cc-option, -fcatch-undefined-behavior)
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 endif
 
 # These warnings generated too much noise in a regular build.

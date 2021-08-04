@@ -892,14 +892,23 @@ void dm_table_set_type(struct dm_table *t, enum dm_queue_mode type)
 }
 EXPORT_SYMBOL_GPL(dm_table_set_type);
 
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 /* validate the dax capability of the target device span */
 int device_not_dax_capable(struct dm_target *ti, struct dm_dev *dev,
 			   sector_t start, sector_t len, void *data)
+=======
+static int device_not_dax_capable(struct dm_target *ti, struct dm_dev *dev,
+			       sector_t start, sector_t len, void *data)
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 {
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 	int blocksize = *(int *) data;
 
 	return !generic_fsdax_supported(dev->dax_dev, dev->bdev, blocksize,
 			start, len);
+=======
+	return !bdev_dax_supported(dev->bdev, PAGE_SIZE);
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 }
 
 /* Check devices support synchronous DAX */
@@ -923,7 +932,11 @@ bool dm_table_supports_dax(struct dm_table *t,
 			return false;
 
 		if (!ti->type->iterate_devices ||
+<<<<<<< HEAD   (a57aac CHROMIUM: Merge 'v4.19.196' into chromeos-4.19)
 		    ti->type->iterate_devices(ti, iterate_fn, blocksize))
+=======
+		    ti->type->iterate_devices(ti, device_not_dax_capable, NULL))
+>>>>>>> BRANCH (9f8434 Linux 4.19.196)
 			return false;
 	}
 

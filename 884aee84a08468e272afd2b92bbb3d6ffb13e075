@@ -16,6 +16,24 @@
       "message": "nit: why not moving spin_lock_init here and do the bitmap_zero without spin_lock() ?",
       "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de30e88a_339058a7",
+        "filename": "drivers/media/pci/intel/ipu6/ipu-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-04T03:25:53Z",
+      "side": 1,
+      "message": "\u003e bitmap_zero without spin_lock() \n\nThat\u0027s the thing that I was going to do next.",
+      "parentUuid": "35a772cb_c6ebb826",
+      "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

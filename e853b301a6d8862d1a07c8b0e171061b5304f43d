@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3a1ec7_d3a40f9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-05T09:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c751fff_5ae26476",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f54269fa_606d057a",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f51a2ad_d2221332",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-05T09:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54269fa_606d057a",
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72748fd8_53580369",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-07-30T07:07:08Z",
       "side": 1,
       "message": "The other similar things in kvm save the value that was written in the msr and return it exactly as written, instead of only returning 0 or 1.",
+      "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2648ebf7_db56666c",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-05T09:17:51Z",
+      "side": 1,
+      "message": "Added kvm-\u003earch.msr_suspend_time to save the MSR value and removed kvm-\u003earch.suspend_time_injection_enabled since it can be replaced by (kvm-\u003earch.msr_suspend_time \u0026 KVM_MSR_ENABLED).",
+      "parentUuid": "72748fd8_53580369",
       "revId": "e853b301a6d8862d1a07c8b0e171061b5304f43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -22,6 +22,7 @@
  */
 
 #include <drm/drm_atomic_helper.h>
+#include <linux/dmi.h>
 
 #include "display/intel_dp.h"
 
@@ -995,6 +996,24 @@ static void intel_psr_enable_locked(struct drm_i915_private *dev_priv,
 	intel_psr_activate(intel_dp);
 }
 
+static int intel_fbc_vtd_callback(const struct dmi_system_id *id)
+{
+	DRM_DEBUG_KMS("Disable PSR to avoid acoustic noise on %s device\n", id->ident);
+	return 1;
+}
+
+static const struct dmi_system_id intel_fbc_vtd_detect[] = {
+	{
+		.callback = intel_fbc_vtd_callback,
+		.ident = "Google Voema",
+		.matches = {
+			DMI_MATCH(DMI_BOARD_VENDOR, "Google"),
+			DMI_MATCH(DMI_BOARD_NAME, "Voema"),
+		},
+	},
+	{ }
+};
+
 /**
  * intel_psr_enable - Enable PSR
  * @intel_dp: Intel DP
@@ -1015,6 +1034,9 @@ void intel_psr_enable(struct intel_dp *intel_dp,
 	dev_priv->psr.force_mode_changed = false;
 
 	if (!crtc_state->has_psr)
+		return;
+
+	if (dmi_check_system(intel_fbc_vtd_detect))
 		return;
 
 	drm_WARN_ON(&dev_priv->drm, dev_priv->drrs.dp);

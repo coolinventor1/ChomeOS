@@ -34,6 +34,11 @@ static const struct snd_soc_acpi_codecs rt5682_rt5682s_hp = {
 	.codecs = {"10EC5682", "RTL5682"},
 };
 
+static struct snd_soc_acpi_codecs mx98357a_spk = {
+	.num_codecs = 1,
+	.codecs = {"MX98357A"}
+};
+
 /*
  * When adding new entry to the snd_soc_acpi_intel_jsl_machines array,
  * use .quirk_data member to distinguish different machine driver,
@@ -47,6 +52,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_jsl_machines[] = {
 		.sof_tplg_filename = "sof-jsl-da7219.tplg",
 		.machine_quirk = snd_soc_acpi_codec_list,
 		.quirk_data = &jsl_7219_98373_codecs,
+	},
+	{
+		.id = "DLGS7219",
+		.drv_name = "sof_da7219_mx98357a",
+		.sof_fw_filename = "sof-jsl.ri",
+		.sof_tplg_filename = "sof-jsl-da7219-mx98360a.tplg",
+		.machine_quirk = snd_soc_acpi_codec_list,
+		.quirk_data = &mx98357a_spk,
 	},
 	{
 		.id = "DLGS7219",

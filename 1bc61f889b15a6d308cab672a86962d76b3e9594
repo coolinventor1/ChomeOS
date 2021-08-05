@@ -16,6 +16,24 @@
       "message": "It looks like the only difference between the upstream patch is with the whitespace.  Could you fix so that we can mark this as UPSTREAM?",
       "revId": "1bc61f889b15a6d308cab672a86962d76b3e9594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08d5c03_4fff583a",
+        "filename": "include/uapi/linux/virtio_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-08-05T06:35:16Z",
+      "side": 1,
+      "message": "Let\u0027s try but I think the commit bot complained when we backported the same CL to 5.10",
+      "parentUuid": "0735ee68_3ee89869",
+      "revId": "1bc61f889b15a6d308cab672a86962d76b3e9594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

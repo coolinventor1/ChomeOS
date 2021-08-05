@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1a4b2a_6be9cedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T15:58:31Z",
+      "side": 1,
+      "message": "single pick from a 3 patch series, which is fine since the we don\u0027t really care about MSM8996 and the code change did not land.",
+      "revId": "2a172935325cce1bd5365f8db979d79e0b2939ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

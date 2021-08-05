@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "154c0cea_dfee3ecf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761f1fbe_8cba27f1",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25c1b5e4_e041c524",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-05T02:18:40Z",
       "side": 1,
       "message": "We make it match the net name if the i2c wires connected to the SoC.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334798a1_034dc83f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "I\u0027m mostly wondering about the \u00271v8\u0027 suffix, which sounds like a power rail, while this is a device node. I\u0027ll remove it, if there is really some good reason to have it we can add it again later.",
+      "parentUuid": "25c1b5e4_e041c524",
       "range": {
         "startLine": 25,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38c9afa_da858c83",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "hsuart is non-standard and serial should be used:\n\n08b0adb1ae54 serial: qcom_geni_serial: use DT aliases according to DT bindings\n\nWith the above CL Bluetooth still works on trogdor after changing \u0027hsuart0\u0027 to \u0027serial1\u0027",
+      "parentUuid": "767a87f7_59ce2b0c",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f15f62_a33af39c",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-05T02:18:40Z",
       "side": 1,
       "message": "If there isn\u0027t a consumer node in linux DT, then no need to model.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde15bcd_82e71973",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "removed it, there is no Linux consumer",
+      "parentUuid": "57f15f62_a33af39c",
       "range": {
         "startLine": 215,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c13286_216ff6cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "yeah, I renamed \u0027panel\u0027 to \u0027edp_panel\u0027 which messed the order up :) I moved it to the right position.",
+      "parentUuid": "43ee68cb_6dab26f7",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a48862_be85d3f7",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-05T02:18:40Z",
       "side": 1,
       "message": "Is this label used? If not please drop it.",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 5
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0845a9c7_b5c8b8d6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "nope, it is currently not used on herobrine. I copied the node over from trogdor, where the label is used.",
+      "parentUuid": "43a48862_be85d3f7",
       "range": {
         "startLine": 423,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f6461b_beff197a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d29ae1fa_b730141c",
+      "range": {
+        "startLine": 439,
+        "startChar": 12,
+        "endLine": 439,
+        "endChar": 26
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa6f402e_247af789",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-08-05T02:18:40Z",
       "side": 1,
       "message": "Can we drop this comment?",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 5
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8f4606_d29e6b88",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "Makes sense, in any case the DT and the driver are in sync.",
+      "parentUuid": "aa6f402e_247af789",
       "range": {
         "startLine": 734,
         "startChar": 0,
@@ -221,6 +413,30 @@
       "writtenOn": "2021-08-05T02:18:40Z",
       "side": 1,
       "message": "Hope we didn\u0027t carry this over.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 35,
+        "endLine": 1445,
+        "endChar": 54
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ca6c5f_985b48b8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T22:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee31877_8f983e2a",
       "range": {
         "startLine": 1445,
         "startChar": 35,

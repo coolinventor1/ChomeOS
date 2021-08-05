@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "761f1fbe_8cba27f1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "I think the approach is to leave this off at the start and then when another rev or sku comes up we add rev/sku info.",
+      "range": {
+        "startLine": 20,
+        "startChar": 37,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c1b5e4_e041c524",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "We make it match the net name if the i2c wires connected to the SoC.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "767a87f7_59ce2b0c",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 1
@@ -19,6 +65,167 @@
         "startChar": 2,
         "endLine": 76,
         "endChar": 19
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f15f62_a33af39c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "If there isn\u0027t a consumer node in linux DT, then no need to model.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ee68cb_6dab26f7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "I think we sort this section alphabetically on node name.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 37
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a48862_be85d3f7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "Is this label used? If not please drop it.",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
+        "endLine": 423,
+        "endChar": 5
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29ae1fa_b730141c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "We put them in high power mode initially unless told otherwise.",
+      "range": {
+        "startLine": 439,
+        "startChar": 12,
+        "endLine": 439,
+        "endChar": 26
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6f402e_247af789",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "Can we drop this comment?",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 5
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70e34be_f4cacb93",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "😄",
+      "range": {
+        "startLine": 791,
+        "startChar": 20,
+        "endLine": 791,
+        "endChar": 24
+      },
+      "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee31877_8f983e2a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:18:40Z",
+      "side": 1,
+      "message": "Hope we didn\u0027t carry this over.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 35,
+        "endLine": 1445,
+        "endChar": 54
       },
       "revId": "0780b9a52f52fc618c245e32aaa45eaf2556d7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

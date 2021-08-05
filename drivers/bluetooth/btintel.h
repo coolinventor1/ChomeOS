@@ -180,6 +180,7 @@ int btintel_reset_debug_features(struct hci_dev *hdev,
 			       const struct intel_debug_features *features);
 int btintel_set_quality_report(struct hci_dev *hdev, bool enable);
 #endif
+int btintel_configure_setup(struct hci_dev *hdev);
 #else
 
 static inline int btintel_check_bdaddr(struct hci_dev *hdev)
@@ -319,5 +320,10 @@ static inline int btintel_reset_debug_features(struct hci_dev *hdev,
 	return -EOPNOTSUPP;
 }
 #endif
+
+static inline int btintel_configure_setup(struct hci_dev *hdev)
+{
+	return -ENODEV;
+}
 
 #endif

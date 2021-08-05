@@ -1,1 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
+
+# common include path
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
+
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += power/

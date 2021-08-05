@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6d7a6c_e79b0e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T15:33:45Z",
+      "side": 1,
+      "message": "the list post of the series has more patches, but only this one landed upstream, so this picks \u0027the complete series\u0027.",
+      "revId": "968a5cb405984d163bf4df3496ba785126678390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

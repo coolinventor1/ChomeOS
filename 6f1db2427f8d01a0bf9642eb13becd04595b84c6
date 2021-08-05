@@ -16,6 +16,24 @@
       "message": "This needs a backport.",
       "revId": "6f1db2427f8d01a0bf9642eb13becd04595b84c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ad2d51_05efc564",
+        "filename": "drivers/mfd/qcom-pm8008.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-05T02:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b311e9_a1c488ea",
+      "revId": "6f1db2427f8d01a0bf9642eb13becd04595b84c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

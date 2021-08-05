@@ -2,7 +2,7 @@
 // Copyright(c) 2019 Intel Corporation.
 
 /*
- * Intel SOF Machine driver for DA7219 + MAX98373/MAX98360A codec
+ * Intel SOF Machine driver for DA7219 + MAX98373/MAX98360A/MAX98357A codec
  */
 
 #include <linux/input.h>
@@ -270,6 +270,9 @@ SND_SOC_DAILINK_DEF(ssp1_amps,
 SND_SOC_DAILINK_DEF(ssp1_m98360a,
 	DAILINK_COMP_ARRAY(COMP_CODEC("MX98360A:00", "HiFi")));
 
+SND_SOC_DAILINK_DEF(ssp1_m98357a,
+	DAILINK_COMP_ARRAY(COMP_CODEC("MX98357A:00", "HiFi")));
+
 SND_SOC_DAILINK_DEF(dmic_pin,
 	DAILINK_COMP_ARRAY(COMP_CPU("DMIC01 Pin")));
 SND_SOC_DAILINK_DEF(dmic_codec,
@@ -392,6 +395,21 @@ static struct snd_soc_card card_da7219_m98360a = {
 	.late_probe = card_late_probe,
 };
 
+static struct snd_soc_card card_da7219_m98357a = {
+	.name = "da7219max98357a",
+	.owner = THIS_MODULE,
+	.dai_link = dais,
+	.num_links = ARRAY_SIZE(dais),
+	.controls = m98360a_controls,
+	.num_controls = ARRAY_SIZE(m98360a_controls),
+	.dapm_widgets = max98360a_widgets,
+	.num_dapm_widgets = ARRAY_SIZE(max98360a_widgets),
+	.dapm_routes = max98360a_map,
+	.num_dapm_routes = ARRAY_SIZE(max98360a_map),
+	.fully_routed = true,
+	.late_probe = card_late_probe,
+};
+
 static int audio_probe(struct platform_device *pdev)
 {
 	static struct snd_soc_card *card;
@@ -412,6 +430,14 @@ static int audio_probe(struct platform_device *pdev)
 			.dpcm_playback = 1,
 			.ignore_pmdown_time = 1,
 			SND_SOC_DAILINK_REG(ssp1_pin, ssp1_m98360a, platform) };
+	} else if (!strcmp(pdev->name, "sof_da7219_mx98357a")) {
+		dais[0] = (struct snd_soc_dai_link) {
+			.name = "SSP1-Codec",
+			.id = 0,
+			.no_pcm = 1,
+			.dpcm_playback = 1,
+			.ignore_pmdown_time = 1,
+			SND_SOC_DAILINK_REG(ssp1_pin, ssp1_m98357a, platform) };
 	}
 
 	INIT_LIST_HEAD(&ctx->hdmi_pcm_list);
@@ -437,6 +463,10 @@ static const struct platform_device_id board_ids[] = {
 	{
 		.name = "sof_da7219_mx98360a",
 		.driver_data = (kernel_ulong_t)&card_da7219_m98360a,
+	},
+	{
+		.name = "sof_da7219_mx98357a",
+		.driver_data = (kernel_ulong_t)&card_da7219_m98357a,
 	},
 	{ }
 };

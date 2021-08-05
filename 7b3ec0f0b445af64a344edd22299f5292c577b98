@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebef642a_b6f981db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T16:11:12Z",
+      "side": 1,
+      "message": "It wouldn\u0027t hurt to also pick d570d05ea92d dt-bindings: remoteproc: Add binding doc for PRU cores in the PRU-ICSS",
+      "revId": "7b3ec0f0b445af64a344edd22299f5292c577b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

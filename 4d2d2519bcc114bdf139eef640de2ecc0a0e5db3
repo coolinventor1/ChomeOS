@@ -16,6 +16,24 @@
       "message": "\u003e This patch differs from the source commit.\n\u003e \n\u003e This is expected, and this message is posted to make reviewing backports easier.\n\u003e \n\u003e  --- /dev/null\n\u003e  +++ b/sound/virtio/virtio_card.c\n\u003e  - + * virtsnd_event_notify_cb() - Dispatch all reported events from the event queue.\n\u003e  + + * virtsnd_event_notify_cb() - Dispatch all reported events from the event\n\u003e  + + * queue.\n\nSeems like we can easily fix this and drop the BACKPORT tag.",
       "revId": "4d2d2519bcc114bdf139eef640de2ecc0a0e5db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96217bd7_523b71a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-08-05T07:22:44Z",
+      "side": 1,
+      "message": "The period at the end is at pos 81 and the upload check failed. Do you have any suggestion?",
+      "parentUuid": "79d3cc46_ad794d43",
+      "revId": "4d2d2519bcc114bdf139eef640de2ecc0a0e5db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

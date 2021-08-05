@@ -16,6 +16,23 @@
       "message": "Can you approve my cherry-pick to the 5.10 kernel? Thanks!",
       "revId": "cb3d38f22d22d48ffba58ddc85a51a6fbb18b1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6757c53e_3d81aa8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-08-05T06:25:52Z",
+      "side": 1,
+      "message": "Thanks Keiichi!",
+      "revId": "cb3d38f22d22d48ffba58ddc85a51a6fbb18b1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

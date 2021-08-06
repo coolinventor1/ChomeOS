@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd69f720_2b10287a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-08-06T07:59:09Z",
+      "side": 1,
+      "message": "Should crrev.com/c/3039019 also be reverted? From https://yhbt.net/lore/all/MN2PR12MB4488A0EC34EBCE766199AB3DF7549@MN2PR12MB4488.namprd12.prod.outlook.com/ it seems that that patch also depend on this one.",
+      "revId": "f1d289f3bdd901fa93765ca864b47ebcad95f510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d104a4fa_7895d457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-06T23:26:06Z",
+      "side": 1,
+      "message": "I chose not to write in a bunch of new #if cases for new/old kernel versions. Those mostly obscure reading I think, and I don\u0027t believe we\u0027re going to be doing much more midgard work. (midgard is technically alive on rk3288/veyron on kernel 4.19 for a bit longer I suppose.)\n\nAs noted on CL:3076795, this gets stuff limping along, but still not reliably.",
+      "revId": "ecdf9bc5ac43d550abc5863aca7326c1450c6afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

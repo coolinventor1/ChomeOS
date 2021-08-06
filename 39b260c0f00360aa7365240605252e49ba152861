@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2797d61_eed0a1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-08-06T16:41:05Z",
+      "side": 1,
+      "message": "Sheriff: Given that this is already reverted on 4.19 and 5.10 (and is getting stuck behind other unrelated CQ issues), I\u0027m going ahead and chumping this.",
+      "revId": "39b260c0f00360aa7365240605252e49ba152861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

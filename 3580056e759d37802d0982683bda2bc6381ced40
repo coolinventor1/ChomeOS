@@ -16,6 +16,23 @@
       "message": "I still haven\u0027t figured out all the stability issues, but I figured there\u0027s not much harm in starting with this anyway. At least we can run *something* (and observe whether we fix issues over time -- for instance, if there are only regulator-related issues) for now.",
       "revId": "3580056e759d37802d0982683bda2bc6381ced40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa60bfc_b12b090d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-06T23:22:26Z",
+      "side": 1,
+      "message": "(oops, clobbered V+1/CQ+1 by gerrit-script vs. web UI)",
+      "revId": "3580056e759d37802d0982683bda2bc6381ced40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

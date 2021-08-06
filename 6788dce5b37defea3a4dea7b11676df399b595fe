@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4986cb61_d7ec8b72",
+        "filename": "drivers/gpu/drm/i915/display/intel_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2021-08-06T12:52:53Z",
+      "side": 1,
+      "message": "Isn\u0027t this check sufficient for determining if PSR should be enabled? I see that it checks for both source and sink support for PSR. Or is it the case that source and sink support PSR on your board, but you still do not want PSR to be enabled?\n\nHave you tried disabling PSR in VBT? Does that help avoid the DMI check in the kernel driver?",
+      "range": {
+        "startLine": 1031,
+        "startChar": 5,
+        "endLine": 1031,
+        "endChar": 23
+      },
+      "revId": "6788dce5b37defea3a4dea7b11676df399b595fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

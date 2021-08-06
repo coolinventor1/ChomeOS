@@ -94,6 +94,30 @@
       },
       "revId": "6788dce5b37defea3a4dea7b11676df399b595fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d94b77_cbaac676",
+        "filename": "drivers/gpu/drm/i915/display/intel_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2021-08-06T16:33:04Z",
+      "side": 1,
+      "message": "Thanks for the confirmation Shawn. Given that it is possible to disable PSR in VBT, I think we should go with that rather than adding a DMI check here.",
+      "parentUuid": "079580a5_286acc9f",
+      "range": {
+        "startLine": 1031,
+        "startChar": 5,
+        "endLine": 1031,
+        "endChar": 23
+      },
+      "revId": "6788dce5b37defea3a4dea7b11676df399b595fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

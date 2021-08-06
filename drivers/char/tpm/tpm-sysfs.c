@@ -14,6 +14,7 @@
  */
 #include <linux/device.h>
 #include "tpm.h"
+#include "tpm_tis_core.h"
 
 struct tpm_readpubek_out {
 	u8 algorithm[4];
@@ -319,6 +320,16 @@ static ssize_t tpm_version_major_show(struct device *dev,
 }
 static DEVICE_ATTR_RO(tpm_version_major);
 
+static ssize_t did_vid_show(struct device *dev,
+				  struct device_attribute *attr, char *buf)
+{
+	struct tpm_chip *chip = dev_get_drvdata(dev);
+	struct tpm_tis_data *data = dev_get_drvdata(&chip->dev);
+
+	return sprintf(buf, "0x%X\n", data->manufacturer_id);
+}
+static DEVICE_ATTR_RO(did_vid);
+
 static struct attribute *tpm1_dev_attrs[] = {
 	&dev_attr_pubek.attr,
 	&dev_attr_pcrs.attr,
@@ -331,6 +342,7 @@ static struct attribute *tpm1_dev_attrs[] = {
 	&dev_attr_durations.attr,
 	&dev_attr_timeouts.attr,
 	&dev_attr_tpm_version_major.attr,
+	&dev_attr_did_vid.attr,
 	NULL,
 };
 
@@ -470,6 +482,7 @@ static struct attribute *tpm2_dev_attrs[] = {
 	&dev_attr_durations.attr,
 	&dev_attr_timeouts.attr,
 	&dev_attr_tpm_version_major.attr,
+	&dev_attr_did_vid.attr,
 	NULL,
 };
 

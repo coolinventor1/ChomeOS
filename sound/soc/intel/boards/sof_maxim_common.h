@@ -30,6 +30,15 @@ int max_98373_trigger(struct snd_pcm_substream *substream, int cmd);
 #define MAX_98357A_CODEC_DAI	"HiFi"
 #define MAX_98357A_DEV0_NAME	"MX98357A:00"
 
+/*
+ * Maxim MAX98390
+ */
+#define MAX_98390_CODEC_DAI    "HiFi"
+#define MAX_98390_DEV0_NAME    "MX98390:00"
+#define MAX_98390_DEV1_NAME    "MX98390:01"
+#define MAX_98390_DEV2_NAME    "MX98390:02"
+#define MAX_98390_DEV3_NAME    "MX98390:03"
+
 void max_98357a_dai_link(struct snd_soc_dai_link *link);
 
 #endif /* __SOF_MAXIM_COMMON_H */

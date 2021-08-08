@@ -49,6 +49,7 @@
 #define SOF_RT1015P_SPEAKER_AMP_PRESENT		BIT(16)
 #define SOF_MAX98373_SPEAKER_AMP_PRESENT	BIT(17)
 #define SOF_MAX98360A_SPEAKER_AMP_PRESENT	BIT(18)
+#define SOF_MAX98390_SPEAKER_AMP_PRESENT       BIT(23)
 
 /* BT audio offload: reserve 3 bits for future */
 #define SOF_BT_OFFLOAD_SSP_SHIFT		19
@@ -162,6 +163,18 @@ static const struct dmi_system_id sof_rt5682_quirk_table[] = {
 					SOF_RT5682_SSP_AMP(2) |
 					SOF_RT5682_NUM_HDMIDEV(4)),
 	},
+	{
+                .callback = sof_rt5682_quirk_cb,
+                .matches = {
+                        DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Brya"),
+                },
+                .driver_data = (void *)(SOF_RT5682_MCLK_EN |
+                                        SOF_RT5682_SSP_CODEC(0) |
+                                        SOF_SPEAKER_AMP_PRESENT |
+                                        SOF_MAX98390_SPEAKER_AMP_PRESENT |
+                                        SOF_RT5682_SSP_AMP(2) |
+                                        SOF_RT5682_NUM_HDMIDEV(4)),
+        },
 	{}
 };
 
@@ -1043,6 +1056,15 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT5682_SSP_AMP(2) |
 					SOF_RT5682_NUM_HDMIDEV(4)),
 	},
+	{
+                .name = "adl_max98390_rt5682",
+                .driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
+                                        SOF_RT5682_SSP_CODEC(0) |
+                                        SOF_SPEAKER_AMP_PRESENT |
+                                        SOF_RT5682_SSP_AMP(1) |
+                                        SOF_RT5682_NUM_HDMIDEV(4)),
+        },
+
 	{ }
 };
 MODULE_DEVICE_TABLE(platform, board_ids);
@@ -1073,5 +1095,6 @@ MODULE_ALIAS("platform:tgl_rt1011_rt5682");
 MODULE_ALIAS("platform:jsl_rt5682_rt1015p");
 MODULE_ALIAS("platform:adl_max98373_rt5682");
 MODULE_ALIAS("platform:adl_max98357a_rt5682");
+MODULE_ALIAS("platform:adl_max98390_rt5682");
 MODULE_IMPORT_NS(SND_SOC_INTEL_HDA_DSP_COMMON);
 MODULE_IMPORT_NS(SND_SOC_INTEL_SOF_MAXIM_COMMON);

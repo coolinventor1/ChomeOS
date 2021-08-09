@@ -660,5 +660,6 @@ struct max98390_priv {
 	unsigned int tdm_mode;
 	unsigned int ref_rdc_value;
 	unsigned int ambient_temp_value;
+	const char *dsm_param_name;
 };
 #endif

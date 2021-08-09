@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8772b5c9_50dd6a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-09T03:56:33Z",
+      "side": 1,
+      "message": "Which branch is this on?\n\nI have on cros/chromeos-4.19:\n\nee8224ea9276 CHROMIUM: MALI: GPUSWERRATA-1017\n\nthough the last commit to touch midgard is:\n\n5570ea50f7af CHROMIUM: MALI: platform: Revise get_step_volt()\n\nThere also seem to be some more changes compared to cros/chromeos-4.19:\n\n- KBASE_REG_JIT changed to KBASE_REG_NO_USER_FREE\n- Changes to memory mapping management code\n- Additional spin_lock_irqsave() / spin_unlock_irqrestore()",
+      "revId": "263a1add3b410cfc24a9d64f136e3368dad7fd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

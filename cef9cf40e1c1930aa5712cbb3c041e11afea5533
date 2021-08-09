@@ -52,6 +52,29 @@
       "parentUuid": "05ece3fd_48b8aa01",
       "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a8d39a_f38c2d31",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T18:24:08Z",
+      "side": 1,
+      "message": "It must be called AP_FLASH_WP_L. We should update the schematic and file a bug.",
+      "range": {
+        "startLine": 1345,
+        "startChar": 6,
+        "endLine": 1345,
+        "endChar": 21
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

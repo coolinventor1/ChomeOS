@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5dcbda5_98419589",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T20:01:40Z",
+      "side": 1,
+      "message": "Also add google,herobrine here for now until depthcharge knows about the difference",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "988753c5_5f7f7f74",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
         "patchSetId": 3
@@ -151,6 +168,29 @@
         "startChar": 24,
         "endLine": 296,
         "endChar": 25
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847ce4f8_65c3edfd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T20:01:40Z",
+      "side": 1,
+      "message": "Don\u0027t see this one connected here. It looks like there\u0027s a load switch controlled by wf_cam_en so this label would be attached to that fixed regulator instead.",
+      "range": {
+        "startLine": 401,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 15
       },
       "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

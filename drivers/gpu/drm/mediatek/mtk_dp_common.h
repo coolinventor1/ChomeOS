@@ -101,19 +101,15 @@ struct DPTX_TRAINING_INFO {
 	bool bTPS4;
 	bool bSinkSSC_En;
 	bool bDPTxAutoTest_EN;
-	bool bCablePlugIn;
-	bool bCableStateChange;
 	bool bDPMstCAP;
 	bool bDPMstBranch;
 	bool bDWN_STRM_PORT_PRESENT;
 	bool cr_done;
 	bool eq_done;
 
-	BYTE ubDPSysVersion;
 	BYTE ubSysMaxLinkRate;
 	BYTE ubLinkRate;
 	BYTE ubLinkLaneCount;
-	WORD usPHY_STS;
 	BYTE ubDPCD_REV;
 	BYTE ubSinkCountNum;
 	BYTE ucCheckCapTimes;
@@ -178,8 +174,6 @@ struct mtk_dp {
 	int state;
 	int state_pre;
 	struct DPTX_TRAINING_INFO training_info;
-	int training_state;
-	int training_state_pre;
 
 	wait_queue_head_t irq_wq;
 	wait_queue_head_t control_wq;
@@ -197,7 +191,6 @@ struct mtk_dp {
 	void __iomem *regs;
 	struct clk *dp_tx_clk;
 
-	bool bUeventToHwc;
 	int disp_status;  //for DDP
 	bool bPowerOn;
 	bool audio_enable;

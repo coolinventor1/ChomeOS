@@ -154,6 +154,7 @@ enum DPTX_VIDEO_MODE {
 
 
 #define MAX_LANECOUNT	DP_LANECOUNT_4
+#define MAX_LINKRATE	DP_LINKRATE_HBR3
 
 #define FAKE_DEFAULT_RES 0xFF
 
@@ -193,9 +194,7 @@ enum DPTX_VIDEO_MODE {
 void mtk_dp_poweroff(struct mtk_dp *mtk_dp);
 void mtk_dp_poweron(struct mtk_dp *mtk_dp);
 void mtk_dp_video_trigger(int res);
-struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp);
 int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp);
-void mdrv_DPTx_CheckMaxLinkRate(struct mtk_dp *mtk_dp);
 void mtk_dp_video_config(struct mtk_dp *mtk_dp);
 void mtk_dp_force_res(unsigned int res, unsigned int bpc);
 void mtk_dp_hotplug_uevent(unsigned int status);
@@ -213,7 +212,6 @@ void mdrv_DPTx_I2S_Audio_Ch_Status_Set(struct mtk_dp *mtk_dp, u8 ucChannel,
 	u8 ucFs, u8 ucWordlength);
 void mdrv_DPTx_I2S_Audio_SDP_Channel_Setting(struct mtk_dp *mtk_dp,
 	u8 ucChannel, u8 ucFs, u8 ucWordlength);
-int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_Video_Enable(struct mtk_dp *mtk_dp, bool bEnable);
 DWORD getTimeDiff(DWORD dwPreTime);
 DWORD getSystemTime(void);
@@ -222,7 +220,6 @@ void mtk_dp_test(unsigned int status);
 void mtk_dp_fec_enable(unsigned int status);
 void mtk_dp_power_save(unsigned int status);
 void mtk_dp_set_adjust_phy(uint8_t c0, uint8_t cp1);
-int mdrv_DPTx_set_reTraining(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_PatternSet(bool enable, int resolution);
 void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002);

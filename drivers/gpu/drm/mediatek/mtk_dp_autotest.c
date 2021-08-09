@@ -409,6 +409,24 @@ bool mdrv_DPTx_CheckSSC(struct mtk_dp *mtk_dp)
 	return true;
 }
 
+static struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp)
+{
+	struct drm_connector *connector = &mtk_dp->conn;
+
+	/* use cached edid if we have one */
+	if (mtk_dp->edid) {
+		/* invalid edid */
+		if (IS_ERR(mtk_dp->edid))
+			return NULL;
+
+		dev_info(mtk_dp->dev, "duplicate edid from mtk_dp->edid!\n");
+		return drm_edid_duplicate(mtk_dp->edid);
+	}
+
+	dev_info(mtk_dp->dev, "Get edid from RX!\n");
+	return drm_get_edid(connector, &mtk_dp->aux.ddc);
+}
+
 bool mdrv_DPTx_PHY_AutoTest(struct mtk_dp *mtk_dp, BYTE ubDPCD_201)
 {
 	bool bAutoTestIRQ = false;
@@ -591,14 +609,8 @@ void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002)
 {
 	u8 ubTempValue;
 
-	if ((pDPCD20x[0x1]&BIT1) || (pDPCD2002[0x1]&BIT1)) {
-		if (!mdrv_DPTx_PHY_AutoTest(mtk_dp,
-			pDPCD20x[0x1] | pDPCD2002[0x1])) {
-			if (mtk_dp->training_state > DPTX_NTSTATE_TRAINING_PRE)
-				mtk_dp->training_state
-					= DPTX_NTSTATE_TRAINING_PRE;
-		}
-	}
+	if ((pDPCD20x[0x1]&BIT1) || (pDPCD2002[0x1]&BIT1))
+		mdrv_DPTx_PHY_AutoTest(mtk_dp, pDPCD20x[0x1] | pDPCD2002[0x1]);
 
 	if (pDPCD20x[0x1]&BIT0) { // not support, clrear it.
 		ubTempValue = BIT0;

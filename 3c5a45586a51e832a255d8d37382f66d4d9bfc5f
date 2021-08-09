@@ -70,6 +70,69 @@
       "parentUuid": "8d61748e_a363caea",
       "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96dd604_6dcc26b1",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-09T20:22:06Z",
+      "side": 1,
+      "message": "Do you really need your own work queue for this? Can\u0027t just use `system_highpri_wq` ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5392c8_ed4614c2",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-09T20:22:06Z",
+      "side": 1,
+      "message": "Seems like you should have something here that cancels any outstanding work in a synchronous manner?",
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29c95ab_d20b6ee0",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-09T20:22:06Z",
+      "side": 1,
+      "message": "This is a static global, right? I guess there\u0027s never more than one GPU, but maybe at least give some sort of WARN_ON if this is not NULL to start?\n\nI guess the other option would be to put the `handler` straight into `struct msm_gpu` and then just assign the values here? That would probably be the cleaner solution.",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -4077,6 +4077,18 @@ static const struct panel_delay boe_nv116whm_t01_delay = {
 	.unprepare = 500,
 };
 
+static const struct panel_delay starry_2081116hhd028001_51d_delay = {
+	.hpd_absent_delay = 100,
+	.enable = 200,
+	.unprepare = 500,
+};
+
+static const struct panel_delay sharp_lq116m1jw10_delay = {
+	.hpd_absent_delay = 100,
+	.prepare_to_enable = 100,
+	.unprepare = 500,
+};
+
 #define EDP_PANEL_ENTRY(vend_chr_0, vend_chr_1, vend_chr_2, product_id, _delay, _name) \
 { \
 	.name = _name, \
@@ -4102,6 +4114,12 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x4c11, &innolux_n116bca_ea1.delay, "N116BCA-EA1"),
 
 	EDP_PANEL_ENTRY('K', 'D', 'B', 0x2406, &kingdisplay_kd116n21_30nv_a010.delay, "116N21-30NV-A010"),
+	EDP_PANEL_ENTRY('K', 'D', 'B', 0x1212, &kingdisplay_kd116n21_30nv_a010.delay, "116N09-30NH-A016"),
+
+	EDP_PANEL_ENTRY('S', 'H', 'P', 0x4c15, &sharp_lq116m1jw10_delay, "LQ116M1JW10"),
+
+	/* TODO: 0x0001 seems bogus */
+	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0001, &starry_2081116hhd028001_51d_delay, "2081116HHD028001-51D"),
 
 	{ /* sentinal */ }
 };

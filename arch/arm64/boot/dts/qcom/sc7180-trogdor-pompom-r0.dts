@@ -14,6 +14,10 @@
 	compatible = "google,pompom-rev0", "qcom,sc7180";
 };
 
+&panel {
+	compatible = "kingdisplay,kd116n21-30nv-a010";
+};
+
 &usb_hub {
 	 vdd-supply = <&pp3300_l7c>;
 };

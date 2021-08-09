@@ -22,3 +22,7 @@
 &charger_thermal {
 	status = "disabled";
 };
+
+&panel {
+	compatible = "kingdisplay,kd116n21-30nv-a010";
+};

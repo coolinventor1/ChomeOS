@@ -1078,6 +1078,19 @@ void ieee80211_scan_work(struct work_struct *work)
 	scan_req = rcu_dereference_protected(local->scan_req,
 					     lockdep_is_held(&local->mtx));
 
+
+	printk("Going to trigger beacon loss\n");
+	ieee80211_cqm_beacon_loss_notify(&sdata->vif, GFP_KERNEL);
+
+	printk("Going to trigger RSSI low\n");
+	ieee80211_cqm_rssi_notify(&sdata->vif, NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW, -70, GFP_KERNEL);
+
+	printk("Going to trigger RSSI high\n");
+	ieee80211_cqm_rssi_notify(&sdata->vif, NL80211_CQM_RSSI_THRESHOLD_EVENT_HIGH, -40, GFP_KERNEL);
+
+	printk("Going to trigger Packet loss\n");
+	cfg80211_cqm_pktloss_notify(sdata->dev, NULL, 50, GFP_ATOMIC);
+
 	/* When scanning on-channel, the first-callback means completed. */
 	if (test_bit(SCAN_ONCHANNEL_SCANNING, &local->scanning)) {
 		aborted = test_and_clear_bit(SCAN_ABORTED, &local->scanning);

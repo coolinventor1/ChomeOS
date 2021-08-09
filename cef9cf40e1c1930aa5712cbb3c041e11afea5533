@@ -72,6 +72,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f2fc90_cb78fd70",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T19:29:55Z",
+      "side": 1,
+      "message": "This can be status \u003d \"disabled\" as I don\u0027t think we\u0027ll use this unless the 1.8 path works out (we\u0027re still testing it)",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4903e078_5aad3d7d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T19:29:55Z",
+      "side": 1,
+      "message": "If we make it disabled then this todo can be dropped. At least I think then we\u0027ll only have 1.8 going to the FPMCU.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 49
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb886e73_6df61026",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 3

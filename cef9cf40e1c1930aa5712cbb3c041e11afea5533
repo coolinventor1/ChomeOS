@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3294ef3_e77eb478",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T19:24:50Z",
+      "side": 1,
+      "message": "Flip with one above",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb886e73_6df61026",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 3

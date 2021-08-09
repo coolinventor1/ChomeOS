@@ -34,6 +34,24 @@
       "parentUuid": "05ece3fd_48b8aa01",
       "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1035eb86_0af5e98f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T18:17:33Z",
+      "side": 1,
+      "message": "it helps with associating the line name with the GPIO number, both when writing the list and reviewing/reading it :)",
+      "parentUuid": "05ece3fd_48b8aa01",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

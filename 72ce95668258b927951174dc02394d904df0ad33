@@ -16,6 +16,29 @@
       "message": "Thanks for the review!",
       "revId": "72ce95668258b927951174dc02394d904df0ad33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d619e554_63010701",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T23:21:40Z",
+      "side": 1,
+      "message": "It sounds like this moves to i2c.",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 9
+      },
+      "revId": "72ce95668258b927951174dc02394d904df0ad33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

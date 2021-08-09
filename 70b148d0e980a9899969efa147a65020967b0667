@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3954054f_80fea6eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-09T05:12:17Z",
+      "side": 1,
+      "message": "Please add BUG\u003db:192064394, same for all the other CLs in this chain.",
+      "revId": "70b148d0e980a9899969efa147a65020967b0667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baff6d92_2ed5389e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-09T06:39:33Z",
+      "side": 1,
+      "message": "Options look valid to me. Wait for graphics people for second opinion.",
+      "revId": "cc432d8efe9bab6ad047f789b2ac10044e0fafe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee9c477_448a3e51",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-09T06:39:33Z",
+      "side": 1,
+      "message": "Not sure about the EXPERT part, but I guess it doesn\u0027t hurt.",
+      "revId": "cc432d8efe9bab6ad047f789b2ac10044e0fafe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

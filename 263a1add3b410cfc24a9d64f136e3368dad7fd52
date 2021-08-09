@@ -16,6 +16,24 @@
       "message": "Which branch is this on?\n\nI have on cros/chromeos-4.19:\n\nee8224ea9276 CHROMIUM: MALI: GPUSWERRATA-1017\n\nthough the last commit to touch midgard is:\n\n5570ea50f7af CHROMIUM: MALI: platform: Revise get_step_volt()\n\nThere also seem to be some more changes compared to cros/chromeos-4.19:\n\n- KBASE_REG_JIT changed to KBASE_REG_NO_USER_FREE\n- Changes to memory mapping management code\n- Additional spin_lock_irqsave() / spin_unlock_irqrestore()",
       "revId": "263a1add3b410cfc24a9d64f136e3368dad7fd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4460c111_d7a88a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-09T19:10:44Z",
+      "side": 1,
+      "message": "\u003e Which branch is this on?\n\nchromeos-4.19\n\n\u003e I have on cros/chromeos-4.19:\n\u003e \n\u003e ee8224ea9276 CHROMIUM: MALI: GPUSWERRATA-1017\n\u003e \n\u003e though the last commit to touch midgard is:\n\u003e \n\u003e 5570ea50f7af CHROMIUM: MALI: platform: Revise get_step_volt()\n\nHuh? That\u0027s over a year old. We just landed those errata fixes in the last week or two.\n\n\u003e There also seem to be some more changes compared to cros/chromeos-4.19:\n\u003e \n\u003e - KBASE_REG_JIT changed to KBASE_REG_NO_USER_FREE\n\u003e - Changes to memory mapping management code\n\u003e - Additional spin_lock_irqsave() / spin_unlock_irqrestore()\n\nI\u0027m not sure what you\u0027re seeing, but I\u0027ll show you my exact commands:\n\n### Checking that my 4.19 has matches the current CL\n$ git diff 46b6e012acc5 263a1add3b41 drivers/gpu/arm/midgard/\n//// empty result -- i.e., a direct copy/paste from chromeos-4.19 to chromeos-5.10\n\n### Checking that my alleged 4.19 CL matches ToT 4.19\n$ git diff 46b6e012acc5 cros/chromeos-4.19 drivers/gpu/arm\n//// empty result -- i.e., that 4.19 hash is no different than ToT chromeos-4.19\n\n### Checking that the alleged commit is actually part of chromeos-4.19\n$ git branch --remotes --contains 46b6e012acc5 cros/chromeos-4.19\n  cros/chromeos-4.19",
+      "parentUuid": "8772b5c9_50dd6a64",
+      "revId": "263a1add3b410cfc24a9d64f136e3368dad7fd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

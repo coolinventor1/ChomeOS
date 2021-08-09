@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be43df6_f586843e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-08-09T17:06:11Z",
+      "side": 1,
+      "message": "This is an interesting one. Matthias, do you want to boot test this, or should we just send it in? I wonder if we want the other patches in this series as well...",
+      "revId": "2af0ddeee3c4d3a4c69ab2526d08b7a858e3685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6159,6 +6159,7 @@ static int ath10k_hw_scan(struct ieee80211_hw *hw,
 	int i;
 	u32 scan_timeout;
 
+	ieee80211_cqm_rssi_notify(vif, NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW, 0, GFP_KERNEL);
 	mutex_lock(&ar->conf_mutex);
 
 	if (ath10k_mac_tdls_vif_stations_count(hw, vif) > 0) {

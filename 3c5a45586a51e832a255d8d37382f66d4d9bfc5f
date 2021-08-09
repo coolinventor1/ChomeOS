@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d0792d_872723e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2021-08-09T18:27:37Z",
+      "side": 1,
+      "message": "I really think this is the best way to do it.  Anything that involves userspace will end in tears and marginal savings.  This on the other hand will give us the minimum possible latency at the cost of an extra wakeup that usually (for normal fast key press/release cases) won\u0027t cause extra wakeups.",
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

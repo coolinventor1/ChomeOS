@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e355120c_68442165",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T23:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5dcbda5_98419589",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988753c5_5f7f7f74",
@@ -54,6 +72,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "81?",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f23758_64e77f1d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T23:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988753c5_5f7f7f74",
       "range": {
         "startLine": 36,
         "startChar": 16,

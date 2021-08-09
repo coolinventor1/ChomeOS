@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee1ff37_7354cae3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3294ef3_e77eb478",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3f2fc90_cb78fd70",
@@ -104,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "029cd294_9f443a92",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f2fc90_cb78fd70",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4903e078_5aad3d7d",
@@ -117,6 +159,30 @@
       "writtenOn": "2021-08-09T19:29:55Z",
       "side": 1,
       "message": "If we make it disabled then this todo can be dropped. At least I think then we\u0027ll only have 1.8 going to the FPMCU.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 49
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b2ddb5_17980fc3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4903e078_5aad3d7d",
       "range": {
         "startLine": 222,
         "startChar": 0,
@@ -152,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "825d26ae_eae65222",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "That seems to be the intention. sc7280.dtsi (incorrectly) has:\n\npanel-hpd-gpio \u003d \u003c\u0026tlmm 60 GPIO_PULL_DOWN\u003e;\n\nfor the IDP.\n\nSo I suppose we need to remove the pin from the panel itself.",
+      "parentUuid": "eb886e73_6df61026",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e58c4af_8861d5f4",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 3
@@ -163,6 +253,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "Should be 0, to match the EC array in board/herobrine/board.c called pwm_channels[]. Yeah it sucks that it doesn\u0027t match the pin number.",
+      "range": {
+        "startLine": 296,
+        "startChar": 24,
+        "endLine": 296,
+        "endChar": 25
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc69c21c_a6661e41",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e58c4af_8861d5f4",
       "range": {
         "startLine": 296,
         "startChar": 24,
@@ -196,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c5d67b_ae498e1f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Ok, added regulators for all load switches controlled by wf_cam_en.",
+      "parentUuid": "847ce4f8_65c3edfd",
+      "range": {
+        "startLine": 401,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 15
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac2bb6df_25fe543a",
@@ -209,6 +347,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "Does this need to be configured at all? I don\u0027t see any consumer.",
+      "range": {
+        "startLine": 594,
+        "startChar": 1,
+        "endLine": 594,
+        "endChar": 21
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23119124_ec3a1a87",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "right, looks like we can remove this. done",
+      "parentUuid": "ac2bb6df_25fe543a",
       "range": {
         "startLine": 594,
         "startChar": 1,
@@ -242,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b538c88_7c6f2e33",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "yes\n\n\nI removed the suffix from the other regulators too.\n\nI don\u0027t like that the schematic in some instances uses the VREG_XYZ without voltage information directly, instead of using the corresponding PP\u003cvoltage\u003e_\u003cregulator) name ...",
+      "parentUuid": "9ae98f37_4d599e25",
+      "range": {
+        "startLine": 598,
+        "startChar": 2,
+        "endLine": 598,
+        "endChar": 14
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8bae8b5_ddc3ffe6",
@@ -255,6 +441,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "I don\u0027t see this anywhere. Maybe it\u0027s vreg_l7b?",
+      "range": {
+        "startLine": 860,
+        "startChar": 17,
+        "endLine": 860,
+        "endChar": 24
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca709e83_b93da8ff",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "I took this name from trogdor.\n\nI changed it to pp2950_l7b, it seems nice to have the voltage information, the schematic should probably do the same.",
+      "parentUuid": "a8bae8b5_ddc3ffe6",
       "range": {
         "startLine": 860,
         "startChar": 17,
@@ -282,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1439fbe7_0bff65ee",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "also taken from trogdor, changed it to \u0027pp1800_l19b\u0027",
+      "parentUuid": "d02372bc_7e8fdddc",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18ef533b_8830ff9b",
@@ -295,6 +523,24 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "Was this in trogdor? I don\u0027t think we put the labels in for things that aren\u0027t nets or pins on the AP. In this case, it\u0027s the sd card connector which isn\u0027t very clear what it is for.",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b820d2d2_27861761",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "No wasn\u0027t on trogdor. From trogdor the naming policy wasn\u0027t entirely clear to me, e.g. see the \u0027mcp_*\u0027 names for eMMC.\n\n\nChanged to \u0027pp2950_l9c\u0027",
+      "parentUuid": "18ef533b_8830ff9b",
       "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -322,6 +568,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb630bf3_f6b88a6e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "excellent question!\n\nI removed the TODO.",
+      "parentUuid": "fb8a288f_bff4d964",
+      "range": {
+        "startLine": 934,
+        "startChar": 36,
+        "endLine": 934,
+        "endChar": 40
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22e43cb3_2349ae8a",
@@ -335,6 +605,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "lowercase hex please",
+      "range": {
+        "startLine": 1053,
+        "startChar": 23,
+        "endLine": 1053,
+        "endChar": 29
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222ee2a4_4a3067bb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e43cb3_2349ae8a",
       "range": {
         "startLine": 1053,
         "startChar": 23,
@@ -381,6 +675,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "TODO: Change strength?",
+      "range": {
+        "startLine": 1230,
+        "startChar": 53,
+        "endLine": 1230,
+        "endChar": 57
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd924928_c645c2dd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "The reference for this config was \u0027ap_edp_bklten\u0027 on trogdor, which has:\n\ndrive-strength \u003d \u003c2\u003e;\n\nSo on trogdor a drive strength of 2mA is used. On herobrine the signal is driven by the pm8350c, where the drive strength values are:\n\n  0: no (PMIC_GPIO_STRENGTH_NO)\n  1: high (PMIC_GPIO_STRENGTH_HIGH) 0.9mA @ 1.8V - 1.9mA @ 2.6V\n  2: medium (PMIC_GPIO_STRENGTH_MED) 0.6mA @ 1.8V - 1.25mA @ 2.6V\n  3: low (PMIC_GPIO_STRENGTH_LOW) 0.15mA @ 1.8V - 0.3mA @ 2.6V",
+      "parentUuid": "de284136_d7792e94",
       "range": {
         "startLine": 1230,
         "startChar": 53,
@@ -467,6 +785,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8273d054_6c8987fc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a8d39a_f38c2d31",
+      "range": {
+        "startLine": 1345,
+        "startChar": 6,
+        "endLine": 1345,
+        "endChar": 21
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2813bf8f_d55d1123",
@@ -480,6 +822,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "RFFE0_DATA/BOOT_CONFIG_0",
+      "range": {
+        "startLine": 1372,
+        "startChar": 6,
+        "endLine": 1372,
+        "endChar": 16
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e793cd3a_5c32fd4c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2813bf8f_d55d1123",
       "range": {
         "startLine": 1372,
         "startChar": 6,
@@ -513,6 +879,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04985c2b_49430ece",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127660df_cb26cbae",
+      "range": {
+        "startLine": 1375,
+        "startChar": 6,
+        "endLine": 1375,
+        "endChar": 16
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1732c49c_aee7be3e",
@@ -526,6 +916,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "RFFE2_DATA/BOOT_CONFIG_2",
+      "range": {
+        "startLine": 1377,
+        "startChar": 6,
+        "endLine": 1377,
+        "endChar": 16
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b09ca5_47fddf3c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1732c49c_aee7be3e",
       "range": {
         "startLine": 1377,
         "startChar": 6,
@@ -559,6 +973,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d10e86_4ef5c5cb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7344c38_38c21418",
+      "range": {
+        "startLine": 1379,
+        "startChar": 6,
+        "endLine": 1379,
+        "endChar": 16
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5076069_5fab11fa",
@@ -572,6 +1010,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "I think we can drop function from interrupt pins now. The goal was to make irq requesting mux the pin to gpio function.",
+      "range": {
+        "startLine": 1455,
+        "startChar": 2,
+        "endLine": 1455,
+        "endChar": 20
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef90901_ab6508e7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5076069_5fab11fa",
       "range": {
         "startLine": 1455,
         "startChar": 2,
@@ -605,6 +1067,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c4155f_a692d6ff",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "I added a TODO",
+      "parentUuid": "cadbf954_a6f1505d",
+      "range": {
+        "startLine": 1456,
+        "startChar": 3,
+        "endLine": 1456,
+        "endChar": 14
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a506e7c_af05f5c0",
@@ -618,6 +1104,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "en-edp-pp3300? Oh fun. It is called EN_PP3300_EDP on one page and EN_EDP_PP3300 on another. Can you file a bug for that one too? I hope it is connected.",
+      "range": {
+        "startLine": 1487,
+        "startChar": 16,
+        "endLine": 1487,
+        "endChar": 29
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791419ac_3e1f4c41",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a506e7c_af05f5c0",
       "range": {
         "startLine": 1487,
         "startChar": 16,
@@ -645,6 +1155,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d113fe2_73134a09",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b6bbec_4f406bf9",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8fd5248_c62609a2",
@@ -658,6 +1186,24 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "Add a comment above saying \"has external pulldown\"",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385696f0_aa144d4b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8fd5248_c62609a2",
       "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -679,6 +1225,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af03fc8_2187434e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3942ff13_82a73309",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9ee380_e7012fe5",
@@ -696,6 +1260,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38b3681_59db0a97",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9ee380_e7012fe5",
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a99daf_756ea0f3",
@@ -709,6 +1291,30 @@
       "writtenOn": "2021-08-09T19:23:39Z",
       "side": 1,
       "message": "Any reason this is here but not on the other interrupts and such?",
+      "range": {
+        "startLine": 1619,
+        "startChar": 2,
+        "endLine": 1619,
+        "endChar": 23
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e4036e_b2d88709",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-09T22:52:35Z",
+      "side": 1,
+      "message": "the reason is that I used trogdor as reference :)",
+      "parentUuid": "27a99daf_756ea0f3",
       "range": {
         "startLine": 1619,
         "startChar": 2,

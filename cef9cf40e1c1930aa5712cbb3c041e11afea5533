@@ -330,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12cfabf_6d30de70",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-09T23:50:35Z",
+      "side": 1,
+      "message": "I think the sandbox is using the existing upstream edp driver and that\u0027s requesting the gpio as input but doing nothing with it. I think the driver fails to probe if the gpio can\u0027t be requested though. It\u0027s a pile of junk.",
+      "parentUuid": "729d6064_4e2da1eb",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e58c4af_8861d5f4",

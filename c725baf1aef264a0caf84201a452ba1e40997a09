@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd96a70f_3ed5e906",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2021-08-09T06:46:48Z",
+      "side": 1,
+      "message": "The type of drvdata may not be tpm_tis_data.",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 20
+      },
+      "revId": "c725baf1aef264a0caf84201a452ba1e40997a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

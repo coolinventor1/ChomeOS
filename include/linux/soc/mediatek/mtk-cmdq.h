@@ -73,6 +73,18 @@ struct cmdq_pkt *cmdq_pkt_create(struct cmdq_client *client, size_t size);
 void cmdq_pkt_destroy(struct cmdq_pkt *pkt);
 
 /**
+ * cmdq_pkt_mem_move() - append memory move command to the CMDQ packet
+ * @pkt:	the CMDQ packet
+ * @src_addr:	source address
+ * @dma_addr_t:	destination address
+ * @swap_reg_idx:	the temp register idx for swapping
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_pkt_mem_move(struct cmdq_pkt *pkt, dma_addr_t src_addr,
+		      dma_addr_t dst_addr, u16 swap_reg_idx);
+
+/**
  * cmdq_pkt_write() - append write command to the CMDQ packet
  * @pkt:	the CMDQ packet
  * @subsys:	the CMDQ sub system code
@@ -189,6 +201,15 @@ int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event, bool clear);
  * Return: 0 for success; else the error code is returned
  */
 int cmdq_pkt_clear_event(struct cmdq_pkt *pkt, u16 event);
+
+/**
+ * cmdq_pkt_acquire_event() - append acquire event command to the CMDQ packet
+ * @pkt:	the CMDQ packet
+ * @event:	the desired event to be aquired
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_pkt_acquire_event(struct cmdq_pkt *pkt, u16 event);
 
 /**
  * cmdq_pkt_set_event() - append set event command to the CMDQ packet

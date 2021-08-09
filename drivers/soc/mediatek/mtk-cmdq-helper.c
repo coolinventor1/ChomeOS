@@ -15,6 +15,9 @@
 #define CMDQ_REG_TYPE		1
 #define CMDQ_JUMP_RELATIVE	1
 
+#define CMDQ_GET_ADDR_H(addr)		(sizeof(addr) > sizeof(uint32_t) ? (addr >> 32) : 0)
+#define CMDQ_GET_REG_OFFSET(addr)	((addr) & GENMASK(15, 0))
+
 struct cmdq_instruction {
 	union {
 		u32 value;
@@ -298,6 +301,21 @@ int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 }
 EXPORT_SYMBOL(cmdq_pkt_write_s_mask_value);
 
+s32 cmdq_pkt_mem_move(struct cmdq_pkt *pkt, dma_addr_t src_addr,
+		      dma_addr_t dst_addr, u16 swap_reg_idx)
+{
+	s32 err;
+
+	err = cmdq_pkt_read_s(pkt, CMDQ_GET_ADDR_H(src_addr),
+		CMDQ_GET_REG_OFFSET(src_addr), swap_reg_idx);
+	if (err != 0)
+		return err;
+
+	return cmdq_pkt_write_s(pkt, CMDQ_GET_ADDR_H(dst_addr),
+		CMDQ_GET_REG_OFFSET(dst_addr), swap_reg_idx);
+}
+EXPORT_SYMBOL(cmdq_pkt_mem_move);
+
 int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event, bool clear)
 {
 	struct cmdq_instruction inst = { {0} };
@@ -343,6 +361,21 @@ int cmdq_pkt_set_event(struct cmdq_pkt *pkt, u16 event)
 	return cmdq_pkt_append_command(pkt, inst);
 }
 EXPORT_SYMBOL(cmdq_pkt_set_event);
+
+int cmdq_pkt_aquire_event(struct cmdq_pkt *pkt, u16 event)
+{
+	struct cmdq_instruction inst = {};
+
+	if (event >= CMDQ_MAX_EVENT)
+		return -EINVAL;
+
+	inst.op = CMDQ_CODE_WFE;
+	inst.value = CMDQ_WFE_UPDATE | CMDQ_WFE_UPDATE_VALUE | CMDQ_WFE_WAIT;
+	inst.event = event;
+
+	return cmdq_pkt_append_command(pkt, inst);
+}
+EXPORT_SYMBOL(cmdq_pkt_aquire_event);
 
 int cmdq_pkt_poll(struct cmdq_pkt *pkt, u8 subsys,
 		  u16 offset, u32 value)

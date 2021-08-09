@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39130ad6_bf84664d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-09T19:18:47Z",
+      "side": 1,
+      "message": "The final patch submitted upstream looks different. Gues sthere is not point testing this one further.",
+      "revId": "1d7a228b4a48a996dfd288c4b80f36753293635e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

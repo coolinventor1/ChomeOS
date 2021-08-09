@@ -2407,6 +2407,7 @@ static const struct panel_desc kingdisplay_kd116n21_30nv_a010 = {
 	},
 	.delay = {
 		.hpd_absent_delay = 200,
+		.unprepare = 500,
 	},
 	.bus_format = MEDIA_BUS_FMT_RGB666_1X18,
 	.connector_type = DRM_MODE_CONNECTOR_eDP,

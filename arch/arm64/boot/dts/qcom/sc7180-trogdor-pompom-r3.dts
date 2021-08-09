@@ -10,10 +10,6 @@
 #include "sc7180-trogdor-pompom.dtsi"
 
 / {
-	model = "Google Pompom (rev3)";
-	compatible = "google,pompom-rev3", "qcom,sc7180";
-};
-
-&panel {
-	compatible = "kingdisplay,kd116n21-30nv-a010";
+	model = "Google Pompom (rev3+)";
+	compatible = "google,pompom", "qcom,sc7180";
 };

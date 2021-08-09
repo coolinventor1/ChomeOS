@@ -12,6 +12,8 @@
 #include "iwl-io.h"
 #include "iwl-prph.h"
 #include "iwl-csr.h"
+#include "iwl-tm-gnl.h"
+#include "iwl-tm-infc.h"
 
 /*
  * Note: This structure is read from the device with IO accesses,
@@ -146,6 +148,8 @@ static void iwl_fwrt_dump_umac_error_log(struct iwl_fw_runtime *fwrt)
 {
 	struct iwl_trans *trans = fwrt->trans;
 	struct iwl_umac_error_event_table table = {};
+	void *p_table;
+	int table_size, err;
 	u32 base = fwrt->trans->dbg.umac_error_event_table;
 
 	if (!base &&
@@ -179,6 +183,13 @@ static void iwl_fwrt_dump_umac_error_log(struct iwl_fw_runtime *fwrt)
 	IWL_ERR(fwrt, "0x%08X | stack pointer\n", table.stack_pointer);
 	IWL_ERR(fwrt, "0x%08X | last host cmd\n", table.cmd_header);
 	IWL_ERR(fwrt, "0x%08X | isr status reg\n", table.nic_isr_pref);
+
+	printk("Going to push NIC error to userspace\n");
+	p_table = kmemdup(&table, sizeof(table), GFP_ATOMIC);
+	table_size = sizeof(table);
+	err = iwl_tm_gnl_send_msg(trans, IWL_TM_USER_CMD_NOTIFICATIONS, false, (void *)p_table, table_size, GFP_ATOMIC);
+	WARN_ONCE(err, "failed to send NIC error to user space, err%d\n", err);
+	printk("Pushed NIC error to user space\n");
 }
 
 static void iwl_fwrt_dump_lmac_error_log(struct iwl_fw_runtime *fwrt, u8 lmac_num)

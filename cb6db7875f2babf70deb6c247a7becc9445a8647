@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a56256_fba9f3ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-09T13:11:00Z",
+      "side": 1,
+      "message": "Merge notes:\n\n                                                                                                                       [0/0]\n\n-- drivers/spi/spi-mt65xx.cD\n  cnt \u003d xfer-\u003elen / 4;\n  iowrite32_rep(mdata-\u003ebase + SPI_TX_DATA_REG, xfer-\u003etx_buf, cnt);\n\n  remainder \u003d xfer-\u003elen % 4;\n  if (remainder \u003e 0) {\n    reg_val \u003d 0;\n    memcpy(\u0026reg_val, xfer-\u003etx_buf + (cnt * 4), remainder);\n    writel(reg_val, mdata-\u003ebase + SPI_TX_DATA_REG);\n||||||| 6ca2f514c578\n  cnt \u003d xfer-\u003elen / 4;\n  if (xfer-\u003etx_buf)\n    iowrite32_rep(mdata-\u003ebase + SPI_TX_DATA_REG, xfer-\u003etx_buf, cnt);\n\n  if (xfer-\u003erx_buf)\n    ioread32_rep(mdata-\u003ebase + SPI_RX_DATA_REG, xfer-\u003erx_buf, cnt);\n\n  remainder \u003d xfer-\u003elen % 4;\n  if (remainder \u003e 0) {\n    reg_val \u003d 0;\n    if (xfer-\u003etx_buf) {\n      memcpy(\u0026reg_val, xfer-\u003etx_buf + (cnt * 4), remainder);\n      writel(reg_val, mdata-\u003ebase + SPI_TX_DATA_REG);\n    }\n    if (xfer-\u003erx_buf) {\n      reg_val \u003d readl(mdata-\u003ebase + SPI_RX_DATA_REG);\n      memcpy(xfer-\u003erx_buf + (cnt * 4), \u0026reg_val, remainder);\n    }\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  if (xfer-\u003etx_buf) {\n    cnt \u003d xfer-\u003elen / 4;\n    iowrite32_rep(mdata-\u003ebase + SPI_TX_DATA_REG, xfer-\u003etx_buf, cnt);\n    remainder \u003d xfer-\u003elen % 4;\n    if (remainder \u003e 0) {\n      reg_val \u003d 0;\n      memcpy(\u0026reg_val, xfer-\u003etx_buf + (cnt * 4), remainder);\n      writel(reg_val, mdata-\u003ebase + SPI_TX_DATA_REG);\n    }\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.202\n\n\ntake upstream refactor code only\n",
+      "revId": "cb6db7875f2babf70deb6c247a7becc9445a8647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

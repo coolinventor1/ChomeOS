@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9e22a6_293f82e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-09T06:49:26Z",
+      "side": 1,
+      "message": "Changes all look valid to me.",
+      "revId": "5fea0d93003456a152eca9c5aa8db20385109c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31926ff6_f541e5f6",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-09T06:49:26Z",
+      "side": 1,
+      "message": "64019a2e467a mm/gup: remove task_struct pointer for all gup code\n\nwas merged in v5.9-rc1",
+      "revId": "5fea0d93003456a152eca9c5aa8db20385109c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

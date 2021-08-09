@@ -52,6 +52,24 @@
       "parentUuid": "a54f7708_7125fe56",
       "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f89739_df9c3296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2021-08-09T19:04:05Z",
+      "side": 1,
+      "message": "The problem is that in practice, key-release tends to end up happening during the boost\u0027s cooldown period (ie. the anti-spacebar-heater feture)",
+      "parentUuid": "8d61748e_a363caea",
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

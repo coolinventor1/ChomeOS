@@ -306,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729d6064_4e2da1eb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-09T23:49:01Z",
+      "side": 1,
+      "message": "I haven\u0027t managed a full review, but a quick drive by is that it\u0027s supposed to work like this:\n* If HPD is a dedicated purpose pin on the eDP controller then you don\u0027t specify this as a GPIO anywhere. The eDP driver is supposed to wait on HPD in its pre_enable() function.\n* If HPD is hooked up to a GPIO then it should be in the panel node. I know this seems non-symmetric but that\u0027s the way I was told to do it when landing upstream.\n* If there is a dedicated HPD pin on the controller but we\u0027d not using it (we\u0027re routing to a GPIO instead), then we add \"no-hpd\" on the controller node and \"hpd-gpio\" on the panel node.\n\nConfusing?",
+      "parentUuid": "17bacc85_2b21c74f",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e58c4af_8861d5f4",

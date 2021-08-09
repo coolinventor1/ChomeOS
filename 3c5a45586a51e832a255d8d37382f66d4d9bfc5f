@@ -34,6 +34,24 @@
       "parentUuid": "e5d0792d_872723e6",
       "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d61748e_a363caea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2021-08-09T18:58:03Z",
+      "side": 1,
+      "message": "I understand that, but what I\u0027m trying to say above is that we just boost on both press and release.  I doubt that that will have meaningful negative impact on battery life and the solution is so much simpler.",
+      "parentUuid": "a54f7708_7125fe56",
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

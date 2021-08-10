@@ -2027,6 +2027,16 @@
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";
 			};
 
+			apu_pwr_tx {
+				compatible = "mediatek,apupwr-tx-rpmsg";
+				mtk,rpmsg-name = "apupwr-tx-rpmsg";
+			};
+
+			apu_pwr_rx {
+				compatible = "mediatek,apupwr-rx-rpmsg";
+				mtk,rpmsg-name = "apupwr-rx-rpmsg";
+			};
+
 			apu_mdw {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mtk,rpmsg-name = "apu-mdw-rpmsg";

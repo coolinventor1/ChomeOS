@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90f0b45_2b27d2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-10T16:13:23Z",
+      "side": 1,
+      "message": "I love reverts of non-upstream code :-)\n",
+      "revId": "4862454b6c6ba651b427f44ed5eb9940bfccf655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

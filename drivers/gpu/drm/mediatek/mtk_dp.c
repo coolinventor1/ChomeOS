@@ -533,8 +533,10 @@ static void mdrv_DPTx_CheckSinkHPDEvent(struct mtk_dp *mtk_dp)
 		dev_info(mtk_dp->dev, "New Branch Device Detection!!\n");
 
 		mtk_dp->training_info.ucCheckCapTimes = 0;
-		kfree(mtk_dp->edid);
-		mtk_dp->edid = NULL;
+		if (mtk_dp->edid) {
+			kfree(mtk_dp->edid);
+			mtk_dp->edid = NULL;
+		}
 		mtk_dp->training_state = DPTX_NTSTATE_CHECKEDID;
 		mdelay(20);
 	}
@@ -613,9 +615,10 @@ int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
 			dev_info(mtk_dp->dev, "Power OFF %d", mtk_dp->bPowerOn);
 			if (mtk_dp->dp_tx_clk)
 				clk_disable_unprepare(mtk_dp->dp_tx_clk);
-
-			kfree(mtk_dp->edid);
-			mtk_dp->edid = NULL;
+			if (mtk_dp->edid) {
+				kfree(mtk_dp->edid);
+				mtk_dp->edid = NULL;
+			}
 			ret = DPTX_PLUG_OUT;
 		}
 	}
@@ -1861,10 +1864,10 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 	enum drm_connector_status ret;
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	ret = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected :
 			connector_status_disconnected;
+
+	dev_info(mtk_dp->dev, "%s \n", __func__, (ret == 1) ? "connected" : "disconnected");
 
 	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
 		return connector_status_connected;
@@ -2163,9 +2166,20 @@ static bool mtk_dp_bridge_mode_fixup(struct drm_bridge *bridge,
 static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
+	u8 bTempBuffer;
+
+	dev_info(mtk_dp->dev, "%s+\n", __func__);
 
 	if (!mtk_dp->enabled)
 		return;
+
+	if (mhal_DPTx_GetHPDPinLevel(mtk_dp)) {
+		bTempBuffer = 0x2;
+		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, &bTempBuffer, 0x1);
+		mdelay(2);
+	}
+
+	dev_info(mtk_dp->dev, "%s-\n", __func__);
 
 	mtk_dp->enabled = false;
 }

@@ -39,6 +39,30 @@
       },
       "revId": "72ce95668258b927951174dc02394d904df0ad33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c60d2f_8269ab59",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-10T15:47:32Z",
+      "side": 1,
+      "message": "ok, but that will only be in later revisions, so keeping it for now.",
+      "parentUuid": "d619e554_63010701",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 9
+      },
+      "revId": "72ce95668258b927951174dc02394d904df0ad33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

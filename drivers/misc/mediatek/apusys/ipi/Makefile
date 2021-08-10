@@ -15,6 +15,5 @@ ccflags-y += -I$(srctree)/drivers/rpmsg/
 obj-y += apu_ctrl_rpmsg.o
 obj-y += apusys_core.o
 obj-y += mtk_apu_rpmsg.o
-obj-y += apu_systrace.o
 obj-y += apu_deep_idle.o
 

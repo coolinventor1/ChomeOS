@@ -76,14 +76,11 @@ struct apu_ctrl_msg {
 	unsigned char data[APU_CTRL_MSG_MAX_SIZE];
 };
 
-extern int apu_timesync_init(void);
-extern int apu_timesync_remove(void);
-
 static struct apu_ctrl_dev *ctldev;
 static bool initialized;
 
 
-#define APU_CTRL_RPMSG_TEST
+#undef APU_CTRL_RPMSG_TEST
 #ifdef APU_CTRL_RPMSG_TEST
 static uint32_t tx_msg[4], rx_msg[4];
 
@@ -372,7 +369,6 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	apu_dpidle_init(rpdev);
 
 	apu_ctrl_rpmsg_test();
-	apu_timesync_init();
 
 	ret = apusys_post_init();
 	if (ret) {
@@ -394,8 +390,6 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 	apusys_post_exit();
 
 	apu_dpidle_exit();
-
-	apu_timesync_remove();
 
 	ctldev = NULL;
 	initialized = false;

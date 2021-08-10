@@ -243,10 +243,10 @@ static const unsigned int mt8183_mutex_sof[MUTEX_SOF_DSI3 + 1] = {
 
 /* indicate which mutex is used by each pipepline */
 static const unsigned int mt8183_mutex_mdp_offset[MDP_PIPE_MAX] = {
-	[MDP_PIPE_IMGI] = MT8183_MUTEX_MDP_START,
-	[MDP_PIPE_RDMA0] = MT8183_MUTEX_MDP_START + 1,
-	[MDP_PIPE_WPEI] = MT8183_MUTEX_MDP_START + 2,
-	[MDP_PIPE_WPEI2] = MT8183_MUTEX_MDP_START + 3
+	[MT8183_MDP_PIPE_IMGI] = MT8183_MUTEX_MDP_START,
+	[MT8183_MDP_PIPE_RDMA0] = MT8183_MUTEX_MDP_START + 1,
+	[MT8183_MDP_PIPE_WPEI] = MT8183_MUTEX_MDP_START + 2,
+	[MT8183_MDP_PIPE_WPEI2] = MT8183_MUTEX_MDP_START + 3
 };
 
 static const struct mtk_mutex_data mt2701_mutex_driver_data = {

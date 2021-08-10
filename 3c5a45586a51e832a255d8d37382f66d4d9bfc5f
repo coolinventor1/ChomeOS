@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa256118_e017edbb",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-10T00:22:16Z",
+      "side": 1,
+      "message": "Ah, of course. OK, makes sense.",
+      "parentUuid": "b644ef72_9b5c46ff",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec5392c8_ed4614c2",
@@ -150,6 +174,24 @@
       "side": 1,
       "message": "we do `kthread_destroy_worker()` in `msm_gpu_cleanup()`.. which looks like it flushes any outstanding work",
       "parentUuid": "ec5392c8_ed4614c2",
+      "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bf8f22_beafb3e1",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-10T00:22:16Z",
+      "side": 1,
+      "message": "Ah, and since the thread itself doesn\u0027t use any of the stuff below then it\u0027s OK that it\u0027s all cleaned up and freed. OK.",
+      "parentUuid": "be26af0c_851c1173",
       "revId": "3c5a45586a51e832a255d8d37382f66d4d9bfc5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

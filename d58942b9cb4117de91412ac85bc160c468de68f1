@@ -22,6 +22,30 @@
       },
       "revId": "d58942b9cb4117de91412ac85bc160c468de68f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78302ffb_2e8b014a",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2021-08-10T00:44:31Z",
+      "side": 1,
+      "message": "not *requiring* braces was a mistake in the language specification ;-)\n\n(yes, I know, I disagree with checkpatch.. this isn\u0027t the only thing)",
+      "parentUuid": "b1a27afa_2c2aac3a",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "revId": "d58942b9cb4117de91412ac85bc160c468de68f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

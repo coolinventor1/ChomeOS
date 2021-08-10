@@ -45,7 +45,19 @@ static bool is_output_disable(const struct img_compparam *param, u32 count)
 		true;
 }
 
-static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
+static int mdp_get_mutex_list_idx(const struct mtk_mdp_driver_data *data, enum mtk_mdp_pipe_id pipe_id)
+{
+	int i=0;
+	for(i=0; i<data->list_len; i++) {
+		if(pipe_id == data->pipe_id_list[i])
+			return i;
+	}
+
+	return -ENODEV;
+}
+
+
+static int mdp_path_subfrm_require(struct mdp_dev *mdp, struct mdp_path_subfrm *subfrm,
 				   const struct mdp_path *path,
 				   struct mdp_cmd *cmd, u32 count)
 {
@@ -56,6 +68,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	s32 mutex_id = -1;
 	u32 mutex_sof = 0;
 	int index;
+	enum mtk_mdp_comp_id mtk_comp_id = MDP_COMP_NONE;
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
@@ -64,62 +77,48 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		ctx = &path->comps[index];
 		if (is_output_disable(ctx->param, count))
 			continue;
-		switch (ctx->comp->id) {
-		/**********************************************
-		 * Name            MSB LSB
-		 * DISP_MUTEX_MOD   23   0
-		 *
-		 * Specifies which modules are in this mutex.
-		 * Every bit denotes a module. Bit definition:
-		 *  2 mdp_rdma0
-		 *  4 mdp_rsz0
-		 *  5 mdp_rsz1
-		 *  6 mdp_tdshp
-		 *  7 mdp_wrot0
-		 *  8 mdp_wdma
-		 *  13 mdp_color
-		 *  23 mdp_aal
-		 *  24 mdp_ccorr
-		 **********************************************/
+
+		mtk_comp_id = mdp->data->comp_match[ctx->comp->id].public_id;
+		switch (mtk_comp_id) {
 		case MDP_COMP_AAL0:
-			subfrm->mutex_mod |= 1 << 23;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			break;
 		case MDP_COMP_CCORR0:
-			subfrm->mutex_mod |= 1 << 24;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			break;
 		case MDP_COMP_WDMA:
-			subfrm->mutex_mod |= 1 << 8;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WDMA;
 			break;
 		case MDP_COMP_WROT0:
-			subfrm->mutex_mod |= 1 << 7;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WROT0;
 			break;
 		case MDP_COMP_TDSHP0:
-			subfrm->mutex_mod |= 1 << 6;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_TDSHP0;
 			break;
 		case MDP_COMP_RSZ1:
-			subfrm->mutex_mod |= 1 << 5;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ1;
 			break;
 		case MDP_COMP_RSZ0:
-			subfrm->mutex_mod |= 1 << 4;
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ0;
 			break;
 		case MDP_COMP_RDMA0:
-			mutex_id = MDP_PIPE_RDMA0;
-			subfrm->mutex_mod |= 1 << 2;
+			mutex_id = mdp_get_mutex_list_idx(MDP_PIPE_RDMA0);
+			subfrm->mutex_mod |= mdp->data->comp_match[ctx->comp->id].mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RDMA0;
 			break;
 		case MDP_COMP_ISP_IMGI:
-			mutex_id = MDP_PIPE_IMGI;
+			mutex_id = mdp_get_mutex_list_idx(MDP_PIPE_IMGI);
 			break;
 		case MDP_COMP_WPEI:
-			mutex_id = MDP_PIPE_WPEI;
+			mutex_id = mdp_get_mutex_list_idx(MDP_PIPE_WPEI);
 			break;
 		case MDP_COMP_WPEI2:
-			mutex_id = MDP_PIPE_WPEI2;
+			mutex_id = mdp_get_mutex_list_idx(MDP_PIPE_WPEI2);
 			break;
 		default:
 			break;
@@ -234,8 +233,8 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 	return 0;
 }
 
-static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
-				  u32 count)
+static int mdp_path_config_subfrm(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+				  struct mdp_path *path, u32 count)
 {
 	struct mdp_path_subfrm subfrm;
 	const struct img_config *config = path->config;
@@ -248,7 +247,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	//u8 subsys_id = path->mdp_dev->mmsys.subsys_id;
 
 	/* Acquire components */
-	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
+	ret = mdp_path_subfrm_require(mdp, &subfrm, path, cmd, count);
 	if (ret)
 		return ret;
 	/* Enable mux settings */
@@ -327,7 +326,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 
 	/* Config path sub-frames */
 	for (count = 0; count < config->num_subfrms; count++) {
-		ret = mdp_path_config_subfrm(cmd, path, count);
+		ret = mdp_path_config_subfrm(mdp, cmd, path, count);
 		if (ret)
 			return ret;
 	}
@@ -350,7 +349,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 				auto_release_work);
 	mdp = cb_param->mdp;
 
-	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->data->pipe_id_list[MDP_PIPE_RDMA0]]);
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
 
@@ -400,7 +399,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
-		mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+		mtk_mutex_unprepare(mdp->mdp_mutex[mdp->data->pipe_id_list[MDP_PIPE_RDMA0]]);
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 				    cb_param->num_comps);
 
@@ -454,7 +453,7 @@ return 0;
 		goto err_destroy_pkt;
 	}
 
-	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+	mtk_mutex_prepare(mdp->mdp_mutex[mdp->data->pipe_id_list[MDP_PIPE_RDMA0]]);
 	for (i = 0; i < param->config->num_components; i++)
 		mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
 
@@ -499,7 +498,7 @@ return 0;
 	return 0;
 
 err_clock_off:
-	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->data->pipe_id_list[MDP_PIPE_RDMA0]]);
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 						cb_param->num_comps);
 err_destroy_pkt:

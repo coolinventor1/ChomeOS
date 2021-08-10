@@ -131,6 +131,7 @@ struct mtk_mutex_data {
 	const unsigned int mutex_sof_reg;
 	const unsigned int *mutex_mdp_offset;
 	const bool no_clk;
+	unsigned int (*funcPtr)(enum mtk_mdp_pipe_id);
 };
 
 struct mtk_mutex_ctx {

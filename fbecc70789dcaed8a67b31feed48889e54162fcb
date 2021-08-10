@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f8c01d2b_7c5055d7",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-08-10T05:29:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0deb3dc_f2771133",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 21
+      },
+      "revId": "fbecc70789dcaed8a67b31feed48889e54162fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0198d896_903268c8",
         "filename": "drivers/bluetooth/btrtl.c",
         "patchSetId": 2

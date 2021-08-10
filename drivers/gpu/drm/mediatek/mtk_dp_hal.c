@@ -1688,13 +1688,14 @@ void mhal_DPTx_ISR(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_EnableFEC(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	dev_info(mtk_dp->dev, "enable = %d\n", bENABLE);
+	dev_info(mtk_dp->dev, "%s enable = %d\n", __func__, bENABLE);
 	if (bENABLE)
 		msWriteByteMask(mtk_dp,
 			REG_3540_DP_TRANS_P0, BIT0, BIT0); // [0] : FEC Enable
 	else
 		msWriteByteMask(mtk_dp,
 			REG_3540_DP_TRANS_P0, 0, BIT0); // FEC Disable
+	dev_info(mtk_dp->dev, "%s enable = %d done\n", __func__, bENABLE);
 }
 
 void mhal_DPTx_EnableDSC(struct mtk_dp *mtk_dp, bool bENABLE)
@@ -2170,6 +2171,7 @@ void mhal_DPTx_SetTxTrainingPattern(struct mtk_dp *mtk_dp, int  Value)
 void mhal_DPTx_PHY_SetIdlePattern(struct mtk_dp *mtk_dp, bool bENABLE)
 {
 	DPTXDBG("Idle pattern enable(%d)\n", bENABLE);
+	dev_info(mtk_dp->dev, "%s +\n", __func__);
 	if (bENABLE) // if Set TPS1
 		msWriteByteMask(mtk_dp,
 			REG_3580_DP_TRANS_P0 + 1,
@@ -2180,6 +2182,7 @@ void mhal_DPTx_PHY_SetIdlePattern(struct mtk_dp *mtk_dp, bool bENABLE)
 			REG_3580_DP_TRANS_P0 + 1,
 			0x0,
 			0x0F);  // disab
+	dev_info(mtk_dp->dev, "%s -\n", __func__);
 }
 
 void mhal_DPTx_SetFreeSync(struct mtk_dp *mtk_dp, bool bENABLE)

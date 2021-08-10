@@ -573,12 +573,15 @@ static void mdrv_DPTx_StopSentSDP(struct mtk_dp *mtk_dp)
 {
 	u8 ubPkgType;
 
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+
 	for (ubPkgType = DPTx_SDPTYP_ACM ; ubPkgType < DPTx_SDPTYP_MAX_NUM;
 		ubPkgType++)
 		mhal_DPTx_SPKG_SDP(mtk_dp, false, ubPkgType, NULL, NULL);
 
 	mhal_DPTx_SPKG_VSC_EXT_VESA(mtk_dp, false, 0x00, NULL);
 	mhal_DPTx_SPKG_VSC_EXT_CEA(mtk_dp, false, 0x00, NULL);
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 }
 
 int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
@@ -1861,10 +1864,10 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 	enum drm_connector_status ret;
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	ret = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected :
 			connector_status_disconnected;
+
+	dev_info(mtk_dp->dev, "%s \n", __func__, (ret == 1) ? "connected" : "disconnected");
 
 	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
 		return connector_status_connected;
@@ -2163,9 +2166,44 @@ static bool mtk_dp_bridge_mode_fixup(struct drm_bridge *bridge,
 static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
+	u8 bTempBuffer;
+
+	dev_info(mtk_dp->dev, "%s++\n", __func__);
 
 	if (!mtk_dp->enabled)
 		return;
+
+	dev_info(mtk_dp->dev, "%s+\n", __func__);
+
+	if (mhal_DPTx_GetHPDPinLevel(mtk_dp)) {
+		bTempBuffer = 0x2;
+		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, &bTempBuffer, 0x1);
+		mdelay(2);
+	}
+
+	dev_info(mtk_dp->dev, "HPD_DISCON\n");
+	mdrv_DPTx_VideoMute(mtk_dp, true);
+	mdrv_DPTx_AudioMute(mtk_dp, true);
+
+	//mdrv_DPTx_InitVariable(mtk_dp);
+	mhal_DPTx_PHY_SetIdlePattern(mtk_dp, true);
+
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+	if (mtk_dp->has_fec)
+		mhal_DPTx_EnableFEC(mtk_dp, false);
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+	mdrv_DPTx_StopSentSDP(mtk_dp);
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+	//mhal_DPTx_AnalogPowerOnOff(mtk_dp, false);
+
+	if (mtk_dp->dp_tx_clk)
+		clk_disable_unprepare(mtk_dp->dp_tx_clk);
+	if (mtk_dp->edid) {
+		kfree(mtk_dp->edid);
+		mtk_dp->edid = NULL;
+	}
+
+	dev_info(mtk_dp->dev, "%s-\n", __func__);
 
 	mtk_dp->enabled = false;
 }
@@ -2174,8 +2212,12 @@ static void mtk_dp_bridge_post_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 
+	dev_info(mtk_dp->dev, "%s +\n", __func__);
+
 	if (!mtk_dp->powered)
 		return;
+
+	dev_info(mtk_dp->dev, "%s -\n", __func__);
 
 	mtk_dp->powered = false;
 }
@@ -2528,7 +2570,6 @@ static int mtk_dp_suspend(struct device *dev)
 	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mhal_DPTx_AnalogPowerOnOff(mtk_dp, false);
-	mhal_DPTx_HPDInterruptEnable(mtk_dp, false);
 
 	pm_runtime_put_sync(dev);
 
@@ -2541,9 +2582,7 @@ static int mtk_dp_resume(struct device *dev)
 
 	pm_runtime_get_sync(dev);
 
-	mdrv_DPTx_InitPort(mtk_dp);
 	mhal_DPTx_AnalogPowerOnOff(mtk_dp, true);
-	mhal_DPTx_HPDInterruptEnable(mtk_dp, true);
 
 	return 0;
 }

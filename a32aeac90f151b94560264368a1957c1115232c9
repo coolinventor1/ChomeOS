@@ -33,6 +33,24 @@
       "message": "Since KASAN warning does not require an immediate fix, IMO we can put this in Cherry ToT for now and see if people have better approach for the issue.",
       "revId": "a32aeac90f151b94560264368a1957c1115232c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5dd39f_4935818c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-08-10T08:24:21Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "b476ac29_c9469021",
+      "revId": "a32aeac90f151b94560264368a1957c1115232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

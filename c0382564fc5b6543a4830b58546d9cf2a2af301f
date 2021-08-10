@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedd7659_9ea8266a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-10T12:59:25Z",
+      "side": 1,
+      "message": "LTS merge-approval completed, and it\u0027s in sync now with 278 already submmitted. Please review now.",
+      "revId": "c0382564fc5b6543a4830b58546d9cf2a2af301f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

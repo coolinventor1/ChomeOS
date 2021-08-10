@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8da4dfc_bb003443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-10T19:46:13Z",
+      "side": 1,
+      "message": "Wow, different error this time around. CQ+1 ... rinse ... repeat ...\nIf that fails, time for crosoncall again.",
+      "revId": "cbd5065887110d178ba8d9839e8c99d2a2cd595f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

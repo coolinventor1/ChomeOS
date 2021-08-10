@@ -114,7 +114,7 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	dev_info(apu->dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d,"
-		 "rpmsg_id=%d, rpmsg_len=%d\n", __func__,
+		 "rpmsg_id=0x%x, rpmsg_len=0x%x\n", __func__,
 		 id, len, hdr.csum, hdr.serial_no, ((unsigned int *)data)[0],
 		 ((unsigned int *)data)[1]);
 
@@ -147,7 +147,7 @@ unlock_mutex:
 
 	dev_info(apu->dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, "
-		 "rpmsg_id=%d, rpmsg_len=%d elapse=%lld\n", __func__,
+		 "rpmsg_id=0x%x, rpmsg_len=0x%x elapse=%lld\n", __func__,
 		 id, len, hdr.csum, hdr.serial_no, ((unsigned int *)data)[0],
 		 ((unsigned int *)data)[1], timespec64_to_ns(&ts));
 
@@ -269,7 +269,7 @@ ack_irq:
 
 	dev_info(apu->dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, "
-		 "rpmsg_id=%d, rpmsg_len=%d elapse=%lld\n", __func__,
+		 "rpmsg_id=0x%x, rpmsg_len=0x%x elapse=%lld\n", __func__,
 		 id, len, hdr.csum, hdr.serial_no, temp_buf[0], temp_buf[1],
 		 timespec64_to_ns(&ts));
 

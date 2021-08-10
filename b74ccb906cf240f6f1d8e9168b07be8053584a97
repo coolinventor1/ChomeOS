@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6920972_36303468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-10T13:22:53Z",
+      "side": 1,
+      "message": "Hi Abhishek,\n\nBased on the limit of mac80211 code for DFS channel and earlier discussion on issue tracker, I think this patch is not suitable to upstream. Thanks!",
+      "parentUuid": "65ac2b47_a72f95d0",
+      "revId": "b74ccb906cf240f6f1d8e9168b07be8053584a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7e8791c_c82625d0",
         "filename": "drivers/net/wireless/realtek/rtw88/main.c",
         "patchSetId": 2

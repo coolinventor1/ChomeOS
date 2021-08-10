@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced4d084_98a3d2fc",
+        "filename": "drivers/media/pci/intel/ipu-psys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-10T02:22:13Z",
+      "side": 1,
+      "message": "\u003e CHECK:UNCOMMENTED_DEFINITION: spinlock_t definition without comment\n\nPlease fix.",
+      "parentUuid": "d2930069_a8576dc8",
+      "revId": "884aee84a08468e272afd2b92bbb3d6ffb13e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a772cb_c6ebb826",

@@ -211,6 +211,10 @@
 	status = "okay";
 };
 
+&remoteproc_wpss {
+       status = "okay";
+};
+
 &sdhc_1 {
 	status = "okay";
 

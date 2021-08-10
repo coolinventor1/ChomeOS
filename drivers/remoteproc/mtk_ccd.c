@@ -7,6 +7,7 @@
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/remoteproc.h>
+#include <linux/slab.h>
 #include <linux/platform_data/mtk_ccd.h>
 #include <linux/remoteproc/mtk_ccd_mem.h>
 #include <linux/rpmsg/mtk_ccd_rpmsg.h>
@@ -207,47 +208,68 @@ static long ccd_unlocked_ioctl(struct file *filp, unsigned int cmd,
 	long ret = 0;
 	struct mtk_ccd *ccd = (struct mtk_ccd *)filp->private_data;
 	unsigned char *user_addr = (unsigned char *)arg;
-	struct ccd_master_listen_item listen_obj;
-	struct ccd_worker_item read_obj, write_obj;
-	struct ccd_master_status_item master_obj;
+	struct ccd_master_listen_item *listen_obj;
+	struct ccd_worker_item *read_obj, *write_obj;
+	struct ccd_master_status_item *master_obj;
 
 	switch (cmd) {
 	case IOCTL_CCD_MASTER_INIT:
 		dev_info(ccd->dev, "enter IOCTL_CCD_MASTER_INIT\n");
-		memset(&master_obj, 0, sizeof(master_obj));
-		master_obj.state = CCD_MASTER_ACTIVE;
+		master_obj = kzalloc(sizeof(master_obj), GFP_KERNEL);
+		if (!master_obj)
+			return -ENOMEM;
+
+		master_obj->state = CCD_MASTER_ACTIVE;
 		/*  TBD: Protect by lock? */
 		ccd->master_status.state = CCD_MASTER_ACTIVE;
 
-		ret = copy_to_user(user_addr, &master_obj,
+		ret = copy_to_user(user_addr, master_obj,
 				   sizeof(master_obj));
+		kfree(master_obj);
 		break;
 	case IOCTL_CCD_MASTER_DESTROY:
 		dev_info(ccd->dev, "enter IOCTL_CCD_MASTER_DESTROY\n");
-		ret = copy_from_user(&master_obj, user_addr,
+		master_obj = kzalloc(sizeof(master_obj), GFP_KERNEL);
+		if (!master_obj)
+			return -ENOMEM;
+
+		ret = copy_from_user(master_obj, user_addr,
 				     sizeof(master_obj));
 		/*  TBD: Protect by lock? */
-		ccd->master_status.state = master_obj.state;
+		ccd->master_status.state = master_obj->state;
+		kfree(master_obj);
 		break;
 	case IOCTL_CCD_MASTER_LISTEN:
-		memset(&listen_obj, 0, sizeof(listen_obj));
-		ccd_master_listen(ccd, &listen_obj);
+		listen_obj = kzalloc(sizeof(listen_obj), GFP_KERNEL);
+		if (!listen_obj)
+			return -ENOMEM;
 
-		ret = copy_to_user(user_addr, &listen_obj,
+		ccd_master_listen(ccd, listen_obj);
+		ret = copy_to_user(user_addr, listen_obj,
 				   sizeof(struct ccd_master_listen_item));
+		kfree(listen_obj);
 		break;
 	case IOCTL_CCD_WORKER_READ:
-		ret = copy_from_user(&read_obj, user_addr,
-				     sizeof(struct ccd_worker_item));
-		ccd_worker_read(ccd, &read_obj);
+		read_obj = kzalloc(sizeof(read_obj), GFP_KERNEL);
+		if (!read_obj)
+			return -ENOMEM;
 
-		ret = copy_to_user(user_addr, &read_obj,
+		ret = copy_from_user(read_obj, user_addr,
+				     sizeof(struct ccd_worker_item));
+		ccd_worker_read(ccd, read_obj);
+		ret = copy_to_user(user_addr, read_obj,
 				   sizeof(struct ccd_worker_item));
+		kfree(read_obj);
 		break;
 	case IOCTL_CCD_WORKER_WRITE:
-		ret = copy_from_user(&write_obj, user_addr,
+		write_obj = kzalloc(sizeof(write_obj), GFP_KERNEL);
+		if (!write_obj)
+			return -ENOMEM;
+
+		ret = copy_from_user(write_obj, user_addr,
 				     sizeof(struct ccd_worker_item));
-		ccd_worker_write(ccd, &write_obj);
+		ccd_worker_write(ccd, write_obj);
+		kfree(write_obj);
 		break;
 	default:
 		dev_dbg(ccd->dev, "Unknown ioctl\n");

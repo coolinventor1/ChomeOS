@@ -288,11 +288,13 @@ static void mtk_ccd_dmabuf_ops_release(struct dma_buf *dbuf)
 	mtk_ccd_buf_put(dbuf->priv);
 }
 
-static void *mtk_ccd_dmabuf_ops_kmap(struct dma_buf *dbuf, unsigned long pgnum)
-{
-	struct mtk_ccd_buf *buf = dbuf->priv;
-	return buf->vaddr ? buf->vaddr + pgnum * PAGE_SIZE : NULL;
-}
+/* Bibby: unused function
+ * static void *mtk_ccd_dmabuf_ops_kmap(struct dma_buf *dbuf, unsigned long pgnum)
+ * {
+ *	struct mtk_ccd_buf *buf = dbuf->priv;
+ *	return buf->vaddr ? buf->vaddr + pgnum * PAGE_SIZE : NULL
+ *	}
+ */
 
 static int mtk_ccd_dmabuf_ops_vmap(struct dma_buf *dbuf, struct dma_buf_map *map)
 {
@@ -505,7 +507,7 @@ int mtk_ccd_get_fd(struct mtk_ccd *ccd, struct mtk_ccd_buf *buf, int ori_fd)
 	struct task_struct *task = NULL;
 	struct files_struct *f = NULL;
 	struct sighand_struct *sighand = NULL;
-	spinlock_t      siglock;
+	spinlock_t siglock;
 	struct dma_buf *dbuf;
 
 	dbuf = mtk_ccd_get_dmabuf(buf, O_RDWR);
@@ -515,8 +517,8 @@ int mtk_ccd_get_fd(struct mtk_ccd *ccd, struct mtk_ccd_buf *buf, int ori_fd)
 
 	mtk_ccd_get_serivce(ccd, &task, &f);
 	if (task == NULL || f == NULL ||
-		probe_kernel_address(&task->sighand, sighand) ||
-		probe_kernel_address(&task->sighand->siglock, siglock))
+		get_kernel_nofault(sighand, &task->sighand) ||
+		get_kernel_nofault(siglock, &task->sighand->siglock))
 		return -EMFILE;
 
 	dev_info(ccd->dev, "Master pid: %d, tgid: %d\n", task->pid, task->tgid);

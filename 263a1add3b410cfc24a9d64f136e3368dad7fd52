@@ -34,6 +34,24 @@
       "parentUuid": "8772b5c9_50dd6a64",
       "revId": "263a1add3b410cfc24a9d64f136e3368dad7fd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ddd48f_ef475d79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-10T08:13:29Z",
+      "side": 1,
+      "message": "Looks like I had a stale repo. After a repo sync everything appeared.",
+      "parentUuid": "4460c111_d7a88a8e",
+      "revId": "263a1add3b410cfc24a9d64f136e3368dad7fd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

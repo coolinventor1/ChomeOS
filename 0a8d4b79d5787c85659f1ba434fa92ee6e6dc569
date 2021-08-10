@@ -1,0 +1,23 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b934c7dd_3ff2d48b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-10T02:20:22Z",
+      "side": 1,
+      "message": "total: 0 errors, 0 warnings, 0 checks, 26 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
+      "revId": "0a8d4b79d5787c85659f1ba434fa92ee6e6dc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

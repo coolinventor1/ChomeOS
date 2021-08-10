@@ -72,6 +72,10 @@ properties:
     $ref: /schemas/types.yaml#/definitions/phandle
     description: a phandle to the smi-common node above. Only for sub-common.
 
+  mediatek,smi_sub_common:
+    type: boolean
+    description: Indicate if this is smi-sub-common.
+
 required:
   - compatible
   - reg
@@ -107,6 +111,7 @@ allOf:
     then:
       required:
         - mediatek,smi
+        - mediatek,smi_sub_common
       properties:
         clock:
           items:
@@ -117,9 +122,6 @@ allOf:
             - const: apb
             - const: smi
             - const: gals0
-    else:
-      properties:
-        mediatek,smi: false
 
   - if:  # for gen2 HW that have gals
       properties:

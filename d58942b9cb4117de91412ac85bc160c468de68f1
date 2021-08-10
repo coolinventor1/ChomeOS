@@ -46,6 +46,30 @@
       },
       "revId": "d58942b9cb4117de91412ac85bc160c468de68f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a5ec7b_c926840c",
+        "filename": "drivers/gpu/drm/msm/msm_gpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-10T15:12:39Z",
+      "side": 1,
+      "message": "\u003e not *requiring* braces was a mistake in the language specification ;-)\n\nI\u0027d tend to agree.\n\n\n\u003e (yes, I know, I disagree with checkpatch.. this isn\u0027t the only thing)\n\nFrom my experience it\u0027s more important to have a codebase in a single style than for that style to be one I like. ;-) In any case you\u0027re the upstream maintainer here so it\u0027s really up to you. You hit Autosubmit so I\u0027m going to send this in.",
+      "parentUuid": "78302ffb_2e8b014a",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 11
+      },
+      "revId": "d58942b9cb4117de91412ac85bc160c468de68f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

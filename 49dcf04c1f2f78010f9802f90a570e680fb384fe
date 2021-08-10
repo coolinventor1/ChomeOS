@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bdf560_8cedd6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "Added in the commit message.",
+      "parentUuid": "951e2185_d83a6c71",
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8de8603c_b10d2189",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9cfc5d7_1173de01",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "The link is on line 4 above.\n\nUnfortunately, the android BQR spec does not specify the version explicitly. So we are not able to describe what version this change is mapped to.",
+      "parentUuid": "8de8603c_b10d2189",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91e0ddef_168b55d6",
         "filename": "drivers/bluetooth/btandroid.c",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-09T22:01:16Z",
       "side": 1,
       "message": "If the opcode is fixed, please annotate the reference. Same for the macros below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 59
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d52ee2_4d5dc572",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e0ddef_168b55d6",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d18182ce_82d22ae3",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "Yoni preferred the 1-second period. However, Intel strongly recommended a period not less than 5 seconds. Hence, we chose 5 second as the period.\n\nAs an audio break is usually at second or sub-second level, I think the 5-second period is an acceptable compromise between the resolution precision and the corresponding overhead.\n\nWe can make the interval configurable if there is a need later. Thanks.",
+      "parentUuid": "771ef4f7_64404ffe",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cecb458_a60d48c2",
         "filename": "drivers/bluetooth/btandroid.c",
         "patchSetId": 2
@@ -100,6 +190,30 @@
       "writtenOn": "2021-08-09T22:01:16Z",
       "side": 1,
       "message": "struct android_bqr_cp cp \u003d {0};\n\ncp.report_action \u003d REPORT_ACTION_CLEAR;",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd47276_fba5319c",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cecb458_a60d48c2",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -123,6 +237,30 @@
       "writtenOn": "2021-08-09T22:01:16Z",
       "side": 1,
       "message": "Perhaps (1) or (2) for simplicity?\n(1)\nreturn enabled ? enable_quality_report(hdev) :\n                 disable_quality_report(hdev);\n(2)\nif (enable)\n\treturn enable_quality_report(hdev);\nreturn disable_quality_report(hdev);",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c169fa_b6f9e93e",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T09:44:55Z",
+      "side": 1,
+      "message": "For (1): If the ternary conditional can fit in one line, I will use it. Otherwise, the readability is not as clear as the if-else block.\n\nFor (2): we have the same expression in btintel.c to enable/disable the Intel telemetry events. The upstream maintainers were okay with the usage of such if-else block which makes the two enable/disable statements clear.",
+      "parentUuid": "14597eee_25feb7d1",
       "range": {
         "startLine": 93,
         "startChar": 0,

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0deb3dc_f2771133",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T04:25:39Z",
+      "side": 1,
+      "message": "Most of the work in this function are about setting quirks. It looks good to me to keep its original name.\n\nAnother related patch about setting up hdev-\u003eset_quality_report is being reviewed in upstream. Maybe the upstream maintainers prefer to use a quirk to indicate if the quality report is supported. In that case, we will need to set a quirk here instead of setting up the callback. So let\u0027s keep the function name here for now if it is okay with you.",
+      "parentUuid": "f874f3c7_330d74e7",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 21
+      },
+      "revId": "fbecc70789dcaed8a67b31feed48889e54162fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0198d896_903268c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-06T02:27:26Z",
       "side": 1,
       "message": "If use unsupported BQR chip, will it get blocking here?\nIf here not blocking in error return case, would you think about add RTL8852A together?\nBecause RTL8852AE will support it in the next.\nOr if you prefer to add the RTL8852AE in next time, then it\u0027s fine.",
+      "range": {
+        "startLine": 698,
+        "startChar": 29,
+        "endLine": 698,
+        "endChar": 57
+      },
+      "revId": "fbecc70789dcaed8a67b31feed48889e54162fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cc4486_62f6b5e2",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-10T04:25:39Z",
+      "side": 1,
+      "message": "There would not be anything harmful except some error messages emitted in the system log.\n\nFor 8852AE, let\u0027s enable it when it is ready. Thanks.",
+      "parentUuid": "0198d896_903268c8",
       "range": {
         "startLine": 698,
         "startChar": 29,

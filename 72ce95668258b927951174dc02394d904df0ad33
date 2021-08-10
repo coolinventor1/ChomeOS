@@ -63,6 +63,30 @@
       },
       "revId": "72ce95668258b927951174dc02394d904df0ad33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9268749_1019d96c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-10T21:01:10Z",
+      "side": 1,
+      "message": "Oh weird. I thought it moved to it for all.",
+      "parentUuid": "b7c60d2f_8269ab59",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 9
+      },
+      "revId": "72ce95668258b927951174dc02394d904df0ad33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

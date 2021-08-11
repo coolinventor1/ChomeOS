@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f577d90f_5683471a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-11T22:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a712bb24_1075445d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f301567_4efc2baf",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81bab58_8ddf4e67",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-11T22:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f301567_4efc2baf",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b71b53fa_e2273561",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-11T20:13:32Z",
       "side": 1,
       "message": "We probably ought to enable the driver for this node on qcom config. But I also wonder if it even works. I think in some bug Doug was talking about how it won\u0027t work for us because of how we control chipselect, so maybe we should make it status \u003d \"disabled\"?",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 2
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4027ce54_470670d1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-11T22:32:57Z",
+      "side": 1,
+      "message": "ok, let\u0027s mark it as disabled for now. Anyway it\u0027s currently only \u0027used\u0027 by i2c1 and that is configured in sc7280.dtsi, which in this combination seems odd. Their downstream (and sometimes upstream too) DTs are such a mess ...",
+      "parentUuid": "b71b53fa_e2273561",
       "range": {
         "startLine": 714,
         "startChar": 0,

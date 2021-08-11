@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38258bdd_cd1aca12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-11T20:17:17Z",
+      "side": 1,
+      "message": "Hi Prashant, can you +2 these 2 patches too? These the same patches as 5.10, only 2 cosmetic conflicts fixed. ",
+      "revId": "e789ba77eb27834230e5aca84d156d7f46d02c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

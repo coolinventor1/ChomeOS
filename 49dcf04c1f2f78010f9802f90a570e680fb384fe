@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187f9bb2_0eb3b039",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-11T10:59:54Z",
+      "side": 1,
+      "message": "Yes, I am confirming with the Android team. Will reply when getting the answer. Thanks.",
+      "parentUuid": "7730d597_8f9cf404",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91e0ddef_168b55d6",
         "filename": "drivers/bluetooth/btandroid.c",
         "patchSetId": 2
@@ -215,6 +239,30 @@
       "side": 1,
       "message": "What is the reason behind Intel\u0027s recommendation?",
       "parentUuid": "d18182ce_82d22ae3",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442cdab2_30620066",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-11T10:59:54Z",
+      "side": 1,
+      "message": "We set the period to 1 second initially. Chethan worried that the short period may interfere with the normal operation of the controller. That was why he asked us to use a period of 5 seconds (or 20 seconds if 5 seconds turn out to result in issues...)",
+      "parentUuid": "325a0930_17c7a5f0",
       "range": {
         "startLine": 37,
         "startChar": 0,

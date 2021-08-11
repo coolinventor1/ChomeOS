@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71b53fa_e2273561",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-11T20:13:32Z",
+      "side": 1,
+      "message": "We probably ought to enable the driver for this node on qcom config. But I also wonder if it even works. I think in some bug Doug was talking about how it won\u0027t work for us because of how we control chipselect, so maybe we should make it status \u003d \"disabled\"?",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 2
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a04804_ffe8f35c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-11T17:15:27Z",
+      "side": 1,
+      "message": "Getting penaltized again by the system. Sigh. I keep forgetting that a rebase is a no-no nowadays. I\u0027ll drop this patch shortly unless someone approves it (because I can\u0027t do it anymore).\n",
+      "revId": "5eae29bc39ca66653818a2d66e93c19c7129743f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

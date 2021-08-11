@@ -547,7 +547,6 @@ extern int iommu_domain_window_enable(struct iommu_domain *domain, u32 wnd_nr,
 extern void iommu_domain_window_disable(struct iommu_domain *domain, u32 wnd_nr);
 
 void iommu_set_dma_strict(void);
-bool iommu_get_dma_strict(struct iommu_domain *domain);
 
 extern int report_iommu_fault(struct iommu_domain *domain, struct device *dev,
 			      unsigned long iova, int flags);

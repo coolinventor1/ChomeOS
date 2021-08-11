@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a712bb24_1075445d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-11T22:11:56Z",
+      "side": 1,
+      "message": "Ah here it is. Can we move it into herobrine.dtsi instead? If we need to do the bus swizzle we can move it back here but probably we can avoid it for now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f301567_4efc2baf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-11T22:11:56Z",
+      "side": 1,
+      "message": "Where is the sc7280.dtsi include?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "e0c467735d3b47111e9371a4b2d7ee30646bd38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b71b53fa_e2273561",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 7

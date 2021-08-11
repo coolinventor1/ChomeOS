@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a54f795_9e93a449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-11T17:27:06Z",
+      "side": 1,
+      "message": "ping - we\u0027re waiting on graphics folks at least ACK this stack (Mali midgard on kernel 5.10)",
+      "revId": "cec4423d0f73aa6ec7962a23fa8b0fca83880d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

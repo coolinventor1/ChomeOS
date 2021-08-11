@@ -16,6 +16,23 @@
       "message": "This is an interesting one. Matthias, do you want to boot test this, or should we just send it in? I wonder if we want the other patches in this series as well...",
       "revId": "2af0ddeee3c4d3a4c69ab2526d08b7a858e3685c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00a7b43_737f6ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-11T00:03:37Z",
+      "side": 1,
+      "message": "This breaks reboot upstream",
+      "revId": "2af0ddeee3c4d3a4c69ab2526d08b7a858e3685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "missing b:",
       "revId": "f34d2dc844f2a4d329d119d480b9c5b4b1688e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874b1452_4c2e350d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292589
+      },
+      "writtenOn": "2021-08-11T19:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92ee4c1_8c80b164",
+      "revId": "f34d2dc844f2a4d329d119d480b9c5b4b1688e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

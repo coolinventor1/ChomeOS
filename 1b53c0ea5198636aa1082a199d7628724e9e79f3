@@ -85,6 +85,23 @@
       "parentUuid": "e20cefe5_66d85242",
       "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515f1915_3472e362",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2021-08-12T13:45:13Z",
+      "side": 1,
+      "message": "I hope the topology here is a generic one with 2-channel. Your 4-channel one could be added to the sof_tplg_table[] in sof-pci-dev.c in a separate patch.",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -755,34 +755,34 @@ static int mt8195_dai_link_fixup(struct snd_soc_pcm_runtime *rtd,
 {
 	int i, j, ret = 0;
 	struct snd_soc_card *card = rtd->card;
+	struct snd_soc_dai_link *sof_dai_link = NULL;
+	struct snd_soc_pcm_runtime *runtime;
+	struct snd_soc_dai *cpu_dai;
 
 	for (i = 0; i < ARRAY_SIZE(g_sof_conn_streams); i++) {
 		const struct sof_conn_stream *conn = &g_sof_conn_streams[i];
 
-		if (!strcmp(rtd->dai_link->name, conn->normal_link)) {
-			struct snd_soc_dai_link *sof_dai_link = NULL;
-			struct snd_soc_pcm_runtime *runtime;
+		if (strcmp(rtd->dai_link->name, conn->normal_link))
+			continue;
 
-			for_each_card_rtds(card, runtime) {
-				if (!strcmp(runtime->dai_link->name, conn->sof_link)) {
-					struct snd_soc_dai *cpu_dai;
+		for_each_card_rtds(card, runtime) {
+			if (strcmp(runtime->dai_link->name, conn->sof_link))
+				continue;
 
-					for_each_rtd_cpu_dais(runtime, j, cpu_dai) {
-						if (cpu_dai->stream_active[conn->stream_dir] > 0) {
-							sof_dai_link = runtime->dai_link;
-							break;
-						}
-					}
+			for_each_rtd_cpu_dais(runtime, j, cpu_dai) {
+				if (cpu_dai->stream_active[conn->stream_dir] > 0) {
+					sof_dai_link = runtime->dai_link;
 					break;
 				}
 			}
+			break;
+		}
 
-			if (sof_dai_link && sof_dai_link->be_hw_params_fixup) {
-				ret = sof_dai_link->be_hw_params_fixup(runtime, params);
-				if (!strcmp(rtd->dai_link->name, "ETDM2_IN_BE") ||
-				    !strcmp(rtd->dai_link->name, "ETDM1_OUT_BE")) {
-					mt8195_etdm_hw_params_fixup(runtime, params);
-				}
+		if (sof_dai_link && sof_dai_link->be_hw_params_fixup) {
+			ret = sof_dai_link->be_hw_params_fixup(runtime, params);
+			if (!strcmp(rtd->dai_link->name, "ETDM2_IN_BE") ||
+			    !strcmp(rtd->dai_link->name, "ETDM1_OUT_BE")) {
+				mt8195_etdm_hw_params_fixup(runtime, params);
 			}
 			break;
 		}
@@ -802,8 +802,7 @@ static int mt8195_mt6359_rt1019_rt5682_card_late_probe(struct snd_soc_card *card
 		for (i = 0; i < runtime->num_components; i++) {
 			if (!runtime->components[i]->driver->name)
 				continue;
-			if (!strcmp(runtime->components[i]->driver->name,
-			    "sof-audio-component")) {
+			if (!strcmp(runtime->components[i]->driver->name, "sof-audio-component")) {
 				sof_comp = runtime->components[i];
 				break;
 			}

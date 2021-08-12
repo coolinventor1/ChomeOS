@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "912a0305_3e8e7d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-08-12T11:15:43Z",
+      "side": 1,
+      "message": "Judy could you please provide the pointer to previous upstream discussion regarding 4 speakers?\nthanks!",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e20cefe5_66d85242",

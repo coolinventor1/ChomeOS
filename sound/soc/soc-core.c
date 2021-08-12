@@ -593,7 +593,10 @@ int snd_soc_suspend(struct device *dev)
 		if (rtd->dai_link->ignore_suspend)
 			continue;
 
-		snd_pcm_suspend_all(rtd->pcm);
+		if (rtd->dai_link->extended_suspend_resume)
+			snd_pcm_extended_suspend_all(rtd->pcm);
+		else
+			snd_pcm_suspend_all(rtd->pcm);
 	}
 
 	snd_soc_card_suspend_pre(card);
@@ -672,6 +675,7 @@ static void soc_resume_deferred(struct work_struct *work)
 	struct snd_soc_card *card =
 			container_of(work, struct snd_soc_card,
 				     deferred_resume_work);
+	struct snd_soc_pcm_runtime *rtd;
 	struct snd_soc_component *component;
 
 	/*
@@ -692,6 +696,16 @@ static void soc_resume_deferred(struct work_struct *work)
 	}
 
 	soc_dapm_suspend_resume(card, SND_SOC_DAPM_STREAM_RESUME);
+
+	for_each_card_rtds(card, rtd) {
+		if (!rtd->dai_link->extended_suspend_resume)
+			continue;
+
+		if (rtd->dai_link->ignore_suspend)
+			continue;
+
+		snd_pcm_extended_resume_all(rtd->pcm);
+	}
 
 	/* unmute any active DACs */
 	soc_playback_digital_mute(card, 0);

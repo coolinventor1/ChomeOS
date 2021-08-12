@@ -697,6 +697,15 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
 
 	snd_pcm_sync_stop(substream, true);
 
+	if (params) {
+		kfree(runtime->params);
+		runtime->params = kmemdup(params, sizeof(struct snd_pcm_hw_params), GFP_KERNEL);
+	} else {
+		params = runtime->params;
+	}
+	if (!runtime->params)
+		return -ENOMEM;
+
 	params->rmask = ~0U;
 	err = snd_pcm_hw_refine(substream, params);
 	if (err < 0)
@@ -1767,6 +1776,98 @@ static int snd_pcm_resume(struct snd_pcm_substream *substream)
 	return snd_pcm_action_lock_irq(&snd_pcm_action_resume, substream,
 				       ACTION_ARG_IGNORE);
 }
+
+static int snd_pcm_prepare(struct snd_pcm_substream *substream,
+			   struct file *file);
+
+/**
+ * snd_pcm_extended_suspend_all - stop running streams and clear HW configuration
+ * @pcm: the PCM instance
+ *
+ * After this call, all streams are in state allowing for system suspend.
+ *
+ * Return: Zero if successful (or @pcm is %NULL), or a negative error code.
+ */
+int snd_pcm_extended_suspend_all(struct snd_pcm *pcm)
+{
+	struct snd_pcm_substream *substream;
+	int stream, err = 0;
+
+	if (!pcm)
+		return 0;
+
+	for (stream = 0; stream < 2; stream++) {
+		for (substream = pcm->streams[stream].substream;
+		     substream; substream = substream->next) {
+			/* FIXME: the open/close code should lock this as well */
+			if (substream->runtime == NULL)
+				continue;
+
+			/*
+			 * Skip BE dai link PCM's that are internal and may
+			 * not have their substream ops set.
+			 */
+			if (!substream->ops)
+				continue;
+
+			/* need to stop stream before calling hw_free */
+			err = snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
+			if (err < 0 && err != -EBUSY)
+				return err;
+
+			err = snd_pcm_hw_free(substream, false);
+			if (err < 0 && err != -EBUSY)
+				return err;
+		}
+	}
+	return 0;
+}
+EXPORT_SYMBOL(snd_pcm_extended_suspend_all);
+
+/**
+ * snd_pcm_extended_resume_all - restore HW configuration and prepare streams
+ * @pcm: the PCM instance
+ *
+ * After this call, all streams are in state allowing for playback after system resume.
+ *
+ * Return: Zero if successful (or @pcm is %NULL), or a negative error code.
+ */
+int snd_pcm_extended_resume_all(struct snd_pcm *pcm)
+{
+	struct snd_pcm_substream *substream;
+	int stream, err = 0;
+
+	if (!pcm)
+		return 0;
+
+	for (stream = 0; stream < 2; stream++) {
+		for (substream = pcm->streams[stream].substream;
+		     substream; substream = substream->next) {
+			/* FIXME: the open/close code should lock this as well */
+			if (substream->runtime == NULL)
+				continue;
+
+			/*
+			 * Skip BE dai link PCM's that are internal and may
+			 * not have their substream ops set.
+			 */
+			if (!substream->ops)
+				continue;
+
+			/* restore saved hw_params */
+			err = snd_pcm_hw_params(substream, NULL, false);
+			if (err < 0 && err != -EBUSY)
+				return err;
+
+			/* prepare streams for resume */
+			err = snd_pcm_prepare(substream, NULL);
+			if (err < 0 && err != -EBUSY)
+				return err;
+		}
+	}
+	return 0;
+}
+EXPORT_SYMBOL(snd_pcm_extended_resume_all);
 
 #else
 

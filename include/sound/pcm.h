@@ -356,6 +356,8 @@ struct snd_pcm_runtime {
 	u64 hw_ptr_wrap;                /* offset for hw_ptr due to boundary wrap-around */
 
 	/* -- HW params -- */
+	struct snd_pcm_hw_params *params;	/* for extended resume */
+
 	snd_pcm_access_t access;	/* access mode */
 	snd_pcm_format_t format;	/* SNDRV_PCM_FORMAT_* */
 	snd_pcm_subformat_t subformat;	/* subformat */
@@ -567,8 +569,18 @@ int snd_pcm_drain_done(struct snd_pcm_substream *substream);
 int snd_pcm_stop_xrun(struct snd_pcm_substream *substream);
 #ifdef CONFIG_PM
 int snd_pcm_suspend_all(struct snd_pcm *pcm);
+int snd_pcm_extended_suspend_all(struct snd_pcm *pcm);
+int snd_pcm_extended_resume_all(struct snd_pcm *pcm);
 #else
 static inline int snd_pcm_suspend_all(struct snd_pcm *pcm)
+{
+	return 0;
+}
+static inline int snd_pcm_extended_suspend_all(struct snd_pcm *pcm)
+{
+	return 0;
+}
+static inline int snd_pcm_extended_resume_all(struct snd_pcm *pcm)
 {
 	return 0;
 }

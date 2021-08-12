@@ -718,6 +718,14 @@ struct snd_soc_dai_link {
 	 */
 	unsigned int stop_dma_first:1;
 
+	/*
+	 * This flag changes behaviour of suspend and resume flow.
+	 * Instead of calling SNDRV_PCM_TRIGGER_SUSPEND and SNDRV_PCM_TRIGGER_RESUME on each
+	 * stream it causes call to hw_free on suspend and hw_params and prepare on resume.
+	 * This is needed when HW needs to be reconfigured from scratch on resume.
+	 */
+	unsigned int extended_suspend_resume:1;
+
 #ifdef CONFIG_SND_SOC_TOPOLOGY
 	struct snd_soc_dobj dobj; /* For topology */
 #endif

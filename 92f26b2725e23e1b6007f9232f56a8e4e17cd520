@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e41c09c_89e78cb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-12T19:15:07Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure why I chose common.config (which means, all x86_64 -- even Intel boards). I could have just as well chosen chromeos-amd-stoneyridge.flavour.config (and maybe chromiumos-x86_64.flavour.config too, which is a mostly-not-used-by-Chrome-OS superset config, intended to work on \"everything\"; I think it\u0027s used for amd64-generic, which folks might use on non-Chrome PC hardware).",
+      "range": {
+        "startLine": 9,
+        "startChar": 35,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "92f26b2725e23e1b6007f9232f56a8e4e17cd520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31993eb3_5d5b885d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-12T19:15:07Z",
+      "side": 1,
+      "message": "FWIW, this TEST fails on your current upload, because of the missing Kconfig file. But once you get the other CLs right, this one will work too.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "92f26b2725e23e1b6007f9232f56a8e4e17cd520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

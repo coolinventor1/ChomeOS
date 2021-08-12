@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c53ea0ca_001a3900",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5193,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T15:14:23Z",
+      "side": 1,
+      "message": "Actually I may be lost here, it doesn\u0027t seem that EPT can directly cause a page fault?",
+      "parentUuid": "4465f0f7_521b6fac",
+      "range": {
+        "startLine": 5193,
+        "startChar": 4,
+        "endLine": 5193,
+        "endChar": 46
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f817c3f6_14c5f0d2",
         "filename": "arch/x86/kvm/vmx/vmx.c",
         "patchSetId": 1

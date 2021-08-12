@@ -78,6 +78,7 @@ struct cmdq {
 	bool			suspended;
 	u8			shift_pa;
 	u32			gce_num;
+	spinlock_t		lock;
 };
 
 struct gce_plat {
@@ -93,6 +94,32 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+static void cmdq_clk_enable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	for (i = 0; i < cmdq->gce_num; i++)
+		WARN_ON(clk_enable(cmdq->clock[i]) < 0);
+
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
+
+static void cmdq_clk_disable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	for (i = 0; i < cmdq->gce_num; i++)
+		clk_disable(cmdq->clock[i]);
+
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -123,15 +150,13 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		WARN_ON(clk_enable(cmdq->clock[i]) < 0);
+	cmdq_clk_enable(cmdq);
 
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
+	cmdq_clk_disable(cmdq);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -163,13 +188,15 @@ static void cmdq_thread_invalidate_fetched_data(struct cmdq_thread *thread)
 	       thread->base + CMDQ_THR_CURR_ADDR);
 }
 
-static void cmdq_task_insert_into_thread(struct cmdq_task *task)
+static void cmdq_task_insert_into_thread(struct cmdq_task *task, struct list_head **insert_pos)
 {
 	struct device *dev = task->cmdq->mbox.dev;
 	struct cmdq_thread *thread = task->thread;
 	struct cmdq_task *prev_task = list_last_entry(
 			&thread->task_busy_list, typeof(*task), list_entry);
 	u64 *prev_task_base = prev_task->pkt->va_base;
+
+	*insert_pos = &prev_task->list_entry;
 
 	/* let previous task jump to this task */
 	dma_sync_single_for_cpu(dev, prev_task->pa_base,
@@ -264,12 +291,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	}
 
 	if (list_empty(&thread->task_busy_list)) {
-		int i;
-
 		cmdq_thread_disable(cmdq, thread);
-
-		for (i = 0; i < cmdq->gce_num; i++)
-			clk_disable(cmdq->clock[i]);
+		cmdq_clk_disable(cmdq);
 	}
 }
 
@@ -348,8 +371,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq_pkt *pkt = (struct cmdq_pkt *)data;
 	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
-	struct cmdq_task *task;
+	struct cmdq_task *task, *last_task;
 	unsigned long curr_pa, end_pa;
+	struct list_head *insert_pos;
 
 	/* Client should not flush new tasks if suspended. */
 	WARN_ON(cmdq->suspended);
@@ -365,10 +389,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->pkt = pkt;
 
 	if (list_empty(&thread->task_busy_list)) {
-		int i;
 
-		for (i = 0; i < cmdq->gce_num; i++)
-			WARN_ON(clk_enable(cmdq->clock[i]) < 0);
+		cmdq_clk_enable(cmdq);
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -386,8 +408,10 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
+		list_move_tail(&task->list_entry, &thread->task_busy_list);
 	} else {
-		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
+		/* no warn on here to prevent slow down cpu */
+		cmdq_thread_suspend(cmdq, thread);
 		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) <<
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
@@ -398,15 +422,20 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 			/* set to this task directly */
 			writel(task->pa_base >> cmdq->shift_pa,
 			       thread->base + CMDQ_THR_CURR_ADDR);
+			last_task = list_last_entry(&thread->task_busy_list,
+				typeof(*task), list_entry);
+			insert_pos = &last_task->list_entry;
 		} else {
-			cmdq_task_insert_into_thread(task);
+			cmdq_task_insert_into_thread(task, &insert_pos);
 			smp_mb(); /* modify jump before enable thread */
 		}
+		list_add(&task->list_entry, insert_pos);
+		last_task = list_last_entry(&thread->task_busy_list,
+			typeof(*task), list_entry);
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
 		cmdq_thread_resume(thread);
 	}
-	list_move_tail(&task->list_entry, &thread->task_busy_list);
 
 	return 0;
 }
@@ -432,8 +461,10 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 
 	/* make sure executed tasks have success callback */
 	cmdq_thread_irq_handler(cmdq, thread);
-	if (list_empty(&thread->task_busy_list))
+	if (list_empty(&thread->task_busy_list)) {
+		cmdq_thread_resume(thread);
 		goto done;
+	}
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -442,9 +473,7 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
-
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
+	cmdq_clk_disable(cmdq);
 done:
 	/*
 	 * The thread->task_busy_list empty means thread already disable. The
@@ -488,10 +517,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
-
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
-
+	cmdq_clk_disable(cmdq);
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	return 0;
@@ -634,6 +660,8 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	for (i = 0; i < cmdq->gce_num; i++)
 		WARN_ON(clk_prepare(cmdq->clock[i]) < 0);
+
+	spin_lock_init(&cmdq->lock);
 
 	cmdq_init(cmdq);
 

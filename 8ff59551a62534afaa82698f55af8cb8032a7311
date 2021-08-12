@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f326883_9a94df3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-12T19:16:31Z",
+      "side": 1,
+      "message": "once you have this stack right, then `git diff cros/chromeos-5.10 drivers/net/wireless/realtek/rtw89` should be empty (or very very small, if there were per-kernel adjustments needed). that\u0027s not currently true",
+      "revId": "8ff59551a62534afaa82698f55af8cb8032a7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

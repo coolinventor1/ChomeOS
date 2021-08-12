@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecfc1f1_66634a25",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-12T09:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b386b5fa_1a8f997d",
+      "revId": "551a70bb05387da07b4dcb0be89c499013056cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d931f135_c086b23b",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-08-12T08:29:43Z",
       "side": 1,
       "message": "I\u0027ll change this to 0x4b564d98 later",
+      "revId": "551a70bb05387da07b4dcb0be89c499013056cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d2efc0_dd2726b7",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-12T09:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d931f135_c086b23b",
       "revId": "551a70bb05387da07b4dcb0be89c499013056cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4465f0f7_521b6fac",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5193,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:38:43Z",
+      "side": 1,
+      "message": "I guess for the EPTs it would be these bits:\n\nPT64_EPT_READABLE_MASK\nPT64_EPT_EXECUTABLE_MASK\nhttp://cs/chromeos_public/src/third_party/kernel/v5.4/arch/x86/kvm/mmu.c?l\u003d178-180",
+      "parentUuid": "6f39fe1b_582c9a51",
+      "range": {
+        "startLine": 5193,
+        "startChar": 4,
+        "endLine": 5193,
+        "endChar": 46
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f817c3f6_14c5f0d2",
         "filename": "arch/x86/kvm/vmx/vmx.c",
         "patchSetId": 1

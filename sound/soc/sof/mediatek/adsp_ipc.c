@@ -16,7 +16,6 @@
 #include <sound/sof/xtensa.h>
 #include "adsp_helper.h"
 
-
 /* DSP SOF IPC API */
 
 static void adsp_ipi_recv(struct mbox_client *c, void *mssg)

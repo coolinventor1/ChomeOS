@@ -40,18 +40,6 @@ static void *get_adsp_chip_data(void)
 	return (void *)adsp_info;
 }
 
-void __iomem *get_adsp_reg_base(void)
-{
-	struct adsp_chip_info *adsp;
-
-	adsp = get_adsp_chip_data();
-	if (!adsp)
-		return NULL;
-
-	return adsp->va_cfgreg;
-}
-EXPORT_SYMBOL(get_adsp_reg_base);
-
 void __iomem *get_mbox_reg_base(u32 id)
 {
 	struct adsp_chip_info *adsp;
@@ -76,7 +64,6 @@ static int mt8195_get_window_offset(struct snd_sof_dev *sdev, u32 id)
 {
 	return MBOX_OFFSET;
 }
-
 
 static int mt8195_ipi_init(struct snd_sof_dev *sdev)
 {
@@ -126,7 +113,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 		return ret;
 	}
 
-	dev_info(dev, "[ADSP][DMA] pbase=0x%x, size=0x%x\n",
+	dev_info(dev, "[ADSP][DMA] pbase=0x%llx, size=0x%llx\n",
 		 (phys_addr_t)res->start,
 		 resource_size(res));
 
@@ -159,7 +146,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 	}
 
 	if (adsp->dramsize < TOTAL_SIZE_SHARED_DRAM_FROM_TAIL) {
-		dev_info(dev, "adsp memroy(0x%x) is not enough for share\n",
+		dev_info(dev, "adsp memory(0x%x) is not enough for share\n",
 			 (u32)adsp->dramsize);
 		return -EINVAL;
 	}
@@ -291,12 +278,11 @@ static int mt8195_run(struct snd_sof_dev *sdev)
 	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
 	dev_info(sdev->dev, "[ADSP] HIFIxDSP boot from base : 0x%08X\n",
 		adsp_bootup_addr);
-	hifixdsp_boot_sequence(adsp_bootup_addr);
+	hifixdsp_boot_sequence((void *)sdev, adsp_bootup_addr);
 
 	return ret;
 }
 
-/* TODO temp use, we hope a formal api can convert all the address */
 static u32 dram_remap_to_dsp(u32 dram_addr)
 {
 	struct adsp_chip_info *adsp = get_adsp_chip_data();
@@ -332,7 +318,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	sdev->pdata->hw_pdata = priv;
 	priv->dev = sdev->dev;
 	priv->sdev = sdev;
-	dev_info(sdev->dev, "%s\n", __func__);
 
 	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct adsp_chip_info),
 				  GFP_KERNEL);
@@ -361,7 +346,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (ret) {
 		dev_err(sdev->dev, "adsp_clock_on fail!\n");
 		goto err_pm_disable;
-
 	}
 
 	ret = adsp_sram_power_on(sdev->dev, true);
@@ -382,7 +366,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to init adsp ipi:%d\n", ret);
 		goto err_pm_disable;
-
 	}
 
 	sdev->bar[SOF_FW_BLK_TYPE_IRAM] = devm_ioremap(sdev->dev,
@@ -418,13 +401,14 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		goto err_pm_disable;
 	}
 
+	sdev->bar[DSP_REG_BAR] = adsp_info->va_cfgreg;
+
 	sdev->mmio_bar = mailbox_type;
 	sdev->mailbox_bar = mailbox_type;
 
 	/* set default mailbox offset for FW ready message */
 	sdev->dsp_box.offset = mt8195_get_mailbox_offset(sdev);
 
-	/* TODO temp use */
 	priv->adsp2ap_addr = dram_remap_to_ap;
 	priv->ap2adsp_addr = dram_remap_to_dsp;
 	share_dram.phy_addr = priv->adsp->pa_shared_dram;
@@ -451,8 +435,6 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 		container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 
-	dev_info(sdev->dev, "%s\n", __func__);
-
 	adsp_clock_off(&pdev->dev);
 	adsp_sram_power_on(&pdev->dev, false);
 	pm_runtime_put_sync(&pdev->dev);
@@ -465,10 +447,8 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	struct platform_device *pdev =
 		container_of(sdev->dev, struct platform_device, dev);
 
-	dev_info(sdev->dev, "%s\n", __func__);
-
 	/*stall and reset dsp*/
-	hifixdsp_shutdown();
+	hifixdsp_shutdown(sdev);
 
 	/*turn off adsp clock*/
 	adsp_clock_off(&pdev->dev);
@@ -487,8 +467,6 @@ static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 	struct platform_device *pdev =
 		container_of(sdev->dev, struct platform_device, dev);
 	int ret = 0;
-
-	dev_info(sdev->dev, "%s pm_runtime_enable\n", __func__);
 
 	/* power on DSP */
 	pm_runtime_get_sync(&pdev->dev);
@@ -597,7 +575,10 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	.block_read	= sof_block_read,
 	.block_write	= sof_block_write,
 
-	/* Module IO */
+	/* Register IO */
+	.write		= sof_io_write,
+	.read		= sof_io_read,
+	.write64	= sof_io_write64,
 	.read64	= sof_io_read64,
 
 	/* ipc */

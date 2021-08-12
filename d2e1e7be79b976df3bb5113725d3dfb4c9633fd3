@@ -16,6 +16,23 @@
       "message": "Can you post the performance \u0026 latency data in the bug?",
       "revId": "d2e1e7be79b976df3bb5113725d3dfb4c9633fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b3b1ce_9c6b794f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-08-12T21:41:47Z",
+      "side": 1,
+      "message": "Just to be on the same page. My understanding is Intel will collect keypress latency measurement with Power_VideoCall and provide data in next meeting, correct?",
+      "revId": "d2e1e7be79b976df3bb5113725d3dfb4c9633fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

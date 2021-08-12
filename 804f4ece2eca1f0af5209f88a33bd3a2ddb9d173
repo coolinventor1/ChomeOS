@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aef75cc_e225d4ba",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-12T18:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04b396ba_0e6bcd54",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3342df9e_1882ca0a",
@@ -201,6 +219,24 @@
       "side": 1,
       "message": "I add some comment for this, and we won\u0027t upstream the comment to linux kernel.",
       "parentUuid": "69d15e81_a2f73a8d",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce2de75_11e6f631",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-12T18:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd372ab_9fef50ca",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -405,6 +441,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc02a85_6b39594c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-12T18:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1972052_385530a0",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c0bf81b_8a6652aa",
@@ -566,6 +620,24 @@
       "side": 1,
       "message": "Thanks for your comment, I think the CL look good for Google.\nSo I will upstream the change tomorrow, and we will have a further discussion on this.",
       "parentUuid": "18b28fb9_82cfd8e5",
+      "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7033af4a_6da8913d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3653,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-12T18:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edb04bf_09680390",
       "revId": "804f4ece2eca1f0af5209f88a33bd3a2ddb9d173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -33,6 +33,24 @@
       "message": "Just to be on the same page. My understanding is Intel will collect keypress latency measurement with Power_VideoCall and provide data in next meeting, correct?",
       "revId": "d2e1e7be79b976df3bb5113725d3dfb4c9633fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e51efe0_5412f8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518758
+      },
+      "writtenOn": "2021-08-12T22:48:39Z",
+      "side": 1,
+      "message": "yes, we can do so in correlation to the presented power data.",
+      "parentUuid": "01b3b1ce_9c6b794f",
+      "revId": "d2e1e7be79b976df3bb5113725d3dfb4c9633fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

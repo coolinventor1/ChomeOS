@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb9d02_66f84fc7",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5182,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:29:59Z",
+      "side": 1,
+      "message": "What prevents this from walking past the end of the guest physical address space?",
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad3ff5d_d3ac2afd",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5182,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:29:59Z",
+      "side": 1,
+      "message": "would this whole thing just be cleaner as \n\n   for (; gpa_s \u003c gpa_e; gpa_s +\u003d PAGE_SIZE) {\n      /* The real fault which is handled separately */\n      if (gpa_s \u003d\u003d gpa)\n         continue;\n\n      vcpu-\u003earch.mmu-\u003epage_fault(vcpu, gpa_s,\n\t\t\t\t\t   lower_32_bits(error_code),\n\t\t\t\t\t   true);\n   }",
+      "range": {
+        "startLine": 5182,
+        "startChar": 0,
+        "endLine": 5182,
+        "endChar": 24
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a7290e_723809c7",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5188,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:29:59Z",
+      "side": 1,
+      "message": "How does this play with huge pages? The guest obviously believes it has 4k physicals pages so is there any point in doing fault around if the guest physical is backed by host virtual huge pages?",
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f39fe1b_582c9a51",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5193,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:29:59Z",
+      "side": 1,
+      "message": "Can we actually do this? What if EPT_VIOLATION_EXECUTABLE in a 4k page but a neighboring page is later written to because it\u0027s not executable, does this cause issues? I don\u0027t know what kind of guarantees we have about W^X if any. Basically my question is: suppose we have the following sequence:\n\n  WRITE PAGE FAULT AT X + 2, PAGE IS MARKED _PAGE_NX OR WHATEVER\n  READ/EXECUTE PAGE FAULT AT X, DOES THIS CHANGE ANY (X + 2) PAGE BITS?\n  \nThe reason I\u0027m concerned is primarily because guest physical addresses may not have any locality with guest virtual, so theoretically if an attacker was to heap spray enough code followed by large amounts of executing real code, I wonder if this could allow a real attack?",
+      "range": {
+        "startLine": 5193,
+        "startChar": 4,
+        "endLine": 5193,
+        "endChar": 46
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f817c3f6_14c5f0d2",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5196,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T14:29:59Z",
+      "side": 1,
+      "message": "Should we also be checking if there is a pte_present before doing this, or by ignoring the return code is that the intent?",
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

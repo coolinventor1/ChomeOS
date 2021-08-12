@@ -233,6 +233,30 @@
       },
       "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b73abb0_e640a879",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5197,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-12T19:26:59Z",
+      "side": 1,
+      "message": "kvm_mmu_page_fault() calls into context specific `vcpu-\u003earch.mmu-\u003epage_fault()`, but it doesn\u0027t pass in the `prefault` flag.\n\nWe pass `prefault \u003d\u003d true`, which translates to `speculative \u003d\u003d true` in some of the functions that page fault handler calls.",
+      "parentUuid": "7a6eeebe_e7df8161",
+      "range": {
+        "startLine": 5197,
+        "startChar": 0,
+        "endLine": 5197,
+        "endChar": 41
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca212e92_861426a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-08-12T11:14:44Z",
+      "side": 1,
+      "message": "How many channel does speaker device expose? I guess it is 2?",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20cefe5_66d85242",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-08-12T11:14:44Z",
+      "side": 1,
+      "message": "I am wondering if we can set this to 4 to reflect the truth that there are four amps. In device tree case, we create the real number of devices even if we only need one driver instance. This was suggested by Mark in upstream review. Also, having this makes hwid detection able to provide real component count.",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

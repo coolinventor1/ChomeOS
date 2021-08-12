@@ -1,16 +1,16 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Corporation. All rights reserved.
  */
 
 #ifndef __ADSP_HELPER_H__
 #define __ADSP_HELPER_H__
 
-#include "adsp_ipc.h"
-#include "adsp_pcm.h"
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#include "adsp_pcm.h"
+#include "adsp_ipc.h"
 
 /*
  * Global important adsp data structure.

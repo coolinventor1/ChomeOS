@@ -122,8 +122,6 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 	size_t dma_bytes;
 	int ret = 0;
 
-	dev_info(sdev->dev, "%s\n", __func__);
-
 	dma_bytes = runtime->dma_bytes;
 
 	spcm = snd_sof_find_spcm_dai(scomp, rtd);
@@ -214,8 +212,6 @@ int adsp_pcm_hw_free(struct snd_sof_dev *sdev,
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 	struct adsp_mem_pool *mem_pool = &priv->mem_pool;
 	struct snd_sof_pcm *spcm;
-
-	dev_info(sdev->dev, "%s\n", __func__);
 
 	spcm = snd_sof_find_spcm_dai(scomp, rtd);
 	if (!spcm) {

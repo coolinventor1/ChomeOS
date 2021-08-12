@@ -144,6 +144,29 @@
       "message": "Should we also be checking if there is a pte_present before doing this, or by ignoring the return code is that the intent?",
       "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6eeebe_e7df8161",
+        "filename": "arch/x86/kvm/vmx/vmx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5197,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-08-12T17:56:25Z",
+      "side": 1,
+      "message": "Why go through this arch indirection? We know we\u0027re on x86, can we use kvm_mmu_page_fault directly? I think not doing the arch specific indirection may make it easier to follow the code too.",
+      "range": {
+        "startLine": 5197,
+        "startChar": 0,
+        "endLine": 5197,
+        "endChar": 41
+      },
+      "revId": "8136f48378c6a428435ab4b43ba44451d82c3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

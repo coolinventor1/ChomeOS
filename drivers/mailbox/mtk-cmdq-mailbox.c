@@ -88,6 +88,7 @@ struct cmdq {
 	bool			suspended;
 	u8			shift_pa;
 	u32			gce_num;
+	spinlock_t		lock;
 };
 
 struct gce_plat {
@@ -103,6 +104,29 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+static void cmdq_clk_enable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
+
+static void cmdq_clk_disable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -133,13 +157,13 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+	cmdq_clk_enable(cmdq);
 
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+	cmdq_clk_disable(cmdq);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -273,7 +297,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
-		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+		cmdq_clk_disable(cmdq);
 	}
 }
 
@@ -362,7 +386,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->pkt = pkt;
 
 	if (list_empty(&thread->task_busy_list)) {
-		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+		cmdq_clk_enable(cmdq);
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -436,8 +460,7 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
-
+	cmdq_clk_disable(cmdq);
 done:
 	/*
 	 * The thread->task_busy_list empty means thread already disable. The
@@ -480,8 +503,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
-
+	cmdq_clk_disable(cmdq);
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	return 0;
@@ -629,6 +651,7 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 
+	spin_lock_init(&cmdq->lock);
 	cmdq_init(cmdq);
 
 	return 0;

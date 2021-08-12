@@ -103,7 +103,6 @@ static struct mtk_adsp_ipi_ops mt8195_debug_dsp_message = {
 	.handle_recv		= mt8195_dsp_handle_debug_message,
 };
 
-
 static irqreturn_t mt8195_ipi_irq_handler(int irq, void *data)
 {
 	struct mbox_chan *ch = (struct mbox_chan *)data;
@@ -119,13 +118,11 @@ static irqreturn_t mt8195_ipi_handler(int irq, void *data)
 {
 	struct mbox_chan *ch = (struct mbox_chan *)data;
 	struct adsp_mbox_ch_info *ch_info = ch->con_priv;
-	struct mbox_controller  *mbox = ch->mbox;
 
 	mbox_chan_received_data(ch, ch_info);
 
 	return IRQ_HANDLED;
 }
-
 
 static struct mbox_chan *mt8195_mbox_xlate(struct mbox_controller *mbox,
 					 const struct of_phandle_args *sp)
@@ -188,7 +185,6 @@ static const struct mbox_chan_ops adsp_mbox_chan_ops = {
 	.shutdown	= mt8195_mbox_shutdown,
 	.last_tx_done	= mt8195_mbox_last_tx_done,
 };
-
 
 int mt8195_mbox_init(struct snd_sof_dev *sdev)
 {

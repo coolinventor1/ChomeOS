@@ -8,7 +8,7 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/ipi/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/rv
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/mem_alloc/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/util/
 
 obj-y := apu_mdw.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_drv.o

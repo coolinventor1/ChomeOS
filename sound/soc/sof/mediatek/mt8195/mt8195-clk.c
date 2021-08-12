@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright 2021 Mediatek
+// Copyright(c) 2021 Mediatek Corporation. All rights reserved.
 //
 // Author: YC Hung <yc.hung@mediatek.com>
 //
@@ -170,8 +170,6 @@ int adsp_clock_on(struct device *dev)
 {
 	int ret = 0;
 
-	dev_info(dev, "%s\n", __func__);
-
 	/* Open ADSP clock */
 	ret = adsp_default_clk_init(dev, 1);
 	if (ret) {
@@ -186,8 +184,6 @@ int adsp_clock_on(struct device *dev)
 int adsp_clock_off(struct device *dev)
 {
 	int ret = 0;
-
-	dev_info(dev, "%s\n", __func__);
 
 	/* Close ADSP clock */
 	ret = adsp_default_clk_init(dev, 0);

@@ -74,7 +74,7 @@ static void cmdq_client_timeout(struct timer_list *t)
 {
 	struct cmdq_client *client = from_timer(client, t, timer);
 
-	dev_err(client->client.dev, "cmdq timeout!\n");
+	dev_err(client->client.dev, "cmdq timeout!, pkt_cnt=%d\n", client->pkt_cnt);
 }
 
 struct cmdq_client *cmdq_mbox_create(struct device *dev, int index, u32 timeout)

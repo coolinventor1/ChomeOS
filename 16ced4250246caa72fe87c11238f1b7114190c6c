@@ -16,6 +16,24 @@
       "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3094146 will fix the build error",
       "revId": "16ced4250246caa72fe87c11238f1b7114190c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9764056f_bea79202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-08-13T08:49:18Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_4-5.4.139-r2533: \u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.139-r2533/work/chromeos-kernel-5_4-5.4.139/sound/virtio/virtio_pcm.c:330:2: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027virtio_cread_le\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.139-r2533:         virtio_cread_le(vdev, struct virtio_snd_config, streams,\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0;1;32m        ^\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0m\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.139-r2533/work/chromeos-kernel-5_4-5.4.139/sound/virtio/virtio_pcm.c:330:24: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mexpected expression\u001b[0m\nchromeos-kernel-5_4-5.4.139-r2533:         virtio_cread_le(vdev, struct virtio_snd_config, streams,\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0;1;32m                              ^\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0m\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.139-r2533/work/chromeos-kernel-5_4-5.4.139/sound/virtio/virtio_pcm.c:330:50: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1muse of undeclared identifier \u0027streams\u0027\u001b[0m\nchromeos-kernel-5_4-5.4.139-r2533:         virtio_cread_le(vdev, struct virtio_snd_config, streams,\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0;1;32m                                                        ^\nchromeos-kernel-5_4-5.4.139-r2533: \u001b[0m3 errors generated.\nchromeos-kernel-5_4-5.4.139-r2533: make[3]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.139-r2533/work/chromeos-kernel-5_4-5.4.139/scripts/Makefile.build:261: sound/virtio/virtio_pcm.o] Error 1\nchromeos-kernel-5_4-5.4.139-r2533: make[3]: Target \u0027__build\u0027 not remade because of errors.\nchromeos-kernel-5_4-5.4.139-r2533: make[2]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.139-r2533/work/chromeos-kernel-5_4-5.4.139/scripts/Makefile.build:480: sound/virtio] Error 2\nchromeos-kernel-5_4-5.4.139-r2533:   CC      drivers/acpi/acpica/utexcep.o\nchromeos-kernel-5_4-5.4.139-r2533:   CC      kernel/dma.o",
+      "parentUuid": "abf71e8f_1550dff5",
+      "revId": "16ced4250246caa72fe87c11238f1b7114190c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9e2e4a71_7b22601d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:00:25Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  Building modules, stage 2.\n  MODPOST 263 modules\n",
+      "revId": "f371d9523f312a2dc367eea4f27a3355c01045ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "I am going to add enable new kernel options. This will make the diff cleaner.",
       "revId": "1cd5baf86d89bcc113cd60d78da4d3965f5506fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80efb1b3_4779d240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-08-13T07:32:49Z",
+      "side": 1,
+      "message": "I just realized this is 5.10. We don\u0027t actually use 5.10 for crostini so this should be a no-op.",
+      "revId": "1cd5baf86d89bcc113cd60d78da4d3965f5506fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

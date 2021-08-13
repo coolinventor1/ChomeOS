@@ -668,7 +668,7 @@ edp_brij_i2c: &i2c2 {
 			};
 		};
 
-		aux-bus {
+		aux_bus: aux-bus {
 			panel: panel {
 				/* Compatible will be filled in per-board */
 				power-supply = <&pp3300_dx_edp>;

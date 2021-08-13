@@ -16,6 +16,24 @@
       "message": "Maybe mention that msg-\u003eresult will not be valid in this case.",
       "revId": "5d8f56c9499df326075accbc7bd1e2891b453509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef7b2ef_eb72bd17",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-13T19:40:59Z",
+      "side": 1,
+      "message": "I\u0027d hope that this is implied in \"EC communication error\".",
+      "parentUuid": "b07ec1cd_b53c3f6e",
+      "revId": "5d8f56c9499df326075accbc7bd1e2891b453509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

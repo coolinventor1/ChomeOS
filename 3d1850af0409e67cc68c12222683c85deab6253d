@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4723462c_cc2ded89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-13T17:51:59Z",
+      "side": 1,
+      "message": "Verified on ToT R94. Bluetooth basic functionality all works.",
+      "revId": "3d1850af0409e67cc68c12222683c85deab6253d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

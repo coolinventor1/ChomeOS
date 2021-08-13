@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc91946_548d65eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-08-13T06:11:59Z",
+      "side": 1,
+      "message": "I am going to add enable new kernel options. This will make the diff cleaner.",
+      "revId": "1cd5baf86d89bcc113cd60d78da4d3965f5506fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,348 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 9 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ea06434f_1e25bf77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      kernel/time/timekeeping.o\n  CHECK   kernel/time/timekeeping.c\n  AR      kernel/time/built-in.a\n  AR      kernel/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d564858_2fc9d793",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:406: warning: Function parameter or member \u0027tkf\u0027 not described in \u0027update_fast_timekeeper\u0027\nkernel/time/timekeeping.c:455: warning: Function parameter or member \u0027tkf\u0027 not described in \u0027__ktime_get_fast_ns\u0027\nkernel/time/timekeeping.c:588: warning: Function parameter or member \u0027nb\u0027 not described in \u0027pvclock_gtod_register_notifier\u0027\nkernel/time/timekeeping.c:607: warning: Function parameter or member \u0027nb\u0027 not described in \u0027pvclock_gtod_unregister_notifier\u0027\nkernel/time/timekeeping.c:701: warning: Function parameter or member \u0027tk\u0027 not described in \u0027timekeeping_forward_now\u0027\nkernel/time/timekeeping.c:1276: warning: Function parameter or member \u0027ts\u0027 not described in \u0027timekeeping_inject_offset\u0027\nkernel/time/timekeeping.c:1276: warning: Excess function parameter \u0027tv\u0027 description in \u0027timekeeping_inject_offset\u0027\nkernel/time/timekeeping.c:1352: warning: Function parameter or member \u0027tk\u0027 not described in \u0027__timekeeping_set_tai_offset\u0027\nkernel/time/timekeeping.c:1352: warning: Function parameter or member \u0027tai_offset\u0027 not described in \u0027__timekeeping_set_tai_offset\u0027\nkernel/time/timekeeping.c:1363: warning: Function parameter or member \u0027data\u0027 not described in \u0027change_clocksource\u0027\nkernel/time/timekeeping.c:1488: warning: Function parameter or member \u0027ts\u0027 not described in \u0027read_persistent_clock64\u0027\nkernel/time/timekeeping.c:1508: warning: Function parameter or member \u0027wall_time\u0027 not described in \u0027read_persistent_wall_and_boot_offset\u0027\nkernel/time/timekeeping.c:1508: warning: Function parameter or member \u0027boot_offset\u0027 not described in \u0027read_persistent_wall_and_boot_offset\u0027\nkernel/time/timekeeping.c:1591: warning: Function parameter or member \u0027tk\u0027 not described in \u0027__timekeeping_inject_sleeptime\u0027\nkernel/time/timekeeping.c:1967: warning: Function parameter or member \u0027tk\u0027 not described in \u0027accumulate_nsecs_to_secs\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027tk\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027offset\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027shift\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027clock_set\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2253: warning: Function parameter or member \u0027txc\u0027 not described in \u0027timekeeping_validate_timex\u0027\nkernel/time/timekeeping.c:2319: warning: Function parameter or member \u0027txc\u0027 not described in \u0027do_adjtimex\u0027\nkernel/time/timekeeping.c:2383: warning: Function parameter or member \u0027phase_ts\u0027 not described in \u0027hardpps\u0027\nkernel/time/timekeeping.c:2383: warning: Function parameter or member \u0027raw_ts\u0027 not described in \u0027hardpps\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "91594d91_4bc5264a",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:406: warning: Function parameter or member \u0027tkf\u0027 not described in \u0027update_fast_timekeeper\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98238810_753b3eeb",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:455: warning: Function parameter or member \u0027tkf\u0027 not described in \u0027__ktime_get_fast_ns\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "235664ce_1bbcd138",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:588: warning: Function parameter or member \u0027nb\u0027 not described in \u0027pvclock_gtod_register_notifier\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c5a7783_aa9c23e6",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:607: warning: Function parameter or member \u0027nb\u0027 not described in \u0027pvclock_gtod_unregister_notifier\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f61298fc_73b5272d",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:701: warning: Function parameter or member \u0027tk\u0027 not described in \u0027timekeeping_forward_now\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "09eb5ea4_48f6a42e",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1276: warning: Function parameter or member \u0027ts\u0027 not described in \u0027timekeeping_inject_offset\u0027\nkernel/time/timekeeping.c:1276: warning: Excess function parameter \u0027tv\u0027 description in \u0027timekeeping_inject_offset\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c525823b_25fa8607",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1352: warning: Function parameter or member \u0027tk\u0027 not described in \u0027__timekeeping_set_tai_offset\u0027\nkernel/time/timekeeping.c:1352: warning: Function parameter or member \u0027tai_offset\u0027 not described in \u0027__timekeeping_set_tai_offset\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9ae20251_81e08ada",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1363: warning: Function parameter or member \u0027data\u0027 not described in \u0027change_clocksource\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "223deb39_2e2dd4db",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1488: warning: Function parameter or member \u0027ts\u0027 not described in \u0027read_persistent_clock64\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a56b8ff_2fcf33eb",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1508: warning: Function parameter or member \u0027wall_time\u0027 not described in \u0027read_persistent_wall_and_boot_offset\u0027\nkernel/time/timekeeping.c:1508: warning: Function parameter or member \u0027boot_offset\u0027 not described in \u0027read_persistent_wall_and_boot_offset\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa33b939_4776dca7",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1591: warning: Function parameter or member \u0027tk\u0027 not described in \u0027__timekeeping_inject_sleeptime\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "22c32d90_86b539f2",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:1967: warning: Function parameter or member \u0027tk\u0027 not described in \u0027accumulate_nsecs_to_secs\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2ccfe79a_9dcaff42",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027tk\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027offset\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027shift\u0027 not described in \u0027logarithmic_accumulation\u0027\nkernel/time/timekeeping.c:2017: warning: Function parameter or member \u0027clock_set\u0027 not described in \u0027logarithmic_accumulation\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00f12ba9_de604e15",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:2253: warning: Function parameter or member \u0027txc\u0027 not described in \u0027timekeeping_validate_timex\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cf5c2105_680844a7",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:2319: warning: Function parameter or member \u0027txc\u0027 not described in \u0027do_adjtimex\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f3cf8294_c76686f1",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T19:44:08Z",
+      "side": 1,
+      "message": "kernel/time/timekeeping.c:2383: warning: Function parameter or member \u0027phase_ts\u0027 not described in \u0027hardpps\u0027\nkernel/time/timekeeping.c:2383: warning: Function parameter or member \u0027raw_ts\u0027 not described in \u0027hardpps\u0027\n",
+      "revId": "77376be0b49fd9b92fa7c9924480b201b0481c75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

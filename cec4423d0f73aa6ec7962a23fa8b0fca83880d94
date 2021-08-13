@@ -50,6 +50,24 @@
       "message": "have you tried it if works correctly without it?\nchrome should have moved to explicit sync and sending fences in atomic commit.\nas far as i can see in 4.19 or 5.10 rockchip driver it does not extract fences from dma-bufs and it does not wait for them, so it doesnt do anything.",
       "revId": "cec4423d0f73aa6ec7962a23fa8b0fca83880d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33287971_13e1a9ae",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-13T21:27:56Z",
+      "side": 1,
+      "message": "\u003e have you tried it if works correctly without it?\n\nNot completely [1]; I\u0027ll verify for sure when I\u0027m back in front of a relevant display. But your explanation sounds right.\n\n[1] I can run a few remote tests OK, but presumably I also need to glance for visual artifacts?",
+      "parentUuid": "e86cd253_87c60b7d",
+      "revId": "cec4423d0f73aa6ec7962a23fa8b0fca83880d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

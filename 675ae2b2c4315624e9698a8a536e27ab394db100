@@ -16,6 +16,24 @@
       "message": "On Asurada case, I didn\u0027t CP to the release branch because it\u0027s past the date. The solution is to have a special branch for Asurada only and CP to it.\n\nI\u0027m not sure whether Spherion has such a branch or not. Worth asking if CP\u0027ing to R93 is too pressing.",
       "revId": "675ae2b2c4315624e9698a8a536e27ab394db100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764e4bd2_acafbc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-13T22:22:21Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "bcaa14d3_2b5ae5b7",
+      "revId": "675ae2b2c4315624e9698a8a536e27ab394db100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

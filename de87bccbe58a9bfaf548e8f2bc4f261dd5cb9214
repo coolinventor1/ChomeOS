@@ -16,6 +16,24 @@
       "message": "hmm, this is missing some stuff. particularly, it\u0027s missing an important file: drivers/net/wireless/realtek/rtw89/Kconfig, which tells how to configure (and eventually, build) this driver. So this series doesn\u0027t quite work right.\n\nBecause this was originally only a delta (applied on top of v4), you probably also need to cherry-pick this from chromeos-5.10:\n\n52d278de757f CHROMIUM: rtw89: add Realtek 802.11ax driver",
       "revId": "de87bccbe58a9bfaf548e8f2bc4f261dd5cb9214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0344489_9a8d1fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-08-13T00:40:00Z",
+      "side": 1,
+      "message": "Oops, dumb mistake. Should be fixed.",
+      "parentUuid": "2ad6ae50_e23e9747",
+      "revId": "de87bccbe58a9bfaf548e8f2bc4f261dd5cb9214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

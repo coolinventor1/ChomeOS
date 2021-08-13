@@ -33,6 +33,24 @@
       "message": "Hi Curtis/Ben, what could be the cause for the fail in the build?",
       "revId": "562d206cf80fa8bdb8901ce698869975fb767a9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0e6c45_cf3bac9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-13T18:21:20Z",
+      "side": 1,
+      "message": "Hi Jairaj, it was an infra failure. One of the services was returning a HTTP 5XX error, will retry",
+      "parentUuid": "76454a60_d4b6673e",
+      "revId": "562d206cf80fa8bdb8901ce698869975fb767a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

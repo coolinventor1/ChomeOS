@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9866c341_ce6b2b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-08-13T02:32:56Z",
+      "side": 1,
+      "message": "The upstream discussion is here: https://patchwork.kernel.org/project/alsa-devel/patch/20210526154704.114957-1-judyhsiao@chromium.org/\n\nThis is the final device tree CL that we expose a four channel hardware by specifying multiple max98360a dts nodes: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2981481",
+      "parentUuid": "912a0305_3e8e7d4a",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91809c0e_05a588c3",

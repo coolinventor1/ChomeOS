@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa71da2c_379c312b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-08-13T02:15:36Z",
+      "side": 1,
+      "message": "The four amplifiers are for one left channel woofer , one for left channel tweeter,  one for right channel woofer and last one for right channel tweeter.",
+      "parentUuid": "ca212e92_861426a4",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91809c0e_05a588c3",

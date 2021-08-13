@@ -26,8 +26,6 @@ enum dp_pm_type {
 };
 
 struct dss_io_data {
-	u32 len;
-	void __iomem *base;
 	void __iomem *ahb;
 	size_t ahb_len;
 	void __iomem *aux;

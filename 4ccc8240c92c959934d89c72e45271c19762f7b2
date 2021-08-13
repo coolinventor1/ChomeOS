@@ -16,6 +16,46 @@
       "message": "Comments ? Thoughts ? It would be great if someone can test this patch before I send it upstream.",
       "revId": "4ccc8240c92c959934d89c72e45271c19762f7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4df6b1_6acc1112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-13T16:51:19Z",
+      "side": 1,
+      "message": "small nit, but otherwise looks fine\n\nbut yes, let\u0027s please get this tested properly first!",
+      "revId": "4ccc8240c92c959934d89c72e45271c19762f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf696185_1204e84e",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-13T16:51:19Z",
+      "side": 1,
+      "message": "not true\n\npersonally, I\u0027d include something in here that recommends most in-kernel users want the _status() variant still.",
+      "range": {
+        "startLine": 560,
+        "startChar": 15,
+        "endLine": 560,
+        "endChar": 55
+      },
+      "revId": "4ccc8240c92c959934d89c72e45271c19762f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

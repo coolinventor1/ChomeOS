@@ -3786,12 +3786,21 @@ void hci_unregister_dev(struct hci_dev *hdev)
 	}
 
 	device_del(&hdev->dev);
+<<<<<<< HEAD   (46c121 UPSTREAM: ASoC: cs42l42: Fix bclk calculation for mono)
+=======
+	/* Actual cleanup is deferred until hci_cleanup_dev(). */
+>>>>>>> BRANCH (162b95 Linux 4.14.244)
 	hci_dev_put(hdev);
 }
 EXPORT_SYMBOL(hci_unregister_dev);
 
+<<<<<<< HEAD   (46c121 UPSTREAM: ASoC: cs42l42: Fix bclk calculation for mono)
 /* Release HCI device */
 void hci_release_dev(struct hci_dev *hdev)
+=======
+/* Cleanup HCI device */
+void hci_cleanup_dev(struct hci_dev *hdev)
+>>>>>>> BRANCH (162b95 Linux 4.14.244)
 {
 	debugfs_remove_recursive(hdev->debugfs);
 	kfree_const(hdev->hw_info);
@@ -3817,9 +3826,15 @@ void hci_release_dev(struct hci_dev *hdev)
 	hci_dev_unlock(hdev);
 
 	ida_simple_remove(&hci_index_ida, hdev->id);
+<<<<<<< HEAD   (46c121 UPSTREAM: ASoC: cs42l42: Fix bclk calculation for mono)
 	kfree(hdev);
+=======
+>>>>>>> BRANCH (162b95 Linux 4.14.244)
 }
+<<<<<<< HEAD   (46c121 UPSTREAM: ASoC: cs42l42: Fix bclk calculation for mono)
 EXPORT_SYMBOL(hci_release_dev);
+=======
+>>>>>>> BRANCH (162b95 Linux 4.14.244)
 
 /* Suspend HCI device */
 int hci_suspend_dev(struct hci_dev *hdev)

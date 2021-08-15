@@ -85,7 +85,10 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
 static void bt_host_release(struct device *dev)
 {
 	struct hci_dev *hdev = to_hci_dev(dev);
-	hci_release_dev(hdev);
+
+	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
+		hci_cleanup_dev(hdev);
+	kfree(hdev);
 	module_put(THIS_MODULE);
 }
 
@@ -99,13 +102,13 @@ static ssize_t identity_show(struct device *dev,
 }
 DEVICE_ATTR_RO(identity);
 
-static struct attribute *bt_host_attrs[] = {
+static const struct attribute *bt_host_attrs[] = {
 	&dev_attr_identity.attr,
 	NULL,
 };
 ATTRIBUTE_GROUPS(bt_host);
 
-static const struct device_type bt_host = {
+static struct device_type bt_host = {
 	.name    = "host",
 	.release = bt_host_release,
 	.groups = bt_host_groups,

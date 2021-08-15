@@ -85,7 +85,14 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
 static void bt_host_release(struct device *dev)
 {
 	struct hci_dev *hdev = to_hci_dev(dev);
+<<<<<<< HEAD   (cb7f1d CHROMIUM: pkglist: Use pr_debug instead of pr_info)
 	hci_release_dev(hdev);
+=======
+
+	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
+		hci_cleanup_dev(hdev);
+	kfree(hdev);
+>>>>>>> BRANCH (c13f05 Linux 4.4.281)
 	module_put(THIS_MODULE);
 }
 

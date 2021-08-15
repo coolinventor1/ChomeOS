@@ -3760,12 +3760,21 @@ void hci_unregister_dev(struct hci_dev *hdev)
 	}
 
 	device_del(&hdev->dev);
+<<<<<<< HEAD   (cb7f1d CHROMIUM: pkglist: Use pr_debug instead of pr_info)
+=======
+	/* Actual cleanup is deferred until hci_cleanup_dev(). */
+>>>>>>> BRANCH (c13f05 Linux 4.4.281)
 	hci_dev_put(hdev);
 }
 EXPORT_SYMBOL(hci_unregister_dev);
 
+<<<<<<< HEAD   (cb7f1d CHROMIUM: pkglist: Use pr_debug instead of pr_info)
 /* Release HCI device */
 void hci_release_dev(struct hci_dev *hdev)
+=======
+/* Cleanup HCI device */
+void hci_cleanup_dev(struct hci_dev *hdev)
+>>>>>>> BRANCH (c13f05 Linux 4.4.281)
 {
 	debugfs_remove_recursive(hdev->debugfs);
 	kfree_const(hdev->hw_info);
@@ -3791,9 +3800,15 @@ void hci_release_dev(struct hci_dev *hdev)
 	hci_dev_unlock(hdev);
 
 	ida_simple_remove(&hci_index_ida, hdev->id);
+<<<<<<< HEAD   (cb7f1d CHROMIUM: pkglist: Use pr_debug instead of pr_info)
 	kfree(hdev);
+=======
+>>>>>>> BRANCH (c13f05 Linux 4.4.281)
 }
+<<<<<<< HEAD   (cb7f1d CHROMIUM: pkglist: Use pr_debug instead of pr_info)
 EXPORT_SYMBOL(hci_release_dev);
+=======
+>>>>>>> BRANCH (c13f05 Linux 4.4.281)
 
 /* Suspend HCI device */
 int hci_suspend_dev(struct hci_dev *hdev)

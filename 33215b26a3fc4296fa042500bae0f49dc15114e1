@@ -22,6 +22,30 @@
       },
       "revId": "33215b26a3fc4296fa042500bae0f49dc15114e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1941eecb_91acbe14",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-16T16:07:08Z",
+      "side": 1,
+      "message": "yes, you are right. I was thrown of earlier by the QUP enumeration not always matching the i2c/spi/uart one, I might have \u0027fixed\u0027 the offset of 2 (qup14 vs i2c12) twice in this case.",
+      "parentUuid": "3d4b30d0_44387962",
+      "range": {
+        "startLine": 1013,
+        "startChar": 12,
+        "endLine": 1013,
+        "endChar": 17
+      },
+      "revId": "33215b26a3fc4296fa042500bae0f49dc15114e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

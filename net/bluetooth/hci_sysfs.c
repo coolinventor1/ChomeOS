@@ -83,7 +83,14 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
 static void bt_host_release(struct device *dev)
 {
 	struct hci_dev *hdev = to_hci_dev(dev);
+<<<<<<< HEAD   (46c121 UPSTREAM: ASoC: cs42l42: Fix bclk calculation for mono)
 	hci_release_dev(hdev);
+=======
+
+	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
+		hci_cleanup_dev(hdev);
+	kfree(hdev);
+>>>>>>> BRANCH (162b95 Linux 4.14.244)
 	module_put(THIS_MODULE);
 }
 

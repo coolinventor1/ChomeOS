@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1411d2_00acc7bb",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be called before calling rtw_core_fw_scan_notify ? Otherwise, it is possible that the channel flags are propagated to the FW but the NO_IR flag is not restored even when the proposed 10 sec timeout has lapsed.",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4095ef04_daa25d7c",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "spelling devices",
+      "range": {
+        "startLine": 517,
+        "startChar": 65,
+        "endLine": 517,
+        "endChar": 71
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7a86c8_3866395f",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "behavior",
+      "range": {
+        "startLine": 518,
+        "startChar": 9,
+        "endLine": 518,
+        "endChar": 17
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3869f26f_359e5061",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "practice.",
+      "range": {
+        "startLine": 519,
+        "startChar": 24,
+        "endLine": 519,
+        "endChar": 31
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb2edc8_ae5877bc",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "period",
+      "range": {
+        "startLine": 520,
+        "startChar": 20,
+        "endLine": 520,
+        "endChar": 27
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdf02fa_345df257",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "the replace radar flag function and restore no_ir function is dependent on the state of dfs_channel_map. Looks like this variable is used as a memory flag to store the original state of the radar flags, but since you are calling this in rtw_regd_notifier, this will get cleared if a beacon hint is observed on a non-radar channel and in turn rtw_regd_notifier gets triggered. You are clearing the IEEE80211_CHAN_RADAR flag as well so, eventually this memory flag will not be restored (the condition on line 531 will be false), thus breaking the overall logic (rtw_restore_no_ir_flag) won\u0027t execute completely because dfs_channel_map would be zero.\n\nTo fix this I think you should add back the RADAR flag as well in rtw_restore_no_ir_flag OR call rtw_replace_radar_flag_with_no_ir in rtw_reg_init instead of rtw_regd_notifier",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bef3f1c_b6911b26",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "YOu might want to restore the RADAR flag as well, look at the comment above.",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f59708_1659d4a2",
+        "filename": "drivers/net/wireless/realtek/rtw88/regd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-16T08:44:27Z",
+      "side": 1,
+      "message": "Why is this called from rtw_regd_notifier ? why not call it only once ... probablu in rtw_regd_init ? This can cause other problems as mentioned in the comment in main.c",
+      "range": {
+        "startLine": 450,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 34
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02b7a71_a7b1b56d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-16T02:50:48Z",
+      "side": 1,
+      "message": "Thanks, LGTM. I prefer hci_sysfs.c:bt_host_release() to not move, if that\u0027s not too much to ask though. ",
+      "revId": "442e11285bc6ef5b28eda6fb5b3b9386c14c331d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

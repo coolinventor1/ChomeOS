@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc322801_6b232c0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-08-16T05:58:02Z",
+      "side": 1,
+      "message": "The TX BD index is updated when a transaction _starts_, so I can\u0027t free it immediately. Instead, defer 8 indexes to guarantee the H2C is complete.",
+      "parentUuid": "16a5ffde_01d02f3e",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fdd054b9_65ebae58",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f35adb_20df2000",
+        "filename": "drivers/net/wireless/realtek/rtw89/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-08-16T05:58:02Z",
+      "side": 1,
+      "message": "Will use \u0027u32\u0027 in v6.",
+      "parentUuid": "81f78396_72082124",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18505e0a_aa96a9bc",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-12T21:53:48Z",
       "side": 1,
       "message": "it feels like you don\u0027t actually need a global field for this queue -- it also feels like you don\u0027t need to wait until line 93 to do a length check. You can simply have a local variable for your queue, and only dequeue up to as many commands as you plan to handle at once (either RTW89_PCI_MULTITAG, or U32_MAX)",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb61777_13bdda48",
+        "filename": "drivers/net/wireless/realtek/rtw89/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-08-16T05:58:02Z",
+      "side": 1,
+      "message": "H2C has three states:\n1. wait for DMA\n2. DMA-ing\n3. DAM is complete\n\nOriginally, we only maintain state 1 and 3, and I add h2c_release_queue to maintain state 2.\n\nConsider a scenario: (# state 1 - 2 - 3)\n- send 20 H2C packets (20 - 0 - 0)\n- indicates 5 TX BD transactions have started (15 - 5 - 0) \n- indicates another 6 TX BD transactions have started (9 - 8 - 3) \n\nWithout a variable or queue, I can\u0027t maintain state 2.",
+      "parentUuid": "18505e0a_aa96a9bc",
       "range": {
         "startLine": 88,
         "startChar": 26,

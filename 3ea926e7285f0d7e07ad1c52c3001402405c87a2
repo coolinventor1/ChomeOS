@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba27082d_037c215a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-16T13:13:58Z",
+      "side": 1,
+      "message": "In general, something that worries me a bit, is that we will be changing a user-facing value silently. (yes, I know the original value was wrong)\n\nWe shall enforce the value of the roi during startup, so it never has a wrong value and the user never gets a value changed without noticing.",
+      "revId": "3ea926e7285f0d7e07ad1c52c3001402405c87a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad5b09ed_16023efb",

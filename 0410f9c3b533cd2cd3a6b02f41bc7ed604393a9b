@@ -165,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818d39f4_d1891616",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-16T21:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e35128d_37b12390",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab7ef18_ceeebff9",

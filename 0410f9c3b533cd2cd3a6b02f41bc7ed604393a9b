@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595ccb05_91965dda",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "Can we mark it as status \u003d \"disabled\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 15,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1618223_f78b8465",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of this syntax. I thought it was /delete-node/",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fe4f43_69f99840",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "Move this whole node to sc7180-trogdor.dtsi please.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e35128d_37b12390",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "This can move to sc7180-trogdor.dtsi and be marked as status \u003d \"disabled\" and then status \u003d \"enabled\" in this file.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab7ef18_ceeebff9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "This needs to be part of the tlmm node.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519a285e_d09e9d5d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "Part of tlmm node.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d33b46d_6432bcbe",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T17:32:06Z",
+      "side": 1,
+      "message": "Can we modify the panel node instead of delete and readd? Ideally we fill in compatible, set power-supply property, and backlight and then modify panel_in_edp to be a remote-endpoint to ps8640_out",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

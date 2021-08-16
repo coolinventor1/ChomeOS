@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36593aea_13111a1b",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-16T15:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5b09ed_16023efb",
+      "revId": "3ea926e7285f0d7e07ad1c52c3001402405c87a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22f49ca_55386f90",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbce8f07_b3b35fd2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-16T15:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22f49ca_55386f90",
+      "revId": "3ea926e7285f0d7e07ad1c52c3001402405c87a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632a19a2_b197f79b",
@@ -83,6 +119,24 @@
       "writtenOn": "2021-08-16T13:05:21Z",
       "side": 1,
       "message": "are you sure the control is not loaded during startup?",
+      "revId": "3ea926e7285f0d7e07ad1c52c3001402405c87a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135f9505_5230bb87",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-16T15:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632a19a2_b197f79b",
       "revId": "3ea926e7285f0d7e07ad1c52c3001402405c87a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

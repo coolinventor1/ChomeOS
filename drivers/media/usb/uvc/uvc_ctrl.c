@@ -1603,6 +1603,81 @@ int uvc_ctrl_get(struct uvc_video_chain *chain,
 	return __uvc_ctrl_get(chain, ctrl, mapping, &xctrl->value);
 }
 
+static int validate_roi_rectangle(struct uvc_device *dev,
+				  struct uvc_control *ctrl)
+{
+	struct uvc_roi_rect *cur, *test;
+	int ret;
+
+	if (WARN_ON(sizeof(struct uvc_roi_rect) != ctrl->info.size))
+		return -EINVAL;
+
+	/* hcd requires transfer buffer to be DMA capable */
+	cur = kzalloc(sizeof(struct uvc_roi_rect), GFP_KERNEL);
+	test = kzalloc(sizeof(struct uvc_roi_rect), GFP_KERNEL);
+
+	if (!cur || !test) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	ret = uvc_query_ctrl(dev, UVC_GET_CUR, ctrl->entity->id, dev->intfnum,
+			     UVC_CT_REGION_OF_INTEREST_CONTROL, cur,
+			     sizeof(struct uvc_roi_rect));
+	if (ret)
+		goto out;
+
+	ret = uvc_query_ctrl(dev, UVC_GET_MIN, ctrl->entity->id, dev->intfnum,
+			     UVC_CT_REGION_OF_INTEREST_CONTROL, test,
+			     sizeof(struct uvc_roi_rect));
+	if (ret)
+		goto out;
+
+	/*
+	 * Some firmwares have all zeroes in GET_CURRENT configuration. If
+	 * GET_MIN does not permit 0,0,0,0 ROI rectangle, then we will be
+	 * unable to set auto-controls value without first setting ROI
+	 * rectangle and re-reading current configuration.
+	 *
+	 * Use GET_DEF configuration for such devices.
+	 */
+	if (cur->bottom < test->bottom || cur->right < test->right ||
+	    cur->left < test->left || cur->top < test->top ||
+	    cur->bottom == 0 || cur->right == 0) {
+		ret = uvc_query_ctrl(dev, UVC_GET_DEF, 1, dev->intfnum,
+				     UVC_CT_REGION_OF_INTEREST_CONTROL, test,
+				     sizeof(struct uvc_roi_rect));
+		if (ret)
+			goto out;
+
+		ret = uvc_query_ctrl(dev, UVC_SET_CUR, 1, dev->intfnum,
+				     UVC_CT_REGION_OF_INTEREST_CONTROL, test,
+				     sizeof(struct uvc_roi_rect));
+		if (ret)
+			goto out;
+	}
+
+	ret = 0;
+out:
+	kfree(cur);
+	kfree(test);
+	return ret;
+}
+
+struct uvc_roi_rect *uvc_current_roi_rect(struct uvc_video_chain *chain)
+{
+	struct uvc_control_mapping *mapping;
+	struct uvc_control *ctrl;
+
+	ctrl = uvc_find_control(chain, V4L2_CID_REGION_OF_INTEREST_AUTO,
+				&mapping);
+	if (!ctrl)
+		return NULL;
+
+	return (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+						    UVC_CTRL_DATA_CURRENT);
+}
+
 int uvc_ctrl_set(struct uvc_fh *handle,
 	struct v4l2_ext_control *xctrl)
 {
@@ -2076,7 +2151,8 @@ static int uvc_ctrl_add_info(struct uvc_device *dev, struct uvc_control *ctrl,
  * Add a control mapping to a given control.
  */
 static int __uvc_ctrl_add_mapping(struct uvc_device *dev,
-	struct uvc_control *ctrl, const struct uvc_control_mapping *mapping)
+				  struct uvc_control *ctrl,
+				  const struct uvc_control_mapping *mapping)
 {
 	struct uvc_control_mapping *map;
 	unsigned int size;
@@ -2289,6 +2365,10 @@ static void uvc_ctrl_init_ctrl(struct uvc_device *dev, struct uvc_control *ctrl)
 			 * GET_INFO on standard controls.
 			 */
 			uvc_ctrl_get_flags(dev, ctrl, &ctrl->info);
+
+			if (ctrl->info.selector ==
+			    UVC_CT_REGION_OF_INTEREST_CONTROL)
+				validate_roi_rectangle(dev, ctrl);
 			break;
 		 }
 	}

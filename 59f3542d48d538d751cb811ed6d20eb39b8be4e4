@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eedfff36_ad91c45b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Drop this part. I\u0027d also tack on _bridge to ps8640 to match sn65dsi86_bridge",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3abafd9_11588f21",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Is this used?",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6472c8a_2e3fc6fc",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 3
@@ -14,6 +54,103 @@
       "writtenOn": "2021-08-16T21:13:31Z",
       "side": 1,
       "message": "vin-supply \u003d \u003c\u0026pp3300_a\u003e; presumably?",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c61c70_14371492",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Please put this above 2d as the address is only 8. And call the node \u0027bridge\u0027",
+      "range": {
+        "startLine": 698,
+        "startChar": 1,
+        "endLine": 698,
+        "endChar": 23
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b501971b_bd34a3c1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Nitpick, newline after this line.",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f11a00e_e7dbf222",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Nitpick, newline above this line.",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefb5b1e_ae246462",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Nitpick, newline after this line.",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6751985f_6f27fc8e",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:18:00Z",
+      "side": 1,
+      "message": "Preferably this is done in a different CL.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
       "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

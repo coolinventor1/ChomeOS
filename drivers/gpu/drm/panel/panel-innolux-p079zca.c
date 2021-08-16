@@ -376,7 +376,7 @@ static const struct panel_desc innolux_p097pfg_panel_desc = {
 		 MIPI_DSI_MODE_LPM,
 	.format = MIPI_DSI_FMT_RGB888,
 	.init_cmds = innolux_p097pfg_init_cmds,
-	.lanes = 4,
+	.lanes = 8,
 	.supply_names = innolux_p097pfg_supply_names,
 	.num_supplies = ARRAY_SIZE(innolux_p097pfg_supply_names),
 	.sleep_mode_delay = 100, /* T15 */

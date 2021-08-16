@@ -390,7 +390,7 @@ static int kingdisplay_panel_probe(struct mipi_dsi_device *dsi)
 	struct kingdisplay_panel *kingdisplay;
 	int err;
 
-	dsi->lanes = 4;
+	dsi->lanes = 8;
 	dsi->format = MIPI_DSI_FMT_RGB888;
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
 			  MIPI_DSI_MODE_LPM;

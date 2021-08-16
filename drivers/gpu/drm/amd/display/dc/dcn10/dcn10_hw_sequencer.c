@@ -964,11 +964,11 @@ void dcn10_verify_allow_pstate_change_high(struct dc *dc)
 		if (should_log_hw_state) {
 			dcn10_log_hw_state(dc, NULL);
 		}
-		BREAK_TO_DEBUGGER();
+		WARN_ON(1);
 		if (dcn10_hw_wa_force_recovery(dc)) {
 		/*check again*/
 			if (!hubbub1_verify_allow_pstate_change_high(dc->res_pool->hubbub))
-				BREAK_TO_DEBUGGER();
+				WARN_ON(1);
 		}
 	}
 }

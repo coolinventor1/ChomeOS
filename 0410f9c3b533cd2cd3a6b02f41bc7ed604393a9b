@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a06fb2_08c69a13",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:12:56Z",
+      "side": 1,
+      "message": "I think it is OK.",
+      "parentUuid": "16faa8b9_3019f0cc",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519a285e_d09e9d5d",
@@ -283,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c629854d_4b2a439d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:12:56Z",
+      "side": 1,
+      "message": "I think it is OK. The other node will be unused so it adds a little bloat but not much.",
+      "parentUuid": "8cad2975_4ae774b5",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d33b46d_6432bcbe",
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "But panel is now under sn65 bridge chip.\nCan we move panel under ps8640 bridge chip without deleting the previous definition?\n\n(Note that panel is now in the top level but will eventually be moved under ps8640 once the aux support is added to ps8640 driver.)",
       "parentUuid": "2d33b46d_6432bcbe",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "0410f9c3b533cd2cd3a6b02f41bc7ed604393a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b4cb18_71e2c045",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-16T21:12:56Z",
+      "side": 1,
+      "message": "There\u0027s not any easy way to move nodes to different places besides the trick we did to have a node that we attach the ec spi and h1 spi to. So in theory we could make two panel nodes like panel0 and panel1 and then attach the panel: label to it but that\u0027s not useful long term, so a little duplication for now is OK.",
+      "parentUuid": "1b136713_e82fcd6f",
       "range": {
         "startLine": 95,
         "startChar": 1,

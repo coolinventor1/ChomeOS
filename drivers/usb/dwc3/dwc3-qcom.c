@@ -298,76 +298,58 @@ static void dwc3_qcom_interconnect_exit(struct dwc3_qcom *qcom)
 	icc_put(qcom->icc_path_apps);
 }
 
+static void dwc3_qcom_enable_wakeup_irq(int irq)
+{
+	if (!irq)
+		return;
+
+	enable_irq(irq);
+	enable_irq_wake(irq);
+}
+
+static void dwc3_qcom_disable_wakeup_irq(int irq)
+{
+	if (!irq)
+		return;
+
+	disable_irq_wake(irq);
+	disable_irq_nosync(irq);
+}
+
 static void dwc3_qcom_disable_interrupts(struct dwc3_qcom *qcom)
 {
 	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
 
-	if (qcom->hs_phy_irq) {
-		disable_irq_wake(qcom->hs_phy_irq);
-		disable_irq_nosync(qcom->hs_phy_irq);
-	}
-	if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_LS) {
-		if (qcom->dp_hs_phy_irq) {
-			disable_irq_wake(qcom->dp_hs_phy_irq);
-			disable_irq_nosync(qcom->dp_hs_phy_irq);
-		}
-	} else if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_HS) {
-		if (qcom->dm_hs_phy_irq) {
-			disable_irq_wake(qcom->dm_hs_phy_irq);
-			disable_irq_nosync(qcom->dm_hs_phy_irq);
-		}
+	dwc3_qcom_disable_wakeup_irq(qcom->hs_phy_irq);
+
+	if (dwc->hs_phy_mode & PHY_MODE_USB_HOST_LS) {
+		dwc3_qcom_disable_wakeup_irq(qcom->dp_hs_phy_irq);
+	} else if (dwc->hs_phy_mode & PHY_MODE_USB_HOST_HS) {
+		dwc3_qcom_disable_wakeup_irq(qcom->dm_hs_phy_irq);
 	} else {
-
-		if (qcom->dp_hs_phy_irq) {
-			disable_irq_wake(qcom->dp_hs_phy_irq);
-			disable_irq_nosync(qcom->dp_hs_phy_irq);
-		}
-
-		if (qcom->dm_hs_phy_irq) {
-			disable_irq_wake(qcom->dm_hs_phy_irq);
-			disable_irq_nosync(qcom->dm_hs_phy_irq);
-		}
+		dwc3_qcom_disable_wakeup_irq(qcom->dp_hs_phy_irq);
+		dwc3_qcom_disable_wakeup_irq(qcom->dm_hs_phy_irq);
 	}
-	if (qcom->ss_phy_irq) {
-		disable_irq_wake(qcom->ss_phy_irq);
-		disable_irq_nosync(qcom->ss_phy_irq);
-	}
+
+	dwc3_qcom_disable_wakeup_irq(qcom->ss_phy_irq);
 }
 
 static void dwc3_qcom_enable_interrupts(struct dwc3_qcom *qcom)
 {
 	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
 
-	if (qcom->hs_phy_irq) {
-		enable_irq(qcom->hs_phy_irq);
-		enable_irq_wake(qcom->hs_phy_irq);
-	}
-	if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_LS) {
-		if (qcom->dp_hs_phy_irq) {
-			enable_irq(qcom->dp_hs_phy_irq);
-			enable_irq_wake(qcom->dp_hs_phy_irq);
-		}
-	} else if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_HS) {
-		if (qcom->dm_hs_phy_irq) {
-			enable_irq(qcom->dm_hs_phy_irq);
-			enable_irq_wake(qcom->dm_hs_phy_irq);
-		}
+	dwc3_qcom_enable_wakeup_irq(qcom->hs_phy_irq);
+
+	if (dwc->hs_phy_mode & PHY_MODE_USB_HOST_LS) {
+		dwc3_qcom_enable_wakeup_irq(qcom->dp_hs_phy_irq);
+	} else if (dwc->hs_phy_mode & PHY_MODE_USB_HOST_HS) {
+		dwc3_qcom_enable_wakeup_irq(qcom->dm_hs_phy_irq);
 	} else {
-
-		if (qcom->dp_hs_phy_irq) {
-			enable_irq(qcom->dp_hs_phy_irq);
-			enable_irq_wake(qcom->dp_hs_phy_irq);
-		}
-
-		if (qcom->dm_hs_phy_irq) {
-			enable_irq(qcom->dm_hs_phy_irq);
-			enable_irq_wake(qcom->dm_hs_phy_irq);
-		}
+		dwc3_qcom_enable_wakeup_irq(qcom->dp_hs_phy_irq);
+		dwc3_qcom_enable_wakeup_irq(qcom->dm_hs_phy_irq);
 	}
-	if (qcom->ss_phy_irq) {
-		enable_irq(qcom->ss_phy_irq);
-		enable_irq_wake(qcom->ss_phy_irq);
-	}
+
+	dwc3_qcom_enable_wakeup_irq(qcom->ss_phy_irq);
 }
 
 static int dwc3_qcom_suspend(struct dwc3_qcom *qcom)
@@ -375,16 +357,13 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom)
 	u32 val;
 	int i, ret;
 	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
-	struct usb_hcd  *hcd = platform_get_drvdata(dwc->xhci);
-	struct generic_pm_domain *genpd;
-
-	genpd = pd_to_genpd(qcom->dev->pm_domain);
-
-	if (genpd && usb_wakeup_enabled_descendants(hcd->self.root_hub))
-		genpd->flags |= GENPD_FLAG_ACTIVE_WAKEUP;
+	struct generic_pm_domain *genpd = pd_to_genpd(qcom->dev->pm_domain);
 
 	if (qcom->is_suspended)
 		return 0;
+
+	if (!dwc->phy_power_off && dwc->xhci)
+		genpd->flags |= GENPD_FLAG_ACTIVE_WAKEUP;
 
 	val = readl(qcom->qscratch_base + PWR_EVNT_IRQ_STAT_REG);
 	if (!(val & PWR_EVNT_LPM_IN_L2_MASK))
@@ -409,14 +388,14 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom)
 {
 	int ret;
 	int i;
-	struct generic_pm_domain *genpd;
-
-	genpd = pd_to_genpd(qcom->dev->pm_domain);
-	if (genpd)
-		genpd->flags &= ~GENPD_FLAG_ACTIVE_WAKEUP;
+	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
+	struct generic_pm_domain *genpd = pd_to_genpd(qcom->dev->pm_domain);
 
 	if (!qcom->is_suspended)
 		return 0;
+
+	if (dwc->xhci)
+		genpd->flags &= ~GENPD_FLAG_ACTIVE_WAKEUP;
 
 	if (device_may_wakeup(qcom->dev))
 		dwc3_qcom_disable_interrupts(qcom);
@@ -683,7 +662,7 @@ static int dwc3_qcom_of_register_core(struct platform_device *pdev)
 	struct device		*dev = &pdev->dev;
 	int			ret;
 
-	dwc3_np = of_get_child_by_name(np, "dwc3");
+	dwc3_np = of_get_compatible_child(np, "snps,dwc3");
 	if (!dwc3_np) {
 		dev_err(dev, "failed to find dwc3 core child\n");
 		return -ENODEV;

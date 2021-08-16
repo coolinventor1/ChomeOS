@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d7b4b5_6dc1c453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-16T16:29:15Z",
+      "side": 1,
+      "message": "Re-picked this as FROMGIT. Someone else has to +2 it now though since I\u0027m now the uploader.",
+      "revId": "33a1299b841651f2c1c41e0eea3bfc0ee6a25686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

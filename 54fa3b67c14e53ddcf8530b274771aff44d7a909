@@ -16,6 +16,23 @@
       "message": "Hi, please review this CL, thanks~!",
       "revId": "54fa3b67c14e53ddcf8530b274771aff44d7a909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8365fc03_4745a89d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-16T13:40:34Z",
+      "side": 1,
+      "message": "Looks good. Thanks Archie.  Normally speaking you\u0027ll likely rarely if ever have to use the LTS branches, but if you ever did they require an extra approval step so check with me first. In this case, I handled that process, so this CL can be submitted now.",
+      "revId": "54fa3b67c14e53ddcf8530b274771aff44d7a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

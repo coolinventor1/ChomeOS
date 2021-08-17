@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51530082_815eea55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-17T15:13:57Z",
+      "side": 1,
+      "message": "Also pick\n\nc79aa080fb0f PM: domains: use device\u0027s next wakeup to determine domain idle state\n\nfrom the same series",
+      "revId": "6dda9169183ec1f6dd1e01e2f829be71c512da0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -731,6 +731,15 @@ struct uvc_driver {
 	struct usb_driver driver;
 };
 
+/* UVC 1.5 ROI rectangle is half the size of v4l2_rect */
+struct uvc_roi_rect {
+	__u16			top;
+	__u16			left;
+	__u16			bottom;
+	__u16			right;
+	__u16			auto_controls;
+} __packed;
+
 /* ------------------------------------------------------------------------
  * Debugging, printing and logging
  */

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6d1935e_5d68b7e1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T19:01:36Z",
+      "side": 1,
+      "message": "Add a status \u003d \"disabled\" here so we don\u0027t see this error message.\n\nleds_pwm: probe of pwmleds failed with error -22",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c51d48be_8e4b7e68",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 10

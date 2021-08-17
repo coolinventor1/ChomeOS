@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1b0053_d6d85418",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T00:08:52Z",
+      "side": 1,
+      "message": "Looks good",
+      "parentUuid": "97c3989f_21309235",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6472c8a_2e3fc6fc",
@@ -307,6 +325,30 @@
       "side": 1,
       "message": "When we want to formally land the device tree change, I\u0027ll factor this out as a different CL.",
       "parentUuid": "6751985f_6f27fc8e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab030ef_bcb836ab",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T00:08:52Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "11b17166_f9a26039",
       "range": {
         "startLine": 31,
         "startChar": 0,

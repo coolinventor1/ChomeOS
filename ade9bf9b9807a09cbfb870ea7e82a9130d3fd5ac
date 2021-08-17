@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8a33bc_e4d384b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T00:08:52Z",
+      "side": 1,
+      "message": "One more thing. Add the -r9 to the arch/arm64/boot/dts/qcom/Makefile",
+      "revId": "ade9bf9b9807a09cbfb870ea7e82a9130d3fd5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

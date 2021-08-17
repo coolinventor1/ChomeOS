@@ -399,6 +399,14 @@ struct uvc_frame {
 	u32 *dwFrameInterval;
 };
 
+struct uvc_roi {
+	__u16 wROI_Top;
+	__u16 wROI_Left;
+	__u16 wROI_Bottom;
+	__u16 wROI_Right;
+	__u16 bmAutoControls;
+} __packed;
+
 struct uvc_format {
 	u8 type;
 	u8 index;

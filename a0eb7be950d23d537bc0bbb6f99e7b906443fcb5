@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333e4ce3_732678d0",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472820c6_1e33868d",
+      "range": {
+        "startLine": 37,
+        "startChar": 50,
+        "endLine": 37,
+        "endChar": 54
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1109c9d_e17c2052",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "sc7180-trogdor-mrbland-boe.dtb",
+      "range": {
+        "startLine": 38,
+        "startChar": 50,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae257350_639417aa",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1109c9d_e17c2052",
       "range": {
         "startLine": 38,
         "startChar": 50,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ebcea_fe845442",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-sku0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3107e068_d46f40b2",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c291c31_7cbaad59",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f16b8e_276e8eb6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-sku16.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c291c31_7cbaad59",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ccfc5d0_72515eea",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "The dtsi file shouldn\u0027t have a model or compatible in it. Just the actual dts files.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123eb7c8_2e8088f9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccfc5d0_72515eea",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a1d9d38_187aa015",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "When the min and max values are not the same, the screen cannot be bright.When I set them to 1.8V, the screen can also light up.Is it the voltage of gpio?",
+      "parentUuid": "449d0a95_1df21499",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "202db67c_ea1ee8de",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
         "patchSetId": 4
@@ -152,6 +296,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "Really? Why is it got \"var\" in the name if it\u0027s exactly 5V?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4abac2_bd60f597",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202db67c_ea1ee8de",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d48491e_a4fddf3c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21081536_bfc41107",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7baac819_3817e9b4",
@@ -198,6 +390,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "Is it 5d or 14? You have 5d here but 14 in the `reg`. Either can be valid, but whichever you are using should be in both the `reg` and here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4612ee61_3a973619",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7baac819_3817e9b4",
       "range": {
         "startLine": 78,
         "startChar": 20,
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fc9222_383236f8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5067e5e4_650f63bd",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a98e9b0_098f6b37",
@@ -244,6 +484,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "Don\u0027t need this. By default things are \"okay\" so you only need it if you\u0027re overriding a \"disabled\".",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0670d1_7242ec72",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a98e9b0_098f6b37",
       "range": {
         "startLine": 116,
         "startChar": 2,
@@ -271,6 +535,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed80a5b_8962c64b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8979c86_b64218a5",
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec74aa88_a0145e8a",
@@ -284,6 +566,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "Is it really still called edp?",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028c8705_c5eaa1c2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "It call PP3300_disp_on,When I don’t define pp3300_dx_edp, then pp3300_dx_edp in sc7180-trogdor.dtsi affects the function of the camera (gpio30 is UF_CAM_RST_L)",
+      "parentUuid": "ec74aa88_a0145e8a",
       "range": {
         "startLine": 143,
         "startChar": 1,
@@ -317,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32a0f9f_7ad847ad",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e2890e_e658eab7",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 20
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69f3cd2c_f4ace013",
@@ -340,6 +670,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b9f8f6_41105d02",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f3cd2c_f4ace013",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 19
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e632508_abca2a39",
@@ -353,6 +707,30 @@
       "writtenOn": "2021-08-16T15:41:51Z",
       "side": 1,
       "message": "Why don\u0027t I find this in the \"gpio-line-names\" table above? That should have all the line names matching the schematic.",
+      "range": {
+        "startLine": 285,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "a0eb7be950d23d537bc0bbb6f99e7b906443fcb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f180c49_85a223c6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T06:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e632508_abca2a39",
       "range": {
         "startLine": 285,
         "startChar": 1,

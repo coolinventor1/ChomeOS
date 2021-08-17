@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae9f610_b22267f6",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "Avoid having the same name as the structure element",
+      "parentUuid": "ff1f02fd_0e5903ff",
+      "range": {
+        "startLine": 94,
+        "startChar": 47,
+        "endLine": 94,
+        "endChar": 73
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e9b2238_c2ecac46",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T10:57:39Z",
       "side": 1,
       "message": "Why not directly call cmdq_pkt_write()?",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cd5efd_63620da4",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e9b2238_c2ecac46",
       "range": {
         "startLine": 105,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "744f3b97_5357bf67",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "As discussed, MDP needs to set up some regs between each subframe, and all commands need to be done via cmdq that can\u0027t use standard reset interface.",
+      "parentUuid": "897ce09f_3e6ee43b",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 20
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bb479a_80faeeb5",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-12T10:57:39Z",
       "side": 1,
       "message": "struct cmdq_client_reg cmdq_reg;\n\nThis would make things much simpler.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47468b2_33abd03e",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7bb479a_80faeeb5",
       "range": {
         "startLine": 189,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c2184b_5fcda0d1",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5397af25_271b58f6",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 20
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a6eeb8_8abc5db8",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-12T10:57:39Z",
       "side": 1,
       "message": "mt2712 mmsys does not define client reg.\n\n[1] https://elixir.bootlin.com/linux/latest/source/arch/arm64/boot/dts/mediatek/mt2712e.dtsi",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c566aa_e95198c8",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T05:50:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30a6eeb8_8abc5db8",
       "range": {
         "startLine": 211,
         "startChar": 0,

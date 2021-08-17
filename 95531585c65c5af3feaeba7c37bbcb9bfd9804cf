@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37084ba4_2f2b1819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-17T04:06:24Z",
+      "side": 1,
+      "message": "Merged now, and infra issue fixed. Thanks folks.",
+      "revId": "95531585c65c5af3feaeba7c37bbcb9bfd9804cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

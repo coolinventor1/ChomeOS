@@ -11,6 +11,7 @@
 #include <linux/string.h>
 
 #include "mdla_debug.h"
+#include "mdla_ipi.h"
 #include <apu_ctrl_rpmsg.h>
 
 #define MDLA_PMU_COUNT_NUMBER 15
@@ -167,6 +168,7 @@ void mdla_debugfs_exit(void)
 	REMOVE_MDLA_DEBUGFS(preempt_times);
 }
 
+#if 0
 int mdla_ipi_send(int type_0, int type_1, u64 val)
 {
 	struct mdla_dbgfs_data ipi_cmd_send;
@@ -201,3 +203,4 @@ int mdla_ipi_recv(int type_0, int type_1, u64 *val)
 
 	return 0;
 }
+#endif

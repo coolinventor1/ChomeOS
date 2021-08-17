@@ -101,6 +101,9 @@ struct mtk_mmsys_driver_data {
 	const struct mtk_mmsys_config *config;
 	const unsigned int num_configs;
 	u32 sw_reset_start;
+	const struct mtk_mmsys_routes *mdp_routes;
+	const unsigned int mdp_num_routes;
+	const unsigned int *mdp_isp_ctrl;
 };
 
 /*

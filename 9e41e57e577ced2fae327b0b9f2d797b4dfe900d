@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51d48be_8e4b7e68",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T18:57:14Z",
+      "side": 1,
+      "message": "Might as well move this to the dts file instead of having it here. It seems highly likely that we\u0027ll change gpios given past experiences.",
+      "range": {
+        "startLine": 1316,
+        "startChar": 1,
+        "endLine": 1316,
+        "endChar": 16
+      },
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ac6e7e_7cff6c0b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T18:57:14Z",
+      "side": 1,
+      "message": "Can we get the comments like exist in sc7180-trogdor-r2.dts so we can jump down to the area?",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0227d4c7_fcf027b2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-17T18:57:14Z",
+      "side": 1,
+      "message": "I see this in the bootlog\n\n gpio gpiochip0: gpio-line-names is length 180 but should be at most length 176",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

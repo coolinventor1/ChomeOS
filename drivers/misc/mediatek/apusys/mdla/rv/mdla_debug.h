@@ -19,6 +19,24 @@
 	debugfs_remove(mdla_d##name)
 
 
+#define redirect_output(...) pr_info(__VA_ARGS__)
+
+/* log level : error */
+#define mdla_err(...) redirect_output(__VA_ARGS__)
+
+/* log level : debug */
+#define mdla_debug(mask, ...) redirect_output(__VA_ARGS__);
+#define mdla_drv_debug(...) mdla_debug(MDLA_DBG_DRV, __VA_ARGS__)
+#define mdla_mem_debug(...) mdla_debug(MDLA_DBG_MEM, __VA_ARGS__)
+#define mdla_cmd_debug(...) mdla_debug(MDLA_DBG_CMD, __VA_ARGS__)
+#define mdla_pmu_debug(...) mdla_debug(MDLA_DBG_PMU, __VA_ARGS__)
+#define mdla_perf_debug(...) mdla_debug(MDLA_DBG_PERF, __VA_ARGS__)
+#define mdla_pwr_debug(...) mdla_debug(MDLA_DBG_PWR, __VA_ARGS__)
+#define mdla_timeout_debug(...) mdla_debug(MDLA_DBG_TIMEOUT, __VA_ARGS__)
+
+/* log level : verbose */
+#define mdla_verbose(...) redirect_output(__VA_ARGS__);
+
 enum MDLA_DBGFS_TYPE {
 	MDLA_PWR_TIME,
 	MDLA_TIMEOUT,

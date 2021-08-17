@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679390cc_50c96e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-17T15:23:27Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why the BT folks want this deviation from upstream; it may cause unnecessary conflicts later on. Oh well, it is what it is.\n",
+      "revId": "16b0048e44161fb9d6f3386cd9b9fc5d08249ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

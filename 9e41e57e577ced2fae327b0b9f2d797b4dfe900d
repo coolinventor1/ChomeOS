@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832a748d_f106c783",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-17T20:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d1935e_5d68b7e1",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c51d48be_8e4b7e68",
@@ -58,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b570fb_dcadef74",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-17T20:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ac6e7e_7cff6c0b",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0227d4c7_fcf027b2",
@@ -71,6 +107,24 @@
       "writtenOn": "2021-08-17T18:57:14Z",
       "side": 1,
       "message": "I see this in the bootlog\n\n gpio gpiochip0: gpio-line-names is length 180 but should be at most length 176",
+      "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0862376e_2e48a96a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-17T20:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0227d4c7_fcf027b2",
       "revId": "9e41e57e577ced2fae327b0b9f2d797b4dfe900d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

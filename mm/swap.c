@@ -612,8 +612,21 @@ static void lru_deactivate(struct lruvec *lruvec, struct folio *folio)
 {
 	long nr_pages = folio_nr_pages(folio);
 
+<<<<<<< HEAD
 	if (folio_test_unevictable(folio) || !(folio_test_active(folio) || lru_gen_enabled()))
 		return;
+||||||| parent of 1ea03630baef (CHROMIUM: mm: per-process reclaim)
+		lruvec_del_folio(lruvec, folio);
+		folio_clear_active(folio);
+		folio_clear_referenced(folio);
+		lruvec_add_folio(lruvec, folio);
+=======
+		lruvec_del_folio(lruvec, folio);
+		folio_clear_active(folio);
+		folio_clear_referenced(folio);
+		folio_test_clear_young(folio);
+		lruvec_add_folio(lruvec, folio);
+>>>>>>> 1ea03630baef (CHROMIUM: mm: per-process reclaim)
 
 	lruvec_del_folio(lruvec, folio);
 	folio_clear_active(folio);

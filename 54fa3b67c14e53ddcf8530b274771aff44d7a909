@@ -50,6 +50,23 @@
       "message": "Failure due to labdev server issue likely.",
       "revId": "54fa3b67c14e53ddcf8530b274771aff44d7a909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b154557_aeaf5697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-17T00:16:12Z",
+      "side": 1,
+      "message": "Next failure happened to be my fault personally (due to change in lts-cq-orchestrator and CTP). I\u0027ve pushed a fix and let\u0027s hope this goes :)",
+      "revId": "54fa3b67c14e53ddcf8530b274771aff44d7a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

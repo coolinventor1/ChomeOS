@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c44fbb_495b358b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eedfff36_ad91c45b",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3abafd9_11588f21",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97c3989f_21309235",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "You brought not up a good point...\nThis endpoint is supposed to be pointed to in the bridge port.\n\nPlease review my latest patch set - I\u0027m not 100% sure if I structure the device tree reasonably.\nI hope it is OK as a TEST-ONLY patch.",
+      "parentUuid": "f3abafd9_11588f21",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6472c8a_2e3fc6fc",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 3
@@ -54,6 +96,24 @@
       "writtenOn": "2021-08-16T21:13:31Z",
       "side": 1,
       "message": "vin-supply \u003d \u003c\u0026pp3300_a\u003e; presumably?",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95407e32_e6752172",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Yes, added.",
+      "parentUuid": "d6472c8a_2e3fc6fc",
       "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd32121a_6eea8de1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c61c70_14371492",
+      "range": {
+        "startLine": 698,
+        "startChar": 1,
+        "endLine": 698,
+        "endChar": 23
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b501971b_bd34a3c1",
@@ -94,6 +178,24 @@
       "writtenOn": "2021-08-16T21:18:00Z",
       "side": 1,
       "message": "Nitpick, newline after this line.",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27d35dc_424edce4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b501971b_bd34a3c1",
       "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7794807_49a1f584",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f11a00e_e7dbf222",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fefb5b1e_ae246462",
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8cc956_5488bcb3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefb5b1e_ae246462",
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6751985f_6f27fc8e",
@@ -145,6 +283,30 @@
       "writtenOn": "2021-08-16T21:18:00Z",
       "side": 1,
       "message": "Preferably this is done in a different CL.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "59f3542d48d538d751cb811ed6d20eb39b8be4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b17166_f9a26039",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T00:03:30Z",
+      "side": 1,
+      "message": "When we want to formally land the device tree change, I\u0027ll factor this out as a different CL.",
+      "parentUuid": "6751985f_6f27fc8e",
       "range": {
         "startLine": 31,
         "startChar": 0,

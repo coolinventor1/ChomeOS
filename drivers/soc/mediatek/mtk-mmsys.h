@@ -81,6 +81,9 @@ struct mtk_mmsys_driver_data {
 	const char *clk_driver1;
 	const enum mtk_ddp_comp_id *indep_sub_disp_comp;
 	unsigned int indep_sub_disp_comp_len;
+	const struct mtk_mmsys_routes *mdp_routes;
+	const unsigned int mdp_num_routes;
+	const unsigned int *mdp_isp_ctrl;
 };
 
 /*

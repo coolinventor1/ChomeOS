@@ -34,6 +34,24 @@
       "parentUuid": "0653efed_29a45754",
       "revId": "5d3092c58da90faf9ef3b42e8eaf6eee21d698f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77907ef1_a8a5e509",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-17T04:12:47Z",
+      "side": 1,
+      "message": "For example, cam_buf_mgr uses the dev (idev-\u003edev) associated with the cam-req-mgr DT node, which isn\u0027t attached to an IOMMU:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.4/drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c;l\u003d93\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.4/drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c;l\u003d526\n\nWe already seem to have the parent \"qcom,msm-cam-smmu\" node, maybe we could use its struct device for this?",
+      "parentUuid": "0ca97735_6ba8d551",
+      "revId": "5d3092c58da90faf9ef3b42e8eaf6eee21d698f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

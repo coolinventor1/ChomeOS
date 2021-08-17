@@ -2293,6 +2293,24 @@ static int uvc_ctrl_init_roi(struct uvc_device *dev, struct uvc_control *ctrl)
 }
 
 /*
+ * This returns DATA_CURRENT associated with this control or NULL in case
+ * of error.
+ */
+struct uvc_roi_rect *uvc_current_roi_rect(struct uvc_video_chain *chain)
+{
+	struct uvc_control_mapping *mapping;
+	struct uvc_control *ctrl;
+
+	ctrl = uvc_find_control(chain, V4L2_CID_REGION_OF_INTEREST_AUTO,
+				&mapping);
+	if (!ctrl)
+		return NULL;
+
+	return (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+						    UVC_CTRL_DATA_CURRENT);
+}
+
+/*
  * Add control information and hardcoded stock control mappings to the given
  * device.
  */

@@ -740,6 +740,8 @@ struct uvc_roi_rect {
 	__u16			auto_controls;
 } __packed;
 
+struct uvc_roi_rect *uvc_current_roi_rect(struct uvc_video_chain *chain);
+
 /* ------------------------------------------------------------------------
  * Debugging, printing and logging
  */

@@ -34,6 +34,24 @@
       "parentUuid": "3e8a33bc_e4d384b5",
       "revId": "ade9bf9b9807a09cbfb870ea7e82a9130d3fd5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1496a08a_5070ff10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-08-17T20:48:22Z",
+      "side": 1,
+      "message": "Fixed - thanks.\nThat\u0027s why I built kernel with syntax errors in r9 dts :p",
+      "parentUuid": "3e8a33bc_e4d384b5",
+      "revId": "ade9bf9b9807a09cbfb870ea7e82a9130d3fd5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

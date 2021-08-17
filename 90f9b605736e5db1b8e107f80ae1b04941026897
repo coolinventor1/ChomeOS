@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4490f3_3c3b9aa2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-17T14:52:24Z",
+      "side": 1,
+      "message": "if you pass ctrl-\u003einfo, then you do not need to move uvc_roi_rect to the .h file. the size is there. Sorry for not noticing this before :(",
+      "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

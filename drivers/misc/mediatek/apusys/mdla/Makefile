@@ -28,3 +28,4 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/ipi
 obj-y += mdla.o
 mdla-y += $(VDIR)/mdla_debug.o
 mdla-y += $(VDIR)/mdla_main.o
+mdla-y += $(VDIR)/mdla_ipi.o

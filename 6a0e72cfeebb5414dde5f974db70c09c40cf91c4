@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20ece6c_031fe07b",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-18T13:59:53Z",
+      "side": 1,
+      "message": "Currently rtw88 use sw scan controlled by mac80211 core and fw don\u0027t handle the channel flag; so the sequence of them don\u0027t affect it.",
+      "parentUuid": "8d1411d2_00acc7bb",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4095ef04_daa25d7c",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-16T08:44:27Z",
       "side": 1,
       "message": "spelling devices",
+      "range": {
+        "startLine": 517,
+        "startChar": 65,
+        "endLine": 517,
+        "endChar": 71
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be36bdd7_9bcb5d64",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-18T13:59:53Z",
+      "side": 1,
+      "message": "so sorry for the following wrong spelling error.",
+      "parentUuid": "4095ef04_daa25d7c",
       "range": {
         "startLine": 517,
         "startChar": 65,
@@ -129,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a5fa273_18eefa8d",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-18T13:59:53Z",
+      "side": 1,
+      "message": "IIUC, when new regulatory is set, cfg80211 will update the channel flag and then execute reg_call_notifier() \u003d\u003e rtw_regd_notifier(). \n\nThe case you worry, dfs_channel_map is set to 0 and IEEE80211_CHAN_RADAR is never restored, is happened when cfg80211 don\u0027t update channel flag and then call reg_call_notifier(). \n\nWe check the cfg80211 core, and find it happens in two cases: notify_self_managed_wiphys(), and REGULATORY_CUSTOM_REG \u0026\u0026 REGULATORY_CUSTOM_REG in wiphy_update_regulatory(); instead of beacon hint. \n\nFirst case, notify_self_managed_wiphys() is related to REGULATORY_WIPHY_SELF_MANAGED, which is not set by rtw88. About second case, although REGULATORY_CUSTOM_REG is set by rtw88, but Chromebook system is supposed to do NL80211_REGDOM_SET_BY_USER, so cfg80211 flow will immediately overwrite the channel flag and call reg_call_notifier(). (The behavior is mentioned in comment of restore_regulatory_settings())",
+      "parentUuid": "dbdf02fa_345df257",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bef3f1c_b6911b26",
         "filename": "drivers/net/wireless/realtek/rtw88/main.c",
         "patchSetId": 3
@@ -146,6 +206,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8662df3f_84770753",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-18T13:59:53Z",
+      "side": 1,
+      "message": "As explained at comment above, the RADAR flag will be added when the regulatory changes.",
+      "parentUuid": "8bef3f1c_b6911b26",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4f59708_1659d4a2",
         "filename": "drivers/net/wireless/realtek/rtw88/regd.c",
         "patchSetId": 3
@@ -157,6 +235,30 @@
       "writtenOn": "2021-08-16T08:44:27Z",
       "side": 1,
       "message": "Why is this called from rtw_regd_notifier ? why not call it only once ... probablu in rtw_regd_init ? This can cause other problems as mentioned in the comment in main.c",
+      "range": {
+        "startLine": 450,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 34
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d2e2a9_37e21bf3",
+        "filename": "drivers/net/wireless/realtek/rtw88/regd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2021-08-18T13:59:53Z",
+      "side": 1,
+      "message": "rtw_regd_init() is called once in driver init (rtw_register_hw()).\n\nThe rtw_regd_notifier() is called  by reg_call_notifier() when wiphy update regulatory, and that\u0027s what we want.",
+      "parentUuid": "a4f59708_1659d4a2",
       "range": {
         "startLine": 450,
         "startChar": 1,

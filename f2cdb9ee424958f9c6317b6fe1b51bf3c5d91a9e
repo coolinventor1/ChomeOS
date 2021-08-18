@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab80fb3e_a7fb6fec",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-18T20:45:19Z",
+      "side": 1,
+      "message": "We need to support vivaldi. Take a look at arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi and the function-row-physmap property.",
+      "range": {
+        "startLine": 1030,
+        "startChar": 1,
+        "endLine": 1030,
+        "endChar": 36
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

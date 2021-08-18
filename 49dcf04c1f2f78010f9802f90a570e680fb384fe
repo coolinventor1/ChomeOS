@@ -179,6 +179,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20601f4b_1fb92d91",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-18T05:01:43Z",
+      "side": 1,
+      "message": "Done. b/197040186 was created.",
+      "parentUuid": "f17c9fa5_611711e7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e0ddef_168b55d6",

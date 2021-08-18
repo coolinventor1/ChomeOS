@@ -3289,11 +3289,11 @@
 
 			msm_edp: edp@aea0000 {
 				status = "disabled";
-				compatible = "qcom,mdss-edp";
-
-				reg = <0 0xaea0000 0 0x1400>,
-					  <0 0xaec2000 0 0xba0>;
-				reg-names = "edp_ctrl", "edp_phy";
+				compatible = "qcom,sc7280-edp";
+				reg = <0 0xaea0000 0 0x200>,
+				      <0 0xaea0200 0 0x200>,
+				      <0 0xaea0400 0 0xc00>,
+				      <0 0xaea1000 0 0x400>;
 
 				interrupt-parent = <&mdss>;
 				interrupts = <14 IRQ_TYPE_NONE>;
@@ -3306,20 +3306,24 @@
 					 <&dispcc DISP_CC_MDSS_EDP_LINK_INTF_CLK>,
 					 <&dispcc DISP_CC_MDSS_EDP_PIXEL_CLK>;
 				clock-names = "core_xo", "core_ref",
-						  "core_iface", "core_aux", "ctrl_link",
-						  "ctrl_link_iface", "stream_pixel";
+					      "core_iface", "core_aux", "ctrl_link",
+					      "ctrl_link_iface", "stream_pixel";
 				#clock-cells = <1>;
 				assigned-clocks = <&dispcc DISP_CC_MDSS_EDP_LINK_CLK_SRC>,
 						  <&dispcc DISP_CC_MDSS_EDP_PIXEL_CLK_SRC>;
-				assigned-clock-parents = <&msm_edp 0>, <&msm_edp 1>;
+				assigned-clock-parents = <&edp_phy 0>, <&edp_phy 1>;
 
-				vdda-supply = <&vreg_l6b_1p2>;
-				lvl-vdd-supply = <&vreg_l10c_0p8>;
+				phys = <&edp_phy>;
+				phy-names = "dp";
+
+				vdda-1p2-supply = <&vreg_l6b_1p2>;
+				vdda-0p9-supply = <&vreg_l10c_0p8>;
 				operating-points-v2 = <&edp_opp_table>;
 				power-domains = <&rpmhpd SC7280_CX>;
 
-				panel-hpd-gpio = <&tlmm 60 GPIO_PULL_DOWN>;
-				panel-en-gpio = <&tlmm 80 GPIO_ACTIVE_HIGH>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&edp_hot_plug_det>, <&edp_panel_power_on>;
+
 				panel-bklt-gpio = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
 				panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
 
@@ -3425,6 +3429,25 @@
 						required-opps = <&rpmhpd_opp_nom>;
 					};
 				};
+			};
+
+			edp_phy: phy@aec2000 {
+				status = "disabled";
+				compatible = "qcom,sc7280-edp-phy";
+				reg = <0 0xaec2a00 0 0x19c>,
+				      <0 0xaec2200 0 0xa0>,
+				      <0 0xaec2600 0 0xa0>,
+				      <0 0xaec2000 0 0x1c0>;
+
+				clocks = <&rpmhcc RPMH_CXO_CLK>,
+					 <&gcc GCC_EDP_CLKREF_EN>;
+				clock-names = "aux", "cfg_ahb";
+
+				vdda-pll-supply = <&vreg_l6b_1p2>;
+				vdda-phy-supply = <&vreg_l10c_0p8>;
+
+				#clock-cells = <1>;
+				#phy-cells = <0>;
 			};
 		};
 
@@ -4073,6 +4096,30 @@
 			qup_uart7_rx: qup-uart7-rx {
 				pins = "gpio31";
 				function = "qup07";
+			};
+
+			edp_hot_plug_det: edp-hot-plug-det {
+				pinmux {
+					pins = "gpio60";
+					function = "edp_hot";
+				};
+				pinconf {
+					pins = "gpio60";
+					bias-pull-down;
+					input-enable;
+				};
+			};
+
+			edp_panel_power_on: edp-panel-power-on {
+				pinmux {
+					pins = "gpio80";
+					function = "gpio";
+				};
+				pinconf {
+					pins = "gpio80";
+					bias-disable;
+					output-high;
+				};
 			};
 
 			sdc1_on: sdc1-on {

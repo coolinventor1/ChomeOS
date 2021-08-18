@@ -157,6 +157,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17c9fa5_611711e7",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-18T04:57:08Z",
+      "side": 1,
+      "message": "Let create a backlog task for Android BQR version control. We can send this out first.",
+      "parentUuid": "8dd5240c_7789ed19",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91e0ddef_168b55d6",
         "filename": "drivers/bluetooth/btandroid.c",
         "patchSetId": 2
@@ -287,6 +311,30 @@
       "side": 1,
       "message": "We set the period to 1 second initially. Chethan worried that the short period may interfere with the normal operation of the controller. That was why he asked us to use a period of 5 seconds (or 20 seconds if 5 seconds turn out to result in issues...)",
       "parentUuid": "325a0930_17c7a5f0",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "49dcf04c1f2f78010f9802f90a570e680fb384fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6cb197_b5139061",
+        "filename": "drivers/bluetooth/btandroid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-18T04:57:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "442cdab2_30620066",
       "range": {
         "startLine": 37,
         "startChar": 0,

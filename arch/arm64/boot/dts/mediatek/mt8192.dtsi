@@ -2002,7 +2002,7 @@
 		};
 
 		apusys_rv@19001000 {
-			compatible = "mediatek,apusys_rv";
+			compatible = "mediatek,mt8192-apusys_rv";
 			reg = <0 0x19000000 0 0x1000>,
 			      <0 0x19001000 0 0x1000>,
 			      <0 0x19002000 0 0x10>,

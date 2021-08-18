@@ -1421,6 +1421,7 @@
 			clock-output-names = "hdmi_txpll";
 			#clock-cells = <0>;
 			#phy-cells = <0>;
+			status = "disabled";
 		};
 
 		i2c0: i2c@11e00000 {
@@ -3586,6 +3587,7 @@
 		compatible = "mediatek,mt8195-hdmi-ddc";
 		clocks = <&clk26m>;
 		clock-names = "ddc-i2c";
+		status = "disabled";
 	};
 
 	sound: mt8195-sound {

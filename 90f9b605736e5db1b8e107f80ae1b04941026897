@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd574ec_3261afed",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-18T07:25:30Z",
+      "side": 1,
+      "message": "The existing code uses hard coded size values, so I just followed suit. I can switch to sizeof(roi).",
+      "parentUuid": "2d5ba6e3_43490532",
+      "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f1b088_ba5a5edb",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-18T06:46:01Z",
       "side": 1,
       "message": "I believe you also have to match the entity.",
+      "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffeeb536_d5b48d5b",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-18T07:25:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5f1b088_ba5a5edb",
       "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

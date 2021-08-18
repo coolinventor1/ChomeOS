@@ -914,7 +914,7 @@
 };
 
 &disp_dpi1 {
-	status = "okay";
+	status = "disabled";
 	port {
 		dpi1_out: endpoint@0 {
 			remote-endpoint = <&hdmi0_in>;
@@ -923,7 +923,7 @@
 };
 
 &hdmi0 {
-	status = "okay";
+	status = "disabled";
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;

@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b60c27e_79a020a7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-18T21:21:01Z",
+      "side": 1,
+      "message": "Can we mark it as status disabled instead? I thought the bigger problem was redefining the panel node. Maybe we should have a mipi_panel label and a panel label (or rename panel label to edp_panel)?",
+      "parentUuid": "a06a4834_f9e15a0e",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0258482f_134e4f66",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
         "patchSetId": 6
@@ -105,6 +129,29 @@
         "startChar": 16,
         "endLine": 71,
         "endChar": 20
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf61637_248215e4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-18T21:21:01Z",
+      "side": 1,
+      "message": "Isn\u0027t this always status okay in trogdor.dtsi?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 17
       },
       "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -28,7 +28,6 @@
 #include <linux/sched/signal.h>
 
 #include "sw_logger.h"
-//#include <apu_ctrl_rpmsg.h>
 
 #define SW_LOGGER_DEV_NAME "apu_sw_logger"
 
@@ -115,27 +114,29 @@ static int sw_logger_buf_alloc(struct device *dev)
 
 	ret = of_dma_configure(dev, dev->of_node, true);
 	if (ret) {
-		pr_info("%s: of_dma_configure fail(%d)\n", __func__, ret);
+		dev_info(dev, "%s: of_dma_configure fail(%d)\n", __func__, ret);
 		return -ENOMEM;
 	}
 
 	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(64));
 	if (ret) {
-		pr_info("%s: dma_set_coherent_mask fail(%d)\n", __func__, ret);
+		dev_info(dev, "%s: dma_set_coherent_mask fail(%d)\n", __func__, ret);
 		return -ENOMEM;
 	}
 
 	sw_log_buf = kmalloc(APU_LOG_SIZE, GFP_KERNEL);
-	pr_info("%s: sw_log_buf = 0x%x\n", __func__, sw_log_buf);
+	dev_info(dev, "%s: sw_log_buf = 0x%llx\n", __func__, sw_log_buf);
 	if (!sw_log_buf)
 		return -ENOMEM;
 	memset(sw_log_buf, 0, APU_LOG_SIZE);
 
 	handle = dma_map_single(dev, sw_log_buf, APU_LOG_SIZE,
 		DMA_FROM_DEVICE);
-	pr_info("handle = 0x%x\n", handle);
+	dev_info(dev, "handle = 0x%llx\n", handle);
 	if (dma_mapping_error(dev, handle) != 0) {
-		pr_info("%s: dma_map_single fail\n", __func__);
+		dev_info(dev, "%s: dma_map_single fail\n", __func__);
+		kfree(sw_log_buf);
+		sw_log_buf = NULL;
 		return -ENOMEM;
 	}
 
@@ -144,6 +145,7 @@ static int sw_logger_buf_alloc(struct device *dev)
 
 int sw_logger_config_init(struct mtk_apu *apu)
 {
+	int ret;
 	unsigned long flags;
 	struct logger_init_info *st_logger_init_info;
 
@@ -154,6 +156,18 @@ int sw_logger_config_init(struct mtk_apu *apu)
 	if (!(apu->conf_buf)) {
 		LOGGER_ERR("invalid argument: apu->conf_buf\n");
 		return -EINVAL;
+	}
+
+	/* sw logger not enabled */
+	if (!apu_mbox)
+		return 0;
+
+	if (!sw_log_buf) {
+		ret = sw_logger_buf_alloc(sw_logger_dev);
+		if (ret) {
+			LOGGER_ERR("%s: sw_logger_buf_alloc fail\n", __func__);
+			return ret;
+		}
 	}
 
 	spin_lock_irqsave(&sw_logger_spinlock, flags);
@@ -381,6 +395,9 @@ static void *seq_next(struct seq_file *s, void *v, loff_t *pos)
 
 	pSData->i = (pSData->i + LOG_LINE_MAX_LENS) % APU_LOG_SIZE;
 
+	/* prevent kernel warning */
+	*pos = pSData->i;
+
 	if (pSData->i != pSData->w_ptr)
 		return v;
 
@@ -406,6 +423,9 @@ static void *seq_next_lock(struct seq_file *s, void *v, loff_t *pos)
 		pSData->overflow_flg);
 
 	pSData->i = (pSData->i + LOG_LINE_MAX_LENS) % APU_LOG_SIZE;
+
+	/* prevent kernel warning */
+	*pos = pSData->i;
 
 	if (pSData->i != pSData->w_ptr)
 		return v;
@@ -470,11 +490,11 @@ static int seq_show(struct seq_file *s, void *v)
 	LOGGER_INFO("%s in", __func__);
 
 #ifdef SW_LOGGER_DEBUG
-	seq_printf(s, "dbglog[%d,%d,%d] = %s\n",
+	seq_printf(s, "dbglog[%d,%d,%d] = %s",
 		pSData->w_ptr, pSData->r_ptr, pSData->i,
 		(sw_log_buf + pSData->i));
 #else
-	seq_printf(s, "%s\n",
+	seq_printf(s, "%s",
 		sw_log_buf + pSData->i);
 #endif
 
@@ -490,12 +510,12 @@ static int seq_showl(struct seq_file *s, void *v)
 
 #ifdef SW_LOGGER_DEBUG
 	if (pSData->i != pSData->w_ptr)
-		seq_printf(s, "dbglog[%d,%d,%d] = %s\n",
+		seq_printf(s, "dbglog[%d,%d,%d] = %s",
 			pSData->w_ptr, pSData->r_ptr, pSData->i,
 			(sw_log_buf + pSData->i));
 #else
 	if (pSData->i != pSData->w_ptr)
-		seq_printf(s, "%s\n",
+		seq_printf(s, "%s",
 			sw_log_buf + pSData->i);
 #endif
 
@@ -602,14 +622,14 @@ static int sw_logger_create_sysfs(struct device *dev)
 	/* create /sys/kernel/apusys_logger */
 	root_dir = kobject_create_and_add("apusys_logger", kernel_kobj);
 	if (!root_dir) {
-		pr_info("%s kobject_create_and_add fail for apusys_logger, ret %d\n",
+		dev_info(dev, "%s kobject_create_and_add fail for apusys_logger, ret %d\n",
 			__func__, ret);
 		return -EINVAL;
 	}
 
 	ret = sysfs_create_bin_file(root_dir, &bin_attr_apusys_log);
 	if (ret)
-		pr_info("%s sysfs create fail for apusys_log, ret %d\n",
+		dev_info(dev, "%s sysfs create fail for apusys_log, ret %d\n",
 			__func__, ret);
 
 	return ret;
@@ -688,7 +708,7 @@ static int sw_logger_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	int ret = 0;
 
-	pr_info("%s in", __func__);
+	dev_info(dev, "%s in", __func__);
 
 	sw_logger_dev = dev;
 
@@ -708,30 +728,18 @@ static int sw_logger_probe(struct platform_device *pdev)
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_mbox");
 	if (res == NULL) {
-		pr_info("%s: apu_mbox get resource fail\n", __func__);
+		dev_info(dev, "%s: apu_mbox get resource fail\n", __func__);
 		ret = -ENODEV;
 		goto remove_ioremap;
 	}
 	apu_mbox = ioremap(res->start, res->end - res->start + 1);
 	if (IS_ERR((void const *)apu_mbox)) {
-		pr_info("%s: apu_mbox remap base fail\n", __func__);
+		dev_info(dev, "%s: apu_mbox remap base fail\n", __func__);
 		ret = -ENOMEM;
 		goto remove_ioremap;
 	}
 
-	ret = sw_logger_buf_alloc(dev);
-	if (ret) {
-		LOGGER_ERR("%s: sw_logger_buf_alloc fail\n", __func__);
-		goto remove_sw_log_buf;
-	}
-
-	pr_info("apu_sw_logger probe done, sw_log_buf= 0x%p\n",
-		sw_log_buf);
-
 	return 0;
-
-remove_sw_log_buf:
-	kfree(sw_log_buf);
 
 remove_ioremap:
 	if (apu_mbox != NULL)
@@ -776,7 +784,7 @@ static struct platform_driver sw_logger_driver = {
 	}
 };
 
-static int __init sw_logger_INIT(void)
+static int __init sw_logger_init(void)
 {
 	int ret = 0;
 
@@ -790,19 +798,19 @@ static int __init sw_logger_INIT(void)
 
 	ret = platform_driver_register(&sw_logger_driver);
 	if (ret != 0) {
-		LOGGER_ERR("failed to register sw_logger driver");
+		pr_info("failed to register sw_logger driver");
 		return -ENODEV;
 	}
 
 	return ret;
 }
 
-static void __exit sw_logger_EXIT(void)
+static void __exit sw_logger_exit(void)
 {
 	disallow_signal(SIGKILL);
 	platform_driver_unregister(&sw_logger_driver);
 }
 
-module_init(sw_logger_INIT);
-module_exit(sw_logger_EXIT);
+module_init(sw_logger_init);
+module_exit(sw_logger_exit);
 MODULE_LICENSE("GPL");

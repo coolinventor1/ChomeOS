@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f493f5a_f8833748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "+folks who might have opinions on the device tree structure. See the \"I\u0027m a bit torn\" comment. \n\nOtherwise things are looking pretty decent to me.",
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4ba89c_cbb11f30",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-auo.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "AUO panel",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0b8c52_f609c2ac",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-boe.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "BOE panel",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a4834_f9e15a0e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "I\u0027m a bit torn between doing this (like you\u0027ve done it) or moving the eDP bridge chip stuff to a \"mixin\" dtsi file like we\u0027ve done in the past (`arch/arm/boot/dts/rk3288-veyron-edp.dtsi` is an example).\n\nAdding a few others as CC in case they feel strongly about it. If not, I think it\u0027s fine to keep it as you have it and we can always rework later if it turns out to be cleaner.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0258482f_134e4f66",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "Officially in this section sort order is by the node you\u0027re referencing, not by the new alias you\u0027ve assigned. So this should actually sort as \"i2c4\" not as \"ap_ts_pen_1v8\".",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe010a4_ff7a82db",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "Can you put section headers (where relevant) like other trogdor files. Here:\n\n```\n/* PINCTRL - board-specific pinctrl */\n```",
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c82c546_4291898f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "To make this work you probably need:\n\n```\n\u0026gpio_keys {\n  status \u003d \"okay\";\n};\n```",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 17
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4f03d6_41006fd2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T16:36:47Z",
+      "side": 1,
+      "message": "You are treating this an an override, not a new pin. Thus it should be in a section like other trogdor devices:\n\n```\n/* PINCTRL - modifications to sc7180-trogdor.dtsi */\n```\n\nThen you should do like I was suggesting for the regulator, AKA:\n\n```\n/*\n * No eDP on this board but it\u0027s logically the same signal so just give it\n * a new name and assign the proper GPIO.\n */\ntp_en: \u0026en_pp3300_dx_edp {\n  pinmux {\n    pins \u003d \"gpio85\";\n  };\n  pinconf {\n    pins \u003d \"gpio85\";\n  };\n};\n```",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 3
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

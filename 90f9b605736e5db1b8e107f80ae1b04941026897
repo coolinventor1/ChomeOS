@@ -16,6 +16,24 @@
       "message": "if you pass ctrl-\u003einfo, then you do not need to move uvc_roi_rect to the .h file. the size is there. Sorry for not noticing this before :(",
       "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87eb00c6_540affd0",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-18T00:09:49Z",
+      "side": 1,
+      "message": "I did it deliberately.\n\nI keep it in the header file and use \"struct uvc_roi_rect\" in uvc_ctrl_init_roi() in case if we need to start accessing its fields - print it out for debugging; or compare against the GET_MIN; or SET_CUR to GET_DEF but zero out auto-controls; and so on.\n\nSo I didn\u0027t want to keep it opaque for uvc_ctrl_init_roi(). If you have strong opinion, then OK, we can have something like\n\n```\nvoid *def \u003d uvc_ctrl_data(ctrl, UVC_CTRL_DATA_DEF);\n\nuvc_query_ctrl(GET_DEF, def);\nuvc_query_ctrl(SET_CUR, def);\n```",
+      "parentUuid": "7c4490f3_3c3b9aa2",
+      "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

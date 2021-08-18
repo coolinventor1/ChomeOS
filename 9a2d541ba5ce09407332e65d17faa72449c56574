@@ -69,6 +69,30 @@
       },
       "revId": "9a2d541ba5ce09407332e65d17faa72449c56574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21903b6_635ad011",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T15:26:39Z",
+      "side": 1,
+      "message": "Yeah, I wouldn\u0027t worry about it. Don\u0027t go crazy on long lines, but in general the kernel community has relaxed. Some amount of reference:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dbdc48fa11e46f867ea4d75fa59ee87a7f48be144",
+      "parentUuid": "07b4c161_a2375d3e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 74
+      },
+      "revId": "9a2d541ba5ce09407332e65d17faa72449c56574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f29b4cb_247132a7",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-18T07:27:14Z",
+      "side": 1,
+      "message": "up to you :). I just had to pretend that I read the CLs :P",
+      "parentUuid": "4fd574ec_3261afed",
+      "revId": "90f9b605736e5db1b8e107f80ae1b04941026897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f1b088_ba5a5edb",

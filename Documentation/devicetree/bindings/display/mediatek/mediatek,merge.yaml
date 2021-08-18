@@ -53,6 +53,10 @@ properties:
     type: boolean
 
 
+  mediatek,merge-mute:
+    description: Support mute function. Mute the content of merge output.
+    type: boolean
+
   mediatek,gce-client-reg:
     description:
       The register of client driver can be configured by gce with 4 arguments defined

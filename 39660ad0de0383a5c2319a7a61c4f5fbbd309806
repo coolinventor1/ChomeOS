@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00e9cd9_282b8e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-19T23:53:04Z",
+      "side": 1,
+      "message": "Could you review the 6 patches? 3 here and 3 in the strongbad factory? We just need the top one but we get merge conflicts without the others. The others aren\u0027t terribly important without the extra patch in the upstream kernel that actually uses the \"off\" state, but nice to be conflict-free.\n\nThanks!",
+      "revId": "39660ad0de0383a5c2319a7a61c4f5fbbd309806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

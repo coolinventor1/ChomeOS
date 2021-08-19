@@ -94,6 +94,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45868724_8cdd0bb2",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T10:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b391d2_5d942874",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d155e90_d749c5c9",
@@ -125,6 +143,24 @@
       "side": 1,
       "message": "OK.",
       "parentUuid": "9d155e90_d749c5c9",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94240193_a22c09b5",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T10:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da58462e_5c9b30d3",
       "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +214,24 @@
       "side": 1,
       "message": "Do you want me to rename the fields?",
       "parentUuid": "848bebc9_bd0b5ae3",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffccca6_1b439c7d",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T10:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1949e9ab_0161dfa0",
       "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

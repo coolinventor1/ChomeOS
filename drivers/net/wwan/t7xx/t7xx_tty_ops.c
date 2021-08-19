@@ -4,6 +4,7 @@
  * Copyright (c) 2021, Intel Corporation.
  */
 
+#include <linux/tty.h>
 #include <linux/tty_flip.h>
 
 #include "t7xx_tty_ops.h"
@@ -42,7 +43,7 @@ static int ccci_tty_write(struct tty_struct *tty,
 	return tty_ctlb->ccci_ops->send_pkt(tty->index, buf, count);
 }
 
-static unsigned int ccci_tty_write_room(struct tty_struct *tty)
+static int ccci_tty_write_room(struct tty_struct *tty)
 {
 	return CCCI_MTU;
 }

@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c0f781_7aac82c4",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T07:59:34Z",
+      "side": 1,
+      "message": "Oh the other hand - we may have lots of USB devices available on ebay that we\u0027ll never test on our side, so we may never even know that they fail to enable ROI.",
+      "parentUuid": "5e777158_01226b08",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8028fc_20b04236",
         "filename": "drivers/media/usb/uvc/uvcvideo.h",
         "patchSetId": 6

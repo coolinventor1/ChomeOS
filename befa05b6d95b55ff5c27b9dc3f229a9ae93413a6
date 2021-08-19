@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bc0ec4_e6458c00",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-08-19T09:27:02Z",
+      "side": 1,
+      "message": "dma_heap_find/dma_heap_buffer_alloc only exist in android.\n\nIt looks it only allocate a iommu buffer here.\n\nCould you help comment why dma_alloc_attrs don\u0027t work here?",
+      "revId": "befa05b6d95b55ff5c27b9dc3f229a9ae93413a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

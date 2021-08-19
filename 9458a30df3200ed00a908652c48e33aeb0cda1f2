@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b369de_87ea3477",
+        "filename": "include/sound/sof.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-19T22:54:31Z",
+      "side": 1,
+      "message": "refined a bit:\nset to 1 to not use ignore_machine and still use the original platform driver",
+      "revId": "9458a30df3200ed00a908652c48e33aeb0cda1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

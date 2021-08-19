@@ -16,6 +16,24 @@
       "message": "nit: static const\n\nstatic const u8 entity[] \u003d UVC_GUID_UVC_CAMERA;",
       "revId": "8fe8e56c8b40e57b95dcc888ca688d06045defe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aeb9d53_61424633",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T04:40:42Z",
+      "side": 1,
+      "message": "Why static? We don\u0027t need that memory after device probing is done.",
+      "parentUuid": "345d730c_8b84cf00",
+      "revId": "8fe8e56c8b40e57b95dcc888ca688d06045defe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

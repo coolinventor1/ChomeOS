@@ -235,12 +235,6 @@ static int apu_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: platdata flags=0x%08x\n", __func__, data->flags);
 	hw_ops = &data->ops;
 
-	ret = device_rename(dev, "apusys_rv");
-	if (ret) {
-		dev_info(dev, "unable to modify device name\n");
-		return -ENOMEM;
-	}
-
 	apupower_node = of_parse_phandle(np, "mediatek,apusys_power", 0);
 	if (!apupower_node)
 		return -EINVAL;
@@ -325,9 +319,9 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_timesync;
 
-	ret = apu_sysfs_init(pdev);
+	ret = apu_procfs_init(pdev);
 	if (ret)
-		goto remove_apu_sysfs;
+		goto remove_apu_procfs;
 
 	ret = apu_excep_init(pdev, apu);
 	if (ret < 0)
@@ -357,8 +351,8 @@ del_rproc:
 remove_apu_excep:
 	apu_excep_remove(pdev, apu);
 
-remove_apu_sysfs:
-	apu_sysfs_remove(pdev);
+remove_apu_procfs:
+	apu_procfs_remove(pdev);
 
 remove_apu_timesync:
 	apu_timesync_remove(apu);
@@ -399,7 +393,7 @@ static int apu_remove(struct platform_device *pdev)
 	rproc_del(apu->rproc);
 
 	apu_excep_remove(pdev, apu);
-	apu_sysfs_remove(pdev);
+	apu_procfs_remove(pdev);
 	apu_timesync_remove(apu);
 	apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);
@@ -418,6 +412,7 @@ static int apu_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_apu_of_match[] = {
+	{ .compatible = "mediatek,mt8192-apusys_rv", .data = &mt8192_platdata},
 	{ .compatible = "mediatek,mt8195-apusys_rv", .data = &mt8195_platdata},
 	{},
 };

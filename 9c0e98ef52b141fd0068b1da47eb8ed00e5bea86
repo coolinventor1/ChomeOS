@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6638a341_b6c6002b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-08-19T14:12:00Z",
+      "side": 1,
+      "message": "I saw you poked this one upstream as well. I\u0027m OOO through next week, so Henry or Stephane will need to review. If it\u0027s easy to get this FROMGIT within the next day or two, then great, virtual +2 from me. Otherwise, if we need to land FROMLIST to make forward progress but the patch is still baking upstream, can we file a bug to remind ourselves to either finish upstreaming and resolve any deltas in our tree, or revert from our tree. ",
+      "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

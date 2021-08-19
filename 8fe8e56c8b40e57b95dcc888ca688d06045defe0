@@ -34,6 +34,24 @@
       "parentUuid": "345d730c_8b84cf00",
       "revId": "8fe8e56c8b40e57b95dcc888ca688d06045defe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b969d06_c12c6531",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-19T05:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9aeb9d53_61424633",
+      "revId": "8fe8e56c8b40e57b95dcc888ca688d06045defe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

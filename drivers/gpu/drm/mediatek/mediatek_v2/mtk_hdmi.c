@@ -27,7 +27,6 @@
 #include "mtk_hdmi_ddc.h"
 #include "mtk_hdmi_phy.h"
 #include "mtk_cec.h"
-#include "mtk_ethdr.h"
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_regs.h"
 #include "mtk_log.h"

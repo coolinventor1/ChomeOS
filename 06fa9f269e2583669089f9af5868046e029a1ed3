@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a41850_984cc8be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-08-19T16:47:59Z",
+      "side": 1,
+      "message": "This helps for power save in audio use cases. Thanks Vamshi.\n\nJust for ref: https://www.spinics.net/lists/alsa-devel/msg127567.html\n\n",
+      "revId": "06fa9f269e2583669089f9af5868046e029a1ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

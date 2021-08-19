@@ -13,6 +13,7 @@
 #include <linux/slab.h>
 
 #include "mdla_debug.h"
+#include "mdla_ipi.h"
 #include "apusys_power.h"
 #include "apusys_core.h"
 
@@ -52,6 +53,9 @@ static int mdla_probe(struct platform_device *pdev)
 						__func__, __LINE__);
 		return -1;
 	}
+
+	mdla_ipi_init();
+
 	dev_info(dev, "%s probe pass\n", __func__);
 	return 0;
 }
@@ -75,7 +79,7 @@ static int mdla_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mdla_of_ids[] = {
-	{.compatible = "mediatek,rv",},
+	{.compatible = "mediatek, mdla-rv",},
 	{}
 };
 

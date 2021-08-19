@@ -11,6 +11,7 @@
 #include <linux/string.h>
 
 #include "mdla_debug.h"
+#include "mdla_ipi.h"
 #include <apu_ctrl_rpmsg.h>
 
 #define MDLA_PMU_COUNT_NUMBER 15
@@ -144,10 +145,10 @@ void mdla_debugfs_exit(void)
 {
 	mutex_destroy(&mdla_ipi_mtx);
 	apu_ctrl_unregister_channel(MDLA_SEND_CMD_COMPL_ID);
-
 	REMOVE_MDLA_DEBUGFS(timeout);
 	REMOVE_MDLA_DEBUGFS(poweroff_time);
 	REMOVE_MDLA_DEBUGFS(ulog);
+	REMOVE_MDLA_DEBUGFS(root);
 	REMOVE_MDLA_DEBUGFS(pmu_trace);
 	REMOVE_MDLA_DEBUGFS(C1);
 	REMOVE_MDLA_DEBUGFS(C2);
@@ -165,9 +166,9 @@ void mdla_debugfs_exit(void)
 	REMOVE_MDLA_DEBUGFS(C14);
 	REMOVE_MDLA_DEBUGFS(C15);
 	REMOVE_MDLA_DEBUGFS(preempt_times);
-	REMOVE_MDLA_DEBUGFS(root);
 }
 
+#if 0
 int mdla_ipi_send(int type_0, int type_1, u64 val)
 {
 	struct mdla_dbgfs_data ipi_cmd_send;
@@ -202,3 +203,4 @@ int mdla_ipi_recv(int type_0, int type_1, u64 *val)
 
 	return 0;
 }
+#endif

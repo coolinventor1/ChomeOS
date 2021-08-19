@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c23858c_61e4d381",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-08-19T19:22:59Z",
+      "side": 1,
+      "message": "Can you make this AMD specific, or add a KConfig.",
+      "range": {
+        "startLine": 1345,
+        "startChar": 40,
+        "endLine": 1345,
+        "endChar": 41
+      },
+      "revId": "ab129339bf128d0051e675f5a75e2b845e39b847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

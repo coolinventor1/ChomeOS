@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb25096_95faba05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-19T14:40:01Z",
+      "side": 1,
+      "message": "All looks good. Marking +1 instead of +2 because I\u0027d like you to post v2 of the bindings fixing Rob Herring\u0027s bot error before we send this in.",
+      "revId": "ae19b2eb1b41a5535d614e4c94bf46d8e34840d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1029c41d_67df4dc7",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-19T14:40:01Z",
+      "side": 1,
+      "message": "You don\u0027t need to change anything, but just as an FYI if an old board runs this code it will still be fine even if they don\u0027t specify `pp3300` in their device tree. The regulator framework will just create a \"dummy\" regulator.",
+      "range": {
+        "startLine": 782,
+        "startChar": 15,
+        "endLine": 782,
+        "endChar": 49
+      },
+      "revId": "ae19b2eb1b41a5535d614e4c94bf46d8e34840d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

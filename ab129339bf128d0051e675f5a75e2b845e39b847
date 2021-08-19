@@ -63,6 +63,30 @@
       },
       "revId": "ab129339bf128d0051e675f5a75e2b845e39b847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212ca45e_9e5f0563",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-08-19T19:37:19Z",
+      "side": 1,
+      "message": "Because we have other non-AMD projects using the same code base. I don\u0027t want to affect them in any way.",
+      "parentUuid": "dbe90ffc_42d4de44",
+      "range": {
+        "startLine": 1345,
+        "startChar": 40,
+        "endLine": 1345,
+        "endChar": 41
+      },
+      "revId": "ab129339bf128d0051e675f5a75e2b845e39b847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

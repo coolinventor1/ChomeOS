@@ -116,6 +116,9 @@ void watchdog_check_hardlockup(void)
 		if (per_cpu(hard_watchdog_warn, next_cpu) == true)
 			return;
 
+		pr_err("Watchdog detected hard LOCKUP on cpu %u\n");
+		trigger_single_cpu_backtrace(next_cpu);
+
 		if (hardlockup_panic)
 			panic("Watchdog detected hard LOCKUP on cpu %u", next_cpu);
 		else

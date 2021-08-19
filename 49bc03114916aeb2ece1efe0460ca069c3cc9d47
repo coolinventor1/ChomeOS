@@ -162,6 +162,24 @@
       "parentUuid": "bd27fa88_2134630e",
       "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1949e9ab_0161dfa0",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-19T08:02:31Z",
+      "side": 1,
+      "message": "Do you want me to rename the fields?",
+      "parentUuid": "848bebc9_bd0b5ae3",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

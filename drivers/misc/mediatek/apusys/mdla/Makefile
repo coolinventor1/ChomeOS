@@ -11,8 +11,7 @@
 # GNU General Public License for more details.
 #
 
-#PDIR = $(MTK_PLATFORM)
-PDIR = mt8195
+PDIR = $(MTK_PLATFORM)
 VDIR = rv
 
 ccflags-y += -I$(obj)/$(VDIR)
@@ -29,3 +28,4 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/ipi
 obj-y += mdla.o
 mdla-y += $(VDIR)/mdla_debug.o
 mdla-y += $(VDIR)/mdla_main.o
+mdla-y += $(VDIR)/mdla_ipi.o

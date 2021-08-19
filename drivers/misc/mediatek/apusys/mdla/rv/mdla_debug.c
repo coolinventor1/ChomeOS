@@ -11,6 +11,7 @@
 #include <linux/string.h>
 
 #include "mdla_debug.h"
+#include "mdla_ipi.h"
 #include <apu_ctrl_rpmsg.h>
 
 #define MDLA_PMU_COUNT_NUMBER 15
@@ -25,7 +26,7 @@ static uint64_t mdla_preemptcnt;
 static uint64_t mdla_cmd_check;
 
 static struct mdla_dbgfs_data ipi_cmd_compl_reply;
-static struct mutex mdla_ipi_mtx;
+//static struct mutex mdla_ipi_mtx;
 
 DEFINE_MDLA_DEBUGFS(root);
 DEFINE_MDLA_DEBUGFS(timeout);
@@ -87,12 +88,13 @@ int mdla_debugfs_init(void)
 		return ret;
 	}
 
-	mutex_init(&mdla_ipi_mtx);
+//	mutex_init(&mdla_ipi_mtx);
+#if 0	
 	// register for receive remote reply for our compl send
 	apu_ctrl_register_channel(MDLA_SEND_CMD_COMPL_ID, NULL, NULL,
 				  &ipi_cmd_compl_reply,
 				  sizeof(ipi_cmd_compl_reply));
-
+#endif
 	mdla_dtimeout = debugfs_create_file("timeout", 0660, mdla_droot,
 		&mdla_timeout, &timeout_fops);
 	mdla_dpoweroff_time = debugfs_create_file("poweroff_time",
@@ -142,12 +144,12 @@ int mdla_debugfs_init(void)
 
 void mdla_debugfs_exit(void)
 {
-	mutex_destroy(&mdla_ipi_mtx);
+//	mutex_destroy(&mdla_ipi_mtx);
 	apu_ctrl_unregister_channel(MDLA_SEND_CMD_COMPL_ID);
-
 	REMOVE_MDLA_DEBUGFS(timeout);
 	REMOVE_MDLA_DEBUGFS(poweroff_time);
 	REMOVE_MDLA_DEBUGFS(ulog);
+	REMOVE_MDLA_DEBUGFS(root);
 	REMOVE_MDLA_DEBUGFS(pmu_trace);
 	REMOVE_MDLA_DEBUGFS(C1);
 	REMOVE_MDLA_DEBUGFS(C2);
@@ -165,9 +167,9 @@ void mdla_debugfs_exit(void)
 	REMOVE_MDLA_DEBUGFS(C14);
 	REMOVE_MDLA_DEBUGFS(C15);
 	REMOVE_MDLA_DEBUGFS(preempt_times);
-	REMOVE_MDLA_DEBUGFS(root);
 }
 
+#if 0
 int mdla_ipi_send(int type_0, int type_1, u64 val)
 {
 	struct mdla_dbgfs_data ipi_cmd_send;
@@ -202,3 +204,4 @@ int mdla_ipi_recv(int type_0, int type_1, u64 *val)
 
 	return 0;
 }
+#endif

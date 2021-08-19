@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55b57de_89bd0fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-08-19T22:28:35Z",
+      "side": 1,
+      "message": "As discussed in the bug, please add back the `+obj-$(CONFIG_MHI_NET) +\u003d mhi/` entry to the makefile, as existed in the original.",
+      "revId": "1730e7238bfddba212f3154d933fc7cbf2ed5f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

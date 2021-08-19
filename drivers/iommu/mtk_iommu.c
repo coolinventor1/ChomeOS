@@ -22,7 +22,6 @@
 #include <linux/of_iommu.h>
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
-#include <linux/pci.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
@@ -54,8 +53,6 @@
 #define F_MMU_STANDARD_AXI_MODE_MASK		(BIT(3) | BIT(19))
 
 #define REG_MMU_DCM_DIS				0x050
-#define F_MMU_DCM				BIT(8)
-
 #define REG_MMU_WR_LEN_CTRL			0x054
 #define F_MMU_WR_THROT_DIS_MASK			(BIT(5) | BIT(21))
 
@@ -108,15 +105,10 @@
 #define REG_MMU1_INT_ID				0x154
 #define F_MMU_INT_ID_COMM_ID(a)			(((a) >> 9) & 0x7)
 #define F_MMU_INT_ID_SUB_COMM_ID(a)		(((a) >> 7) & 0x3)
-#define F_MMU_INT_ID_COMM_ID_EXT(a)		(((a) >> 10) & 0x7)
-#define F_MMU_INT_ID_SUB_COMM_ID_EXT(a)		(((a) >> 7) & 0x7)
 #define F_MMU_INT_ID_LARB_ID(a)			(((a) >> 7) & 0x7)
 #define F_MMU_INT_ID_PORT_ID(a)			(((a) >> 2) & 0x1f)
 
 #define MTK_PROTECT_PA_ALIGN			256
-#define MTK_IOMMU_BANK_SZ			0x1000
-
-#define PERICFG_IOMMU_1				0x714
 
 #define HAS_4GB_MODE			BIT(0)
 /* HW will use the EMI clock if there isn't the "bclk". */
@@ -124,38 +116,25 @@
 #define HAS_VLD_PA_RNG			BIT(2)
 #define RESET_AXI			BIT(3)
 #define OUT_ORDER_WR_EN			BIT(4)
-#define HAS_SUB_COMM_2BITS		BIT(5)
-#define HAS_SUB_COMM_3BITS		BIT(6)
-#define WR_THROT_EN			BIT(7)
-#define HAS_LEGACY_IVRP_PADDR		BIT(8)
-#define IOVA_34_EN			BIT(9)
-#define SHARE_PGTABLE			BIT(10) /* 2 HW share pgtable */
-#define DCM_DISABLE			BIT(11)
-#define NOT_STD_AXI_MODE		BIT(12)
-/* 2 bits: iommu type */
-#define MTK_IOMMU_TYPE_MM		(0x0 << 13)
-#define MTK_IOMMU_TYPE_INFRA		(0x1 << 13)
-#define MTK_IOMMU_TYPE_MASK		(0x3 << 13)
-#define IFA_IOMMU_PCIe_SUPPORT		BIT(15)
+#define HAS_SUB_COMM			BIT(5)
+#define WR_THROT_EN			BIT(6)
+#define HAS_LEGACY_IVRP_PADDR		BIT(7)
+#define IOVA_34_EN			BIT(8)
 
-#define MTK_IOMMU_HAS_FLAG(pdata, _x)	(!!(((pdata)->flags) & (_x)))
-
-#define MTK_IOMMU_HAS_FLAG_MASK(pdata, _x, mask)	\
-				((((pdata)->flags) & (mask)) == (_x))
-#define MTK_IOMMU_IS_TYPE(pdata, _x)	MTK_IOMMU_HAS_FLAG_MASK(pdata, _x,\
-							MTK_IOMMU_TYPE_MASK)
+#define MTK_IOMMU_HAS_FLAG(pdata, _x) \
+		((((pdata)->flags) & (_x)) == (_x))
 
 struct mtk_iommu_domain {
 	struct io_pgtable_cfg		cfg;
 	struct io_pgtable_ops		*iop;
 
-	struct mtk_iommu_bank_data	*bank;
+	struct mtk_iommu_data		*data;
 	struct iommu_domain		domain;
 };
 
 static const struct iommu_ops mtk_iommu_ops;
 
-static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int bankid);
+static int mtk_iommu_hw_init(const struct mtk_iommu_data *data);
 
 #define MTK_IOMMU_TLB_ADDR(iova) ({					\
 	dma_addr_t _addr = iova;					\
@@ -188,7 +167,7 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int ban
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
 
-#define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
+#define for_each_m4u(data)	list_for_each_entry(data, &m4ulist, list)
 
 struct mtk_iommu_iova_region {
 	dma_addr_t		iova_base;
@@ -200,21 +179,30 @@ static const struct mtk_iommu_iova_region single_domain[] = {
 };
 
 static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
-	{ .iova_base = 0x0,		.size = SZ_4G},		/* 0 ~ 4G */
+	{ .iova_base = 0x0,		.size = SZ_4G},		/* disp: 0 ~ 4G */
 	#if IS_ENABLED(CONFIG_ARCH_DMA_ADDR_T_64BIT)
-	{ .iova_base = SZ_4G,		.size = SZ_4G},		/* 4G ~ 8G */
-	{ .iova_base = SZ_4G * 2,	.size = SZ_4G},		/* 8G ~ 12G */
-	{ .iova_base = SZ_4G * 3,	.size = SZ_4G},		/* 12G ~ 16G */
-
+	{ .iova_base = SZ_4G,		.size = SZ_4G},		/* vdec: 4G ~ 8G */
+	{ .iova_base = SZ_4G * 2,	.size = SZ_4G},		/* CAM/MDP: 8G ~ 12G */
 	{ .iova_base = 0x240000000ULL,	.size = 0x4000000},	/* CCU0 */
 	{ .iova_base = 0x244000000ULL,	.size = 0x4000000},	/* CCU1 */
 	#endif
 };
 
-/* If 2 M4U share a domain(use the same hwlist), Put the corresponding info in first data.*/
-static struct mtk_iommu_data *mtk_iommu_get_frst_data(struct list_head *hwlist)
+/*
+ * There may be 1 or 2 M4U HWs, But we always expect they are in the same domain
+ * for the performance.
+ *
+ * Here always return the mtk_iommu_data of the first probed M4U where the
+ * iommu domain information is recorded.
+ */
+static struct mtk_iommu_data *mtk_iommu_get_m4u_data(void)
 {
-	return list_first_entry(hwlist, struct mtk_iommu_data, list);
+	struct mtk_iommu_data *data;
+
+	for_each_m4u(data)
+		return data;
+
+	return NULL;
 }
 
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
@@ -222,73 +210,58 @@ static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 	return container_of(dom, struct mtk_iommu_domain, domain);
 }
 
-static void _mtk_iommu_tlb_flush_all(struct mtk_iommu_bank_data *bank)
+static void mtk_iommu_tlb_flush_all(struct mtk_iommu_data *data)
 {
-	writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
-		       bank->base + bank->pdata->plat_data->inv_sel_reg);
-	writel_relaxed(F_ALL_INVLD, bank->base + REG_MMU_INVALIDATE);
-	wmb(); /* Make sure the tlb flush all done */
-}
+	for_each_m4u(data) {
+		if (pm_runtime_get_if_in_use(data->dev) <= 0)
+			continue;
 
-static void mtk_iommu_tlb_flush_all(struct mtk_iommu_bank_data *bank)
-{
-	unsigned long flags;
+		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
+			       data->base + data->plat_data->inv_sel_reg);
+		writel_relaxed(F_ALL_INVLD, data->base + REG_MMU_INVALIDATE);
+		wmb(); /* Make sure the tlb flush all done */
 
-	if (pm_runtime_get_if_in_use(bank->pdev) <= 0)
-		return;
-
-	spin_lock_irqsave(&bank->tlb_lock, flags);
-	_mtk_iommu_tlb_flush_all(bank);
-	spin_unlock_irqrestore(&bank->tlb_lock, flags);
-
-	pm_runtime_put(bank->pdev);
+		pm_runtime_put(data->dev);
+	}
 }
 
 static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 					   size_t granule,
-					   struct mtk_iommu_bank_data *bank)
+					   struct mtk_iommu_data *data)
 {
-	struct list_head *head = bank->pdata->hw_list;
-	bool has_pm = !!bank->pdev->pm_domain;
-	struct mtk_iommu_bank_data *curbank;
-	struct mtk_iommu_data *data;
-	void __iomem *base;
+	bool has_pm = !!data->dev->pm_domain;
 	unsigned long flags;
 	int ret;
 	u32 tmp;
 
-
-	for_each_m4u(data, head) {
+	for_each_m4u(data) {
 		if (has_pm) {
-			ret = pm_runtime_resume_and_get(data->dev);
-			if (ret < 0) {
-				dev_warn(data->dev, "tlb flush pm get fail %d.\n", ret);
+			if (pm_runtime_get_if_in_use(data->dev) <= 0)
 				continue;
-			}
 		}
-		curbank = &data->bank[bank->id];
-		base = curbank->base;
 
-		spin_lock_irqsave(&curbank->tlb_lock, flags);
+		spin_lock_irqsave(&data->tlb_lock, flags);
 		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
-			       base + data->plat_data->inv_sel_reg);
+			       data->base + data->plat_data->inv_sel_reg);
 
-		writel_relaxed(MTK_IOMMU_TLB_ADDR(iova), base + REG_MMU_INVLD_START_A);
+		writel_relaxed(MTK_IOMMU_TLB_ADDR(iova),
+			       data->base + REG_MMU_INVLD_START_A);
 		writel_relaxed(MTK_IOMMU_TLB_ADDR(iova + size - 1),
-			       base + REG_MMU_INVLD_END_A);
-		writel_relaxed(F_MMU_INV_RANGE, base + REG_MMU_INVALIDATE);
+			       data->base + REG_MMU_INVLD_END_A);
+		writel_relaxed(F_MMU_INV_RANGE,
+			       data->base + REG_MMU_INVALIDATE);
 
 		/* tlb sync */
-		ret = readl_poll_timeout_atomic(base + REG_MMU_CPE_DONE,
+		ret = readl_poll_timeout_atomic(data->base + REG_MMU_CPE_DONE,
 						tmp, tmp != 0, 10, 1000);
 		if (ret) {
 			dev_warn(data->dev,
 				 "Partial TLB flush timed out, falling back to full flush\n");
-			_mtk_iommu_tlb_flush_all(curbank);
+			mtk_iommu_tlb_flush_all(data);
 		}
 		/* Clear the CPE status */
-		writel_relaxed(0, base + REG_MMU_CPE_DONE);
-		spin_unlock_irqrestore(&curbank->tlb_lock, flags);
+		writel_relaxed(0, data->base + REG_MMU_CPE_DONE);
+		spin_unlock_irqrestore(&data->tlb_lock, flags);
 
 		if (has_pm)
 			pm_runtime_put(data->dev);
@@ -297,96 +270,64 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 
 static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 {
-	struct mtk_iommu_bank_data *bank = dev_id;
-	struct mtk_iommu_data *data = bank->pdata;
-	struct mtk_iommu_domain *dom = bank->m4u_dom;
-	unsigned int fault_larb = 0, fault_port = 0, sub_comm = 0;
+	struct mtk_iommu_data *data = dev_id;
+	struct mtk_iommu_domain *dom = data->m4u_dom;
+	unsigned int fault_larb, fault_port, sub_comm = 0;
 	u32 int_state, regval, va34_32, pa34_32;
-	const struct mtk_iommu_plat_data *plat_data = data->plat_data;
-	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
 
 	/* Read error info from registers */
-	int_state = readl_relaxed(base + REG_MMU_FAULT_ST1);
+	int_state = readl_relaxed(data->base + REG_MMU_FAULT_ST1);
 	if (int_state & F_REG_MMU0_FAULT_MASK) {
-		regval = readl_relaxed(base + REG_MMU0_INT_ID);
-		fault_iova = readl_relaxed(base + REG_MMU0_FAULT_VA);
-		fault_pa = readl_relaxed(base + REG_MMU0_INVLD_PA);
+		regval = readl_relaxed(data->base + REG_MMU0_INT_ID);
+		fault_iova = readl_relaxed(data->base + REG_MMU0_FAULT_VA);
+		fault_pa = readl_relaxed(data->base + REG_MMU0_INVLD_PA);
 	} else {
-		regval = readl_relaxed(base + REG_MMU1_INT_ID);
-		fault_iova = readl_relaxed(base + REG_MMU1_FAULT_VA);
-		fault_pa = readl_relaxed(base + REG_MMU1_INVLD_PA);
+		regval = readl_relaxed(data->base + REG_MMU1_INT_ID);
+		fault_iova = readl_relaxed(data->base + REG_MMU1_FAULT_VA);
+		fault_pa = readl_relaxed(data->base + REG_MMU1_INVLD_PA);
 	}
 	layer = fault_iova & F_MMU_FAULT_VA_LAYER_BIT;
 	write = fault_iova & F_MMU_FAULT_VA_WRITE_BIT;
-	if (MTK_IOMMU_HAS_FLAG(plat_data, IOVA_34_EN)) {
+	if (MTK_IOMMU_HAS_FLAG(data->plat_data, IOVA_34_EN)) {
 		va34_32 = FIELD_GET(F_MMU_INVAL_VA_34_32_MASK, fault_iova);
+		pa34_32 = FIELD_GET(F_MMU_INVAL_PA_34_32_MASK, fault_iova);
 		fault_iova = fault_iova & F_MMU_INVAL_VA_31_12_MASK;
 		fault_iova |= (u64)va34_32 << 32;
-	}
-	pa34_32 = FIELD_GET(F_MMU_INVAL_PA_34_32_MASK, fault_iova);
-	fault_pa |= (u64)pa34_32 << 32;
-
-	if (MTK_IOMMU_IS_TYPE(plat_data, MTK_IOMMU_TYPE_MM)) {
-		fault_port = F_MMU_INT_ID_PORT_ID(regval);
-		if (MTK_IOMMU_HAS_FLAG(plat_data, HAS_SUB_COMM_2BITS)) {
-			fault_larb = F_MMU_INT_ID_COMM_ID(regval);
-			sub_comm = F_MMU_INT_ID_SUB_COMM_ID(regval);
-		} else if (MTK_IOMMU_HAS_FLAG(plat_data, HAS_SUB_COMM_3BITS)) {
-			fault_larb = F_MMU_INT_ID_COMM_ID_EXT(regval);
-			sub_comm = F_MMU_INT_ID_SUB_COMM_ID_EXT(regval);
-		} else {
-			fault_larb = F_MMU_INT_ID_LARB_ID(regval);
-		}
-		fault_larb = data->plat_data->larbid_remap[fault_larb][sub_comm];
+		fault_pa |= (u64)pa34_32 << 32;
 	}
 
-	if (report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
+	fault_port = F_MMU_INT_ID_PORT_ID(regval);
+	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_SUB_COMM)) {
+		fault_larb = F_MMU_INT_ID_COMM_ID(regval);
+		sub_comm = F_MMU_INT_ID_SUB_COMM_ID(regval);
+	} else {
+		fault_larb = F_MMU_INT_ID_LARB_ID(regval);
+	}
+	fault_larb = data->plat_data->larbid_remap[fault_larb][sub_comm];
+
+	if (report_iommu_fault(&dom->domain, data->dev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
 		dev_err_ratelimited(
-			bank->pdev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
-			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
+			data->dev,
+			"fault type=0x%x iova=0x%llx pa=0x%llx larb=%d port=%d layer=%d %s\n",
+			int_state, fault_iova, fault_pa, fault_larb, fault_port,
 			layer, write ? "write" : "read");
 	}
 
 	/* Interrupt clear */
-	regval = readl_relaxed(base + REG_MMU_INT_CONTROL0);
+	regval = readl_relaxed(data->base + REG_MMU_INT_CONTROL0);
 	regval |= F_INT_CLR_BIT;
-	writel_relaxed(regval, base + REG_MMU_INT_CONTROL0);
+	writel_relaxed(regval, data->base + REG_MMU_INT_CONTROL0);
 
-	mtk_iommu_tlb_flush_all(bank);
+	mtk_iommu_tlb_flush_all(data);
 
 	return IRQ_HANDLED;
 }
 
-static unsigned int mtk_iommu_get_bank_id(struct device *dev,
-					  const struct mtk_iommu_plat_data *plat_data)
-{
-	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
-	unsigned int i, portmsk = 0, bankid = 0; /* bank default is 0 */
-
-	if (plat_data->bank_nr == 1)
-		return bankid;
-
-	for (i = 0; i < fwspec->num_ids; i++)
-		portmsk |= BIT(MTK_M4U_TO_PORT(fwspec->ids[i]));
-
-	for (i = 0; i < plat_data->bank_nr; i++) {
-		if (!plat_data->bank_enable[i])
-			continue;
-
-		if (portmsk & plat_data->bank_portmsk[i]) {
-			bankid = i;
-			break;
-		}
-	}
-	return bankid;
-}
-
-static int mtk_iommu_get_iova_region_id(struct device *dev,
-					const struct mtk_iommu_plat_data *plat_data)
+static int mtk_iommu_get_domain_id(struct device *dev,
+				   const struct mtk_iommu_plat_data *plat_data)
 {
 	const struct mtk_iommu_iova_region *rgn = plat_data->iova_region;
 	const struct bus_dma_region *dma_rgn = dev->dma_range_map;
@@ -415,74 +356,46 @@ static int mtk_iommu_get_iova_region_id(struct device *dev,
 	return -EINVAL;
 }
 
-static int mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
-			    bool enable, unsigned int regionid)
+static void mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
+			     bool enable, unsigned int domid)
 {
 	struct mtk_smi_larb_iommu    *larb_mmu;
 	unsigned int                 larbid, portid;
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	const struct mtk_iommu_iova_region *region;
-	u32 peri_mmuen, peri_mmuen_msk;
-	int i, ret = 0;
+	int i;
 
 	for (i = 0; i < fwspec->num_ids; ++i) {
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[i]);
 		portid = MTK_M4U_TO_PORT(fwspec->ids[i]);
 
-		if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-			larb_mmu = &data->larb_imu[larbid];
+		larb_mmu = &data->larb_imu[larbid];
 
-			region = data->plat_data->iova_region + regionid;
-			larb_mmu->bank[portid] = upper_32_bits(region->iova_base);
+		region = data->plat_data->iova_region + domid;
+		larb_mmu->bank[portid] = upper_32_bits(region->iova_base);
 
-			dev_dbg(dev, "%s iommu for larb(%s) port %d region %d bank %d.\n",
-				enable ? "enable" : "disable", dev_name(larb_mmu->dev),
-				portid, regionid, larb_mmu->bank[portid]);
+		dev_dbg(dev, "%s iommu for larb(%s) port %d dom %d bank %d.\n",
+			enable ? "enable" : "disable", dev_name(larb_mmu->dev),
+			portid, domid, larb_mmu->bank[portid]);
 
-			if (enable)
-				larb_mmu->mmu |= MTK_SMI_MMU_EN(portid);
-			else
-				larb_mmu->mmu &= ~MTK_SMI_MMU_EN(portid);
-		} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA)) {
-			peri_mmuen_msk = BIT(portid);
-
-			/* PCIdev has only one output id, enable the next writing bit for PCIe */
-			if (dev_is_pci(dev))
-				peri_mmuen_msk |= BIT(portid + 1);
-
-			peri_mmuen = enable ? peri_mmuen_msk : 0;
-			ret = regmap_update_bits(data->pericfg, PERICFG_IOMMU_1,
-						 peri_mmuen_msk, peri_mmuen);
-			if (ret)
-				dev_err(dev, "%s iommu(%s) inframaster 0x%x fail(%d).\n",
-					enable ? "enable" : "disable",
-					dev_name(data->dev), peri_mmuen_msk, ret);
-		}
+		if (enable)
+			larb_mmu->mmu |= MTK_SMI_MMU_EN(portid);
+		else
+			larb_mmu->mmu &= ~MTK_SMI_MMU_EN(portid);
 	}
-	return ret;
 }
 
 static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 				     struct mtk_iommu_data *data,
-				     unsigned int region_id)
+				     unsigned int domid)
 {
 	const struct mtk_iommu_iova_region *region;
-	struct list_head *head = data->hw_list;
-	struct mtk_iommu_domain	*tmpm4udom;
-	struct mtk_iommu_data *tmpdata;
 
-	/*
-	 * Loop to find if there is already the exist domain.
-	 * Use it when 2 iommu HWs share the pgtable.
-	 */
-	for_each_m4u(tmpdata, head) {
-		tmpm4udom = tmpdata->bank[0].m4u_dom;
-		if (!tmpm4udom)
-			continue;
-
-		dom->iop = tmpm4udom->iop;
-		dom->cfg = tmpm4udom->cfg;
-		dom->domain.pgsize_bitmap = tmpm4udom->cfg.pgsize_bitmap;
+	/* Use the exist domain as there is only one pgtable here. */
+	if (data->m4u_dom) {
+		dom->iop = data->m4u_dom->iop;
+		dom->cfg = data->m4u_dom->cfg;
+		dom->domain.pgsize_bitmap = data->m4u_dom->cfg.pgsize_bitmap;
 		goto update_iova_region;
 	}
 
@@ -511,7 +424,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 
 update_iova_region:
 	/* Update the iova region for this domain */
-	region = data->plat_data->iova_region + region_id;
+	region = data->plat_data->iova_region + domid;
 	dom->domain.geometry.aperture_start = region->iova_base;
 	dom->domain.geometry.aperture_end = region->iova_base + region->size - 1;
 	dom->domain.geometry.force_aperture = true;
@@ -548,41 +461,38 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 {
 	struct mtk_iommu_data *data = dev_iommu_priv_get(dev);
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
-	struct mtk_iommu_bank_data *bank;
 	struct device *m4udev = data->dev;
-	unsigned int bankid;
-	int ret, region_id;
+	int ret, domid;
 
-	region_id = mtk_iommu_get_iova_region_id(dev, data->plat_data);
-	if (region_id < 0)
-		return region_id;
+	domid = mtk_iommu_get_domain_id(dev, data->plat_data);
+	if (domid < 0)
+		return domid;
 
-	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
-	bank = &data->bank[bankid];
-	if (!dom->bank) {
-		if (mtk_iommu_domain_finalise(dom, data, region_id))
+	if (!dom->data) {
+		if (mtk_iommu_domain_finalise(dom, data, domid))
 			return -ENODEV;
-		dom->bank = bank;
+		dom->data = data;
 	}
 
-	if (!bank->m4u_dom) { /* Initialize the M4U HW for each a BANK */
+	if (!data->m4u_dom) { /* Initialize the M4U HW */
 		ret = pm_runtime_resume_and_get(m4udev);
 		if (ret < 0)
 			return ret;
 
-		ret = mtk_iommu_hw_init(data, bankid);
+		ret = mtk_iommu_hw_init(data);
 		if (ret) {
 			pm_runtime_put(m4udev);
 			return ret;
 		}
-		bank->m4u_dom = dom;
+		data->m4u_dom = dom;
 		writel(dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK,
-		       bank->base + REG_MMU_PT_BASE_ADDR);
+		       data->base + REG_MMU_PT_BASE_ADDR);
 
 		pm_runtime_put(m4udev);
 	}
 
-	return mtk_iommu_config(data, dev, true, region_id);
+	mtk_iommu_config(data, dev, true, domid);
+	return 0;
 }
 
 static void mtk_iommu_detach_device(struct iommu_domain *domain,
@@ -599,7 +509,7 @@ static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 
 	/* The "4GB mode" M4U physically can not use the lower remap of Dram. */
-	if (dom->bank->pdata->enable_4GB)
+	if (dom->data->enable_4GB)
 		paddr |= BIT_ULL(32);
 
 	/* Synchronize with the tlb_lock */
@@ -624,7 +534,7 @@ static void mtk_iommu_flush_iotlb_all(struct iommu_domain *domain)
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 
-	mtk_iommu_tlb_flush_all(dom->bank);
+	mtk_iommu_tlb_flush_all(dom->data);
 }
 
 static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
@@ -634,7 +544,7 @@ static void mtk_iommu_iotlb_sync(struct iommu_domain *domain,
 	size_t length = gather->end - gather->start + 1;
 
 	mtk_iommu_tlb_flush_range_sync(gather->start, length, gather->pgsize,
-				       dom->bank);
+				       dom->data);
 }
 
 static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
@@ -642,7 +552,7 @@ static void mtk_iommu_sync_map(struct iommu_domain *domain, unsigned long iova,
 {
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 
-	mtk_iommu_tlb_flush_range_sync(iova, size, size, dom->bank);
+	mtk_iommu_tlb_flush_range_sync(iova, size, size, dom->data);
 }
 
 static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
@@ -652,7 +562,7 @@ static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
 	phys_addr_t pa;
 
 	pa = dom->iop->iova_to_phys(dom->iop, iova);
-	if (dom->bank->pdata->enable_4GB && pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE)
+	if (dom->data->enable_4GB && pa >= MTK_IOMMU_4GB_MODE_REMAP_BASE)
 		pa &= ~BIT_ULL(32);
 
 	return pa;
@@ -676,14 +586,12 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 	 * The device in each a larb is a independent HW. thus only link
 	 * one larb here.
 	 */
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-		larbdev = data->larb_imu[larbid].dev;
-		link = device_link_add(dev, larbdev,
-				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-		if (!link)
-			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
-	}
+	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+	larbdev = data->larb_imu[larbid].dev;
+	link = device_link_add(dev, larbdev,
+			       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+	if (!link)
+		dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
 	return &data->iommu;
 }
 
@@ -698,41 +606,31 @@ static void mtk_iommu_release_device(struct device *dev)
 		return;
 
 	data = dev_iommu_priv_get(dev);
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-		larbdev = data->larb_imu[larbid].dev;
-		device_link_remove(dev, larbdev);
-	}
+	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+	larbdev = data->larb_imu[larbid].dev;
+	device_link_remove(dev, larbdev);
+
 	iommu_fwspec_free(dev);
 }
 
 static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 {
-	struct mtk_iommu_data *c_data = dev_iommu_priv_get(dev), *data;
-	struct list_head *hw_list = c_data->hw_list;
+	struct mtk_iommu_data *data = mtk_iommu_get_m4u_data();
 	struct iommu_group *group;
-	unsigned int bankid, groupid;
-	int regionid;
+	int domid;
 
-	data = mtk_iommu_get_frst_data(hw_list);
 	if (!data)
 		return ERR_PTR(-ENODEV);
 
-	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
-	if (regionid < 0)
-		return ERR_PTR(regionid);
-	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+	domid = mtk_iommu_get_domain_id(dev, data->plat_data);
+	if (domid < 0)
+		return ERR_PTR(domid);
 
-	/*
-	 * If the bank function is enabled, each a bank is a iommu group/domain.
-	 * otherwise, each a iova region is a iommu group/domain.
-	 */
-	groupid = bankid ? bankid : regionid;
-	group = data->m4u_group[groupid];
+	group = data->m4u_group[domid];
 	if (!group) {
 		group = iommu_group_alloc();
 		if (!IS_ERR(group))
-			data->m4u_group[groupid] = group;
+			data->m4u_group[domid] = group;
 	} else {
 		iommu_group_ref_get(group);
 	}
@@ -765,14 +663,14 @@ static void mtk_iommu_get_resv_regions(struct device *dev,
 				       struct list_head *head)
 {
 	struct mtk_iommu_data *data = dev_iommu_priv_get(dev);
-	unsigned int regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data), i;
+	unsigned int domid = mtk_iommu_get_domain_id(dev, data->plat_data), i;
 	const struct mtk_iommu_iova_region *resv, *curdom;
 	struct iommu_resv_region *region;
 	int prot = IOMMU_WRITE | IOMMU_READ;
 
-	if ((int)regionid < 0)
+	if ((int)domid < 0)
 		return;
-	curdom = data->plat_data->iova_region + regionid;
+	curdom = data->plat_data->iova_region + domid;
 	for (i = 0; i < data->plat_data->iova_region_nr; i++) {
 		resv = data->plat_data->iova_region + i;
 
@@ -811,66 +709,26 @@ static const struct iommu_ops mtk_iommu_ops = {
 	.owner		= THIS_MODULE,
 };
 
-static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int bankid)
+static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 {
-	const struct mtk_iommu_bank_data *bankx = &data->bank[bankid];
-	const struct mtk_iommu_bank_data *bank0 = &data->bank[0];
 	u32 regval;
 
-	/*
-	 * global control setting is in bank0. May re-init these global registers
-	 * since no sure if there is bank0 consumers.
-	 */
 	if (data->plat_data->m4u_plat == M4U_MT8173) {
 		regval = F_MMU_PREFETCH_RT_REPLACE_MOD |
 			 F_MMU_TF_PROT_TO_PROGRAM_ADDR_MT8173;
 	} else {
-		regval = readl_relaxed(bank0->base + REG_MMU_CTRL_REG);
+		regval = readl_relaxed(data->base + REG_MMU_CTRL_REG);
 		regval |= F_MMU_TF_PROT_TO_PROGRAM_ADDR;
 	}
-	writel_relaxed(regval, bank0->base + REG_MMU_CTRL_REG);
+	writel_relaxed(regval, data->base + REG_MMU_CTRL_REG);
 
-	if (data->enable_4GB &&
-	    MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_VLD_PA_RNG)) {
-		/*
-		 * If 4GB mode is enabled, the validate PA range is from
-		 * 0x1_0000_0000 to 0x1_ffff_ffff. here record bit[32:30].
-		 */
-		regval = F_MMU_VLD_PA_RNG(7, 4);
-		writel_relaxed(regval, bank0->base + REG_MMU_VLD_PA_RNG);
-	}
-	if (MTK_IOMMU_HAS_FLAG(data->plat_data, DCM_DISABLE))
-		writel_relaxed(F_MMU_DCM, bank0->base + REG_MMU_DCM_DIS);
-	else
-		writel_relaxed(0, bank0->base + REG_MMU_DCM_DIS);
-
-	if (MTK_IOMMU_HAS_FLAG(data->plat_data, WR_THROT_EN)) {
-		/* write command throttling mode */
-		regval = readl_relaxed(bank0->base + REG_MMU_WR_LEN_CTRL);
-		regval &= ~F_MMU_WR_THROT_DIS_MASK;
-		writel_relaxed(regval, bank0->base + REG_MMU_WR_LEN_CTRL);
-	}
-
-	if (MTK_IOMMU_HAS_FLAG(data->plat_data, RESET_AXI)) {
-		/* The register is called STANDARD_AXI_MODE in this case */
-		regval = 0;
-	} else {
-		regval = readl_relaxed(bank0->base + REG_MMU_MISC_CTRL);
-		if (MTK_IOMMU_HAS_FLAG(data->plat_data, NOT_STD_AXI_MODE))
-			regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
-		if (MTK_IOMMU_HAS_FLAG(data->plat_data, OUT_ORDER_WR_EN))
-			regval &= ~F_MMU_IN_ORDER_WR_EN_MASK;
-	}
-	writel_relaxed(regval, bank0->base + REG_MMU_MISC_CTRL);
-
-	/* independent setting for each bank */
 	regval = F_L2_MULIT_HIT_EN |
 		F_TABLE_WALK_FAULT_INT_EN |
 		F_PREETCH_FIFO_OVERFLOW_INT_EN |
 		F_MISS_FIFO_OVERFLOW_INT_EN |
 		F_PREFETCH_FIFO_ERR_INT_EN |
 		F_MISS_FIFO_ERR_INT_EN;
-	writel_relaxed(regval, bankx->base + REG_MMU_INT_CONTROL0);
+	writel_relaxed(regval, data->base + REG_MMU_INT_CONTROL0);
 
 	regval = F_INT_TRANSLATION_FAULT |
 		F_INT_MAIN_MULTI_HIT_FAULT |
@@ -879,19 +737,47 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data, unsigned int ban
 		F_INT_TLB_MISS_FAULT |
 		F_INT_MISS_TRANSACTION_FIFO_FAULT |
 		F_INT_PRETETCH_TRANSATION_FIFO_FAULT;
-	writel_relaxed(regval, bankx->base + REG_MMU_INT_MAIN_CONTROL);
+	writel_relaxed(regval, data->base + REG_MMU_INT_MAIN_CONTROL);
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_LEGACY_IVRP_PADDR))
 		regval = (data->protect_base >> 1) | (data->enable_4GB << 31);
 	else
 		regval = lower_32_bits(data->protect_base) |
 			 upper_32_bits(data->protect_base);
-	writel_relaxed(regval, bankx->base + REG_MMU_IVRP_PADDR);
+	writel_relaxed(regval, data->base + REG_MMU_IVRP_PADDR);
 
-	if (devm_request_irq(bankx->pdev, bankx->irq, mtk_iommu_isr, 0,
-			     dev_name(bankx->pdev), (void *)bankx)) {
-		writel_relaxed(0, bankx->base + REG_MMU_PT_BASE_ADDR);
-		dev_err(bankx->pdev, "Failed @ IRQ-%d Request\n", bankx->irq);
+	if (data->enable_4GB &&
+	    MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_VLD_PA_RNG)) {
+		/*
+		 * If 4GB mode is enabled, the validate PA range is from
+		 * 0x1_0000_0000 to 0x1_ffff_ffff. here record bit[32:30].
+		 */
+		regval = F_MMU_VLD_PA_RNG(7, 4);
+		writel_relaxed(regval, data->base + REG_MMU_VLD_PA_RNG);
+	}
+	writel_relaxed(0, data->base + REG_MMU_DCM_DIS);
+	if (MTK_IOMMU_HAS_FLAG(data->plat_data, WR_THROT_EN)) {
+		/* write command throttling mode */
+		regval = readl_relaxed(data->base + REG_MMU_WR_LEN_CTRL);
+		regval &= ~F_MMU_WR_THROT_DIS_MASK;
+		writel_relaxed(regval, data->base + REG_MMU_WR_LEN_CTRL);
+	}
+
+	if (MTK_IOMMU_HAS_FLAG(data->plat_data, RESET_AXI)) {
+		/* The register is called STANDARD_AXI_MODE in this case */
+		regval = 0;
+	} else {
+		regval = readl_relaxed(data->base + REG_MMU_MISC_CTRL);
+		regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
+		if (MTK_IOMMU_HAS_FLAG(data->plat_data, OUT_ORDER_WR_EN))
+			regval &= ~F_MMU_IN_ORDER_WR_EN_MASK;
+	}
+	writel_relaxed(regval, data->base + REG_MMU_MISC_CTRL);
+
+	if (devm_request_irq(data->dev, data->irq, mtk_iommu_isr, 0,
+			     dev_name(data->dev), (void *)data)) {
+		writel_relaxed(0, data->base + REG_MMU_PT_BASE_ADDR);
+		dev_err(data->dev, "Failed @ IRQ-%d Request\n", data->irq);
 		return -ENODEV;
 	}
 
@@ -903,79 +789,21 @@ static const struct component_master_ops mtk_iommu_com_ops = {
 	.unbind		= mtk_iommu_unbind,
 };
 
-static int mtk_iommu_mm_dts_parse(struct device *dev,
-				  struct component_match **match,
-				  struct mtk_iommu_data *data)
-{
-	struct platform_device	*plarbdev;
-	struct device_link	*link;
-	struct device_node *larbnode, *smicomm_node;
-	int i, larb_nr, ret;
-
-	larb_nr = of_count_phandle_with_args(dev->of_node, "mediatek,larbs", NULL);
-	if (larb_nr < 0)
-		return larb_nr;
-
-	for (i = 0; i < larb_nr; i++) {
-		u32 id;
-
-		larbnode = of_parse_phandle(dev->of_node, "mediatek,larbs", i);
-		if (!larbnode)
-			return -EINVAL;
-
-		if (!of_device_is_available(larbnode)) {
-			of_node_put(larbnode);
-			continue;
-		}
-
-		ret = of_property_read_u32(larbnode, "mediatek,larb-id", &id);
-		if (ret)/* The id is consecutive if there is no this property */
-			id = i;
-
-		plarbdev = of_find_device_by_node(larbnode);
-		if (!plarbdev || !plarbdev->dev.driver) {
-			of_node_put(larbnode);
-			return -EPROBE_DEFER;
-		}
-		data->larb_imu[id].dev = &plarbdev->dev;
-
-		component_match_add_release(dev, match, release_of,
-					    compare_of, larbnode);
-	}
-
-	/* Get smi-common dev from the last larb. */
-	smicomm_node = of_parse_phandle(larbnode, "mediatek,smi", 0);
-	if (!smicomm_node)
-		return -EINVAL;
-
-	plarbdev = of_find_device_by_node(smicomm_node);
-	of_node_put(smicomm_node);
-	data->smicomm_dev = &plarbdev->dev;
-
-	link = device_link_add(data->smicomm_dev, dev,
-			       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
-
-	if (!link) {
-		dev_err(dev, "Unable link %s.\n", dev_name(data->smicomm_dev));
-		return PTR_ERR(link);
-	}
-	return 0;
-}
-
 static int mtk_iommu_probe(struct platform_device *pdev)
 {
 	struct mtk_iommu_data   *data;
 	struct device           *dev = &pdev->dev;
+	struct device_node	*larbnode, *smicomm_node;
+	struct platform_device	*plarbdev;
+	struct device_link	*link;
 	struct resource         *res;
-	resource_size_t		ioaddr, size;
+	resource_size_t		ioaddr;
 	struct component_match  *match = NULL;
 	struct regmap		*infracfg;
 	void                    *protect;
-	int                     ret, i = 0;
+	int                     i, larb_nr, ret;
 	u32			val;
 	char                    *p;
-	struct mtk_iommu_bank_data *bank;
-	void __iomem		*base;
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
@@ -1013,31 +841,14 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	size = resource_size(res);
-	if (size < data->plat_data->bank_nr * MTK_IOMMU_BANK_SZ) {
-		dev_err(dev, "banknr %d. res %pR is not enough.\n",
-			data->plat_data->bank_nr, res);
-		return -EINVAL;
-	}
-	base = devm_ioremap_resource(dev, res);
-	if (IS_ERR(base))
-		return PTR_ERR(base);
+	data->base = devm_ioremap_resource(dev, res);
+	if (IS_ERR(data->base))
+		return PTR_ERR(data->base);
 	ioaddr = res->start;
 
-	do {
-		if (!data->plat_data->bank_enable[i])
-			continue;
-		bank = &data->bank[i];
-		bank->base = base + i * MTK_IOMMU_BANK_SZ;
-
-		bank->irq = platform_get_irq(pdev, i);
-		if (bank->irq < 0)
-			return bank->irq;
-		bank->pdev = dev;
-		bank->id = i;
-		bank->pdata = data;
-		spin_lock_init(&bank->tlb_lock);
-	} while (++i < data->plat_data->bank_nr);
+	data->irq = platform_get_irq(pdev, 0);
+	if (data->irq < 0)
+		return data->irq;
 
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_BCLK)) {
 		data->bclk = devm_clk_get(dev, "bclk");
@@ -1045,21 +856,55 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
-	pm_runtime_enable(dev);
+	larb_nr = of_count_phandle_with_args(dev->of_node,
+					     "mediatek,larbs", NULL);
+	if (larb_nr < 0)
+		return larb_nr;
 
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		ret = mtk_iommu_mm_dts_parse(dev, &match, data);
-		if (ret)
-			goto out_runtime_disable;
-	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA) &&
-		   data->plat_data->pericfg_comp_str) {
-		infracfg = syscon_regmap_lookup_by_compatible(data->plat_data->pericfg_comp_str);
-		if (IS_ERR(infracfg)) {
-			ret = PTR_ERR(infracfg);
-			goto out_runtime_disable;
+	for (i = 0; i < larb_nr; i++) {
+		u32 id;
+
+		larbnode = of_parse_phandle(dev->of_node, "mediatek,larbs", i);
+		if (!larbnode)
+			return -EINVAL;
+
+		if (!of_device_is_available(larbnode)) {
+			of_node_put(larbnode);
+			continue;
 		}
 
-		data->pericfg = infracfg;
+		ret = of_property_read_u32(larbnode, "mediatek,larb-id", &id);
+		if (ret)/* The id is consecutive if there is no this property */
+			id = i;
+
+		plarbdev = of_find_device_by_node(larbnode);
+		if (!plarbdev || !plarbdev->dev.driver) {
+			of_node_put(larbnode);
+			return -EPROBE_DEFER;
+		}
+		data->larb_imu[id].dev = &plarbdev->dev;
+
+		component_match_add_release(dev, &match, release_of,
+					    compare_of, larbnode);
+	}
+
+	/* Get smi-common dev from the last larb. */
+	smicomm_node = of_parse_phandle(larbnode, "mediatek,smi", 0);
+	if (!smicomm_node)
+		return -EINVAL;
+
+	plarbdev = of_find_device_by_node(smicomm_node);
+	of_node_put(smicomm_node);
+	data->smicomm_dev = &plarbdev->dev;
+
+	pm_runtime_enable(dev);
+
+	link = device_link_add(data->smicomm_dev, dev,
+			DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+	if (!link) {
+		dev_err(dev, "Unable to link %s.\n", dev_name(data->smicomm_dev));
+		ret = -EINVAL;
+		goto out_runtime_disable;
 	}
 
 	platform_set_drvdata(pdev, data);
@@ -1076,14 +921,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	if (ret)
 		goto out_sysfs_remove;
 
-	if (MTK_IOMMU_HAS_FLAG(data->plat_data, SHARE_PGTABLE)) {
-		list_add_tail(&data->list, data->plat_data->hw_list);
-		data->hw_list = data->plat_data->hw_list;
-	} else {
-		INIT_LIST_HEAD(&data->hw_list_head);
-		list_add_tail(&data->list, &data->hw_list_head);
-		data->hw_list = &data->hw_list_head;
-	}
+	spin_lock_init(&data->tlb_lock);
+	list_add_tail(&data->list, &m4ulist);
 
 	if (!iommu_present(&platform_bus_type)) {
 		ret = bus_set_iommu(&platform_bus_type, &mtk_iommu_ops);
@@ -1091,20 +930,9 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			goto out_list_del;
 	}
 
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
-		ret = component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
-		if (ret)
-			goto out_bus_set_null;
-	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA) &&
-		   MTK_IOMMU_HAS_FLAG(data->plat_data, IFA_IOMMU_PCIe_SUPPORT)) {
-		#ifdef CONFIG_PCI
-		if (!iommu_present(&pci_bus_type)) {
-			ret = bus_set_iommu(&pci_bus_type, &mtk_iommu_ops);
-			if (ret) /* PCIe fail don't affect platform_bus. */
-				goto out_list_del;
-		}
-		#endif
-	}
+	ret = component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
+	if (ret)
+		goto out_bus_set_null;
 	return ret;
 
 out_bus_set_null:
@@ -1115,8 +943,7 @@ out_list_del:
 out_sysfs_remove:
 	iommu_device_sysfs_remove(&data->iommu);
 out_link_remove:
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM))
-		device_link_remove(data->smicomm_dev, dev);
+	device_link_remove(data->smicomm_dev, dev);
 out_runtime_disable:
 	pm_runtime_disable(dev);
 	return ret;
@@ -1125,9 +952,6 @@ out_runtime_disable:
 static int mtk_iommu_remove(struct platform_device *pdev)
 {
 	struct mtk_iommu_data *data = platform_get_drvdata(pdev);
-	struct mtk_iommu_bank_data *bank;
-	bool bank_hwinit;
-	int i;
 
 	iommu_device_sysfs_remove(&data->iommu);
 	iommu_device_unregister(&data->iommu);
@@ -1136,21 +960,9 @@ static int mtk_iommu_remove(struct platform_device *pdev)
 		bus_set_iommu(&platform_bus_type, NULL);
 
 	clk_disable_unprepare(data->bclk);
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM))
-		device_link_remove(data->smicomm_dev, &pdev->dev);
+	device_link_remove(data->smicomm_dev, &pdev->dev);
 	pm_runtime_disable(&pdev->dev);
-	for (i = 0; i < data->plat_data->bank_nr; i++) {
-		bank = &data->bank[i];
-		/*
-		 * Use a register value to confirm if this bank HW is initialised.
-		 * If the bank has no consumer, the bank HW still won't be
-		 * initialised even though bank_enable is true.
-		 */
-		bank_hwinit = !!readl_relaxed(bank->base + REG_MMU_PT_BASE_ADDR);
-		if (!bank_hwinit)
-			continue;
-		devm_free_irq(&pdev->dev, bank->irq, bank);
-	}
+	devm_free_irq(&pdev->dev, data->irq, data);
 	component_master_del(&pdev->dev, &mtk_iommu_com_ops);
 	return 0;
 }
@@ -1159,22 +971,16 @@ static int __maybe_unused mtk_iommu_runtime_suspend(struct device *dev)
 {
 	struct mtk_iommu_data *data = dev_get_drvdata(dev);
 	struct mtk_iommu_suspend_reg *reg = &data->reg;
-	void __iomem *base = data->bank[0].base;
-	int i = 0;
+	void __iomem *base = data->base;
 
 	reg->wr_len_ctrl = readl_relaxed(base + REG_MMU_WR_LEN_CTRL);
 	reg->misc_ctrl = readl_relaxed(base + REG_MMU_MISC_CTRL);
 	reg->dcm_dis = readl_relaxed(base + REG_MMU_DCM_DIS);
 	reg->ctrl_reg = readl_relaxed(base + REG_MMU_CTRL_REG);
+	reg->int_control0 = readl_relaxed(base + REG_MMU_INT_CONTROL0);
+	reg->int_main_control = readl_relaxed(base + REG_MMU_INT_MAIN_CONTROL);
+	reg->ivrp_paddr = readl_relaxed(base + REG_MMU_IVRP_PADDR);
 	reg->vld_pa_rng = readl_relaxed(base + REG_MMU_VLD_PA_RNG);
-	do {
-		if (!data->plat_data->bank_enable[i])
-			continue;
-		base = data->bank[i].base;
-		reg->int_control0[i] = readl_relaxed(base + REG_MMU_INT_CONTROL0);
-		reg->int_main_control[i] = readl_relaxed(base + REG_MMU_INT_MAIN_CONTROL);
-		reg->ivrp_paddr[i] = readl_relaxed(base + REG_MMU_IVRP_PADDR);
-	} while (++i < data->plat_data->bank_nr);
 	clk_disable_unprepare(data->bclk);
 	return 0;
 }
@@ -1183,9 +989,9 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 {
 	struct mtk_iommu_data *data = dev_get_drvdata(dev);
 	struct mtk_iommu_suspend_reg *reg = &data->reg;
-	struct mtk_iommu_domain *m4u_dom = data->bank[0].m4u_dom;
-	void __iomem *base = data->bank[0].base;
-	int ret, i = 0;
+	struct mtk_iommu_domain *m4u_dom = data->m4u_dom;
+	void __iomem *base = data->base;
+	int ret;
 
 	ret = clk_prepare_enable(data->bclk);
 	if (ret) {
@@ -1204,18 +1010,11 @@ static int __maybe_unused mtk_iommu_runtime_resume(struct device *dev)
 	writel_relaxed(reg->misc_ctrl, base + REG_MMU_MISC_CTRL);
 	writel_relaxed(reg->dcm_dis, base + REG_MMU_DCM_DIS);
 	writel_relaxed(reg->ctrl_reg, base + REG_MMU_CTRL_REG);
+	writel_relaxed(reg->int_control0, base + REG_MMU_INT_CONTROL0);
+	writel_relaxed(reg->int_main_control, base + REG_MMU_INT_MAIN_CONTROL);
+	writel_relaxed(reg->ivrp_paddr, base + REG_MMU_IVRP_PADDR);
 	writel_relaxed(reg->vld_pa_rng, base + REG_MMU_VLD_PA_RNG);
-	do {
-		if (!data->plat_data->bank_enable[i])
-			continue;
-		base = data->bank[i].base;
-		m4u_dom = data->bank[i].m4u_dom;
-		writel_relaxed(reg->int_control0[i], base + REG_MMU_INT_CONTROL0);
-		writel_relaxed(reg->int_main_control[i], base + REG_MMU_INT_MAIN_CONTROL);
-		writel_relaxed(reg->ivrp_paddr[i], base + REG_MMU_IVRP_PADDR);
-		writel(m4u_dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK,
-		       base + REG_MMU_PT_BASE_ADDR);
-	} while (++i < data->plat_data->bank_nr);
+	writel(m4u_dom->cfg.arm_v7s_cfg.ttbr & MMU_PT_ADDR_MASK, base + REG_MMU_PT_BASE_ADDR);
 	return 0;
 }
 
@@ -1227,12 +1026,8 @@ static const struct dev_pm_ops mtk_iommu_pm_ops = {
 
 static const struct mtk_iommu_plat_data mt2712_data = {
 	.m4u_plat     = M4U_MT2712,
-	.flags        = HAS_4GB_MODE | HAS_BCLK | HAS_VLD_PA_RNG | SHARE_PGTABLE |
-			NOT_STD_AXI_MODE | MTK_IOMMU_TYPE_MM,
-	.hw_list      = &m4ulist,
+	.flags        = HAS_4GB_MODE | HAS_BCLK | HAS_VLD_PA_RNG,
 	.inv_sel_reg  = REG_MMU_INV_SEL_GEN1,
-	.bank_nr      = 1,
-	.bank_enable  = {true},
 	.iova_region  = single_domain,
 	.iova_region_nr = ARRAY_SIZE(single_domain),
 	.larbid_remap = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}},
@@ -1240,11 +1035,8 @@ static const struct mtk_iommu_plat_data mt2712_data = {
 
 static const struct mtk_iommu_plat_data mt6779_data = {
 	.m4u_plat      = M4U_MT6779,
-	.flags         = HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN | WR_THROT_EN |
-			 NOT_STD_AXI_MODE | MTK_IOMMU_TYPE_MM,
+	.flags         = HAS_SUB_COMM | OUT_ORDER_WR_EN | WR_THROT_EN,
 	.inv_sel_reg   = REG_MMU_INV_SEL_GEN2,
-	.bank_nr       = 1,
-	.bank_enable   = {true},
 	.iova_region   = single_domain,
 	.iova_region_nr = ARRAY_SIZE(single_domain),
 	.larbid_remap  = {{0}, {1}, {2}, {3}, {5}, {7, 8}, {10}, {9}},
@@ -1252,11 +1044,8 @@ static const struct mtk_iommu_plat_data mt6779_data = {
 
 static const struct mtk_iommu_plat_data mt8167_data = {
 	.m4u_plat     = M4U_MT8167,
-	.flags        = RESET_AXI | HAS_LEGACY_IVRP_PADDR | NOT_STD_AXI_MODE |
-			MTK_IOMMU_TYPE_MM,
+	.flags        = RESET_AXI | HAS_LEGACY_IVRP_PADDR,
 	.inv_sel_reg  = REG_MMU_INV_SEL_GEN1,
-	.bank_nr      = 1,
-	.bank_enable  = {true},
 	.iova_region  = single_domain,
 	.iova_region_nr = ARRAY_SIZE(single_domain),
 	.larbid_remap = {{0}, {1}, {2}}, /* Linear mapping. */
@@ -1265,11 +1054,8 @@ static const struct mtk_iommu_plat_data mt8167_data = {
 static const struct mtk_iommu_plat_data mt8173_data = {
 	.m4u_plat     = M4U_MT8173,
 	.flags	      = HAS_4GB_MODE | HAS_BCLK | RESET_AXI |
-			HAS_LEGACY_IVRP_PADDR | NOT_STD_AXI_MODE |
-			MTK_IOMMU_TYPE_MM,
+			HAS_LEGACY_IVRP_PADDR,
 	.inv_sel_reg  = REG_MMU_INV_SEL_GEN1,
-	.bank_nr      = 1,
-	.bank_enable  = {true},
 	.iova_region  = single_domain,
 	.iova_region_nr = ARRAY_SIZE(single_domain),
 	.larbid_remap = {{0}, {1}, {2}, {3}, {4}, {5}}, /* Linear mapping. */
@@ -1277,10 +1063,8 @@ static const struct mtk_iommu_plat_data mt8173_data = {
 
 static const struct mtk_iommu_plat_data mt8183_data = {
 	.m4u_plat     = M4U_MT8183,
-	.flags        = RESET_AXI | MTK_IOMMU_TYPE_MM,
+	.flags        = RESET_AXI,
 	.inv_sel_reg  = REG_MMU_INV_SEL_GEN1,
-	.bank_nr      = 1,
-	.bank_enable  = {true},
 	.iova_region  = single_domain,
 	.iova_region_nr = ARRAY_SIZE(single_domain),
 	.larbid_remap = {{0}, {4}, {5}, {6}, {7}, {2}, {3}, {1}},
@@ -1288,64 +1072,13 @@ static const struct mtk_iommu_plat_data mt8183_data = {
 
 static const struct mtk_iommu_plat_data mt8192_data = {
 	.m4u_plat       = M4U_MT8192,
-	.flags          = HAS_BCLK | HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN |
-			  WR_THROT_EN | IOVA_34_EN | NOT_STD_AXI_MODE |
-			  MTK_IOMMU_TYPE_MM,
+	.flags          = HAS_BCLK | HAS_SUB_COMM | OUT_ORDER_WR_EN |
+			  WR_THROT_EN | IOVA_34_EN,
 	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
-	.bank_nr        = 1,
-	.bank_enable    = {true},
 	.iova_region    = mt8192_multi_dom,
 	.iova_region_nr = ARRAY_SIZE(mt8192_multi_dom),
 	.larbid_remap   = {{0}, {1}, {4, 5}, {7}, {2}, {9, 11, 19, 20},
 			   {0, 14, 16}, {0, 13, 18, 17}},
-};
-
-static const struct mtk_iommu_plat_data mt8195_data_infra = {
-	.m4u_plat	  = M4U_MT8195,
-	.flags            = WR_THROT_EN | DCM_DISABLE |
-			    MTK_IOMMU_TYPE_INFRA | IFA_IOMMU_PCIe_SUPPORT,
-	.pericfg_comp_str = "mediatek,mt8195-pericfg_ao",
-	.bank_nr	  = 5,
-	.bank_enable      = {true, false, false, false, true},
-	.bank_portmsk     = {[0] = GENMASK(19, 16),     /* PCIe */
-			     [4] = GENMASK(31, 20),     /* USB */
-			    },
-	.inv_sel_reg      = REG_MMU_INV_SEL_GEN2,
-	.iova_region      = single_domain,
-	.iova_region_nr   = ARRAY_SIZE(single_domain),
-};
-
-static const struct mtk_iommu_plat_data mt8195_data_vdo = {
-	.m4u_plat	= M4U_MT8195,
-	.flags          = HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN | WR_THROT_EN |
-			  NOT_STD_AXI_MODE | IOVA_34_EN | SHARE_PGTABLE |
-			  MTK_IOMMU_TYPE_MM,
-	.hw_list        = &m4ulist,
-	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
-	.bank_nr	= 1,
-	.bank_enable    = {true},
-	.iova_region	= mt8192_multi_dom,
-	.iova_region_nr	= ARRAY_SIZE(mt8192_multi_dom),
-	.larbid_remap   = {{2, 0}, {21}, {24}, {7}, {19}, {9, 10, 11},
-			   {13, 17, 15/* 17b */, 25}, {5}},
-};
-
-static const struct mtk_iommu_plat_data mt8195_data_vdp = {
-	.m4u_plat	= M4U_MT8195,
-	.flags          = HAS_SUB_COMM_3BITS | OUT_ORDER_WR_EN | WR_THROT_EN |
-			  NOT_STD_AXI_MODE | IOVA_34_EN | SHARE_PGTABLE |
-			  MTK_IOMMU_TYPE_MM,
-	.hw_list        = &m4ulist,
-	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
-	.bank_nr	= 1,
-	.bank_enable    = {true},
-	.iova_region	= mt8192_multi_dom,
-	.iova_region_nr	= ARRAY_SIZE(mt8192_multi_dom),
-	.larbid_remap   = {{1}, {3}, {22, 0, 0, 0, 23}, {8},
-			   {20}, {12},
-			   /* 16: 16a; 29: 16b; 30: CCUtop0; 31: CCUtop1 */
-			   {14, 16, 29, 26, 30, 31, 18},
-			   {4, 0, 0, 0, 6}},
 };
 
 static const struct of_device_id mtk_iommu_of_ids[] = {
@@ -1355,9 +1088,6 @@ static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt8173-m4u", .data = &mt8173_data},
 	{ .compatible = "mediatek,mt8183-m4u", .data = &mt8183_data},
 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
-	{ .compatible = "mediatek,mt8195-iommu-infra", .data = &mt8195_data_infra},
-	{ .compatible = "mediatek,mt8195-iommu-vdo",   .data = &mt8195_data_vdo},
-	{ .compatible = "mediatek,mt8195-iommu-vpp",   .data = &mt8195_data_vdp},
 	{}
 };
 

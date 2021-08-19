@@ -224,7 +224,7 @@ static struct dpmaif_skb_info *dpmaif_skb_dma_map(const struct md_dpmaif_ctrl *d
 	data_len = skb_data_size(skb);
 	data_bus_addr = dma_map_single(dpmaif_ctrl->dev, skb->data, data_len, DMA_FROM_DEVICE);
 	if (dma_mapping_error(dpmaif_ctrl->dev, data_bus_addr)) {
-		dev_err(dpmaif_ctrl->dev, "dma mapping fail\n");
+		dev_err_ratelimited(dpmaif_ctrl->dev, "dma mapping fail\n");
 		kfree(skb_info);
 		return NULL;
 	}

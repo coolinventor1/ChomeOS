@@ -157,6 +157,30 @@
       },
       "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff3bd91_3359eb52",
+        "filename": "drivers/net/wireless/realtek/rtw89/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T01:17:30Z",
+      "side": 1,
+      "message": "I didn\u0027t say you don\u0027t need a queue -- you can just have a local variable \u0027struct sk_buff_head\u0027, which you fill and empty all at once. And you can leave any remaining SKBs that are still in step 2 on the main h2c_queue, right?\n\nOr maybe I\u0027m misunderstanding.",
+      "parentUuid": "beb61777_13bdda48",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

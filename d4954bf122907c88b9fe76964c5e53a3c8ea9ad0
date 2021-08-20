@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63afebbd_505cb018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T01:17:30Z",
+      "side": 1,
+      "message": "(sorry, forgot to respond again. I can comment on v6 if we don\u0027t really resolve this.)",
+      "revId": "d4954bf122907c88b9fe76964c5e53a3c8ea9ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

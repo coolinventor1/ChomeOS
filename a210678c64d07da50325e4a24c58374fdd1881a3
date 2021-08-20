@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21916090_592d5bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T07:05:28Z",
+      "side": 1,
+      "message": "+- nits",
+      "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746995e8_f735e2cd",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T07:05:28Z",
+      "side": 1,
+      "message": "nit: Maybe UVC_QUIRK_REINIT_ROI to make it more meaningful?\n\nAlso, would it make sense to use a higher bit to avoid conflicts with upstream merges?",
+      "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

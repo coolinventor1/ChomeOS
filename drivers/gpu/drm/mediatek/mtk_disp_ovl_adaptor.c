@@ -20,23 +20,6 @@
 #include "mtk_disp_drv.h"
 #include "mtk_disp_ovl_adaptor.h"
 
-#define DISP_MERGE_ENABLE	0x0
-	#define MERGE_ENABLE BIT(0)
-#define DISP_MERGE_CFG_0	0x10
-#define DISP_MERGE_CFG_1	0x14
-#define DISP_MERGE_CFG_4	0x20
-#define DISP_MERGE_CFG_5	0x24
-#define DISP_MERGE_CFG_10	0x38
-	#define CFG_10_NO_SWAP 0
-#define DISP_MERGE_CFG_12	0x40
-	#define CFG12_10_10_1PI_2PO_BUF_MODE 6
-	#define CFG12_11_10_1PI_2PO_MERGE 18
-#define DISP_MERGE_CFG_24	0x70
-#define DISP_MERGE_CFG_25	0x74
-#define DISP_MERGE_CFG_26	0x78
-#define DISP_MERGE_CFG_27	0x7c
-#define DISP_MERGE_MUTE_0	0xf00
-
 #define MTK_OVL_ADAPTOR_RDMA_MAX_WIDTH 1920
 #define MTK_OVL_ADAPTOR_LAYER_NUM 4
 
@@ -65,14 +48,6 @@ enum mtk_ovl_adaptor_comp_id {
 struct ovl_adaptor_comp_match {
 	enum mtk_ovl_adaptor_comp_type type;
 	int alias_id;
-};
-
-struct ovl_adaptor_merge_config {
-	unsigned int fmt;
-	unsigned int merge_mode;
-	unsigned int in_w[2];
-	unsigned int out_w[2];
-	unsigned int in_h;
 };
 
 struct mtk_ovl_adaptor_comp {
@@ -123,62 +98,20 @@ static const struct ovl_adaptor_comp_match comp_matches[OVL_ADAPTOR_ID_MAX] = {
 	[OVL_ADAPTOR_MERGE3] =	{ OVL_ADAPTOR_TYPE_MERGE, 4 },
 };
 
-static void mtk_ovl_adaptor_merge_config(struct mtk_ovl_adaptor_comp *comp,
-					 struct ovl_adaptor_merge_config *merge_cfg,
-					 struct cmdq_pkt *cmdq_pkt)
-{
-	switch (merge_cfg->merge_mode) {
-	case 6:
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_0);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->out_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_4);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_24);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_25);
-		break;
-	case 18:
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_0);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[1]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_1);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->out_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_4);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_24);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[1]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_25);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[0]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_26);
-		mtk_ddp_write(cmdq_pkt, (merge_cfg->in_h << 16 | merge_cfg->in_w[1]),
-			      &comp->cmdq_base, comp->regs, DISP_MERGE_CFG_27);
-		break;
-	default:
-		break;
-	}
-
-	mtk_ddp_write(cmdq_pkt, merge_cfg->merge_mode, &comp->cmdq_base,
-		      comp->regs, DISP_MERGE_CFG_12);
-	mtk_ddp_write(cmdq_pkt, CFG_10_NO_SWAP, &comp->cmdq_base,
-		      comp->regs, DISP_MERGE_CFG_10);
-	mtk_ddp_write_mask(cmdq_pkt, 1, &comp->cmdq_base, comp->regs,
-			   DISP_MERGE_ENABLE, MERGE_ENABLE);
-}
-
 void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 				  struct mtk_plane_state *state,
 				  struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct mtk_plane_pending_state *pending = &state->pending;
-	struct ovl_adaptor_merge_config merge_cfg = {0};
 	struct mtk_mdp_rdma_cfg rdma_config = {0};
 	struct mtk_ovl_adaptor_comp *rdma_l;
 	struct mtk_ovl_adaptor_comp *rdma_r;
 	struct mtk_ovl_adaptor_comp *merge;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 	bool use_dual_pipe = false;
+	unsigned int l_w = 0;
+	unsigned int r_w = 0;
 
 	dev_dbg(dev, "%s+ idx:%d, enable:%d, fmt:0x%x\n", __func__, idx,
 		pending->enable, pending->format);
@@ -191,8 +124,7 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	merge = &ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MERGE0 + idx];
 
 	if (!pending->enable) {
-		mtk_ddp_write_mask(cmdq_pkt, 0x0, &merge->cmdq_base, merge->regs,
-				   DISP_MERGE_ENABLE, MERGE_ENABLE);
+		mtk_merge_disable(merge->dev, cmdq_pkt);
 		mtk_mdp_rdma_stop(rdma_l->regs, cmdq_pkt, &rdma_l->cmdq_base);
 		mtk_mdp_rdma_stop(rdma_r->regs, cmdq_pkt, &rdma_r->cmdq_base);
 		return;
@@ -201,19 +133,13 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	if (pending->width > MTK_OVL_ADAPTOR_RDMA_MAX_WIDTH)
 		use_dual_pipe = true;
 
-	merge_cfg.out_w[0] = pending->width;
-	merge_cfg.in_h = pending->height;
-	merge_cfg.fmt = pending->format;
 	if (use_dual_pipe) {
-		merge_cfg.merge_mode = CFG12_11_10_1PI_2PO_MERGE;
-		merge_cfg.in_w[0] = (pending->width / 2) + ((pending->width / 2) % 2);
-		merge_cfg.in_w[1] = (pending->width / 2) - ((pending->width / 2) % 2);
+		l_w = (pending->width / 2) + ((pending->width / 2) % 2);
+		r_w = (pending->width / 2) - ((pending->width / 2) % 2);
 	} else {
-		merge_cfg.merge_mode = CFG12_10_10_1PI_2PO_BUF_MODE;
-		merge_cfg.in_w[0] = pending->width;
+		l_w = pending->width;
 	}
-	mtk_ovl_adaptor_merge_config(merge, &merge_cfg, cmdq_pkt);
-
+	mtk_merge_advance_config(merge->dev, l_w, r_w, pending->height, 0, 0, cmdq_pkt);
 	mtk_mmsys_ddp_config(ovl_adaptor->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
 			     idx, pending->width / 2, cmdq_pkt);
 	mtk_mmsys_ddp_config(ovl_adaptor->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
@@ -222,21 +148,19 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	rdma_config.source_width = pending->pitch / fmt_info->cpp[0];
 	rdma_config.csc_enable = fmt_info->is_yuv ? true : false;
 	rdma_config.profile = RDMA_CSC_FULL709_TO_RGB;
-	rdma_config.width = merge_cfg.in_w[0];
+	rdma_config.width = l_w;
 	rdma_config.height = pending->height;
 	rdma_config.addr0 = pending->addr;
 	rdma_config.pitch = pending->pitch;
 	rdma_config.fmt = pending->format;
 	mtk_mdp_rdma_config(rdma_l->regs, &rdma_config, cmdq_pkt, &rdma_l->cmdq_base);
 
-	rdma_config.x_left = merge_cfg.in_w[0];
-	rdma_config.width = merge_cfg.in_w[1];
+	rdma_config.x_left = l_w;
+	rdma_config.width = r_w;
 	mtk_mdp_rdma_config(rdma_r->regs, &rdma_config, cmdq_pkt, &rdma_r->cmdq_base);
 
-	mtk_ddp_write_mask(cmdq_pkt, 0x1, &merge->cmdq_base, merge->regs,
-			   DISP_MERGE_ENABLE, MERGE_ENABLE);
-	mtk_ddp_write_mask(cmdq_pkt, 0x0, &merge->cmdq_base, merge->regs,
-			   DISP_MERGE_MUTE_0, 0x1);
+	mtk_merge_enable(merge->dev, cmdq_pkt);
+	mtk_merge_unmute(merge->dev, cmdq_pkt);
 
 	mtk_mdp_rdma_start(rdma_l->regs, cmdq_pkt, &rdma_l->cmdq_base);
 	if (use_dual_pipe)
@@ -261,12 +185,7 @@ void mtk_ovl_adaptor_stop(struct device *dev)
 
 		mtk_mdp_rdma_stop(rdma_l->regs, NULL, &rdma_l->cmdq_base);
 		mtk_mdp_rdma_stop(rdma_r->regs, NULL, &rdma_r->cmdq_base);
-
-		reg = readl(merge->regs + DISP_MERGE_ENABLE);
-		reg = reg & ~MERGE_ENABLE;
-		writel_relaxed(reg, merge->regs + DISP_MERGE_ENABLE);
-
-		device_reset_optional(merge->dev);
+		mtk_merge_stop(merge->dev);
 	}
 }
 
@@ -278,19 +197,16 @@ int mtk_ovl_adaptor_clk_enable(struct device *dev)
 	int i;
 	int j;
 
-	for (i = OVL_ADAPTOR_MDP_RDMA0; i < OVL_ADAPTOR_ID_MAX; i++) {
+	for (i = OVL_ADAPTOR_MDP_RDMA0; i < OVL_ADAPTOR_MERGE0; i++) {
 		comp = &ovl_adaptor->ovl_adaptor_comp[i];
 		if (!comp->dev)
 			continue;
 
-		/* Need to power on for private rdma devices */
-		if (i < OVL_ADAPTOR_MERGE0) {
-			ret = pm_runtime_get_sync(comp->dev);
-			if (ret < 0)
-				dev_err(dev,
-					"Failed to power on, err %d-%s\n",
-					ret, ovl_adaptor_comp_str[i]);
-		}
+		ret = pm_runtime_get_sync(comp->dev);
+		if (ret < 0)
+			dev_err(dev,
+				"Failed to power on, err %d-%s\n",
+				ret, ovl_adaptor_comp_str[i]);
 
 		for (j = 0; j < ARRAY_SIZE(comp->clks); j++) {
 			if (IS_ERR(comp->clks[j]))
@@ -304,6 +220,11 @@ int mtk_ovl_adaptor_clk_enable(struct device *dev)
 		}
 	}
 
+	for (i = OVL_ADAPTOR_MERGE0; i < OVL_ADAPTOR_ID_MAX; i++) {
+		comp = &ovl_adaptor->ovl_adaptor_comp[i];
+		mtk_merge_clk_enable(comp->dev);
+	}
+
 	return ret;
 }
 
@@ -315,7 +236,7 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 	int i;
 	int j;
 
-	for (i = OVL_ADAPTOR_MDP_RDMA0; i < OVL_ADAPTOR_ID_MAX; i++) {
+	for (i = OVL_ADAPTOR_MDP_RDMA0; i < OVL_ADAPTOR_MERGE0; i++) {
 		comp = &ovl_adaptor->ovl_adaptor_comp[i];
 		if (!comp->dev)
 			continue;
@@ -327,13 +248,16 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 		}
 
 		/* Need to power off for private rdma devices */
-		if (i < OVL_ADAPTOR_MERGE0) {
-			ret = pm_runtime_put(comp->dev);
-			if (ret < 0)
-				dev_err(dev,
-					"Failed to power off, err-%s\n",
-					ret, ovl_adaptor_comp_str[i]);
-		}
+		ret = pm_runtime_put(comp->dev);
+		if (ret < 0)
+			dev_err(dev,
+				"Failed to power off, err-%s\n",
+				ret, ovl_adaptor_comp_str[i]);
+	}
+
+	for (i = OVL_ADAPTOR_MERGE0; i < OVL_ADAPTOR_ID_MAX; i++) {
+		comp = &ovl_adaptor->ovl_adaptor_comp[i];
+		mtk_merge_clk_disable(comp->dev);
 	}
 }
 
@@ -373,24 +297,25 @@ static int private_comp_init(struct device *dev, struct device_node *node,
 		return -ENODEV;
 	}
 	comp->dev = &comp_pdev->dev;
-	comp->regs = of_iomap(node, 0);
 
-	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
-		comp->clks[i] = of_clk_get(node, i);
-		if (IS_ERR(comp->clks[i]))
-			break;
-	}
+	if (id < OVL_ADAPTOR_MERGE0) {
+		comp->regs = of_iomap(node, 0);
+
+		for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+			comp->clks[i] = of_clk_get(node, i);
+			if (IS_ERR(comp->clks[i]))
+				break;
+		}
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	ret = cmdq_dev_get_client_reg(comp->dev, &comp->cmdq_base, 0);
-	if (ret)
-		dev_info(dev, "get mediatek,gce-client-reg fail!\n");
+		ret = cmdq_dev_get_client_reg(comp->dev, &comp->cmdq_base, 0);
+		if (ret)
+			dev_info(dev, "get mediatek,gce-client-reg fail!\n");
 #endif
 
-	if (id < OVL_ADAPTOR_MERGE0)
 		pm_runtime_enable(comp->dev);
-
-	dev_info(dev, "[DRM]regs:0x%p, node:%s\n", comp->regs, ovl_adaptor_comp_str[id]);
+		dev_info(dev, "[DRM]regs:0x%p, node:%s\n", comp->regs, ovl_adaptor_comp_str[id]);
+	}
 
 	return 0;
 }
@@ -410,7 +335,7 @@ static const struct of_device_id mtk_ovl_adaptor_comp_dt_ids[] = {
 		.compatible = "mediatek,mt8195-vdo1-rdma",
 		.data = (void *)OVL_ADAPTOR_TYPE_RDMA,
 	}, {
-		.compatible = "mediatek,mt8195-vdo1-merge",
+		.compatible = "mediatek,mt8195-disp-merge",
 		.data = (void *)OVL_ADAPTOR_TYPE_MERGE,
 	},
 	{},

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d350672_83557279",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-20T10:08:53Z",
+      "side": 1,
+      "message": "nit: maybe move the (dev-\u003equirks \u0026 UVC_QUIRK_REINIT_ROI) here.\n\nbut do not make a new version just for this.",
+      "revId": "73651d872b8cbec90247ad3e16ad0992008db8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

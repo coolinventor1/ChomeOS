@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ecbd49d_a87fbe02",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-20T18:11:44Z",
+      "side": 1,
+      "message": "Isn\u0027t this rtw_core_fw_scan_notify sending channel flags to the FW ? If yes, then in this case, if the time interval in this \"rtw_restore_no_ir_flag(rtwdev)\" has already expired, then basically the FW should be notified with \"NO_IR\" flag set.\n\nIn this specific sequence that is implemented, any flags change will be set in the next scan cycle. To be more specific, look at this specific sequence:\n\n# channel flag pushed to FW (rtw_core_fw_scan_notify)\n# rtw_restore_no_ir_flag\n      # time_after(rtwdev-\u003edfs_last_update + RTW_DFS_TIMEOUT, jiffies) (retuns true time expired)\n      # NO_IR flag restored (ch-\u003eflags |\u003d IEEE80211_CHAN_NO_IR;)\n  \n# Now this flag change will be published to the FW in the next scan cycle so the effective time interval becomes (10+scan interval). If the call \"rtw_restore_no_ir_flag\" is called before \"rtw_core_fw_scan_notify\" then it should be alright.\n\nDoes this make sense ?\n\nPlease note: My analysis is based on my understanding that rtw_core_fw_scan_notify method commits the channel flag to the firmware",
+      "parentUuid": "f20ece6c_031fe07b",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4095ef04_daa25d7c",
         "filename": "drivers/net/wireless/realtek/rtw88/main.c",
         "patchSetId": 3

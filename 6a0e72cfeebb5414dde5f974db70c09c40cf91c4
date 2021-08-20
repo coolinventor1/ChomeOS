@@ -343,6 +343,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9683e0ec_975e07f2",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-20T18:56:51Z",
+      "side": 1,
+      "message": "TBH, It is difficult to decide just code read which condition is taken by the code in wiphy_update_regulatory. Looks like the reg_call_notifier call notifier gets called. So the explanation sounds fine and I am assuming you have tested it for different scenarios.\n\nI have put another comment in the commit msg regarding the test procedure that you took.\nOrthogonal to your change, I think this feature deserves a Tast test to properly stress the regulatory features.",
+      "parentUuid": "1a5fa273_18eefa8d",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bef3f1c_b6911b26",
         "filename": "drivers/net/wireless/realtek/rtw88/main.c",
         "patchSetId": 3
@@ -372,6 +390,24 @@
       "side": 1,
       "message": "As explained at comment above, the RADAR flag will be added when the regulatory changes.",
       "parentUuid": "8bef3f1c_b6911b26",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18f00ae_323fe33f",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-20T18:56:51Z",
+      "side": 1,
+      "message": "Some follow up comment in the above thread. Resolving this as dup.",
+      "parentUuid": "8662df3f_84770753",
       "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -413,6 +449,30 @@
       "side": 1,
       "message": "rtw_regd_init() is called once in driver init (rtw_register_hw()).\n\nThe rtw_regd_notifier() is called  by reg_call_notifier() when wiphy update regulatory, and that\u0027s what we want.",
       "parentUuid": "a4f59708_1659d4a2",
+      "range": {
+        "startLine": 450,
+        "startChar": 1,
+        "endLine": 450,
+        "endChar": 34
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5852b35_0e8595d5",
+        "filename": "drivers/net/wireless/realtek/rtw88/regd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-20T18:56:51Z",
+      "side": 1,
+      "message": "My question was mainly coming from the comment in main.c (with assumption that the RADAR flag won\u0027t be restored, apparently looks like it is handled as well), so in that case calling from regd_notifier is OK.",
+      "parentUuid": "17d2e2a9_37e21bf3",
       "range": {
         "startLine": 450,
         "startChar": 1,

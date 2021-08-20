@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "394d312f_73f69e01",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-20T01:46:41Z",
+      "side": 1,
+      "message": "edp_brij_i2c has already disabled",
+      "parentUuid": "7b60c27e_79a020a7",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0258482f_134e4f66",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
         "patchSetId": 6

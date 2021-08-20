@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0739e59f_4b3f0a42",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T15:23:24Z",
+      "side": 1,
+      "message": "BTW: I believe this is supposed to be rt5682s, at least as per the driver in b/196151864 comment #3.",
+      "range": {
+        "startLine": 726,
+        "startChar": 24,
+        "endLine": 726,
+        "endChar": 31
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab80fb3e_a7fb6fec",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 11

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbfe40e_c6de4adb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-08-20T05:38:25Z",
+      "side": 1,
+      "message": "Org-Change-Id: I705edd329dd063b93812f8673d0edb5a5bdd947f",
+      "revId": "1b7c4c4d382bc5c3cc61529c7853d1717d5f2f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

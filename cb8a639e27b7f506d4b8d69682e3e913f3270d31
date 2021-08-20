@@ -46,6 +46,30 @@
       },
       "revId": "cb8a639e27b7f506d4b8d69682e3e913f3270d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ced1b1c_8f1f22f2",
+        "filename": "net/qrtr/mhi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-08-20T17:34:34Z",
+      "side": 1,
+      "message": "Hi Dinesh, another update: That other CL has landed. Please rebase this series to make sure this patch applies more cleanly. Thanks!",
+      "parentUuid": "df6135a8_224ef8dd",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "cb8a639e27b7f506d4b8d69682e3e913f3270d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

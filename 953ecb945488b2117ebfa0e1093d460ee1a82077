@@ -207,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936b82a6_647f410c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-20T18:24:34Z",
+      "side": 1,
+      "message": "Ok. I suppose that\u0027s fine. We may want to make the mixin then that picks the panel type (eDP vs. DSI) and then have boards include that instead of trogdor.dtsi directly.",
+      "parentUuid": "a127e770_aec13d45",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0258482f_134e4f66",

@@ -33,6 +33,24 @@
       "message": "I think this is OK. Stephen: did you feel strongly about not deleting the sn65dsi86 node or about trying to clean the panel stuff up further?",
       "revId": "f1b0e5333b021575df81d004f01eb608ef78d80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6d3435_62e264bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-20T18:24:34Z",
+      "side": 1,
+      "message": "No strong feeling. We can clean up the panel stuff later.",
+      "parentUuid": "bff661d5_e653e4f4",
+      "revId": "f1b0e5333b021575df81d004f01eb608ef78d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

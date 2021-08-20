@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6b27a75_3a9f03cf",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-20T03:09:14Z",
+      "side": 1,
+      "message": "This function is called for all entities and selectors for all bmComtrols. -\u003eselector is not unique.\n\n\n```\nif (UVC_ENTITY_TYPE(entity) \u003d\u003d UVC_VC_EXTENSION_UNIT)\n    bmControls \u003d entity-\u003eextension.bmControls;\nif (UVC_ENTITY_TYPE(entity) \u003d\u003d UVC_VC_PROCESSING_UNIT)   \n    bmControls \u003d entity-\u003eprocessing.bmControls;\nif (UVC_ENTITY_TYPE(entity) \u003d\u003d UVC_ITT_CAMERA)\n    bmControls \u003d entity-\u003ecamera.bmControls;\nif (UVC_ENTITY_TYPE(entity) \u003d\u003d UVC_EXT_GPIO_UNIT)\n    bmControls \u003d entity-\u003egpio.bmControls;\n\nfor (i \u003d 0; i \u003c bControlSize * 8; ++i) {\n    if (uvc_test_bit(bmControls, i) {\n        uvc_ctrl_init_ctrl();\n        uvc_ctrl_init_roi();\n    }\n}\n```",
+      "parentUuid": "906e15be_0f86628d",
+      "range": {
+        "startLine": 2267,
+        "startChar": 61,
+        "endLine": 2268,
+        "endChar": 50
+      },
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e777158_01226b08",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 6

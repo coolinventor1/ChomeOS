@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf932a9c_52bb381e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T17:01:30Z",
+      "side": 1,
+      "message": "I\u0027m OK with sharing one list as long as there\u0027s nothing that\u0027s actually wrong. So if you\u0027re simply omitting pins where the two are different then that\u0027s OK with me, but if some pins might actually be wrong then that seems worse than not specifying anything at all.",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdb9950_bf097baf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T17:01:30Z",
+      "side": 1,
+      "message": "It\u0027s OK to skip blanks at the end, so you could drop these?",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 8
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9b87dd_bfcbff91",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T17:01:30Z",
+      "side": 1,
+      "message": "nit: it\u0027s not using the \"_L\" version",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61c4566_0d788aab",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T17:01:30Z",
+      "side": 1,
+      "message": "Not L.\n\n...or is it? Maybe this changed for scarlet since the schematic name has \"_ODL\" in it. Are you sure it\u0027s active high for scarlet?",
+      "range": {
+        "startLine": 364,
+        "startChar": 19,
+        "endLine": 364,
+        "endChar": 21
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

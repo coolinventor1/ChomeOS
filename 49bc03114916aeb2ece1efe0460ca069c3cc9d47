@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "045cca4f_648ea2eb",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-20T03:28:01Z",
+      "side": 1,
+      "message": "They are not",
+      "parentUuid": "387df534_dd13e6e2",
+      "range": {
+        "startLine": 2267,
+        "startChar": 61,
+        "endLine": 2268,
+        "endChar": 50
+      },
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e777158_01226b08",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 6

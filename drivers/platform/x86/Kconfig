@@ -805,10 +805,8 @@ config INTEL_ATOMISP2_PM
 	depends on PCI && IOSF_MBI && PM
 	depends on !INTEL_ATOMISP
 	help
-	  Power-management driver for Intel's Image Signal Processor found on
-	  Bay Trail and Cherry Trail devices. This dummy driver's sole purpose
-	  is to turn the ISP off (put it in D3) to save power and to allow
-	  entering of S0ix modes.
+	  This driver allows changing BIOS settings on Lenovo machines whose
+	  BIOS support the WMI interface.
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called intel_atomisp2_pm.

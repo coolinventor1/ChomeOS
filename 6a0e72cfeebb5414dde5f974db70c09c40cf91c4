@@ -146,6 +146,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92139c48_363de134",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-20T10:31:14Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "c244b3e5_8c9897b1",
+      "range": {
+        "startLine": 518,
+        "startChar": 49,
+        "endLine": 518,
+        "endChar": 55
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155cfa98_d60a659f",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-20T10:31:14Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "9a7a86c8_3866395f",
+      "range": {
+        "startLine": 518,
+        "startChar": 9,
+        "endLine": 518,
+        "endChar": 17
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3869f26f_359e5061",
@@ -169,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133d7347_706a69f0",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-20T10:31:14Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "3869f26f_359e5061",
+      "range": {
+        "startLine": 519,
+        "startChar": 24,
+        "endLine": 519,
+        "endChar": 31
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bb2edc8_ae5877bc",
@@ -182,6 +254,30 @@
       "writtenOn": "2021-08-16T08:44:27Z",
       "side": 1,
       "message": "period",
+      "range": {
+        "startLine": 520,
+        "startChar": 20,
+        "endLine": 520,
+        "endChar": 27
+      },
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db826cbd_3e2669f7",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-20T10:31:14Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "2bb2edc8_ae5877bc",
       "range": {
         "startLine": 520,
         "startChar": 20,

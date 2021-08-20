@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "abf767e5_f7730bb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cidVendor\u003e\n#34: FILE: drivers/media/usb/uvc/uvc_driver.c:3123:\n+\t  .idVendor\t\t\u003d 0x0408,\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cidProduct\u003e\n#35: FILE: drivers/media/usb/uvc/uvc_driver.c:3124:\n+\t  .idProduct\t\t\u003d 0xa092,\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceClass\u003e\n#36: FILE: drivers/media/usb/uvc/uvc_driver.c:3125:\n+\t  .bInterfaceClass\t\u003d USB_CLASS_VIDEO,\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceSubClass\u003e\n#37: FILE: drivers/media/usb/uvc/uvc_driver.c:3126:\n+\t  .bInterfaceSubClass\t\u003d 1,\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceProtocol\u003e\n#38: FILE: drivers/media/usb/uvc/uvc_driver.c:3127:\n+\t  .bInterfaceProtocol\t\u003d 0,\n\ntotal: 0 errors, 0 warnings, 5 checks, 15 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "43e6d2cc_93c4b285",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3123,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cidVendor\u003e",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6befd40_5c2c029a",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cidProduct\u003e",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "844cc3b4_56b1da82",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3125,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceClass\u003e",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa646dd2_82d64fd4",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceSubClass\u003e",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "34127831_6e58ba76",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3127,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:36Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cbInterfaceProtocol\u003e",
+      "revId": "995bea7e418ba9085cf6dc43a3bcb5c5c01239a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

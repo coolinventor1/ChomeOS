@@ -16,6 +16,23 @@
       "message": "Thanks! I didn\u0027t personally compare against the schematics. If you think it\u0027s valuable then maybe Chen-Yu can help with that? Really the only one where it should be _critical_ is the write protect so as long as that\u0027s tested now and you\u0027ve already double-checked yourself this should be fine.",
       "revId": "0afd209a1b1f8a1dcf1af2a6e99601cdb296ede9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c52bd2_fc173f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T20:14:57Z",
+      "side": 1,
+      "message": "One last note: I usually use \"WIP\" as a prefix if I\u0027m trying to get pre-review prior to posting upstream. I usually reserve CHROMIUM as a prefix for something that I\u0027m planning to land without posting upstream first. I gave a +1 here because I expect you\u0027ll re-pick FROMLIST or FROMGIT depending on your timeline.",
+      "revId": "0afd209a1b1f8a1dcf1af2a6e99601cdb296ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

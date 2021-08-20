@@ -51,6 +51,24 @@
       "parentUuid": "746995e8_f735e2cd",
       "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7215877d_9d2ce3ef",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-20T08:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc2405b_7ae39fb4",
+      "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4399d207_7749faee",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T02:17:49Z",
+      "side": 1,
+      "message": "Please do the rename in a separate patch.",
+      "revId": "2d0b797d9c721548bc1e8b939a7edb3737de04c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

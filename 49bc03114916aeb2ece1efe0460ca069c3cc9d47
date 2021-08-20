@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "906e15be_0f86628d",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T02:17:49Z",
+      "side": 1,
+      "message": "Ping.",
+      "parentUuid": "4ab38ffc_a0ea06e9",
+      "range": {
+        "startLine": 2267,
+        "startChar": 61,
+        "endLine": 2268,
+        "endChar": 50
+      },
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e777158_01226b08",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 6
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Oh the other hand - we may have lots of USB devices available on ebay that we\u0027ll never test on our side, so we may never even know that they fail to enable ROI.",
       "parentUuid": "5e777158_01226b08",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff2b9bd_3d3394ac",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T02:17:49Z",
+      "side": 1,
+      "message": "Yes, but there is no guarantee that they don\u0027t have other issues either and it\u0027s unlikely that anyone ever tested ROI with them. At the same time, one can still force a quirk via a module parameter, so it can be still used.\n\nAlso, from Chrome OS point of view, we\u0027re primarily targeting our built-in cameras for ROI.",
+      "parentUuid": "98c0f781_7aac82c4",
       "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

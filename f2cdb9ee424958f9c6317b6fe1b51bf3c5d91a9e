@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00c97018_44a098d9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T20:03:56Z",
+      "side": 1,
+      "message": "i2c13",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb76488_f727c79a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T20:03:56Z",
+      "side": 1,
+      "message": "Add newline at end of file.",
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0739e59f_4b3f0a42",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 11
@@ -19,6 +59,29 @@
         "startChar": 24,
         "endLine": 726,
         "endChar": 31
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204b6db1_72753f66",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T20:03:56Z",
+      "side": 1,
+      "message": "Sort with the i2c devices, not the SPI ones?",
+      "range": {
+        "startLine": 1014,
+        "startChar": 12,
+        "endLine": 1014,
+        "endChar": 17
       },
       "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

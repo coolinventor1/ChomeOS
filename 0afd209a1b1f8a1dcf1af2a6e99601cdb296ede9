@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3233a9ac_211d7bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T20:13:43Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t personally compare against the schematics. If you think it\u0027s valuable then maybe Chen-Yu can help with that? Really the only one where it should be _critical_ is the write protect so as long as that\u0027s tested now and you\u0027ve already double-checked yourself this should be fine.",
+      "revId": "0afd209a1b1f8a1dcf1af2a6e99601cdb296ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

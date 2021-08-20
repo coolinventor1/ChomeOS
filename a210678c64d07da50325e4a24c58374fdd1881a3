@@ -33,6 +33,24 @@
       "message": "nit: Maybe UVC_QUIRK_REINIT_ROI to make it more meaningful?\n\nAlso, would it make sense to use a higher bit to avoid conflicts with upstream merges?",
       "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc2405b_7ae39fb4",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-20T07:10:08Z",
+      "side": 1,
+      "message": "+1 to both. I wished I had that advice when I merged the privacy_during_stream....",
+      "parentUuid": "746995e8_f735e2cd",
+      "revId": "a210678c64d07da50325e4a24c58374fdd1881a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

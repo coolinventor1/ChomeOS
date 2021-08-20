@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a127e770_aec13d45",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T17:10:28Z",
+      "side": 1,
+      "message": "Since `edp_brij_i2c` is disabled then I guess we don\u0027t even need the /delete-node/ ? It shouldn\u0027t really hurt though and it does have the advantage that if someone accidentally refers to it (or any subnodes) they\u0027ll get a compile error. I\u0027m OK w/ the delete-node.",
+      "parentUuid": "394d312f_73f69e01",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "953ecb945488b2117ebfa0e1093d460ee1a82077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0258482f_134e4f66",

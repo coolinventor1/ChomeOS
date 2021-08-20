@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c640cff9_c182a06b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T20:03:53Z",
+      "side": 1,
+      "message": "Good point. It\u0027s kind of a pain, but I\u0027ve double checked the schematics to ensure I\u0027m not overspecifying on any conflicts.\n\nThere are confusing ones, like \"H1_INT_OD_L\", which actually still retain ~this naming even on Kevin, where we switched back to a non-H1 TPM. So I keep those.\n\nSome like PEN_EJECT aren\u0027t present on Bob, so I just skip.",
+      "parentUuid": "cf932a9c_52bb381e",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afdb9950_bf097baf",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-20T17:01:30Z",
       "side": 1,
       "message": "It\u0027s OK to skip blanks at the end, so you could drop these?",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 8
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a71c26_bdcdd2ff",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T20:03:53Z",
+      "side": 1,
+      "message": "sure, done. it was easier when writing these (and making sure I get the numbering right) to start with a full block, but it doesn\u0027t make much sense for the published result.",
+      "parentUuid": "afdb9950_bf097baf",
       "range": {
         "startLine": 271,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383a93de_011c2576",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T20:03:53Z",
+      "side": 1,
+      "message": "oops! too much copy/paste. fixed.",
+      "parentUuid": "7b9b87dd_bfcbff91",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61c4566_0d788aab",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-20T17:01:30Z",
       "side": 1,
       "message": "Not L.\n\n...or is it? Maybe this changed for scarlet since the schematic name has \"_ODL\" in it. Are you sure it\u0027s active high for scarlet?",
+      "range": {
+        "startLine": 364,
+        "startChar": 19,
+        "endLine": 364,
+        "endChar": 21
+      },
+      "revId": "7567bc71e4596ae76f9f419c71329ab9c92ebfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51aaeb9_b03b6fbd",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-20T20:03:53Z",
+      "side": 1,
+      "message": "Urgh, I tested an earlier version with AP_FLASH_WP_L below, but then rewrote this and got it wrong. It\u0027s definitely active low:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v4.4/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi;l\u003d497;drc\u003d544d8f6cee676ef5fed0211586ab3c84c5761a13\n\nFixed line 367.",
+      "parentUuid": "d61c4566_0d788aab",
       "range": {
         "startLine": 364,
         "startChar": 19,

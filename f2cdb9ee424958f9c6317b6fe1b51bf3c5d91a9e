@@ -108,6 +108,29 @@
       },
       "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125e07a4_5966f74e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-20T22:03:48Z",
+      "side": 1,
+      "message": "EN_PP3300_DX_EDP in the schematics. Can we update to match (add the _dx)",
+      "range": {
+        "startLine": 1560,
+        "startChar": 1,
+        "endLine": 1560,
+        "endChar": 14
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Since the \"sof-adl-max98357a-rt5682.tplg\" has SSP2 for speaker amp, we need to use a new topology for the SSP1 configuration. Please use \"sof-adl-max98360a-rt5682.tplg\" here",
       "revId": "fd1212a129d976ef9a240d4b97dcbf15685d6bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c7ee57_78f7168c",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-08-20T06:07:04Z",
+      "side": 1,
+      "message": "Thank you , you are exactly right. I miss to save my corrected string yesterday , so it return back without be changed.",
+      "parentUuid": "fd14840e_b5c92e47",
+      "revId": "fd1212a129d976ef9a240d4b97dcbf15685d6bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

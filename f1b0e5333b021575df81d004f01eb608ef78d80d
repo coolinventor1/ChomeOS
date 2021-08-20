@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a6d813_6af3e9c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-08-20T00:53:14Z",
+      "side": 1,
+      "message": "Please work with the kernel reviewers to satisfy their comments.",
+      "revId": "f1b0e5333b021575df81d004f01eb608ef78d80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

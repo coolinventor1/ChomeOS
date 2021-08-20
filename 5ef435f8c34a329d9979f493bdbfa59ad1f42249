@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02c57c74_ead5604e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:29Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Top\u003e\n#123: FILE: drivers/media/usb/uvc/uvc_v4l2.c:1230:\n+\tsel-\u003er.top\t\u003d roi-\u003ewROI_Top;\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Left\u003e\n#124: FILE: drivers/media/usb/uvc/uvc_v4l2.c:1231:\n+\tsel-\u003er.left\t\u003d roi-\u003ewROI_Left;\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Bottom\u003e\n#125: FILE: drivers/media/usb/uvc/uvc_v4l2.c:1232:\n+\tsel-\u003er.height\t\u003d roi-\u003ewROI_Bottom - roi-\u003ewROI_Top + 1;\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Right\u003e\n#126: FILE: drivers/media/usb/uvc/uvc_v4l2.c:1233:\n+\tsel-\u003er.width\t\u003d roi-\u003ewROI_Right - roi-\u003ewROI_Left + 1;\n\ntotal: 0 errors, 0 warnings, 4 checks, 153 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "5ef435f8c34a329d9979f493bdbfa59ad1f42249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff3e7db4_55502b1f",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:29Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Top\u003e",
+      "revId": "5ef435f8c34a329d9979f493bdbfa59ad1f42249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6fe7143_ac96b50c",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:29Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Left\u003e",
+      "revId": "5ef435f8c34a329d9979f493bdbfa59ad1f42249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ec62a25_dcd36ba9",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:29Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Bottom\u003e",
+      "revId": "5ef435f8c34a329d9979f493bdbfa59ad1f42249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb1774a7_97c4a740",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-20T10:06:29Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cwROI_Right\u003e",
+      "revId": "5ef435f8c34a329d9979f493bdbfa59ad1f42249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

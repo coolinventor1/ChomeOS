@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "387df534_dd13e6e2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-20T03:21:59Z",
+      "side": 1,
+      "message": "Right, but isn\u0027t it enough to check the selector only? Or selectors are not unique across different entities?",
+      "parentUuid": "b6b27a75_3a9f03cf",
+      "range": {
+        "startLine": 2267,
+        "startChar": 61,
+        "endLine": 2268,
+        "endChar": 50
+      },
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e777158_01226b08",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 6

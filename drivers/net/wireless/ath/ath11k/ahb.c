@@ -164,6 +164,8 @@ enum ext_irq_num {
 	tcl2host_status_ring,
 };
 
+void *ath11k_base_ptr;
+
 static inline u32 ath11k_ahb_read32(struct ath11k_base *ab, u32 offset)
 {
 	return ioread32(ab->mem + offset);
@@ -1097,6 +1099,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
 	ab->fw_mode = ATH11K_FIRMWARE_MODE_NORMAL;
 	platform_set_drvdata(pdev, ab);
 	ab->fw_crash = ath11k_ahb_msa_dump_upload;
+	ath11k_base_ptr = ab;
 
 	ret = ath11k_ahb_setup_resources(ab);
 	if (ret)

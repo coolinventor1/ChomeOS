@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c08820b1_e5e5ae09",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-20T03:13:57Z",
+      "side": 1,
+      "message": "OK, I\u0027ll add per-device quirks.\n\nAt this points we know that hatch has mixed ROI rectangle coordinates; and that realtek module GET_CUR rectangle coordinates below GET_MIN configuration.",
+      "parentUuid": "1ff2b9bd_3d3394ac",
+      "revId": "49bc03114916aeb2ece1efe0460ca069c3cc9d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8028fc_20b04236",
         "filename": "drivers/media/usb/uvc/uvcvideo.h",
         "patchSetId": 6

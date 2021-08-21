@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84891fb0_c1b7bed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-21T22:54:25Z",
+      "side": 1,
+      "message": "LGTM, though I don\u0027t know what the go/1p-cop thing is about (I\u0027m guessing the errors are unrelated to the patch diff itself, so likely ignore them) ",
+      "revId": "53cc87034a71f4d9f8c8f31986a77c0b17610b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

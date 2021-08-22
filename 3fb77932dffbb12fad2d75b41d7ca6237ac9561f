@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb24888_e4c5e5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-22T05:16:43Z",
+      "side": 1,
+      "message": "Thanks for the review, Guenter.",
+      "revId": "3fb77932dffbb12fad2d75b41d7ca6237ac9561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70921914_0d745d19",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-08-22T00:12:17Z",
       "side": 1,
       "message": "I keep wondering about this.\n\nOld, feature \u003c 32:\n    ec-\u003efeatures[feature / 32] \u0026 EC_FEATURE_MASK_0(feature);\n    \u003d ec-\u003efeatures[0] \u0026 BIT(feature % 32)\nOld, feature \u003e\u003d 32:\n    ec-\u003efeatures[feature / 32] \u0026 EC_FEATURE_MASK_0(feature);\n    \u003d ec-\u003efeatures[1] \u0026 BIT(feature % 32)\n    \nNew, feature \u003c 32:\n    ec-\u003efeatures[feature / 32] \u0026 EC_FEATURE_MASK_0(feature);\n    \u003d ec-\u003efeatures[0] \u0026 BIT(feature % 32)\nNew, feature \u003e\u003d 32:\n    ec-\u003efeatures[feature / 32] \u0026 EC_FEATURE_MASK_1(feature);\n    \u003d ec-\u003efeatures[1] \u0026 BIT(feature - 32)\n    \nSo the only difference is BIT(feature % 32) vs. BIT(feature - 32)\nif feature \u003e\u003d 32. Which, unless feature \u003e\u003d 64, is the same. But feature \u003e\u003d 64 is not an issue here. What am I missing ? Why is this needed ?",
+      "revId": "3fb77932dffbb12fad2d75b41d7ca6237ac9561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4ce385_6aa80966",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-22T05:16:43Z",
+      "side": 1,
+      "message": "You\u0027re right. EC_FEATURE_MASK_1() is effectively not required.\n\nI can ask Benson/Enric to drop this patch from the chrome-platform branch (though I think the next one can still be used).",
+      "parentUuid": "70921914_0d745d19",
       "revId": "3fb77932dffbb12fad2d75b41d7ca6237ac9561f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

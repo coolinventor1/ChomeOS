@@ -22,6 +22,30 @@
       },
       "revId": "238a937e348fc11c676d162723d4bfe2dc5e3875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc2ae5e_6a75de19",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-08-22T15:11:38Z",
+      "side": 1,
+      "message": "bug # added.",
+      "parentUuid": "442c81f6_be2d35c5",
+      "range": {
+        "startLine": 1345,
+        "startChar": 5,
+        "endLine": 1345,
+        "endChar": 14
+      },
+      "revId": "238a937e348fc11c676d162723d4bfe2dc5e3875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

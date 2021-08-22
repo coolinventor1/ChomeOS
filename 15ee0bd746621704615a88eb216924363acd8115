@@ -69,6 +69,24 @@
       "parentUuid": "0fb761e7_eb54ce19",
       "revId": "15ee0bd746621704615a88eb216924363acd8115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7c9426_24e9fab9",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-22T06:24:32Z",
+      "side": 1,
+      "message": "\u003e Seems to me it would be better to align cros_ec_check_features() with its description (it claims to return 0 or 1) and drop the !!.\n\nSGTM. I\u0027ll request both the CLs to be pulled, and we can make the change you suggested (actually return 1 or 0)",
+      "parentUuid": "986f8956_f1fb6b11",
+      "revId": "15ee0bd746621704615a88eb216924363acd8115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

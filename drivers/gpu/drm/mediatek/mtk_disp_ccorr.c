@@ -93,13 +93,20 @@ static u16 mtk_ctm_s31_32_to_s1_n(u64 in, u32 n)
 	/* Sign bit. */
 	r = in & BIT_ULL(63) ? BIT(n + 1) : 0;
 
-	if ((in & GENMASK_ULL(62, 33)) > 0) {
-		/* identity value 0x100000000 -> 0x400(mt8183), */
-		/* identity value 0x100000000 -> 0x800(mt8192), */
-		/* if bigger this, set it to max 0x7ff. */
-		r |= GENMASK(n, 0);
+	//pr_info("r=%d, in=0x%llx, n=%d", r, in, n);
+	if ((in & GENMASK_ULL(62, 32)) > 0) {
+		/* if identity value in = 0x100000000 is bigger than BIT(n),
+		 * set it to GENMASK((n - 1), 0) as max value.
+		 * E.g. BIT(martix_bits) of each SoC:
+		 * mt8183 BIT(martix_bits) = 0x400, set it to 0x3ff.
+		 * mt8192 BIT(martix_bits) = 0x800, set it to 0x7ff.
+		 * mt8192 BIT(martix_bits) = 0x1000, set it to 0xfff.
+		 */
+		//pr_info("[%d] r=%d, mask=%d", __LINE__, r, GENMASK((n - 1), 0));
+		r |= GENMASK((n - 1), 0);
 	} else {
-		/* take the n+1 most important bits. */
+		/* take the (n + 1) as most important bits. */
+		//pr_info("[%d] in=0x%llx, n=%d, r=%d, (in >> (32 - n))=%d, GENMASK(n, 0)=%d ", __LINE__, in, n, r, (in >> (32 - n)), GENMASK(n, 0));
 		r |= (in >> (32 - n)) & GENMASK(n, 0);
 	}
 
@@ -123,8 +130,32 @@ void mtk_ccorr_ctm_set(struct device *dev, struct drm_crtc_state *state)
 	ctm = (struct drm_color_ctm *)blob->data;
 	input = ctm->matrix;
 
-	for (i = 0; i < ARRAY_SIZE(coeffs); i++)
+	/*pr_info("====================CCORR Matrix(matrix_bits=%d)=========================", matrix_bits+3);
+	for (i = 0; i < ARRAY_SIZE(coeffs); i++) {
+		coeffs[i] = mtk_ctm_s31_32_to_s1_n(input[i], matrix_bits+3);
+		pr_info("input[%d]=0x%llx, coeffs[%d]=%d", i, input[i], i, coeffs[i]);
+	}
+	pr_info("=========================================================");
+
+	pr_info("====================CCORR Matrix(matrix_bits=%d)=========================", matrix_bits+2);
+	for (i = 0; i < ARRAY_SIZE(coeffs); i++) {
+		coeffs[i] = mtk_ctm_s31_32_to_s1_n(input[i], matrix_bits+2);
+		pr_info("input[%d]=0x%llx, coeffs[%d]=%d", i, input[i], i, coeffs[i]);
+	}
+	pr_info("=========================================================");
+	pr_info("====================CCORR Matrix(matrix_bits=%d)=========================", matrix_bits+1);
+	for (i = 0; i < ARRAY_SIZE(coeffs); i++) {
+		coeffs[i] = mtk_ctm_s31_32_to_s1_n(input[i], matrix_bits+1);
+		pr_info("input[%d]=0x%llx, coeffs[%d]=%d", i, input[i], i, coeffs[i]);
+	}
+	pr_info("=========================================================");*/
+
+	pr_info("====================CCORR Matrix(matrix_bits=%d)=========================", matrix_bits);
+	for (i = 0; i < ARRAY_SIZE(coeffs); i++) {
 		coeffs[i] = mtk_ctm_s31_32_to_s1_n(input[i], matrix_bits);
+		pr_info("input[%d]=0x%llx, coeffs[%d]=%d", i, input[i], i, coeffs[i]);
+	}
+	pr_info("=========================================================");
 
 	mtk_ddp_write(cmdq_pkt, coeffs[0] << 16 | coeffs[1],
 		      &ccorr->cmdq_reg, ccorr->regs, DISP_CCORR_COEF_0);
@@ -202,7 +233,7 @@ static int mtk_disp_ccorr_remove(struct platform_device *pdev)
 }
 
 static const struct mtk_disp_ccorr_data mt8183_ccorr_driver_data = {
-	.matrix_bits = 10,
+	.matrix_bits = 12,
 };
 
 static const struct of_device_id mtk_disp_ccorr_driver_dt_match[] = {

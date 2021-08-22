@@ -51,6 +51,24 @@
       "parentUuid": "16b146ff_03c6b799",
       "revId": "15ee0bd746621704615a88eb216924363acd8115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986f8956_f1fb6b11",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-22T05:11:04Z",
+      "side": 1,
+      "message": "Just saw the other comment, so let\u0027s resolve that first.",
+      "parentUuid": "0fb761e7_eb54ce19",
+      "revId": "15ee0bd746621704615a88eb216924363acd8115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

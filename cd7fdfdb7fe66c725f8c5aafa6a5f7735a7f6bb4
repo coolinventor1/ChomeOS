@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11875b25_4b675487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T15:00:39Z",
+      "side": 1,
+      "message": "Sigh that I had to pick 6 extra patches to get a clean pick of a 1-line patch. If you guys think I should do a BACKPORT instead I can do that. I\u0027m kinda torn.",
+      "revId": "cd7fdfdb7fe66c725f8c5aafa6a5f7735a7f6bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

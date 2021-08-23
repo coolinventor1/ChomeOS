@@ -16,6 +16,23 @@
       "message": "This helps for power save in audio use cases. Thanks Vamshi.\n\nJust for ref: https://www.spinics.net/lists/alsa-devel/msg127567.html\n\n",
       "revId": "06fa9f269e2583669089f9af5868046e029a1ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbf2df2_4291b7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2021-08-23T03:44:35Z",
+      "side": 1,
+      "message": "Verified on ADL",
+      "revId": "06fa9f269e2583669089f9af5868046e029a1ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

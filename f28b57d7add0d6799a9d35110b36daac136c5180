@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f424c7c_5b2f6daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T14:47:09Z",
+      "side": 1,
+      "message": "Singleton patch upstream picked to avoid conflicts in later patches. Best link I found for upstream reference: https://lore.kernel.org/linux-arm-msm/d48d824ab3abacb2356878780979d7ed42191eaf.1596080365.git.viresh.kumar@linaro.org/",
+      "revId": "f28b57d7add0d6799a9d35110b36daac136c5180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

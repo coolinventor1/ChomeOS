@@ -16,6 +16,24 @@
       "message": "As discussed in the bug, please add back the `+obj-$(CONFIG_MHI_NET) +\u003d mhi/` entry to the makefile, as existed in the original.",
       "revId": "1730e7238bfddba212f3154d933fc7cbf2ed5f19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26604ecc_b390fda5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492217
+      },
+      "writtenOn": "2021-08-23T11:10:49Z",
+      "side": 1,
+      "message": "Additional ancestors of this patch have now been downstreamed and hence abandoning this.",
+      "parentUuid": "c55b57de_89bd0fe9",
+      "revId": "1730e7238bfddba212f3154d933fc7cbf2ed5f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

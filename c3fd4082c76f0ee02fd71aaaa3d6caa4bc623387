@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cd938d_cee57854",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T23:57:29Z",
+      "side": 1,
+      "message": "No touchscreen on either of these devices?",
+      "revId": "c3fd4082c76f0ee02fd71aaaa3d6caa4bc623387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

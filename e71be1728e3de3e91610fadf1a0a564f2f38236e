@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5daa400_1d48a0a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T14:59:26Z",
+      "side": 1,
+      "message": "Fix for another patch we\u0027re picking. \n\nUpstream link: https://lore.kernel.org/linux-arm-msm/20210119023925.22724-1-shawn.guo@linaro.org/",
+      "revId": "e71be1728e3de3e91610fadf1a0a564f2f38236e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

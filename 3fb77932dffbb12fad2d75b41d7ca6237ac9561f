@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140a942a_533a12ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-08-23T17:31:58Z",
+      "side": 1,
+      "message": "I\u0027ve dropped this patch from upstream. Please abandon and resync patch 2/2.",
+      "revId": "3fb77932dffbb12fad2d75b41d7ca6237ac9561f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70921914_0d745d19",

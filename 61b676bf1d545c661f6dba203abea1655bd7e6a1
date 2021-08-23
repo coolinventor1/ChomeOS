@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98368598_69d2e8a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T15:08:18Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-pm/20210228013319.10469-1-shawn.guo@linaro.org/",
+      "revId": "61b676bf1d545c661f6dba203abea1655bd7e6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -82,11 +82,6 @@ void intel_engine_disarm_breadcrumbs(struct intel_engine_cs *engine)
 	spin_unlock_irqrestore(&b->irq_lock, flags);
 }
 
-static inline bool __request_completed(const struct i915_request *rq)
-{
-	return i915_seqno_passed(__hwsp_seqno(rq), rq->fence.seqno);
-}
-
 __maybe_unused static bool
 check_signal_order(struct intel_context *ce, struct i915_request *rq)
 {
@@ -164,7 +159,7 @@ static void signal_irq_work(struct irq_work *work)
 
 			GEM_BUG_ON(!check_signal_order(ce, rq));
 
-			if (!__request_completed(rq))
+			if (!__i915_request_is_complete(rq))
 				break;
 
 			GEM_BUG_ON(!test_bit(I915_FENCE_FLAG_SIGNAL,
@@ -324,7 +319,7 @@ unlock:
 		spin_unlock(&b->irq_lock);
 	}
 
-	return !__request_completed(rq);
+	return !__i915_request_is_complete(rq);
 }
 
 void i915_request_cancel_breadcrumb(struct i915_request *rq)

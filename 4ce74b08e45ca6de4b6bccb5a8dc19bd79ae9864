@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b29e97b7_85425cd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-23T07:50:19Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "4ce74b08e45ca6de4b6bccb5a8dc19bd79ae9864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cb760dc4_5928d98c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-23T07:50:19Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/media/usb/uvc/uvc_driver.o\n  CHECK   drivers/media/usb/uvc/uvc_driver.c\n  LD [M]  drivers/media/usb/uvc/uvcvideo.o\n  Building modules, stage 2.\n  MODPOST 263 modules\n  CC [M]  drivers/media/usb/uvc/uvcvideo.mod.o\n  LD [M]  drivers/media/usb/uvc/uvcvideo.ko\n",
+      "revId": "4ce74b08e45ca6de4b6bccb5a8dc19bd79ae9864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

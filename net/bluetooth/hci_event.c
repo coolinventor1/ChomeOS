@@ -2379,7 +2379,10 @@ static void hci_cs_disconnect(struct hci_dev *hdev, u8 status)
 	struct hci_cp_disconnect *cp;
 	struct hci_conn *conn;
 
-	if (!status)
+	/* Wait for HCI_EV_DISCONN_COMPLETE if status 0x00 and not suspended
+	 * otherwise cleanup the connection immediately.
+	 */
+	if (!status && !hdev->suspended)
 		return;
 
 	cp = hci_sent_cmd_data(hdev, HCI_OP_DISCONNECT);
@@ -2390,12 +2393,26 @@ static void hci_cs_disconnect(struct hci_dev *hdev, u8 status)
 
 	conn = hci_conn_hash_lookup_handle(hdev, __le16_to_cpu(cp->handle));
 	if (conn) {
-		mgmt_disconnect_failed(hdev, &conn->dst, conn->type,
-				       conn->dst_type, status);
+		if (status) {
+			mgmt_disconnect_failed(hdev, &conn->dst, conn->type,
+					       conn->dst_type, status);
 
-		if (conn->type == LE_LINK && conn->role == HCI_ROLE_SLAVE) {
-			hdev->cur_adv_instance = conn->adv_instance;
-			hci_enable_advertising(hdev);
+			if (conn->type == LE_LINK &&
+			    conn->role == HCI_ROLE_SLAVE) {
+				hdev->cur_adv_instance = conn->adv_instance;
+				hci_enable_advertising(hdev);
+			}
+		} else {
+			bool mgmt_conn;
+
+			mgmt_conn = test_and_clear_bit(HCI_CONN_MGMT_CONNECTED,
+						       &conn->flags);
+
+			mgmt_device_disconnected(hdev, &conn->dst, conn->type,
+						 conn->dst_type, cp->reason,
+						 mgmt_conn);
+
+			hci_disconn_cfm(conn, cp->reason);
 		}
 
 		/* If the disconnection failed for any reason, the upper layer

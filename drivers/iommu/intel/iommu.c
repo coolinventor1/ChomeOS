@@ -118,7 +118,7 @@ static inline bool internal_but_untrusted_dev(struct pci_dev *pdev)
 	struct pci_dev *parent = pci_upstream_bridge(pdev);
 
 	/* 5G Modem on Brya Platforms */
-	return (dmi_match(DMI_PRODUCT_FAMILY, "Google_Brya") &&
+	return (dmi_match(DMI_PRODUCT_FAMILY, "Google_Brya0") &&
 		pdev->vendor == PCI_VENDOR_ID_MEDIATEK &&
 		pdev->device == 0x4d75 &&
 		parent && parent->bus->number == 0 &&

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8496015e_81688ad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T14:51:43Z",
+      "side": 1,
+      "message": "Other patches in this series were applied to make future patches cleaner. While technically we didn\u0027t need this compatible, it seemed nice to keep the series together and won\u0027t hurt.\n\nLink to cover letter of the series that landed: https://lore.kernel.org/linux-arm-msm/20200915072423.18437-1-manivannan.sadhasivam@linaro.org/",
+      "revId": "5da5924b82b9612da723c8f4f1139023054a9ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

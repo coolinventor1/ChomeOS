@@ -16,6 +16,24 @@
       "message": "Hi Dinesh, it looks like this conflict can be resolved by first landing patch 7e4a513 (net: introduce nla_policy for IFLA_NEW_IFINDEX) to the series. Would you mind adding it before this patch so this one applies cleanly?",
       "revId": "8c3949e670960586bab3c7c0533b5ebd7f5e115e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb49c101_10482256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492217
+      },
+      "writtenOn": "2021-08-23T11:09:27Z",
+      "side": 1,
+      "message": "Required one more additional ppatch. Now taken care of.",
+      "parentUuid": "6d1e9c2d_00c7a1b5",
+      "revId": "8c3949e670960586bab3c7c0533b5ebd7f5e115e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I saw you poked this one upstream as well. I\u0027m OOO through next week, so Henry or Stephane will need to review. If it\u0027s easy to get this FROMGIT within the next day or two, then great, virtual +2 from me. Otherwise, if we need to land FROMLIST to make forward progress but the patch is still baking upstream, can we file a bug to remind ourselves to either finish upstreaming and resolve any deltas in our tree, or revert from our tree. ",
       "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4673b95_26895ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2021-08-23T14:42:34Z",
+      "side": 1,
+      "message": "We file a new issue on gitlab and wait for response.\nhttps://gitlab.freedesktop.org/drm/misc/-/issues/26",
+      "parentUuid": "6638a341_b6c6002b",
+      "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

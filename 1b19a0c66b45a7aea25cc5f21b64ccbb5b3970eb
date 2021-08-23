@@ -181,6 +181,30 @@
       },
       "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fccea2_48575b5f",
+        "filename": "drivers/net/wireless/realtek/rtw89/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-08-23T03:25:17Z",
+      "side": 1,
+      "message": "Sorry, I should correct my wording --\n\"Without an _additional_ variable or queue, I can\u0027t maintain state 2.\"\n\nThe argument \u0027cnt\u0027 of this function is the number of h2c that register tells driver to free them. (These h2c becomes state 2)\nDue to multi-tag setting, I can\u0027t free them immediately; instead I wait for 8 h2c staying in state 2. So, I add an additional h2c_release_queue to maintain this state.\n\nThe state transition is:\ndriver sends h2c --\u003e state 1 --\u003e register asks to free --\u003e state 2 --\u003e driver checks if number of state 2 is larger than 8 --\u003e state 3\n\nConsidering below scenario, if I only have a single global field h2c_queue:\n1. driver send 20 h2c, so there are 20 h2c in h2c_queue.\n2. this function is called with \u0027cnt\u0027 5. I can\u0027t free anything, because of 8 multi-tag setting.\n3. this function is called again with \u0027cnt\u0027 is 6. Without more clues, I can\u0027t free anything, but actually I can free 3 (5 + 6 - 8) h2c.",
+      "parentUuid": "bff3bd91_3359eb52",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

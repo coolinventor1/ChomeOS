@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdc95b5_b2a17177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T14:58:14Z",
+      "side": 1,
+      "message": "Picked to simplify future picks.\n\nUpstream cover latter for the series that landed: https://lore.kernel.org/linux-arm-msm/20200915072423.18437-1-manivannan.sadhasivam@linaro.org/",
+      "revId": "e296ae6bdfbdd87755e7ebeeaa0b6c3edc6cfa34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

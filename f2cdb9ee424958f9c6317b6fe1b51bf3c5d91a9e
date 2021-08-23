@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4184f3b6_5bdb886f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "done\n\nanother qupN vs i2cN mismatch ...",
+      "parentUuid": "00c97018_44a098d9",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb76488_f727c79a",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc29612_baf6f2e7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb76488_f727c79a",
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0739e59f_4b3f0a42",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-20T15:23:24Z",
       "side": 1,
       "message": "BTW: I believe this is supposed to be rt5682s, at least as per the driver in b/196151864 comment #3.",
+      "range": {
+        "startLine": 726,
+        "startChar": 24,
+        "endLine": 726,
+        "endChar": 31
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025dbf99_dc7f8bdf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0739e59f_4b3f0a42",
       "range": {
         "startLine": 726,
         "startChar": 24,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698bee74_15be0338",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204b6db1_72753f66",
+      "range": {
+        "startLine": 1014,
+        "startChar": 12,
+        "endLine": 1014,
+        "endChar": 17
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab80fb3e_a7fb6fec",
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c57404_4da72b31",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab80fb3e_a7fb6fec",
+      "range": {
+        "startLine": 1030,
+        "startChar": 1,
+        "endLine": 1030,
+        "endChar": 36
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125e07a4_5966f74e",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-08-20T22:03:48Z",
       "side": 1,
       "message": "EN_PP3300_DX_EDP in the schematics. Can we update to match (add the _dx)",
+      "range": {
+        "startLine": 1560,
+        "startChar": 1,
+        "endLine": 1560,
+        "endChar": 14
+      },
+      "revId": "f2cdb9ee424958f9c6317b6fe1b51bf3c5d91a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ad888f_bd8767e2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-23T17:21:28Z",
+      "side": 1,
+      "message": "Ah, it was EN_EDP_PP3300 initially, but is changed to EN_PP3300_DX_EDP in the latest schematic.",
+      "parentUuid": "125e07a4_5966f74e",
       "range": {
         "startLine": 1560,
         "startChar": 1,

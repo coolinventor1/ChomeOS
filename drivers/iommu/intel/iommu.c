@@ -109,6 +109,28 @@
  */
 #define INTEL_IOMMU_PGSIZES	(~0xFFFUL)
 
+/*
+ * Certain ChromeOS devices are internal but still should be treated
+ * "strict"ly by the IOMMU. Ideally this should be dealt by switching
+ * all devices to strict on Intel platforms using the kernel config
+ * option (available now), and then using udev rules to switch the
+ * devices we'd like to into the non-strict mode. However, this is likely
+ * to cause functional and performance regressions. We'd like to first
+ * ensure that the current large IOMMU patchset doesn't have any
+ * regressions before we do that.
+ */
+static inline bool internal_but_untrusted_dev(struct pci_dev *pdev)
+{
+	struct pci_dev *parent = pci_upstream_bridge(pdev);
+
+	/* 5G Modem on Brya Platforms */
+	return (dmi_match(DMI_PRODUCT_FAMILY, "Google_Brya") &&
+		pdev->vendor == PCI_VENDOR_ID_MEDIATEK &&
+		pdev->device == 0x4d75 &&
+		parent && parent->bus->number == 0 &&
+		parent->devfn == PCI_DEVFN(0x1C, 0));
+}
+
 static inline int agaw_to_level(int agaw)
 {
 	return agaw + 2;
@@ -2854,6 +2876,9 @@ static int device_def_domain_type(struct device *dev)
 
 		if ((iommu_identity_mapping & IDENTMAP_IPU) && IS_INTEL_IPU(pdev))
 			return IOMMU_DOMAIN_IDENTITY;
+
+		if (internal_but_untrusted_dev(pdev))
+			return IOMMU_DOMAIN_DMA;
 	}
 
 	return 0;

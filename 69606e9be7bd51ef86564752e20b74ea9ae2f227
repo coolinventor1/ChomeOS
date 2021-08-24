@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c0e03d_94841929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-08-24T18:30:16Z",
+      "side": 1,
+      "message": "This change should not be in common.config, but in cros-kernel2.eclass: by default, KVM is not enabled, so \u0027./chromeos/scripts/kernelconfig -F olddefconfig\u0027 wants to remove that define (useless when KVM is not test).",
+      "revId": "69606e9be7bd51ef86564752e20b74ea9ae2f227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

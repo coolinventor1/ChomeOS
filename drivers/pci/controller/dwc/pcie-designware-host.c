@@ -57,12 +57,16 @@ irqreturn_t dw_handle_msi_irq(struct pcie_port *pp)
 {
 	int i, pos, irq;
 	unsigned long val;
+	unsigned long flags;
 	u32 status, num_ctrls;
 	irqreturn_t ret = IRQ_NONE;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 
+	raw_spin_lock_irqsave(&pp->cfg_lock, flags);
+
 	if (pci->suspending) {
-		dev_dbg(pci->dev, "PCIe is currently suspending.\n");
+		dev_dbg(pci->dev, "pcie is in suspend state.\n");
+		raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
 		return IRQ_HANDLED;
 	}
 
@@ -86,6 +90,8 @@ irqreturn_t dw_handle_msi_irq(struct pcie_port *pp)
 			pos++;
 		}
 	}
+
+	raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
 
 	return ret;
 }
@@ -135,6 +141,11 @@ static void dw_pci_bottom_mask(struct irq_data *d)
 	unsigned long flags;
 
 	raw_spin_lock_irqsave(&pp->lock, flags);
+
+	if (!pp->msi_access) {
+		raw_spin_unlock_irqrestore(&pp->lock, flags);
+		return;
+	}
 
 	ctrl = d->hwirq / MAX_MSI_IRQS_PER_CTRL;
 	res = ctrl * MSI_REG_CTRL_BLOCK_SIZE;
@@ -306,15 +317,13 @@ int dw_pcie_host_init(struct pcie_port *pp)
 
 	raw_spin_lock_init(&pci->pp.lock);
 
-	if (pp->suspending != true) {
-		cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
-		if (cfg_res) {
+	cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
+	if (cfg_res) {
 			pp->cfg0_size = resource_size(cfg_res);
 			pp->cfg0_base = cfg_res->start;
 		} else if (!pp->va_cfg0_base) {
 			dev_err(dev, "Missing *config* reg space\n");
 		}
-	}
 
 	if (!pci->dbi_base) {
 		struct resource *dbi_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "dbi");
@@ -367,6 +376,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
 		pci->link_gen = of_pci_get_max_link_speed(np);
 
 	if (pci_msi_enabled()) {
+		pp->msi_access = true;
 		pp->has_msi_ctrl = !(pp->ops->msi_host_init ||
 				     of_property_read_bool(np, "msi-parent") ||
 				     of_property_read_bool(np, "msi-map"));
@@ -414,9 +424,6 @@ int dw_pcie_host_init(struct pcie_port *pp)
 			}
 		}
 	}
-
-	if (pp->suspending == true)
-		bridge = pp->bridge;
 
 	/* Set default bus ops */
 	bridge->ops = &dw_pcie_ops;
@@ -468,8 +475,12 @@ static void __iomem *dw_pcie_other_conf_map_bus(struct pci_bus *bus,
 {
 	int type;
 	u32 busdev;
+	unsigned long flags;
 	struct pcie_port *pp = bus->sysdata;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+
+	if (pp->suspending)
+		return NULL;
 
 	/*
 	 * Checking whether the link is up here is a last line of defense
@@ -539,7 +550,7 @@ void __iomem *dw_pcie_own_conf_map_bus(struct pci_bus *bus, unsigned int devfn, 
 	struct pcie_port *pp = bus->sysdata;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 
-	if (PCI_SLOT(devfn) > 0)
+	if (PCI_SLOT(devfn) > 0 || pp->suspending)
 		return NULL;
 
 	return pci->dbi_base + where;

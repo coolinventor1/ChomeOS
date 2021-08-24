@@ -217,12 +217,14 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	}
 
 	for (r_idx = 0; r_idx < kbdev->nr_regulators; r_idx++) {
-		error = regulator_enable(kbdev->regulators[r_idx]);
-		if (error < 0) {
-			dev_err(kbdev->dev,
-				"Power on reg %d failed error = %d\n",
-				r_idx, error);
-			goto reg_err;
+		if (!regulator_is_enabled(kbdev->regulators[r_idx])) {
+			error = regulator_enable(kbdev->regulators[r_idx]);
+			if (error < 0) {
+				dev_err(kbdev->dev,
+					"Power on reg %d failed error = %d\n",
+					r_idx, error);
+				goto reg_err;
+			}
 		}
 	}
 
@@ -269,11 +271,13 @@ reg_err:
 	if (r_idx >= kbdev->nr_regulators)
 		r_idx = kbdev->nr_regulators - 1;
 	for (; r_idx >= 0; r_idx--) {
-		err = regulator_disable(kbdev->regulators[r_idx]);
-		if (err < 0)
-			dev_err(kbdev->dev,
-				"Power off reg %d failed error = %d\n",
-				r_idx, err);
+		if (regulator_is_enabled(kbdev->regulators[r_idx])) {
+			err = regulator_disable(kbdev->regulators[r_idx]);
+			if (err < 0)
+				dev_err(kbdev->dev,
+					"Power off reg %d failed error = %d\n",
+					r_idx, err);
+		}
 	}
 
 	return error;
@@ -305,11 +309,13 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	}
 
 	for (i = kbdev->nr_regulators - 1; i >= 0; i--) {
-		error = regulator_disable(kbdev->regulators[i]);
-		if (error < 0)
-			dev_err(kbdev->dev,
-				"Power off reg %d failed error = %d\n",
-				i, error);
+		if (regulator_is_enabled(kbdev->regulators[i])) {
+			error = regulator_disable(kbdev->regulators[i]);
+			if (error < 0)
+				dev_err(kbdev->dev,
+					"Power off reg %d failed error = %d\n",
+					i, error);
+		}
 	}
 }
 

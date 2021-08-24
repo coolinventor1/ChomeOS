@@ -34,6 +34,24 @@
       "parentUuid": "a1cd938d_cee57854",
       "revId": "c3fd4082c76f0ee02fd71aaaa3d6caa4bc623387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd03b37c_3a82fc44",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-24T13:50:04Z",
+      "side": 1,
+      "message": "Ah, interesting. Who\u0027s doing the work to get that supported and qualified? In any case, this seems fine then. There\u0027s a lot of duplication between this and mrbland but I think it would be too confusing to try to unify more. This seems fine to me.",
+      "parentUuid": "56654b76_f364af4f",
+      "revId": "c3fd4082c76f0ee02fd71aaaa3d6caa4bc623387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

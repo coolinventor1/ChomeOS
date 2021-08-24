@@ -205,6 +205,30 @@
       },
       "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eae683d_c15dc939",
+        "filename": "drivers/net/wireless/realtek/rtw89/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-24T17:54:38Z",
+      "side": 1,
+      "message": "\u003e The argument \u0027cnt\u0027 of this function is the number of h2c that register tells driver to free them. (These h2c becomes state 2)\n\nI\u0027m sorry, I think I missed this detail. I thought you were implicitly always pulling up to 8 command buffers, but you\u0027re also factoring in how many were notified in the h2c register. That makes sense.\n\nI\u0027m marking this comment resolved.",
+      "parentUuid": "79fccea2_48575b5f",
+      "range": {
+        "startLine": 88,
+        "startChar": 26,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "1b19a0c66b45a7aea25cc5f21b64ccbb5b3970eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Hi Benson, could you kindly re+2 this change? Looks like the kernel +2 isn\u0027t sticky, and so changing the commit SHA caused your earlier +2 to get dropped.",
       "revId": "51960741784026ec9489da2eaa8095729f2f79d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b64524_0b13f7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-08-24T04:03:33Z",
+      "side": 1,
+      "message": "Thanks again!",
+      "revId": "51960741784026ec9489da2eaa8095729f2f79d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

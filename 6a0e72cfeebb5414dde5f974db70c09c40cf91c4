@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf1a7a2_b5ef4f2b",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-24T17:23:37Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t this rtw_core_fw_scan_notify sending channel flags to the FW ?\n...\n\u003e Please note: My analysis is based on my understanding that rtw_core_fw_scan_notify method commits the channel flag to the firmware\n\nI believe that is not true. Like Tim said, scan (as in, what the contents of the probe request frame is; whether we send probe requests at all) is controlled entirely by mac80211 right now for rtw88.\n\nI\u0027m not sure of all the details of what this particular \"notify\" H2C command does (rtw88 is sending \"H2C_CMD_SCAN\"), but my assumption (mostly a guess) is that this is mostly an informative message -- e.g., so the firmware knows to be particularly attuned to probe responses, over other traffic.\n\nI\u0027m marking this resolved.",
+      "parentUuid": "0ecbd49d_a87fbe02",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4095ef04_daa25d7c",

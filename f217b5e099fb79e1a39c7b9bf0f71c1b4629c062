@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc691485_3a957275",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-24T17:23:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure we have a nailed-down format for this. For stuff that goes upstream, it\u0027s typical to put the entire upstream message above the BUG\u003d, etc.\n\nFor CHROMIUM stuff, I don\u0027t know if there\u0027s a real rule. I guess we have this:\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport\n\"Signed-off-by is required, and our gerrit server is a bit picky about the order. It appears to require this line immediately before the Change-Id line if present.\"\nBut I\u0027m pretty sure that\u0027s no longer true. For example, this one:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2423702\n\nI think I\u0027ll propose a doc update.",
+      "parentUuid": "1be12c1f_45868391",
+      "revId": "f217b5e099fb79e1a39c7b9bf0f71c1b4629c062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9443ec4_5675b5fb",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-20T18:56:51Z",
       "side": 1,
       "message": "Since this is kind of a new features, I am wondering what other test specifically that the feature works fine in scenarios such as, hidden network on DFS channels; stopping beacons to see if the NO_IR flag is reset and beacon and active scanning resumes later when the network is available again .\nSpecifying those along with\"wifi_matfunc\" will be helpful here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "f217b5e099fb79e1a39c7b9bf0f71c1b4629c062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1efbb94_3ba3cc20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-24T17:23:37Z",
+      "side": 1,
+      "message": "That\u0027s a good question. (I haven\u0027t been very picky about TEST\u003d lines in the past, but sometimes that\u0027s a good communication mechanism. OTOH, it\u0027s probably up to *Google* to add better tests for this particular scenario, so that suite:wifi_matfunc will have better coverage.)",
+      "parentUuid": "e9443ec4_5675b5fb",
       "range": {
         "startLine": 20,
         "startChar": 5,

@@ -213,7 +213,6 @@ void mdrv_DPTx_I2S_Audio_Ch_Status_Set(struct mtk_dp *mtk_dp, u8 ucChannel,
 	u8 ucFs, u8 ucWordlength);
 void mdrv_DPTx_I2S_Audio_SDP_Channel_Setting(struct mtk_dp *mtk_dp,
 	u8 ucChannel, u8 ucFs, u8 ucWordlength);
-int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_Video_Enable(struct mtk_dp *mtk_dp, bool bEnable);
 DWORD getTimeDiff(DWORD dwPreTime);
 DWORD getSystemTime(void);

@@ -500,6 +500,8 @@ static void mtk_dpintf_config_color_format(struct mtk_dpintf *dpintf,
 
 static void mtk_dpintf_power_off(struct mtk_dpintf *dpintf)
 {
+	dev_info(dpintf->dev, "%s +", __func__);
+
 	if (WARN_ON(dpintf->refcount == 0))
 		return;
 
@@ -520,13 +522,13 @@ static int mtk_dpintf_power_on(struct mtk_dpintf *dpintf)
 	unsigned int clksrc = TVDPLL_D2;
 	unsigned long pll_rate;
 
-	pr_info("%s +", __func__);
+	dev_info(dpintf->dev, "%s +", __func__);
 
 	drm_display_mode_to_videomode(&dpintf->mode, &vm);
 
 	if (++dpintf->refcount != 1) {
 
-		pr_info("%s -", __func__);
+		dev_info(dpintf->dev, "%s -", __func__);
 		return 0;
 	}
 
@@ -558,7 +560,7 @@ static int mtk_dpintf_power_on(struct mtk_dpintf *dpintf)
 	dev_info(dpintf->dev, "%s :dpintf->hf_fmm_ck =  %ld\n", __func__, clk_get_rate(dpintf->hf_fmm_ck));
 	dev_info(dpintf->dev, "%s :dpintf->hf_fdp_ck =  %ld\n", __func__, clk_get_rate(dpintf->hf_fdp_ck));
 
-	pr_info("%s -", __func__);
+	dev_info(dpintf->dev, "%s -", __func__);
 	return 0;
 
 //err_pixel:
@@ -582,6 +584,8 @@ static int mtk_dpintf_set_display_mode(struct mtk_dpintf *dpintf,
 	struct mtk_dpintf_sync_param vsync_rodd = { 0 };
 	struct mtk_dpintf_sync_param vsync_reven = { 0 };
 	struct videomode vm = { 0 };
+
+	dev_info(dpintf->dev, "%s +", __func__);
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	drm_display_mode_to_videomode(mode, &vm);
@@ -666,12 +670,19 @@ static void mtk_dpintf_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct mtk_dpintf *dpintf = bridge_to_dpintf(bridge);
 
+	dev_info(dpintf->dev, "%s", __func__);
+	dev_info(dpintf->dev, "%s clock %d, hactive %d, vactive %d", __func__, adjusted_mode->clock, adjusted_mode->hdisplay, adjusted_mode->vdisplay);
+
 	drm_mode_copy(&dpintf->mode, adjusted_mode);
 }
 
 static void mtk_dpintf_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dpintf *dpintf = bridge_to_dpintf(bridge);
+
+	dev_info(dpintf->dev, "%s", __func__);
+
+	dump_stack();
 
 	mtk_dpintf_power_off(dpintf);
 }
@@ -680,11 +691,13 @@ static void mtk_dpintf_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpintf *dpintf = bridge_to_dpintf(bridge);
 
-	pr_info("%s +", __func__);
+	dev_info(dpintf->dev, "%s +", __func__);
+
+	dump_stack();
 
 	mtk_dpintf_power_on(dpintf);
 	mtk_dpintf_set_display_mode(dpintf, &dpintf->mode);
-	pr_info("%s -", __func__);
+	dev_info(dpintf->dev, "%s -", __func__);
 }
 
 static const struct drm_bridge_funcs mtk_dpintf_bridge_funcs = {
@@ -698,16 +711,18 @@ void mtk_dpintf_start(struct device *dev)
 {
 	struct mtk_dpintf *dpintf = dev_get_drvdata(dev);
 
-	pr_info("%s +", __func__);
+	dev_info(dpintf->dev, "%s +", __func__);
 
 	mtk_dpintf_power_on(dpintf);
 
-	pr_info("%s -", __func__);
+	dev_info(dpintf->dev, "%s -", __func__);
 }
 
 void mtk_dpintf_stop(struct device *dev)
 {
 	struct mtk_dpintf *dpintf = dev_get_drvdata(dev);
+
+	dev_info(dpintf->dev, "%s +", __func__);
 
 	mtk_dpintf_power_off(dpintf);
 }

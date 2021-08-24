@@ -331,6 +331,8 @@ static int panel_simple_disable(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 
+	dev_info(panel->dev, "%s\n", __func__);
+
 	if (!p->enabled)
 		return 0;
 
@@ -346,8 +348,11 @@ static int panel_simple_suspend(struct device *dev)
 {
 	struct panel_simple *p = dev_get_drvdata(dev);
 
+	dev_info(dev, "%s\n", __func__);
+
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
+	dev_info(dev, "%s regulator_disable\n", __func__);
 	p->unprepared_time = ktime_get();
 
 	kfree(p->edid);
@@ -360,6 +365,8 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
+
+	dev_info(panel->dev, "%s\n", __func__);
 
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
@@ -378,9 +385,13 @@ static int panel_simple_get_hpd_gpio(struct device *dev, struct panel_simple *p)
 {
 	int err;
 
+	dev_info(dev, "%s\n", __func__);
+
 	p->hpd_gpio = devm_gpiod_get_optional(dev, "hpd", GPIOD_IN);
 	if (IS_ERR(p->hpd_gpio)) {
 		err = PTR_ERR(p->hpd_gpio);
+
+		dev_info(dev, "%s ---\n", __func__);
 
 		if (err != -EPROBE_DEFER)
 			dev_err(dev, "failed to get 'hpd' GPIO: %d\n", err);
@@ -399,9 +410,12 @@ static int panel_simple_prepare_once(struct panel_simple *p)
 	int hpd_asserted;
 	unsigned long hpd_wait_us;
 
+	dev_info(dev, "%s\n", __func__);
+
 	panel_simple_wait(p->unprepared_time, p->desc->delay.unprepare);
 
 	err = regulator_enable(p->supply);
+	dev_info(dev, "%s regulator_enable\n", __func__);
 	if (err < 0) {
 		dev_err(dev, "failed to enable supply: %d\n", err);
 		return err;
@@ -442,6 +456,7 @@ static int panel_simple_prepare_once(struct panel_simple *p)
 error:
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
+	dev_info(dev, "%s regulator_disable\n", __func__);
 	p->unprepared_time = ktime_get();
 
 	return err;
@@ -458,6 +473,8 @@ static int panel_simple_resume(struct device *dev)
 	struct panel_simple *p = dev_get_drvdata(dev);
 	int ret;
 	int try;
+
+	dev_info(dev, "%s\n", __func__);
 
 	for (try = 0; try < MAX_PANEL_PREPARE_TRIES; try++) {
 		ret = panel_simple_prepare_once(p);
@@ -478,6 +495,8 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
 
+	dev_info(panel->dev, "%s+\n", __func__);
+
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;
@@ -489,6 +508,7 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	}
 
 	p->prepared = true;
+	dev_info(panel->dev, "%s-\n", __func__);
 
 	return 0;
 }
@@ -496,6 +516,8 @@ static int panel_simple_prepare(struct drm_panel *panel)
 static int panel_simple_enable(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
+
+	dev_info(panel->dev, "%s\n", __func__);
 
 	if (p->enabled)
 		return 0;
@@ -515,6 +537,8 @@ static int panel_simple_get_modes(struct drm_panel *panel,
 {
 	struct panel_simple *p = to_panel_simple(panel);
 	int num = 0;
+
+	dev_info(panel->dev, "%s\n", __func__);
 
 	/* probe EDID if a DDC bus is available */
 	if (p->ddc) {
@@ -545,6 +569,8 @@ static int panel_simple_get_timings(struct drm_panel *panel,
 {
 	struct panel_simple *p = to_panel_simple(panel);
 	unsigned int i;
+
+	dev_info(panel->dev, "%s\n", __func__);
 
 	if (p->desc->num_timings < num_timings)
 		num_timings = p->desc->num_timings;
@@ -819,6 +845,8 @@ static int panel_simple_remove(struct device *dev)
 {
 	struct panel_simple *panel = dev_get_drvdata(dev);
 
+	dev_info(dev, "%s\n", __func__);
+
 	drm_panel_remove(&panel->base);
 	drm_panel_disable(&panel->base);
 	drm_panel_unprepare(&panel->base);
@@ -834,6 +862,8 @@ static int panel_simple_remove(struct device *dev)
 static void panel_simple_shutdown(struct device *dev)
 {
 	struct panel_simple *panel = dev_get_drvdata(dev);
+
+	dev_info(dev, "%s\n", __func__);
 
 	drm_panel_disable(&panel->base);
 	drm_panel_unprepare(&panel->base);

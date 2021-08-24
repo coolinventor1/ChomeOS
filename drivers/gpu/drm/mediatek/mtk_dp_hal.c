@@ -226,14 +226,12 @@ void mhal_DPTx_SetMSA(struct mtk_dp *mtk_dp)
 	msWrite2Byte(mtk_dp, REG_3154_DP_ENCODER0_P0, (DPTX_TBL->Htt));
 	msWrite2Byte(mtk_dp, REG_3158_DP_ENCODER0_P0, (DPTX_TBL->Hfp));
 	msWrite2Byte(mtk_dp, REG_315C_DP_ENCODER0_P0, (DPTX_TBL->Hsw));
-	msWrite2Byte(mtk_dp, REG_3160_DP_ENCODER0_P0,
-		DPTX_TBL->Hbp + DPTX_TBL->Hsw);
+	msWrite2Byte(mtk_dp, REG_3160_DP_ENCODER0_P0, DPTX_TBL->Hbp + DPTX_TBL->Hsw);
 	msWrite2Byte(mtk_dp, REG_3164_DP_ENCODER0_P0, (DPTX_TBL->Hde));
 	msWrite2Byte(mtk_dp, REG_3168_DP_ENCODER0_P0, DPTX_TBL->Vtt);
 	msWrite2Byte(mtk_dp, REG_316C_DP_ENCODER0_P0, DPTX_TBL->Vfp);
 	msWrite2Byte(mtk_dp, REG_3170_DP_ENCODER0_P0, DPTX_TBL->Vsw);
-	msWrite2Byte(mtk_dp, REG_3174_DP_ENCODER0_P0,
-		DPTX_TBL->Vbp + DPTX_TBL->Vsw);
+	msWrite2Byte(mtk_dp, REG_3174_DP_ENCODER0_P0, DPTX_TBL->Vbp + DPTX_TBL->Vsw);
 	msWrite2Byte(mtk_dp, REG_3178_DP_ENCODER0_P0, DPTX_TBL->Vde);
 
 	dev_info(mtk_dp->dev,"MSA:Htt=%d Vtt=%d Hact=%d Vact=%d, fps=%d\n",
@@ -993,7 +991,7 @@ bool mhal_DPTx_GetHPDPinLevel(struct mtk_dp *mtk_dp)
 {
 	bool ret = (msReadByte(mtk_dp, REG_3414_DP_TRANS_P0) & BIT2) ? 1 : 0;
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
+	dev_info(mtk_dp->dev, "%s %s\n", __func__, ret ? "HIGH" : "LOW");
 
 	return ret;
 }

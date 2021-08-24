@@ -207,7 +207,7 @@ struct mtk_dp {
 	bool has_fec;
 	bool dsc_enable;
 	bool enabled;
-	bool powered;
+	bool prepared;
 	struct mtk_drm_private *priv;
 	struct mutex dp_lock;
 	const struct mtk_dp_driver_data *driver_data;

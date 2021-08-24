@@ -16,6 +16,24 @@
       "message": "No touchscreen on either of these devices?",
       "revId": "c3fd4082c76f0ee02fd71aaaa3d6caa4bc623387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56654b76_f364af4f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-24T00:31:26Z",
+      "side": 1,
+      "message": "There is no touchpanel sample yet. Touchpanel is a new material. The IC used is NT36523, which does not support hid.Wait for the sample verification to complete before adding.",
+      "parentUuid": "a1cd938d_cee57854",
+      "revId": "c3fd4082c76f0ee02fd71aaaa3d6caa4bc623387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

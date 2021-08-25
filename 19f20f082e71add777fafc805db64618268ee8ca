@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d402037_17f54914",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Should it be \u003e\u003d ?",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15b41b2_4179f7f4",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8528006_34c8efce",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Should it be \u003e\u003d too?",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c7c8b6_2f2adc6e",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Wouldn\u0027t roi-\u003ewROI_Bottom be a choice that is closer to the request? (Is a 0x0 rectangle allowed by the spec?)",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e872df_a524f188",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b835a710_ca155668",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66e7d46_1c2edad4",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T06:57:08Z",
+      "side": 1,
+      "message": "Don\u0027t we need to convert back the new values from roi to sel so that the userspace knows how the request was adjusted?",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

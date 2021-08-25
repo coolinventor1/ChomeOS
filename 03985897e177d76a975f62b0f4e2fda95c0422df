@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "85d25510_67314597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T04:06:16Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#107: FILE: drivers/media/platform/camx/cam_smmu/pseudo_dev.c:23:\n+\n+\n\nWARNING:LINE_SPACING: Missing a blank line after declarations\n#111: FILE: drivers/media/platform/camx/cam_smmu/pseudo_dev.c:27:\n+\tint rc \u003d 0;\n+\tcam_pseudo_dev \u003d \u0026pdev-\u003edev;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#116: FILE: drivers/media/platform/camx/cam_smmu/pseudo_dev.c:32:\n+\t\tCAM_INFO(CAM_SMMU,\n+\t\t\t\"Failed set_dma_mask for pseudo-dev %d\", rc);\n\ntotal: 0 errors, 1 warnings, 2 checks, 103 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "03985897e177d76a975f62b0f4e2fda95c0422df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "932aa0bc_79098859",
+        "filename": "drivers/media/platform/camx/cam_smmu/pseudo_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T04:06:16Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "03985897e177d76a975f62b0f4e2fda95c0422df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c15f1f3c_d555a2b2",
+        "filename": "drivers/media/platform/camx/cam_smmu/pseudo_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T04:06:16Z",
+      "side": 1,
+      "message": "WARNING:LINE_SPACING: Missing a blank line after declarations",
+      "revId": "03985897e177d76a975f62b0f4e2fda95c0422df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0a3b21d2_54a7cd84",
+        "filename": "drivers/media/platform/camx/cam_smmu/pseudo_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T04:06:16Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "03985897e177d76a975f62b0f4e2fda95c0422df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

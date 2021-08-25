@@ -34,6 +34,24 @@
       "parentUuid": "6638a341_b6c6002b",
       "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9533c889_67dfc81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2021-08-25T08:34:53Z",
+      "side": 1,
+      "message": "So far, we did not get any response from upstream.\n\nAnd we file a new issue to track upstream patch review progress.\nhttps://partnerissuetracker.corp.google.com/issues/197708514",
+      "parentUuid": "a4673b95_26895ab0",
+      "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2053,6 +2053,7 @@ void timekeeping_inject_virtual_suspend_time(void)
 	 * Only updates shadow_timekeeper so the change will be reflected
 	 * on the next call of timekeeping_advance().
 	 */
+	pr_notice("hikalium: %s\n", __func__);
 	struct timekeeper *tk = &shadow_timekeeper;
 	unsigned long flags;
 	struct timespec64 delta;
@@ -2071,6 +2072,7 @@ void timekeeping_inject_virtual_suspend_time(void)
 		tk->suspend_time_injected = suspend_time;
 	}
 	raw_spin_unlock_irqrestore(&timekeeper_lock, flags);
+	pr_notice("hikalium: %s done\n", __func__);
 }
 #endif
 

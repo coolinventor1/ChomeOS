@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db80f14_3055f8e4",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed2d50d_bc978e1b",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15b41b2_4179f7f4",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfe8b60_f96f053a",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15b41b2_4179f7f4",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8528006_34c8efce",
@@ -66,6 +102,24 @@
       "writtenOn": "2021-08-25T06:57:08Z",
       "side": 1,
       "message": "Should it be \u003e\u003d too?",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99e010d_ee9031c3",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8528006_34c8efce",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0770415a_dafe16d2",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e872df_a524f188",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b835a710_ca155668",
@@ -153,6 +225,24 @@
       "writtenOn": "2021-08-25T06:57:08Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33f5928_4f949b71",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b835a710_ca155668",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +278,24 @@
       "side": 1,
       "message": "Yeah, that would make sense. Note that current ROI implementation  doesn\u0027t do it, so I guess our user-space never checks the rectangle after ioctl().",
       "parentUuid": "a66e7d46_1c2edad4",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e06a87_0672b48e",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T09:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe58b75_13805c06",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

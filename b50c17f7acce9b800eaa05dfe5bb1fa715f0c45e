@@ -16,6 +16,23 @@
       "message": "Verified with:\nandroid-cts/tools/cts-tradefed run commandAndExit cts -m CtsCameraTestCases -t android.hardware.camera2.cts.BurstCaptureTest#testYuvBurst",
       "revId": "b50c17f7acce9b800eaa05dfe5bb1fa715f0c45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f114bc_d212422a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2021-08-25T15:11:32Z",
+      "side": 1,
+      "message": "checked the CTS test still pass with the latest patchset + M96 ToT.",
+      "revId": "b50c17f7acce9b800eaa05dfe5bb1fa715f0c45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

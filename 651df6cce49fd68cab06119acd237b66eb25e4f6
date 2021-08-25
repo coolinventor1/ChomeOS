@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11bb0fab_adb29317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T08:06:19Z",
+      "side": 1,
+      "message": "ERROR:OPEN_BRACE: that open brace { should be on the previous line\n#114: FILE: drivers/media/platform/camx/cam_smmu/pseudo_dev.c:30:\n+\tif (rc)\n+\t{\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#117: FILE: drivers/media/platform/camx/cam_smmu/pseudo_dev.c:33:\n+\t\tCAM_INFO(CAM_SMMU,\n+\t\t\t\"Failed set_dma_mask for pseudo-dev %d\", rc);\n\ntotal: 1 errors, 0 warnings, 1 checks, 104 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "651df6cce49fd68cab06119acd237b66eb25e4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "145834ab_23307d12",
+        "filename": "drivers/media/platform/camx/cam_smmu/pseudo_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T08:06:19Z",
+      "side": 1,
+      "message": "ERROR:OPEN_BRACE: that open brace { should be on the previous line",
+      "revId": "651df6cce49fd68cab06119acd237b66eb25e4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af98b158_44bcab32",
+        "filename": "drivers/media/platform/camx/cam_smmu/pseudo_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-25T08:06:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "651df6cce49fd68cab06119acd237b66eb25e4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

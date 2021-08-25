@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41160f43_79b4a1a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-08-25T07:16:24Z",
+      "side": 1,
+      "message": "The legacy API apu_ctrl_register_channel is replaced by rpmsg.",
+      "revId": "281c8fadf98e30465c615d32bd2ab55c4728193f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

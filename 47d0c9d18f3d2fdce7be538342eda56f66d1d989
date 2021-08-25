@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462637d7_63cc9a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-25T17:15:11Z",
+      "side": 1,
+      "message": "mostly LGTM, and the comments aren\u0027t so important, given it\u0027s already upstream. (If we want to change anything, it\u0027d be a subsequent patch.)",
+      "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f001c7a9_5f0ee268",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-25T17:15:11Z",
+      "side": 1,
+      "message": "I would have recommended adding a \u0026qca_wifi phandle to gru-scarlet.dtsi similar to our downstream one. (And upstream already has the \u0026mvl_wifi phandle for gru-chromebook.dtsi.) But I guess that\u0027s no big deal -- and hopefully node names and register ranges are not changing around at this point.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e2669e_63379837",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-25T17:15:11Z",
+      "side": 1,
+      "message": "pci_rootport claims a 0x83...... range, and that\u0027s what we used in the downstream dtsi\u0027s, as well as the gru-chromebook.dtsi. why the change?\n\n(I don\u0027t think anything actually touches this, but there\u0027s a spec for it...which I haven\u0027t read recently.)\n\nSame for the second range.",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

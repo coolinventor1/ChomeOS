@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7f8a20_99cf1d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2021-08-25T23:16:23Z",
+      "side": 1,
+      "message": "This drop is purely to support MTK-5G modem f/w update. This is a temporary arrangement/tool until we have proper/standard tool in place for f/w update.  More details I will update in the partner issue.",
+      "revId": "880d046280e96bea5febbb90bbff8868f0f3e668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

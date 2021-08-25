@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26caa6d9_5ae71341",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T14:18:20Z",
+      "side": 1,
+      "message": "Height is the number of lines that the frame consists of, so the latter. Is wROI_Bottom inclusive (\u003d\u003d\u003d the row at this index is a part of ROI) or not? My comment comes from the fact that the line below subtracts 1 from wHeight.",
+      "parentUuid": "2db80f14_3055f8e4",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15b41b2_4179f7f4",
@@ -179,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3f5dd5e_d7a7e7d2",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T14:18:20Z",
+      "side": 1,
+      "message": "if (roi-\u003ewROI_Top \u003e roi-\u003ewROI_Bottom)\n        roi-\u003ewROI_Top \u003d roi-\u003ewROI_Bottom;",
+      "parentUuid": "4dda5857_15a4ad9b",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e872df_a524f188",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 2
@@ -296,6 +332,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dfe58b75_13805c06",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6138daa6_fad265ff",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-25T14:18:20Z",
+      "side": 1,
+      "message": "The implementation before this CL did it, because validate_roi_bounds() operated on |sel|, not |roi|.",
+      "parentUuid": "77e06a87_0672b48e",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

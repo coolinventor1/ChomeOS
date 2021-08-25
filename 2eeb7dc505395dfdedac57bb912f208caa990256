@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f557b37e_c46dde55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-08-25T06:05:52Z",
+      "side": 1,
+      "message": "Patch for the wrong nodename in misc dev that causing the system reboot when system uevent received.",
+      "revId": "2eeb7dc505395dfdedac57bb912f208caa990256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

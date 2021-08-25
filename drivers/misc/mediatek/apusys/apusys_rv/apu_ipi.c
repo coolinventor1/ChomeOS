@@ -14,19 +14,7 @@
 #include "apu.h"
 #include "apu_config.h"
 #include "apu_mbox.h"
-
-
-static const char *ipi_lock_name[APU_IPI_MAX] = {
-	"init",
-	"name-service",
-	"power-on-dummy",
-	"apu-ctrl",
-	"apu-mdw",
-	"apu-reviser",
-	"apu-pwr-tx",
-	"apu-pwr-rx",
-	"apu-mdla",
-};
+#include "apu_ipi_config.h"
 
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
@@ -402,7 +390,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 		mutex_init(&apu->ipi_desc[i].lock);
 		lockdep_set_class_and_name(&apu->ipi_desc[i].lock,
 					   &ipi_lock_key[i],
-					   ipi_lock_name[i]);
+					   ipi_attrs[i].name);
 	}
 
 	init_waitqueue_head(&apu->run.wq);

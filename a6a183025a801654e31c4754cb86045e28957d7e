@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4e47ca_f91f11e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-08-25T09:20:53Z",
+      "side": 1,
+      "message": "Pick CL for support multiple platforms:\nCL::3099288 WIP: arm64: dts: mt8192: add mdla node\nCL:3099288 WIP: mt8192: mdla: add tx/rx rpmsg\nCL:3098990 WIP: apu: mdw: apusys: porting apusys mdw from s0\nCL:3108992 WIP: apu: apusys_rv: create ipi config list for ipi users\nCL:3108991 WIP: apu: apusys_rv: move sysfs to procfs\nCL:3103026 WIP: apu: apusys_rv: support multiple platform\nCL:3103025 WIP: arm64: dts: mt8192: update rv supports multiple platform\nCL:3084990 WIP: apusys: apussy_rv use rpmsg for timsync\nCL:3102666 WIP: apu: sw_logger: update sw logger\nCL:3084989 WIP: apu: power: mt8192: enable power rpmsg\nCL:3084988 WIP: arm64: dts: mt8192: enable power rpmsg node",
+      "revId": "a6a183025a801654e31c4754cb86045e28957d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

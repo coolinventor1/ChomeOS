@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dda5857_15a4ad9b",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T08:52:34Z",
+      "side": 1,
+      "message": "\u003e Wouldn\u0027t roi-\u003ewROI_Bottom be a choice that is closer to the request?\n\n```\nif (!roi-\u003ewROI_Bottom)\n    roi-\u003ewROI_Bottom \u003d stream-\u003ecur_frame-\u003ewHeight - 1;\n```\n\n?",
+      "parentUuid": "ed299127_2e9023b4",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e872df_a524f188",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 2

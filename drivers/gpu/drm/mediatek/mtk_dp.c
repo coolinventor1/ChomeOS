@@ -2209,6 +2209,12 @@ static void mtk_dp_bridge_pre_enable(struct drm_bridge *bridge)
 
 	dev_info(mtk_dp->dev, "%s\n", __func__);
 
+	dev_info(mtk_dp->dev, "%s, readl[8] = 0x%x\n", __func__, readl(mtk_dp->regs + 8));
+
+	msWrite4ByteMask(mtk_dp, 0x0008, 0xf << 8, BITMASK(11 : 8));
+
+	dev_info(mtk_dp->dev, "%s, readl[8] = 0x%x\n", __func__, readl(mtk_dp->regs + 8));
+
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
 
 	mtk_dp->powered = true;

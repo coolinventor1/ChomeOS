@@ -24,3 +24,4 @@ driver-infra
 driver-iommu
 driver-vdosys
 driver-display
+driver-vcodec

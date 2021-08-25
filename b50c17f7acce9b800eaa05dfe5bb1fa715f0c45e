@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ace88_ca3c4b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442197
+      },
+      "writtenOn": "2021-08-25T14:02:42Z",
+      "side": 1,
+      "message": "Verified with:\nandroid-cts/tools/cts-tradefed run commandAndExit cts -m CtsCameraTestCases -t android.hardware.camera2.cts.BurstCaptureTest#testYuvBurst",
+      "revId": "b50c17f7acce9b800eaa05dfe5bb1fa715f0c45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

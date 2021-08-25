@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ed2d50d_bc978e1b",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T08:34:05Z",
+      "side": 1,
+      "message": "Is `stream-\u003ecur_frame-\u003ewHeight` inclusive or exclusive? IOW is it [0, 720] or [0, 720) ?",
+      "parentUuid": "2d402037_17f54914",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c15b41b2_4179f7f4",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed299127_2e9023b4",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T08:34:05Z",
+      "side": 1,
+      "message": "\u003e Wouldn\u0027t roi-\u003ewROI_Bottom be a choice that is closer to the request?\n\nCan you elaborate?\n\n\n\u003e Is a 0x0 rectangle allowed by the spec\n\nI don\u0027t think that spec says anything about it.",
+      "parentUuid": "16c7c8b6_2f2adc6e",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e872df_a524f188",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 2
@@ -116,6 +152,24 @@
       "writtenOn": "2021-08-25T06:57:08Z",
       "side": 1,
       "message": "Don\u0027t we need to convert back the new values from roi to sel so that the userspace knows how the request was adjusted?",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe58b75_13805c06",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-25T08:34:05Z",
+      "side": 1,
+      "message": "Yeah, that would make sense. Note that current ROI implementation  doesn\u0027t do it, so I guess our user-space never checks the rectangle after ioctl().",
+      "parentUuid": "a66e7d46_1c2edad4",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

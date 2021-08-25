@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e81d575_1663e7a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-25T20:54:38Z",
+      "side": 1,
+      "message": "This CL is causing a warning splat at boot on Lazor 5.10 kernel\n\n```\n[    0.921633] WARNING: CPU: 0 PID: 167 at drivers/char/tpm/tpm-sysfs.c:473 tpm_sysfs_add_device+0x4c/0x54\n[    0.921635] Modules linked in:\n[    0.951277] CPU: 0 PID: 167 Comm: kworker/u16:1 Not tainted 5.10.60 #6 04be312c2eef3605eec10f5812a43a3dc068ca36\n[    0.951279] Hardware name: Google Lazor (rev3+) with KB Backlight (DT)\n[    0.951290] Workqueue: events_unbound async_run_entry_fn\n[    0.951296] pstate: 60c00009 (nZCv daif +PAN +UAO -TCO BTYPE\u003d--)\n[    0.951300] pc : tpm_sysfs_add_device+0x4c/0x54\n[    0.951304] lr : tpm_chip_register+0x88/0x1cc\n[    0.951306] sp : ffffffc01137ba70\n[    0.951309] x29: ffffffc01137ba70 x28: 0000000000000402 \n[    0.951314] x27: ffffffe80c6a9dd8 x26: ffffff8c80071030 \n[    0.951318] x25: 00000000fffb7240 x24: 0000000000000008 \n[    0.951322] x23: 0000000000000000 x22: ffffff8c83e9f480 \n[    0.951326] x21: ffffff8c842b6800 x20: 0000000000000000 \n[    0.951330] x19: ffffff8c83e34000 x18: ffffff8c8388d080 \n[    0.951334] x17: 0000000000000004 x16: 0000000000000000 \n[    0.951339] x15: 0000000000000000 x14: ffffff8dfeec7ab0 \n[    0.951343] x13: 0000000000000055 x12: ffffffffffffc5b5 \n[    0.951347] x11: 00000000000180a7 x10: 00000000ffffffff \n[    0.951352] x9 : ffffffe80cbb939c x8 : 0000000000000001 \n[    0.951356] x7 : 0000000000000000 x6 : ffffff8c84214981 \n[    0.951361] x5 : 0000000000000040 x4 : 0000000000000000 \n[    0.951364] x3 : 0000000000000002 x2 : 0000000000000000 \n[    0.951368] x1 : 0000000000000000 x0 : ffffff8c83e34000 \n[    0.951373] Call trace:\n[    0.951377]  tpm_sysfs_add_device+0x4c/0x54\n[    0.951381]  tpm_tis_core_init+0x384/0x3c4\n[    0.951385]  tpm_tis_spi_init+0x5c/0x78\n[    0.951389]  cr50_spi_probe+0xf4/0x244\n[    0.951393]  tpm_tis_spi_driver_probe+0x48/0x60\n[    0.951400]  spi_drv_probe+0xac/0xcc\n[    0.951405]  really_probe+0x13c/0x378\n[    0.951409]  driver_probe_device+0x84/0xc0\n[    0.951411]  __device_attach_driver+0x94/0xb0\n[    0.951415]  bus_for_each_drv+0x8c/0xd8\n[    0.951417]  __device_attach_async_helper+0x84/0xdc\n[    0.951420]  async_run_entry_fn+0x50/0x118\n[    0.951425]  process_one_work+0x188/0x3ec\n[    0.951428]  worker_thread+0x228/0x3e8\n[    0.951431]  kthread+0x148/0x3ac\n[    0.951436]  ret_from_fork+0x10/0x30\n[    0.951439] ---[ end trace 6f75d91e735388aa ]---\n```\n\nCan we revert it? Also, can this patch be sent upstream and picked FROMGIT?",
+      "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

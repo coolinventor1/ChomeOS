@@ -29,11 +29,15 @@
 };
 
 &sound {
-	compatible = "mediatek,mt8195_mt6359_rt1019_rt5682";
+	compatible = "mediatek,mt8195_mt6359_rt1011_rt5682";
 	mediatek,dptx-codec = <&dp_tx>;
 	mediatek,hdmi-codec = <&hdmi0>;
 };
 
-&rt1019p {
+&rt1011_l {
+	status = "okay";
+};
+
+&rt1011_r {
 	status = "okay";
 };

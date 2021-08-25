@@ -130,6 +130,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4079b1e_7882aaeb",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "We change the code flow, so set it as resolved.",
+      "parentUuid": "fd399036_c92afa9b",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81f29c1_064322f3",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "We change the code flow, so set it as resolved.",
+      "parentUuid": "436d94fc_c2e3200a",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3659071f_89a2a272",
@@ -167,6 +215,30 @@
       "side": 1,
       "message": "It will be fixed.",
       "parentUuid": "3659071f_89a2a272",
+      "range": {
+        "startLine": 84,
+        "startChar": 34,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "19e659d34e487eb8c28314de1ae0a9af18da2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb61216_7ddb56ae",
+        "filename": "drivers/net/wireless/realtek/rtw88/mac80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "We change the code flow, so set it as resolved.",
+      "parentUuid": "eb333afd_fcb3c083",
       "range": {
         "startLine": 84,
         "startChar": 34,

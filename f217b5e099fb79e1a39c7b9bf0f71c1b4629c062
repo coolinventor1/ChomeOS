@@ -85,6 +85,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b52da67_1240012b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "Hi Abhishek,\n\nWe have ever done the test\n    DFS channel Test\n        a) check no probe request is sent if no AP exists\n        b) check probe request is sent after power on one AP;\n           power off AP, check no probe req is sent after 10s\n        c) connect to AP with hidden SSID\n        d) disconnect AP and repeat step a,b,c\n\nChangeLog have been update.",
+      "parentUuid": "d1efbb94_3ba3cc20",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "f217b5e099fb79e1a39c7b9bf0f71c1b4629c062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4dee5455_7fde3419",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4

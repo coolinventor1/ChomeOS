@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ff27e6_1a53e601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6920972_36303468",
+      "revId": "b74ccb906cf240f6f1d8e9168b07be8053584a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7e8791c_c82625d0",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Hi Brian, you are right. \nWe thought it is unsuitable to set timer in rtw_core_start before, because rtw_core_start() is execute before scan (IEEE80211_CONF_CHANGE_IDLE\u003d\u003ertw_leave_ips) when disconnect to AP.\n\nWe have discussed a better way to modify the current design, by checking if the interval of two scan exceed 10s to restore NO_IR. We will push the new way soon.",
       "parentUuid": "d7e8791c_c82625d0",
+      "range": {
+        "startLine": 2049,
+        "startChar": 0,
+        "endLine": 2050,
+        "endChar": 29
+      },
+      "revId": "b74ccb906cf240f6f1d8e9168b07be8053584a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932fadc3_ec557c90",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "We change the code flow, so set it as resolved.",
+      "parentUuid": "9ce8fd39_a7331026",
       "range": {
         "startLine": 2049,
         "startChar": 0,

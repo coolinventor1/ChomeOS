@@ -377,6 +377,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94a27bc_3e1f1dcb",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-25T13:23:00Z",
+      "side": 1,
+      "message": "Ok, We think it is up to google.",
+      "parentUuid": "9683e0ec_975e07f2",
+      "revId": "6a0e72cfeebb5414dde5f974db70c09c40cf91c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bef3f1c_b6911b26",

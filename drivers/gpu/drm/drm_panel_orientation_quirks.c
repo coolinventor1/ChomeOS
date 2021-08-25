@@ -102,6 +102,12 @@ static const struct drm_dmi_panel_orientation_data lcd1200x1920_rightside_up = {
 	.orientation = DRM_MODE_PANEL_ORIENTATION_RIGHT_UP,
 };
 
+static const struct drm_dmi_panel_orientation_data samsung_bugzzy = {
+	.width = 1600,
+	.height = 2560,
+	.orientation = DRM_MODE_PANEL_ORIENTATION_RIGHT_UP,
+};
+
 static const struct dmi_system_id orientation_data[] = {
 	{	/* Acer One 10 (S1003) */
 		.matches = {
@@ -217,6 +223,12 @@ static const struct dmi_system_id orientation_data[] = {
 		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "LTH17"),
 		},
 		.driver_data = (void *)&lcd800x1280_rightside_up,
+	}, {    /* Samsung Bugzzy */
+		.matches = {
+		  DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Google"),
+		  DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Bugzzy"),
+		},
+		.driver_data = (void *)&samsung_bugzzy,
 	},
 	{}
 };

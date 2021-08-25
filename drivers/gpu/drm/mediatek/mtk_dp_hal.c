@@ -1912,6 +1912,8 @@ void mhal_DPTx_PHYSetting(struct mtk_dp *mtk_dp)
 		DP_TX_TOP_PWR_STATE,
 		0x3 << DP_PWR_STATE_FLDMASK_POS, DP_PWR_STATE_FLDMASK);
 
+	msWrite4ByteMask(mtk_dp, 0x0008, 0xf << 8, BITMASK(11 : 8));
+
 	msWrite4Byte(mtk_dp, 0x2000, 0x00000001);
 	msWrite4Byte(mtk_dp, 0x103C, 0x00000000);
 	msWrite4Byte(mtk_dp, 0x2000, 0x00000003);

@@ -3667,7 +3667,6 @@
 	};
 
 	sound: mt8195-sound {
-		compatible = "mediatek,mt8195_mt6359_rt1019_rt5682";
 		mediatek,platform = <&afe>;
 		status = "disabled";
 	};

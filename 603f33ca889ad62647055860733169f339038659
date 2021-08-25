@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d772b4a_ee341f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-25T03:24:18Z",
+      "side": 1,
+      "message": "Please use the script `src/platform/dev/contrib/fromupstream.py` with the `--replace` argument to update commits to FROMLIST.\n\nYou can also add the information manually, but it is more tedious. See crrev.com/c/3084106 for an example of the format.",
+      "revId": "603f33ca889ad62647055860733169f339038659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

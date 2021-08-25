@@ -34,6 +34,24 @@
       "parentUuid": "b4bc0ec4_e6458c00",
       "revId": "befa05b6d95b55ff5c27b9dc3f229a9ae93413a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c51e6b0_7071839a",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-08-25T07:54:22Z",
+      "side": 1,
+      "message": "Hi, I means why we need use \"dma_heap_find/dma_heap_buffer_alloc\".\nDon\u0027t dma_alloc_attrs work here?",
+      "parentUuid": "9353e638_9c22ed1c",
+      "revId": "befa05b6d95b55ff5c27b9dc3f229a9ae93413a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

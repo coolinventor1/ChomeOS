@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30330157_fa36a43d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-08-25T07:54:22Z",
+      "side": 1,
+      "message": "https://android.googlesource.com/kernel/common-patches/+/refs/heads/master/android-mainline",
+      "revId": "7bbe24d17c4ca37837701d92578cbd4234e2b580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

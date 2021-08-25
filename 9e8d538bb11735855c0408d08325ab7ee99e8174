@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ad6114_0bd50550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-08-25T05:58:05Z",
+      "side": 1,
+      "message": "Hi Frank, Could you help add the contact for RTL8822 WiFi to review this stack of CLs? Thanks!\n\nHi Jintao, as the fixes are related to wowlan, please also help take a look.",
+      "revId": "9e8d538bb11735855c0408d08325ab7ee99e8174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

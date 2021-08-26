@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8681b0e_18abeaed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-26T06:02:05Z",
+      "side": 1,
+      "message": "Okk, based on the comments, the change LGTM. Tim, please provide your + verified once done.",
+      "revId": "509e6420e01dcd1449c9fd44ef8d7a70a80c6979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

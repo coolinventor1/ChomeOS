@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170aaa35_0121d8d5",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-08-26T04:12:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we clamp the edge coordinates rather than moving them to arbitrary locations?",
+      "revId": "ce6a91db54c45f5c5b76cda07805c6cbe2defd15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

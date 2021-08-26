@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96e91802_df0b48be",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-08-26T06:23:07Z",
+      "side": 1,
+      "message": "Because we currently have many EVT and DVT DUTs on hand, we maybe compatible with our two-stage DUTs so that we can verify the second source later.",
+      "parentUuid": "2f8a608e_ef1488cd",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e68552e9_6590b0c8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-munna.dtsi",
         "patchSetId": 3

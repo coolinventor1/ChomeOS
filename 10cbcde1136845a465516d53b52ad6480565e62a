@@ -16,6 +16,69 @@
       "message": "!!retry-bot-review!!",
       "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8a608e_ef1488cd",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-26T04:26:26Z",
+      "side": 1,
+      "message": "We already add the rev4 makomo, do we still need rev0 and rev3?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68552e9_6590b0c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-munna.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-26T04:26:26Z",
+      "side": 1,
+      "message": "Why do we need another dtsi if this is almost identical to fennel? Will there be more difference?",
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccd4ccd_2ec59253",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-munna.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-26T04:26:26Z",
+      "side": 1,
+      "message": "we don\u0027t use this on 5.10, please refer to other board for correct usage.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

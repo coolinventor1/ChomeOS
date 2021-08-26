@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da94d34f_53141fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-26T23:24:01Z",
+      "side": 1,
+      "message": "Can you pick up the sean paul fixes and mark this as cq-depends on the top one?",
+      "revId": "0296648c42418832b6585f6bd617c82b28614b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

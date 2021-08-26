@@ -87,6 +87,23 @@
       "message": "Please vote verified+1 after rebase",
       "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cf8f5a_1b09276f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507242
+      },
+      "writtenOn": "2021-08-26T04:09:56Z",
+      "side": 1,
+      "message": "Hi Stéphane Marchesin, Henry, Shou-Chieh, Sean, Evan,\n\nCould you help us CQ+2 and merge this CL?\n\nBecause we need to do 3rd party lab test with official version before 9/7 and this CL also need to be cherry-picked to R94. ",
+      "revId": "9c0e98ef52b141fd0068b1da47eb8ed00e5bea86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

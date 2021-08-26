@@ -34,6 +34,24 @@
       "parentUuid": "3e81d575_1663e7a3",
       "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d9c13b_bfb8eba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-26T02:03:35Z",
+      "side": 1,
+      "message": "I don\u0027t really know what you\u0027re doing with the allowlist and stuff so I can\u0027t recommend upstream or not. Sorry 😞\n\nUsually we don\u0027t land things in our kernel that aren\u0027t on their way upstream. A chromium CL always makes me sad, especially when it\u0027s in a driver.\n\nAnyway, if you don\u0027t plan to keep it around very long then I guess we can live with this warning. I presume other folks will find this and start complaining if it is really a problem. Can you fix the warning splat? It looks like the way the sysfs count is incremented is too early or something like that.",
+      "parentUuid": "144bf589_3ea091a6",
+      "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

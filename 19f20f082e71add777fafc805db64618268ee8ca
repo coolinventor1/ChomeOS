@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdd2503f_b537a613",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-26T01:43:13Z",
+      "side": 1,
+      "message": "I returned back the old function, but call it from more places now.",
+      "parentUuid": "c3f5dd5e_d7a7e7d2",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57e872df_a524f188",
         "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
         "patchSetId": 2
@@ -350,6 +368,24 @@
       "side": 1,
       "message": "The implementation before this CL did it, because validate_roi_bounds() operated on |sel|, not |roi|.",
       "parentUuid": "77e06a87_0672b48e",
+      "revId": "19f20f082e71add777fafc805db64618268ee8ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e127493_ad7bbe48",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-26T01:43:13Z",
+      "side": 1,
+      "message": "I returned back the old function.\n\n+ the implementation before did not take into account the fact that firmware could have adjusted the values internally. Now it does.",
+      "parentUuid": "6138daa6_fad265ff",
       "revId": "19f20f082e71add777fafc805db64618268ee8ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

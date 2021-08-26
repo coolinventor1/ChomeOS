@@ -707,6 +707,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
 	usb_wakeup_set(mtk, true);
+	regulator_disable(mtk->vbus);
 	return 0;
 
 restart_poll_rh:
@@ -739,6 +740,11 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	usb_hcd_poll_rh_status(xhci->shared_hcd);
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	usb_hcd_poll_rh_status(hcd);
+	ret = regulator_enable(mtk->vbus);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable vbus\n");
+		return ret;
+	}
 	return 0;
 
 disable_clks:

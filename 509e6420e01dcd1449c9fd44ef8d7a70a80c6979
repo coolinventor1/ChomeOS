@@ -16,6 +16,23 @@
       "message": "Okk, based on the comments, the change LGTM. Tim, please provide your + verified once done.",
       "revId": "509e6420e01dcd1449c9fd44ef8d7a70a80c6979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd8d3e9_04ca08ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-26T10:13:24Z",
+      "side": 1,
+      "message": "DFS channel Test\n        a) check no probe request is sent if no AP exists\n        b) check probe request is sent after power on one AP;\n           power off AP, check no probe req is sent after 10s\n        c) connect to AP with hidden SSID\n        d) disconnect AP and repeat step a,b,c",
+      "revId": "509e6420e01dcd1449c9fd44ef8d7a70a80c6979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

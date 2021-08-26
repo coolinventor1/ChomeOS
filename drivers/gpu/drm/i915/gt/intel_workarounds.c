@@ -645,7 +645,7 @@ __intel_engine_init_ctx_wa(struct intel_engine_cs *engine,
 	struct drm_i915_private *i915 = engine->i915;
 
 	if (engine->class != RENDER_CLASS)
-		return;
+		goto done;
 
 	wa_init_start(wal, name, engine->name);
 
@@ -678,6 +678,7 @@ __intel_engine_init_ctx_wa(struct intel_engine_cs *engine,
 	else
 		MISSING_CASE(GRAPHICS_VER(i915));
 
+done:
 	wa_init_finish(wal);
 }
 

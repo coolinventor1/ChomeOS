@@ -62,6 +62,30 @@
       },
       "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067bbeaa_2a9e50d4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-26T02:43:46Z",
+      "side": 1,
+      "message": "The device tree spec says the first entry should be the configuration space, which explains the change from 0x83 to 0x80: 3 denotes 64bit memory space, while 0 denotes configuration space.\n\nThe highest bit denotes whether the region is relocatable (0 for relocatable). And for the configuration space this bit must be 0. AFAICT the device is relocatable, so for the second range the bit is cleared.",
+      "parentUuid": "59e2669e_63379837",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

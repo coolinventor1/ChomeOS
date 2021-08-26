@@ -33,6 +33,23 @@
       "message": "LGTM,But we need to wait for full verification ",
       "revId": "d0ac6520bf4f632677935c970308a6a7c64dcd56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2572cfbf_8bedd34d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-08-26T02:28:19Z",
+      "side": 1,
+      "message": "Add two configurations of rev of SKU0 of makomo to be compatible with DUTs in the EVT Phase ",
+      "revId": "d0ac6520bf4f632677935c970308a6a7c64dcd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

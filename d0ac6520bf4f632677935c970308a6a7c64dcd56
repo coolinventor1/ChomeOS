@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9581d2cd_87bb49e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-08-26T02:09:24Z",
+      "side": 1,
+      "message": "LGTM,But we need to wait for full verification ",
+      "revId": "d0ac6520bf4f632677935c970308a6a7c64dcd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

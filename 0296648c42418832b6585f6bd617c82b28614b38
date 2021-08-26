@@ -16,6 +16,24 @@
       "message": "Can you pick up the sean paul fixes and mark this as cq-depends on the top one?",
       "revId": "0296648c42418832b6585f6bd617c82b28614b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5c2b78_9d1d5304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-26T23:27:59Z",
+      "side": 1,
+      "message": "I see de04241ab87a but not c3ddfe66d2bb",
+      "parentUuid": "da94d34f_53141fef",
+      "revId": "0296648c42418832b6585f6bd617c82b28614b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

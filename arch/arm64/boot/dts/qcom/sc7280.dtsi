@@ -3321,9 +3321,6 @@
 				operating-points-v2 = <&edp_opp_table>;
 				power-domains = <&rpmhpd SC7280_CX>;
 
-				pinctrl-names = "default";
-				pinctrl-0 = <&edp_hot_plug_det>, <&edp_panel_power_on>;
-
 				panel-bklt-gpio = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
 				panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
 
@@ -4095,18 +4092,6 @@
 			qup_uart7_rx: qup-uart7-rx {
 				pins = "gpio31";
 				function = "qup07";
-			};
-
-			edp_hot_plug_det: edp-hot-plug-det {
-				pinmux {
-					pins = "gpio60";
-					function = "edp_hot";
-				};
-				pinconf {
-					pins = "gpio60";
-					bias-pull-down;
-					input-enable;
-				};
 			};
 
 			edp_panel_power_on: edp-panel-power-on {

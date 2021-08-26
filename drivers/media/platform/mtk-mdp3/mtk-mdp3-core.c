@@ -113,7 +113,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	if (id == MDP_RDMA1_NODE) {
-		/* Do nothing */
+		platform_set_drvdata(pdev, mdp);
 		goto err_return;
 	}
 

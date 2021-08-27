@@ -41,8 +41,13 @@ ap_ts_pen: &i2c13 {
 	};
 };
 
+&msm_dp {
+	status = "okay";
+};
+
 &msm_edp {
 	status = "okay";
+	no-hpd;
 };
 
 &sdhc_2 {

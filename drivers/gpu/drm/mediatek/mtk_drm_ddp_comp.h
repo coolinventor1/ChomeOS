@@ -7,7 +7,10 @@
 #define MTK_DRM_DDP_COMP_H
 
 #include <linux/io.h>
+<<<<<<< HEAD   (80cc65 FROMGIT: sched: Fix Core-wide rq->lock for uninitialized CPU)
 #include <linux/soc/mediatek/mtk-cmdq.h>
+=======
+>>>>>>> BRANCH (452ea6 Linux 5.10.61)
 #include <linux/soc/mediatek/mtk-mmsys.h>
 
 struct device;

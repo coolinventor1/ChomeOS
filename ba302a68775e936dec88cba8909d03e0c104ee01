@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfb06b7_9a009c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-27T06:52:55Z",
+      "side": 1,
+      "message": "I think you contains following logs in this cherry pick:\n35e61c77ef386555f3df1bc2057098c6997ca10b (\"arm64: asm: Add new-style position independent function annotations\")\n714a8d02ca4da1479bf0b778fc1951dc88515c3d (\"arm64: asm: Override SYM_FUNC_START when building the kernel with BTI\")\n9a964285572b5a3ea268bd744bb6837aecf09640 (\"arm64: vdso: Don\u0027t prefix sigreturn trampoline with a BTI C instruction\")\n....\n\nfull history: https://github.com/torvalds/linux/commits/b6c4ea48415d26ec08fb67fbbd3eefdb1f96ffa6/arch/arm64/include/asm/linkage.h",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "ba302a68775e936dec88cba8909d03e0c104ee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

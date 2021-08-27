@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd874bb_627497a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-08-27T16:56:27Z",
+      "side": 1,
+      "message": "Seems ok, just some questions around divergences introduced while backporting. I\u0027m sure they\u0027re necessary, more so curious if anything else needs to be backported.",
+      "revId": "6ae0808f454063241449908dc4ce14d1d4f85a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d506a0a_6c5cebd8",
+        "filename": "arch/arm64/lib/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-08-27T16:56:27Z",
+      "side": 1,
+      "message": "I think a different commit reflowed strnlen.o to the next line. Is it worth backporting that, too, in order to minimize the divergence from upstream?",
+      "revId": "6ae0808f454063241449908dc4ce14d1d4f85a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e4b218_24da9f81",
+        "filename": "arch/arm64/lib/memcpy.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-08-27T16:56:27Z",
+      "side": 1,
+      "message": "285133040e6ce0e6f37db962f2b4dad10ea46da0 didn\u0027t add this header to arch/arm64/lib/memcpy.S.  Which symbols are you including from here?",
+      "revId": "6ae0808f454063241449908dc4ce14d1d4f85a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad6a8b8_14a61d68",
+        "filename": "arch/arm64/lib/memcpy.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-08-27T16:56:27Z",
+      "side": 1,
+      "message": "This looks like you\u0027ve munged 3ac0f4526dfb8 and ec9d78070de98 into this backport. Perhaps it should be a backport of 3 separate patches?",
+      "revId": "6ae0808f454063241449908dc4ce14d1d4f85a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -219,6 +219,7 @@ properties:
           - const: google,kevin-rev8
           - const: google,kevin-rev7
           - const: google,kevin-rev6
+          - const: google,kevin-rev5
           - const: google,kevin
           - const: google,gru
           - const: rockchip,rk3399

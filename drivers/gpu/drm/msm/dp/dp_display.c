@@ -144,8 +144,8 @@ static const struct msm_dp_config sc8180x_dp_cfg = {
 
 static const struct msm_dp_config sc7280_dp_cfg = {
 	.desc = {
-		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
 		{ 0xaea0000, DRM_MODE_CONNECTOR_eDP },
+		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
 	},
 	.num_dp = 2,
 };

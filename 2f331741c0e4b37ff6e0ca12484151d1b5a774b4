@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148204f2_cf494c76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-27T23:59:55Z",
+      "side": 1,
+      "message": "This driver is used on chromebooks. Can we get whatever is needed to avoid the conflicts? Or is the conflict because we have some CHROMIUM patch?",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "2f331741c0e4b37ff6e0ca12484151d1b5a774b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

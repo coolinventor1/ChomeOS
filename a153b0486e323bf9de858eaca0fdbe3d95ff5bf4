@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c87560_d989d02f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-27T04:18:15Z",
+      "side": 1,
+      "message": "Hi Howard, please review. This is the CP of 3112700 to kernel v4.19.\nIt\u0027s not needed on earlier kernel versions because it\u0027s a new LE event which isn\u0027t supported before v4.19",
+      "revId": "a153b0486e323bf9de858eaca0fdbe3d95ff5bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

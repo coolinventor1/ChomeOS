@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20996974_86b88c83",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-08-27T06:20:48Z",
+      "side": 1,
+      "message": "Hi Mac,\nPreviously, nau8825 didn\u0027t add .set_jack callback, so sof_nau8825 machine driver remove the snd_soc_component_set_jack. For consistency, I agree with your suggestion. I will also verify again.",
+      "revId": "141227f571ae8bf787199541f4f8be84812ca0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

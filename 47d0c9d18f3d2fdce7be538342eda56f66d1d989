@@ -110,6 +110,30 @@
       },
       "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684532b5_604c18c1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-27T02:19:43Z",
+      "side": 1,
+      "message": "\u003e I haven\u0027t successfully parsed the spec recently.\nI tried around 3 times...\n\n\u003e So I guess that means the mvl_wifi node is wrong?\nLikely. But Linux only looks at the device and function numbers, so it\u0027s not a big deal, and likely why a lot of these PCI entries aren\u0027t completely correct.",
+      "parentUuid": "cdbfca27_9cccc3c4",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "47d0c9d18f3d2fdce7be538342eda56f66d1d989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

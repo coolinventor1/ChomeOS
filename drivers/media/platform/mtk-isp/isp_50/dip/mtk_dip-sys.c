@@ -270,6 +270,8 @@ static void dip_scp_handler(void *data, unsigned int len, void *priv)
 	struct img_ipi_param *ipi_param;
 	u32 num;
 
+	dump_stack();
+
 	if (WARN_ONCE(!data, "%s: failed due to NULL data\n", __func__))
 		return;
 

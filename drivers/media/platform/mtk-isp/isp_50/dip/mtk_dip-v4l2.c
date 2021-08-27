@@ -194,6 +194,8 @@ static int mtk_dip_link_setup(struct media_entity *entity,
 		container_of(entity, struct mtk_dip_pipe, subdev.entity);
 	u32 pad = local->index;
 
+	dump_stack();
+
 	WARN_ON(entity->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV);
 	WARN_ON(pad >= pipe->desc->total_queues);
 

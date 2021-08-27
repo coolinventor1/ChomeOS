@@ -525,6 +525,8 @@ int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
 		.cb_data = cb_data,
 	};
 
+	pr_info("[%s] wait %d\n", __func__, wait);
+	dump_stack();
 	return mdp_cmdq_send(mdp, &task);
 }
 EXPORT_SYMBOL_GPL(mdp_cmdq_sendtask);

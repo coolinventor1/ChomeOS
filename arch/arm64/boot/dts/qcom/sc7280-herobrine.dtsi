@@ -356,7 +356,7 @@
 		default-brightness-level = <951>;
 
 		pwms = <&cros_ec_pwm 1>;
-		enable-gpios = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>; // TODO: also used by msm_edp
+		enable-gpios = <&pm8350c_gpios 4 GPIO_ACTIVE_HIGH>; // TODO: also used by msm_edp
 		power-supply = <&ppvar_sys>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ap_bl_en>;

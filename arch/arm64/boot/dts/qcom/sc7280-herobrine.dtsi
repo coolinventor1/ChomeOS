@@ -891,6 +891,10 @@ ap_h1_i2c: &i2c12 {
 	status = "disabled";
 };
 
+&pmk8350_rtc {
+	status = "disabled";
+};
+
 &pmk8350_vadc {
 	pmk8350_die_temp {
 		reg = <PMK8350_ADC7_DIE_TEMP>;

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8555c1fb_01e96265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-27T01:20:09Z",
+      "side": 1,
+      "message": "stderr:\nnet/qrtr/qrtr.c:814:24: warning: cast to restricted __le32\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\n",
+      "revId": "d3302e370aea27226041d64b5649f9390cc51036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fadea46e_74c90674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-27T01:20:09Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   net/qrtr/qrtr.c\n  CC      net/qrtr/qrtr.o\n  GZIP    kernel/config_data.gz\n.\n  AR      net/qrtr/built-in.a\n  AR      net/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  AR      built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 258 modules\n",
+      "revId": "d3302e370aea27226041d64b5649f9390cc51036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00a2b3f1_110dc49c",
+        "filename": "net/qrtr/qrtr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-27T01:20:09Z",
+      "side": 1,
+      "message": "net/qrtr/qrtr.c:814:24: warning: cast to restricted __le32\n",
+      "revId": "d3302e370aea27226041d64b5649f9390cc51036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

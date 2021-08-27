@@ -17,3 +17,8 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-hayato-rev1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-spherion-rev0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-spherion-rev1.dtb
+<<<<<<< HEAD   (97a864 CHROMIUM: PCI: mediatek-gen3: Disable DVFSRC voltage request)
+=======
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-spherion-rev2.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-spherion-rev3.dtb
+>>>>>>> CHANGE (91521b CHROMIUM: arm64: dts: mt8192: spherion: Add rev3 dts)

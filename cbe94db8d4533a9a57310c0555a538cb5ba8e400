@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d437a9a_2bfe06a9",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-27T23:18:03Z",
+      "side": 1,
+      "message": "I believe that\u0027s not how this schema format is supposed to work. I believe this implies Kevin should have *all* of these for every DTB. `make dtbs_check` will complain.\n\nI believe the right way is to add a separate \u0027description\u0027 and section for DVT2.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "cbe94db8d4533a9a57310c0555a538cb5ba8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83118a60_40dfd333",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-08-27T23:18:03Z",
+      "side": 1,
+      "message": "it\u0027s nontraditional to #include a .dts file, but it\u0027s probably the best choice here, given the not-for-upstream nature of this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "cbe94db8d4533a9a57310c0555a538cb5ba8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343357a1_48148129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-08-27T21:09:38Z",
+      "side": 1,
+      "message": "Hi Dinesh, do you have the ability to validate this suggested patch? It looks like it has a `Fixes:` tag for one of the patches that we landed earlier this week.\n\nDaniel",
+      "revId": "64141d17dc461856a094f61584e98e75e661ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa7577b_1a6b823a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-27T23:29:13Z",
+      "side": 1,
+      "message": "Ah, nm. The cd-gpio is set in the main herobrine one. I think we just need the pinctrl.",
+      "parentUuid": "86b19301_f9569ce0",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96e1b700_df8d544b",
@@ -82,6 +106,29 @@
         "startChar": 0,
         "endLine": 781,
         "endChar": 22
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af931ee_de9fdf8a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-27T23:29:13Z",
+      "side": 1,
+      "message": "Need the pinctrl.\n\n```\n \u0026sdhc_1 {\n        status \u003d \"okay\";\n \n+       pinctrl-names \u003d \"default\", \"sleep\";\n+       pinctrl-0 \u003d \u003c\u0026sdc1_on\u003e;\n+       pinctrl-1 \u003d \u003c\u0026sdc1_off\u003e;\n        vmmc-supply \u003d \u003c\u0026pp2950_l7b\u003e;\n        vqmmc-supply \u003d \u003c\u0026pp1800_l19b\u003e;\n };\n \n \u0026sdhc_2 {\n+       pinctrl-names \u003d \"default\", \"sleep\";\n+       pinctrl-0 \u003d \u003c\u0026sdc2_on\u003e;\n+       pinctrl-1 \u003d \u003c\u0026sdc2_off\u003e;\n        vmmc-supply \u003d \u003c\u0026pp2950_l9c\u003e;\n        vqmmc-supply \u003d \u003c\u0026ppvar_l6c\u003e;\n```\n\nThat makes card detect work.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 0
       },
       "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

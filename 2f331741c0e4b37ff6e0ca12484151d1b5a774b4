@@ -22,6 +22,30 @@
       },
       "revId": "2f331741c0e4b37ff6e0ca12484151d1b5a774b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef6173b_973dc205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-28T00:02:15Z",
+      "side": 1,
+      "message": "Looks like CL:3106053 could probably just be reverted and this patch applied?",
+      "parentUuid": "148204f2_cf494c76",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "2f331741c0e4b37ff6e0ca12484151d1b5a774b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

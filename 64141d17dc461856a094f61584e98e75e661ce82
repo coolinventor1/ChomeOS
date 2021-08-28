@@ -16,6 +16,24 @@
       "message": "Hi Dinesh, do you have the ability to validate this suggested patch? It looks like it has a `Fixes:` tag for one of the patches that we landed earlier this week.\n\nDaniel",
       "revId": "64141d17dc461856a094f61584e98e75e661ce82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62824ad_342b2272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135154
+      },
+      "writtenOn": "2021-08-28T15:03:28Z",
+      "side": 1,
+      "message": "Hello Daniel,\nJust to align, the expectation here to verify that there is no impact on the Intel platform and MapleSpring device. Chances of that are slim because this flow will never even be enabled in our testing.\nTo actually verify the same, we need the device of the vendor who uses this driver which isn\u0027t possible at my end because we don\u0027t have a platform/devices that would make it possible.\nIn any case, I will check that there is on obvious regression on Intel platforms.\nThanks,\n-Dinesh",
+      "parentUuid": "343357a1_48148129",
+      "revId": "64141d17dc461856a094f61584e98e75e661ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e7d4d1_c015d203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-28T00:14:39Z",
+      "side": 1,
+      "message": "Is it possible to split this up into what can be sent upstream next week vs. what can\u0027t be sent next week so we can get some of the dts bits upstream now?",
+      "revId": "a27878a7009b701506333ad9dd8581b035a8576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

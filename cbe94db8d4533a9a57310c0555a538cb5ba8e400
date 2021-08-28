@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c752502b_f6fc36a4",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-28T03:49:48Z",
+      "side": 1,
+      "message": "I misread it to be enum. I agree that a separate entry would work better in this case.",
+      "parentUuid": "9d437a9a_2bfe06a9",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "cbe94db8d4533a9a57310c0555a538cb5ba8e400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "83118a60_40dfd333",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r5.dts",
         "patchSetId": 1

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c335537_6ad00052",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "the SAR sensor is currently in sc7280-herobrine.dtsi",
+      "parentUuid": "30fca9a7_14dc7c11",
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b19301_f9569ce0",
@@ -88,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd935689_1b41c5ec",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "ah, from an upstream discussion some time ago I got the impression that the DT has to correct for the GPIO enumeration starting at 1, but the driver takes care of that.",
+      "parentUuid": "96e1b700_df8d544b",
+      "range": {
+        "startLine": 358,
+        "startChar": 33,
+        "endLine": 358,
+        "endChar": 34
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "699dc421_1f9e9f29",
@@ -101,6 +143,30 @@
       "writtenOn": "2021-08-24T03:15:45Z",
       "side": 1,
       "message": "It looks like this is populated.",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 22
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dde63b0_52bf3952",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699dc421_1f9e9f29",
       "range": {
         "startLine": 781,
         "startChar": 0,
@@ -134,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db80a74e_5007f145",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af931ee_de9fdf8a",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 0
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c21f9ce_f72d11a6",
@@ -151,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d636993c_c771c678",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c21f9ce_f72d11a6",
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557550bb_99f37be5",
@@ -164,6 +272,30 @@
       "writtenOn": "2021-08-24T03:15:45Z",
       "side": 1,
       "message": "I think it is DNS, so remove this and make it bias-pull-up instead.",
+      "range": {
+        "startLine": 1432,
+        "startChar": 0,
+        "endLine": 1433,
+        "endChar": 15
+      },
+      "revId": "9b43cb98d795e10570e28d3d5cc830f852144bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879a9a48_a096f7f9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-28T00:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557550bb_99f37be5",
       "range": {
         "startLine": 1432,
         "startChar": 0,

@@ -16,6 +16,23 @@
       "message": "Is it possible to split this up into what can be sent upstream next week vs. what can\u0027t be sent next week so we can get some of the dts bits upstream now?",
       "revId": "a27878a7009b701506333ad9dd8581b035a8576d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846fd322_f3678e6a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-28T00:18:16Z",
+      "side": 1,
+      "message": "Should we add a pinctrl node for 91 to configure the biasing? And then also configure biasing on the PMIC gpio pin that is connected to the same thing so that it\u0027s not misconfigured and causing a drive fight?",
+      "revId": "a27878a7009b701506333ad9dd8581b035a8576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

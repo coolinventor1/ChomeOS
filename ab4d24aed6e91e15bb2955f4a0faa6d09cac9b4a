@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f093d781_3cfe29ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-29T01:05:09Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   drivers/usb/serial/ch341.c\n  CC [M]  drivers/usb/serial/ch341.o\nmake[1]: \u0027arch/arm64/boot/Image.gz\u0027 is up to date.\n  Building modules, stage 2.\n  MODPOST 210 modules\n  LD [M]  drivers/usb/serial/ch341.ko\n",
+      "revId": "ab4d24aed6e91e15bb2955f4a0faa6d09cac9b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e152da19_14f759a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-29T01:05:09Z",
+      "side": 1,
+      "message": "stderr:\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/wait.h:8,\n                 from include/linux/fs.h:5,\n                 from include/linux/tty.h:4,\n                 from drivers/usb/serial/ch341.c:19:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "ab4d24aed6e91e15bb2955f4a0faa6d09cac9b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

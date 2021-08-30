@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41a3aa2_a6acbea4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-30T15:10:37Z",
+      "side": 1,
+      "message": "\u003e Should we add a pinctrl node for 91 to configure the biasing? And then also configure biasing on the PMIC gpio pin that is connected to the same thing so that it\u0027s not misconfigured and causing a drive fight?\n\nWe do configure it. See \u0026sdc2_on below. ...but it\u0027s definitely wonky right now. Really the card detect line shouldn\u0027t be in the dtsi file at all.\n\nWe should pick this before: https://lore.kernel.org/r/20210830080621.1.Ia15d97bc4a81f2916290e23a8fde9cbc66186159@changeid",
+      "parentUuid": "846fd322_f3678e6a",
+      "revId": "a27878a7009b701506333ad9dd8581b035a8576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740fb35e_a966c5d1",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 15

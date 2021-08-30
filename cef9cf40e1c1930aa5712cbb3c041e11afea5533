@@ -778,6 +778,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dea58d5_84da8c67",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-30T15:10:37Z",
+      "side": 1,
+      "message": "Wow, that is weird. b/198144608",
+      "parentUuid": "6d51238a_ee590638",
+      "range": {
+        "startLine": 1222,
+        "startChar": 6,
+        "endLine": 1222,
+        "endChar": 15
+      },
+      "revId": "cef9cf40e1c1930aa5712cbb3c041e11afea5533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de284136_d7792e94",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 3

@@ -140,6 +140,24 @@
       "parentUuid": "bc83fa3a_6056346b",
       "revId": "025def41e150f1419c7b052a6041fbac261910c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956669ce_f8be485c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2021-08-30T20:09:57Z",
+      "side": 1,
+      "message": "The patch landed in linux-next (https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/drivers/gpu/drm/i915?h\u003dnext-20210830\u0026id\u003d8c209f42cb3a209c366bae2956c98d8ed0514773)",
+      "parentUuid": "fa77eaeb_becfb591",
+      "revId": "025def41e150f1419c7b052a6041fbac261910c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

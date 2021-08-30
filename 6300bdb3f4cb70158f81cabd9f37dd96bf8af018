@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8133fc6_b38841ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-08-30T02:37:54Z",
+      "side": 1,
+      "message": "Hi, could you see how other commit title are formatted and provide a commit title for the patch?",
+      "revId": "6300bdb3f4cb70158f81cabd9f37dd96bf8af018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09fb8d_e9c39451",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-08-30T02:37:54Z",
+      "side": 1,
+      "message": "Need a signed-off.  Did you use `repo upload`?  It should show you some errors and warnings.",
+      "revId": "6300bdb3f4cb70158f81cabd9f37dd96bf8af018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

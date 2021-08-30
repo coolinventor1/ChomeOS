@@ -11,4 +11,4 @@
 
 int mt8195_mbox_init(struct snd_sof_dev *sdev);
 
-#endif /* MT8195_IPC_H */
+#endif /* ADSP_IPC_H */

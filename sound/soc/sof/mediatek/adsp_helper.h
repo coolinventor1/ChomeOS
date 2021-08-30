@@ -11,6 +11,7 @@
 #include "adsp_pcm.h"
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#include "mt8195/mt8195-reg.h"
 
 /*
  * Global important adsp data structure.

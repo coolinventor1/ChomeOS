@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4001e6e0_2d7a0794",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-08-30T01:01:54Z",
+      "side": 1,
+      "message": "To be fair, it was actually https://crrev.com/c/3098516 which changed the ordering, not my cleanup.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "b33648270ba21e363b5103e8fb3b0b11fbf62867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

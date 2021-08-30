@@ -16,6 +16,24 @@
       "message": "Noticed this one in Bjorn\u0027s tree but not in ours. Seems like we want it?",
       "revId": "7d517a7c2c607965ceeff73631117746cc65e3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c2d73b_82659904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-30T21:18:28Z",
+      "side": 1,
+      "message": "Sure. But there\u0027s also a question on the list about why we can\u0027t have one driver register the cpufreq and L3 knobs.",
+      "parentUuid": "e88559a1_85f9baea",
+      "revId": "7d517a7c2c607965ceeff73631117746cc65e3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

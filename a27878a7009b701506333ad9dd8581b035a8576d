@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "493e2618_f0fd632f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003276
+      },
+      "writtenOn": "2021-08-31T00:47:49Z",
+      "side": 1,
+      "message": "We\u0027re still a *little* bit away from me being able to test 7280 on upstream.. but I agree with the general sentiment, I like being able to test things without having to rebase a pile of downstream patches ;-)",
+      "parentUuid": "a7037b2f_b76807e0",
+      "revId": "a27878a7009b701506333ad9dd8581b035a8576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "846fd322_f3678e6a",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 15

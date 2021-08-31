@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d39561f_b103abc7",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-08-31T08:09:25Z",
+      "side": 0,
+      "message": "The upstream patch expects \"fallthrough;\".\nHowever, here is \"/* fall through */\".\nThese are different ways to avoid Wimplicit-fallthrough for different kernel versions.",
+      "revId": "6fa7dc47019de4f548305c2fe18cceac4c39709a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

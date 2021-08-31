@@ -34,6 +34,24 @@
       "parentUuid": "e88559a1_85f9baea",
       "revId": "7d517a7c2c607965ceeff73631117746cc65e3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac78230_8e956832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-31T14:41:40Z",
+      "side": 1,
+      "message": "\u003e Sure. But there\u0027s also a question on the list about why we can\u0027t have one driver register the cpufreq and L3 knobs.\n\nAh, OK. I guess we should still send this in though since it\u0027s actually landed upstream...",
+      "parentUuid": "00c2d73b_82659904",
+      "revId": "7d517a7c2c607965ceeff73631117746cc65e3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

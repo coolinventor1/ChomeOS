@@ -1182,6 +1182,54 @@ static const struct file_operations proc_oom_adj_operations = {
 	.llseek		= generic_file_llseek,
 };
 
+static ssize_t bc_write(struct file *file, const char __user *buf,
+			     size_t count, loff_t *ppos)
+{
+	struct task_struct *task;
+	char buffer[PROC_NUMBUF];
+	pid_t tid;
+	int err;
+
+	memset(buffer, 0, sizeof(buffer));
+	if (count > sizeof(buffer) - 1)
+		count = sizeof(buffer) - 1;
+	if (copy_from_user(buffer, buf, count)) {
+		err = -EFAULT;
+		goto out;
+	}
+
+	err = kstrtoint(strstrip(buffer), 0, &tid);
+	if (err)
+		goto out;
+
+	if (tid == 0)
+		return -EINVAL;
+
+	rcu_read_lock();
+	task = find_task_by_vpid(tid);
+	if (!task) {
+		rcu_read_unlock();
+		return -ESRCH;
+	}
+	get_task_struct(task);
+	rcu_read_unlock();
+
+	if (!task->core_cookie) {
+		put_task_struct(task);
+		return -EINVAL;
+	}
+
+	err = task_set_core_sched(1, NULL, task->core_cookie);
+	put_task_struct(task);
+out:
+	return err < 0 ? err : count;
+}
+
+static const struct file_operations bc_fops = {
+	.write		= bc_write,
+	.llseek		= generic_file_llseek,
+};
+
 static ssize_t oom_score_adj_read(struct file *file, char __user *buf,
 					size_t count, loff_t *ppos)
 {
@@ -3523,6 +3571,7 @@ static const struct pid_entry tid_base_stuff[] = {
 #ifdef CONFIG_PROC_LATSENSE
 	REG("latency_sensitive",  S_IRUGO|S_IWUSR, proc_tid_latsense_operations),
 #endif
+	REG("borrow_coretag",  S_IRUGO|S_IWUSR, bc_fops),
 };
 
 static int proc_tid_base_readdir(struct file *file, struct dir_context *ctx)

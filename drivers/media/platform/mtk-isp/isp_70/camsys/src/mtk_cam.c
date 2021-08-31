@@ -24,16 +24,13 @@
 #include "mtk_cam.h"
 #include "mtk_cam-ctrl.h"
 #include "mtk_cam_pm.h"
-#include "mtk_cam-dvfs_qos.h"
 #include "mtk_cam-meta.h"
 #include "mtk_cam-pool.h"
 #include "mtk_cam-regs.h"
 #include "mtk_cam-smem.h"
 #include "mtk_cam-v4l2.h"
 
-#ifdef WAIT_SENSOR_OWNER
 #include "imgsensor-v4l2-controls.h"
-#endif
 
 /* FIXME for CIO pad id */
 #define MTK_CAM_CIO_PAD_SRC		PAD_SRC_RAW0
@@ -2589,11 +2586,6 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx)
 
 	if (need_dump_mem)
 		cam->debug_fs->ops->reinit(cam->debug_fs, ctx->stream_id);
-	/* update dvfs/qos */
-	if (ctx->used_raw_num) {
-		mtk_cam_dvfs_update_clk(ctx->cam);
-		mtk_cam_qos_bw_calc(ctx);
-	}
 	ret = mtk_camsys_ctrl_start(ctx);
 	if (ret) {
 		ctx->streaming = false;
@@ -2710,11 +2702,6 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx)
 		ret = mtk_cam_sv_dev_stream_on(ctx, 0, 0, 1);
 		if (ret)
 			return ret;
-	}
-	/* reset dvfs/qos */
-	if (ctx->used_raw_num) {
-		mtk_cam_dvfs_update_clk(ctx->cam);
-		mtk_cam_qos_bw_reset(ctx->cam);
 	}
 	for (i = 0; i < MAX_PIPES_PER_STREAM && ctx->pipe_subdevs[i]; i++) {
 		ret = v4l2_subdev_call(ctx->pipe_subdevs[i], video,
@@ -2898,7 +2885,6 @@ static int mtk_cam_master_bind(struct device *dev)
 		dev_dbg(dev, "Failed to register subdev nodes\n");
 		goto fail_unreg_camsv_entities;
 	}
-	mtk_cam_dvfs_init(cam_dev);
 
 	dev_info(dev, "%s success\n", __func__);
 	return 0;
@@ -2935,7 +2921,6 @@ static void mtk_cam_master_unbind(struct device *dev)
 
 	mtk_raw_unregister_entities(&cam_dev->raw);
 	mtk_camsv_unregister_entities(&cam_dev->sv);
-	mtk_cam_dvfs_uninit(cam_dev);
 	component_unbind_all(dev, cam_dev);
 
 	media_device_unregister(&cam_dev->media_dev);

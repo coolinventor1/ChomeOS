@@ -69,9 +69,6 @@ int mtk_cam_seninf_switch_to_cammux_inner_page(struct seninf_ctx *ctx, bool inne
 int mtk_cam_seninf_set_cammux_next_ctrl(struct seninf_ctx *ctx, int src, int target);
 int mtk_cam_seninf_update_mux_pixel_mode(struct seninf_ctx *ctx, int mux, int pixel_mode);
 int mtk_cam_seninf_irq_handler(int irq, void *data);
-
-extern int update_isp_clk(struct seninf_ctx *ctx);
-
 int mtk_cam_seninf_set_sw_cfg_busy(struct seninf_ctx *ctx, bool enable, int index);
 int mtk_cam_seninf_set_cam_mux_dyn_en(struct seninf_ctx *ctx, bool enable, int cam_mux, int index);
 int mtk_cam_seninf_reset_cam_mux_dyn_en(struct seninf_ctx *ctx, int index);

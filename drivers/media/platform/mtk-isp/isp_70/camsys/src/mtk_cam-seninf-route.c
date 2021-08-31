@@ -458,7 +458,6 @@ int mtk_cam_seninf_set_pixelmode(struct v4l2_subdev *sd,
 
 	vc->pixel_mode = pixelMode;
 	if (ctx->streaming) {
-		update_isp_clk(ctx);
 		mtk_cam_seninf_update_mux_pixel_mode(ctx, vc->mux, pixelMode);
 	}
 	// if streaming, update ispclk and update pixle mode seninf mux and reset

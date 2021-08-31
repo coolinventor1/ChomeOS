@@ -51,6 +51,23 @@
       "message": "Hi Abhishek, can you take a quick look and see if there is any concern merging this UPSTREAM patch?",
       "revId": "64141d17dc461856a094f61584e98e75e661ce82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1751947_edb673ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-08-31T16:05:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "64141d17dc461856a094f61584e98e75e661ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

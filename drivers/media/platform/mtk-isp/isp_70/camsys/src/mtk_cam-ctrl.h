@@ -8,7 +8,6 @@
 
 #include <linux/hrtimer.h>
 #include <linux/timer.h>
-#include "mtk_cam-dvfs_qos.h"
 
 #define MAX_STREAM_NUM 12 /* rawx2, mrawx4 camsvx6 */
 struct mtk_cam_device;
@@ -146,8 +145,6 @@ struct mtk_camsys_ctrl {
 		CAMSYS_ENGINE_RAW_BEGIN]; /* per hw */
 	struct mtk_camsv_device *camsv_dev[CAMSYS_ENGINE_CAMSV_END -
 		CAMSYS_ENGINE_CAMSV_BEGIN]; /* per hw */
-	/* resource ctrl */
-	struct mtk_camsys_dvfs dvfs_info;
 };
 void mtk_camsys_state_delete(struct mtk_cam_ctx *ctx,
 				struct mtk_camsys_sensor_ctrl *sensor_ctrl,

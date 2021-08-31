@@ -946,7 +946,6 @@ static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
 				       struct mtk_cam_resource_config *res,
 				       int *clk_idx)
 {
-	struct mtk_camsys_dvfs *clk = &cam->camsys_ctrl.dvfs_info;
 
 	/* skip if debug is not enabled */
 	if (!debug_raw)
@@ -968,7 +967,6 @@ static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
 		dev_info(cam->dev, "DEBUG: force debug_clk_idx: %d\n",
 			 debug_clk_idx);
 		*clk_idx = debug_clk_idx;
-		res->clk_target = clk->clklv[debug_clk_idx];
 	}
 }
 static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
@@ -976,8 +974,6 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 				  s64 pixel_rate, int res_plan,
 				  int in_w, int in_h, int *out_w, int *out_h)
 {
-	struct mtk_camsys_dvfs *clk = &cam->camsys_ctrl.dvfs_info;
-	u64 eq_throughput = clk->clklv[0];
 	int res_step_type = 0;
 	int tgo_pxl_mode = 1;
 	int pixel_mode[MTK_CAMSYS_RES_STEP_NUM] = {0};
@@ -1035,13 +1031,9 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 						 in_w, &frz_ratio);
 		/* frz ratio*/
 		if (res_step_type == MTK_CAMSYS_RES_FRZ_TAG) {
-			if (eq_throughput > res->pixel_rate &&
-			    lb_chk_res == LB_CHECK_OK)
-				res->frz_ratio = frz_ratio;
-			else
-				res->frz_ratio =
-					res->frz_limit < FRZ_PXLMODE_THRES
-					? res->frz_limit : FRZ_PXLMODE_THRES;
+			res->frz_ratio =
+				res->frz_limit < FRZ_PXLMODE_THRES
+				? res->frz_limit : FRZ_PXLMODE_THRES;
 		}
 		/*try 1-pixel mode first*/
 		for (p = 1; p <= MTK_CAMSYS_PROC_DEFAULT_PIXELMODE; p++) {
@@ -1052,25 +1044,10 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 			 * (compared with pixel rate)
 			 */
 			pixel_mode[idx] = tgo_pxl_mode;
-			eq_throughput = ((u64)tgo_pxl_mode) * clk->clklv[clk_cur];
-			if ((eq_throughput > res->pixel_rate) &&
-				(lb_chk_res == LB_CHECK_OK)) {
-				if (!res_found) {
-					res->bin_enable = bin_en;
-					res->frz_enable = frz_en;
-					res->raw_num_used = twin_en + 1;
-					clk_res = clk_cur;
-					idx_res = idx;
-					res->clk_target = clk->clklv[clk_res];
-					res_found = true;
-					break;
-				}
-			}
 		}
-		dev_dbg(cam->dev, "Res-%d B/F/H/C=%d/%d/%d/%d -> %d/%d/%d/%d (%d)(%d):%10llu\n",
+		dev_dbg(cam->dev, "Res-%d B/F/H/C=%d/%d/%d/%d -> %d/%d/%d/%d (%d)(%d)\n",
 			idx, bin_temp, frz_temp, hwn_temp, clk_cur, bin_en,
-			frz_en, twin_en, clk_cur, lb_chk_res, pixel_mode[idx],
-			eq_throughput);
+			frz_en, twin_en, clk_cur, lb_chk_res, pixel_mode[idx]);
 	}
 	tgo_pxl_mode = pixel_mode[idx_res];
 	switch (tgo_pxl_mode) {
@@ -1091,17 +1068,6 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 	}
 	mtk_raw_update_debug_param(cam, res, &clk_res);
 
-	eq_throughput = ((u64)(1 << res->tgo_pxl_mode)) * res->clk_target;
-	if (res_found) {
-		dev_info(cam->dev, "Res-end:%d BIN/FRZ/HWN/CLK/pxl=%d/%d(%d)/%d/%d/%d:%10llu, clk:%d\n",
-			idx_res, res->bin_enable, res->frz_enable, res->frz_ratio,
-			res->raw_num_used, clk_res, res->tgo_pxl_mode, eq_throughput,
-			res->clk_target);
-	} else {
-		dev_dbg(cam->dev, "[%s] Error resource result; use %dMhz\n",
-			__func__, clk->clklv[clk_cur]);
-		res->clk_target = clk->clklv[clk_cur];
-	}
 	if (res->bin_enable) {
 		*out_w = in_w >> 1;
 		*out_h = in_h >> 1;

@@ -47,20 +47,11 @@ struct seninf_vcinfo {
 	int cnt;
 };
 
-struct seninf_dfs {
-	struct device *dev;
-	struct regulator *reg;
-	unsigned long *freqs;
-	unsigned long *volts;
-	int cnt;
-};
-
 struct seninf_core {
 	struct device *dev;
 	int pm_domain_cnt;
 	struct device **pm_domain_devs;
 	struct clk *clk[CLK_MAXCNT];
-	struct seninf_dfs dfs;
 	struct list_head list;
 	struct list_head list_mux;
 	struct seninf_mux mux[SENINF_MUX_NUM];
@@ -133,9 +124,6 @@ struct seninf_ctx {
 	struct seninf_vcinfo vcinfo;
 	int fps_n;
 	int fps_d;
-
-	/* dfs */
-	int isp_freq;
 
 	void __iomem *reg_ana_csi_rx[CSI_PORT_MAX_NUM];
 	void __iomem *reg_ana_dphy_top[CSI_PORT_MAX_NUM];

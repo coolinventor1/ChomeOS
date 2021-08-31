@@ -26,8 +26,8 @@ void __ept_release(struct kref *kref)
 	struct mtk_ccd_rpmsg_endpoint *mept = to_mtk_rpmsg_endpoint(ept);
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = mept->mtk_subdev;
 
-	dev_info(&mtk_subdev->pdev->dev, "free mtk rpmsg endpoint: %p\n",
-		 mept);
+	dev_dbg(&mtk_subdev->pdev->dev, "free mtk rpmsg endpoint: %p\n",
+		mept);
 	kfree(to_mtk_rpmsg_endpoint(ept));
 }
 
@@ -39,8 +39,8 @@ void mtk_rpmsg_ipi_handler(void *data, unsigned int len, void *priv)
 
 	ret = (*ept->cb)(ept->rpdev, data, len, ept->priv, ept->addr);
 	if (ret)
-		dev_info(&ept->rpdev->dev, "rpmsg handler return error = %d",
-			 ret);
+		dev_dbg(&ept->rpdev->dev, "rpmsg handler return error = %d",
+			ret);
 }
 
 static struct rpmsg_endpoint *
@@ -80,7 +80,7 @@ __rpmsg_create_ept(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	atomic_set(&mept->ccd_params_rdy, 0);
 	atomic_set(&mept->ccd_mep_state, CCD_MENDPOINT_CREATED);
 
-	dev_info(&pdev->dev, "%s: %d\n", __func__, ept->addr);
+	dev_dbg(&pdev->dev, "%s: %d\n", __func__, ept->addr);
 	return ept;
 }
 
@@ -108,19 +108,19 @@ static void mtk_rpmsg_destroy_ept(struct rpmsg_endpoint *ept)
 	struct mtk_ccd_rpmsg_endpoint *mept = to_mtk_rpmsg_endpoint(ept);
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = mept->mtk_subdev;
 
-	dev_info(&mtk_subdev->pdev->dev,
-		 "%s: src[%d] worker_read_rdy: %d, ccd_cmd_sent: %d\n",
-		 __func__, ept->addr,
-		 atomic_read(&mept->worker_read_rdy),
-		 atomic_read(&mept->ccd_cmd_sent));
+	dev_dbg(&mtk_subdev->pdev->dev,
+		"%s: src[%d] worker_read_rdy: %d, ccd_cmd_sent: %d\n",
+		__func__, ept->addr,
+		atomic_read(&mept->worker_read_rdy),
+		atomic_read(&mept->ccd_cmd_sent));
 
 	atomic_set(&mept->ccd_mep_state, CCD_MENDPOINT_DESTROY);
 	if (atomic_read(&mept->worker_read_rdy))
 		wake_up(&mept->worker_readwq);
 
 	while (atomic_read(&mept->ccd_cmd_sent) > 0) {
-		dev_info(&mtk_subdev->pdev->dev, "%s: cmd_sent: %d\n",
-			 __func__, atomic_read(&mept->ccd_cmd_sent));
+		dev_dbg(&mtk_subdev->pdev->dev, "%s: cmd_sent: %d\n",
+			__func__, atomic_read(&mept->ccd_cmd_sent));
 
 		spin_lock(&mept->pending_sendq.queue_lock);
 		ccd_params = list_first_entry(&mept->pending_sendq.queue,
@@ -216,13 +216,13 @@ mtk_rpmsg_destroy_rpmsgdev(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	if (dev) {
 		ret = rpmsg_unregister_device(&mtk_subdev->pdev->dev, info);
 		if (ret)
-			dev_info(dev, "%s:rpmsg_unregister_device failed, info->src(%x)\n",
-				 __func__, info->src);
+			dev_err(dev, "%s:rpmsg_unregister_device failed, info->src(%x)\n",
+				__func__, info->src);
 		rpdev = to_rpmsg_device(dev);
 		rpmsg_destroy_ept(rpdev->ept);
 	} else {
-		dev_info(dev, "%s:rpmsg_find_device failed, info->src(%x)\n",
-			 __func__, info->src);
+		dev_err(dev, "%s:rpmsg_find_device failed, info->src(%x)\n",
+			__func__, info->src);
 		ret = -EINVAL;
 	}
 
@@ -273,7 +273,7 @@ mtk_destroy_client_msgdevice(struct rproc_subdev *subdev,
 
 	ret = mtk_rpmsg_destroy_rpmsgdev(mtk_subdev, info);
 
-	dev_info(&mtk_subdev->pdev->dev, "%s %p\n", __func__, rpdev);
+	dev_dbg(&mtk_subdev->pdev->dev, "%s %p\n", __func__, rpdev);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(mtk_destroy_client_msgdevice);
@@ -302,15 +302,15 @@ mtk_rpmsg_create_rpmsgdev(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 		id_max = info->src + 5;
 	}
 
-	dev_info(&pdev->dev, "%s %p, info->src(%x), id_min(%d), id_max(%d)\n",
-		 __func__, rpdev, info->src, id_min, id_max);
+	dev_dbg(&pdev->dev, "%s %p, info->src(%x), id_min(%d), id_max(%d)\n",
+		__func__, rpdev, info->src, id_min, id_max);
 
 	mutex_lock(&mtk_subdev->endpoints_lock);
 	/* bind the endpoint to an rpmsg address (and allocate one if needed) */
 	ret = idr_alloc(&mtk_subdev->endpoints,
 			mdev, id_min, id_max, GFP_KERNEL);
 	if (ret < 0) {
-		dev_info(&pdev->dev, "idr_alloc failed: %d\n", ret);
+		dev_err(&pdev->dev, "idr_alloc failed: %d\n", ret);
 		goto free_ept;
 	}
 	mutex_unlock(&mtk_subdev->endpoints_lock);
@@ -324,7 +324,7 @@ mtk_rpmsg_create_rpmsgdev(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	rpdev->dev.of_node =
 		mtk_rpmsg_match_device_subnode(pdev->dev.of_node, info->name);
 
-	dev_info(&pdev->dev, "ccd msgdev addr: %d\n", rpdev->src);
+	dev_dbg(&pdev->dev, "ccd msgdev addr: %d\n", rpdev->src);
 
 	rpdev->dev.parent = &pdev->dev;
 	rpdev->dev.release = mtk_rpmsg_release_device;
@@ -407,7 +407,7 @@ int mtk_rpmsg_subdev_probe(struct rproc_subdev *subdev)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
 
-	dev_info(&mtk_subdev->pdev->dev, "%s: %p\n", __func__, mtk_subdev);
+	dev_dbg(&mtk_subdev->pdev->dev, "%s: %p\n", __func__, mtk_subdev);
 	return 0;
 }
 
@@ -415,7 +415,7 @@ void mtk_rpmsg_subdev_remove(struct rproc_subdev *subdev)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
 
-	dev_info(&mtk_subdev->pdev->dev, "%s: %p\n", __func__, mtk_subdev);
+	dev_dbg(&mtk_subdev->pdev->dev, "%s: %p\n", __func__, mtk_subdev);
 }
 
 struct rproc_subdev *
@@ -434,8 +434,8 @@ mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
 	if (!mtk_subdev)
 		return NULL;
 
-	dev_info(&pdev->dev, "%s mtk_ccd_msgdev addr: %d\n",
-		 __func__, rp_info.src);
+	dev_dbg(&pdev->dev, "%s mtk_ccd_msgdev addr: %d\n",
+		__func__, rp_info.src);
 
 	mtk_subdev->pdev = pdev;
 	mtk_subdev->ops = ops;
@@ -475,7 +475,7 @@ static int ccd_msgdev_cb(struct rpmsg_device *rpdev, void *data,
 	struct mtk_rpmsg_device *srcmdev;
 	struct rpmsg_endpoint *ept;
 
-	dev_info(&mtk_subdev->pdev->dev, "%s: %d\n", __func__, src);
+	dev_dbg(&mtk_subdev->pdev->dev, "%s: %d\n", __func__, src);
 
 	/* use the src addr to fetch the callback of the appropriate user */
 	mutex_lock(&mtk_subdev->endpoints_lock);
@@ -490,7 +490,7 @@ static int ccd_msgdev_cb(struct rpmsg_device *rpdev, void *data,
 	if (ept)
 		kref_get(&ept->refcount);
 
-	dev_info(&mtk_subdev->pdev->dev, "%s, src: %d, ept: %p\n",
+	dev_dbg(&mtk_subdev->pdev->dev, "%s, src: %d, ept: %p\n",
 		 __func__, src, ept);
 
 	if (ept) {
@@ -505,8 +505,8 @@ static int ccd_msgdev_cb(struct rpmsg_device *rpdev, void *data,
 		/* farewell, ept, we don't need you anymore */
 		kref_put(&ept->refcount, __ept_release);
 	} else {
-		dev_info(&mtk_subdev->pdev->dev,
-			 "msg received with no recipient\n");
+		dev_err(&mtk_subdev->pdev->dev,
+			"msg received with no recipient\n");
 	}
 	return ret;
 }
@@ -518,8 +518,8 @@ static int ccd_msgdev_probe(struct rpmsg_device *rpmsg_device)
 
 	mdev->mtk_subdev->rpdev = rpmsg_device;
 
-	dev_info(&mdev->mtk_subdev->pdev->dev, "%s : %s\n", __func__,
-		 rpdrv->id_table->name);
+	dev_dbg(&mdev->mtk_subdev->pdev->dev, "%s : %s\n", __func__,
+		rpdrv->id_table->name);
 	return 0;
 }
 

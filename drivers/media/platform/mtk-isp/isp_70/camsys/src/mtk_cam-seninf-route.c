@@ -458,7 +458,6 @@ int mtk_cam_seninf_set_pixelmode(struct v4l2_subdev *sd,
 
 	vc->pixel_mode = pixelMode;
 	if (ctx->streaming) {
-		update_isp_clk(ctx);
 		mtk_cam_seninf_update_mux_pixel_mode(ctx, vc->mux, pixelMode);
 	}
 	// if streaming, update ispclk and update pixle mode seninf mux and reset
@@ -511,13 +510,6 @@ int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg, boo
 		if (old_camtg != 0xff && disable_last)
 			mtk_cam_seninf_set_cammux_next_ctrl(ctx, vc->mux, old_camtg);
 
-#ifdef PANDA_REMOVE_FRAME_SYNC
-		if (pad_id == PAD_SRC_RAW0) {
-			// notify vc->cam
-			notify_fsync_cammux_usage(ctx);
-		}
-#endif
-
 		dev_info(ctx->dev, "%s: pad %d mux %d cam %d -> %d\n",
 			 __func__, vc->out_pad, vc->mux, old_camtg, vc->cam);
 	} else {
@@ -533,48 +525,6 @@ int mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg)
 {
 	return _mtk_cam_seninf_set_camtg(sd, pad_id, camtg, true);
 }
-
-#ifdef PANDA_REMOVE_FRAME_SYNC
-static int mtk_cam_seninf_get_raw_cam_info(struct seninf_ctx *ctx)
-{
-	struct seninf_vcinfo *vcinfo = &ctx->vcinfo;
-	struct seninf_vc *vc;
-	int i;
-
-	for (i = 0; i < vcinfo->cnt; i++) {
-		vc = &vcinfo->vc[i];
-		if (vc->out_pad == PAD_SRC_RAW0) /* first raw */
-			return vc->cam;
-	}
-
-	dev_warn(ctx->dev, "%s: no raw data in vc channel\n", __func__);
-	return -1;
-}
-
-int notify_fsync_cammux_usage(struct seninf_ctx *ctx)
-{
-	int cam_idx = mtk_cam_seninf_get_raw_cam_info(ctx);
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	struct v4l2_ctrl *ctrl;
-
-	if (cam_idx < 0)
-		return -EINVAL;
-
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler,
-			V4L2_CID_FSYNC_MAP_ID);
-	if (!ctrl) {
-		dev_info(ctx->dev, "no fsync map id in %s\n",
-			sensor_sd->name);
-		return -EINVAL;
-	}
-
-	dev_info(ctx->dev, "raw cammux usage = %d\n", cam_idx);
-
-	v4l2_ctrl_s_ctrl(ctrl, cam_idx);
-
-	return 0;
-}
-#endif
 
 bool
 mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)

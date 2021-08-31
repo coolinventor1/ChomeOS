@@ -12,7 +12,6 @@
 #include "mtk_cam.h"
 #include "mtk_cam-ctrl.h"
 #include "mtk_cam-debug.h"
-#include "mtk_cam-dvfs_qos.h"
 #include "mtk_cam-pool.h"
 #include "mtk_cam-raw.h"
 #include "mtk_cam-regs.h"
@@ -143,121 +142,6 @@ static void mtk_cam_sv_request_drained(struct mtk_camsv_device *camsv_dev,
 	}
 }
 
-#ifdef PANDA_REMOVE_FRAME_SYNC
-static bool mtk_cam_req_frame_sync_start(struct mtk_cam_request *req)
-{
-	/* All ctx with sensor is in ready state */
-	struct mtk_cam_device *cam =
-		container_of(req->req.mdev, struct mtk_cam_device, media_dev);
-	struct mtk_cam_ctx *ctx;
-	int i;
-	int ctx_cnt = 0;
-	struct mtk_cam_ctx *sync_ctx[MTKCAM_SUBDEV_MAX];
-
-	for (i = 0; i < cam->max_stream_num; i++) {
-		if (!(1 << i & req->ctx_used))
-			continue;
-
-		ctx = &cam->ctxs[i];
-		if (!ctx->sensor) {
-			dev_info(cam->dev, "%s: ctx(%d): no sensor found\n",
-				 __func__, ctx->stream_id);
-			continue;
-		}
-
-		sync_ctx[ctx_cnt] = ctx;
-		ctx_cnt++;
-	}
-
-	mutex_lock(&req->fs_op_lock);
-	if (ctx_cnt > 1) {
-		if (req->fs_on_cnt) { /* not first time */
-			req->fs_on_cnt++;
-			mutex_unlock(&req->fs_op_lock);
-			return false;
-		}
-		req->fs_on_cnt++;
-		for (i = 0; i < ctx_cnt; i++) {
-			if (!sync_ctx[i]->synced) {
-				struct v4l2_ctrl *ctrl = NULL;
-				/**
-				 * Use V4L2_CID_FRAME_SYNC to group sensors
-				 * to be frame sync.
-				 */
-				ctx = sync_ctx[i];
-				ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
-						      V4L2_CID_FRAME_SYNC);
-				if (ctrl) {
-					v4l2_ctrl_s_ctrl(ctrl, 1);
-					ctx->synced = 1;
-					dev_info(cam->dev,
-						 "%s: ctx(%d): apply V4L2_CID_FRAME_SYNC(1)\n",
-						 __func__, ctx->stream_id);
-				} else {
-					dev_info(cam->dev,
-						 "%s: ctx(%d): failed to find V4L2_CID_FRAME_SYNC\n",
-						 __func__, ctx->stream_id);
-				}
-			} else {
-				dev_dbg(cam->dev,
-					"%s: ctx(%d): skip V4L2_CID_FRAME_SYNC (already applied)\n",
-					__func__, ctx->stream_id);
-			}
-		}
-
-		dev_info(cam->dev, "%s:%s:fs_sync_frame(1): sync %d ctxs: 0x%x\n",
-			__func__, req->req.debug_str, ctx_cnt, req->ctx_used);
-		fs_sync_frame(1);
-
-		mutex_unlock(&req->fs_op_lock);
-		return true;
-	}
-	mutex_unlock(&req->fs_op_lock);
-	return false;
-}
-
-static bool mtk_cam_req_frame_sync_end(struct mtk_cam_request *req)
-{
-	/* All ctx with sensor is not in ready state */
-	struct mtk_cam_device *cam =
-		container_of(req->req.mdev, struct mtk_cam_device, media_dev);
-	struct mtk_cam_ctx *ctx;
-	int i;
-	int ctx_cnt = 0;
-
-	for (i = 0; i < cam->max_stream_num; i++) {
-		if (!(1 << i & req->ctx_used))
-			continue;
-
-		ctx = &cam->ctxs[i];
-		if (!ctx->sensor) {
-			dev_info(cam->dev, "%s: ctx(%d): no sensor found\n",
-				 __func__, ctx->stream_id);
-			continue;
-		}
-
-		ctx_cnt++;
-	}
-
-	mutex_lock(&req->fs_op_lock);
-	if (ctx_cnt > 1 && req->fs_on_cnt) { /* check fs on */
-		req->fs_on_cnt--;
-		if (req->fs_on_cnt) { /* not the last */
-			mutex_unlock(&req->fs_op_lock);
-			return false;
-		}
-		dev_info(cam->dev,
-			 "%s:%s:fs_sync_frame(0): sync %d ctxs: 0x%x\n",
-			 __func__, req->req.debug_str, ctx_cnt, req->ctx_used);
-		fs_sync_frame(0);
-
-		mutex_unlock(&req->fs_op_lock);
-		return true;
-	}
-	mutex_unlock(&req->fs_op_lock);
-	return false;
-}
-#endif
 static int mtk_cam_state_list_check(struct mtk_cam_ctx *ctx)
 {
 	struct mtk_cam_request *req;
@@ -346,11 +230,6 @@ static void mtk_cam_sensor_worker(struct work_struct *work)
 	dev_dbg(cam->dev, "%s:%s:ctx(%d):sensor try set start\n",
 		__func__, req->req.debug_str, ctx->stream_id);
 
-#ifdef PANDA_REMOVE_FRAME_SYNC
-	if (mtk_cam_req_frame_sync_start(req))
-		dev_dbg(cam->dev, "%s:%s:ctx(%d): sensor ctrl with frame sync - start\n",
-			__func__, req->req.debug_str, ctx->stream_id);
-#endif
 	/* request setup*/
 	list_for_each_entry(obj, &req->req.objects, list) {
 		if (likely(obj))
@@ -382,11 +261,6 @@ static void mtk_cam_sensor_worker(struct work_struct *work)
 		state_transition(&req_stream_data->state,
 		E_STATE_READY, E_STATE_SENSOR);
 
-#ifdef PANDA_REMOVE_FRAME_SYNC
-	if (mtk_cam_req_frame_sync_end(req))
-		dev_dbg(cam->dev, "%s:ctx(%d): sensor ctrl with frame sync - stop\n",
-			__func__, ctx->stream_id);
-#endif
 	if (ctx->used_raw_num) {
 		raw_dev = get_master_raw_dev(ctx->cam, ctx->pipe);
 		if (req_stream_data->frame_seq_no == 1 &&
@@ -446,11 +320,6 @@ static void mtk_cam_exp_switch_sensor_worker(struct work_struct *work)
 	dev_dbg(cam->dev, "%s:%s:ctx(%d):sensor try set start\n",
 		__func__, req->req.debug_str, ctx->stream_id);
 
-#ifdef PANDA_REMOVE_FRAME_SYNC
-	if (mtk_cam_req_frame_sync_start(req))
-		dev_dbg(cam->dev, "%s:%s:ctx(%d): sensor ctrl with frame sync - start\n",
-			__func__, req->req.debug_str, ctx->stream_id);
-#endif
 	/* request setup*/
 	list_for_each_entry(obj, &req->req.objects, list) {
 		if (likely(obj))
@@ -480,12 +349,6 @@ static void mtk_cam_exp_switch_sensor_worker(struct work_struct *work)
 	else
 		state_transition(&req_stream_data->state,
 		E_STATE_READY, E_STATE_SENSOR);
-
-#ifdef PANDA_REMOVE_FRAME_SYNC
-	if (mtk_cam_req_frame_sync_end(req))
-		dev_dbg(cam->dev, "%s:ctx(%d): sensor ctrl with frame sync - stop\n",
-			__func__, ctx->stream_id);
-#endif
 
 	req_stream_data->state.time_sensorset = ktime_get_boottime_ns() / 1000;
 	dev_info(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",

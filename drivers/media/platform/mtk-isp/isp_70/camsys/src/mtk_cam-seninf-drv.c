@@ -31,9 +31,7 @@
 #include "mtk_cam-seninf.h"
 #include "mtk_cam-seninf-hw.h"
 #include "mtk_cam-seninf-route.h"
-#ifdef PANDA_WAIT_SENSOR_OWNER
 #include "imgsensor-user.h"
-#endif
 
 
 #define V4L2_CID_MTK_SENINF_BASE	(V4L2_CID_USER_BASE | 0xf000)
@@ -65,112 +63,6 @@ static ssize_t status_show(struct device *dev,
 
 static DEVICE_ATTR_RO(status);
 
-static int seninf_dfs_init(struct seninf_dfs *dfs, struct device *dev)
-{
-	int ret, i;
-	struct dev_pm_opp *opp;
-	unsigned long freq;
-
-	dfs->dev = dev;
-
-	ret = dev_pm_opp_of_add_table(dev);
-	if (ret < 0) {
-		dev_err(dev, "fail to init opp table: %d\n", ret);
-		return ret;
-	}
-
-	dfs->reg = devm_regulator_get_optional(dev, "dvfsrc-vcore");
-	if (IS_ERR(dfs->reg)) {
-		dev_err(dev, "can't get dvfsrc-vcore\n");
-		return PTR_ERR(dfs->reg);
-	}
-
-	dfs->cnt = dev_pm_opp_get_opp_count(dev);
-
-	dfs->freqs = devm_kzalloc(dev,
-				  sizeof(unsigned long) * dfs->cnt, GFP_KERNEL);
-	dfs->volts = devm_kzalloc(dev,
-				  sizeof(unsigned long) * dfs->cnt, GFP_KERNEL);
-	if (!dfs->freqs || !dfs->volts)
-		return -ENOMEM;
-
-	i = 0;
-	freq = 0;
-	while (!IS_ERR(opp = dev_pm_opp_find_freq_ceil(dev, &freq))) {
-		dfs->freqs[i] = freq;
-		dfs->volts[i] = dev_pm_opp_get_voltage(opp);
-		freq++;
-		i++;
-		dev_pm_opp_put(opp);
-	}
-
-	for (i = 0; i < dfs->cnt; i++) {
-		dev_info(dev, "dfs[%d] freq %ld volt %ld\n",
-			 i, dfs->freqs[i], dfs->volts[i]);
-	}
-
-	return 0;
-}
-
-static int seninf_dfs_exit(struct seninf_dfs *dfs)
-{
-	if (!dfs->cnt)
-		return 0;
-
-	dev_pm_opp_of_remove_table(dfs->dev);
-
-	return 0;
-}
-
-static int __seninf_dfs_set(struct seninf_ctx *ctx, unsigned long freq)
-{
-	int i;
-	struct seninf_ctx *tmp;
-	struct seninf_core *core = ctx->core;
-	struct seninf_dfs *dfs = &core->dfs;
-	unsigned long require = 0, old;
-
-	if (!dfs->cnt)
-		return 0;
-
-	old = ctx->isp_freq;
-	ctx->isp_freq = freq;
-
-	list_for_each_entry(tmp, &core->list, list) {
-		if (tmp->isp_freq > require)
-			require = tmp->isp_freq;
-	}
-
-	for (i = 0; i < dfs->cnt; i++) {
-		if (dfs->freqs[i] >= require)
-			break;
-	}
-
-	if (i == dfs->cnt) {
-		ctx->isp_freq = old;
-		return -EINVAL;
-	}
-
-	regulator_set_voltage(dfs->reg, dfs->volts[i],
-			      dfs->volts[dfs->cnt - 1]);
-
-	dev_info(ctx->dev, "freq %ld require %ld selected %ld\n",
-		 freq, require, dfs->freqs[i]);
-
-	return 0;
-}
-
-static int seninf_dfs_set(struct seninf_ctx *ctx, unsigned long freq)
-{
-	int ret;
-	struct seninf_core *core = ctx->core;
-
-	mutex_lock(&core->mutex);
-	ret = __seninf_dfs_set(ctx, freq);
-	mutex_unlock(&core->mutex);
-
-	return ret;
-}
 
 static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 {
@@ -324,12 +216,6 @@ static int seninf_core_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	ret = seninf_dfs_init(&core->dfs, dev);
-	if (ret) {
-		dev_err(dev, "%s: failed to init dfs\n", __func__);
-		//return ret;
-	}
-
 	ret = device_create_file(dev, &dev_attr_status);
 	if (ret)
 		dev_warn(dev, "failed to create sysfs status\n");
@@ -346,7 +232,6 @@ static int seninf_core_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct seninf_core *core = dev_get_drvdata(dev);
 
-	seninf_dfs_exit(&core->dfs);
 	of_platform_depopulate(dev);
 	seninf_core_pm_runtime_disable(core);
 	device_remove_file(dev, &dev_attr_status);
@@ -551,7 +436,6 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 	struct seninf_vc *vc[] = {NULL, NULL, NULL};
 	int i = 0, vc_used = 0;
 	struct seninf_mux *mux;
-	struct seninf_dfs *dfs = &ctx->core->dfs;
 	int pref_idx[] = {0, 1, 2, 3, 4}; //FIXME
 
 	if (ctx->is_test_model == 1) {
@@ -580,9 +464,6 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 		if (ctx->core->clk[CLK_TOP_CAMTM])
 			clk_prepare_enable(ctx->core->clk[CLK_TOP_CAMTM]);
 
-		if (dfs->cnt)
-			seninf_dfs_set(ctx, dfs->freqs[dfs->cnt - 1]);
-
 		for (i = 0; i < vc_used; ++i) {
 			mux = mtk_cam_seninf_mux_get_pref(ctx,
 							  pref_idx,
@@ -604,8 +485,6 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 	} else {
 		mtk_cam_seninf_set_idle(ctx);
 		mtk_cam_seninf_release_mux(ctx);
-		if (dfs->cnt)
-			seninf_dfs_set(ctx, 0);
 
 		if (ctx->core->clk[CLK_TOP_CAMTM])
 			clk_disable_unprepare(ctx->core->clk[CLK_TOP_CAMTM]);
@@ -811,14 +690,12 @@ static int get_mbus_config(struct seninf_ctx *ctx, struct v4l2_subdev *sd)
 	struct v4l2_mbus_config cfg;
 	int ret;
 
-#ifdef PANDA_WAIT_SENSOR_OWNER
 	ret = v4l2_subdev_call(sd, video, g_mbus_config, &cfg);
 	if (ret) {
 		dev_warn(ctx->dev, "no g_mbus_config in %s\n",
 			 sd->entity.name);
 		return -1;
 	}
-#endif
 
 	ctx->is_cphy = cfg.type == V4L2_MBUS_CSI2_CPHY;
 
@@ -833,58 +710,6 @@ static int get_mbus_config(struct seninf_ctx *ctx, struct v4l2_subdev *sd)
 
 	return 0;
 }
-
-//static int update_isp_clk(struct seninf_ctx *ctx)
-int update_isp_clk(struct seninf_ctx *ctx)
-{
-	int i, ret, pixelmode;
-	struct seninf_dfs *dfs = &ctx->core->dfs;
-	s64 pixel_rate = -1, dfs_freq;
-	struct seninf_vc *vc;
-	dev_info(ctx->dev, "%s dfs->cnt %d\n", __func__, dfs->cnt);
-
-	if (!dfs->cnt)
-		return 0;
-
-	vc = mtk_cam_seninf_get_vc_by_pad(ctx, PAD_SRC_RAW0);
-	if (!vc) {
-		dev_err(ctx->dev, "failed to get vc\n");
-		return -1;
-	}
-	dev_info(ctx->dev, "%s pixel mode%d\n", __func__, vc->pixel_mode);
-
-	if (ctx->buffered_pixel_rate)
-		pixel_rate = ctx->buffered_pixel_rate;
-	else if (ctx->mipi_pixel_rate)
-		pixel_rate = ctx->mipi_pixel_rate;
-	else {
-		dev_warn(ctx->dev, "failed to get pixel_rate\n");
-		return -EINVAL;
-	}
-
-	pixelmode = vc->pixel_mode;
-	for (i = 0; i < dfs->cnt; i++) {
-		dfs_freq = dfs->freqs[i];
-		dfs_freq = dfs_freq * (100 - SENINF_CLK_MARGIN_IN_PERCENT);
-		do_div(dfs_freq, 100);
-		if ((dfs_freq << pixelmode) >= pixel_rate)
-			break;
-	}
-
-	if (i == dfs->cnt) {
-		dev_err(ctx->dev, "mux is overrun. please adjust pixelmode\n");
-		return -EINVAL;
-	}
-
-	ret = seninf_dfs_set(ctx, dfs->freqs[i]);
-	if (ret) {
-		dev_err(ctx->dev, "failed to set freq\n");
-		return ret;
-	}
-
-	return 0;
-}
-
 
 static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 {
@@ -918,16 +743,11 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 			return ret;
 		}
 
-		update_isp_clk(ctx);
-
 		ret = config_hw(ctx);
 		if (ret) {
 			dev_err(ctx->dev, "config_seninf_hw ret %d\n", ret);
 			return ret;
 		}
-#ifdef PANDA_REMOVE_FRAME_SYNC
-		notify_fsync_cammux_usage(ctx);
-#endif
 
 #ifdef SENINF_VC_ROUTING
 		//update_sensor_frame_desc(ctx);
@@ -973,7 +793,6 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 
 		mtk_cam_seninf_set_idle(ctx);
 		mtk_cam_seninf_release_mux(ctx);
-		seninf_dfs_set(ctx, 0);
 		pm_runtime_put(ctx->dev);
 	}
 
@@ -1131,13 +950,11 @@ static int mtk_cam_seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_TEST_PATTERN:
 		ret = seninf_test_pattern(ctx, ctrl->val);
 		break;
-#ifdef PANDA_WAIT_SENSOR_OWNER
 	case V4L2_CID_MTK_SENINF_S_STREAM:
 		{
 			ret = seninf_s_stream(&ctx->subdev, ctrl->val);
 		}
 		break;
-#endif
 #ifdef SENINF_DEBUG
 	case V4L2_CID_MTK_TEST_STREAMON:
 		ret = seninf_test_streamon(ctx, ctrl->val);
@@ -1177,9 +994,7 @@ static const struct v4l2_ctrl_config cfg_test_streamon = {
 
 static const struct v4l2_ctrl_config cfg_s_stream = {
 	.ops = &seninf_ctrl_ops,
-#ifdef PANDA_WAIT_SENSOR_OWNER
 	.id = V4L2_CID_MTK_SENINF_S_STREAM,
-#endif
 	.name = "set_stream",
 	.type = V4L2_CTRL_TYPE_BOOLEAN,
 	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,

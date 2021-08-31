@@ -25,6 +25,13 @@
 
 #define DRV_NAME "cros-ec-typec"
 
+#define POWER_SUPPLY_NAME "portX-partner"
+
+static enum power_supply_property cros_typec_partner_psy_props[] = {
+	POWER_SUPPLY_PROP_ONLINE,
+	POWER_SUPPLY_PROP_SOURCE_PDOS,
+};
+
 /* Supported alt modes. */
 enum {
 	CROS_EC_ALTMODE_DP = 0,
@@ -69,6 +76,10 @@ struct cros_typec_port {
 	struct ec_response_typec_discovery *disc_data;
 	struct list_head partner_mode_list;
 	struct list_head plug_mode_list;
+
+	/* Power supply related structs */
+	struct power_supply *partner_psy;
+	struct power_supply_desc partner_psy_desc;
 };
 
 /* Platform-specific data for the Chrome OS EC Type C controller. */
@@ -896,6 +907,43 @@ static int cros_typec_send_clear_event(struct cros_typec_data *typec, int port_n
 				     sizeof(req), NULL, 0);
 }
 
+/* TODO(pmalani): Flesh this out to return the PDOs */
+static int cros_typec_partner_psy_get_prop(struct power_supply *psy,
+		enum power_supply_property psp,
+		union power_supply_propval *val)
+{
+	int i;
+
+	if (psp == POWER_SUPPLY_PROP_SOURCE_PDOS) {
+		for (i = 0; i < 7; i++)
+			val->pdos[i] = i;
+		return 0;
+	}
+	return -EINVAL;
+}
+
+static int cros_typec_register_partner_psy(struct cros_typec_data *typec, int port_num,
+		const struct ec_response_typec_status *resp_status)
+{
+	struct cros_typec_port *port = typec->ports[port_num];
+	struct power_supply_desc *desc = &port->partner_psy_desc;
+	int ret;
+
+	/* TODO)pmalani): Fill this with stuff from resp_status */
+	desc->name = POWER_SUPPLY_NAME;
+	/*
+	 * TODO(pmalani): Setting this as mains so that power supply doesn't break. Change this
+	 * to POWER_SUPPLY_TYPE_USB and add the various USB types.
+	 */
+	desc->type = POWER_SUPPLY_TYPE_MAINS;
+	desc->no_thermal = true;
+	desc->properties = cros_typec_partner_psy_props;
+	desc->get_property = cros_typec_partner_psy_get_prop;
+	desc->num_properties = ARRAY_SIZE(cros_typec_partner_psy_props);
+
+	return typec_partner_register_psy(port->partner, desc, NULL);
+}
+
 static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num)
 {
 	struct ec_response_typec_status resp;
@@ -943,6 +991,9 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
 		}
 		if (resp.sop_connected)
 			typec_set_pwr_opmode(typec->ports[port_num]->port, TYPEC_PWR_MODE_PD);
+
+		/* TODO(move this a more appropriate location */
+		cros_typec_register_partner_psy(typec, port_num, &resp);
 	}
 
 	if (resp.events & PD_STATUS_EVENT_SOP_PRIME_DISC_DONE &&

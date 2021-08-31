@@ -894,6 +894,7 @@ config LRU_GEN
 	depends on MMU
 	# the following options may leave not enough spare bits in page->flags
 	depends on !MAXSMP && (64BIT || !SPARSEMEM || SPARSEMEM_VMEMMAP)
+	default y
 	help
 	  A high performance LRU implementation to heavily overcommit workloads
 	  that are not IO bound. See Documentation/vm/multigen_lru.rst for
@@ -906,6 +907,7 @@ config LRU_GEN
 config LRU_GEN_ENABLED
 	bool "Turn on by default"
 	depends on LRU_GEN
+	default y
 	help
 	  The default value of /sys/kernel/mm/lru_gen/enabled is 0. This option
 	  changes it to 1.

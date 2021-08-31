@@ -1997,7 +1997,7 @@ static struct edid *mtk_get_edid(struct drm_bridge *bridge,
 
 	mtk_dp->edid = edid;
 
-	return edid;
+	return drm_edid_duplicate(edid);
 }
 
 

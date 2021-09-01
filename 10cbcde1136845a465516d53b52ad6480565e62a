@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c621dbc5_e0ee7a15",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1516177
+      },
+      "writtenOn": "2021-09-01T08:54:12Z",
+      "side": 1,
+      "message": "Okay, it has been changed, please check if it works, thank you very much！",
+      "parentUuid": "32ca91ca_edfb270a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e68552e9_6590b0c8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-munna.dtsi",
         "patchSetId": 3

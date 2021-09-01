@@ -8,6 +8,7 @@
 #include <linux/module.h>
 #include <linux/mailbox_controller.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/sched/clock.h>
 
 #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
 #define CMDQ_POLL_ENABLE_MASK	BIT(0)
@@ -437,6 +438,13 @@ static void cmdq_pkt_flush_async_cb(struct cmdq_cb_data data)
 		data.data = cb->data;
 		cb->cb(data);
 	}
+	pkt->rec_done = sched_clock();
+	pr_info("%s: pkt:%p, time-line[submit=%llu us -> trigger=%llu us -> irq=%llu us -> done=%llu us], hw cost(%llu us), total cost(%llu us)",
+		__func__, pkt,
+		pkt->rec_submit/1000, pkt->rec_trigger/1000,
+		pkt->rec_irq/1000, pkt->rec_done/1000,
+		(pkt->rec_irq - pkt->rec_trigger)/1000,
+		(pkt->rec_done - pkt->rec_submit)/1000);
 }
 
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
@@ -452,6 +460,9 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 
 	dma_sync_single_for_device(client->chan->mbox->dev, pkt->pa_base,
 				   pkt->cmd_buf_size, DMA_TO_DEVICE);
+
+	pkt->rec_submit = sched_clock();
+	pr_info("%s: pkt:%p, submit_time:%llu us", __func__, pkt, pkt->rec_trigger/1000);
 
 	err = mbox_send_message(client->chan, pkt);
 	if (err < 0)

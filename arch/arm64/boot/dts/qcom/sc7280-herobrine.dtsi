@@ -314,6 +314,7 @@
 	 */
 	panel: panel {
 		compatible = "sharp_lq140m1jw46";
+		status = "disabled";
 
 		power-supply = <&vreg_edp_3p3>;
 		backlight = <&backlight>;
@@ -839,6 +840,12 @@ ap_ec_spi: &spi10 {
 		pins = "gpio101";
 		function = "gpio";
 		bias-pull-up;
+	};
+
+	lcm_rst_l: lcm-rst-l {
+		pins = "gpio44";
+		function = "gpio";
+		bias-none;
 	};
 
 	pe_wake_odl: pe-wake-odl {

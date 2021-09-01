@@ -22,6 +22,43 @@
 };
 
 &edp_phy {
+//	status = "okay";
+};
+
+&dsi0 {
+	status = "okay";
+
+	mipi_panel: panel@0 {
+		compatible = "boe,himax8279d8p";
+		reg = <0>;
+		backlight = <&backlight>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&lcm_rst_l>;
+
+		pp18-supply = <&pp1800_lcm>;
+		pp33-supply = <&pp3300_lcm>;
+
+		enable-gpios = <&tlmm 44 GPIO_ACTIVE_HIGH>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+				mipi_panel_in: endpoint {
+					remote-endpoint = <&dsi0_out>;
+				};
+			};
+		};
+	};
+};
+
+&dsi0_out {
+	remote-endpoint = <&mipi_panel_in>;
+	data-lanes = <0 1 2 3>;
+};
+
+&dsi_phy {
 	status = "okay";
 };
 
@@ -76,7 +113,7 @@ ts_i2c: &i2c13 {
 };
 
 &msm_edp {
-	status = "okay";
+//	status = "okay";
 };
 
 /* For nvme */

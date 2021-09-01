@@ -46,8 +46,10 @@ struct panel_info {
 	const struct panel_desc *desc;
 
 	struct gpio_desc *enable_gpio;
-	struct gpio_desc *pp33_gpio;
-	struct gpio_desc *pp18_gpio;
+	//struct gpio_desc *pp33_gpio;
+	//struct gpio_desc *pp18_gpio;
+	struct regulator *pp33_supply;
+	struct regulator *pp18_supply;
 
 	bool prepared;
 	bool enabled;
@@ -61,8 +63,10 @@ static inline struct panel_info *to_panel_info(struct drm_panel *panel)
 static void disable_gpios(struct panel_info *pinfo)
 {
 	gpiod_set_value(pinfo->enable_gpio, 0);
-	gpiod_set_value(pinfo->pp33_gpio, 0);
-	gpiod_set_value(pinfo->pp18_gpio, 0);
+	regulator_disable(pinfo->pp33_supply);
+	regulator_disable(pinfo->pp18_supply);
+//	gpiod_set_value(pinfo->pp33_gpio, 0);
+//	gpiod_set_value(pinfo->pp18_gpio, 0);
 }
 
 static int send_mipi_cmds(struct drm_panel *panel, const struct panel_cmd *cmds)
@@ -132,13 +136,19 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	struct panel_info *pinfo = to_panel_info(panel);
 	int err;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	if (pinfo->prepared)
 		return 0;
 
-	gpiod_set_value(pinfo->pp18_gpio, 1);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	err = regulator_enable(pinfo->pp18_supply);
+	WARN_ON(err);
+	//gpiod_set_value(pinfo->pp18_gpio, 1);
 	/* T1: 5ms - 6ms */
 	usleep_range(5000, 6000);
-	gpiod_set_value(pinfo->pp33_gpio, 1);
+	err = regulator_enable(pinfo->pp33_supply);
+	WARN_ON(err);
+	//gpiod_set_value(pinfo->pp33_gpio, 1);
 
 	/* reset sequence */
 	/* T2: 14ms - 15ms */
@@ -183,6 +193,7 @@ static int boe_panel_prepare(struct drm_panel *panel)
 
 	pinfo->prepared = true;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return 0;
 
 poweroff:
@@ -853,22 +864,33 @@ static int panel_add(struct panel_info *pinfo)
 	struct device *dev = &pinfo->link->dev;
 	int ret;
 
-	pinfo->pp18_gpio = devm_gpiod_get(dev, "pp18", GPIOD_OUT_HIGH);
-	if (IS_ERR(pinfo->pp18_gpio)) {
-		ret = PTR_ERR(pinfo->pp18_gpio);
-		if (ret != -EPROBE_DEFER)
-			dev_err(dev, "failed to get pp18 gpio: %d\n", ret);
-		return ret;
-	}
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	pinfo->pp18_supply = regulator_get(dev, "pp18");
+	if (IS_ERR(pinfo->pp18_supply))
+		return dev_err_probe(dev, PTR_ERR(pinfo->pp18_supply),
+				     "Couldn't get 1.8V supply\n");
 
-	pinfo->pp33_gpio = devm_gpiod_get(dev, "pp33", GPIOD_OUT_HIGH);
-	if (IS_ERR(pinfo->pp33_gpio)) {
-		ret = PTR_ERR(pinfo->pp33_gpio);
-		if (ret != -EPROBE_DEFER)
-			dev_err(dev, "failed to get pp33 gpio: %d\n", ret);
-		return ret;
-	}
+	pinfo->pp33_supply = regulator_get(dev, "pp33");
+	if (IS_ERR(pinfo->pp33_supply))
+		return dev_err_probe(dev, PTR_ERR(pinfo->pp33_supply),
+				     "Couldn't get 3.3V supply\n");
 
+//	pinfo->pp18_gpio = devm_gpiod_get(dev, "pp18", GPIOD_OUT_HIGH);
+//	if (IS_ERR(pinfo->pp18_gpio)) {
+//		ret = PTR_ERR(pinfo->pp18_gpio);
+//		if (ret != -EPROBE_DEFER)
+//			dev_err(dev, "failed to get pp18 gpio: %d\n", ret);
+//		return ret;
+//	}
+//
+//	pinfo->pp33_gpio = devm_gpiod_get(dev, "pp33", GPIOD_OUT_HIGH);
+//	if (IS_ERR(pinfo->pp33_gpio)) {
+//		ret = PTR_ERR(pinfo->pp33_gpio);
+//		if (ret != -EPROBE_DEFER)
+//			dev_err(dev, "failed to get pp33 gpio: %d\n", ret);
+//		return ret;
+//	}
+//
 	pinfo->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_HIGH);
 	if (IS_ERR(pinfo->enable_gpio)) {
 		ret = PTR_ERR(pinfo->enable_gpio);
@@ -877,14 +899,18 @@ static int panel_add(struct panel_info *pinfo)
 		return ret;
 	}
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_panel_init(&pinfo->base, dev, &panel_funcs,
 		       DRM_MODE_CONNECTOR_DSI);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	ret = drm_panel_of_backlight(&pinfo->base);
 	if (ret)
 		return ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	drm_panel_add(&pinfo->base);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	return 0;
 }
@@ -895,10 +921,13 @@ static int panel_probe(struct mipi_dsi_device *dsi)
 	const struct panel_desc *desc;
 	int err;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	pinfo = devm_kzalloc(&dsi->dev, sizeof(*pinfo), GFP_KERNEL);
 	if (!pinfo)
 		return -ENOMEM;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	desc = of_device_get_match_data(&dsi->dev);
 	dsi->mode_flags = desc->mode_flags;
 	dsi->format = desc->format;
@@ -908,14 +937,17 @@ static int panel_probe(struct mipi_dsi_device *dsi)
 	pinfo->link = dsi;
 	mipi_dsi_set_drvdata(dsi, pinfo);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	err = panel_add(pinfo);
 	if (err < 0)
 		return err;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	err = mipi_dsi_attach(dsi);
 	if (err < 0)
 		drm_panel_remove(&pinfo->base);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return err;
 }
 

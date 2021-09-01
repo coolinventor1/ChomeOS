@@ -26,7 +26,7 @@
 
 &i2c0 {
 	/* elan touchscreen */
-	touchscreen: touchscreen@10 {
+	touchscreen@10 {
 		compatible =  "elan,ekth3500";
 		reg = <0x10>;
 		interrupt-parent = <&pio>;
@@ -34,6 +34,19 @@
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
+	};
+	/* raydium touchscreen */
+	touchscreen@39 {
+		compatible =  "raydium,rm32380";
+		reg = <0x39>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		interrupt-parent = <&pio>;
+		interrupts = <21 IRQ_TYPE_EDGE_FALLING>;
+
+		post-power-on-delay-ms = <200>;
+		vdd-supply = <&pp3300_u>;
 	};
 };
 

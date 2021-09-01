@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9912e57f_029943e3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-01T05:18:53Z",
+      "side": 1,
+      "message": "The BIOS is going to be the one that enables this regulator by driving the GPIO high pretty early in the boot sequence. Due to how the fingerprint team wants to toggle this regulator on/off during flashing, we actually need to remove control from the regulator here. Removing these two lines will achieve that. Similarly we shouldn\u0027t control this gpio from the pp1800_fp regulator either.\n\nI think modeling it as a fixed regulator that\u0027s always on and boot enabled is actually better though and improves on coachz (where we essentially ignored it). It matches the bootloader state and we can look at the DTS and know what gpio enables the regulator and bias the pin properly. So please add the two properties to indicate this regulator is always on and enabled in the bootloader. Also, please add output-high to the pinctrl node `en_fp_rails` so that the gpio is for certain high when this regulator is probed. That should help us make sure the regulator is enabled even if the BIOS isn\u0027t doing it. When the BIOS starts doing it it will be a no-op. \n\nWe can ignore the fact that userspace is going to drive it low when it is flashed  by the flash_fp_mcu script. That happens rarely, but we don\u0027t have a way to expose regulator control to userspace.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26ae95d_66b5d56a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-01T05:18:53Z",
+      "side": 1,
+      "message": "Is something blocking this?",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 20
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb41b4f5_b3fd9b03",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-01T05:18:53Z",
+      "side": 1,
+      "message": "This needs qup_spi8_data_clk as well. I only noticed this because the fingerprint spi lines weren\u0027t working. This applies to the EC and the fingeprint spi devices.",
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e114c5_31b3435e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-01T05:18:53Z",
+      "side": 1,
+      "message": "Making CS a gpio is what we want. The CS control in the qup never works. But we shouldn\u0027t be making every qup pin a gpio. It won\u0027t work properly as that essentially does a bitbang. So drop this part please and use the init high, data clk, and cs_gpio phandles. Maybe we need to change the biasing on those pins in here still, but we should be able to do that within the existing nodes and not need to change the pins they map to, or the function they use.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1223,
+        "endChar": 104
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

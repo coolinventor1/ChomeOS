@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ca32f6_5947939a",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1516177
+      },
+      "writtenOn": "2021-09-01T09:13:45Z",
+      "side": 1,
+      "message": "Done\nWe checked the EVT machine, it is pass.",
+      "parentUuid": "944f5962_2613280f",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "10cbcde1136845a465516d53b52ad6480565e62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e68552e9_6590b0c8",

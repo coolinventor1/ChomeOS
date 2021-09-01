@@ -16,6 +16,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#include <linux/ktime.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
@@ -52,7 +53,7 @@
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
-
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 /*
  * instruction time-out
  * cycles to issue instruction time-out interrupt for wait and poll instructions
@@ -203,6 +204,7 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
 	data.sta = sta;
 	data.data = cb->data;
+	((struct cmdq_pkt*)data.data)->rec_irq = CMDQ_GET_TIME_US;
 	cb->cb(data);
 
 	list_del(&task->list_entry);
@@ -402,6 +404,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		cmdq_thread_resume(thread);
 	}
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
+	pkt->rec_trigger = CMDQ_GET_TIME_US;
 
 	return 0;
 }

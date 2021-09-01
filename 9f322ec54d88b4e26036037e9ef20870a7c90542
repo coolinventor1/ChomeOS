@@ -16,6 +16,23 @@
       "message": "Ping on verification flag",
       "revId": "9f322ec54d88b4e26036037e9ef20870a7c90542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29f89a2_a3dd91c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2021-09-01T11:58:22Z",
+      "side": 1,
+      "message": "apologies for delay in verification",
+      "revId": "9f322ec54d88b4e26036037e9ef20870a7c90542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

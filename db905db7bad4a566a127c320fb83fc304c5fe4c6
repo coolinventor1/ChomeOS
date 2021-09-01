@@ -16,6 +16,24 @@
       "message": "lgtm (just double checking: the config is normalized?)",
       "revId": "db905db7bad4a566a127c320fb83fc304c5fe4c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218edc06_aab02305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2021-09-01T16:46:45Z",
+      "side": 1,
+      "message": "I did normalize the config and there were no changes to this config file.",
+      "parentUuid": "6d1dd829_57560b5b",
+      "revId": "db905db7bad4a566a127c320fb83fc304c5fe4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

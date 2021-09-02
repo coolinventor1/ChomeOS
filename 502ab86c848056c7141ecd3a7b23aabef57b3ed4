@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4c304b1_ebc8f7ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027contol\u0027 may be misspelled - perhaps \u0027control\u0027?\n#9: \nport node contol for create/remove device node; alloc device number and register/unregister char deivce.\n\nWARNING:TYPO_SPELLING: \u0027deivce\u0027 may be misspelled - perhaps \u0027device\u0027?\n#9: \nport node contol for create/remove device node; alloc device number and register/unregister char deivce.\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027i\u0027 - possible side-effects?\n#172: FILE: drivers/net/wwan/t7xx/t7xx_port_proxy.c:30:\n+#define for_each_proxy_port(i, p, proxy)\t\t\t\t\t\t\t\\\n+\tfor (i \u003d 0, p \u003d \u0026proxy-\u003eports[i]; i \u003c proxy-\u003eport_number; i++, p \u003d \u0026proxy-\u003eports[i])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027p\u0027 - possible side-effects?\n#172: FILE: drivers/net/wwan/t7xx/t7xx_port_proxy.c:30:\n+#define for_each_proxy_port(i, p, proxy)\t\t\t\t\t\t\t\\\n+\tfor (i \u003d 0, p \u003d \u0026proxy-\u003eports[i]; i \u003c proxy-\u003eport_number; i++, p \u003d \u0026proxy-\u003eports[i])\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027proxy\u0027 - possible side-effects?\n#172: FILE: drivers/net/wwan/t7xx/t7xx_port_proxy.c:30:\n+#define for_each_proxy_port(i, p, proxy)\t\t\t\t\t\t\t\\\n+\tfor (i \u003d 0, p \u003d \u0026proxy-\u003eports[i]; i \u003c proxy-\u003eport_number; i++, p \u003d \u0026proxy-\u003eports[i])\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027proxy\u0027 may be better as \u0027(proxy)\u0027 to avoid precedence issues\n#172: FILE: drivers/net/wwan/t7xx/t7xx_port_proxy.c:30:\n+#define for_each_proxy_port(i, p, proxy)\t\t\t\t\t\t\t\\\n+\tfor (i \u003d 0, p \u003d \u0026proxy-\u003eports[i]; i \u003c proxy-\u003eport_number; i++, p \u003d \u0026proxy-\u003eports[i])\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@linux.intel.com\u003e\u0027 !\u003d \u0027Signed-off-by: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@intel.corp-partner.google.com\u003e\u0027\n\ntotal: 0 errors, 3 warnings, 4 checks, 1255 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "040efabe_7dcee7c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027deivce\u0027 may be misspelled - perhaps \u0027device\u0027?",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12aff486_7cc12fd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027contol\u0027 may be misspelled - perhaps \u0027control\u0027?",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d72dec77_b33f0de4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@linux.intel.com\u003e\u0027 !\u003d \u0027Signed-off-by: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@intel.corp-partner.google.com\u003e\u0027",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79c238fd_f4ffe21b",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027proxy\u0027 - possible side-effects?",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "841b8b04_cf2e1c6c",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027p\u0027 - possible side-effects?",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f8438b5_c0bc454e",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027i\u0027 - possible side-effects?",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da11b230_6f5c755b",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T19:21:00Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027proxy\u0027 may be better as \u0027(proxy)\u0027 to avoid precedence issues",
+      "revId": "502ab86c848056c7141ecd3a7b23aabef57b3ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1580b84_2109c36e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/bluetooth/hci_ldisc.o\n  CC [M]  drivers/bluetooth/btusb.o\n  CC [M]  drivers/bluetooth/btintel.o\n  CHECK   drivers/bluetooth/hci_ldisc.c\n  CHECK   drivers/bluetooth/btintel.c\n  LD [M]  drivers/bluetooth/hci_uart.o\n  CHECK   drivers/bluetooth/btusb.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  drivers/bluetooth/btintel.ko\n  CC [M]  drivers/bluetooth/btusb.mod.o\n  LD [M]  drivers/bluetooth/hci_uart.ko\n  LD [M]  drivers/bluetooth/btusb.ko\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "efb227c3_24eb40f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/bluetooth/hci_ldisc.c: note: in included file (through arch/arm64/include/asm/smp.h, include/linux/smp.h, arch/arm64/include/asm/arch_timer.h, arch/arm64/include/asm/timex.h, include/linux/timex.h, include/linux/time32.h, ...):\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\ndrivers/bluetooth/btintel.c:1109:25: warning: cast to restricted __le32\ndrivers/bluetooth/btusb.c:1918:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1922:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1926:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1930:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1934:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1940:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2135:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2144:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2145:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2146:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:3133:21: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3133:21:    expected unsigned int [usertype] section_num\ndrivers/bluetooth/btusb.c:3133:21:    got restricted __le32 [usertype] section_num\ndrivers/bluetooth/btusb.c:3141:32: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3141:32:    expected unsigned int [usertype] section_offset\ndrivers/bluetooth/btusb.c:3141:32:    got restricted __le32 [usertype] secoffset\ndrivers/bluetooth/btusb.c:3142:25: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3142:25:    expected unsigned int [usertype] dl_size\ndrivers/bluetooth/btusb.c:3142:25:    got restricted __le32 [usertype] dlsize\ndrivers/bluetooth/btusb.c:3962:28: warning: cast to restricted __le32\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb02795e_cd1b4d46",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1918:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2bdbd478_0e4be1d5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1922:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b6e8062b_81334afd",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1926:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38c375f6_a6f5e8f4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1930:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a7a72f9c_f69f4c63",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1934:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dda40397_cbb6d88b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:1940:18: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a3ddad1_cb01605b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:2135:25: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5b85cf3d_0f5fef5b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:2144:25: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89503d30_665fa7bc",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:2145:25: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cf8da296_77d218a5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:2146:25: warning: cast to restricted __le16\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "664c4efe_ce55d5a4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3133,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:3133:21: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3133:21:    expected unsigned int [usertype] section_num\ndrivers/bluetooth/btusb.c:3133:21:    got restricted __le32 [usertype] section_num\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "529ce923_91d304ea",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:3141:32: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3141:32:    expected unsigned int [usertype] section_offset\ndrivers/bluetooth/btusb.c:3141:32:    got restricted __le32 [usertype] secoffset\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f1e62878_802605dd",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:3142:25: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3142:25:    expected unsigned int [usertype] dl_size\ndrivers/bluetooth/btusb.c:3142:25:    got restricted __le32 [usertype] dlsize\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4042da40_a15a7ff3",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:09:51Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btusb.c:3962:28: warning: cast to restricted __le32\n",
+      "revId": "6e809ddcdc91980629db0b98159b77f9ff218743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

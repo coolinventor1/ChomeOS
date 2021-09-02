@@ -147,7 +147,7 @@ static struct imgsensor_info_struct imgsensor_info = {
 	.i2c_addr_table = {0x6c, 0xff},	/* record sensor support all write id addr, only supprt 4must end with 0xff */
 };
 
-
+#if 0
 static imgsensor_struct imgsensor = {
 	.mirror = IMAGE_H_MIRROR,	/* IMAGE_NORMAL,                                //mirrorflip information */
 	.sensor_mode = IMGSENSOR_MODE_INIT,
@@ -162,7 +162,7 @@ static imgsensor_struct imgsensor = {
 	.ihdr_en = 0,		/* sensor need support LE, SE with HDR feature */
 	.i2c_write_id = 0x6c,	/* record current sensor's i2c write id */
 };
-
+#endif
 
 /* Sensor output window information */
 static struct SENSOR_WINSIZE_INFO_STRUCT imgsensor_winsize_info[5] = {
@@ -1452,7 +1452,7 @@ static int feature_control(struct subdrv_ctx *ctx, MSDK_SENSOR_FEATURE_ENUM feat
 	kal_uint32 rate;
 
 	struct SENSOR_WINSIZE_INFO_STRUCT *wininfo;
-	struct SENSOR_VC_INFO_STRUCT *pvcinfo;
+	//struct SENSOR_VC_INFO_STRUCT *pvcinfo;
 	MSDK_SENSOR_REG_INFO_STRUCT *sensor_reg_data = 
 	   (MSDK_SENSOR_REG_INFO_STRUCT *) feature_para;
 

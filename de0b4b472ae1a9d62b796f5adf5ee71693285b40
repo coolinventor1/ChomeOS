@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a85f413_cfc83eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:52:11Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  HOSTLD  scripts/dtc/dtc\n",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f569c984_c43f8753",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:52:11Z",
+      "side": 1,
+      "message": "/usr/bin/ld: scripts/dtc/dtc-parser.tab.o:(.bss+0x10): multiple definition of `yylloc\u0027; scripts/dtc/dtc-lexer.lex.o:(.bss+0x0): first defined here\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [scripts/Makefile.host:99: scripts/dtc/dtc] Error 1\nmake[1]: *** [scripts/Makefile.build:544: scripts/dtc] Error 2\nmake: *** [Makefile:1071: scripts] Error 2\nmake: *** Waiting for unfinished jobs....\n",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

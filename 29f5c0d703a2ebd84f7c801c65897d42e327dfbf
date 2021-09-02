@@ -34,6 +34,24 @@
       "parentUuid": "6f26b341_ff8c856c",
       "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630b4911_673bfd56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-09-02T18:50:27Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nYes, we need to consider DRP devices which can operate in the other role, and our system requests (from a sink) its source capabilities too to fill out the data structure, sure.\n\nOh another thing... the PDO structure only makes sense if the partner supports power delivery. If supports_power_delivery \u003d\u003d no , the PDO array will never be filled out.\n\nAlso, a more basic case comes up: even if the port partner does not support power delivery (and is a type-c only power source), we should make a power supply, but find a way to set the bits such that it advertises that it\u0027s the appropriate Type-C power supply, with some indication of wattage... No PDOs, but we will still have to set the usb_type properly so that we identify the power adapter (or whatever it is) appropriately.\n\nBasically, we need to recreate the behavior that the cros_usbpd_charger driver has when you plug in a \"dumb\" type-c charger or a legacy DCP USB-A charger or something.",
+      "parentUuid": "787de664_d0fc2e3f",
+      "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

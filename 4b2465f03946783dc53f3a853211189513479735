@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "31450755_14975cc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:18:32Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Unbalanced braces around else statement\n#24: FILE: drivers/usb/host/xhci-mtk.c:242:\n+\t} else\n\ntotal: 0 errors, 0 warnings, 1 checks, 10 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "4b2465f03946783dc53f3a853211189513479735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c7dc9e7b_61e51109",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:18:32Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Unbalanced braces around else statement",
+      "revId": "4b2465f03946783dc53f3a853211189513479735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

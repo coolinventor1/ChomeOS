@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "95b020d5_060796af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:25Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\ndrivers/gpu/drm/mediatek/mtk_dp_intf.c:860:24: warning: symbol \u0027mtk_dpintf_driver\u0027 was not declared. Should it be static?\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "ada7973c4bb55e073485b0b93a8f98386eb6d63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0f60460_fdc7df4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:25Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/mtk_dp_intf.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp_intf.c\n  CC      drivers/gpu/drm/drm_fourcc.o\n  CC      drivers/gpu/drm/drm_modes.o\n  CC      drivers/gpu/drm/drm_edid.o\n  CC      drivers/gpu/drm/drm_displayid.o\n  CC      drivers/gpu/drm/drm_encoder_slave.o\n  CC      drivers/gpu/drm/drm_trace_points.o\n.\n  CHECK   drivers/gpu/drm/drm_fourcc.c\n  CHECK   drivers/gpu/drm/drm_displayid.c\n  CHECK   drivers/gpu/drm/drm_encoder_slave.c\n  CHECK   drivers/gpu/drm/drm_trace_points.c\n  CHECK   drivers/gpu/drm/drm_modes.c\n  CHECK   drivers/gpu/drm/drm_edid.c\n",
+      "revId": "ada7973c4bb55e073485b0b93a8f98386eb6d63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc41366b_adcefffc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:01:49Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#71: FILE: drivers/gpu/drm/i915/gt/intel_gpu_commands.h:152:\n+#define   MI_FLUSH_DW_PROTECTED_MEM_EN\t(1\u003c\u003c22)\n                                       \t  ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#71: FILE: drivers/gpu/drm/i915/gt/intel_gpu_commands.h:152:\n+#define   MI_FLUSH_DW_PROTECTED_MEM_EN\t(1\u003c\u003c22)\n\ntotal: 0 errors, 0 warnings, 2 checks, 283 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c5c9aa66e4b3d7db1795c706fe92deec273bd8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "46f71801_c79d510a",
+        "filename": "drivers/gpu/drm/i915/gt/intel_gpu_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:01:49Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c5c9aa66e4b3d7db1795c706fe92deec273bd8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2fe44405_cafd0efb",
+        "filename": "drivers/gpu/drm/i915/gt/intel_gpu_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:01:49Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "c5c9aa66e4b3d7db1795c706fe92deec273bd8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ab8d843c_7f0849bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#74: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:20:\n+\tuint32_t i;\n\nWARNING:LONG_LINE: line over 80 characters\n#84: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:30:\n+\tstruct mtk_apu *apu \u003d (struct mtk_apu *) platform_get_drvdata(g_apu_pdev);\n\nCHECK:SPACING: No space is necessary after a cast\n#84: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:30:\n+\tstruct mtk_apu *apu \u003d (struct mtk_apu *) platform_get_drvdata(g_apu_pdev);\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!p_seqdata_coredump\"\n#86: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:32:\n+\tif (p_seqdata_coredump \u003d\u003d NULL) {\n\nCHECK:ALLOC_SIZEOF_STRUCT: Prefer kzalloc(sizeof(*p_seqdata_coredump)...) over kzalloc(sizeof(struct apusys_rv_seq_data)...)\n#87: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:33:\n+\t\tp_seqdata_coredump \u003d kzalloc(sizeof(struct apusys_rv_seq_data),\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#88: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:34:\n+\t\tp_seqdata_coredump \u003d kzalloc(sizeof(struct apusys_rv_seq_data),\n+\t\t\tGFP_KERNEL);\n\nWARNING:LONG_LINE: line over 80 characters\n#94: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:40:\n+\t\t\tdev_info(\u0026g_apu_pdev-\u003edev, \"%s: F_SECURE_COREDUMP NA\\n\", __func__);\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cpSData\u003e\n#108: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:54:\n+\tstruct apusys_rv_seq_data *pSData \u003d v;\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!pSData\"\n#110: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:56:\n+\tif (pSData \u003d\u003d NULL) {\n\nWARNING:LONG_LINE: line over 80 characters\n#171: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:117:\n+\t\tdev_info(\u0026pdev-\u003edev, \"(%d)failed to create apusys_rv dir\\n\", ret);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#176: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:122:\n+\tcoredump_seqlog \u003d proc_create(\"apusys_rv_coredump\", 0444,\n+\t\tprocfs_root, \u0026coredump_file_ops);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#180: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c:126:\n+\t\tdev_info(\u0026pdev-\u003edev, \"(%d)failed to create apusys_rv node(apusys_rv_coredump)\\n\",\n+\t\t\tret);\n\ntotal: 0 errors, 3 warnings, 9 checks, 202 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dda11a43_6613aa9c",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9b63c405_1b34d1b7",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a01930e7_a148627d",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "026598d1_2850dd53",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!p_seqdata_coredump\"",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "871e47b8_5bdacab8",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:ALLOC_SIZEOF_STRUCT: Prefer kzalloc(sizeof(*p_seqdata_coredump)...) over kzalloc(sizeof(struct apusys_rv_seq_data)...)",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "19a28067_6dae56ac",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7bb5659_70be7da9",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1877e43b_b38f4701",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cpSData\u003e",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37e2c835_fff58678",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!pSData\"",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d07d3457_f7e6585d",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "08f088ff_14df6554",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b9033a5d_028f5776",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_procfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:04Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "899940181b14f3afb34eb334525f05cca32e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

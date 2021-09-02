@@ -1,0 +1,1980 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "caef363d_e490ccb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#49: FILE: drivers/gpu/drm/mediatek/mtk_disp_drv.h:112:\n+void mtk_dsc_config(struct device *dev, unsigned int width,\n+\t\t     unsigned int height, unsigned int vrefresh,\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#143: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:83:\n+#elif defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853) \\\n+\t|| defined(CONFIG_MACH_MT8195)\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#154: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:94:\n+\n+\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#179: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:119:\n+#if defined(CONFIG_MACH_MT6885) || defined(CONFIG_MACH_MT6893) \\\n+\t|| defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853) \\\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#180: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:120:\n+\t|| defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853) \\\n+\t|| defined(CONFIG_MACH_MT8195)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#182: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:122:\n+\tmtk_ddp_write_mask(NULL, DSC_FORCE_COMMIT,\n+\t\t\u0026dsc-\u003ecmdq_reg, baddr,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#189: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:129:\n+\t\tmtk_ddp_write_mask(NULL, 0x4000,\n+\t\t\u0026dsc-\u003ecmdq_reg, baddr,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#194: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:134:\n+\t\tmtk_ddp_write_mask(NULL, 0x800002C2,\n+\t\t\u0026dsc-\u003ecmdq_reg, baddr,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#199: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:139:\n+\tmtk_ddp_write_mask(NULL, DSC_EN,\n+\t\t\u0026dsc-\u003ecmdq_reg, baddr,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#213: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:153:\n+\tpr_info(\"dsc_stop:0x%x\\n\",\n+\t\t\treadl(baddr + DISP_REG_DSC_CON));\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#232: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:172:\n+\t\tmtk_ddp_write_mask_cpu(\u0026dsc-\u003eddp_comp, 0x0,\n+\t\t\tDISP_REG_DSC_SHADOW, DSC_BYPASS_SHADOW);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#236: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:176:\n+\t\tmtk_ddp_write_mask_cpu(\u0026dsc-\u003eddp_comp, DSC_BYPASS_SHADOW,\n+\t\t\tDISP_REG_DSC_SHADOW, DSC_BYPASS_SHADOW);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#241: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:181:\n+\tmtk_ddp_write_mask_cpu(\u0026dsc-\u003eddp_comp, DSC_BYPASS_SHADOW,\n+\t\tDISP_REG_DSC_SHADOW, DSC_BYPASS_SHADOW);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#325: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:265:\n+void mtk_dsc_config(struct device *dev, unsigned int w,\n+\t\t\t\t\tunsigned int h, unsigned int vrefresh,\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#341: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:281:\n+\t/*if (!comp-\u003emtk_crtc || (!comp-\u003emtk_crtc-\u003epanel_ext\n+\t\t\t\t\u0026\u0026 !comp-\u003emtk_crtc-\u003eis_dual_pipe))\n\nWARNING:BLOCK_COMMENT_STYLE: Block comments use * on subsequent lines\n#341: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:281:\n+\t/*if (!comp-\u003emtk_crtc || (!comp-\u003emtk_crtc-\u003epanel_ext\n+\t\t\t\t\u0026\u0026 !comp-\u003emtk_crtc-\u003eis_dual_pipe))\n\nWARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line\n#342: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:282:\n+\t\treturn;*/\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#352: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:292:\n+\t\tpic_group_width \u003d (w + 2)/3;\n \t\t                         ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#356: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:296:\n+\t\tslice_group_width \u003d (slice_width + 2)/3;\n \t\t                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027*\u0027 (ctx:VxV)\n#359: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:299:\n+\t\tchrunk_size \u003d (slice_width*bit_per_pixel/8/16);\n \t\t                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#359: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:299:\n+\t\tchrunk_size \u003d (slice_width*bit_per_pixel/8/16);\n \t\t                                        ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#359: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:299:\n+\t\tchrunk_size \u003d (slice_width*bit_per_pixel/8/16);\n \t\t                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#360: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:300:\n+\t\tpad_num \u003d (chrunk_size + 2)/3*3 - chrunk_size;\n \t\t                           ^\n\nCHECK:SPACING: spaces preferred around that \u0027*\u0027 (ctx:VxV)\n#360: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:300:\n+\t\tpad_num \u003d (chrunk_size + 2)/3*3 - chrunk_size;\n \t\t                             ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#367: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:307:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\tdsc_con,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#372: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:312:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(pic_group_width - 1) \u003c\u003c 16 | w,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#377: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:317:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(pic_height_ext_num * slice_height - 1) \u003c\u003c 16 |\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#383: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:323:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(slice_group_width - 1) \u003c\u003c 16 | slice_width,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#388: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:328:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(slice_group_width - 1) \u003c\u003c 16 | slice_width,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#393: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:333:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(slice_width % 3) \u003c\u003c 30 |\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#400: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:340:\n+\t\tmtk_ddp_write_relaxed(handle, chrunk_size,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#404: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:344:\n+\t\tmtk_ddp_write_relaxed(handle,\tpad_num,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#408: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:348:\n+\t\tmtk_ddp_write_relaxed(handle,\tchrunk_size * slice_height,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#413: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:353:\n+\t\t\tdsc_params-\u003eslice_width-1) / dsc_params-\u003eslice_width;\n \t\t\t                       ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#422: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:362:\n+\t\tmtk_ddp_write_mask(handle, reg_val,\n+\t\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#429: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:369:\n+\t\tmtk_ddp_write_relaxed(handle,\n+\t\t\t(dsc_params-\u003edsc_cfg \u003d\u003d 0) ? 0x22 : dsc_params-\u003edsc_cfg,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#434: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:374:\n+\t\tmtk_ddp_write_mask(handle, DSC_CKSM_CAL_EN,\n+\t\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#437: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:377:\n+#if defined(CONFIG_MACH_MT6885) || defined(CONFIG_MACH_MT6893) \\\n+\t|| defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853) \\\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#438: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:378:\n+\t|| defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853) \\\n+\t|| defined(CONFIG_MACH_MT8195)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#440: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:380:\n+\t\tmtk_ddp_write_mask(handle,\n+\t\t\t(((dsc_params-\u003ever \u0026 0xf) \u003d\u003d 2) ? 0x40 : 0x20),\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#462: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:402:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#474: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:414:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#482: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:422:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#490: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:430:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#498: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:438:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#506: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:446:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#516: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:456:\n+\t\tmtk_ddp_write_relaxed(handle,\treg_val,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#520: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:460:\n+\t\tmtk_ddp_write(handle, 0x20000c03,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#523: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:463:\n+\t\tmtk_ddp_write(handle, 0x330b0b06,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#526: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:466:\n+\t\tmtk_ddp_write(handle, 0x382a1c0e,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#529: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:469:\n+\t\tmtk_ddp_write(handle, 0x69625446,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#532: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:472:\n+\t\tmtk_ddp_write(handle, 0x7b797770,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#535: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:475:\n+\t\tmtk_ddp_write(handle, 0x00007e7d,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#538: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:478:\n+\t\tmtk_ddp_write(handle, 0x00800880,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#541: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:481:\n+\t\tmtk_ddp_write(handle, 0xf8c100a1,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#545: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:485:\n+\t\t\tmtk_ddp_write(handle, 0xe8e3f0e3,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#548: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:488:\n+\t\t\tmtk_ddp_write(handle, 0xe103e0e3,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#551: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:491:\n+\t\t\tmtk_ddp_write(handle, 0xd944e123,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#554: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:494:\n+\t\t\tmtk_ddp_write(handle, 0xd965d945,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#557: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:497:\n+\t\t\tmtk_ddp_write(handle, 0xd188d165,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#560: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:500:\n+\t\t\tmtk_ddp_write(handle, 0x0000d1ac,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#566: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:506:\n+\t\t\tmtk_ddp_write(handle, 0xe8e3f0e3,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#569: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:509:\n+\t\t\tmtk_ddp_write(handle, 0xe103e0e3,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#572: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:512:\n+\t\t\tmtk_ddp_write(handle, 0xd943e123,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#575: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:515:\n+\t\t\tmtk_ddp_write(handle, 0xd185d965,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#578: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:518:\n+\t\t\tmtk_ddp_write(handle, 0xd1a7d1a5,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#581: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:521:\n+\t\t\tmtk_ddp_write(handle, 0x0000d1ed,\n+\t\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#589: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:529:\n+\t\tmtk_ddp_write_mask(handle, DSC_BYPASS,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#592: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:532:\n+\t\tmtk_ddp_write_mask(NULL, DSC_UFOE_SEL,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#595: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:535:\n+\t\tmtk_ddp_write_mask(handle, DSC_DUAL_INOUT,\n+\t\t\t\u0026dsc-\u003ecmdq_reg, dsc-\u003eregs,\n\nWARNING:BLOCK_COMMENT_STYLE: Block comments use * on subsequent lines\n#602: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:542:\n+/*void mtk_dsc_dump(struct mtk_ddp_comp *comp)\n+{\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#616: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:556:\n+#if defined(CONFIG_MACH_MT6885) || defined(CONFIG_MACH_MT6893) \\\n+\t|| defined(CONFIG_MACH_MT6873) || defined(CONFIG_MACH_MT6853)\n\nWARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line\n#646: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:586:\n+}*/\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#649: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:589:\n+static int mtk_disp_dsc_bind(struct device *dev, struct device *master,\n+\t\t\t\t  void *data)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#657: FILE: drivers/gpu/drm/mediatek/mtk_disp_dsc.c:597:\n+static void mtk_disp_dsc_unbind(struct device *dev, struct device *master,\n+\t\t\t\t void *data)\n\nERROR:COMPLEX_MACRO: Macros with complex values should be enclosed in parentheses\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027comp\u0027 - possible side-effects?\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mtk_crtc\u0027 - possible side-effects?\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027__i\u0027 - possible side-effects?\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027__j\u0027 - possible side-effects?\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ddp_mode\u0027 - possible side-effects?\n#814: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:49:\n+#define for_each_comp_in_crtc_target_mode(comp, mtk_crtc, __i, __j, ddp_mode)  \\\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n+\t\t\tfor ((__j) \u003d 0; \t\t\t\t\t  \\\n+\t\t\t\t(__j) \u003c \t\t\t\t\t\t  \\\n+\t\t\t\t(mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp_nr[__i] \u0026\u0026  \\\n+\t\t\t\t((comp) \u003d (mtk_crtc)-\u003eddp_ctx[ddp_mode].ddp_comp[__i]  \\\n+\t\t\t\t[__j],\t\t\t\t\t\t\t  \\\n+\t\t\t\t1); \t\t\t\t\t\t\t  \\\n+\t\t\t\t(__j)++)\t\t\t\t\t\t  \\\n+\t\t\t\tfor_each_if(comp)\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#815: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:50:\n+\t\tfor ((__i) \u003d 0; (__i) \u003c DDP_PATH_NR; (__i)++)\t\t\t\t\t\t   \\\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#816: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:51:\n+^I^I^Ifor ((__j) \u003d 0; ^I^I^I^I^I  \\$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#817: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:52:\n+^I^I^I^I(__j) \u003c ^I^I^I^I^I^I  \\$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#821: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:56:\n+^I^I^I^I1); ^I^I^I^I^I^I^I  \\$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#886: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:121:\n+^Istruct drm_crtc ^I^Ibase;$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#899: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:134:\n+^Iu32 ^I^I^Icmdq_event;$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#906: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h:141:\n+^Istruct mtk_ddp_comp ^I**ddp_comp;$\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#1194: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:18:\n+\n+\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#1334: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:158:\n+};\n+struct mtk_dsi_phy_timcon {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1432: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:256:\n+\tint (*set_backlight_cmdq)(void *dsi_drv, dcs_write_gce cb,\n+\t\tvoid *handle, unsigned int level);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1434: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:258:\n+\tint (*set_aod_light_mode)(void *dsi_drv, dcs_write_gce cb,\n+\t\tvoid *handle, unsigned int mode);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1436: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:260:\n+\tint (*set_backlight_grp_cmdq)(void *dsi_drv, dcs_grp_write_gce cb,\n+\t\tvoid *handle, unsigned int level);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1441: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:265:\n+\tint (*ext_param_get)(struct mtk_panel_params *ext_para,\n+\t\tunsigned int mode);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1443: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:267:\n+\tint (*mode_switch)(struct drm_panel *panel, unsigned int cur_mode,\n+\t\tunsigned int dst_mode, enum MTK_PANEL_MODE_SWITCH_STAGE stage);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1454: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:278:\n+\tint (*doze_enable_start)(struct drm_panel *panel,\n+\t\tvoid *dsi_drv, dcs_write_gce cb, void *handle);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1462: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:286:\n+\tint (*doze_enable)(struct drm_panel *panel,\n+\t\tvoid *dsi_drv, dcs_write_gce cb, void *handle);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1470: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:294:\n+\tint (*doze_disable)(struct drm_panel *panel,\n+\t\tvoid *dsi_drv, dcs_write_gce cb, void *handle);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1480: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:304:\n+\tint (*doze_post_disp_on)(struct drm_panel *panel,\n+\t\tvoid *dsi_drv, dcs_write_gce cb, void *handle);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1488: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:312:\n+\tint (*doze_area)(struct drm_panel *panel,\n+\t\tvoid *dsi_drv, dcs_write_gce cb, void *handle);\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1496: FILE: drivers/gpu/drm/mediatek/mtk_panel_ext.h:320:\n+\tunsigned long (*doze_get_mode_flags)(\n\nERROR:SPACING: space prohibited before that \u0027,\u0027 (ctx:WxW)\n#1535: FILE: drivers/soc/mediatek/mt8195-mmsys.h:149:\n+\t\tDDP_COMPONENT_DSC0 , DDP_COMPONENT_DSI0,\n \t\t                   ^\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027\n\ntotal: 2 errors, 12 warnings, 89 checks, 1484 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d6dd4a7_f9ebf0c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74b2f0d4_84e7581b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_drv.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6807f91e_492f2cb3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "786430d1_a545b161",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1af3aa2_8c2e83e1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c1e3114b_93076f1a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bb772bc9_4cdc3485",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c036de70_ae18713b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "24b05721_34f11eea",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee73bd02_2780ee75",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d4ef2f99_f1edd095",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "989f6c5a_6ed6e8aa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b71db6c0_a7c35a15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce332227_ef5cb2b3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3dd9d2f1_a0f436c3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "63e1d053_e358b185",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff36d1f3_996bcf82",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:BLOCK_COMMENT_STYLE: Block comments use * on subsequent lines",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "32492a96_a34b54b1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c2c128a_ac737c21",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9edb23fd_69051e83",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11cc1d7c_cc27b693",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c458f8d_423b2152",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ddcdb6b1_89deba94",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027*\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25b35ae4_f6d85272",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027*\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f559d29_63f8cc04",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11056cef_618b7886",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "db464ed6_3a3706fe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "35283ab6_89a2d421",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e7d21c6e_500da424",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dc26b0cc_c8d107f1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1ee063f_83c354a9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9029309d_11517dc9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ca15e18_75a929be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e7a655bf_e5e0842f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36c67264_fd9bc04e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3290114e_83453efc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e2e5240_91f7dac6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f747b63_9a2648c1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6bcf93d1_28a10dd3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "32b50077_1299fd8b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bc46ae32_99557bc3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "71477eb5_2e48d408",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "224aa2ec_5cf010d1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "802aaceb_479c5fc5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "278371f1_3b41de33",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c854d40c_2f471368",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bf081d55_5705d401",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "067ba635_593c4381",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b8aa6450_527a76f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f027c084_c988dd03",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aefec7f7_428619ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a740729_ba587e59",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ecb323c_21fd6ffe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d0d458c0_e6dc5bd3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fbf2fd33_5fb0cd20",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "13ad4a99_ba8db939",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "64246d60_41bbc871",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "392d259b_33503255",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "51f744d2_86cb9c08",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ca78143_9936bf58",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "baec7aa6_4c5ecf8b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a26c0d43_f44d4535",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12c9bf93_8f0ac0b1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f551af7a_075331c9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "207e46b3_5c11ac7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fafc9771_1ea85d6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "367cddae_8008dc18",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ff55ab2_826d9c66",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "27db28df_16ca306c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0992c4e_26a9da33",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "55481a88_787464c8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a2d7986_18bd92d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:BLOCK_COMMENT_STYLE: Block comments use * on subsequent lines",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "231fd056_befa25d1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4c34ff4_578c0780",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "28ef0178_1f895f7e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff6bc665_82e7b910",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dsc.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9599c337_fd35a5e1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027mtk_crtc\u0027 - possible side-effects?",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ce9894d_b05c97d2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027ddp_mode\u0027 - possible side-effects?",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa76ec38_4679c4e7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027__j\u0027 - possible side-effects?",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0cbf09df_c54900df",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027comp\u0027 - possible side-effects?",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a37cb312_5ab2cc64",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027__i\u0027 - possible side-effects?",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f61bbcf8_16cfaa3a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "ERROR:COMPLEX_MACRO: Macros with complex values should be enclosed in parentheses",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "767b46f5_3e2dc2e9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "04ae5171_0a51d6e6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9162e687_479be187",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5561bf0b_3e87e28a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "143f5f28_a7073062",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07353a29_be3d6b62",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1b5ed4af_bf5f8b35",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "19b32c8c_baacecb7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1d2ff62e_9bec76d5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00319105_dc799687",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "559dac00_9150d3df",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "03001e41_e383ef9e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bfd2d296_b24bfd46",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "24ea3fc8_881bf86a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "96cce8f6_43e354c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a2d3fb55_6eb87bc0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "66a58f51_f1de6e31",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ebb67bf_63ea5b5c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f52cc956_1352c417",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce2de4ed_c0a0c81d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_panel_ext.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f816fe8_a1bdcfce",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:39Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space prohibited before that \u0027,\u0027 (ctx:WxW)",
+      "revId": "8ee2b39f7a7d3bdd67a1bb3da19ace2382e89313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

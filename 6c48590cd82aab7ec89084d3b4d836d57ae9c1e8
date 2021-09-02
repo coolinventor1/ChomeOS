@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9bc7eabd_5feb435e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:17:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#82: FILE: drivers/usb/host/xhci-mtk-sch.c:240:\n+static struct mu3h_sch_ep_info *create_sch_ep(struct usb_device *udev,\n+\tstruct usb_host_endpoint *ep, struct xhci_ep_ctx *ep_ctx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#147: FILE: drivers/usb/host/xhci-mtk-sch.c:637:\n+static void destroy_sch_ep(struct usb_device *udev,\n+\tstruct mu3h_sch_bw_info *sch_bw, struct mu3h_sch_ep_info *sch_ep)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#166: FILE: drivers/usb/host/xhci-mtk-sch.c:651:\n+static bool need_bw_sch(struct usb_host_endpoint *ep,\n+\tenum usb_device_speed speed, int has_tt)\n\ntotal: 0 errors, 0 warnings, 3 checks, 374 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "6c48590cd82aab7ec89084d3b4d836d57ae9c1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "39d3c3d2_bea19cea",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:17:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6c48590cd82aab7ec89084d3b4d836d57ae9c1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d578198_feabc82d",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:17:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6c48590cd82aab7ec89084d3b4d836d57ae9c1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f1c8b1d0_c1c1f90d",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:17:39Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6c48590cd82aab7ec89084d3b4d836d57ae9c1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "de6be94c_95c3ac58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:BAD_SIGN_OFF: Duplicate signature",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "137bb8e5_dc9139c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d8a7e32_0c6a9aed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:BAD_SIGN_OFF: Duplicate signature\n#32: \nReviewed-by: Grant Grundler \u003cgrundler@chromium.org\u003e\n\nWARNING:LONG_LINE: line over 80 characters\n#47: FILE: drivers/net/usb/r8152.c:680:\n+#define rx_reserved_size(x)\t(mtu_to_size(x) + sizeof(struct rx_desc) + RX_ALIGN)\n\nWARNING:LONG_LINE: line over 80 characters\n#65: FILE: drivers/net/usb/r8152.c:1039:\n+#define RTL_LIMITED_TSO_SIZE\t(size_to_mtu(agg_buf_sz) - sizeof(struct tx_desc))\n\nWARNING:LONG_LINE: line over 80 characters\n#77: FILE: drivers/net/usb/r8152.c:2657:\n+\ttp-\u003etx_qlen \u003d agg_buf_sz / (mtu_to_size(tp-\u003enetdev-\u003emtu) + sizeof(struct tx_desc));\n\nWARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027\n\ntotal: 0 errors, 5 warnings, 0 checks, 117 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "897cc723_2b460633",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53da53f5_2a73342f",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a9db4257_3fe8a744",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:46:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "ab119becf66a62fe82a12a68d77a64a08768f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -37,6 +37,44 @@
       "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@linux.intel.com\u003e\u0027 !\u003d \u0027Signed-off-by: Chiranjeevi Rapolu \u003cchiranjeevi.rapolu@intel.corp-partner.google.com\u003e\u0027",
       "revId": "e86357de4fdead77970c50e556e7ccac7e5c3520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4c017558_47c6494e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:37:17Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "e86357de4fdead77970c50e556e7ccac7e5c3520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af902cad_b9755c35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T17:37:17Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n",
+      "revId": "e86357de4fdead77970c50e556e7ccac7e5c3520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

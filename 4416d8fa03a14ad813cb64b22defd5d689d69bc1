@@ -37,6 +37,25 @@
       "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
       "revId": "4416d8fa03a14ad813cb64b22defd5d689d69bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "189bdd32_46c1f45f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:30:22Z",
+      "side": 1,
+      "message": "m/qcom/venus/hfi_plat_bufs_v6.o\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_spi.c\n  CC [M]  drivers/media/platform/qcom/venus/vdec.o\n  CC [M]  drivers/media/platform/qcom/venus/vdec_ctrls.o\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_msgs.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v4.c\n  CC [M]  drivers/media/platform/qcom/venus/venc.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v6.c\n  CC [M]  drivers/media/platform/qcom/venus/venc_ctrls.o\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  CHECK   drivers/media/platform/qcom/venus/hfi_parser.c\n  CHECK   drivers/media/platform/qcom/venus/hfi.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  CHECK   drivers/usb/usbip/vhci_hcd.c\n  CHECK   drivers/media/platform/qcom/venus/dbgfs.c\n  CHECK   drivers/media/platform/qcom/venus/pm_helpers.c\n  LD [M]  drivers/usb/usbip/vhci-hcd.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.c\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  AR      drivers/media/built-in.a\n",
+      "revId": "4416d8fa03a14ad813cb64b22defd5d689d69bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

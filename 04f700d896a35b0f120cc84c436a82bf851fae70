@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4b844611_7abef06b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast\n#208: FILE: drivers/bluetooth/btintel.c:1753:\n+\tduration \u003d (unsigned long long) ktime_to_ns(delta) \u003e\u003e 10;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#246: FILE: drivers/bluetooth/btintel.c:1791:\n+static int btintel_get_fw_name(struct intel_version *ver,\n+\t\t\t\t\t     struct intel_boot_params *params,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#254: FILE: drivers/bluetooth/btintel.c:1799:\n+\t\tsnprintf(fw_name, len, \"intel/ibt-%u-%u.%s\",\n+\t\t\tle16_to_cpu(ver-\u003ehw_variant),\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#263: FILE: drivers/bluetooth/btintel.c:1808:\n+\t\tsnprintf(fw_name, len, \"intel/ibt-%u-%u-%u.%s\",\n+\t\t\tle16_to_cpu(ver-\u003ehw_variant),\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#276: FILE: drivers/bluetooth/btintel.c:1821:\n+static int btintel_download_fw(struct hci_dev *hdev,\n+\t\t\t\t\t struct intel_version *ver,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#475: FILE: drivers/bluetooth/btintel.c:2020:\n+\terr \u003d btintel_get_fw_name(ver, \u0026params, ddcname,\n+\t\t\t\t\t\tsizeof(ddcname), \"ddc\");\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#613: FILE: drivers/bluetooth/btintel.c:2158:\n+\terr \u003d btintel_download_fw_tlv(hdev, ver, fw, boot_param,\n+\t\t\t\t\t       INTEL_HW_VARIANT(ver-\u003ecnvi_bt),\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#860: FILE: drivers/bluetooth/btintel.h:362:\n+static inline void btintel_secure_send_result(struct hci_dev *hdev,\n+\t\t\t\tconst void *ptr, unsigned int len)\n\ntotal: 0 errors, 0 warnings, 8 checks, 1665 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ddbbc8d2_324631a4",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ce21efc_a311b631",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89b302af_d05f21ad",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "68aec7e1_155e6d77",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1808,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c277211c_f35ee913",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0f60b054_9da78d84",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53a40502_aa87652e",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dae8019e_b20713b7",
+        "filename": "drivers/bluetooth/btintel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:56:30Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "04f700d896a35b0f120cc84c436a82bf851fae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

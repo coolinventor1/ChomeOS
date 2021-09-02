@@ -39,6 +39,23 @@
       "message": "This looks good, but",
       "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74a69f6_62ac6dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-09-02T17:22:35Z",
+      "side": 1,
+      "message": "Oops. completing my thought.\n\nLooks good, you could also mention that the EPR Capabilities structure is a superset of the SPR Capabilities, so it makes sense to bump from 7 -\u003e 13. On SPR only systems, objects 8 through 13 will just be empty.",
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

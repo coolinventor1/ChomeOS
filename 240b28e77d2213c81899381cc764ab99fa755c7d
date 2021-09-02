@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6736e58b_77178a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-09-02T02:58:18Z",
+      "side": 1,
+      "message": "As \"Seanbot\" found, the Documentation/devicetree/bindings/pinctrl/pinctrl-mt8195.yaml disappeared.",
+      "revId": "240b28e77d2213c81899381cc764ab99fa755c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

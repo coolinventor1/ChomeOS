@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d8693a4_6749fae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#51: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:123:\n+\tmtk_v4l2_debug(2,\n+\t\t\"Free bitsteam buffer id \u003d %d to done_list\",\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#95: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:161:\n+\tmtk_v4l2_debug(2,\n+\t\t\"Free frame buffer id \u003d %d to done_list\",\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#310: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:357:\n+\tmtk_vcodec_debug(inst, \"+ [%d] FB y_dma\u003d%llx c_dma\u003d%llx va\u003d%p\",\n+\t\tinst-\u003enum_nalu, y_fb_dma, c_fb_dma, fb);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#318: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:365:\n+\tv4l2_m2m_buf_copy_metadata(\u0026src_buf_info-\u003em2m_buf.vb,\n+\t\t\u0026dst_buf_info-\u003em2m_buf.vb, true);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 4 checks, 291 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b2dac13d_646d67b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c5afad0_a3d98c94",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07e4bf05_9bec8021",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "de01568a_dc3cd725",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d765e706_47d1b83b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8688538fca18be04cac381c116d735980015ef00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

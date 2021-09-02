@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 160 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "03401d077e53f43f00a1a3aab6c5a79a1ddcb641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce664d7a_6606bc2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:45:32Z",
+      "side": 1,
+      "message": "cat: chromeos/config/base.config: No such file or directory\ncat: \u0027chromeos/config/arm64/*.config\u0027: No such file or directory\n",
+      "revId": "03401d077e53f43f00a1a3aab6c5a79a1ddcb641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

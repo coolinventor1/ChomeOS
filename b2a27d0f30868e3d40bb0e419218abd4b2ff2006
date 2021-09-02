@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1cdf0ade_5e58746d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:58:58Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027ouput\u0027 may be misspelled - perhaps \u0027output\u0027?",
+      "revId": "b2a27d0f30868e3d40bb0e419218abd4b2ff2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0eebdbdd_6c939b7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:58:58Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027",
+      "revId": "b2a27d0f30868e3d40bb0e419218abd4b2ff2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65224cb7_82c358be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:58:58Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027ouput\u0027 may be misspelled - perhaps \u0027output\u0027?\n#7: \n2. Add DATAPATH_CON to support multi-layer ouput\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#38: FILE: drivers/gpu/drm/mediatek/mtk_disp_ovl.c:247:\n+\tmtk_ddp_write_mask(cmdq_pkt, OVL_DATAPATH_CON, \u0026ovl-\u003ecmdq_reg, ovl-\u003eregs,\n+\t\t\t\t DISP_REG_OVL_DATAPATH_CON, OVL_DATAPATH_CON);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 2 warnings, 1 checks, 29 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b2a27d0f30868e3d40bb0e419218abd4b2ff2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6cd5084a_3e258d69",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:58:58Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b2a27d0f30868e3d40bb0e419218abd4b2ff2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

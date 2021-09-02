@@ -70,6 +70,24 @@
       "parentUuid": "19d9c13b_bfb8eba7",
       "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92b0f8b_0e915e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2021-09-02T06:49:38Z",
+      "side": 1,
+      "message": "hmmm, the corresponding issue to revert this change should be: b/197282429\nb/191499174 needs this change, and b/197282429 will remove the usage.\n\nBTW, the warning shouldn\u0027t cause any real problem on Chrome OS(except the annoying kernel message), because it only affect the backward compatible of some TPM sysfs files, and we don\u0027t use those legacy files on Chrome OS.",
+      "parentUuid": "e9e2e6e3_61ab86ac",
+      "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6a1d807_0c110871",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:45:37Z",
+      "side": 1,
+      "message": "cat: chromeos/config/base.config: No such file or directory\ncat: \u0027chromeos/config/arm64/*.config\u0027: No such file or directory\n",
+      "revId": "54279053033f955aa0d25a3e37654d6c3d2fd33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe422519_e2185f7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T12:04:16Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#306: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.c:257:\n+\t\t\t\t\t\tresource_size(soc-\u003emem_block[i]),\n\nWARNING:LONG_LINE: line over 80 characters\n#314: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.c:265:\n+\t\t\t\t\t\t   resource_size(soc-\u003emem_block[i]));\n\ntotal: 0 errors, 2 warnings, 0 checks, 404 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "598375ec221591b01159c7ec3afa58d5ecd954f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ea41f3c1_bd603733",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T12:04:16Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "598375ec221591b01159c7ec3afa58d5ecd954f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d8edff53_57ecbd8d",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T12:04:16Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "598375ec221591b01159c7ec3afa58d5ecd954f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cd7786_14627de0",
+        "filename": "drivers/power/supply/power_supply_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T17:54:33Z",
+      "side": 1,
+      "message": "can move this to outside the for loop as:\n ret \u003d count;",
+      "range": {
+        "startLine": 313,
+        "startChar": 3,
+        "endLine": 313,
+        "endChar": 16
+      },
+      "revId": "c11d819794b90c864dc27588eb0c10db78b3929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

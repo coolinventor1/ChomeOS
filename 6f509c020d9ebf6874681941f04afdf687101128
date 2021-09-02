@@ -1,0 +1,669 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aaf6366b_242fa53c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7f1e499_e63aa958",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f48d5453_0d73a65b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "42a8ad3c_e74f7540",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f46138d_1b648232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027scenario\u0027 may be better as \u0027(scenario)\u0027 to avoid precedence issues\n#30: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:39:\n+#define is_dual_pipe(scenario) \\\n+\t(scenario \u003d\u003d MDP_STREAM_TYPE_DUAL_BITBLT)\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#57: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:758:\n+\t\tif(i \u003e\u003d 0) {\n\nWARNING:BRACES: braces {} are not necessary for single statement blocks\n#57: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:758:\n+\t\tif(i \u003e\u003d 0) {\n+\t\t\tmtk_mutex_unprepare(mdp-\u003emdp_mutex2[mdp-\u003emdp_data-\u003epipe_info[i].mutex_id]);\n+\t\t}\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027cb_param-\u003efinalize\u0027\n#83: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:792:\n+\tif ((cb_param-\u003efinalize) \u0026\u0026 (cb_param-\u003emdp_ctx))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027cb_param-\u003emdp_ctx\u0027\n#83: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:792:\n+\tif ((cb_param-\u003efinalize) \u0026\u0026 (cb_param-\u003emdp_ctx))\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#136: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:869:\n+\tfor (path_id\u003d0; path_id\u003cMDP_DUAL_PIPE; path_id++) {\n \t            ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)\n#136: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:869:\n+\tfor (path_id\u003d0; path_id\u003cMDP_DUAL_PIPE; path_id++) {\n \t                       ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027path_id !\u003d 0\u0027\n#137: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:870:\n+\t\tif ((path_id !\u003d 0) \u0026\u0026 (!is_dual_pipe(scenario)))\n\nERROR:SPACING: space required after that \u0027,\u0027 (ctx:VxV)\n#156: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:889:\n+\t\t\tpr_info(\"%s mdp_path_ctx_init error at path %d\\n\", __func__,path_id);\n \t\t\t                                                           ^\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#161: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:894:\n \n+\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#172: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:903:\n+\t\tif(is_dummy_engine(mdp, path[PATH_0].config-\u003ecomponents[i].type))\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 16)\n#180: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:910:\n+\t\tfor (i \u003d 0; i \u003c param-\u003econfig[PATH_1].num_components; i++) {\n+\t        if(is_dummy_engine(mdp, path[PATH_1].config-\u003ecomponents[i].type))\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#181: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:911:\n+^I        if(is_dummy_engine(mdp, path[PATH_1].config-\u003ecomponents[i].type))$\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 20)\n#181: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:911:\n+\t        if(is_dummy_engine(mdp, path[PATH_1].config-\u003ecomponents[i].type))\n+\t            continue;\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#181: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:911:\n+\t        if(is_dummy_engine(mdp, path[PATH_1].config-\u003ecomponents[i].type))\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#182: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:912:\n+^I            continue;$\n\nWARNING:TABSTOP: Statements should start on a tabstop\n#182: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:912:\n+\t            continue;\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#230: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:954:\n+\t\tif(is_dummy_engine(mdp, path[PATH_0].config-\u003ecomponents[i].type))\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#253: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:975:\n+\t\tcomps_d \u003d kcalloc(param-\u003econfig[PATH_1].num_components, sizeof(*comps_d),\n+\t\t\t\tGFP_KERNEL);\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#260: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:982:\n+\t\t\tif(is_dummy_engine(mdp, path[PATH_1].config-\u003ecomponents[i].type))\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#264: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:986:\n+\t\t\tmemcpy(\u0026comps_d[i], path[PATH_1].comps[i].comp,\n+\t\t\t\t\tsizeof(struct mdp_comp));\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#310: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1037:\n+\tif(cb_param_d)\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#315: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1042:\n+\tif(is_dual_pipe(scenario)) {\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#323: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1050:\n+\tif(comps_d)\n\nWARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required\n#324: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1051:\n+\tif(comps_d)\n+\t\tkfree(comps_d);\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#326: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1053:\n+\tif(cb_param_d)\n\nWARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required\n#327: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:1054:\n+\tif(cb_param_d)\n+\t\tkfree(cb_param_d);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#333: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.h\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#446: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c:463:\n+void mdp_set_scenario(struct mdp_dev *mdp,\n+\t\t\tstruct img_ipi_frameparam *param,\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#456: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c:473:\n+\t\tif((width * height) \u003e\u003d (2560 * 1440))\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#483: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:344:\n+void mdp_set_scenario(struct mdp_dev *mdp,\n+\t\t\tstruct img_ipi_frameparam *param,\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#490: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#505: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.h\n\nERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)\n\ntotal: 19 errors, 6 warnings, 9 checks, 438 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bce97166_4c9fc447",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027scenario\u0027 may be better as \u0027(scenario)\u0027 to avoid precedence issues",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "75b05488_c4461a68",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "437e878c_833c4e0c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:BRACES: braces {} are not necessary for single statement blocks",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "049d68ab_515c4229",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027cb_param-\u003efinalize\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa689b82_d2976cfb",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027cb_param-\u003emdp_ctx\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0b2fba16_3278e0a7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5fca2615_c3e6a662",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3716c936_bbf6d11d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027path_id !\u003d 0\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9bf3ff19_ba691f9e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required after that \u0027,\u0027 (ctx:VxV)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "438b5600_3d55e8e2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d86866ad_3a6b774c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12bf99ec_7bb1bad6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 16)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0a196892_21da4851",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "78b7076c_b8b74914",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 20)",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "050871a2_dc272933",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dca85d24_00b54481",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bfeef7cb_2696f028",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:TABSTOP: Statements should start on a tabstop",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fd14c563_910e1aab",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c58affae_e4b0ad5f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9a5c03db_f857c5c9",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "207b1200_8f01b1e0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "95419afb_85f873d8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7cd925a8_d6d11dde",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5609bfe2_f720fe4d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c4c63ec_60b8af06",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4af570a5_1f40f01f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d35ce31_9020cff3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "WARNING:NEEDLESS_IF: kfree(NULL) is safe and this check is probably not required",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "462a7ec3_97165e87",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "821164be_3024c83e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a2bd149b_7d8aa888",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:17:54Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6f509c020d9ebf6874681941f04afdf687101128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

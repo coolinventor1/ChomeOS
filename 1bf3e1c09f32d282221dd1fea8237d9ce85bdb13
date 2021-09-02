@@ -1,0 +1,422 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bdbc17c7_c23a6b3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/pci/pci.o\n.\n  CHECK   drivers/pci/pci.c\n  AR      drivers/pci/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  MODPOST modules-only.symvers\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c486fab_5a131036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/pci/pci.c:1018:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:21: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:31: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:39: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1027:35: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1027:54: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1028:19: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1028:37: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1058:23: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:1058:23:    left side has type unsigned short\ndrivers/pci/pci.c:1058:23:    right side has type restricted pci_power_t\ndrivers/pci/pci.c:1063:57: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1085:28: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1085:28:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1085:28:    got int\ndrivers/pci/pci.c:1134:36: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1134:36:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1134:36:    got int\ndrivers/pci/pci.c:1306:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1306:21: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1308:18: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1308:26: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1331:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1331:22: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1338:46: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1338:54: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1696:38: warning: array of flexible structures\ndrivers/pci/pci.c:1883:36: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1883:36:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1883:36:    got int\ndrivers/pci/pci.c:2279:44: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2580:61: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2581:45: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2747:20: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2747:38: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2770:49: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2770:67: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:4678:13: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:4678:13:    left side has type unsigned short\ndrivers/pci/pci.c:4678:13:    right side has type restricted pci_power_t\ndrivers/pci/pci.c:4683:13: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:4683:13:    left side has type unsigned short\ndrivers/pci/pci.c:4683:13:    right side has type restricted pci_power_t\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1e4c0d4_8463698c",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1018:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:21: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:31: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1018:39: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1de6bcf1_dd390f73",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1027:35: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1027:54: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d5ffe6fd_fdfc1cc2",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1028:19: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1028:37: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f842c007_77a97190",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1058:23: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:1058:23:    left side has type unsigned short\ndrivers/pci/pci.c:1058:23:    right side has type restricted pci_power_t\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "497e23d2_ae44ab63",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1063:57: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b8ff891_0d1363f8",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1085:28: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1085:28:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1085:28:    got int\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "22ea6c0d_f2014e4e",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1134:36: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1134:36:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1134:36:    got int\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "892db866_96d06cc9",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1306:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1306:21: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d84a153b_e164111b",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1308:18: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1308:26: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5cfd8175_504a49fc",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1331:13: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1331:22: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a20bf9d9_ccf589f6",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1338:46: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:1338:54: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f5f65666_95b82c49",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1696:38: warning: array of flexible structures\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cebef768_1de1578f",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:1883:36: warning: incorrect type in assignment (different base types)\ndrivers/pci/pci.c:1883:36:    expected restricted pci_power_t [usertype] current_state\ndrivers/pci/pci.c:1883:36:    got int\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f90f985_d1f145ba",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:2279:44: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc30843e_c31d1314",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:2580:61: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3bf7ff11_edcc03b6",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:2581:45: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b3b2c84_5d04526d",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:2747:20: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2747:38: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da50183c_aebdf03d",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:2770:49: warning: restricted pci_power_t degrades to integer\ndrivers/pci/pci.c:2770:67: warning: restricted pci_power_t degrades to integer\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "017da658_c6a7fdfb",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 4678,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:4678:13: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:4678:13:    left side has type unsigned short\ndrivers/pci/pci.c:4678:13:    right side has type restricted pci_power_t\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "231a0d6a_3b70763c",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 4683,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:25:15Z",
+      "side": 1,
+      "message": "drivers/pci/pci.c:4683:13: warning: invalid assignment: |\u003d\ndrivers/pci/pci.c:4683:13:    left side has type unsigned short\ndrivers/pci/pci.c:4683:13:    right side has type restricted pci_power_t\n",
+      "revId": "1bf3e1c09f32d282221dd1fea8237d9ce85bdb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

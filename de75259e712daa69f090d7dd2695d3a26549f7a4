@@ -39,6 +39,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6562a34_3422b7fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 69
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:01:42Z",
+      "side": 1,
+      "message": "  drivers/net/wireless/realtek/rtw88/sec.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b_table.o\n  CC [M]  drivers/net/wireless/ralink/rt2x00/rt2800lib.o\n  CHECK   drivers/net/wireless/realtek/rtw88/bf.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822be.o\n  CHECK   drivers/net/wireless/realtek/rtw88/vndcmd.c\n  CHECK   drivers/net/wireless/realtek/rtw88/regd.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00crypto.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c_table.o\n  CHECK   drivers/net/wireless/realtek/rtw88/fw.c\n  CHECK   drivers/net/wireless/realtek/rtw88/coex.c\n  CC [M]  drivers/net/wireless/ralink/rt2x00/rt2800usb.o\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822ce.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822be.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00firmware.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00leds.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822ce.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  LD [M]  drivers/net/wireless/ralink/rt2x00/rt2x00lib.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b_table.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00usb.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800usb.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800lib.c\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "de75259e712daa69f090d7dd2695d3a26549f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

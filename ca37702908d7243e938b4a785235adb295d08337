@@ -39,6 +39,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "492df69b_da8ff4da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 115
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:51:13Z",
+      "side": 1,
+      "message": "]  drivers/media/platform/qcom/venus/hfi_platform_v6.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.o\n  CHECK   drivers/media/platform/qcom/venus/firmware.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_spi.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v4.c\n  CC [M]  drivers/media/platform/qcom/venus/vdec.o\n  CC [M]  drivers/media/platform/qcom/venus/vdec_ctrls.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v6.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c\n  CC [M]  drivers/media/platform/qcom/venus/venc.o\n  CC [M]  drivers/media/platform/qcom/venus/venc_ctrls.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_msgs.c\n  CHECK   drivers/media/platform/qcom/venus/hfi.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_parser.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_venus.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_csiphy/built-in.a\n  CHECK   drivers/media/platform/qcom/venus/pm_helpers.c\n  CHECK   drivers/media/platform/qcom/venus/dbgfs.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  CHECK   drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.c\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  AR      drivers/media/built-in.a\n",
+      "revId": "ca37702908d7243e938b4a785235adb295d08337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

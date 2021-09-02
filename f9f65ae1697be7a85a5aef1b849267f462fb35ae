@@ -1,0 +1,2778 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a1ffbee_353c4f65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#46: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:55:\n \n+\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#192: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1093:\n+\n+\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#314: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1215:\n+static ssize_t mtk_gpio_show_pin(struct device *dev,\n+\t\tstruct device_attribute *attr, char *buf)\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cbufLen\u003e\n#317: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1218:\n+\tint bufLen \u003d (int)PAGE_SIZE;\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around hw-\u003echip\n#319: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1220:\n+\tstruct gpio_chip *chip \u003d \u0026(hw-\u003echip);\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#323: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1224:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#323: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1224:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#326: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1227:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 0, 0x10005000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#326: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1227:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 0, 0x10005000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#327: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1228:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 1, 0x11f20000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#327: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1228:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 1, 0x11f20000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#328: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1229:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 2, 0x11e80000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#328: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1229:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 2, 0x11e80000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#329: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1230:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 3, 0x11e70000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#329: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1230:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 3, 0x11e70000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#330: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1231:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 4, 0x11e90000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#330: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1231:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 4, 0x11e90000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#331: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1232:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 5, 0x11d30000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#331: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1232:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 5, 0x11d30000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#332: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1233:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 6, 0x11d20000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#332: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1233:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 6, 0x11d20000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#333: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1234:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 7, 0x11c50000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#333: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1234:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 7, 0x11c50000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#334: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1235:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 8, 0x11f30000);\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#334: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1235:\n+\tlen +\u003d snprintf(buf+len, bufLen-len, \"[%d]:[%x]\\n\", 8, 0x11f30000);\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#336: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1237:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#336: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1237:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#338: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1239:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#338: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1239:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                               ^\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#341: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1242:\n+\n+\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#342: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1243:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#342: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1243:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#346: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1247:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#346: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1247:\n+\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#350: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1251:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#350: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1251:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t\t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#361: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1262:\n+\t\tif ((len+32) \u003e\u003d bufLen)\n \t\t        ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#364: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1265:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#364: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1265:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len,\n \t\t                               ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027pull_sel \u003e\u003d 0\u0027\n#381: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1282:\n+\t\tif (((pull_sel \u0026 8) !\u003d 0) \u0026\u0026 (pull_sel \u003e\u003d 0))\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#382: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1283:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \" %d %d\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#382: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1283:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \" %d %d\",\n \t\t\t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#385: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1286:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#385: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1286:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                               ^\n\nERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)\n#386: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1287:\n+\t\t\t\t(mtk_pupd_get(chip, i) \u003e\u003d 0)? (mtk_pupd_get(chip, i) \u0026 1) : -1,\n \t\t\t\t                            ^\n\nERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)\n#387: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1288:\n+\t\t\t\t(mtk_r1_get(chip, i) \u003e\u003d 0)? (mtk_r1_get(chip, i) \u0026 1) : -1,\n \t\t\t\t                          ^\n\nERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)\n#388: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1289:\n+\t\t\t\t(mtk_r0_get(chip, i) \u003e\u003d 0)? (mtk_r0_get(chip, i) \u0026 1) : -1);\n \t\t\t\t                          ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 48\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 51\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 81\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 84\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 103\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 106\u0027\n#390: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1291:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#391: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1292:\n+\t\tif (((i \u003e\u003d 48) \u0026\u0026 (i \u003c\u003d 51)) || ((i \u003e\u003d 81) \u0026\u0026 (i \u003c\u003d 84))\n+\t\t\t|| ((i \u003e\u003d 103) \u0026\u0026 (i \u003c\u003d 106))) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#392: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1293:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#392: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1293:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#395: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1296:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#395: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1296:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                               ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 118\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 125\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 139\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 142\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 160\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 161\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 200\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 205\u0027\n#401: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1302:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#402: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1303:\n+\t\tif (((i \u003e\u003d 118) \u0026\u0026 (i \u003c\u003d 125)) || ((i \u003e\u003d 139) \u0026\u0026 (i \u003c\u003d 142))\n+\t\t\t|| ((i \u003e\u003d 160) \u0026\u0026 (i \u003c\u003d 161)) || ((i \u003e\u003d 200) \u0026\u0026 (i \u003c\u003d 205))) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#403: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1304:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#403: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1304:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#406: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1307:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#406: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1307:\n+\t\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"(%d %d %d)\",\n \t\t\t                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#412: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1313:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"\\n\");\n \t\t                   ^\n\nCHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)\n#412: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1313:\n+\t\tlen +\u003d snprintf(buf+len, bufLen-len, \"\\n\");\n \t\t                               ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#419: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1320:\n+static int mtk_mode_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#435: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1336:\n+static int mtk_ies_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#451: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1352:\n+static int mtk_smt_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#467: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1368:\n+static int mtk_pullen_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#483: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1384:\n+static int mtk_pullsel_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#499: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1400:\n+static int mtk_pullup_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#515: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1416:\n+static int mtk_pulldown_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#531: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1432:\n+static int mtk_drv_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int value)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#547: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1448:\n+static int mtk_pupd_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int pupd, unsigned int r1, unsigned int r0)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#571: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1472:\n+static int mtk_drv_adv_set(struct gpio_chip *chip, unsigned int gpio,\n+\tunsigned int en, unsigned int e1, unsigned int e0)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#595: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1496:\n+static ssize_t mtk_gpio_store_pin(struct device *dev,\n+\t\tstruct device_attribute *attr, const char *buf, size_t count)\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around hw-\u003echip\n#602: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1503:\n+\tstruct gpio_chip *chip \u003d \u0026(hw-\u003echip);\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#605: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1506:\n+\tif ((strncmp(buf, \"wr\", 2) \u003d\u003d 0)\n+\t    \u0026\u0026 (sscanf(buf+2, \"%d %x %x\", \u0026index, \u0026offset, \u0026val) \u003d\u003d 3)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#605: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1506:\n+\t    \u0026\u0026 (sscanf(buf+2, \"%d %x %x\", \u0026index, \u0026offset, \u0026val) \u003d\u003d 3)) {\n \t                  ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027index \u003d\u003d 0\u0027\n#606: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1507:\n+\t\tif ((index \u003d\u003d 0) \u0026\u0026 (offset \u003e 0xf60)) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027offset \u003e 0xf60\u0027\n#606: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1507:\n+\t\tif ((index \u003d\u003d 0) \u0026\u0026 (offset \u003e 0xf60)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#608: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1509:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#612: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1513:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#616: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1517:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#620: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1521:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#624: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1525:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#628: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1529:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#632: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1533:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#636: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1537:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#640: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1541:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#644: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1545:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#648: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1549:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#657: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1558:\n+\t} else if ((strncmp(buf, \"rr\", 2) \u003d\u003d 0)\n+\t    \u0026\u0026 (sscanf(buf+2, \"%d %x\", \u0026index, \u0026offset) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#657: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1558:\n+\t    \u0026\u0026 (sscanf(buf+2, \"%d %x\", \u0026index, \u0026offset) \u003d\u003d 2)) {\n \t                  ^\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027index \u003d\u003d 0\u0027\n#658: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1559:\n+\t\tif ((index \u003d\u003d 0) \u0026\u0026 (offset \u003e 0xf60)) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027offset \u003e 0xf60\u0027\n#658: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1559:\n+\t\tif ((index \u003d\u003d 0) \u0026\u0026 (offset \u003e 0xf60)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#660: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1561:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#664: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1565:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#668: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1569:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#672: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1573:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#676: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1577:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#680: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1581:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#684: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1585:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#688: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1589:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#692: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1593:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#696: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1597:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#700: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1601:\n+\t\t\tpr_err(\"index(%d),offset(0x%x) invalid.\\n\",\n+\t\t\t\tindex, offset);\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#706: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1607:\n+\t} else if ((strncmp(buf, \"mode\", 4) \u003d\u003d 0)\n+\t    \u0026\u0026 (sscanf(buf+4, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#706: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1607:\n+\t    \u0026\u0026 (sscanf(buf+4, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t                  ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#709: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1610:\n+\t} else if ((strncmp(buf, \"dir\", 3) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#709: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1610:\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#711: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1612:\n+\t\tval_set  \u003d mtk_pinmux_gpio_set_direction(pctldev,\n+\t\t\tNULL, pin, !(bool)val);\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#713: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1614:\n+\t} else if ((strncmp(buf, \"out\", 3) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#713: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1614:\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#715: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1616:\n+\t\tval_set  \u003d mtk_pinmux_gpio_set_direction(pctldev,\n+\t\t\tNULL, pin, false);\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#718: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1619:\n+\t} else if ((strncmp(buf, \"pullen\", 6) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#718: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1619:\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#721: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1622:\n+\t} else if ((strncmp(buf, \"pullsel\", 7) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+7, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#721: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1622:\n+\t\t   \u0026\u0026 (sscanf(buf+7, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#724: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1625:\n+\t} else if ((strncmp(buf, \"pullup\", 6) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#724: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1625:\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#727: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1628:\n+\t} else if ((strncmp(buf, \"pulldn\", 6) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#727: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1628:\n+\t\t   \u0026\u0026 (sscanf(buf+6, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#730: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1631:\n+\t} else if ((strncmp(buf, \"ies\", 3) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#730: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1631:\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#733: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1634:\n+\t} else if ((strncmp(buf, \"smt\", 3) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#733: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1634:\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#736: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1637:\n+\t} else if ((strncmp(buf, \"drv\", 3) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#736: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1637:\n+\t\t   \u0026\u0026 (sscanf(buf+3, \"%d %d\", \u0026pin, \u0026val) \u003d\u003d 2)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#739: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1640:\n+\t} else if ((strncmp(buf, \"pupd\", 4) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+4, \"%d %d %d %d\", \u0026pin, \u0026pupd, \u0026r1, \u0026r0) \u003d\u003d 4)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#739: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1640:\n+\t\t   \u0026\u0026 (sscanf(buf+4, \"%d %d %d %d\", \u0026pin, \u0026pupd, \u0026r1, \u0026r0) \u003d\u003d 4)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#742: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1643:\n+\t} else if ((strncmp(buf, \"drv_adv\", 7) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+7, \"%d %d %d %d\", \u0026pin, \u0026en, \u0026e1, \u0026e0) \u003d\u003d 4)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#742: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1643:\n+\t\t   \u0026\u0026 (sscanf(buf+7, \"%d %d %d %d\", \u0026pin, \u0026en, \u0026e1, \u0026e0) \u003d\u003d 4)) {\n \t\t                 ^\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#745: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1646:\n+\t} else if ((strncmp(buf, \"start\", 5) \u003d\u003d 0)\n+\t\t   \u0026\u0026 (sscanf(buf+5, \"%d\", \u0026val) \u003d\u003d 1)) {\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#745: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1646:\n+\t\t   \u0026\u0026 (sscanf(buf+5, \"%d\", \u0026val) \u003d\u003d 1)) {\n \t\t                 ^\n\nWARNING:DEVICE_ATTR_PERMS: DEVICE_ATTR unusual permissions \u00270664\u0027 used\n#755: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1656:\n+}\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!dev\"\n#768: FILE: drivers/pinctrl/mediatek/pinctrl-paris.c:1669:\n+\tif (dev \u003d\u003d NULL)\n\ntotal: 3 errors, 1 warnings, 141 checks, 770 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "011e5ce6_00baa755",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02d375db_d12d651c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38de80b6_c2dffd61",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b73251d_7a5810a1",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cbufLen\u003e",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f5cf18f2_dac6aeff",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around hw-\u003echip",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "521dc524_1a1909a9",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5d3ae0b_5e2222f6",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8c5d2fb_a33840ad",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af5b019c_37a85875",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d3a5ad9_f219b244",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c65683c_ca03d364",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d478087_f149def6",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5033e2bb_78536166",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a208eb7_ed67cf49",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8835e2b2_77dc119d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c8fe0fa_36898a5f",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cd20f74e_c3a97466",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "749bba52_d93469b1",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "819f9845_37af3aad",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3ccd917_1b17371a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe6a680d_2ef57e10",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e88e9e77_25dadc4c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7c2f32b5_995aec62",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98c5ae9d_f6703f62",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "64a86491_9db4d782",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f6951e2_557432c8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b5b3c35_a3f3e01a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d2a0e55_e4b927fd",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5869c48a_eba0a44b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bbc5159e_494372c3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0b031ee_232e591d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "706bdacf_d7b9ad44",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d2107411_9b81deae",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d3f3afc6_a11a5754",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cbf896bd_2ffe07ab",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6725be2f_079477a4",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d2ff1d7_47f2768e",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9534da87_d75dc07a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e786599f_123c630b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80692df9_f2cdc8ad",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027pull_sel \u003e\u003d 0\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "682cc5a8_6b01adc6",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8d82e0b_b9d73860",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f34965a0_04e644d3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89e0443f_b2fd671d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b6d68e8e_f577b987",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9e28f92a_a57199c8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1543ea69_f4bda548",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027?\u0027 (ctx:VxW)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e4abe708_bbbc07b5",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 48\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07c6d128_19300d21",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 106\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f466d9b6_87fe2508",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 51\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a923fd85_05c6f28c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 103\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "245a523a_d6173f82",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 84\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "87189a5c_a520dd88",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 81\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4b843d3_4579acae",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d10f0275_877ef6aa",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9e56f150_a837ffdc",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "71f97781_13e0cdec",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "13b4858e_0425ff95",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b8f317e_536b4879",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 200\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "52a6fb23_32a37b1d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 118\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8bffc0d6_21a456bc",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 205\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e42d774e_76318a79",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 142\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c31a481_69f0b110",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 160\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d7264f6_ab2997c3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003e\u003d 139\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "54a176b8_7496d991",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 125\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fd086842_a108d9f3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i \u003c\u003d 161\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "120eb255_7cc69e29",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cb8b37a5_89b6c2d2",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "43adf68d_950030b5",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9dcb02ad_f6c3713d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8858ebe4_01b3ea1a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8dce0f7_118af2a8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027-\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5660db1b_b81b0754",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b1d26847_49756c78",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1575a5fe_5e70968b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "78b45c93_8e8d02f8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92919f06_0f974c0a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "91bb0745_3ee724cd",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40c94467_15e202fd",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c61d59a_ee321580",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4225377e_bc7c89f3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "de69aecb_e5d12103",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38035cea_90352c52",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c5e036eb_f34cf92d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74446eb1_69a03c2b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around hw-\u003echip",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25b94e2d_c66b49e8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c2d064b0_56ba798c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9b093a10_f6ac9ab9",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027index \u003d\u003d 0\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6ca43f0_a99a78fe",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027offset \u003e 0xf60\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a16e5719_08b39dc0",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a6dd0fd_284abaec",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "431bcec4_1d6f8b64",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7e13ea3f_27b75fed",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe395fab_9b9eb9e6",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2355edb0_c6b16ad6",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ce67aff_2445d590",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b1e1e68_cf7ca18b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c5ba05e_c482323e",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12818eb8_fe29ef3c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c034ae88_7ab28d9d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a3beb1ff_9ae70d50",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "969d3b8c_b7253e5e",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e53eb3ab_f96bd3ef",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027index \u003d\u003d 0\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c82ba87_b33e699b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027offset \u003e 0xf60\u0027",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "407ee2f2_6754c7dd",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79669d52_ac4550df",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92115ff3_00e59b4c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "883f4f82_9019b5f1",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e5a9a190_7a95c30c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe212306_2f84ddff",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d28c1161_5d1d71fc",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "111c6640_f91c6878",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "15fa4d21_99f3b17b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d88882b_3e5a1a45",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e81c7ef6_9e61be62",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "45274832_b8bb57e8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c4f55868_e70bbe0c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7bf94a8e_8991230a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d3a21d5b_beeed247",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "96b2566e_00d214fd",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f094e32a_a5f40ce7",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79b3a402_0122b6a5",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c264e43_65105615",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d7b0913_ac73b348",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f974e284_060be16a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c74e0e1b_4795bfa8",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4955275c_e85ae1c9",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3dd2cedc_6b9d5d1c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d349fa5_191d19fc",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e4e73f3_70b32d02",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "be250b19_2b9310de",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b06f417e_16b96898",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "78d10bca_9c854b43",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a86fd40e_bf9dd597",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "006a33af_fdab247c",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1add2cd7_801f463d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "29a92ceb_283b68f3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d02d44e4_2c749d4b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d0fade4_411a346f",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cb244242_10406fa3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26f2fa08_d5f0a041",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5666ccee_9cd094f5",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7883b442_c5526f2b",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8ef3a17_f3ac1e8d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "WARNING:DEVICE_ATTR_PERMS: DEVICE_ATTR unusual permissions \u00270664\u0027 used",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8677c45_61fe53e7",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:13Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!dev\"",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

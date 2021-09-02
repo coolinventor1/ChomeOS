@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bb9c1ae0_f9cdc5ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:29Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n.\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec_drv_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec_vpu_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/vdec_msg_queue.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateful.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.o\n  CC [M]  drivers/media/platform/mtk-vcodec/venc/venc_vp8_if.o\n  CC [M]  drivers/media/platform/mtk-vcodec/venc/venc_h264_if.o\n  CHECK   drivers/media/platform/mtk-vcodec/vdec_drv_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec_vpu_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec_msg_queue.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateful.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c\n  CHECK   drivers/media/platform/mtk-vcodec/venc/venc_vp8_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c\n  CHECK   drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c\n  CHECK   drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c\n",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "87c17ca2_ebab9e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:29Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake[1]: *** Waiting for unfinished jobs....\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c: In function ‘vb2ops_vdec_stateless_buf_queue’:\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:306:28: warning: variable ‘dec_buf’ set but not used [-Wunused-but-set-variable]\n  306 |  struct mtk_video_dec_buf *dec_buf;\n      |                            ^~~~~~~\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c: In function ‘mtk_init_vdec_params’:\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:377:39: error: ‘MTK_VDEC_PURE_SIN_CORE’ undeclared (first use in this function); did you mean ‘MTK_VDEC_PURE_SINGLE_CORE’?\n  377 |  if (ctx-\u003edev-\u003evdec_pdata-\u003ehw_arch !\u003d MTK_VDEC_PURE_SIN_CORE)\n      |                                       ^~~~~~~~~~~~~~~~~~~~~~\n      |                                       MTK_VDEC_PURE_SINGLE_CORE\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:377:39: note: each undeclared identifier is reported only once for each function it appears in\nmake[4]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:26: warning: Function parameter or member \u0027sps\u0027 not described in \u0027mtk_h264_dec_slice_param\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:26: warning: Function parameter or member \u0027pps\u0027 not described in \u0027mtk_h264_dec_slice_param\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:26: warning: Function parameter or member \u0027scaling_matrix\u0027 not described in \u0027mtk_h264_dec_slice_param\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:26: warning: Function parameter or member \u0027decode_params\u0027 not described in \u0027mtk_h264_dec_slice_param\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:26: warning: Function parameter or member \u0027h264_dpb_info\u0027 not described in \u0027mtk_h264_dec_slice_param\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:71: warning: Function parameter or member \u0027h264_slice_params\u0027 not described in \u0027vdec_h264_vsi\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:92: warning: Function parameter or member \u0027h264_slice_param\u0027 not described in \u0027vdec_h264_slice_inst\u0027\ndrivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:92: warning: Function parameter or member \u0027dpb\u0027 not described in \u0027vdec_h264_slice_inst\u0027\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateful.c:654:35: warning: symbol \u0027mtk_vdec_8173_pdata\u0027 was not declared. Should it be static?\nmake[3]: *** [scripts/Makefile.build:497: drivers/media/platform/mtk-vcodec] Error 2\nmake[2]: *** [scripts/Makefile.build:497: drivers/media/platform] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/media] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

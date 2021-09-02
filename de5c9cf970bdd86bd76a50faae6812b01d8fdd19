@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7be838c6_11685686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:00:20Z",
+      "side": 1,
+      "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f76b16c_fe377671",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:00:20Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#52: FILE: drivers/platform/chrome/cros_ec_typec.c:912:\n+static int cros_typec_partner_psy_get_prop(struct power_supply *psy,\n+\t\tenum power_supply_property psp,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#66: FILE: drivers/platform/chrome/cros_ec_typec.c:926:\n+static int cros_typec_register_partner_psy(struct cros_typec_data *typec, int port_num,\n+\t\tconst struct ec_response_typec_status *resp_status)\n\nERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)\n\ntotal: 1 errors, 0 warnings, 2 checks, 75 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1b55b47c_d81b3ca4",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:00:20Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e9040d0_6ce52e4a",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:00:20Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "703ce077_0cc6f56f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 102 exceeds 100 columns\n#293: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2082:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP0_MDP_RDMA_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 102 exceeds 100 columns\n#294: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2083:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP0_MDP_WROT_VIDO_WDONE\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#295: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2084:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#296: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2085:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#297: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2086:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#298: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2087:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP1_MDP_WROT_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#299: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2088:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP2_MDP_WROT_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 101 exceeds 100 columns\n#300: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2089:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP3_MDP_WROT_SOF\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#301: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2090:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#302: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2091:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#303: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2092:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#304: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2093:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP1_MDP_WROT_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#305: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2094:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP2_MDP_WROT_FRAME_DONE\u003e,\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#306: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2095:\n+\t\t\t\t\t\t\t\t\u003cCMDQ_EVENT_VPP1_SVPP3_MDP_WROT_FRAME_DONE\u003e;\n\nERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)\n\ntotal: 1 errors, 14 warnings, 0 checks, 747 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07bc03fb_0dc89b1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4e93b30_ed5027b3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 102 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0dfb3e3_5e1db754",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 102 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0b5a2391_bf789596",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "154954dc_919fc518",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "35f808c8_59ebe458",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c237c95d_814a8ca4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fde26fa4_48ebf645",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c4a1b5a_9bdb5875",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 101 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ecbcf372_814d0deb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7cc95173_2e665754",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25c2d512_d605c964",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d244cc9_232940d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d363884_af605b8d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a3f71b59_39d56e9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:18:41Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "b8410e9905350aa4a4561f713d4b0740c9a7e2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

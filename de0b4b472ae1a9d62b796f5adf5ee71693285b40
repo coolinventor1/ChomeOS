@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f95e57f1_c65c6ae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#28: FILE: drivers/i2c/busses/i2c-mt65xx.c\n\nWARNING:LONG_LINE: line over 80 characters\n#64: FILE: drivers/i2c/busses/i2c-mt65xx.c:524:\n+\t\tret \u003d mtk_i2c_calculate_speed(i2c, clk_src, I2C_MAX_FAST_MODE_FREQ,\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i2c-\u003espeed_hz \u003e I2C_MAX_FAST_MODE_FREQ\u0027\n#73: FILE: drivers/i2c/busses/i2c-mt65xx.c:589:\n+\tif ((i2c-\u003espeed_hz \u003e I2C_MAX_FAST_MODE_FREQ) || (left_num \u003e\u003d 1))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027left_num \u003e\u003d 1\u0027\n#73: FILE: drivers/i2c/busses/i2c-mt65xx.c:589:\n+\tif ((i2c-\u003espeed_hz \u003e I2C_MAX_FAST_MODE_FREQ) || (left_num \u003e\u003d 1))\n\nWARNING:LONG_LINE: line over 80 characters\n#91: FILE: drivers/i2c/busses/i2c-mt65xx.c:806:\n+\tif (i2c-\u003eauto_restart \u0026\u0026 num \u003e\u003d 2 \u0026\u0026 i2c-\u003espeed_hz \u003e I2C_MAX_FAST_MODE_FREQ)\n\ntotal: 1 errors, 2 warnings, 2 checks, 65 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "569c4205_fd321d43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f796d8c_3f1c9bf3",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "523fb6d2_a7360f41",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027i2c-\u003espeed_hz \u003e I2C_MAX_FAST_MODE_FREQ\u0027",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d268eeeb_719148c6",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027left_num \u003e\u003d 1\u0027",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "329322b6_0c9952e5",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:27Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "de0b4b472ae1a9d62b796f5adf5ee71693285b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

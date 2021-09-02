@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8787080_e3fe5124",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:04:57Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#32: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:326:\n+\t\t\t\t\t0x120 1 0x124 1 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE)\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#33: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:327:\n+\t\t\t\t\t0x730 1 0x734 1 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE)\n\nERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Tinghan Shen \u003ctinghan.shen@mediatek.com\u003e\u0027\n\ntotal: 1 errors, 2 warnings, 0 checks, 203 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "4b9986aab361294dd079e0b16c3eccb896a6ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f39ddc72_a62d5216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:04:57Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Tinghan Shen \u003ctinghan.shen@mediatek.com\u003e\u0027",
+      "revId": "4b9986aab361294dd079e0b16c3eccb896a6ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6cebd543_365734f8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 62
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:04:57Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "4b9986aab361294dd079e0b16c3eccb896a6ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fcdf5080_b25350c2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 62
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:04:57Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "4b9986aab361294dd079e0b16c3eccb896a6ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

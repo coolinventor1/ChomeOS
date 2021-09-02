@@ -37,6 +37,44 @@
       "message": "WARNING:BAD_SIGN_OFF: Duplicate signature\n#14: \nSigned-off-by: Yong Wu \u003cyong.wu@mediatek.com\u003e\n\ntotal: 0 errors, 1 warnings, 0 checks, 58 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
       "revId": "636be5abd8489d36387fad13eaae62faeab667fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "64c19991_c6d13514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:44:37Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/iommu/mtk_iommu.o\n  CHECK   drivers/iommu/mtk_iommu.c\n  AR      drivers/iommu/built-in.a\n.\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "636be5abd8489d36387fad13eaae62faeab667fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07a01294_8e07933f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:44:37Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "636be5abd8489d36387fad13eaae62faeab667fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

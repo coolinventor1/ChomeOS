@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c0c02fe_f7239cc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e7f3a78_4ff73173",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07fec94b_ce164151",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:DEEP_INDENTATION: Too many leading tabs - consider code refactoring\n#249: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:789:\n+\t\t\t\t\t\tif (cpu_dai-\u003estream_active[conn-\u003estream_dir] \u003e 0) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#284: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:824:\n+\t\t\tif (!strcmp(runtime-\u003ecomponents[i]-\u003edriver-\u003ename,\n+\t\t\t    \"sof-audio-component\")) {\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#466: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1291:\n+                        dai_link-\u003ecodecs-\u003eof_node \u003d$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#466: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1291:\n+                        dai_link-\u003ecodecs-\u003eof_node \u003d$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#467: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1292:\n+                                of_parse_phandle(machine_node,$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#467: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1292:\n+                                of_parse_phandle(machine_node,$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#468: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1293:\n+                                                 \"mediatek,hdmi-codec\", 0);$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#468: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c:1293:\n+                                                 \"mediatek,hdmi-codec\", 0);$\n\nWARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully\n#485: FILE: sound/soc/sof/Kconfig:49:\n+config SND_SOC_SOF_MTK\n\nWARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully\n#522: FILE: sound/soc/sof/mediatek/Kconfig:3:\n+config SND_SOC_SOF_MTK_TOPLEVEL\n\nWARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully\n#532: FILE: sound/soc/sof/mediatek/Kconfig:13:\n+config SND_SOC_SOF_MT8195\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#541: FILE: sound/soc/sof/mediatek/Makefile\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#617: FILE: sound/soc/sof/mediatek/adsp_ipc.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1750: FILE: sound/soc/sof/mediatek/mt8195/mt8195.c\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#1945: FILE: sound/soc/sof/mediatek/mt8195/mt8195.c:191:\n+    adsp_ipi_request(sdev, 2, \u0026mt8195_debug_dsp_message);$\n\nWARNING:AVOID_EXTERNS: externs should be avoided in .c files\n#2728: FILE: sound/soc/sof/sof-of-dev.c:18:\n+extern struct snd_sof_dsp_ops sof_mt8195_ops;\n\ntotal: 6 errors, 9 warnings, 1 checks, 2676 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "15d440fa_6f6376f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "84d128db_bd6249d9",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:DEEP_INDENTATION: Too many leading tabs - consider code refactoring",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "684f5fe6_4f4d2f0f",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "086e493d_83bcc91e",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eeea7778_90827013",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80ec5d59_7d373741",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9713525c_cfefc27a",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef3e5e5b_9521afcd",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "979db6e9_717ffc44",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1944a29a_4c9a33f1",
+        "filename": "sound/soc/sof/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4ceacad_5ed70ed8",
+        "filename": "sound/soc/sof/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0829d16_6209f372",
+        "filename": "sound/soc/sof/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee548e1c_481a5b21",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36688a5f_b5ef36ee",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:23:07Z",
+      "side": 1,
+      "message": "WARNING:AVOID_EXTERNS: externs should be avoided in .c files",
+      "revId": "2d0d99ec1a10f559641e81e989ec423f24524549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

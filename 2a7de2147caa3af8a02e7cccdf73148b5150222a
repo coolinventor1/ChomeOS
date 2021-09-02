@@ -3,6 +3,96 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c0cf096f_af463181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T02:36:45Z",
+      "side": 1,
+      "message": "\u003e WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027\n\nPlease fix.",
+      "parentUuid": "6644c618_aded4ac5",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f5d342_a7c3d760",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T02:36:45Z",
+      "side": 1,
+      "message": "\u003e WARNING:BAD_SIGN_OFF: Duplicate signature\n\u003e #33: \n\u003e Reviewed-by: Grant Grundler \u003cgrundler@chromium.org\u003e\n\u003e \n\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #72: FILE: drivers/net/usb/r8152.c:3219:\n\u003e +\t\t\t\tif (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) \u0026\n\u003e \n\u003e WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027\n\u003e \n\u003e total: 0 errors, 3 warnings, 0 checks, 107 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "23137bf0_9510969f",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714105c8_86d71c67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T02:36:45Z",
+      "side": 1,
+      "message": "\u003e WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027\n\nPlease fix.",
+      "parentUuid": "6644c618_aded4ac5",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763072b6_eb5f6e4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T02:36:45Z",
+      "side": 1,
+      "message": "\u003e WARNING:BAD_SIGN_OFF: Duplicate signature\n\u003e #33: \n\u003e Reviewed-by: Grant Grundler \u003cgrundler@chromium.org\u003e\n\u003e \n\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #72: FILE: drivers/net/usb/r8152.c:3219:\n\u003e +\t\t\t\tif (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) \u0026\n\u003e \n\u003e WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027alvinsa_chen \u003calvinsa_chen@compal.corp-partner.google.com\u003e\u0027\n\u003e \n\u003e total: 0 errors, 3 warnings, 0 checks, 107 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "23137bf0_9510969f",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96616d6_765b1148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T02:36:45Z",
+      "side": 1,
+      "message": "\u003e WARNING:BAD_SIGN_OFF: Duplicate signature\n\nPlease fix.",
+      "parentUuid": "b60de85c_3ea7f034",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "29340b48_6c62b171",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 10

@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 45 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "52d2e3025db7be3314335018abe52d03ba75a194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c61480ce_561b4c46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:43:20Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/net/wireless/realtek/rtw88/main.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/mac80211.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/debug.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/tx.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/mac.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/phy.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/coex.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/fw.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/ps.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/wow.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/tx.c\n  CHECK   drivers/net/wireless/realtek/rtw88/mac80211.c\n  CHECK   drivers/net/wireless/realtek/rtw88/ps.c\n  CHECK   drivers/net/wireless/realtek/rtw88/debug.c\n  CHECK   drivers/net/wireless/realtek/rtw88/main.c\n  CHECK   drivers/net/wireless/realtek/rtw88/mac.c\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  CHECK   drivers/net/wireless/realtek/rtw88/phy.c\n  CHECK   drivers/net/wireless/realtek/rtw88/fw.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/net/wireless/realtek/rtw88/coex.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  Building modules, stage 2.\n  MODPOST 263 modules\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.ko\n",
+      "revId": "52d2e3025db7be3314335018abe52d03ba75a194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "39122725_87d5da4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:43:20Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/net/wireless/realtek/rtw88/debug.c: In function ‘rtw_debug_get_mac_page’:\ndrivers/net/wireless/realtek/rtw88/debug.c:484:6: warning: variable ‘val’ set but not used [-Wunused-but-set-variable]\n  484 |  u32 val;\n      |      ^~~\ndrivers/net/wireless/realtek/rtw88/debug.c: In function ‘rtw_debug_get_bb_page’:\ndrivers/net/wireless/realtek/rtw88/debug.c:504:6: warning: variable ‘val’ set but not used [-Wunused-but-set-variable]\n  504 |  u32 val;\n      |      ^~~\ndrivers/net/wireless/realtek/rtw88/phy.c: In function ‘rtw_phy_get_tx_power_limit’:\ndrivers/net/wireless/realtek/rtw88/phy.c:2054:11: warning: comparison is always true due to limited range of data type [-Wtype-limits]\n 2054 |  if (rate \u003e\u003d DESC_RATE1M \u0026\u0026 rate \u003c\u003d DESC_RATE11M)\n      |           ^~\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c: In function ‘rtw8822c_dpk_dc_corr_check’:\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c:3265:5: warning: variable ‘corr_val’ set but not used [-Wunused-but-set-variable]\n 3265 |  u8 corr_val, corr_idx;\n      |     ^~~~~~~~\ndrivers/net/wireless/realtek/rtw88/pci.c:1677:5: warning: no previous prototype for ‘rtw_pci_probe’ [-Wmissing-prototypes]\n 1677 | int rtw_pci_probe(struct pci_dev *pdev,\n      |     ^~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/pci.c:1760:6: warning: no previous prototype for ‘rtw_pci_remove’ [-Wmissing-prototypes]\n 1760 | void rtw_pci_remove(struct pci_dev *pdev)\n      |      ^~~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/pci.c:1783:6: warning: no previous prototype for ‘rtw_pci_shutdown’ [-Wmissing-prototypes]\n 1783 | void rtw_pci_shutdown(struct pci_dev *pdev)\n      |      ^~~~~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/rtw8822b.c:2497:22: warning: symbol \u0027rtw8822b_hw_spec\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1511:1: warning: symbol \u0027rtw_pm_ops\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1677:5: warning: symbol \u0027rtw_pci_probe\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1760:6: warning: symbol \u0027rtw_pci_remove\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1783:6: warning: symbol \u0027rtw_pci_shutdown\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c:5283:22: warning: symbol \u0027rtw8822c_hw_spec\u0027 was not declared. Should it be static?\n",
+      "revId": "52d2e3025db7be3314335018abe52d03ba75a194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

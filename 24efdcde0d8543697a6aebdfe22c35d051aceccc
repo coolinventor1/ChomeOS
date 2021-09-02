@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "132eba67_5fad579a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n#42: FILE: drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c:532:\n+\t\t\tDC_LOG_DEBUG(\"HDMI source 30BPP deep color depth\"  \\\n\nWARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n#48: FILE: drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c:538:\n+\t\t\tDC_LOG_DEBUG(\"HDMI source 30BPP deep color depth\"  \\\n\nWARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n#57: FILE: drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c:547:\n+\t\t\tDC_LOG_DEBUG(\"HDMI source 36BPP deep color depth\"  \\\n\nWARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n#63: FILE: drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c:553:\n+\t\t\tDC_LOG_DEBUG(\"HDMI source 36BPP deep color depth\"  \\\n\nWARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations\n#71: FILE: drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c:561:\n+\t\tDC_LOG_DEBUG(\"HDMI source deep color depth enabled in\"  \\\n\ntotal: 0 errors, 5 warnings, 0 checks, 43 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "27be41b4_4f4246f7",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af8ff762_a65f6957",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d91cf2f_12041344",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b376a064_009bc839",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80a8a1d4_c79d099c",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn10/dcn10_stream_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:05:57Z",
+      "side": 1,
+      "message": "WARNING:LINE_CONTINUATIONS: Avoid unnecessary line continuations",
+      "revId": "24efdcde0d8543697a6aebdfe22c35d051aceccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

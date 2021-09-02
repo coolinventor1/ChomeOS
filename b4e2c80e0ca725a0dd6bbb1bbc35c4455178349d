@@ -1,0 +1,859 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c8d8d071_5d383ffa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Can Zeng \u003ccan.zeng@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Can Zeng \u003ccan.zeng@mediatek.com\u003e\u0027",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62717d09_86b30326",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!mtk_global_dpi\"\n#106: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:392:\n+\tif (mtk_global_dpi \u003d\u003d NULL)\n\nCHECK:BOOL_COMPARISON: Using comparison to true is error prone\n#110: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:396:\n+\tif (enable \u003d\u003d true)\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#149: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:442:\n+#if 0\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!dpi-\u003eencoder.bridge\"\n#150: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:443:\n+\tif (dpi-\u003eencoder.bridge \u003d\u003d NULL) {\n\nCHECK:BOOL_COMPARISON: Using comparison to true is error prone\n#156: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:449:\n+\tif (dpi-\u003ebypass_matrix !\u003d true) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#158: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:451:\n+\t\tget_hdmi_colorspace_colorimetry(\u0026dpi-\u003ebridge,\n+\t\t\t\u0026colorspace, \u0026colorimtery, \u0026extended_colorimetry,\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_DEFAULT\u0027\n#162: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:455:\n+\t\t\tif ((quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_DEFAULT) ||\n+\t\t\t\t(quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_LIMITED)) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_LIMITED\u0027\n#162: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:455:\n+\t\t\tif ((quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_DEFAULT) ||\n+\t\t\t\t(quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_LIMITED)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#163: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:456:\n+\t\t\tif ((quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_DEFAULT) ||\n+\t\t\t\t(quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_LIMITED)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#222: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:515:\n+\t\tpr_notice(\"Not HDR mode, in_format\u003d%d, out_format\u003d%d\\n\",\n+\t\t\tdpi-\u003ein_format, dpi-\u003eout_format);\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027dpi-\u003ein_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_RGB\u0027\n#223: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:516:\n+\t\tif ((dpi-\u003ein_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_RGB) \u0026\u0026\n+\t\t(dpi-\u003eout_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_JPEG)) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027dpi-\u003eout_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_JPEG\u0027\n#223: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:516:\n+\t\tif ((dpi-\u003ein_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_RGB) \u0026\u0026\n+\t\t(dpi-\u003eout_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_JPEG)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#224: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:517:\n+\t\tif ((dpi-\u003ein_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_RGB) \u0026\u0026\n+\t\t(dpi-\u003eout_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_JPEG)) {\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#326: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:619:\n+#if 0\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#328: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:621:\n+static void mtk_dpi_set_input_format(bool bypass_matrix,\n+\t\t\t\tenum mtk_dpi_internal_matrix in_format)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#349: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:647:\n+\tregmap_update_bits(dpi-\u003evdosys1_regmap,\n+\t\tdpi-\u003evdosys1_offset + VDOSYS1_DUMMY0, DPI_ON, ~DPI_ON);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#358: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:672:\n+\tregmap_update_bits(dpi-\u003evdosys1_regmap,\n+\t\tdpi-\u003evdosys1_offset + VDOSYS1_DUMMY0, DPI_ON, DPI_ON);\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#450: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:792:\n+ ^I* 1. BT601 YCbCr -\u003e RGB full$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#450: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:792:\n+ ^I* 1. BT601 YCbCr -\u003e RGB full$\n\nWARNING:BLOCK_COMMENT_STYLE: Block comments should align the * on each line\n#450: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:792:\n+\t/* DPI do conversion in following cases:\n+ \t* 1. BT601 YCbCr -\u003e RGB full\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#451: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:793:\n+ ^I* 2. BT601 YCbCr -\u003e RGB limited$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#451: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:793:\n+ ^I* 2. BT601 YCbCr -\u003e RGB limited$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#452: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:794:\n+ ^I* 3. BT709 YCbCr -\u003e RGB full$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#452: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:794:\n+ ^I* 3. BT709 YCbCr -\u003e RGB full$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#453: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:795:\n+ ^I* 4. BT709 YCbCr -\u003e RGB limited$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#453: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:795:\n+ ^I* 4. BT709 YCbCr -\u003e RGB limited$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#454: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:796:\n+ ^I* 5. BT2020 YCbCr -\u003e RGB full$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#454: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:796:\n+ ^I* 5. BT2020 YCbCr -\u003e RGB full$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#455: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:797:\n+ ^I* 6. BT2020 YCbCr -\u003e RGB limited$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#455: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:797:\n+ ^I* 6. BT2020 YCbCr -\u003e RGB limited$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#456: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:798:\n+ ^I* 7. specical case: Dolby Vision: bypass$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#456: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:798:\n+ ^I* 7. specical case: Dolby Vision: bypass$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#457: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:799:\n+ ^I* in other cases, DPI just bypass conversion, and front-ended module$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#457: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:799:\n+ ^I* in other cases, DPI just bypass conversion, and front-ended module$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#458: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:800:\n+ ^I* shall convert the content to right format prior to DPI$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#458: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:800:\n+ ^I* shall convert the content to right format prior to DPI$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#459: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:801:\n+ ^I*/$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#459: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:801:\n+ ^I*/$\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#492: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:979:\n+#if 0\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#591: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:1133:\n+\tregmap \u003d syscon_regmap_lookup_by_phandle(pdev-\u003edev.of_node,\n+\t\t\t\"mediatek,vdosys1-dpi\");\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#593: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:1135:\n+\tret \u003d of_property_read_u32_index(pdev-\u003edev.of_node,\n+\t\t\t\"mediatek,vdosys1-dpi\", 1,\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#708: FILE: drivers/gpu/drm/mediatek/mtk_drm_drv.c:746:\n+          .data \u003d (void *)MTK_DPI },$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#708: FILE: drivers/gpu/drm/mediatek/mtk_drm_drv.c:746:\n+          .data \u003d (void *)MTK_DPI },$\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Can Zeng \u003ccan.zeng@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Can Zeng \u003ccan.zeng@mediatek.com\u003e\u0027\n\ntotal: 11 errors, 16 warnings, 17 checks, 658 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef6a10ec_aa11bbbf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!mtk_global_dpi\"",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c1fe86b7_674831b6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:BOOL_COMPARISON: Using comparison to true is error prone",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f882368_483e3f83",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36d7ea1e_cb39cbb2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!dpi-\u003eencoder.bridge\"",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "82431540_9a2ae453",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:BOOL_COMPARISON: Using comparison to true is error prone",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b1b415e4_29995383",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8502dd6_1720834b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_DEFAULT\u0027",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07074991_c60962d0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027quantization_range \u003d\u003d HDMI_QUANTIZATION_RANGE_LIMITED\u0027",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2785d1db_51eeb614",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f84bdec_9332c048",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eb7b5334_c5b3f9b1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027dpi-\u003ein_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_RGB\u0027",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3290a869_62345f24",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027dpi-\u003eout_format \u003d\u003d MTK_DPI_INT_MATRIX_COLOR_FORMAT_JPEG\u0027",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e7cd2771_bc6d011f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "219273a2_b639bf68",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "edf9b24a_89d5ec57",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "384537b4_9dc1e180",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8407d044_af4be9fc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4fe4173b_a158b921",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aebc9755_ba30f854",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cea461e7_8a99756a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:BLOCK_COMMENT_STYLE: Block comments should align the * on each line",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f9dd0001_7a18193d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c196f543_9d43ad6e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0da3ff9_cde7619c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "93574eea_c64b9a48",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b2cfc7cf_153f466d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e739e4b3_41e26b89",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "485d3c8e_3f72f090",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c4ae43c_8af9e99c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "314ed7de_0545cce5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8f8891b_8fa12952",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "216feed9_c81777cc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "05859fa8_5afee879",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "543349a0_544325ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c19bb23e_a1ce2929",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3faca758_0eedd463",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "993719ae_b4a447ee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74269437_5e8cd88c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df2b57d0_dcafb570",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5aedc155_40fb94cf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8f6aa00_5fe1a22c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e9774731_e2610b84",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e96369b5_5b60042e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "72174d21_7b12fb48",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:59Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "b4e2c80e0ca725a0dd6bbb1bbc35c4455178349d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

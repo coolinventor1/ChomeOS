@@ -37,6 +37,25 @@
       "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 0 checks, 101 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
       "revId": "833940dbe62a540c978d37da6b49c4000d4022f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d6d58b9c_0e9e45fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:59:39Z",
+      "side": 1,
+      "message": "ireless/realtek/rtw88/rtw88_core.o\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  AR      drivers/media/platform/camx/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  CC [M]  drivers/media/platform/qcom/venus/venc_ctrls.o\n  AR      drivers/net/wireless/realtek/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/net/wireless/rsi/built-in.a\n  AR      drivers/net/wireless/st/built-in.a\n  AR      drivers/net/wireless/ti/built-in.a\n  AR      drivers/net/wireless/zydas/built-in.a\n  CC [M]  drivers/net/wireless/rndis_wlan.o\n  CC [M]  drivers/net/wireless/mac80211_hwsim.o\n  AR      drivers/net/wireless/quantenna/built-in.a\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00leds.c\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2x00usb.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  LD [M]  drivers/net/wireless/ralink/rt2x00/rt2x00lib.o\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800usb.c\n  AR      drivers/media/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/rndis_wlan.c\n  CHECK   drivers/net/wireless/mac80211_hwsim.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800lib.c\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "833940dbe62a540c978d37da6b49c4000d4022f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

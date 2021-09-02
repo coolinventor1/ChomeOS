@@ -248,6 +248,291 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "15f86e0e_2f8ab1c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-asurada-rev0.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-asurada-rev1.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-evb.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-hayato-rev1.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-spherion-rev0.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dtb\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  UPD     kernel/config_data\n  GZIP    kernel/config_data.gz\n  CC [M]  kernel/configs.o\n  CHECK   kernel/configs.c\n  CC      drivers/soc/mediatek/systracker/mt8192/systracker_platform.o\n  CC      drivers/soc/mediatek/systracker/systracker_interface_v2.o\n  CHECK   drivers/soc/mediatek/systracker/mt8192/systracker_platform.c\n  AR      drivers/soc/mediatek/systracker/mt8192/built-in.a\n  CHECK   drivers/soc/mediatek/systracker/systracker_interface_v2.c\n  AR      drivers/soc/mediatek/systracker/built-in.a\n  AR      drivers/soc/mediatek/built-in.a\n  AR      drivers/soc/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  LD [M]  kernel/configs.ko\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f87e998c_a6a9823f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "stderr:\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\narch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\narch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:203:6: warning: no previous prototype for ‘systracker_reset_default’ [-Wmissing-prototypes]\n  203 | void systracker_reset_default(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:220:14: warning: no previous prototype for ‘systracker_timeout_value_default’ [-Wmissing-prototypes]\n  220 | unsigned int systracker_timeout_value_default(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:226:14: warning: no previous prototype for ‘systracker_timeout2_value_default’ [-Wmissing-prototypes]\n  226 | unsigned int systracker_timeout2_value_default(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:232:14: warning: no previous prototype for ‘systracker_timeout_value’ [-Wmissing-prototypes]\n  232 | unsigned int systracker_timeout_value(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:237:14: warning: no previous prototype for ‘systracker_timeout2_value’ [-Wmissing-prototypes]\n  237 | unsigned int systracker_timeout2_value(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:242:6: warning: no previous prototype for ‘systracker_enable_default’ [-Wmissing-prototypes]\n  242 | void systracker_enable_default(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:277:6: warning: no previous prototype for ‘enable_systracker’ [-Wmissing-prototypes]\n  277 | void enable_systracker(void)\n      |      ^~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:296:5: warning: no previous prototype for ‘systracker_test_init’ [-Wmissing-prototypes]\n  296 | int systracker_test_init(void)\n      |     ^~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c: In function ‘tracker_dump’:\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:317:15: warning: variable ‘entry_tid’ set but not used [-Wunused-but-set-variable]\n  317 |  unsigned int entry_tid;\n      |               ^~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c: At top level:\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:546:6: warning: no previous prototype for ‘systracker_wp_test’ [-Wmissing-prototypes]\n  546 | void systracker_wp_test(void)\n      |      ^~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:555:6: warning: no previous prototype for ‘systracker_read_timeout_test’ [-Wmissing-prototypes]\n  555 | void systracker_read_timeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:566:6: warning: no previous prototype for ‘systracker_write_timeout_test’ [-Wmissing-prototypes]\n  566 | void systracker_write_timeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:577:6: warning: no previous prototype for ‘systracker_timeout_withrecord_test’ [-Wmissing-prototypes]\n  577 | void systracker_timeout_withrecord_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:591:6: warning: no previous prototype for ‘systracker_notimeout_test’ [-Wmissing-prototypes]\n  591 | void systracker_notimeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/mt8192/systracker_platform.c:16:14: warning: symbol \u0027p1_set\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/mt8192/systracker_platform.c:17:14: warning: symbol \u0027p1_clr\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/mt8192/systracker_platform.c:18:14: warning: symbol \u0027mm_area1\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/mt8192/systracker_platform.c:19:14: warning: symbol \u0027wp_ptr\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:22:5: warning: symbol \u0027systracker_irq\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:23:28: warning: symbol \u0027track_config\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:24:27: warning: symbol \u0027track_entry\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:203:6: warning: symbol \u0027systracker_reset_default\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:220:14: warning: symbol \u0027systracker_timeout_value_default\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:226:14: warning: symbol \u0027systracker_timeout2_value_default\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:232:14: warning: symbol \u0027systracker_timeout_value\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:237:14: warning: symbol \u0027systracker_timeout2_value\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:242:6: warning: symbol \u0027systracker_enable_default\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:277:6: warning: symbol \u0027enable_systracker\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:296:5: warning: symbol \u0027systracker_test_init\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:461:1: warning: symbol \u0027driver_attr_tracker_run\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:546:6: warning: symbol \u0027systracker_wp_test\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:555:6: warning: symbol \u0027systracker_read_timeout_test\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:566:6: warning: symbol \u0027systracker_write_timeout_test\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:577:6: warning: symbol \u0027systracker_timeout_withrecord_test\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:591:6: warning: symbol \u0027systracker_notimeout_test\u0027 was not declared. Should it be static?\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:652:1: warning: symbol \u0027driver_attr_test_suit\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ae1230a4_426dd318",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:283.29-287.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/trip-point@0: node has a unit name, but no reg property\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "afb40441_25e37579",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:289.22-293.7: Warning (unit_address_vs_reg): /thermal-zones/soc_max/trips/target@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1324.24-1342.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/mmc1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1470.21-1481.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi1@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:1483.21-1491.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/spi5@0: node has a unit name, but no reg property\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f5bade97_5df93cac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:430.48-434.5: Warning (simple_bus_reg): /soc/performance-controller@0011bc00: simple-bus unit address format error, expected \"11bc10\"\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "75c099cb_7b9f8a44",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:438.4-27: Warning (interrupts_property): /soc/bus_dbg@10208000:#interrupt-cells: size is (12), expected multiple of 16\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:506.9-516.5: Warning (graph_child_address): /soc/i2c7@11d00000/anx7625@58/ports: graph node has single child node \u0027port@0\u0027, #address-cells/#size-cells are not necessary\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa560185_51c6c330",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:824.23-840.5: Warning (unique_unit_address): /soc/lvts@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "052516ad_4c675415",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1159.37-1163.6: Warning (pci_device_reg): /soc/pcie@11230000/interrupt-controller: missing PCI reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:646.4-647.53: Warning (pci_device_reg): /soc/pcie@11230000/pcie@0,0/rtw_wifi@0,0:reg: PCI reg address is not configuration space\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "945cb936_16a287c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1187.24-1189.6: Warning (unit_address_vs_reg): /soc/efuse@11c10000/data1: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:518.12-528.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux0: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:530.12-540.5: Warning (unit_address_vs_reg): /soc/i2c7@11d00000/anx7625@58/anx_mux1: node has a reg or ranges property, but no unit name\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "203d92ba_90f01008",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (simple_bus_reg): /soc/usb-phy@11e40000: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192.dtsi:1331.28-1354.5: Warning (unit_address_vs_reg): /soc/usb-phy@11e40000: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:345.16-351.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@0: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:352.16-355.4: Warning (unit_address_vs_reg): /soc/mali@13000000/power_model@1: node has a unit name, but no reg property\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:295.36-299.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:301.58-304.5: Warning (unit_address_vs_reg): /reserved-memory/wifi_restricted_dma_region: node has a reg or ranges property, but no unit name\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "56d22218_16e46e89",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1481.29-1618.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d35dd9a2_44303b81",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1767.22-1778.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14010000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi:326.7-338.3\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0a2ad721_03c96235",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1868.37-1889.5: Warning (simple_bus_reg): /soc/vcodec_lat@0x16010000: simple-bus unit address format error, expected \"16010000\"\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebf119ed_64b29c86",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1891.39-1915.5: Warning (simple_bus_reg): /soc/vcodec_core@0x16025000: simple-bus unit address format error, expected \"16025000\"\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bbd52d6b_3ae7db85",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/mediatek/mt8192.dtsi:1968.33-1989.5: Warning (simple_bus_reg): /soc/vcodec@0x17020000: simple-bus unit address format error, expected \"17020000\"\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
@@ -263,6 +548,139 @@
       "writtenOn": "2021-09-02T04:03:43Z",
       "side": 1,
       "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ba59e4e_02d8caf0",
+        "filename": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c:16:14: warning: symbol \u0027p1_set\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0559b0a3_e2848b6c",
+        "filename": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c:17:14: warning: symbol \u0027p1_clr\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d125a8a2_c1999b66",
+        "filename": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c:18:14: warning: symbol \u0027mm_area1\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60959252_cc58345b",
+        "filename": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c:19:14: warning: symbol \u0027wp_ptr\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d9a9f65d_a24ab5c7",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:22:5: warning: symbol \u0027systracker_irq\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8bbdc469_320ba124",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:23:28: warning: symbol \u0027track_config\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3758d834_8729e9e5",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:24:27: warning: symbol \u0027track_entry\u0027 was not declared. Should it be static?\n",
       "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -320,6 +738,177 @@
       "writtenOn": "2021-09-02T04:03:43Z",
       "side": 1,
       "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0cdea31_7c0ef620",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:203:6: warning: no previous prototype for ‘systracker_reset_default’ [-Wmissing-prototypes]\n  203 | void systracker_reset_default(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:203:6: warning: symbol \u0027systracker_reset_default\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b5f1321_9f5179ed",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:220:14: warning: no previous prototype for ‘systracker_timeout_value_default’ [-Wmissing-prototypes]\n  220 | unsigned int systracker_timeout_value_default(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:220:14: warning: symbol \u0027systracker_timeout_value_default\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1bfd11c5_96118da7",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:226:14: warning: no previous prototype for ‘systracker_timeout2_value_default’ [-Wmissing-prototypes]\n  226 | unsigned int systracker_timeout2_value_default(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:226:14: warning: symbol \u0027systracker_timeout2_value_default\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "392433ea_76c0eee2",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:232:14: warning: no previous prototype for ‘systracker_timeout_value’ [-Wmissing-prototypes]\n  232 | unsigned int systracker_timeout_value(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:232:14: warning: symbol \u0027systracker_timeout_value\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02d0f278_2cebb95c",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:237:14: warning: no previous prototype for ‘systracker_timeout2_value’ [-Wmissing-prototypes]\n  237 | unsigned int systracker_timeout2_value(void)\n      |              ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:237:14: warning: symbol \u0027systracker_timeout2_value\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8c2c6dbc_a13751b9",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:242:6: warning: no previous prototype for ‘systracker_enable_default’ [-Wmissing-prototypes]\n  242 | void systracker_enable_default(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:242:6: warning: symbol \u0027systracker_enable_default\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dcccdd89_248b5a2e",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:277:6: warning: no previous prototype for ‘enable_systracker’ [-Wmissing-prototypes]\n  277 | void enable_systracker(void)\n      |      ^~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:277:6: warning: symbol \u0027enable_systracker\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dd49fe47_3b97b2c7",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:296:5: warning: no previous prototype for ‘systracker_test_init’ [-Wmissing-prototypes]\n  296 | int systracker_test_init(void)\n      |     ^~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c: In function ‘tracker_dump’:\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:296:5: warning: symbol \u0027systracker_test_init\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "460ca6ee_178610b1",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:317:15: warning: variable ‘entry_tid’ set but not used [-Wunused-but-set-variable]\n  317 |  unsigned int entry_tid;\n      |               ^~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c: At top level:\n",
       "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -457,6 +1046,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e27fdab0_8f856b9a",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:461:1: warning: symbol \u0027driver_attr_tracker_run\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
@@ -491,6 +1099,120 @@
       "writtenOn": "2021-09-02T04:03:43Z",
       "side": 1,
       "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "060d8671_3e468482",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:546:6: warning: no previous prototype for ‘systracker_wp_test’ [-Wmissing-prototypes]\n  546 | void systracker_wp_test(void)\n      |      ^~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:546:6: warning: symbol \u0027systracker_wp_test\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "717bc22a_8cc1b89b",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:555:6: warning: no previous prototype for ‘systracker_read_timeout_test’ [-Wmissing-prototypes]\n  555 | void systracker_read_timeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:555:6: warning: symbol \u0027systracker_read_timeout_test\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ad8b91dd_e5603484",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:566:6: warning: no previous prototype for ‘systracker_write_timeout_test’ [-Wmissing-prototypes]\n  566 | void systracker_write_timeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:566:6: warning: symbol \u0027systracker_write_timeout_test\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f30f65d2_f3e9827e",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:577:6: warning: no previous prototype for ‘systracker_timeout_withrecord_test’ [-Wmissing-prototypes]\n  577 | void systracker_timeout_withrecord_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:577:6: warning: symbol \u0027systracker_timeout_withrecord_test\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "553eadae_652e7421",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:591:6: warning: no previous prototype for ‘systracker_notimeout_test’ [-Wmissing-prototypes]\n  591 | void systracker_notimeout_test(void)\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/soc/mediatek/systracker/systracker_interface_v2.c:591:6: warning: symbol \u0027systracker_notimeout_test\u0027 was not declared. Should it be static?\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af200413_262621df",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:18:31Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/systracker/systracker_interface_v2.c:652:1: warning: symbol \u0027driver_attr_test_suit\u0027 was not declared. Should it be static?\n",
       "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

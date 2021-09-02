@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f11397b_1ca83a7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:15Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#68: FILE: drivers/i2c/busses/i2c-mt65xx.c:740:\n+static int mtk_i2c_set_speed_default_timing(struct mtk_i2c *i2c, unsigned int parent_clk)\n\nWARNING:LONG_LINE: line over 80 characters\n#86: FILE: drivers/i2c/busses/i2c-mt65xx.c:758:\n+\t\tret \u003d mtk_i2c_calculate_speed(i2c, clk_src, I2C_MAX_FAST_MODE_FREQ,\n\nWARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Daolong Zhu \u003cjg_daolongzhu@mediatek.corp-partner.google.com\u003e\u0027\n\ntotal: 0 errors, 3 warnings, 0 checks, 117 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "171d97ee3ac380568fe5895bad04a7851ec9e22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "77833815_c447e328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:15Z",
+      "side": 1,
+      "message": "WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Daolong Zhu \u003cjg_daolongzhu@mediatek.corp-partner.google.com\u003e\u0027",
+      "revId": "171d97ee3ac380568fe5895bad04a7851ec9e22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4112979_cdb168ee",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:15Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "171d97ee3ac380568fe5895bad04a7851ec9e22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f00511c8_156001da",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:14:15Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "171d97ee3ac380568fe5895bad04a7851ec9e22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

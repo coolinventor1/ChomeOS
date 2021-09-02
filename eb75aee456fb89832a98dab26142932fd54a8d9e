@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f3028d7_f961f7e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:32Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#52: FILE: drivers/clk/mediatek/clk-mt8195-vdo0.c:101:\n+\tmtk_clk_register_gates(node, vdo0_clks, ARRAY_SIZE(vdo0_clks),\n+\t\t\tclk_data);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#96: FILE: drivers/clk/mediatek/clk-mt8195-vdo1.c:118:\n+\tmtk_clk_register_gates(node, vdo1_clks, ARRAY_SIZE(vdo1_clks),\n+\t\t\tclk_data);\n\ntotal: 0 errors, 0 warnings, 2 checks, 77 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "eb75aee456fb89832a98dab26142932fd54a8d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bfbfeb0d_094a1819",
+        "filename": "drivers/clk/mediatek/clk-mt8195-vdo0.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:32Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "eb75aee456fb89832a98dab26142932fd54a8d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "84d71388_863fbef0",
+        "filename": "drivers/clk/mediatek/clk-mt8195-vdo1.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:32Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "eb75aee456fb89832a98dab26142932fd54a8d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

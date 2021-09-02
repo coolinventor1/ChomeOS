@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9a8a7d00_f765b987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:53Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#89: FILE: sound/soc/intel/skylake/skl-messages.c:879:\n+\t\tparam_size \u003d sizeof(struct skl_base_cfg) + sizeof(struct skl_base_cfg_ext);\n\ntotal: 0 errors, 1 warnings, 0 checks, 91 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "5928e3110441bddcb809e55f890bcd8306652036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49b8f058_c3af6fe6",
+        "filename": "sound/soc/intel/skylake/skl-messages.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:53Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "5928e3110441bddcb809e55f890bcd8306652036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

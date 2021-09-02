@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 4 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "c62bb40f3e6a6da172312cd25721c9038bd4397a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1389710_e4e4c4c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:41:05Z",
+      "side": 1,
+      "message": " drivers/scsi/scsi_sysctl.o\n  CHECK   drivers/scsi/scsicam.c\n  CC      drivers/scsi/ufs/ufshcd-pltfrm.o\n  CHECK   drivers/scsi/scsi_ioctl.c\n  CHECK   drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c\n  CHECK   drivers/gpu/drm/msm/dsi/phy/dsi_phy.c\n  CHECK   drivers/scsi/scsi_lib_dma.c\n  CHECK   drivers/dma-buf/udmabuf.c\n  CHECK   drivers/gpu/drm/msm/dsi/dsi_host.c\n  CHECK   drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c\n  CC      drivers/scsi/scsi_proc.o\n  CC      drivers/scsi/scsi_trace.o\n  CC      drivers/scsi/scsi_logging.o\n  CC      drivers/scsi/scsi_pm.o\n  CC      drivers/scsi/scsi_common.o\n  AR      drivers/dma-buf/built-in.a\n  CC      drivers/nvme/host/core.o\n  AR      drivers/gpu/drm/msm/built-in.a\n  AR      drivers/nvme/target/built-in.a\n  CC      drivers/nvme/host/trace.o\n  CC      drivers/nvme/host/pci.o\n  CHECK   drivers/scsi/scsi_devinfo.c\n  CHECK   drivers/scsi/scsi_common.c\n  CHECK   drivers/scsi/scsi_sysctl.c\n  CC      drivers/scsi/scsi_transport_spi.o\n  CHECK   drivers/scsi/scsi_error.c\n  CHECK   drivers/scsi/scsi_scan.c\n  CC      drivers/scsi/sd.o\n  CC      drivers/scsi/sd_dif.o\n  CHECK   drivers/scsi/ufs/ufshcd-pltfrm.c\n  CHECK   drivers/scsi/scsi_trace.c\n  CC [M]  drivers/scsi/sr.o\n  CC [M]  drivers/scsi/sr_ioctl.o\n  CHECK   drivers/scsi/ufs/ufs-sysfs.c\n  CHECK   drivers/scsi/scsi_proc.c\n  CHECK   drivers/scsi/scsi_pm.c\n  CC [M]  drivers/scsi/sr_vendor.o\n  CHECK   drivers/scsi/scsi_logging.c\n  CHECK   drivers/scsi/scsi_lib.c\n  CC      drivers/scsi/scsi_sysfs.o\n  CHECK   drivers/nvme/host/trace.c\n  CHECK   drivers/scsi/sd_dif.c\n  CHECK   drivers/scsi/sr_vendor.c\n  CHECK   drivers/scsi/sr_ioctl.c\n  CHECK   drivers/scsi/scsi_transport_spi.c\n  CHECK   drivers/scsi/sr.c\n  LD [M]  drivers/scsi/sr_mod.o\n  CHECK   drivers/scsi/scsi_sysfs.c\n  CHECK   drivers/nvme/host/pci.c\n  CHECK   drivers/scsi/sd.c\n  CHECK   drivers/nvme/host/core.c\n  CHECK   drivers/scsi/ufs/ufshcd.c\n  AR      drivers/nvme/host/built-in.a\n  AR      drivers/nvme/built-in.a\n  AR      drivers/scsi/ufs/built-in.a\n  AR      drivers/scsi/built-in.a\n",
+      "revId": "c62bb40f3e6a6da172312cd25721c9038bd4397a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

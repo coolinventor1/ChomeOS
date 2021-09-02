@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cf955b0c_ccc97593",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:22Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/mtk_dp_intf.o\n  CC      drivers/gpu/drm/mediatek/mtk_dp.o\n  CC      drivers/gpu/drm/mediatek/mtk_dp_hal.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp_intf.c\n  CC      drivers/gpu/drm/drm_gem_atomic_helper.o\n  CC      drivers/gpu/drm/drm_gem_framebuffer_helper.o\n  CC      drivers/gpu/drm/drm_atomic_state_helper.o\n  CC      drivers/gpu/drm/drm_damage_helper.o\n  CC      drivers/gpu/drm/drm_format_helper.o\n  CC      drivers/gpu/drm/drm_self_refresh_helper.o\n  CC      drivers/gpu/drm/bridge/panel.o\n  CC      drivers/gpu/drm/drm_dp_aux_dev.o\n  CC      drivers/gpu/drm/drm_aperture.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp.c\n  CC      drivers/gpu/drm/drm_auth.o\n  CHECK   drivers/gpu/drm/drm_format_helper.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp_hal.c\n  CHECK   drivers/gpu/drm/drm_gem_atomic_helper.c\n  CHECK   drivers/gpu/drm/drm_gem_framebuffer_helper.c\n  CHECK   drivers/gpu/drm/drm_auth.c\n  CHECK   drivers/gpu/drm/bridge/panel.c\n  CC      drivers/gpu/drm/drm_cache.o\n  CC      drivers/gpu/drm/drm_file.o\n  CHECK   drivers/gpu/drm/drm_self_refresh_helper.c\n  CHECK   drivers/gpu/drm/drm_damage_helper.c\n  CHECK   drivers/gpu/drm/drm_atomic_state_helper.c\n.\n  CHECK   drivers/gpu/drm/drm_aperture.c\n  CC      drivers/gpu/drm/drm_gem.o\n  CHECK   drivers/gpu/drm/drm_dp_aux_dev.c\n  CHECK   drivers/gpu/drm/drm_cache.c\n  CC      drivers/soc/mediatek/mtk-mmsys.o\n  CC      drivers/soc/mediatek/mtk-mutex.o\n  CHECK   drivers/soc/mediatek/mtk-mmsys.c\n  CHECK   drivers/gpu/drm/drm_file.c\n  CHECK   drivers/soc/mediatek/mtk-mutex.c\n  CHECK   drivers/gpu/drm/drm_gem.c\n  AR      drivers/soc/mediatek/built-in.a\n  AR      drivers/soc/built-in.a\n",
+      "revId": "dd0d655598d5603b041411b974ef2caab135d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37495a2c_3628c113",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:22Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/mtk_dp_intf.c:860:24: warning: symbol \u0027mtk_dpintf_driver\u0027 was not declared. Should it be static?\nIn file included from ./include/linux/printk.h:7,\n                 from ./include/linux/kernel.h:16,\n                 from ./include/asm-generic/bug.h:20,\n                 from ./arch/arm64/include/asm/bug.h:26,\n                 from ./include/linux/bug.h:5,\n                 from ./include/linux/io.h:11,\n                 from drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_common.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_hal.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_hal.c:6:\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c: In function ‘mtk_dp_atf_call’:\n./include/linux/kern_levels.h:5:18: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 5 has type ‘long unsigned int’ [-Wformat\u003d]\n    5 | #define KERN_SOH \"\\001\"  /* ASCII Start Of Header */\n      |                  ^~~~~~\n./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’\n   14 | #define KERN_INFO KERN_SOH \"6\" /* informational */\n      |                   ^~~~~~~~\n./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’\n  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)\n      |         ^~~~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_debug.h:22:4: note: in expansion of macro ‘pr_info’\n   22 |    pr_info(\"[DPTX]\"pr_fmt(fmt), ##arg);     \\\n      |    ^~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c:83:2: note: in expansion of macro ‘DPTXDBG’\n   83 |  DPTXDBG(\"%s cmd 0x%x, p1 0x%x, ret 0x%x-0x%x\",\n      |  ^~~~~~~\n./include/linux/kern_levels.h:5:18: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 6 has type ‘long unsigned int’ [-Wformat\u003d]\n    5 | #define KERN_SOH \"\\001\"  /* ASCII Start Of Header */\n      |                  ^~~~~~\n./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’\n   14 | #define KERN_INFO KERN_SOH \"6\" /* informational */\n      |                   ^~~~~~~~\n./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’\n  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)\n      |         ^~~~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_debug.h:22:4: note: in expansion of macro ‘pr_info’\n   22 |    pr_info(\"[DPTX]\"pr_fmt(fmt), ##arg);     \\\n      |    ^~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c:83:2: note: in expansion of macro ‘DPTXDBG’\n   83 |  DPTXDBG(\"%s cmd 0x%x, p1 0x%x, ret 0x%x-0x%x\",\n      |  ^~~~~~~\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\ndrivers/soc/mediatek/mtk-mmsys.c: In function ‘mtk_mmsys_reset_update’:\ndrivers/soc/mediatek/mtk-mmsys.c:167:6: warning: unused variable ‘i’ [-Wunused-variable]\n  167 |  int i;\n      |      ^\ndrivers/soc/mediatek/mtk-mutex.c:660:24: warning: symbol \u0027mtk_mutex_driver\u0027 was not declared. Should it be static?\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "dd0d655598d5603b041411b974ef2caab135d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

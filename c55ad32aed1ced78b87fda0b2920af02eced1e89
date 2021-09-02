@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d732377_ddc32d0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:39:00Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Roy-CW Yeh \u003croy-cw.yeh@mediatek.corp-partner.google.com\u003e\u0027\n\ntotal: 1 errors, 0 warnings, 0 checks, 8 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c55ad32aed1ced78b87fda0b2920af02eced1e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "24e78145_1cb35d30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:39:00Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Roy-CW Yeh \u003croy-cw.yeh@mediatek.corp-partner.google.com\u003e\u0027",
+      "revId": "c55ad32aed1ced78b87fda0b2920af02eced1e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

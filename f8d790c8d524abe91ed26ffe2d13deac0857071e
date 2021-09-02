@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad52dd2f_cf4241ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-09-02T03:18:22Z",
+      "side": 1,
+      "message": "The kenrel review bot seems to be misconfigured. Ignoring",
+      "revId": "f8d790c8d524abe91ed26ffe2d13deac0857071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

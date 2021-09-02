@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "364b639b_6fb32ca5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:29:48Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/net/usb/r8152.o\n  CHECK   drivers/net/usb/r8152.c\n  Building modules, stage 2.\n  MODPOST 262 modules\n  CC [M]  drivers/net/usb/r8152.mod.o\n  LD [M]  drivers/net/usb/r8152.ko\n",
+      "revId": "abfaa35ae7f54fcadb4750691c14f02a80b6e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "50728c3c_16198126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:29:48Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/net/usb/r8152.c:1090: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\ndrivers/net/usb/r8152.c:1090: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\ndrivers/net/usb/r8152.c:1103: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\ndrivers/net/usb/r8152.c:1103: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n",
+      "revId": "abfaa35ae7f54fcadb4750691c14f02a80b6e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2277fd90_68e9c6a7",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:29:48Z",
+      "side": 1,
+      "message": "drivers/net/usb/r8152.c:1090: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\ndrivers/net/usb/r8152.c:1090: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\n",
+      "revId": "abfaa35ae7f54fcadb4750691c14f02a80b6e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d5ebb111_838a3108",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:29:48Z",
+      "side": 1,
+      "message": "drivers/net/usb/r8152.c:1103: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\ndrivers/net/usb/r8152.c:1103: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\n",
+      "revId": "abfaa35ae7f54fcadb4750691c14f02a80b6e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40714a2b_98e2476a",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:29:48Z",
+      "side": 1,
+      "message": "drivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:1142: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n",
+      "revId": "abfaa35ae7f54fcadb4750691c14f02a80b6e01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

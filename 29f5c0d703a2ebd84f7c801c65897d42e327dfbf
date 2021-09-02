@@ -52,6 +52,24 @@
       "parentUuid": "787de664_d0fc2e3f",
       "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba552657_a910a42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T18:56:15Z",
+      "side": 1,
+      "message": "Right. That is the eventual plan. I don\u0027t plan on sending this particular CL right now though (it is for illustrative purposes only). The hope is to transition everything of cros-usbpd-charger to here, but I think that will be a gradual process.",
+      "parentUuid": "630b4911_673bfd56",
+      "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

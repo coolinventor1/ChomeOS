@@ -37,6 +37,25 @@
       "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
       "revId": "12cfebe524d903a3980f0a1cd0e9c740cc3bc53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "50322793_c3594f49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:41:37Z",
+      "side": 1,
+      "message": "ia/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_soc.o\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_io.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_res_mgr/cam_res_mgr.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_actuator/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_dev.c\n  CHECK   drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_res_mgr/built-in.a\n  AR      drivers/media/platform/camx/cam_jpeg/jpeg_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_jpeg/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_dev.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_eeprom/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_qup_i2c.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_cci_i2c.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_soc.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_csiphy/cam_csiphy_core.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_spi.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_csiphy/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n",
+      "revId": "12cfebe524d903a3980f0a1cd0e9c740cc3bc53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

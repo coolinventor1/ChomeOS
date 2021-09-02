@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3da39f55_32c61284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:38:56Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c0d0a87_905ae665",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:38:56Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/net/usb/r8152.o\n.\n  CHECK   drivers/net/usb/r8152.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  drivers/net/usb/r8152.ko\n",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b2f20737_d4bb75ab",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:38:56Z",
+      "side": 1,
+      "message": "drivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\ndrivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

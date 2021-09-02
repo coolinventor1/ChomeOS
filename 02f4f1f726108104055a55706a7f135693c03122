@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dcdc8065_65c76315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d98a920_aeae028d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bf7c20b9_2ff4b3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#14: FILE: drivers/misc/mediatek/apusys/apusys_rv/Makefile\n\nWARNING:SPLIT_STRING: quoted string split across lines\n#74: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c:117:\n \t\t \"%s: ipi_id\u003d%d, len\u003d%d, csum\u003d%x, serial_no\u003d%d,\"\n+\t\t \"rpmsg_id\u003d0x%x, rpmsg_len\u003d0x%x\\n\", __func__,\n\nWARNING:SPLIT_STRING: quoted string split across lines\n#83: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c:150:\n \t\t \"%s: ipi_id\u003d%d, len\u003d%d, csum\u003d%x, serial_no\u003d%d, \"\n+\t\t \"rpmsg_id\u003d0x%x, rpmsg_len\u003d0x%x elapse\u003d%lld\\n\", __func__,\n\nWARNING:SPLIT_STRING: quoted string split across lines\n#92: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c:272:\n \t\t \"%s: ipi_id\u003d%d, len\u003d%d, csum\u003d%x, serial_no\u003d%d, \"\n+\t\t \"rpmsg_id\u003d0x%x, rpmsg_len\u003d0x%x elapse\u003d%lld\\n\", __func__,\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#142: FILE: drivers/misc/mediatek/apusys/apusys_rv/apu_timesync.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#219: FILE: drivers/misc/mediatek/apusys/ipi/Makefile\n\ntotal: 3 errors, 3 warnings, 0 checks, 201 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7486a366_ea0c12e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c58b3aa0_3fb4cb05",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "WARNING:SPLIT_STRING: quoted string split across lines",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3470d5bc_2da698e8",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "WARNING:SPLIT_STRING: quoted string split across lines",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f9d7995_ac42100e",
+        "filename": "drivers/misc/mediatek/apusys/apusys_rv/apu_ipi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:56Z",
+      "side": 1,
+      "message": "WARNING:SPLIT_STRING: quoted string split across lines",
+      "revId": "02f4f1f726108104055a55706a7f135693c03122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

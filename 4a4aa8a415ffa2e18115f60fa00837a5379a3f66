@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bf48a948_c54195cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:26Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/mtk_dp.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n.\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp.c\n  CC      drivers/gpu/drm/drm_prime.o\n  CC      drivers/gpu/drm/drm_rect.o\n  CC      drivers/gpu/drm/drm_vma_manager.o\n  CC      drivers/gpu/drm/drm_flip_work.o\n  CC      drivers/gpu/drm/drm_modeset_lock.o\n  CHECK   drivers/gpu/drm/drm_rect.c\n  CHECK   drivers/gpu/drm/drm_vma_manager.c\n  CHECK   drivers/gpu/drm/drm_flip_work.c\n  CHECK   drivers/gpu/drm/drm_prime.c\n  CHECK   drivers/gpu/drm/drm_modeset_lock.c\n",
+      "revId": "4a4aa8a415ffa2e18115f60fa00837a5379a3f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f99dacb2_a6708ef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:26Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "4a4aa8a415ffa2e18115f60fa00837a5379a3f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

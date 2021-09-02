@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "52465e35_ce3ad585",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#123: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:165:\n+static void mtk_vcodec_dec_enable_irq(struct mtk_vcodec_dev *vdec_dev,\n+\tint comp_idx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#140: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:182:\n+static void mtk_vcodec_dec_disable_irq(struct mtk_vcodec_dev *vdec_dev,\n+\tint comp_idx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#157: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:199:\n+void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_ctx *ctx,\n+\tint comp_idx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#161: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:203:\n+\tif (VDEC_LAT_ARCH(ctx-\u003edev-\u003evdec_pdata-\u003ehw_arch) \u0026\u0026\n+\t\tcomp_idx \u003d\u003d MTK_VDEC_CORE) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#171: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:213:\n+void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx,\n+\tint comp_idx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#177: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c:219:\n+\tif (VDEC_LAT_ARCH(ctx-\u003edev-\u003evdec_pdata-\u003ehw_arch) \u0026\u0026\n+\t\tcomp_idx \u003d\u003d MTK_VDEC_CORE) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#196: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.h:17:\n+void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_ctx *ctx,\n+\tint comp_idx);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#198: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.h:19:\n+void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx,\n+\tint comp_idx);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 8 checks, 207 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "71bf449d_be6ca7c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26dee552_7bd47589",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62e7704b_98f444a5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b852837e_5930e447",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44e0198a_df35111a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5478a5eb_de91cd56",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fac0cb35_da0fd76e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7057a3eb_b613c401",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef1793f7_1b751923",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:45Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "32cb42c0bf007dedf36fcb56a1f0f52a40d4d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

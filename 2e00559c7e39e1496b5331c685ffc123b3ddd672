@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0980cba7_971f15fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:21Z",
+      "side": 1,
+      "message": "WARNING:IF_1: Consider removing the #if 1 and its #endif\n#40: FILE: drivers/gpu/drm/mediatek/mtk_dp_hal.c:75:\n+#if 1\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#47: FILE: drivers/gpu/drm/mediatek/mtk_dp_hal.c:81:\n+\tarm_smccc_smc(MTK_SIP_DP_CONTROL_AARCH32, cmd, para,\n \t\t0, 0, 0, 0, 0, \u0026res);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Rex-BC Chen \u003crex-bc.chen@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Rex-BC Chen \u003crex-bc.chen@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 2 warnings, 1 checks, 25 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "2e00559c7e39e1496b5331c685ffc123b3ddd672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "90d49041_13e9a1c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:21Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Rex-BC Chen \u003crex-bc.chen@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Rex-BC Chen \u003crex-bc.chen@mediatek.com\u003e\u0027",
+      "revId": "2e00559c7e39e1496b5331c685ffc123b3ddd672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6ebe86c_bc230f73",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hal.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:21Z",
+      "side": 1,
+      "message": "WARNING:IF_1: Consider removing the #if 1 and its #endif",
+      "revId": "2e00559c7e39e1496b5331c685ffc123b3ddd672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cfbf5da9_095c2a17",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hal.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:28:21Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "2e00559c7e39e1496b5331c685ffc123b3ddd672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0941c87f_351f7f93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:33Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.o\n  CC      drivers/pinctrl/mediatek/pinctrl-paris.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6765.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6779.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6797.o\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6779.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6797.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6765.c\n  CC      drivers/pinctrl/mediatek/pinctrl-mt8183.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt8192.o\n  CHECK   drivers/pinctrl/mediatek/pinctrl-paris.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt8183.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt8192.c\n  AR      drivers/pinctrl/mediatek/built-in.a\n  AR      drivers/pinctrl/built-in.a\n.\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "424f929e_6ea15670",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:33Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/pinctrl/mediatek/pinctrl-paris.c: In function ‘mtk_gpio_show_pin’:\ndrivers/pinctrl/mediatek/pinctrl-paris.c:1222:16: warning: variable ‘pull_en’ set but not used [-Wunused-but-set-variable]\n 1222 |  int pull_sel, pull_en, pull_up, pull_down;\n      |                ^~~~~~~\ndrivers/pinctrl/mediatek/pinctrl-paris.c: In function ‘mtk_gpio_store_pin’:\ndrivers/pinctrl/mediatek/pinctrl-paris.c:1499:6: warning: variable ‘val_set’ set but not used [-Wunused-but-set-variable]\n 1499 |  int val_set;\n      |      ^~~~~~~\n",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
@@ -111,6 +149,25 @@
       "writtenOn": "2021-09-02T03:28:13Z",
       "side": 1,
       "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around hw-\u003echip",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ad952c9e_5537d02d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:33Z",
+      "side": 1,
+      "message": "drivers/pinctrl/mediatek/pinctrl-paris.c:1222:16: warning: variable ‘pull_en’ set but not used [-Wunused-but-set-variable]\n 1222 |  int pull_sel, pull_en, pull_up, pull_down;\n      |                ^~~~~~~\ndrivers/pinctrl/mediatek/pinctrl-paris.c: In function ‘mtk_gpio_store_pin’:\n",
       "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1612,6 +1669,25 @@
       "writtenOn": "2021-09-02T03:28:13Z",
       "side": 1,
       "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "decf18e7_cd516b0e",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-paris.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:33Z",
+      "side": 1,
+      "message": "drivers/pinctrl/mediatek/pinctrl-paris.c:1499:6: warning: variable ‘val_set’ set but not used [-Wunused-but-set-variable]\n 1499 |  int val_set;\n      |      ^~~~~~~\n",
       "revId": "f9f65ae1697be7a85a5aef1b849267f462fb35ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

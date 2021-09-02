@@ -52,6 +52,24 @@
       "parentUuid": "144bf589_3ea091a6",
       "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e2e6e3_61ab86ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-02T06:30:39Z",
+      "side": 1,
+      "message": "I see the bug is closed as fixed now. Can we revert this CL now?",
+      "parentUuid": "19d9c13b_bfb8eba7",
+      "revId": "644e39ebcc431b70d56be7ad70f33f4bf45e5f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

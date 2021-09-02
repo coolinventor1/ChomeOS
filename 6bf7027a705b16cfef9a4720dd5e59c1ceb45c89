@@ -1,0 +1,574 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0d570fe_a2754589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bc071b33_a2968678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#15: FILE: drivers/misc/mediatek/apusys/mdla/Makefile\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#26: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#43: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c:27:\n+#if 0\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#55: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c:91:\n+#if 0\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#70: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c:147:\n+#if 0\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#81: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c:174:\n+#if 0\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#92: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.h\n\nWARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon\n#106: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.h:28:\n+#define mdla_debug(mask, ...) redirect_output(__VA_ARGS__);\n\nWARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon\n#116: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.h:38:\n+#define mdla_verbose(...) redirect_output(__VA_ARGS__);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#122: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#157: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:31:\n+};\n+static struct mdla_ipi_data ipi_tx_recv_buf;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#183: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:57:\n+\tmdla_verbose(\"send : %d %d, %d, %llu(0x%llx)\\n\",\n+\t\t\t\tipi_cmd_send.type0,\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#210: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:84:\n+\tif (wait_for_completion_interruptible_timeout(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#226: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:100:\n+static int mdla_rpmsg_tx_cb(struct rpmsg_device *rpdev, void *data,\n+\t\tint len, void *priv, u32 src)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#244: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:118:\n+\tmdla_verbose(\"tx rpmsg cb : %d %d, %d, %llu(0x%llx)\\n\",\n+\t\t\t\td-\u003etype0,\n\nWARNING:PREFER_PR_LEVEL: Prefer pr_warn(... to pr_warning(...\n#255: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:129:\n+\t\tpr_warning(\"MDLA\", \"MDLA timeout\");\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#259: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:133:\n+static int mdla_rpmsg_rx_cb(struct rpmsg_device *rpdev, void *data,\n+\t\tint len, void *priv, u32 src)\n\nCHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#264: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:138:\n+\tif (d-\u003etype0 \u003d\u003d MDLA_IPI_MICROP_MSG) {\n+\n\nWARNING:LONG_LINE: line over 80 characters\n#270: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:144:\n+\t\trpmsg_send(mdla_rx_rpm_dev.ept, \u0026ipi_rx_send_buf, sizeof(ipi_rx_send_buf));\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#278: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:152:\n+\tmdla_verbose(\"rpmsg cb : %d %d, %d, %llu(0x%llx)\\n\",\n+\t\t\t\td-\u003etype0,\n\nWARNING:LINE_SPACING: Missing a blank line after declarations\n#289: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:163:\n+\tstruct device *dev \u003d \u0026rpdev-\u003edev;\n+\tdev_info(dev, \"%s: name\u003d%s, src\u003d%d\\n\",\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#290: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:164:\n+\tdev_info(dev, \"%s: name\u003d%s, src\u003d%d\\n\",\n+\t\t\trpdev-\u003eid.name, rpdev-\u003esrc);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#305: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:179:\n+\tdev_info(dev, \"%s: name\u003d%s, src\u003d%d\\n\",\n+\t\t\trpdev-\u003eid.name, rpdev-\u003esrc);\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#317: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c:191:\n+\n+\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#377: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#412: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h:31:\n+\n+\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#427: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h:46:\n+\n+\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#447: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h:66:\n+\n+\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#457: FILE: drivers/misc/mediatek/apusys/mdla/rv/mdla_main.c\n\ntotal: 6 errors, 9 warnings, 14 checks, 428 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a9d3d3d_7cb51c9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0bb62d14_68ab9b9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d7d59a7a_62badcc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4aadd738_6b0b9257",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac70704f_e1bf1425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0014f4d_b2c8bf78",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86686a0c_611f9b55",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a57df061_9c6ea599",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "32f2fc9d_6bdebf7d",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "69c60e4a_a4fc9f90",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12d665b2_1b425e00",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0899c62_feda0045",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a34ac325_01bf6a04",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c71d496_0cdc97fb",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "08ef875e_07c5df7e",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f9782a11_a42e6503",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6cff695e_f8434413",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:PREFER_PR_LEVEL: Prefer pr_warn(... to pr_warning(...",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49d76a8c_15fcdeac",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4813e191_816c61dc",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d07de00b_50052a0d",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e2264724_409dd940",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b259b763_98566bfd",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "WARNING:LINE_SPACING: Missing a blank line after declarations",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6e7a10a5_1313c49b",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff81a3ce_ad8baec5",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cd556483_988a42df",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4367964e_0de001ad",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49434e62_29a88343",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36f1a3c5_b690c1aa",
+        "filename": "drivers/misc/mediatek/apusys/mdla/rv/mdla_ipi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:07:31Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "6bf7027a705b16cfef9a4720dd5e59c1ceb45c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

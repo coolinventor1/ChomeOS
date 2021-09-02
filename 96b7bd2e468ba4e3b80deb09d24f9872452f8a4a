@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf8e570_fac92fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505104
+      },
+      "writtenOn": "2021-09-02T09:57:49Z",
+      "side": 1,
+      "message": "Hi Evan, do you mind giving approval of this CL?\nIt has been already landed in ToT branch and verified pass. For now we also need it get merged in R94. Thanks!",
+      "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

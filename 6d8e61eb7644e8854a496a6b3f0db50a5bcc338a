@@ -37,6 +37,25 @@
       "message": "WARNING:COMMIT_MESSAGE: Missing commit description - Add an appropriate one\n\ntotal: 0 errors, 1 warnings, 0 checks, 511 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
       "revId": "6d8e61eb7644e8854a496a6b3f0db50a5bcc338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "669e5763_7a34c3f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:40:13Z",
+      "side": 1,
+      "message": ".o\n  CC [M]  fs/fuse/xattr.o\n  CHECK   fs/nfs/namespace.c\n  CC [M]  fs/nfs/nfs2xdr.o\n  CHECK   fs/lockd/svc4proc.c\n  CHECK   fs/nfs/mount_clnt.c\n  CHECK   fs/fuse/file.c\n  CHECK   fs/nfs/sysfs.c\n  CC [M]  fs/nfs/nfs3super.o\n  CHECK   fs/nfs/export.c\n  LD [M]  fs/lockd/lockd.o\n  CC [M]  fs/fuse/acl.o\n  CC [M]  fs/fuse/readdir.o\n  CC [M]  fs/nfs/nfs3client.o\n  CHECK   fs/nfs/write.c\n  CHECK   fs/nfs/sysctl.c\n  CHECK   fs/fuse/inode.c\n  CC [M]  fs/nfs/nfs3proc.o\n  CHECK   fs/fuse/xattr.c\n  CHECK   fs/fuse/control.c\n  CC [M]  fs/nfs/nfs3xdr.o\n  CHECK   fs/nfs/nfs2super.c\n  CHECK   fs/nfs/fs_context.c\n  CC [M]  fs/nfs/nfs4proc.o\n  CC [M]  fs/nfs/nfs4xdr.o\n  CC [M]  fs/nfs/nfs4state.o\n  CC [M]  fs/nfs/nfs4renewd.o\n  CC [M]  fs/nfs/nfs4super.o\n  CHECK   fs/nfs/proc.c\n  CC [M]  fs/nfs/nfs4file.o\n  CC [M]  fs/nfs/delegation.o\n  CHECK   fs/fuse/acl.c\n  CC [M]  fs/nfs/nfs4idmap.o\n  CC [M]  fs/nfs/callback.o\n  CHECK   fs/nfs/nfs2xdr.c\n  CHECK   fs/nfs/nfs3super.c\n  CHECK   fs/fuse/readdir.c\n  CHECK   fs/nfs/nfs3client.c\n  LD [M]  fs/fuse/fuse.o\n  CC [M]  fs/nfs/callback_xdr.o\n  CC [M]  fs/nfs/callback_proc.o\n  CC [M]  fs/nfs/nfs4namespace.o\n  CC [M]  fs/nfs/nfs4getroot.o\n  CHECK   fs/nfs/nfs4renewd.c\n  CHECK   fs/nfs/nfs3proc.c\n  CHECK   fs/nfs/nfstrace.c\n  CHECK   fs/nfs/nfs4super.c\n  CHECK   fs/nfs/nfs4file.c\n  CC [M]  fs/nfs/nfs4client.o\n  CHECK   fs/nfs/nfs3xdr.c\n  CC [M]  fs/nfs/nfs4session.o\n  CC [M]  fs/nfs/dns_resolve.o\n  CHECK   fs/nfs/callback.c\n  CC [M]  fs/nfs/nfs4trace.o\n  CC [M]  fs/nfs/nfs4sysctl.o\n  LD [M]  fs/nfs/nfs.o\n  LD [M]  fs/nfs/nfsv2.o\n  LD [M]  fs/nfs/nfsv3.o\n  CHECK   fs/nfs/nfs4idmap.c\n  CHECK   fs/nfs/nfs4getroot.c\n  CHECK   fs/nfs/callback_proc.c\n  CHECK   fs/nfs/delegation.c\n  CHECK   fs/nfs/callback_xdr.c\n  CHECK   fs/nfs/nfs4namespace.c\n  CHECK   fs/nfs/nfs4state.c\n  CHECK   fs/nfs/dns_resolve.c\n  CHECK   fs/nfs/nfs4sysctl.c\n  CHECK   fs/nfs/nfs4session.c\n  CHECK   fs/nfs/nfs4client.c\n  CHECK   fs/nfs/nfs4xdr.c\n  CHECK   fs/nfs/nfs4proc.c\n  CHECK   fs/nfs/nfs4trace.c\n  LD [M]  fs/nfs/nfsv4.o\n",
+      "revId": "6d8e61eb7644e8854a496a6b3f0db50a5bcc338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7ba8f42e_de208e94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible\n#48: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:1827:\n+^I^I^I         \u003c\u0026vppsys0 CLK_VPP0_GALS_VDEC_VDEC_CORE1\u003e,$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#49: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:1828:\n+^I^I^I         \u003c\u0026vppsys0 CLK_VPP0_GALS_VDEC_VDEC_CORE1\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#142: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:1967:\n+^I^I^I         \u003c\u0026vppsys0 CLK_VPP0_GALS_IMGSYS_CAMSYS\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#279: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2106:\n+^I^I^I         \u003c\u0026camsys_rawa CLK_CAM_RAWA_LARBX\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#295: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2117:\n+^I^I^I         \u003c\u0026camsys_yuva CLK_CAM_YUVA_LARBX\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#382: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2221:\n+^I^I^I         \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LARB1\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#394: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2232:\n+^I^I^I         \u003c\u0026vdecsys_soc CLK_VDEC_SOC_LARB1\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#464: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2540:\n+^I^I^I         \u003c\u0026vdosys1 CLK_VDO1_SMI_LARB2\u003e,$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#465: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2541:\n+^I^I^I         \u003c\u0026vdosys1 CLK_VDO1_GALS\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#475: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2552:\n+^I^I^I         \u003c\u0026vdosys1 CLK_VDO1_GALS\u003e,$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#476: FILE: arch/arm64/boot/dts/mediatek/mt8195.dtsi:2553:\n+^I^I^I         \u003c\u0026vppsys0 CLK_VPP0_GALS_VDO0_VDO1_VENCSYS_CORE1\u003e;$\n\ntotal: 11 errors, 0 warnings, 0 checks, 432 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c06b9b4_e68a7c30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d016602_c2659309",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a5e0b4a_e6b48681",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d71bc61_5487501a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "789147e6_7be260f0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "457494cf_837a86a8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dc7cb706_44f8bf60",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1028a425_99022afc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2540,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "72aecaa8_ac2a1eb7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2541,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a88862c_f3c71b1d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2552,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0184762_e64d209c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:28:54Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "ee6491c91d869978a0e81644086021910a19a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

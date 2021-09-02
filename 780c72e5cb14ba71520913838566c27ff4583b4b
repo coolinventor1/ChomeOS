@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3f1a87_69f2e5e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2021-09-02T20:56:16Z",
+      "side": 1,
+      "message": "I\u0027ve verified this worked with a device locally",
+      "revId": "780c72e5cb14ba71520913838566c27ff4583b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

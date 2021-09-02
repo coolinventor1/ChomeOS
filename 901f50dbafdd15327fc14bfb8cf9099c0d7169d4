@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0180a8a4_572937af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-09-02T17:21:00Z",
+      "side": 1,
+      "message": "I believe this was introduced in Rev 3.1 V1.0.",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83195e8b_147c83a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-09-02T17:21:00Z",
+      "side": 1,
+      "message": "This looks good, but",
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

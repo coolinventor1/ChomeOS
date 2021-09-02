@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "735e7f95_b84fa851",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:35:45Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/media/platform/qcom/venus/core.o\n  CC [M]  drivers/media/platform/qcom/venus/helpers.o\n  CC [M]  drivers/media/platform/qcom/venus/firmware.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_venus.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_msgs.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_cmds.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_parser.o\n  CC [M]  drivers/media/platform/qcom/venus/pm_helpers.o\n  CC [M]  drivers/media/platform/qcom/venus/dbgfs.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_platform.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_platform_v4.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_platform_v6.o\n  CHECK   drivers/media/platform/qcom/venus/core.c\n  CC [M]  drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.o\n  CC [M]  drivers/media/platform/qcom/venus/vdec.o\n  CC [M]  drivers/media/platform/qcom/venus/vdec_ctrls.o\n  CHECK   drivers/media/platform/qcom/venus/firmware.c\n  CC [M]  drivers/media/platform/qcom/venus/venc.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_cmds.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform.c\n  CC [M]  drivers/media/platform/qcom/venus/venc_ctrls.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_msgs.c\n  CHECK   drivers/media/platform/qcom/venus/helpers.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_venus.c\n  CHECK   drivers/media/platform/qcom/venus/hfi.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_parser.c\n  CHECK   drivers/media/platform/qcom/venus/dbgfs.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v4.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v6.c\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  CHECK   drivers/media/platform/qcom/venus/pm_helpers.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  Building modules, stage 2.\n  MODPOST 263 modules\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.ko\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.ko\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.ko\n",
+      "revId": "35ca449978d44fc5badbfa393f6ef08b46637c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7aad3968_a0cba7a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:35:45Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/media/platform/qcom/venus/hfi_venus.c:133:5: warning: symbol \u0027venus_fw_debug\u0027 was not declared. Should it be static?\n",
+      "revId": "35ca449978d44fc5badbfa393f6ef08b46637c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

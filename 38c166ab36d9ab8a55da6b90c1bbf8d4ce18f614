@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 379 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "38c166ab36d9ab8a55da6b90c1bbf8d4ce18f614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "495f1a37_91d118c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T14:12:24Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.o\n  CHECK   drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/jpeg_enc_soc.c\n  AR      drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_jpeg/jpeg_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_jpeg/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 262 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "38c166ab36d9ab8a55da6b90c1bbf8d4ce18f614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "883aef31_f8dd7802",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T14:12:24Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "38c166ab36d9ab8a55da6b90c1bbf8d4ce18f614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

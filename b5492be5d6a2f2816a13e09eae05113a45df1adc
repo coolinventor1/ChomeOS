@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e844c59a_5dc0fd5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c66e71a_f6e5e005",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "ERROR:INITIALISED_STATIC: do not initialise statics to 0\n#138: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:88:\n+static unsigned int num_formats \u003d 0;\n\nERROR:INITIALISED_STATIC: do not initialise statics to 0\n#139: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:89:\n+static unsigned int num_framesizes \u003d 0;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#158: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:362:\n+static void mtk_vcodec_add_formats(unsigned int fourcc,\n+\tstruct mtk_vcodec_ctx *ctx)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#187: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:391:\n+\tmtk_v4l2_debug(3, \"num_formats: %d num_frames:%d dec_capability: 0x%x\",\n+\t\t*(pdata-\u003enum_formats), *(pdata-\u003enum_framesizes),\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around pdata-\u003enum_formats\n#187: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:391:\n+\t\t*(pdata-\u003enum_formats), *(pdata-\u003enum_framesizes),\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around pdata-\u003enum_framesizes\n#187: FILE: drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c:391:\n+\t\t*(pdata-\u003enum_formats), *(pdata-\u003enum_framesizes),\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 2 errors, 1 warnings, 4 checks, 252 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a16ad6ac_3345a809",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "ERROR:INITIALISED_STATIC: do not initialise statics to 0",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "20e8fe5e_32468456",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "ERROR:INITIALISED_STATIC: do not initialise statics to 0",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8422faee_edf8e823",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a184cb71_f3706a18",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around pdata-\u003enum_framesizes",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bcd26828_555474b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around pdata-\u003enum_formats",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36e414b7_65e86d51",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:07Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "b5492be5d6a2f2816a13e09eae05113a45df1adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

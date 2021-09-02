@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29340b48_6c62b171",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-02T01:59:37Z",
+      "side": 1,
+      "message": "It is acceptable for newer kernel now.",
+      "parentUuid": "b259a973_64e18e0e",
+      "revId": "2a7de2147caa3af8a02e7cccdf73148b5150222a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

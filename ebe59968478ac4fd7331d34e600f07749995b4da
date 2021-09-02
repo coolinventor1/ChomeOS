@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8dc9c75c_7f9995e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:35Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake[1]: *** Waiting for unfinished jobs....\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "ebe59968478ac4fd7331d34e600f07749995b4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "583121b2_7bc7cc42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:35Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n.\n  CC      drivers/media/v4l2-core/v4l2-ctrls.o\n  CC [M]  drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.o\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c\n  LD [M]  drivers/media/platform/mtk-vcodec/mtk-vcodec-dec.o\n  CHECK   drivers/media/v4l2-core/v4l2-ctrls.c\n  AR      drivers/media/v4l2-core/built-in.a\n  AR      drivers/media/built-in.a\n",
+      "revId": "ebe59968478ac4fd7331d34e600f07749995b4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

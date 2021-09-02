@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 4 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "9a4e88bb9c45f18f49874da174bba64ac9bb1226",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d1b5b12_e2519dc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:41:06Z",
+      "side": 1,
+      "message": "c\n  CC      lib/syscall.o\n  CC      lib/errname.o\n  CC      lib/nlattr.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b_table.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822be.c\n  CC      lib/checksum.o\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CC      lib/cpu_rmap.o\n  CHECK   lib/percpu_counter.c\n  CHECK   lib/errname.c\n  CC      lib/dynamic_queue_limits.o\n  CC      lib/glob.o\n  CHECK   lib/audit.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.o\n  CC      lib/strncpy_from_user.o\n  CHECK   lib/checksum.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822ce.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  CHECK   lib/dynamic_queue_limits.c\n  CC      lib/strnlen_user.o\n  CC      lib/net_utils.o\n  CHECK   lib/cpu_rmap.c\n  CC      lib/sg_pool.o\n  CHECK   lib/syscall.c\n  CC      lib/asn1_decoder.o\n  GEN     lib/oid_registry_data.c\n  CC      lib/sbitmap.o\n  CC [M]  lib/test_firmware.o\n  CHECK   lib/glob.c\n  CC [M]  lib/test_module.o\n  CC [M]  lib/crc7.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  AR      lib/lib.a\n  GEN     lib/crc32table.h\n  CC      lib/oid_registry.o\n  CC      lib/crc32.o\n  CHECK   lib/strncpy_from_user.c\n  CHECK   lib/nlattr.c\n  CHECK   lib/sg_pool.c\n  CHECK   lib/net_utils.c\n  CHECK   lib/asn1_decoder.c\n  CHECK   lib/strnlen_user.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  CHECK   lib/test_module.c\n  CHECK   lib/crc7.c\n  CHECK   lib/oid_registry.c\n  CHECK   lib/sbitmap.c\n  CHECK   lib/test_firmware.c\n  CHECK   lib/crc32.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  AR      lib/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800lib.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "9a4e88bb9c45f18f49874da174bba64ac9bb1226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

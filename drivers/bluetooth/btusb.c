@@ -3334,7 +3334,7 @@ static int btusb_probe(struct usb_interface *intf,
 		set_bit(HCI_QUIRK_NON_PERSISTENT_DIAG, &hdev->quirks);
 		set_bit(HCI_QUIRK_HW_RESET_ON_TIMEOUT, &hdev->quirks);
 		switch (id->idProduct) {
-		case 0x0aa7:
+		case 0x0a2a:
 			set_bit(HCI_QUIRK_INTEL_STP_CONTROLLER, &hdev->quirks);
 			break;
 		default:

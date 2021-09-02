@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00c4c1d_754c2146",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3485,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-09-02T02:08:17Z",
+      "side": 1,
+      "message": "I tested in my nami which supposedly uses Stp2, and the idProduct is `0x0a2a`:\n\n```\n$ lsusb -v\n...\nBus 001 Device 002: ID 8087:0a2a Intel Corp. \nDevice Descriptor:\n  bLength                18\n  bDescriptorType         1\n  bcdUSB               2.00\n  bDeviceClass          224 Wireless\n  bDeviceSubClass         1 Radio Frequency\n  bDeviceProtocol         1 Bluetooth\n  bMaxPacketSize0        64\n  idVendor           0x8087 Intel Corp.\n  idProduct          0x0a2a \n...\n```\n\n```\n$ lspci\n...\n01:00.0 Network controller: Intel Corporation Wireless 7265 (rev a1)\n...\n```",
+      "range": {
+        "startLine": 3485,
+        "startChar": 7,
+        "endLine": 3485,
+        "endChar": 13
+      },
+      "revId": "633ceb6b928e6b1796e9ab418c864eeb585e520e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

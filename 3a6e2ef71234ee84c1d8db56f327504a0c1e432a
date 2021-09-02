@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d816ad5_cb3391ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:15:50Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.o\n  CC      drivers/pinctrl/mediatek/pinctrl-paris.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6765.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6779.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt6797.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt8183.o\n  CC      drivers/pinctrl/mediatek/pinctrl-mt8192.o\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6765.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-paris.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6779.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt6797.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt8183.c\n  CHECK   drivers/pinctrl/mediatek/pinctrl-mt8192.c\n  AR      drivers/pinctrl/mediatek/built-in.a\n  AR      drivers/pinctrl/built-in.a\n.\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "3a6e2ef71234ee84c1d8db56f327504a0c1e432a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6e30228_cf322856",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:15:50Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "3a6e2ef71234ee84c1d8db56f327504a0c1e432a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

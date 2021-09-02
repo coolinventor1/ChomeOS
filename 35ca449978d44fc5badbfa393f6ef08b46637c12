@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bdbea485_3380e6bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:26:20Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#66: FILE: drivers/media/platform/qcom/venus/hfi_helper.h:507:\n+#define HFI_PROPERTY_PARAM_VENC_H264_TRANSFORM_8X8\t\t\t0x2005025\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#158: FILE: drivers/media/platform/qcom/venus/venc_ctrls.c:355:\n+\tv4l2_ctrl_new_std(\u0026inst-\u003ectrl_handler, \u0026venc_ctrl_ops,\n \t\tV4L2_CID_MPEG_VIDEO_H264_P_FRAME_QP, 1, 51, 1, 28);\n\ntotal: 0 errors, 1 warnings, 1 checks, 106 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "35ca449978d44fc5badbfa393f6ef08b46637c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "84235f69_65a0896a",
+        "filename": "drivers/media/platform/qcom/venus/hfi_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:26:20Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "35ca449978d44fc5badbfa393f6ef08b46637c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9fccf8b5_8d83db5e",
+        "filename": "drivers/media/platform/qcom/venus/venc_ctrls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:26:20Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "35ca449978d44fc5badbfa393f6ef08b46637c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

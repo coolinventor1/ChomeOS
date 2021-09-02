@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "530c16eb_406fd810",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:49Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#142: FILE: sound/soc/intel/skylake/skl-topology.c:390:\n+\t    mconfig-\u003eformats_config[SKL_PARAM_SET].set_params \u003d\u003d SKL_PARAM_SET) {\n\nWARNING:LONG_LINE: line over 80 characters\n#169: FILE: sound/soc/intel/skylake/skl-topology.c:805:\n+\t\t\t\t\t\t\t\tSKL_PARAM_BIND) {\n\nWARNING:LONG_LINE: line over 80 characters\n#191: FILE: sound/soc/intel/skylake/skl-topology.c:1857:\n+\t\tmconfig-\u003eformats_config[SKL_PARAM_INIT].caps \u003d (u32 *)\u0026cfg-\u003ecaps;\n\nWARNING:LONG_LINE: line over 80 characters\n#275: FILE: sound/soc/intel/skylake/skl-topology.c:2884:\n+\t\t\tdevm_kzalloc(dev, mconfig-\u003eformats_config[idx].caps_size,\n\ntotal: 0 errors, 4 warnings, 0 checks, 289 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "7a958d76379a7ddf70db8278d37f25f5ff6cc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef809b76_0f8cf7f7",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:49Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "7a958d76379a7ddf70db8278d37f25f5ff6cc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e2c9c1a_ccf11e41",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:49Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "7a958d76379a7ddf70db8278d37f25f5ff6cc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f6b4ac8_4458af6b",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:49Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "7a958d76379a7ddf70db8278d37f25f5ff6cc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9df8fe1b_d6f126f6",
+        "filename": "sound/soc/intel/skylake/skl-topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:42:49Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "7a958d76379a7ddf70db8278d37f25f5ff6cc154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

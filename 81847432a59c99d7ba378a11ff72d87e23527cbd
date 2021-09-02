@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a761990_0fce50df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:16:53Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro\n#159: FILE: drivers/usb/host/xhci-mtk.h:28:\n+#define XHCI_MTK_MAX_ESIT\t(1 \u003c\u003c 6)\n\ntotal: 0 errors, 0 warnings, 1 checks, 122 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "81847432a59c99d7ba378a11ff72d87e23527cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c4089e9d_8f9118e8",
+        "filename": "drivers/usb/host/xhci-mtk.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:16:53Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "81847432a59c99d7ba378a11ff72d87e23527cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

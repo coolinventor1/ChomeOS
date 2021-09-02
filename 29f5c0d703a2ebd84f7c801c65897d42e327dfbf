@@ -16,6 +16,24 @@
       "message": "Hey Prashant,\n\nI think the power supply should be created conditionally.\n\nIf the port resolved as a power sink, then the partner is a power source, then absolutely create the power source of the partner.\n\nHowever, if the port resolved as a power source, then the partner isn\u0027t evidently a power source, and we don\u0027t need to create the power supply on attach.",
       "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787de664_d0fc2e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T18:03:05Z",
+      "side": 1,
+      "message": "Yeah. I had sometihng similar in mind. I was thinking to only create the supply if the partner listed Source Cap PDOs.\n\nThat way we can still report the source cap PDOs even if the partner did not resolve as a power source.",
+      "parentUuid": "6f26b341_ff8c856c",
+      "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

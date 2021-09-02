@@ -39,6 +39,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6b13e4fc_f141a304",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:28:09Z",
+      "side": 1,
+      "message": "cam_sensor_module/cam_cci/cam_cci_core.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_dev.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_csiphy/built-in.a\n  CC      drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_soc.o\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_res_mgr/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_eeprom/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_cci/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_io.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_soc.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_qup_i2c.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_cci_i2c.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_actuator/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_spi.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_soc.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n",
+      "revId": "3035f927736ba38c120c2251e444510a50ee4459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],

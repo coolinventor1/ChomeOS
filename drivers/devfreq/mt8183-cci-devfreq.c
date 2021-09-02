@@ -144,11 +144,6 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 				ret);
 		return ret;
 	}
-	ret = regulator_enable(cci_df->cpu_reg);
-	if (ret) {
-		dev_err(cci_dev, "enable buck for cci fail\n");
-		return ret;
-	}
 
 	ret = dev_pm_opp_of_add_table(cci_dev);
 	if (ret) {
@@ -197,7 +192,6 @@ static int mtk_cci_devfreq_remove(struct platform_device *pdev)
 
 	dev_pm_opp_unregister_notifier(cci_dev, opp_nb);
 	dev_pm_opp_of_remove_table(cci_dev);
-	regulator_disable(cci_df->cpu_reg);
 
 	return 0;
 }

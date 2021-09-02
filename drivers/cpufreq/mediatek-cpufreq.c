@@ -421,11 +421,6 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 		ret = PTR_ERR(proc_reg);
 		goto out_free_resources;
 	}
-	ret = regulator_enable(proc_reg);
-	if (ret) {
-		pr_warn("enable vproc for cpu%d fail\n", cpu);
-		goto out_free_resources;
-	}
 
 	/* Both presence and absence of sram regulator are valid cases. */
 	sram_reg = regulator_get_exclusive(cpu_dev, "sram");
@@ -444,13 +439,9 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 		goto out_free_resources;
 	}
 
-	ret = clk_prepare_enable(cpu_clk);
-	if (ret)
-		goto out_free_opp_table;
-
 	ret = clk_prepare_enable(inter_clk);
 	if (ret)
-		goto out_disable_mux_clock;
+		goto out_free_opp_table;
 
 	/* Search a safe voltage for intermediate frequency. */
 	rate = clk_get_rate(inter_clk);
@@ -490,9 +481,6 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 out_disable_inter_clock:
 	clk_disable_unprepare(inter_clk);
 
-out_disable_mux_clock:
-	clk_disable_unprepare(cpu_clk);
-
 out_free_opp_table:
 	dev_pm_opp_of_cpumask_remove_table(&info->cpus);
 
@@ -512,13 +500,11 @@ out_free_resources:
 static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
 {
 	if (!IS_ERR(info->proc_reg)) {
-		regulator_disable(info->proc_reg);
 		regulator_put(info->proc_reg);
 	}
 	if (!IS_ERR(info->sram_reg))
 		regulator_put(info->sram_reg);
 	if (!IS_ERR(info->cpu_clk)) {
-		clk_disable_unprepare(info->cpu_clk);
 		clk_put(info->cpu_clk);
 	}
 	if (!IS_ERR(info->inter_clk)) {

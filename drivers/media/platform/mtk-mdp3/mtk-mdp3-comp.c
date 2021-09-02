@@ -224,7 +224,7 @@ static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
 			      struct mdp_cmd *cmd, u32 index)
 {
 	const struct mdp_rdma_subfrm *subfrm = &ctx->param->rdma.subfrms[index];
-	const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
+	//const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
 	u32 colorformat = ctx->input->buffer.format.colorformat;
 	bool block10bit = MDP_COLOR_IS_10BIT_PACKED(colorformat);
 	bool en_ufo = MDP_COLOR_IS_UFP(colorformat);
@@ -2042,8 +2042,8 @@ int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 	phys_addr_t vpp0_base = mdp->mmsys.reg_base;
 	u16 vpp0_id = mdp->mmsys.subsys_id;
 
-	phys_addr_t vpp1_base = mdp->vppsys.reg_base;
-	u16 vpp1_id = mdp->vppsys.subsys_id;
+	//phys_addr_t vpp1_base = mdp->vppsys.reg_base;
+	//u16 vpp1_id = mdp->vppsys.subsys_id;
 
 	phys_addr_t vpp0_mutex = mdp->mm_mutex.reg_base;
 	u16 vpp0_mutex_id = mdp->mm_mutex.subsys_id;

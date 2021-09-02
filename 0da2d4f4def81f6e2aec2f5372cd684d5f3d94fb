@@ -1,0 +1,612 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "06dab255_8c0de4cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d621e3f_75157a4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "WARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027ot_zhenguo.li \u003cot_zhenguo.li@mediatek.com\u003e\u0027",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60161bf5_9c9c41d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "WARNING:COMMIT_MESSAGE: Missing commit description - Add an appropriate one",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f57bb2b_6efb37e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "58f15eec_512b3baf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2e6bab90_6196fa06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d046386_dd76f3d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6778b7b6_077c194f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65f29065_bdb23dcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "998f8e79_cd0abedc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c11e668b_d044a98e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a75984d2_7b62d478",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dd8858b2_7f767f82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "WARNING:COMMIT_MESSAGE: Missing commit description - Add an appropriate one\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#12: FILE: arch/arm64/boot/dts/mediatek/mt8192.dtsi\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#33: FILE: chromeos/config/arm64/chromiumos-mediatek.flavour.config\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#46: FILE: drivers/soc/mediatek/Kconfig\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#58: FILE: drivers/soc/mediatek/Makefile\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#68: FILE: drivers/soc/mediatek/systracker/Kconfig\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#83: FILE: drivers/soc/mediatek/systracker/Makefile\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#111: FILE: drivers/soc/mediatek/systracker/mt8192/Makefile\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#134: FILE: drivers/soc/mediatek/systracker/mt8192/systracker_platform.c\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#139: FILE: drivers/soc/mediatek/systracker/mt8192/systracker_platform.c:1:\n+/*\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#276: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#368: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:88:\n+\tif (request_irq(systracker_irq, (irq_handler_t)systracker_isr,\n+\t\t\t\tIRQF_TRIGGER_NONE, \"SYSTRACKER\", NULL)) {\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#445: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:165:\n+}\n+static int systracker_watchpoint_enable_default(void)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#471: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:191:\n+\twritel(readl(BUS_DBG_CON_INFRA) \u0026 (~BUS_DBG_CON_WP_EN),\n+\t\tBUS_DBG_CON_INFRA);\n\nCHECK:SPACING: spaces preferred around that \u0027\u0026\u0027 (ctx:VxV)\n#702: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:422:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c6))\u003e\u003e6),\n \t\t\t                                ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#702: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:422:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c6))\u003e\u003e6),\n \t\t\t                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:VxV)\n#702: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:422:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c6))\u003e\u003e6),\n \t\t\t                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u0026\u0027 (ctx:VxV)\n#706: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:426:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c7))\u003e\u003e7),\n \t\t\t                                ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#706: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:426:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c7))\u003e\u003e7),\n \t\t\t                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:VxV)\n#706: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:426:\n+\t\t\t((track_entry.w_track_data_valid\u0026(0x1\u003c\u003c7))\u003e\u003e7),\n \t\t\t                                          ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#724: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:444:\n+static ssize_t tracker_run_store(struct device_driver *driver,\n+\t\tconst char *buf, size_t count)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#749: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:469:\n+static ssize_t enable_wp_store(struct device_driver *driver,\n+\t\tconst char *buf, size_t count)\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#809: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:529:\n+\n+\n\nCHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#946: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:666:\n+{\n+\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#979: FILE: drivers/soc/mediatek/systracker/systracker_interface_v2.c:699:\n+\tret  \u003d driver_create_file(\u0026mt_systracker_drv.driver.driver,\n+\t\t\u0026driver_attr_tracker_entry_dump);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1012: FILE: drivers/soc/mediatek/systracker/systracker_v2.h\n\nCHECK:SPACING: spaces preferred around that \u0027|\u0027 (ctx:VxE)\n#1071: FILE: drivers/soc/mediatek/systracker/systracker_v2.h:55:\n+\t(BUS_DBG_CON_IRQ_AR_STA0 | BUS_DBG_CON_IRQ_AW_STA0| \\\n \t                                                  ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1116: FILE: drivers/soc/mediatek/systracker/systracker_v2.h:100:\n+\tint\t\t(*systracker_suspend)(struct platform_device *pdev,\n+\t\t\tpm_message_t state);\n\nCHECK:AVOID_EXTERNS: extern prototypes should be avoided in .h files\n#1176: FILE: drivers/soc/mediatek/systracker/systracker_v2.h:160:\n+extern struct mt_systracker_driver *get_mt_systracker_drv(void);\n\nCHECK:AVOID_EXTERNS: extern prototypes should be avoided in .h files\n#1177: FILE: drivers/soc/mediatek/systracker/systracker_v2.h:161:\n+extern irqreturn_t systracker_isr(void);\n\nWARNING:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027ot_zhenguo.li \u003cot_zhenguo.li@mediatek.com\u003e\u0027\n\ntotal: 10 errors, 3 warnings, 18 checks, 1107 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9cfc498a_439f56dc",
+        "filename": "drivers/soc/mediatek/systracker/mt8192/systracker_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0bc75c0_ae6431ed",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "54412f7c_388f03c7",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8aed7003_b119047c",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d6b02ce_c9066248",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "28c3c3b4_680da87f",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b094d7bd_018476eb",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u0026\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "818709d9_0bde8ba4",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ab82a5b6_8279397c",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e4b81a8a_a5115c11",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u0026\u0027 (ctx:VxV)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "590939d1_7179ae32",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0bf85e7_8257724c",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1c703bb_c899d1a6",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b571f555_d8ccbc95",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ecf7bd3_ac31392e",
+        "filename": "drivers/soc/mediatek/systracker/systracker_interface_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a4e0b1a_610cd98c",
+        "filename": "drivers/soc/mediatek/systracker/systracker_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027|\u0027 (ctx:VxE)",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f610a8b_ebc15968",
+        "filename": "drivers/soc/mediatek/systracker/systracker_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8a25b10_f9e1b562",
+        "filename": "drivers/soc/mediatek/systracker/systracker_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:AVOID_EXTERNS: extern prototypes should be avoided in .h files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e34fac4f_eb8eed11",
+        "filename": "drivers/soc/mediatek/systracker/systracker_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:03:43Z",
+      "side": 1,
+      "message": "CHECK:AVOID_EXTERNS: extern prototypes should be avoided in .h files",
+      "revId": "0da2d4f4def81f6e2aec2f5372cd684d5f3d94fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

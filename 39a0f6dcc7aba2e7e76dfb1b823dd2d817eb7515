@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a77e533e_728827bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible\n#126: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:588:\n+               compatible \u003d \"realtek,rt5682i\";$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#126: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:588:\n+               compatible \u003d \"realtek,rt5682i\";$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#127: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:589:\n+               reg \u003d \u003c0x1a\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#127: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:589:\n+               reg \u003d \u003c0x1a\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#128: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:590:\n+               interrupt-parent \u003d \u003c\u0026pio\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#128: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:590:\n+               interrupt-parent \u003d \u003c\u0026pio\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#129: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:591:\n+               interrupts \u003d \u003c89 IRQ_TYPE_EDGE_BOTH\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#129: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:591:\n+               interrupts \u003d \u003c89 IRQ_TYPE_EDGE_BOTH\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#130: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:592:\n+               realtek,jd-src \u003d \u003c1\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#130: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:592:\n+               realtek,jd-src \u003d \u003c1\u003e;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#131: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:593:\n+               realtek,btndet-delay \u003d \u003c16\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#131: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:593:\n+               realtek,btndet-delay \u003d \u003c16\u003e;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#132: FILE: arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:594:\n+       };$\n\nERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Tinghan Shen \u003ctinghan.shen@mediatek.com\u003e\u0027\n\ntotal: 7 errors, 7 warnings, 0 checks, 110 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0ba2927_a9c7e7a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Tinghan Shen \u003ctinghan.shen@mediatek.com\u003e\u0027",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60222aea_a6811e72",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee039a87_e72e9057",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ba6c3076_b4c8d8c1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b0fbf19_8bb6fd6e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49212b3f_8207d68f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a57226e1_d912eb87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a4d436f_dd7fd6c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4fb16bd3_afc7458e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da8ee5cd_f2805682",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d4a34797_29bb967e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c5332ebd_3a1ca499",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74ef024c_9edfef94",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cb06514e_bbe60d42",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:07:16Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "39a0f6dcc7aba2e7e76dfb1b823dd2d817eb7515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

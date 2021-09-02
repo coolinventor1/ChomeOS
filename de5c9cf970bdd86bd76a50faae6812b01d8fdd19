@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0a5bfb3_ceef2db6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:13:37Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/platform/chrome/cros_ec_typec.o\n  CHECK   drivers/platform/chrome/cros_ec_typec.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  drivers/platform/chrome/cros_ec_typec.ko\n",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7be37ef1_68500d59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:13:37Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/platform/chrome/cros_ec_typec.c: In function ‘cros_typec_register_partner_psy’:\ndrivers/platform/chrome/cros_ec_typec.c:930:6: warning: unused variable ‘ret’ [-Wunused-variable]\n  930 |  int ret;\n      |      ^~~\ndrivers/platform/chrome/cros_ec_typec.c:980:33: warning: cast to restricted __le16\ndrivers/platform/chrome/cros_ec_typec.c:1004:39: warning: cast to restricted __le16\n",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
@@ -73,6 +111,63 @@
       "writtenOn": "2021-09-02T21:00:20Z",
       "side": 1,
       "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a00cd96f_8e4b8f8f",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:13:37Z",
+      "side": 1,
+      "message": "drivers/platform/chrome/cros_ec_typec.c:930:6: warning: unused variable ‘ret’ [-Wunused-variable]\n  930 |  int ret;\n      |      ^~~\n",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebd414e3_e9c137ef",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:13:37Z",
+      "side": 1,
+      "message": "drivers/platform/chrome/cros_ec_typec.c:980:33: warning: cast to restricted __le16\n",
+      "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e48625bf_d58860a8",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:13:37Z",
+      "side": 1,
+      "message": "drivers/platform/chrome/cros_ec_typec.c:1004:39: warning: cast to restricted __le16\n",
       "revId": "de5c9cf970bdd86bd76a50faae6812b01d8fdd19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

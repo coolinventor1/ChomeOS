@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f26b341_ff8c856c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-09-02T18:01:15Z",
+      "side": 1,
+      "message": "Hey Prashant,\n\nI think the power supply should be created conditionally.\n\nIf the port resolved as a power sink, then the partner is a power source, then absolutely create the power source of the partner.\n\nHowever, if the port resolved as a power source, then the partner isn\u0027t evidently a power source, and we don\u0027t need to create the power supply on attach.",
+      "revId": "29f5c0d703a2ebd84f7c801c65897d42e327dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

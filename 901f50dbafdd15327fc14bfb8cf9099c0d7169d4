@@ -26,6 +26,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "518545a4_07dcf916",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T17:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0180a8a4_572937af",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf221e9_7d03b0fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T17:53:16Z",
+      "side": 1,
+      "message": "Ack. Will udpate this in the upstream series.",
+      "parentUuid": "0180a8a4_572937af",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "83195e8b_147c83a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +102,24 @@
       "writtenOn": "2021-09-02T17:22:35Z",
       "side": 1,
       "message": "Oops. completing my thought.\n\nLooks good, you could also mention that the EPR Capabilities structure is a superset of the SPR Capabilities, so it makes sense to bump from 7 -\u003e 13. On SPR only systems, objects 8 through 13 will just be empty.",
+      "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23dfc48c_ede04db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-09-02T17:53:16Z",
+      "side": 1,
+      "message": "Sure. I will add it in the upstream patch. It sounds like it\u0027s best to mention this as a comment.",
+      "parentUuid": "b74a69f6_62ac6dba",
       "revId": "901f50dbafdd15327fc14bfb8cf9099c0d7169d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

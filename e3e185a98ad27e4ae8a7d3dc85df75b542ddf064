@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9caa0ad2_79bb0669",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?\n#173: FILE: drivers/gpu/drm/i915/i915_reg.h:11336:\n+#define PLANE_CSC_COEFF(pipe, plane, index)\t_MMIO_PLANE(plane, \\\n+\t\t\t\t\t\t\t    _PLANE_CSC_RY_GY_1(pipe) +  (index) * 4, \\\n+\t\t\t\t\t\t\t    _PLANE_CSC_RY_GY_2(pipe) + (index) * 4)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?\n#173: FILE: drivers/gpu/drm/i915/i915_reg.h:11336:\n+#define PLANE_CSC_COEFF(pipe, plane, index)\t_MMIO_PLANE(plane, \\\n+\t\t\t\t\t\t\t    _PLANE_CSC_RY_GY_1(pipe) +  (index) * 4, \\\n+\t\t\t\t\t\t\t    _PLANE_CSC_RY_GY_2(pipe) + (index) * 4)\n\nWARNING:LONG_LINE: line length of 102 exceeds 100 columns\n#174: FILE: drivers/gpu/drm/i915/i915_reg.h:11337:\n+\t\t\t\t\t\t\t    _PLANE_CSC_RY_GY_1(pipe) +  (index) * 4, \\\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?\n#187: FILE: drivers/gpu/drm/i915/i915_reg.h:11350:\n+#define PLANE_CSC_PREOFF(pipe, plane, index)\t_MMIO_PLANE(plane, _PLANE_CSC_PREOFF_HI_1(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_PREOFF_HI_2(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?\n#187: FILE: drivers/gpu/drm/i915/i915_reg.h:11350:\n+#define PLANE_CSC_PREOFF(pipe, plane, index)\t_MMIO_PLANE(plane, _PLANE_CSC_PREOFF_HI_1(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_PREOFF_HI_2(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4)\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#188: FILE: drivers/gpu/drm/i915/i915_reg.h:11351:\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_PREOFF_HI_2(pipe) + \\\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?\n#201: FILE: drivers/gpu/drm/i915/i915_reg.h:11364:\n+#define PLANE_CSC_POSTOFF(pipe, plane, index)\t_MMIO_PLANE(plane, _PLANE_CSC_POSTOFF_HI_1(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_POSTOFF_HI_2(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?\n#201: FILE: drivers/gpu/drm/i915/i915_reg.h:11364:\n+#define PLANE_CSC_POSTOFF(pipe, plane, index)\t_MMIO_PLANE(plane, _PLANE_CSC_POSTOFF_HI_1(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_POSTOFF_HI_2(pipe) + \\\n+\t\t\t\t\t\t\t    (index) * 4)\n\nWARNING:LONG_LINE: line length of 106 exceeds 100 columns\n#202: FILE: drivers/gpu/drm/i915/i915_reg.h:11365:\n+\t\t\t\t\t\t\t    (index) * 4, _PLANE_CSC_POSTOFF_HI_2(pipe) + \\\n\ntotal: 0 errors, 3 warnings, 6 checks, 148 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b158271_5ede45ad",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11336,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f9a5dea0_6a2b0967",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11336,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "58e92da9_82fcedd3",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11337,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 102 exceeds 100 columns",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f992a60_0d7b3800",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11350,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8125fd79_82eacc0d",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11350,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1346993e_74e9997d",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11351,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3c9bfc7d_9254bc5a",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11364,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027index\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5782efdd_e2cfe103",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11364,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027pipe\u0027 - possible side-effects?",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4751ab5c_c6443f71",
+        "filename": "drivers/gpu/drm/i915/i915_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11365,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:04:56Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 106 exceeds 100 columns",
+      "revId": "e3e185a98ad27e4ae8a7d3dc85df75b542ddf064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

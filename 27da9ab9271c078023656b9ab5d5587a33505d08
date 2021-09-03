@@ -16,6 +16,24 @@
       "message": "Hi Brent, \n\nPlease help to fix the merge conflict. Thanks.",
       "revId": "27da9ab9271c078023656b9ab5d5587a33505d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8c92e5_435a527b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-03T08:49:43Z",
+      "side": 1,
+      "message": "This patch depends on previous one so you see the conflict message. I rebased locally and build the image successfully. Should be a false alarm.",
+      "parentUuid": "e665905d_0de16858",
+      "revId": "27da9ab9271c078023656b9ab5d5587a33505d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -262,7 +262,6 @@ static int mtk_drm_get_drm_priv(struct device *dev,
 				struct mtk_drm_private **all_drm_priv,
 				int num)
 {
-	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
 	struct device_node *phandle = dev->parent->of_node;
 	const struct of_device_id *of_id;
 	struct device_node *node;
@@ -310,7 +309,6 @@ static bool mtk_drm_check_last_drm_bind(struct device *dev)
 
 static bool mtk_drm_find_drm_dev(struct device *dev, struct drm_device **drm)
 {
-	struct device_node *phandle = dev->parent->of_node;
 	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
 	struct mtk_drm_private *all_drm_priv[MAX_CRTC];
 	int i;

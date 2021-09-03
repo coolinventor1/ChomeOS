@@ -164,7 +164,6 @@ static int mtk_mmsys_reset_update(struct reset_controller_dev *rcdev, unsigned l
 	struct mtk_mmsys *mmsys = container_of(rcdev, struct mtk_mmsys, rcdev);
 	unsigned long flags;
 	u32 reg;
-	int i;
 	u32 offset;
 
 	offset = (id / MMSYS_SW_RESET_PER_REG) * sizeof(u32);

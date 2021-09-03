@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b12ecd8f_f5f619bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-03T01:16:18Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "180d4254efd8213a72ba6f007dcff4cddaa53df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d17d55f_d5828e5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-03T01:16:18Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/media/platform/qcom/venus/hfi_msgs.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_msgs.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  Building modules, stage 2.\n  MODPOST 262 modules\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.ko\n",
+      "revId": "180d4254efd8213a72ba6f007dcff4cddaa53df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

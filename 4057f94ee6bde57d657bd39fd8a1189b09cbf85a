@@ -16,6 +16,24 @@
       "message": "How come these came out as CHROMIUM rather than FROMLIST? I see b/198394734 to track upstreaming these, which is good. But why not at least get them out on the upstream list and pick them from there?",
       "revId": "4057f94ee6bde57d657bd39fd8a1189b09cbf85a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7115de1e_247ac8c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-03T16:34:04Z",
+      "side": 1,
+      "message": "The codec driver is not accepted yet so the broonie will build fail if we upstream our machine driver right now.",
+      "parentUuid": "c073a459_67e3d3d1",
+      "revId": "4057f94ee6bde57d657bd39fd8a1189b09cbf85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

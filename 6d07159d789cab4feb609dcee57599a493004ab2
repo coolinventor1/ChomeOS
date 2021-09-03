@@ -33,6 +33,24 @@
       "message": "Daniel, can you review/approve/merge this? I think this safe to merge given you have .config CL that controls overall driver enablement. Let me know if you need anything else.",
       "revId": "6d07159d789cab4feb609dcee57599a493004ab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03552f05_fd123e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-09-03T19:00:21Z",
+      "side": 1,
+      "message": "Hi Chiran, I commented on another one of these CLs, but can you please:\n\n1. Let me know functional differences of v3 vs v3.5, and any known issues?\n2. Please put the Verified +1 label on each commit\n3. Make sure your google corp email is in the Signed-off-by item in each commit message (you may have done this already)\n\nI am also doing a quick checkout on my side to validate. Once the above is done and everything looks good, I\u0027ll try to get it merged ASAP.\n\nDaniel",
+      "parentUuid": "1c2ed1ba_7b5cd8b3",
+      "revId": "6d07159d789cab4feb609dcee57599a493004ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

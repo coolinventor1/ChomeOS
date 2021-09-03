@@ -57,13 +57,16 @@ C_h	.req	x12
 D_l	.req	x13
 D_h	.req	x14
 
+.Lfarmemcpy:
+	b	__memcpy
+
 ENTRY(__memmove)
 WEAK(memmove)
 	cmp	dstin, src
-	b.lo	__memcpy
+	b.lo	.Lfarmemcpy
 	add	tmp1, src, count
 	cmp	dstin, tmp1
-	b.hs	__memcpy		/* No overlap.  */
+	b.hs	.Lfarmemcpy		/* No overlap.  */
 
 	add	dst, dstin, count
 	add	src, src, count

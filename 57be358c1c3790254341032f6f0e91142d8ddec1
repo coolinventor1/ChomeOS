@@ -33,6 +33,24 @@
       "message": "recommend putting above or below the other change to make cq-depend silliness less messy",
       "revId": "57be358c1c3790254341032f6f0e91142d8ddec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65960968_5207aff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2021-09-03T22:25:16Z",
+      "side": 1,
+      "message": "Thanks for looking. I mapped all of them out and the depends are circular which should assure all go in at once.",
+      "parentUuid": "ed3e7228_6cf6a15d",
+      "revId": "57be358c1c3790254341032f6f0e91142d8ddec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

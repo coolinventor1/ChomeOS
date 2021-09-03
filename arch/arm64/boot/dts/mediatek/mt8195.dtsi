@@ -1126,7 +1126,9 @@
 			reg = <0 0x11200000 0 0x1000>,
 			      <0 0x11203e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts-extended = <&gic GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH 0>,
+					      <&pio 219 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "host", "wakeup";
 			phys = <&u2port0 PHY_TYPE_USB2>,
 			       <&u3port0 PHY_TYPE_USB3>;
 			assigned-clocks = <&topckgen CLK_TOP_USB_SEL>,
@@ -1181,7 +1183,9 @@
 			reg = <0 0x11290000 0 0x1000>,
 			      <0 0x11293e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 530 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts-extended = <&gic GIC_SPI 530 IRQ_TYPE_LEVEL_HIGH 0>,
+					     <&pio 218 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "host", "wakeup";
 			phys = <&u2port1 PHY_TYPE_USB2>;
 			assigned-clocks = <&topckgen CLK_TOP_USB_1P_SEL>,
 					  <&topckgen CLK_TOP_SSUSB_XHCI_1P_SEL>;
@@ -1192,6 +1196,9 @@
 				 <&topckgen CLK_TOP_SSUSB_P1_REF>,
 				 <&apmixedsys CLK_APMIXED_USB1PLL>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck", "mcu_ck";
+			mediatek,syscon-wakeup = <&pericfg 0x400 104>;
+			wakeup-source;
+			mediatek,u3p-dis-msk = <0x1>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			status = "disabled";
@@ -1203,7 +1210,9 @@
 			reg = <0 0x112a0000 0 0x1000>,
 			      <0 0x112a3e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 533 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts-extended = <&gic GIC_SPI 533 IRQ_TYPE_LEVEL_HIGH 0>,
+					      <&pio 220 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "host", "wakeup";
 			phys = <&u2port2 PHY_TYPE_USB2>;
 			assigned-clocks = <&topckgen CLK_TOP_USB_2P_SEL>,
 					  <&topckgen CLK_TOP_SSUSB_XHCI_2P_SEL>;
@@ -1213,6 +1222,8 @@
 				 <&pericfg_ao CLK_PERI_AO_SSUSB_2P_XHCI>,
 				 <&topckgen CLK_TOP_SSUSB_P2_REF>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
+			mediatek,syscon-wakeup = <&pericfg 0x400 105>;
+			wakeup-source;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			status = "disabled";
@@ -1234,6 +1245,8 @@
 				 <&pericfg_ao CLK_PERI_AO_SSUSB_3P_XHCI>,
 				 <&topckgen CLK_TOP_SSUSB_P3_REF>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
+			mediatek,syscon-wakeup = <&pericfg 0x400 106>;
+			wakeup-source;
 			usb2-lpm-disable;
 			#address-cells = <2>;
 			#size-cells = <2>;

@@ -51,6 +51,24 @@
       "parentUuid": "c1b6d5a7_686c746b",
       "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89595e12_f5b0575a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-09-03T02:39:19Z",
+      "side": 1,
+      "message": "Correct: This patch is for Samsung headset, NOT for Google headset.",
+      "parentUuid": "9d9d3ba9_8940191c",
+      "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

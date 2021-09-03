@@ -168,7 +168,6 @@ void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
 	unsigned int offset = (pending->y << 16) | pending->x;
 	unsigned int mixer_pad_mode = MIXER_INx_MODE_BYPASS;
 	unsigned int alpha_con = 0;
-	unsigned int fmt = 0;
 	bool x_offset_odd = false;
 
 	dev_dbg(dev, "%s+ idx:%d", __func__, idx);

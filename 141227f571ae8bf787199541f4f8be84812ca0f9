@@ -70,6 +70,24 @@
       "parentUuid": "5b9ee0e4_431e398c",
       "revId": "141227f571ae8bf787199541f4f8be84812ca0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a9f364_1ca8be99",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1239490
+      },
+      "writtenOn": "2021-09-03T00:25:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d239434a_4a163c86",
+      "revId": "141227f571ae8bf787199541f4f8be84812ca0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

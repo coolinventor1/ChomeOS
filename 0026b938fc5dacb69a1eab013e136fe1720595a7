@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771db26b_6815018d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-09-03T20:13:13Z",
+      "side": 1,
+      "message": "LGTM. Intel, FYI, please test future drops with the W\u003d1 build variable to catch warnings like these.",
+      "revId": "0026b938fc5dacb69a1eab013e136fe1720595a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

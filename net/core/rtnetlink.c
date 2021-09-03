@@ -2616,6 +2616,7 @@ static int do_setlink(const struct sk_buff *skb,
 		struct net *net;
 		int new_ifindex;
 
+		const char *pat = ifname && ifname[0] ? ifname : NULL;
 		net = rtnl_link_get_net_capable(skb, dev_net(dev),
 						tb, CAP_NET_ADMIN);
 		if (IS_ERR(net)) {
@@ -2628,7 +2629,7 @@ static int do_setlink(const struct sk_buff *skb,
 		else
 			new_ifindex = 0;
 
-		err = dev_change_net_namespace(dev, net, ifname, new_ifindex);
+		err = dev_change_net_namespace(dev, net, pat, new_ifindex);
 		put_net(net);
 		if (err)
 			goto errout;

@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b93fb60_51654c5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-03T01:08:01Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "6376fc561e6bbe84c8b77c6cf2f08a23e2882dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "582fbb03_be677dd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-03T01:08:01Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  net/bluetooth/hci_core.o\n  CHECK   net/bluetooth/hci_core.c\n  LD [M]  net/bluetooth/bluetooth.o\n  Building modules, stage 2.\n  MODPOST 262 modules\n  CC [M]  net/bluetooth/bluetooth.mod.o\n  LD [M]  net/bluetooth/bluetooth.ko\n",
+      "revId": "6376fc561e6bbe84c8b77c6cf2f08a23e2882dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

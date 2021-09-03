@@ -282,7 +282,6 @@ static int ovl_adaptor_comp_get_id(struct device *dev, struct device_node *node,
 				   enum mtk_ovl_adaptor_comp_type type)
 {
 	int alias_id = of_alias_get_id(node, private_comp_stem[type]);
-	int ret;
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(comp_matches); i++)
@@ -310,7 +309,6 @@ static int ovl_adaptor_comp_init(struct device *dev)
 	struct mtk_disp_ovl_adaptor *priv = dev_get_drvdata(dev);
 	struct device_node *node, *parent;
 	struct platform_device *comp_pdev;
-	int i, ret;
 
 	parent = dev->parent->of_node->parent;
 
@@ -365,7 +363,6 @@ static int mtk_disp_ovl_adaptor_probe(struct platform_device *pdev)
 	struct device_node *phandle = dev->parent->of_node;
 	const struct of_device_id *of_id;
 	int ret;
-	int i;
 
 	dev_info(dev, "%s+\n", __func__);
 

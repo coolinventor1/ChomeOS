@@ -71,7 +71,7 @@ WEAK(memmove)
 	b.lo	.Ltail15  /*probably non-alignment accesses.*/
 
 	ands	tmp2, src, #15     /* Bytes to reach alignment.  */
-	b.eq	.LSrcAligned
+	b.eq	.MMLSrcAligned
 	sub	count, count, tmp2
 	/*
 	* process the aligned offset length to make the src aligned firstly.
@@ -90,19 +90,19 @@ WEAK(memmove)
 	ldr	tmp1w, [src, #-4]!
 	str	tmp1w, [dst, #-4]!
 3:
-	tbz	tmp2, #3, .LSrcAligned
+	tbz	tmp2, #3, .MMLSrcAligned
 	ldr	tmp1, [src, #-8]!
 	str	tmp1, [dst, #-8]!
 
-.LSrcAligned:
+.MMLSrcAligned:
 	cmp	count, #64
-	b.ge	.Lcpy_over64
+	b.ge	.MMLcpy_over64
 
 	/*
 	* Deal with small copies quickly by dropping straight into the
 	* exit block.
 	*/
-.Ltail63:
+.MMLtail63:
 	/*
 	* Copy up to 48 bytes of data. At this point we only need the
 	* bottom 6 bits of count to be accurate.
@@ -134,16 +134,16 @@ WEAK(memmove)
 	ldrh	tmp1w, [src, #-2]!
 	strh	tmp1w, [dst, #-2]!
 3:
-	tbz	count, #0, .Lexitfunc
+	tbz	count, #0, .MMLexitfunc
 	ldrb	tmp1w, [src, #-1]
 	strb	tmp1w, [dst, #-1]
 
-.Lexitfunc:
+.MMLexitfunc:
 	ret
 
-.Lcpy_over64:
+.MMLcpy_over64:
 	subs	count, count, #128
-	b.ge	.Lcpy_body_large
+	b.ge	.MMLcpy_body_large
 	/*
 	* Less than 128 bytes to copy, so handle 64 bytes here and then jump
 	* to the tail.
@@ -158,7 +158,7 @@ WEAK(memmove)
 	stp	D_l, D_h, [dst, #-64]!
 
 	tst	count, #0x3f
-	b.ne	.Ltail63
+	b.ne	.MMLtail63
 	ret
 
 	/*
@@ -166,7 +166,7 @@ WEAK(memmove)
 	* 64 bytes per line this ensures the entire loop is in one line.
 	*/
 	.p2align	L1_CACHE_SHIFT
-.Lcpy_body_large:
+.MMLcpy_body_large:
 	/* pre-load 64 bytes data. */
 	ldp	A_l, A_h, [src, #-16]
 	ldp	B_l, B_h, [src, #-32]
@@ -193,7 +193,56 @@ WEAK(memmove)
 	stp	D_l, D_h, [dst, #-64]!
 
 	tst	count, #0x3f
-	b.ne	.Ltail63
+	b.ne	.MMLtail63
 	ret
 ENDPIPROC(memmove)
 ENDPROC(__memmove)
+
+/*
+ * Copy a buffer from src to dest (alignment handled by the hardware)
+ *
+ * Parameters:
+ *	x0 - dest
+ *	x1 - src
+ *	x2 - n
+ * Returns:
+ *	x0 - dest
+ */
+	.macro ldrb1 ptr, regB, val
+	ldrb  \ptr, [\regB], \val
+	.endm
+
+	.macro strb1 ptr, regB, val
+	strb \ptr, [\regB], \val
+	.endm
+
+	.macro ldrh1 ptr, regB, val
+	ldrh  \ptr, [\regB], \val
+	.endm
+
+	.macro strh1 ptr, regB, val
+	strh \ptr, [\regB], \val
+	.endm
+
+	.macro ldr1 ptr, regB, val
+	ldr \ptr, [\regB], \val
+	.endm
+
+	.macro str1 ptr, regB, val
+	str \ptr, [\regB], \val
+	.endm
+
+	.macro ldp1 ptr, regB, regC, val
+	ldp \ptr, \regB, [\regC], \val
+	.endm
+
+	.macro stp1 ptr, regB, regC, val
+	stp \ptr, \regB, [\regC], \val
+	.endm
+
+ENTRY(__memcpy)
+WEAK(memcpy)
+#include "copy_template.S"
+	ret
+ENDPIPROC(memcpy)
+ENDPROC(__memcpy)

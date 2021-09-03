@@ -33,6 +33,24 @@
       "message": "I think it\u0027s too late for R94, as we branched 3 weeks ago and have the stable cut on Sept 14th. The merge request would get rejected as this change could affect already shipped boards with rt5682.",
       "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9d3ba9_8940191c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-09-03T02:31:19Z",
+      "side": 1,
+      "message": "We had got a request for Vol+ button from Google spec before.\nThis patch adjusts the accuracy for Google\u0027s headset to avoid the wrong detection of Vol+ button and would not affect other brand headsets.",
+      "parentUuid": "c1b6d5a7_686c746b",
+      "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

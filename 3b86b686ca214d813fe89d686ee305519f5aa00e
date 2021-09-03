@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e12299_6e7d0294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-09-03T20:14:08Z",
+      "side": 1,
+      "message": "Are these patches still active or needed?\n\nShirish, please either rebase so we can review and submit, or abandon them if they\u0027re no longer needed.",
+      "revId": "3b86b686ca214d813fe89d686ee305519f5aa00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

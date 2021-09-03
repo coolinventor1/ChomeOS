@@ -197,6 +197,9 @@ struct intel_gt {
 	} info;
 
 	struct intel_pxp pxp;
+	struct {
+		u8 uc_index;
+	} mocs;
 };
 
 enum intel_gt_scratch_field {

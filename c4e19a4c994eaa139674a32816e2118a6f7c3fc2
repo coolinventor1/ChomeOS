@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "39b3d364_7fa4e125",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-04T01:05:57Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  net/bluetooth/mgmt.o\n  CHECK   net/bluetooth/mgmt.c\n  LD [M]  net/bluetooth/bluetooth.o\n  Building modules, stage 2.\n  MODPOST 263 modules\n  CC [M]  net/bluetooth/bluetooth.mod.o\n  LD [M]  net/bluetooth/bluetooth.ko\n",
+      "revId": "c4e19a4c994eaa139674a32816e2118a6f7c3fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02290b8d_15070cd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-04T01:05:57Z",
+      "side": 1,
+      "message": "stderr:\nnet/bluetooth/mgmt.c:3645:29: warning: restricted __le16 degrades to integer\nnet/bluetooth/mgmt.c:4233:9: warning: cast to restricted __le32\n",
+      "revId": "c4e19a4c994eaa139674a32816e2118a6f7c3fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c61d032d_01c7f782",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-04T01:05:57Z",
+      "side": 1,
+      "message": "net/bluetooth/mgmt.c:3645:29: warning: restricted __le16 degrades to integer\n",
+      "revId": "c4e19a4c994eaa139674a32816e2118a6f7c3fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "29e8ba89_a2cffc21",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-04T01:05:57Z",
+      "side": 1,
+      "message": "net/bluetooth/mgmt.c:4233:9: warning: cast to restricted __le32\n",
+      "revId": "c4e19a4c994eaa139674a32816e2118a6f7c3fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

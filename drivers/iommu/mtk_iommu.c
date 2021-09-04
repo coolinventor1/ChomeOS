@@ -1133,32 +1133,29 @@ static int mtk_iommu_remove(struct platform_device *pdev)
 {
 	struct mtk_iommu_data *data = platform_get_drvdata(pdev);
 	struct mtk_iommu_bank_data *bank;
-	bool bank_hwinit;
 	int i;
 
 	iommu_device_sysfs_remove(&data->iommu);
 	iommu_device_unregister(&data->iommu);
 
-	if (iommu_present(&platform_bus_type))
-		bus_set_iommu(&platform_bus_type, NULL);
-
-	clk_disable_unprepare(data->bclk);
-	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM))
+	list_del(&data->list);
+	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
 		device_link_remove(data->smicomm_dev, &pdev->dev);
+		component_master_del(&pdev->dev, &mtk_iommu_com_ops);
+	} else if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_INFRA) &&
+		   MTK_IOMMU_HAS_FLAG(data->plat_data, IFA_IOMMU_PCIe_SUPPORT)) {
+		#ifdef CONFIG_PCI
+		bus_set_iommu(&pci_bus_type, NULL);
+		#endif
+	}
+
 	pm_runtime_disable(&pdev->dev);
 	for (i = 0; i < data->plat_data->bank_nr; i++) {
 		bank = &data->bank[i];
-		/*
-		 * Use a register value to confirm if this bank HW is initialised.
-		 * If the bank has no consumer, the bank HW still won't be
-		 * initialised even though bank_enable is true.
-		 */
-		bank_hwinit = !!readl_relaxed(bank->base + REG_MMU_PT_BASE_ADDR);
-		if (!bank_hwinit)
+		if (!bank->m4u_dom)
 			continue;
 		devm_free_irq(&pdev->dev, bank->irq, bank);
 	}
-	component_master_del(&pdev->dev, &mtk_iommu_com_ops);
 	return 0;
 }
 

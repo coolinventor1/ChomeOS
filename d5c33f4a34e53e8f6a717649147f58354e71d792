@@ -16,6 +16,24 @@
       "message": "please make sure you get all these patches Brent, there is one (maybe two) from Semihalf and one from me fixing these strings",
       "revId": "d5c33f4a34e53e8f6a717649147f58354e71d792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94571cc_0719fc1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-04T06:03:51Z",
+      "side": 1,
+      "message": "Should be these two fixes in this chain:\n\nUPSTREAM: ASoC: Intel: Fix platform ID matching\nUPSTREAM: ASoC: Intel: sof_da7219_mx98360a: fail to initialize soundcard",
+      "parentUuid": "f63a4338_2f53e621",
+      "revId": "d5c33f4a34e53e8f6a717649147f58354e71d792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

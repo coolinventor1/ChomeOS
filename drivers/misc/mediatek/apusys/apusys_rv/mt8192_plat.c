@@ -6,7 +6,10 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/io.h>
+#include <linux/iopoll.h>
 #include <linux/sched/clock.h>
+#include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
 #include <linux/arm-smccc.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 
@@ -74,6 +77,13 @@ static int mt8192_rproc_start(struct mtk_apu *apu)
 	return 0;
 }
 
+static int mt8192_rproc_resume(struct mtk_apu *apu)
+{
+	apu_start_mcu(apu);
+
+	return 0;
+}
+
 static int mt8192_rproc_stop(struct mtk_apu *apu)
 {
 	unsigned long flags;
@@ -89,6 +99,102 @@ static int mt8192_rproc_stop(struct mtk_apu *apu)
 	/* Hold runstall */
 	apu_stop_mcu(apu);
 	return 0;
+}
+
+static int mt8192_apu_power_init(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	struct device_node *np;
+	struct platform_device *pdev;
+
+	/* power dev */
+	np = of_parse_phandle(dev->of_node, "mediatek,apusys_power", 0);
+	if (!np) {
+		dev_info(dev, "failed to parse apusys_power node\n");
+		return -EINVAL;
+	}
+
+	if (!of_device_is_available(np)) {
+		dev_info(dev, "unable to find apusys_power node\n");
+		of_node_put(np);
+		return -ENODEV;
+	}
+
+	pdev = of_find_device_by_node(np);
+	if (!pdev) {
+		dev_info(dev, "apusys_power is not ready yet\n");
+		of_node_put(np);
+		return -EPROBE_DEFER;
+	}
+
+	dev_info(dev, "%s: get power_dev, name=%s\n", __func__, pdev->name);
+
+	apu->power_dev = &pdev->dev;
+	of_node_put(np);
+
+	return 0;
+}
+
+static int mt8192_apu_power_on(struct mtk_apu *apu)
+{
+	int ret;
+
+	ret = pm_runtime_get_sync(apu->dev);
+	if (ret < 0) {
+		dev_info(apu->dev,
+			 "%s: call to get_sync(dev) failed, ret=%d\n",
+			 __func__, ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int mt8192_apu_power_off(struct mtk_apu *apu)
+{
+	int ret, timeout;
+	u32 val;
+
+	/* wait remote power state */
+	ret = readl_relaxed_poll_timeout(apu->apu_mbox + 0x64C,
+					 val,
+					 (val & BIT(0)),
+					 10, 25000);
+	if (ret) {
+		dev_err(apu->dev, "Remote WFI not ready\n");
+		return ret;
+	}
+
+	ret = pm_runtime_put_sync(apu->dev);
+	if (ret) {
+		dev_info(apu->dev,
+			 "%s: call to put_sync(dev) failed, ret=%d\n",
+			 __func__, ret);
+		return ret;
+	}
+
+	/* polling APU TOP rpm state till suspended */
+	dev_info(apu->dev, "start polling power off\n");
+	timeout = 500;
+	while (!pm_runtime_suspended(apu->power_dev) && timeout-- > 0)
+		msleep(20);
+	if (timeout <= 0) {
+		dev_info(apu->dev, "%s: polling power off timeout!!\n",
+			 __func__);
+		apu_ipi_unlock(apu);
+		WARN_ON(0);
+		ret = -ETIMEDOUT;
+		goto error_get_power_dev;
+	}
+
+	dev_info(apu->dev, "polling power done\n");
+
+	return 0;
+
+error_get_power_dev:
+	pm_runtime_get_sync(apu->power_dev);
+
+	return ret;
 }
 
 int mt8192_apu_memmap_init(struct mtk_apu *apu)
@@ -208,10 +314,14 @@ const struct mtk_apu_platdata mt8192_platdata = {
 		.exit	= mt8192_rproc_exit,
 		.start	= mt8192_rproc_start,
 		.stop	= mt8192_rproc_stop,
+		.resume	= mt8192_rproc_resume,
 		.apu_memmap_init = mt8192_apu_memmap_init,
 		.apu_memmap_remove = mt8192_apu_memmap_remove,
 		.cg_gating = mt8192_rv_cg_gating,
 		.cg_ungating = mt8192_rv_cg_ungating,
 		.rv_cachedump = mt8192_rv_cachedump,
+		.power_init = mt8192_apu_power_init,
+		.power_on = mt8192_apu_power_on,
+		.power_off = mt8192_apu_power_off,
 	},
 };

@@ -3222,9 +3222,9 @@
 			#power-domain-cells = <1>;
 		};
 
-		rpmh-sleep-stats@c3f0000 {
+		aop_msgram@c3f0048 {
 			compatible = "qcom,rpmh-sleep-stats";
-			reg = <0 0x0c3f0000 0 0x400>;
+			reg = <0 0x0c3f0048 0 0x400>;
 		};
 
 		spmi_bus: spmi@c440000 {

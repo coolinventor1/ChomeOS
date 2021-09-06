@@ -12,6 +12,6 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/apusys_rv/
 
 ccflags-y += -I$(srctree)/drivers/rpmsg/
 
-obj-y += apu_ctrl_rpmsg.o
+#obj-y += apu_ctrl_rpmsg.o
 obj-y += apusys_core.o
 obj-y += mtk_apu_rpmsg.o

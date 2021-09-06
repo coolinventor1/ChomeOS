@@ -22,11 +22,17 @@ struct mtk_apu_hw_ops {
 	int (*exit)(struct mtk_apu *apu);
 	int (*start)(struct mtk_apu *apu);
 	int (*stop)(struct mtk_apu *apu);
+	int (*resume)(struct mtk_apu *apu);
 	int (*apu_memmap_init)(struct mtk_apu *apu);
 	void (*apu_memmap_remove)(struct mtk_apu *apu);
 	void (*cg_gating)(struct mtk_apu *apu);
 	void (*cg_ungating)(struct mtk_apu *apu);
 	void (*rv_cachedump)(struct mtk_apu *apu);
+
+	/* power related ops */
+	int (*power_init)(struct mtk_apu *apu);
+	int (*power_on)(struct mtk_apu *apu);
+	int (*power_off)(struct mtk_apu *apu);
 };
 
 #define F_PRELOAD_FIRMWARE	BIT(0)
@@ -70,8 +76,10 @@ struct mtk_apu {
 
 	/* to prevent multiple ipi_send run concurrently */
 	struct mutex send_lock;
+	spinlock_t usage_cnt_lock;
 	struct apu_ipi_desc ipi_desc[APU_IPI_MAX];
 	bool ipi_id_ack[APU_IPI_MAX]; /* per-ipi ack */
+	bool ipi_inbound_locked;
 	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
 
 	/* ipi share buffer */
@@ -86,6 +94,8 @@ struct mtk_apu {
 
 	struct mtk_apu_platdata	*platdata;
 	struct device *power_dev;
+
+	bool boot_done;
 };
 
 #define TCM_SIZE (128UL * 1024UL)
@@ -135,4 +145,6 @@ void apu_timesync_remove(struct mtk_apu *apu);
 extern const struct mtk_apu_platdata mt8192_platdata;
 
 extern int vpu_set_init_info(struct mtk_apu *apu);
-#endif /* APU_H_ */
+extern int apu_deepidle_init(struct mtk_apu *apu);
+extern void apu_deepidle_exit(struct mtk_apu *apu);
+#endif /* APU_H */

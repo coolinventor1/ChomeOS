@@ -22,3 +22,4 @@ driver-clock
 driver-power
 driver-infra
 driver-iommu
+driver-vdosys

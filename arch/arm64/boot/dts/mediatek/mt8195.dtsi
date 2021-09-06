@@ -3145,6 +3145,7 @@
 				    "apu_ao_ctl",
 				    "md32_tcm";
 			mediatek,apusys_power = <&apusys_power>;
+			power-domains = <&apuspm 0>;			
 			iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 436 IRQ_TYPE_LEVEL_HIGH 0>;

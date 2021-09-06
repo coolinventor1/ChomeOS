@@ -16,6 +16,24 @@
       "message": "FYI, I probably won\u0027t be able to look at these patches till sometime next week. Please ping the bug again in case I haven\u0027t gotten aroun to it by then.",
       "revId": "4722fd1761cf90ae57d72cc99f198d388a1774fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660f3ce3_9c6a7380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-06T09:49:03Z",
+      "side": 1,
+      "message": "No worries. These are trivial. It\u0027s the series that Alvin SA submitted against 5.4 kernel that I\u0027m concerned about.",
+      "parentUuid": "256601ec_72222136",
+      "revId": "4722fd1761cf90ae57d72cc99f198d388a1774fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

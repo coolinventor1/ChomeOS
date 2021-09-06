@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e6a6f_a2b21744",
+        "filename": "fs/fuse/file.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-09-06T01:53:56Z",
+      "side": 1,
+      "message": "A nit: maybe something like \"unsigned int *num_out_iov\" and \"unsigned int *num_in_iov\".",
+      "range": {
+        "startLine": 2746,
+        "startChar": 0,
+        "endLine": 2749,
+        "endChar": 33
+      },
+      "revId": "cff1f29ff1ebad01b30ad9c20180cfa7d2a9970d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

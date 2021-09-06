@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226188aa_a75e259a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-06T08:04:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #70: FILE: drivers/net/usb/r8152.c:3219:\n\u003e +\t\t\t\tif (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) \u0026\n\u003e \n\u003e total: 0 errors, 1 warnings, 0 checks, 107 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nCommit bdc48fa11e46 (“checkpatch/coding-style: deprecate 80-column warning”) increased the limit to 100 columns.",
+      "parentUuid": "ef827303_95cca9a8",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a470468_b33cc98d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-06T08:04:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #70: FILE: drivers/net/usb/r8152.c:3219:\n\u003e +\t\t\t\tif (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) \u0026\n\u003e \n\u003e total: 0 errors, 1 warnings, 0 checks, 107 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "ef827303_95cca9a8",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407ea353_4e66caa6",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-06T08:04:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\nCommit bdc48fa11e46 (“checkpatch/coding-style: deprecate 80-column warning”) increased the limit to 100 columns.",
+      "parentUuid": "ff55562c_75611d17",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd00ce3e_d49a45bb",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-06T08:04:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\nPlease fix.",
+      "parentUuid": "ff55562c_75611d17",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

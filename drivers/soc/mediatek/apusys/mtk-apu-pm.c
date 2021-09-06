@@ -277,6 +277,9 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 			goto err_regulator;
 	}
 
+	regmap_set_bits(apusys->rpc, pd->data->topd->rpc_top_sel,
+			pd->data->topd->rpc_top_con_init_mask);
+
 	regmap_clear_bits(apusys->scpsys, pd->data->topd->spm_ext_buck_iso,
 			  pd->data->topd->spm_ext_buck_iso_mask);
 

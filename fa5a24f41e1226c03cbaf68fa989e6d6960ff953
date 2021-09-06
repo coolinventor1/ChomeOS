@@ -33,6 +33,24 @@
       "message": "This patch is quite misleading since it includea a lot of other changes, unrelated to $subject. The base should be normalized prior to applying this patch.\n",
       "revId": "fa5a24f41e1226c03cbaf68fa989e6d6960ff953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fa330c_f0615f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2021-09-06T23:56:53Z",
+      "side": 1,
+      "message": "I can split it into a normalization patch and the subject patch. I just would like to make sure if the flow working on this branch is the same with other branches - it looks like a lot of the values are changed by `chromeos/scripts/kernelconfig olddefconfig`.",
+      "parentUuid": "d05b4211_34402c1b",
+      "revId": "fa5a24f41e1226c03cbaf68fa989e6d6960ff953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

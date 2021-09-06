@@ -35,6 +35,7 @@ err_out:
 	return ret;
 	return 0;
 }
+EXPORT_SYMBOL(apusys_post_init);
 
 void apusys_post_exit(void)
 {
@@ -44,4 +45,5 @@ void apusys_post_exit(void)
 	for (i = 0; i < func_num; i++)
 		apusys_post_exit_func[i]();
 }
+EXPORT_SYMBOL(apusys_post_exit);
 

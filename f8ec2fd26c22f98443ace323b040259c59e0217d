@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a492ac7c_8df48818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271167
+      },
+      "writtenOn": "2021-09-06T05:54:06Z",
+      "side": 1,
+      "message": "Note: I\u0027m curious after enabling this with `vm_concerge` setup (both ac97 and cras-snd enabled), what will you see under `/proc/asound/`?\n\nIn the current setup, card0 and card1 are both intel8x0 devices (and use them in audio_hw.c), but I\u0027m not sure if you can guarantee the order of the devices.\n\nIf not, some code in audio_hw.c needs to be changed or we might break the current arcvm audio.\n\nSuggestion: Could we add this config to crostini kernel as well (and test crosvm parameter change in termina_vm.cc first)? since it\u0027s more easy to test audio server setup (pulseaudio) with standard alsa tools (like alsa-utils) in crostini. (In arcvm you only have tiny-alsa and it\u0027s RO by default)",
+      "revId": "f8ec2fd26c22f98443ace323b040259c59e0217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

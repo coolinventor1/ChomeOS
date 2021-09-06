@@ -16,6 +16,23 @@
       "message": "Looks like that `chromeos/scripts/kernelconfig olddefconfig` is changing a lot of other configs as well... Please advice whether that is as expected or should I just add NETFILTER_XT_MATCH_OWNER and skip the `kernelconfig` step.",
       "revId": "fa5a24f41e1226c03cbaf68fa989e6d6960ff953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05b4211_34402c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-06T19:08:12Z",
+      "side": 1,
+      "message": "This patch is quite misleading since it includea a lot of other changes, unrelated to $subject. The base should be normalized prior to applying this patch.\n",
+      "revId": "fa5a24f41e1226c03cbaf68fa989e6d6960ff953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

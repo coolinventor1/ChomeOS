@@ -21,6 +21,7 @@
 #include "apu.h"
 #include "apu_excep.h"
 #include "apu_config.h"
+#include "apusys_core.h"
 
 static struct mtk_apu *g_apu;
 static struct mtk_apu_hw_ops *g_hw_ops;
@@ -32,11 +33,11 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len)
 
 	if (da >= DRAM_OFFSET && da < DRAM_OFFSET + CODE_BUF_SIZE) {
 		ptr = apu->code_buf + (da - DRAM_OFFSET);
-		pr_info("%s(DRAM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%x\n",
 			__func__, da, len);
 	} else if (da >= TCM_OFFSET && da < TCM_OFFSET + TCM_SIZE) {
 		ptr = apu->md32_tcm + (da - TCM_OFFSET);
-		pr_info("%s(TCM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%x\n",
 			__func__, da, len);
 	}
 	return ptr;
@@ -55,6 +56,9 @@ static int __apu_run(struct rproc *rproc)
 		WARN_ON(1);
 		return -EINVAL;
 	}
+
+	pm_runtime_get_sync(apu->dev);
+
 	hw_ops->start(apu);
 
 	/* check if boot success */
@@ -77,6 +81,7 @@ static int __apu_run(struct rproc *rproc)
 		goto stop;
 	}
 
+	apu->boot_done = true;
 	delta = timespec64_sub(end, begin);
 	dev_info(dev, "APU uP boot success. boot time: %llu s, %llu ns\n",
 		  (uint64_t) delta.tv_sec, (uint64_t) delta.tv_nsec);
@@ -252,9 +257,6 @@ static int apu_probe(struct platform_device *pdev)
 	struct mtk_apu_hw_ops *hw_ops;
 	char *fw_name = "mrv.elf";
 	int ret = 0;
-
-	struct device_node *apupower_node;
-	struct platform_device *apupower_pdev;
 	struct device_link *link;
 
 	dev_info(dev, "%s: enter\n", __func__);
@@ -266,37 +268,6 @@ static int apu_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: platdata flags=0x%08x\n", __func__, data->flags);
 	hw_ops = &data->ops;
 
-	apupower_node = of_parse_phandle(np, "mediatek,apusys_power", 0);
-	if (!apupower_node)
-		return -EINVAL;
-
-	/* check if apusys power is available */
-	if (!of_device_is_available(apupower_node)) {
-		of_node_put(apupower_node);
-		dev_err(dev, "unable to find apupower node\n");
-		return -ENODEV;
-	}
-
-	apupower_pdev = of_find_device_by_node(apupower_node);
-	if (!apupower_pdev) {
-		of_node_put(apupower_node);
-		dev_err(dev, "apupower device is not ready\n");
-		return -EPROBE_DEFER;
-	}
-
-	link = device_link_add(&apupower_pdev->dev, dev,
-			       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
-	if (!link)
-		dev_err(dev, "unable to link %s\n", apupower_pdev->name);
-
-	of_node_put(apupower_node);
-
-	ret = pm_runtime_get_sync(&apupower_pdev->dev);
-	if (ret < 0) {
-		dev_err(dev, "pm_runtime_get_sync() failed\n");
-		return ret;
-	}
-
 	rproc = rproc_alloc(dev,
 						np->name,
 						&apu_ops,
@@ -305,7 +276,6 @@ static int apu_probe(struct platform_device *pdev)
 
 	if (!rproc) {
 		dev_info(dev, "unable to allocate remoteproc\n");
-		pm_runtime_put(&apupower_pdev->dev);
 		return -ENOMEM;
 	}
 
@@ -320,7 +290,6 @@ static int apu_probe(struct platform_device *pdev)
 	apu->pdev = pdev;
 	apu->dev = dev;
 	apu->platdata = data;
-	apu->power_dev = &apupower_pdev->dev;
 	platform_set_drvdata(pdev, apu);
 	spin_lock_init(&apu->reg_lock);
 
@@ -328,6 +297,23 @@ static int apu_probe(struct platform_device *pdev)
 		WARN_ON(1);
 		return -EINVAL;
 	}
+
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
+
+	if (data->flags & F_AUTO_BOOT) {
+		ret = hw_ops->power_init(apu);
+		if (ret) {
+			goto out_free_rproc;
+		}
+		link = device_link_add(dev, apu->power_dev, DL_FLAG_PM_RUNTIME);
+		if (!link)
+			dev_err(dev, "unable to link\n");
+	}
+
+	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
+	pm_runtime_enable(&pdev->dev);
+	pm_runtime_get_sync(&pdev->dev);
+
 	ret = hw_ops->apu_memmap_init(apu);
 	if (ret)
 		goto remove_apu_memmap;
@@ -352,6 +338,12 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_ipi;
 
+	if (data->flags & F_AUTO_BOOT) {
+		ret = apu_deepidle_init(apu);
+		if (ret < 0)
+			goto remove_apu_deepidle;
+	}
+
 	ret = apu_timesync_init(apu);
 	if (ret)
 		goto remove_apu_timesync;
@@ -370,7 +362,6 @@ static int apu_probe(struct platform_device *pdev)
 	ret = rproc_add(rproc);
 	if (ret < 0) {
 		dev_info(dev, "boot fail ret:%d\n", ret);
-		rproc_del(rproc);
 		goto remove_apu_excep;
 	}
 
@@ -380,10 +371,16 @@ static int apu_probe(struct platform_device *pdev)
 			goto del_rproc;
 	}
 
-	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
-	pm_runtime_enable(dev);
+	ret = apusys_post_init();
+	if (ret) {
+		dev_info(dev, "apusys_post_init fail, ret=%d\n", ret);
+		goto del_rproc;
+	}
+
 	g_apu = apu;
 	g_hw_ops = hw_ops;
+
+	pm_runtime_put_sync(&pdev->dev);
 
 	return 0;
 
@@ -398,6 +395,9 @@ remove_apu_procfs:
 
 remove_apu_timesync:
 	apu_timesync_remove(apu);
+
+remove_apu_deepidle:
+	apu_deepidle_exit(apu);
 
 remove_apu_ipi:
 	apu_ipi_remove(apu);
@@ -415,12 +415,15 @@ remove_apu_mem:
 	apu_mem_remove(apu);
 
 remove_apu_memmap:
+	pm_runtime_put_sync(&pdev->dev);
 	if (!hw_ops->apu_memmap_remove) {
 		WARN_ON(1);
 		return -EINVAL;
 	}
 	hw_ops->apu_memmap_remove(apu);
-	pm_runtime_put(&apupower_pdev->dev);
+
+out_free_rproc:
+	rproc_free(rproc);
 
 	return ret;
 }
@@ -434,6 +437,8 @@ static int apu_remove(struct platform_device *pdev)
 		hw_ops->exit(apu);
 
 	rproc_del(apu->rproc);
+
+	apu_deepidle_exit(apu);
 
 	apu_excep_remove(pdev, apu);
 	apu_procfs_remove(pdev);
@@ -470,18 +475,23 @@ static int mtk_apu_runtime_suspend(struct device *dev)
 
 static int mtk_apu_runtime_resume(struct device *dev)
 {
-#if 0
 	struct mtk_apu *apu = dev_get_drvdata(dev);
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
-#endif
+
+	if (!apu->boot_done)
+	{
+		dev_info(dev, "%s: not boot yet\n", __func__);
+		return 0;
+	}
+
 	dev_info(dev, "%s: enter\n", __func__);
-#if 0
-	if (!hw_ops->start) {
+
+	if (!hw_ops->resume) {
 		WARN_ON(1);
 		return -EINVAL;
 	}
-	hw_ops->start(apu);	
-#endif
+	hw_ops->resume(apu);
+
 	return 0;
 }
 

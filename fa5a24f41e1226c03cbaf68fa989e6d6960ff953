@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13321be0_0888ebfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2021-09-06T08:32:48Z",
+      "side": 1,
+      "message": "Looks like that `chromeos/scripts/kernelconfig olddefconfig` is changing a lot of other configs as well... Please advice whether that is as expected or should I just add NETFILTER_XT_MATCH_OWNER and skip the `kernelconfig` step.",
+      "revId": "fa5a24f41e1226c03cbaf68fa989e6d6960ff953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352f4af9_eee48b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-09-07T09:28:23Z",
+      "side": 1,
+      "message": "I\u0027ll need your +2 again since we don\u0027t appear to have sticky +2 yet.",
+      "revId": "57b4e83fcbff97e2a614f12c5ef2350fd4579584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bf49d7_5a55ca01",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-07T12:35:38Z",
+      "side": 0,
+      "message": "Looks like BTUSB_VALID_LE_STATES was dropped here as well...",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 0
+      },
+      "revId": "790c3945c554e34bd1cff18388859f80cd8d23d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98aefd8_9b7e2000",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4473,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-07T12:35:38Z",
+      "side": 0,
+      "message": "Looks like these were dropped in the refactor, likely breaking the link quality reports.",
+      "range": {
+        "startLine": 4471,
+        "startChar": 0,
+        "endLine": 4473,
+        "endChar": 6
+      },
+      "revId": "790c3945c554e34bd1cff18388859f80cd8d23d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

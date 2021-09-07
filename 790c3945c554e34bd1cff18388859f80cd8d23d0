@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6b794ba_fac614fc",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-07T12:39:32Z",
+      "side": 0,
+      "message": "I see that crrev.com/c/3139421 actually moves this to the setup routine, but it seems like the intention was to move both BTUSB_VALID_LE_STATES and BTUSB_WIDEBAND_SPEECH, but yet only the LE_STATES was dropped from here.  I\u0027d also argue that crrev.com/c/3139421 should be self contained and remove them from the table all at once.\n\nAnother nit pick here is that this move make it less obvious what new controllers should add when adding a new table entry for newer vendors/chips that aren\u0027t Intel...  This last bit is likely feedback for upstream.",
+      "parentUuid": "00bf49d7_5a55ca01",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 0
+      },
+      "revId": "790c3945c554e34bd1cff18388859f80cd8d23d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c98aefd8_9b7e2000",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2

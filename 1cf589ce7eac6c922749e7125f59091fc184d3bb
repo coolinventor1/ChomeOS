@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4912ab81_137b35c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-07T12:29:14Z",
+      "side": 1,
+      "message": "LGTM, although likely not specifically needed for cros (no LEDs are piped through)",
+      "revId": "1cf589ce7eac6c922749e7125f59091fc184d3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8336c244_53e25652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-07T16:05:28Z",
+      "side": 1,
+      "message": "From what I understand this changes the kernel\u0027s behavior to not shut down at the critical temperature. Have we tested on 5.4 that the userspace daemon is working and will do this shutdown now that the kernel isn\u0027t doing it?",
+      "revId": "b6dd83b5a8b413dade3396789b43b73b98dea33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

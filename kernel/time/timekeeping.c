@@ -1681,7 +1681,8 @@ static void __timekeeping_inject_sleeptime(struct timekeeper *tk,
 	tk_debug_account_sleep_time(delta);
 }
 
-#if defined(CONFIG_PM_SLEEP) && defined(CONFIG_RTC_HCTOSYS_DEVICE)
+#if (defined(CONFIG_PM_SLEEP) && defined(CONFIG_RTC_HCTOSYS_DEVICE)) || \
+	defined(CONFIG_VIRTIO_PVCLOCK)
 /**
  * We have three kinds of time sources to use for sleep time
  * injection, the preference order is:
@@ -1750,6 +1751,7 @@ void timekeeping_inject_sleeptime64(const struct timespec64 *delta)
 	/* signal hrtimers about time change */
 	clock_was_set();
 }
+EXPORT_SYMBOL_GPL(timekeeping_inject_sleeptime64);
 #endif
 
 /**

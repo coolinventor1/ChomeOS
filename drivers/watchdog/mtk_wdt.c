@@ -19,6 +19,8 @@
 #include <linux/io.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/notifier.h>
+#include <linux/reboot.h>
 #include <linux/moduleparam.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
@@ -59,6 +61,15 @@
 
 static bool nowayout = WATCHDOG_NOWAYOUT;
 static unsigned int timeout;
+static void __iomem *toprgu_base;
+
+
+static int mtk_reset_handler(struct notifier_block *this, unsigned long mode,
+                                void *cmd);
+static struct notifier_block  mtk_wdt_reset= {
+        .notifier_call = mtk_reset_handler,
+        .priority = 192,
+};
 
 struct mtk_wdt_dev {
 	struct watchdog_device wdt_dev;
@@ -160,14 +171,26 @@ static int toprgu_register_reset_controller(struct platform_device *pdev,
 	return ret;
 }
 
+static int mtk_reset_handler(struct notifier_block *this, unsigned long mode,
+				void *cmd)
+{
+	
+	void __iomem *wdt_base = toprgu_base;
+ pr_err("mtk_reset_handler \n");
+		while (1) {
+			writel(WDT_SWRST_KEY, wdt_base + WDT_SWRST);
+			mdelay(5);
+		}
+}
+
 static int mtk_wdt_restart(struct watchdog_device *wdt_dev,
 			   unsigned long action, void *data)
 {
+
 	struct mtk_wdt_dev *mtk_wdt = watchdog_get_drvdata(wdt_dev);
-	void __iomem *wdt_base;
-
-	wdt_base = mtk_wdt->wdt_base;
-
+        void __iomem *wdt_base = mtk_wdt->wdt_base;
+	
+	pr_err("mtk_wdt_restart \n");
 	while (1) {
 		writel(WDT_SWRST_KEY, wdt_base + WDT_SWRST);
 		mdelay(5);
@@ -246,13 +269,12 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 		drm_node = of_find_compatible_node(NULL, NULL, "mediatek,dbgtop");
 		drm_base = of_iomap(drm_node, 0);
 
-		//writel(0x95021e71, wdt_base + 0x44);
+		writel(0x95021e71, wdt_base + 0x44);
 		//writel(0x9503ffff, wdt_base + 0x48);
-		//writel(0x2200007d, wdt_base);
-		//writel(0x66000fff, wdt_base + 0x10);
-		//writel(0x950203e8, drm_base + 0x44);
+		writel(0x22000005, wdt_base);
+		writel(0x66000fff, wdt_base + 0x10);
 		//writel(0x22000001, drm_base);
-		//writel(0x95027e71, drm_base + 0x40);
+		writel(0x95027e71, drm_base + 0x40);
 	}
 
 	return 0;
@@ -282,13 +304,15 @@ static int mtk_wdt_probe(struct platform_device *pdev)
 	int err;
 
 	mtk_wdt = devm_kzalloc(dev, sizeof(*mtk_wdt), GFP_KERNEL);
-	if (!mtk_wdt)
+	if (!mtk_wdt)	
 		return -ENOMEM;
 
 	platform_set_drvdata(pdev, mtk_wdt);
 
 	mtk_wdt->wdt_base = devm_platform_ioremap_resource(pdev, 0);
-	if (IS_ERR(mtk_wdt->wdt_base))
+	toprgu_base = mtk_wdt->wdt_base;
+	
+if (IS_ERR(mtk_wdt->wdt_base))
 		return PTR_ERR(mtk_wdt->wdt_base);
 
 	mtk_wdt->wdt_dev.info = &mtk_wdt_info;
@@ -301,7 +325,7 @@ static int mtk_wdt_probe(struct platform_device *pdev)
 	watchdog_init_timeout(&mtk_wdt->wdt_dev, timeout, dev);
 	watchdog_set_nowayout(&mtk_wdt->wdt_dev, nowayout);
 	watchdog_set_restart_priority(&mtk_wdt->wdt_dev, 128);
-
+	register_restart_handler(&mtk_wdt_reset);
 	watchdog_set_drvdata(&mtk_wdt->wdt_dev, mtk_wdt);
 
 	mtk_wdt_stop(&mtk_wdt->wdt_dev);

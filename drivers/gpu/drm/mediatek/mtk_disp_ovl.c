@@ -430,8 +430,6 @@ static int mtk_disp_ovl_remove(struct platform_device *pdev)
 {
 	pm_runtime_disable(&pdev->dev);
 
-	component_del(&pdev->dev, &mtk_disp_ovl_component_ops);
-
 	return 0;
 }
 

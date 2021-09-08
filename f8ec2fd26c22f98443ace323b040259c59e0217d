@@ -158,6 +158,24 @@
       "parentUuid": "55cc3fa0_b28d97fa",
       "revId": "f8ec2fd26c22f98443ace323b040259c59e0217d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6f7db4_487549c3",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-09-08T03:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f1d614_40154c7a",
+      "revId": "f8ec2fd26c22f98443ace323b040259c59e0217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

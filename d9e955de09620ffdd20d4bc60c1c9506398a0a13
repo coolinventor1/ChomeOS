@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f07df17_f53cb3bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518912
+      },
+      "writtenOn": "2021-09-08T02:10:22Z",
+      "side": 1,
+      "message": "Driver would tolerate these cases and keep functional. Changing ASSERT to WARN_ON still traces on it without serious highlight.",
+      "revId": "d9e955de09620ffdd20d4bc60c1c9506398a0a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

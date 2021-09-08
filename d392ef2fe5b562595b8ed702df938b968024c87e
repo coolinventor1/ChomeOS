@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6b46e6_f846c807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501942
+      },
+      "writtenOn": "2021-09-08T02:31:09Z",
+      "side": 1,
+      "message": "Enable apu idle flow for mdw 2.0",
+      "revId": "d392ef2fe5b562595b8ed702df938b968024c87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

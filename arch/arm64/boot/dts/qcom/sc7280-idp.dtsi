@@ -727,6 +727,30 @@
 	};
 };
 
+&wcd938x {
+        compatible = "qcom,wcd9380-codec";
+        #sound-dai-cells = <1>;
+
+        reset-gpios = <&tlmm 83 0>;//GPIO_ACTIVE_HIGH>;
+
+        qcom,rx-device = <&wcd_rx>;
+        qcom,tx-device = <&wcd_tx>;
+
+        vdd-rxtx-supply = <&vreg_l18b_1p8>;
+        vdd-io-supply = <&vreg_l18b_1p8>;
+        vdd-buck-supply = <&vreg_l17b_1p8>;
+        vdd-mic-bias-supply = <&vreg_bob>;
+
+        qcom,micbias1-microvolt = <1800000>;
+        qcom,micbias2-microvolt = <1800000>;
+        qcom,micbias3-microvolt = <1800000>;
+        qcom,micbias4-microvolt = <1800000>;
+
+        qcom,mbhc-buttons-vthreshold-microvolt = <75000 150000 237000 500000 500000 500000 500000 500000>;
+        qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
+        qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
+};
+
 &remoteproc_wpss {
 	status = "okay";
 };

@@ -16,6 +16,24 @@
       "message": "This seems fine for 5.10 since all platforms on it are unreleased. I\u0027ll post a question on the 5.4 cherry-pick for released devices.",
       "revId": "db9e23c8d1bc84507e65d913f930fd69421859ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3080f9eb_ae2a404b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2021-09-08T02:43:11Z",
+      "side": 1,
+      "message": "Thanks Evan. I\u0027ve updated comment with bug details on 5.4 version patch.",
+      "parentUuid": "191f6138_b8a1a9c8",
+      "revId": "db9e23c8d1bc84507e65d913f930fd69421859ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

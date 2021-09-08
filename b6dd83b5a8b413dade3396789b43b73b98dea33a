@@ -16,6 +16,24 @@
       "message": "From what I understand this changes the kernel\u0027s behavior to not shut down at the critical temperature. Have we tested on 5.4 that the userspace daemon is working and will do this shutdown now that the kernel isn\u0027t doing it?",
       "revId": "b6dd83b5a8b413dade3396789b43b73b98dea33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e381bbc_dfbea067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2021-09-08T02:35:40Z",
+      "side": 1,
+      "message": "This patch might help to address the issue reported by customer on Cret device which is JasperLake Chrome Kernel 5.4 version. I\u0027ve added bug info in this patch now.",
+      "parentUuid": "8336c244_53e25652",
+      "revId": "b6dd83b5a8b413dade3396789b43b73b98dea33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

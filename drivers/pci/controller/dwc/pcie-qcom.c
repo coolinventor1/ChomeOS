@@ -1708,8 +1708,6 @@ static int __maybe_unused qcom_pcie_pm_resume(struct device *dev)
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct dw_pcie *pci = pcie->pci;
 	struct pcie_port *pp = &pci->pp;
-	struct pci_bus *child;
-	struct pci_host_bridge *bridge = pp->bridge;
 
 	dev_dbg(dev, "PCIe: PM : Resume has been initiated\n");
 

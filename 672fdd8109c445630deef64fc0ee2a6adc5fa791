@@ -34,6 +34,24 @@
       "parentUuid": "5b62ceb4_7671486b",
       "revId": "672fdd8109c445630deef64fc0ee2a6adc5fa791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9b9363_8b569ead",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-08T03:22:09Z",
+      "side": 1,
+      "message": "The module_alias is introduced in this commit:\n\ncommit e33ccee2d9562df440687bca8ae69c7b8108e9aa\nAuthor: Mark Hsieh \u003cmark_hsieh@wistron.corp-partner.google.com\u003e\nDate:   Thu Aug 26 18:30:32 2021 +0800\n\n    BACKPORT: FROMLIST: ASoC: Intel: sof_rt5682: Add support for max98390 speaker amp\n\n    Configure adl_max98390_rt5682 to support the rt5682 headset codec\n    and max98390 speaker.\n\n\nHowever, I saw the reviewed version on alsa-dev has already removed the module_alias.\n\nhttps://patchwork.kernel.org/project/alsa-devel/patch/20210907093329.10742-1-mac.chiang@intel.com/",
+      "parentUuid": "732baee4_f623b77c",
+      "revId": "672fdd8109c445630deef64fc0ee2a6adc5fa791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

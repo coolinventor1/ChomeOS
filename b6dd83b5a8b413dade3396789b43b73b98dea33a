@@ -34,6 +34,24 @@
       "parentUuid": "8336c244_53e25652",
       "revId": "b6dd83b5a8b413dade3396789b43b73b98dea33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e5d83e_5643fc56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-08T15:19:12Z",
+      "side": 1,
+      "message": "Won\u0027t this only help INT3400 was the one causing the thermal shutdown? In the bug, it looks like it\u0027s thermal_zone3, which if it follows the JSL model sitting on my desk is TSR1.\n\nThough by that same logic, this change is probably fine since I don\u0027t think the int3400 device is the one saving us from meltdown. We can let this bake in the lab and keep an eye out for any odd thermal issues.",
+      "parentUuid": "4e381bbc_dfbea067",
+      "revId": "b6dd83b5a8b413dade3396789b43b73b98dea33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

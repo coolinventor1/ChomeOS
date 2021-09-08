@@ -121,7 +121,7 @@ void ath11k_coredump_msa_dump(struct ath11k_base *ab,
 	struct ath11k_dump_segment *segment;
 	struct ath11k_dump_file_data *file_data;
 	size_t header_size;
-	int ret, i;
+	int ret;
 	u8 *buf, *dump;
 
 	segment = vzalloc(sizeof(*segment));

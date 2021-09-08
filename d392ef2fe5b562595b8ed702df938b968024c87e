@@ -16,6 +16,23 @@
       "message": "Enable apu idle flow for mdw 2.0",
       "revId": "d392ef2fe5b562595b8ed702df938b968024c87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27deaa59_df104bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501942
+      },
+      "writtenOn": "2021-09-08T02:32:46Z",
+      "side": 1,
+      "message": "Pick CL:\nCL:3145201 WIP: soc: mediatek: apu: fix power down fail after return from idle\nCL:3145202 WIP: apusys: update apu deep idle\nCL:3145203 WIP: apusys: remove apu_rpmsg\nCL:3143676 WIP: apu: mdw: apusys: porting apusys mdw from s0",
+      "revId": "d392ef2fe5b562595b8ed702df938b968024c87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

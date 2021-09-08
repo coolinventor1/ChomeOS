@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df90f038_3edd4ab8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      mm/page_alloc.o\n.\n  CHECK   mm/page_alloc.c\n  AR      mm/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GEN     Module.symvers\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1bf6dee9_6ecda298",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "stderr:\nmm/page_alloc.c:3576:15: warning: no previous prototype for ‘should_fail_alloc_page’ [-Wmissing-prototypes]\n 3576 | noinline bool should_fail_alloc_page(gfp_t gfp_mask, unsigned int order)\n      |               ^~~~~~~~~~~~~~~~~~~~~~\nmm/page_alloc.c:6286:20: warning: no previous prototype for ‘memmap_init’ [-Wmissing-prototypes]\n 6286 | void __init __weak memmap_init(void)\n      |                    ^~~~~~~~~~~\nmm/page_alloc.c:6324:23: warning: no previous prototype for ‘arch_memmap_init’ [-Wmissing-prototypes]\n 6324 | void __meminit __weak arch_memmap_init(unsigned long size, int nid,\n      |                       ^~~~~~~~~~~~~~~~\nmm/page_alloc.c:119:1: warning: symbol \u0027vm_numa_stat_key\u0027 was not declared. Should it be static?\nmm/page_alloc.c:165:15: warning: symbol \u0027totalcma_pages\u0027 was not declared. Should it be static?\nmm/page_alloc.c:376:5: warning: symbol \u0027extra_free_kbytes\u0027 was not declared. Should it be static?\nmm/page_alloc.c:3576:15: warning: symbol \u0027should_fail_alloc_page\u0027 was not declared. Should it be static?\nmm/page_alloc.c:6286:20: warning: symbol \u0027memmap_init\u0027 was not declared. Should it be static?\nmm/page_alloc.c:6324:23: warning: symbol \u0027arch_memmap_init\u0027 was not declared. Should it be static?\nmm/page_alloc.c: note: in included file (through include/linux/mm.h):\n./include/linux/gfp.h:327:27: warning: restricted gfp_t degrades to integer\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0a589626_5d757430",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:119:1: warning: symbol \u0027vm_numa_stat_key\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "904b1758_de4d6b1f",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:165:15: warning: symbol \u0027totalcma_pages\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2697cb08_aa8a327b",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:376:5: warning: symbol \u0027extra_free_kbytes\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49717a8c_2cc867c3",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:3576:15: warning: no previous prototype for ‘should_fail_alloc_page’ [-Wmissing-prototypes]\n 3576 | noinline bool should_fail_alloc_page(gfp_t gfp_mask, unsigned int order)\n      |               ^~~~~~~~~~~~~~~~~~~~~~\nmm/page_alloc.c:3576:15: warning: symbol \u0027should_fail_alloc_page\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a957287_0618a47d",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6286,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:6286:20: warning: no previous prototype for ‘memmap_init’ [-Wmissing-prototypes]\n 6286 | void __init __weak memmap_init(void)\n      |                    ^~~~~~~~~~~\nmm/page_alloc.c:6286:20: warning: symbol \u0027memmap_init\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9f5f284c_a7d7f23f",
+        "filename": "mm/page_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6324,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-08T01:10:51Z",
+      "side": 1,
+      "message": "mm/page_alloc.c:6324:23: warning: no previous prototype for ‘arch_memmap_init’ [-Wmissing-prototypes]\n 6324 | void __meminit __weak arch_memmap_init(unsigned long size, int nid,\n      |                       ^~~~~~~~~~~~~~~~\nmm/page_alloc.c:6324:23: warning: symbol \u0027arch_memmap_init\u0027 was not declared. Should it be static?\n",
+      "revId": "78b597e87d293c07405e43ba42b64659c1c03c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

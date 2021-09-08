@@ -52,6 +52,24 @@
       "parentUuid": "732baee4_f623b77c",
       "revId": "672fdd8109c445630deef64fc0ee2a6adc5fa791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a3ce02_ca99bbbb",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-08T03:46:48Z",
+      "side": 1,
+      "message": "yea lets remove it, that appears to be the intention here, so im curious if that was a merge error or a artifact of a FROMLIST merge",
+      "parentUuid": "fa9b9363_8b569ead",
+      "revId": "672fdd8109c445630deef64fc0ee2a6adc5fa791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

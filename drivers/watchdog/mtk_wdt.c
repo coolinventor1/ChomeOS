@@ -62,7 +62,8 @@
 static bool nowayout = WATCHDOG_NOWAYOUT;
 static unsigned int timeout;
 static void __iomem *toprgu_base;
-
+static void __iomem *drm_base;
+static void __iomem *dfd_base;
 
 static int mtk_reset_handler(struct notifier_block *this, unsigned long mode,
                                 void *cmd);
@@ -177,6 +178,24 @@ static int mtk_reset_handler(struct notifier_block *this, unsigned long mode,
 	
 	void __iomem *wdt_base = toprgu_base;
  pr_err("mtk_reset_handler \n");
+ 
+ 
+ 	{
+		
+		pr_err("REG:0x%x   value:0x%x\n",wdt_base,readl( wdt_base));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(wdt_base+0x4),readl( wdt_base+4));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(wdt_base+0x10),readl( wdt_base+0x10));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(wdt_base+0x44),readl( wdt_base+0x44));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(wdt_base+0x48),readl( wdt_base+0x48));
+		 pr_err("REG:0x%x   value:0x%x\n",drm_base,readl( drm_base));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(drm_base+0x40),readl( drm_base+0x40));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(drm_base+0x44),readl( drm_base+0x44));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(drm_base+0x30),readl( drm_base+0x30));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(drm_base+0x34),readl( drm_base+0x34));
+ 		 pr_err("REG:0x%x   value:0x%x\n",(drm_base+0x38),readl( drm_base+0x38));
+
+
+	}
 		while (1) {
 			writel(WDT_SWRST_KEY, wdt_base + WDT_SWRST);
 			mdelay(5);
@@ -258,20 +277,19 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 
 	reg = ioread32(wdt_base + WDT_MODE);
 	reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
-	if (mtk_wdt->disable_wdt_extrst)
-		reg &= ~WDT_MODE_EXRST_EN;
-	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
 	iowrite32(reg, wdt_base + WDT_MODE);
 
 	{
 		struct device_node *drm_node;
-		void __iomem *drm_base;
+		struct device_node *dfd_node;
+
 		drm_node = of_find_compatible_node(NULL, NULL, "mediatek,dbgtop");
 		drm_base = of_iomap(drm_node, 0);
-
+		dfd_node = of_find_compatible_node(NULL, NULL, "mediatek,dfd");
+		dfd_base = of_iomap(dfd_node, 0);
 		writel(0x95021e71, wdt_base + 0x44);
 		//writel(0x9503ffff, wdt_base + 0x48);
-		writel(0x22000005, wdt_base);
+		writel(0x22000001, wdt_base);
 		writel(0x66000fff, wdt_base + 0x10);
 		//writel(0x22000001, drm_base);
 		writel(0x95027e71, drm_base + 0x40);

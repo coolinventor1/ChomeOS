@@ -16,6 +16,24 @@
       "message": "The patch being fixed (1cc04d195dc2) is not in chromeos-5.10. We should land this with 1cc04d195dc2",
       "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a92167_f8e9b49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-09T03:48:56Z",
+      "side": 1,
+      "message": "HI Ben,\n\nyou are correct, now Intel Brent have a CLs chain for 5.10, it includes https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139752/. I think this CL should wait for Brent\u0027s one.",
+      "parentUuid": "1068dae8_98f12240",
+      "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

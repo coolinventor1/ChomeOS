@@ -2534,13 +2534,6 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 	mdrv_DPTx_VideoMute(mtk_dp, true);
 	mdrv_DPTx_AudioMute(mtk_dp, true);
 
-	drm_connector_cleanup(&mtk_dp->conn);
-
-	if (!IS_ERR(mtk_dp->task)) {
-		ret = kthread_stop(mtk_dp->task);
-		dev_info(mtk_dp->dev,  "=====thread function has stop %ds======\n", ret);
-	}
-
 	pm_runtime_disable(&pdev->dev);
 
 	return 0;

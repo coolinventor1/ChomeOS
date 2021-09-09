@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a958e61_cf29f789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185669
+      },
+      "writtenOn": "2021-09-09T02:28:40Z",
+      "side": 1,
+      "message": "Hi all, may we have your update about this CL? As primus variant is waiting this CL ready. \n\nThanks a lot.",
+      "revId": "dcc9a24a325482b9f266b8d71e581aadea77202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

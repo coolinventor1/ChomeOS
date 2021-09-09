@@ -562,9 +562,13 @@ static int cr50_i2c_init(struct i2c_client *client)
 	if (IS_ERR(chip))
 		return PTR_ERR(chip);
 
+	dev_err(dev, "client->irq %d orig %x\n", client->irq, IRQF_TRIGGER_FALLING | IRQF_ONESHOT);
+
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
+
+	dev_err(dev, "client->irq %d orig %x\n", client->irq, IRQF_TRIGGER_FALLING | IRQF_ONESHOT);
 
 	/* cr50 is a TPM 2.0 chip */
 	chip->flags |= TPM_CHIP_FLAG_TPM2;
@@ -577,7 +581,12 @@ static int cr50_i2c_init(struct i2c_client *client)
 	chip->timeout_d = msecs_to_jiffies(TIS_SHORT_TIMEOUT);
 
 	dev_set_drvdata(&chip->dev, priv);
+
+	dev_err(dev, "client->irq %d orig %x\n", client->irq, IRQF_TRIGGER_FALLING | IRQF_ONESHOT);
+
 	init_completion(&priv->tpm_ready);
+
+	dev_err(dev, "client->irq %d orig %x\n", client->irq, IRQF_TRIGGER_FALLING | IRQF_ONESHOT);
 
 	if (client->irq > 0) {
 		rc = devm_request_irq(dev, client->irq, cr50_i2c_int_handler,
@@ -650,15 +659,21 @@ static int cr50_i2c_probe(struct i2c_client *client,
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
 		return -ENODEV;
 
+	pr_info("cr50_i2c_probe");
+
 	return cr50_i2c_init(client);
 }
 
 static int cr50_i2c_remove(struct i2c_client *client)
 {
 	struct tpm_chip *chip = i2c_get_clientdata(client);
+	struct device *dev = &client->dev;
+
 
 	tpm_chip_unregister(chip);
 	release_locality(chip, 1);
+	pr_info("%s %d devm_free_irq", __func__, client->irq);
+	devm_free_irq(dev, client->irq, chip);
 
 	return 0;
 }

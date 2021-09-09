@@ -1301,7 +1301,6 @@ static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 		break;
 
 	case DPTX_NTSTATE_CHECKEDID:
-		mtk_dp->edid = mtk_dp_handle_edid(mtk_dp);
 		if (mtk_dp->edid) {
 			dev_info(mtk_dp->dev, "READ EDID done!\n");
 			if (0){//mtk_dp_debug_get()) {
@@ -2234,7 +2233,6 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
-	mtk_dp->edid = mtk_dp_handle_edid(mtk_dp);
 	//training
 	for (i = 0; i < 50; i++) {
 		ret = mdrv_DPTx_Training_Handler(mtk_dp);

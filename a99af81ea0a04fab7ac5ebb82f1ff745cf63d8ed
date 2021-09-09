@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98a20db1_59c4a747",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "stderr:\nkernel/sys.c:1882:17: warning: incorrect type in assignment (different address spaces)\nkernel/sys.c:1882:17:    expected struct file *old_exe\nkernel/sys.c:1882:17:    got struct file [noderef] \u003casn:4\u003e *[assigned] __ret\nkernel/sys.c:1045:32: warning: incorrect type in argument 1 (different address spaces)\nkernel/sys.c:1045:32:    expected struct task_struct *p1\nkernel/sys.c:1045:32:    got struct task_struct [noderef] \u003casn:4\u003e *real_parent\nkernel/sys.c: In function ‘getrusage’:\nkernel/sys.c:1759:6: warning: this statement may fall through [-Wimplicit-fallthrough\u003d]\n 1759 |   if (who \u003d\u003d RUSAGE_CHILDREN)\n      |      ^\nkernel/sys.c:1762:2: note: here\n 1762 |  case RUSAGE_SELF:\n      |  ^~~~\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "52faf830_19ae4562",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   kernel/sys.c\n  CC      kernel/sys.o\n.\n  GZIP    kernel/config_data.gz\n  AR      kernel/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  AR      built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 258 modules\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d18fff5_9fb14582",
+        "filename": "kernel/sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "kernel/sys.c:1045:32: warning: incorrect type in argument 1 (different address spaces)\nkernel/sys.c:1045:32:    expected struct task_struct *p1\nkernel/sys.c:1045:32:    got struct task_struct [noderef] \u003casn:4\u003e *real_parent\nkernel/sys.c: In function ‘getrusage’:\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "290094d9_56bd1fe6",
+        "filename": "kernel/sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "kernel/sys.c:1759:6: warning: this statement may fall through [-Wimplicit-fallthrough\u003d]\n 1759 |   if (who \u003d\u003d RUSAGE_CHILDREN)\n      |      ^\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26d07d1e_6b5bbc97",
+        "filename": "kernel/sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "kernel/sys.c:1762:2: note: here\n 1762 |  case RUSAGE_SELF:\n      |  ^~~~\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0c8ae8d_1e2b2cbc",
+        "filename": "kernel/sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-09T01:09:12Z",
+      "side": 1,
+      "message": "kernel/sys.c:1882:17: warning: incorrect type in assignment (different address spaces)\nkernel/sys.c:1882:17:    expected struct file *old_exe\nkernel/sys.c:1882:17:    got struct file [noderef] \u003casn:4\u003e *[assigned] __ret\n",
+      "revId": "a99af81ea0a04fab7ac5ebb82f1ff745cf63d8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

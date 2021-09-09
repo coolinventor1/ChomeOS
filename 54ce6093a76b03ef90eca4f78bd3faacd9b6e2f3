@@ -16,6 +16,24 @@
       "message": "duplicated \".prepare\t\u003d lpass_cpu_daiops_prepare\", \u0026 #288-#308",
       "revId": "54ce6093a76b03ef90eca4f78bd3faacd9b6e2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd9c957_4355d370",
+        "filename": "sound/soc/qcom/lpass-cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1401017
+      },
+      "writtenOn": "2021-09-09T05:59:54Z",
+      "side": 1,
+      "message": "The first \".prepare ....\" is removed in CL:2600714. Maybe we need to cherry-pick it?",
+      "parentUuid": "ffc37918_5bf4e78d",
+      "revId": "54ce6093a76b03ef90eca4f78bd3faacd9b6e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

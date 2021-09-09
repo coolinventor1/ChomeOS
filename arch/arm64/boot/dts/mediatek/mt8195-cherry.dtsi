@@ -930,7 +930,8 @@
 	hdmi_pin: hdmipinctrl {
 		hdmi_hotplug {
 			pinmux = <PINMUX_GPIO32__FUNC_HDMITX20_HTPLG>;
-			bias-pull-down;
+			bias-disable;
+			input-enable;
 		};
 		hdmi_ddc {
 			pinmux = <PINMUX_GPIO34__FUNC_HDMITX20_SCL>,
@@ -1087,6 +1088,8 @@
 };
 
 &hdmi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&hdmi_pin>;
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;

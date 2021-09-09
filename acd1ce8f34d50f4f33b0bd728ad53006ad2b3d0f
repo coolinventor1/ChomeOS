@@ -34,6 +34,24 @@
       "parentUuid": "1068dae8_98f12240",
       "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90622dcb_c943e303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-09T17:03:14Z",
+      "side": 1,
+      "message": "I think the bot is correct, Ben did you sync before you checked? https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3141304",
+      "parentUuid": "23a92167_f8e9b49f",
+      "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -43,7 +43,7 @@ ap_ts_pen: &i2c13 {
 };
 
 &msm_dp {
-	status = "disabled"; // TODO: Breaks USB with -110 in dwc3
+	status = "okay";
 };
 
 &msm_edp {

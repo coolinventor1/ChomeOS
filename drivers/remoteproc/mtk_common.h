@@ -139,6 +139,7 @@ struct mtk_scp {
 	size_t dram_size;
 
 	struct rproc_subdev *rpmsg_subdev;
+	u32 sram_remap[SCP_SRAM_REMAP_SIZE];
 };
 
 /**

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de4dfc_b6a62087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-10T23:12:37Z",
+      "side": 1,
+      "message": "Up to you to +2 this one since I\u0027m the official \"uploader\". Unless I can convince the rubber stamper.",
+      "revId": "27f2746c0729edc14a98499a764f73d89da98097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

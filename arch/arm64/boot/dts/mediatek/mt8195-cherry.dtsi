@@ -140,6 +140,12 @@
 			no-map;
 		};
 
+		scp_core1_mem_reserved: scp_core1_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x53000000 0 0x1000000>;
+			no-map;
+		};
+
 		snd_dma_mem_reserved: snd_dma_mem_region {
 			compatible = "shared-dma-pool";
 			reg = <0 0x60D80000 0 0x0100000>;
@@ -1295,6 +1301,11 @@
 		compatible = "google,cros-ec-rpmsg";
 		mediatek,rpmsg-name = "cros-ec-rpmsg";
 	};
+};
+
+&scp_core1 {
+	memory-region = <&scp_core1_mem_reserved>;
+	status = "okay";
 };
 
 &sound {

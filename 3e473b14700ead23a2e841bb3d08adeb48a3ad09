@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e471f80_0b688070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-09-10T16:18:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this change be a no-op? It looks like the BREAK_TO_DEBUGGER macro reduces to a WARN_ON() anyways (unless CONFIG_DEBUG_KERNEL_DC is enabled):\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/HEAD/drivers/gpu/drm/amd/display/dc/os_types.h#81\n\nRegardless, this change does not address the root cause of the issue.",
+      "revId": "3e473b14700ead23a2e841bb3d08adeb48a3ad09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

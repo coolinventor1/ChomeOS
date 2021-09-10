@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99ae23b_fd62e0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 81
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-09-10T10:03:35Z",
+      "side": 1,
+      "message": "Pick CL:2839015 WIP: apu: fix kernel crash when system boot but apu is not ready",
+      "revId": "54f3612f92cded2c3b7151b0179a3f4cac739f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

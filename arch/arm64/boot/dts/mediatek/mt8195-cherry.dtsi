@@ -1295,6 +1295,11 @@
 		compatible = "google,cros-ec-rpmsg";
 		mediatek,rpmsg-name = "cros-ec-rpmsg";
 	};
+
+	scp-dual {
+		compatible = "mediatek,mt8195-scp-dual";
+		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
+	};
 };
 
 &sound {

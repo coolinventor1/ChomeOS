@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3edf3b4_033bf3ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-09-10T01:52:34Z",
+      "side": 1,
+      "message": "Please cherry-pick this CL again to update commit message as https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3150875.\n\nAlso https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3150723",
+      "revId": "dbaf392d117b77402db1f2ef7bd827def8e5e9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

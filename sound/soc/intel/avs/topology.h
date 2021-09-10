@@ -158,6 +158,8 @@ struct avs_tplg_module {
 	struct avs_tplg_modcfg_ext *cfg_ext;
 
 	struct avs_tplg_pipeline *owner;
+	/* KControl if any. */
+	struct snd_kcontrol *kctrl;
 	/* Pipeline modules management. */
 	struct list_head node;
 };

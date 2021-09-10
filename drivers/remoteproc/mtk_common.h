@@ -148,4 +148,7 @@ void scp_memcpy_aligned(void __iomem *dst, const void *src, unsigned int len);
 void scp_ipi_lock(struct mtk_scp *scp, u32 id);
 void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
+void scp_cfg_set(struct mtk_scp *scp, u32 offset, u32 val);
+u32 scp_cfg_get(struct mtk_scp *scp, u32 offset);
+void *scp_rproc_da_to_va(struct mtk_scp *scp, u64 da, size_t len, bool *is_iomem);
 #endif

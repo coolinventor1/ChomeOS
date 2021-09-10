@@ -67,7 +67,7 @@ static int __apu_run(struct rproc *rproc)
 	ret = wait_event_interruptible_timeout(
 					run->wq,
 					run->signaled,
-					msecs_to_jiffies(2000));
+					msecs_to_jiffies(10000));
 
 	ktime_get_ts64(&end);
 
@@ -227,6 +227,10 @@ static int mtk_apu_genpd_notifier(struct notifier_block *nb,
 	switch (event) {
 	case GENPD_NOTIFY_OFF:
 		pr_info("%s: apu top off\n", __func__);
+		if (!g_apu->boot_done) {
+			pr_info("%s: uP not boot yet, skip pm nfy\n", __func__);
+			break;
+		}
 		if (!g_hw_ops->stop) {
 			WARN_ON(1);
 			return -EINVAL;
@@ -310,7 +314,8 @@ static int apu_probe(struct platform_device *pdev)
 			dev_err(dev, "unable to link\n");
 	}
 
-	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
+	g_hw_ops = hw_ops;
+	g_apu = apu;
 	pm_runtime_enable(&pdev->dev);
 	pm_runtime_get_sync(&pdev->dev);
 
@@ -377,10 +382,8 @@ static int apu_probe(struct platform_device *pdev)
 		goto del_rproc;
 	}
 
-	g_apu = apu;
-	g_hw_ops = hw_ops;
-
 	pm_runtime_put_sync(&pdev->dev);
+	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
 
 	return 0;
 
@@ -416,6 +419,7 @@ remove_apu_mem:
 
 remove_apu_memmap:
 	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
 	if (!hw_ops->apu_memmap_remove) {
 		WARN_ON(1);
 		return -EINVAL;

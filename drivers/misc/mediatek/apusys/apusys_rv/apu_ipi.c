@@ -94,7 +94,7 @@ static void ipi_usage_cnt_update(struct mtk_apu *apu, u32 id, int diff)
 
 	spin_lock(&apu->usage_cnt_lock);
 	ipi->usage_cnt += diff;
-	dev_info(apu->dev, "%s: ipi %d usage_cnt=%d (%d)\n",
+	dev_dbg(apu->dev, "%s: ipi %d usage_cnt=%d (%d)\n",
 		 __func__, id, ipi->usage_cnt, diff);
 	spin_unlock(&apu->usage_cnt_lock);
 }
@@ -123,7 +123,7 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	mutex_lock(&apu->send_lock);
 
-	dev_info(dev,
+	dev_dbg(dev,
 		 "%s: ipi_id=%d, len=%d, serial_no=%d ++\n",
 		 __func__, id, len, tx_serial_no);
 
@@ -184,7 +184,7 @@ unlock_mutex:
 	ktime_get_ts64(&te);
 	ts = timespec64_sub(te, ts);
 
-	dev_info(dev,
+	dev_dbg(dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, elapse=%lld --\n",
 		 __func__, id, len, hdr.csum, hdr.serial_no,
 		 timespec64_to_ns(&ts));
@@ -322,7 +322,7 @@ static irqreturn_t apu_ipi_handler(int irq, void *priv)
 	id = hdr.id;
 	len = hdr.len;
 
-	dev_info(apu->dev,
+	dev_dbg(apu->dev,
 		 "%s: ipi_id=%d, len=%d, serial_no=%d ++\n",
 		 __func__, id, len, hdr.serial_no);
 
@@ -382,7 +382,7 @@ ack_irq:
 	ktime_get_ts64(&te);
 	ts = timespec64_sub(te, ts);
 
-	dev_info(apu->dev,
+	dev_dbg(apu->dev,
 		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, elapse=%lld --\n",
 		 __func__, id, len, hdr.csum, hdr.serial_no,
 		 timespec64_to_ns(&ts));

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22eeb834_7d7c4997",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev0-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-09-10T18:15:43Z",
+      "side": 1,
+      "message": "1024?\nPlease see: \nhttps://buganizer.corp.google.com/issues/198548221#comment18",
+      "range": {
+        "startLine": 17,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d055752_b1880e1e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-09-10T18:15:43Z",
+      "side": 1,
+      "message": "1024\nhttps://buganizer.corp.google.com/issues/198548221#comment18",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

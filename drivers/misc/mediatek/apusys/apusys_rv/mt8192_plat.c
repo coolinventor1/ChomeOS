@@ -6,6 +6,7 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/io.h>
+#include <linux/iopoll.h>
 #include <linux/sched/clock.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
@@ -152,6 +153,17 @@ static int mt8192_apu_power_on(struct mtk_apu *apu)
 static int mt8192_apu_power_off(struct mtk_apu *apu)
 {
 	int ret, timeout;
+	u32 val;
+
+	/* wait remote power state */
+	ret = readl_relaxed_poll_timeout(apu->apu_mbox + 0x64C,
+					 val,
+					 (val & BIT(0)),
+					 10, 25000);
+	if (ret) {
+		dev_err(apu->dev, "Remote WFI not ready\n");
+		return ret;
+	}
 
 	ret = pm_runtime_put_sync(apu->dev);
 	if (ret) {

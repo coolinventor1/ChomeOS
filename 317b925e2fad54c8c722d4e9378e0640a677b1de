@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fa960c_63f2f975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-10T23:18:00Z",
+      "side": 1,
+      "message": "Two patches together: `git log --oneline d8214c7aae61^..d8214c7aae61; git show d8214c7aae61`. LGTM.",
+      "revId": "317b925e2fad54c8c722d4e9378e0640a677b1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

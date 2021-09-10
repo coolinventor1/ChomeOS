@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2a2059_ba1f8121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-10T11:13:43Z",
+      "side": 1,
+      "message": "Please revert these patches first: \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2605959\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2605960/16\n\nAnd rebase to 5.10 ToT. This issue is not related to mt8195, right?\n\nAlso, please add TEST\u003d in your commit message",
+      "revId": "ec8bff3928a41d6f16e652fbc607c15872cf3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

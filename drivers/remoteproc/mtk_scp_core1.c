@@ -299,6 +299,24 @@ void *scp_core1_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr)
 }
 EXPORT_SYMBOL_GPL(scp_core1_mapping_dm_addr);
 
+void scp_core1_rproc_add(void)
+{
+	struct mtk_scp *scp = _scp;
+	struct device *dev = scp->dev;
+	int ret;
+
+	dev_err(dev, "call scp_core1_rproc_add\n");
+
+	if (scp->rproc) {
+		dev_err(dev, "rproc_add\n");
+		ret = rproc_add(scp->rproc);
+		dev_err(dev, "rproc_add ret %d\n", ret);
+		if (ret)
+			dev_err(dev, "SCP core1 not ready\n", __LINE__);
+	}
+}
+EXPORT_SYMBOL_GPL(scp_core1_rproc_add);
+
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
 	int ret;

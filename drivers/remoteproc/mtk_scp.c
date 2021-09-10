@@ -661,6 +661,24 @@ void *scp_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr)
 }
 EXPORT_SYMBOL_GPL(scp_mapping_dm_addr);
 
+void scp_cfg_set(struct mtk_scp *scp, u32 offset, u32 val)
+{
+	writel(val, scp->reg_base + offset);
+}
+EXPORT_SYMBOL_GPL(scp_cfg_set);
+
+u32 scp_cfg_get(struct mtk_scp *scp, u32 offset)
+{
+	return readl(scp->reg_base + offset);
+}
+EXPORT_SYMBOL_GPL(scp_cfg_get);
+
+void *scp_rproc_da_to_va(struct mtk_scp *scp, u64 da, size_t len, bool *is_iomem)
+{
+	return (void __iomem *)rproc_da_to_va(scp->rproc, da, len, is_iomem);
+}
+EXPORT_SYMBOL_GPL(scp_rproc_da_to_va);
+
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
 	int ret;

@@ -136,7 +136,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2900000>;
+			reg = <0 0x50000000 0 0xA00000>;
+			no-map;
+		};
+
+		scp_dual_mem_reserved: scp-dual-mem-region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50A00000 0 0xA00000>;
 			no-map;
 		};
 
@@ -1290,10 +1296,29 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+	ranges = <0x105af000 0 0x105af000 0x10000
+		  0x10720000 0 0x10720000 0xe0000>;
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
 		mediatek,rpmsg-name = "cros-ec-rpmsg";
+	};
+
+	scp_dual: scp-dual {
+		compatible = "mediatek,mt8195-scp-dual";
+		reg = <0x105af000 0x10000>,
+		      <0x10720000 0xe0000>;
+		reg-names = "sram", "cfg";
+		sram-remap = <0xaf000 0x10000>;
+		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
+		memory-region = <&scp_dual_mem_reserved>;
+
+		cros_ec {
+			compatible = "google,cros-ec-rpmsg";
+			mediatek,rpmsg-name = "cros-ec-rpmsg";
+		};
 	};
 };
 

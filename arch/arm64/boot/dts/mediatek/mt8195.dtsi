@@ -829,6 +829,15 @@
 			status = "okay";
 		};
 
+		scp_core1: scp-core1@105b0000 {
+			compatible = "mediatek,mt8195-scp-core1";
+			reg = <0 0x105af000 0 0x10000>;
+			reg-names = "sram";
+			/* interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH 0>; */
+			mediatek,scp = <&scp>;
+			status = "disabled";
+		};
+
 		scp_adsp: syscon@10720000 {
 			compatible = "mediatek,mt8195-scp_adsp", "syscon";
 			reg = <0 0x10720000 0 0x1000>;

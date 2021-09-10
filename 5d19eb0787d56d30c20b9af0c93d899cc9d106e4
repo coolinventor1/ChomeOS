@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ca89a9_d6e30f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-10T23:11:41Z",
+      "side": 1,
+      "message": "* Set of 6 patches that landed together.\n* git log --oneline 63d66ec924d3^..63d66ec924d3; git show 63d66ec924d3\n* Seem fine to take to smooth future picks.\n\nThe DT bindings one was missing, so just for completeness I stuck it on top at CL:3155430",
+      "revId": "5d19eb0787d56d30c20b9af0c93d899cc9d106e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

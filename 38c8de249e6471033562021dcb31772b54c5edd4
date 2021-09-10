@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b36260_a493c7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-10T13:44:42Z",
+      "side": 1,
+      "message": "Sure. I mean, you could have just squashed this with the next change but it\u0027s fine.",
+      "revId": "38c8de249e6471033562021dcb31772b54c5edd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

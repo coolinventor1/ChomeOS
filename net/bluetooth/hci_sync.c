@@ -3035,8 +3035,11 @@ static int hci_update_event_filter_sync(struct hci_dev *hdev)
  * Pause discovery (active scanning/inquiry)
  * Pause Directed Advertising/Advertising
  * Disconnect all connections
+ * Set suspend_status to BT_SUSPEND_DISCONNECT if wake is being prevented
+ * otherwise:
  * Update event filter (with devices marked with HCI_CONN_FLAG_REMOTE_WAKEUP)
  * Update passive scanning (lower duty cycle)
+ * Set suspend_status to BT_SUSPEND_CONFIGURE_WAKE
  */
 int hci_suspend_sync(struct hci_dev *hdev)
 {
@@ -3072,6 +3075,8 @@ int hci_suspend_sync(struct hci_dev *hdev)
 	/* Soft disconnect everything (power off) */
 	err = hci_disconnect_all_sync(hdev, HCI_ERROR_REMOTE_POWER_OFF);
 	if (err) {
+		/* Set state to BT_RUNNING so resume doesn't notify */
+		hdev->suspend_state = BT_RUNNING;
 		hci_resume_sync(hdev);
 		return err;
 	}
@@ -3081,7 +3086,7 @@ int hci_suspend_sync(struct hci_dev *hdev)
 	 */
 	if (hdev->prevent_wake && hdev->prevent_wake(hdev)) {
 		hdev->suspend_state = BT_SUSPEND_DISCONNECT;
-		return 0;
+		goto done;
 	}
 
 	/* Unpause to take care of updating scanning params */
@@ -3098,6 +3103,8 @@ int hci_suspend_sync(struct hci_dev *hdev)
 
 	hdev->suspend_state = BT_SUSPEND_CONFIGURE_WAKE;
 
+done:
+	mgmt_suspending(hdev, hdev->suspend_state);
 	return 0;
 }
 
@@ -3159,5 +3166,36 @@ int hci_resume_sync(struct hci_dev *hdev)
 	/* Resume discovery */
 	hci_resume_discovery_sync(hdev);
 
+	if (hdev->suspend_state != BT_RUNNING)
+		mgmt_resuming(hdev, hdev->wake_reason, &hdev->wake_addr,
+			      hdev->wake_addr_type);
+
 	return 0;
 }
+
+static int force_suspend_sync(struct hci_dev *hdev, void *data)
+{
+	return hci_suspend_sync(hdev);
+}
+
+static int force_resume_sync(struct hci_dev *hdev, void *data)
+{
+	return hci_resume_sync(hdev);
+}
+
+/* This function shall only be used for testing purpose (e.g. debugfs), it
+ * emulates requests for suspend notified.
+ */
+int hci_force_suspend(struct hci_dev *hdev, bool enable)
+{
+	/* Suspend should only act on events when powered. */
+	if (!hdev_is_powered(hdev) ||
+	    hci_dev_test_flag(hdev, HCI_UNREGISTER))
+		return -ENETDOWN;
+
+	if (enable)
+		return hci_cmd_sync_queue(hdev, force_suspend_sync, NULL, NULL);
+
+	return hci_cmd_sync_queue(hdev, force_resume_sync, NULL, NULL);
+}
+

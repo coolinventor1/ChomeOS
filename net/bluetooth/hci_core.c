@@ -3747,7 +3747,6 @@ static int hci_suspend_notifier(struct notifier_block *nb, unsigned long action,
 	struct hci_dev *hdev =
 		container_of(nb, struct hci_dev, suspend_notifier);
 	int ret = 0;
-	u8 state = BT_RUNNING;
 
 	/* If powering down, wait for completion. */
 	if (mgmt_powering_down(hdev)) {
@@ -3761,15 +3760,10 @@ static int hci_suspend_notifier(struct notifier_block *nb, unsigned long action,
 	if (!hdev_is_powered(hdev))
 		goto done;
 
-	if (action == PM_SUSPEND_PREPARE) {
+	if (action == PM_SUSPEND_PREPARE)
 		ret = hci_suspend_sync(hdev);
-		hci_clear_wake_reason(hdev);
-		mgmt_suspending(hdev, state);
-	} else if (action == PM_POST_SUSPEND) {
+	else if (action == PM_POST_SUSPEND)
 		ret = hci_resume_sync(hdev);
-		mgmt_resuming(hdev, hdev->wake_reason, &hdev->wake_addr,
-			      hdev->wake_addr_type);
-	}
 
 done:
 	/* We always allow suspend even if suspend preparation failed and
@@ -3778,6 +3772,8 @@ done:
 	if (ret)
 		bt_dev_err(hdev, "Suspend notifier action (%lu) failed: %d",
 			   action, ret);
+	else if (hdev->suspend_state == BT_SUSPEND_CONFIGURE_WAKE)
+		hci_clear_wake_reason(hdev);
 
 	return NOTIFY_STOP;
 }

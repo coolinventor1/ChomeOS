@@ -9581,6 +9581,8 @@ void mgmt_suspending(struct hci_dev *hdev, u8 state)
 {
 	struct mgmt_ev_controller_suspend ev;
 
+	bt_dev_dbg(hdev, "suspending %u", state);
+
 	ev.suspend_state = state;
 	mgmt_event(MGMT_EV_CONTROLLER_SUSPEND, hdev, &ev, sizeof(ev), NULL);
 }
@@ -9589,6 +9591,8 @@ void mgmt_resuming(struct hci_dev *hdev, u8 reason, bdaddr_t *bdaddr,
 		   u8 addr_type)
 {
 	struct mgmt_ev_controller_resume ev;
+
+	bt_dev_dbg(hdev, "resuming %u", reason);
 
 	ev.wake_reason = reason;
 	if (bdaddr) {

@@ -92,3 +92,5 @@ int hci_stop_discovery_sync(struct hci_dev *hdev);
 
 int hci_suspend_sync(struct hci_dev *hdev);
 int hci_resume_sync(struct hci_dev *hdev);
+
+int hci_force_suspend(struct hci_dev *hdev, bool enable);

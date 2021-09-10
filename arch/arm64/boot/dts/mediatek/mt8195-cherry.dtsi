@@ -220,6 +220,12 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+
+		scp_core1_mem_reserved: scp_core1_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x53000000 0 0x1000000>;
+			no-map;
+		};
 	};
 };
 
@@ -1250,6 +1256,11 @@
 		compatible = "google,cros-ec-rpmsg";
 		mtk,rpmsg-name = "cros-ec-rpmsg";
 	};
+};
+
+&scp_core1 {
+	memory-region = <&scp_core1_mem_reserved>;
+	status = "okay";
 };
 
 &xhci {

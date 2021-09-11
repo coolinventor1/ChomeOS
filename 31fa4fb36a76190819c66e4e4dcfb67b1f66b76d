@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84dbb45b_3f64787e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-11T16:19:27Z",
+      "side": 1,
+      "message": "Trend - this file is listed as used by \"sludge\", but it wasn\u0027t touched since it was created, making it quite unlikely that it still works. If it is still used, please mark the CL as CR-2.\n",
+      "revId": "31fa4fb36a76190819c66e4e4dcfb67b1f66b76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

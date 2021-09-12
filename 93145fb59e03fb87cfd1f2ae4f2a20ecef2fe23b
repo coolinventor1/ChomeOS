@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1744e0b4_24893c17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-12T01:11:23Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/thermal/qcom/qcom-spmi-adc-tm5.o\n  CHECK   drivers/thermal/qcom/qcom-spmi-adc-tm5.c\n  Building modules, stage 2.\n  MODPOST 263 modules\n  LD [M]  drivers/thermal/qcom/qcom-spmi-adc-tm5.ko\n",
+      "revId": "93145fb59e03fb87cfd1f2ae4f2a20ecef2fe23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b0e75c5_10e889d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-12T01:11:23Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "93145fb59e03fb87cfd1f2ae4f2a20ecef2fe23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -159,3 +159,9 @@ ap_h1_spi: &spi14 {};
 	cs-gpios = <&tlmm 59 GPIO_ACTIVE_LOW>;
 };
 
+&pcie1_default_state {
+        nvme-n {
+                pins = "gpio51";
+                bias-pull-up;
+        };
+};

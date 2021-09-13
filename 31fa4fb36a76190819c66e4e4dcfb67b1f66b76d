@@ -16,6 +16,24 @@
       "message": "Trend - this file is listed as used by \"sludge\", but it wasn\u0027t touched since it was created, making it quite unlikely that it still works. If it is still used, please mark the CL as CR-2.\n",
       "revId": "31fa4fb36a76190819c66e4e4dcfb67b1f66b76d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535d3674_97f11b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304442
+      },
+      "writtenOn": "2021-09-13T16:22:29Z",
+      "side": 1,
+      "message": "It\u0027s been a long time since I have looked at this, and my knowledge of building the kernel is very limited, but I think it is still used: http://cs/chromeos_internal/src/private-overlays/overlay-sludge-private/profiles/base/make.defaults?l\u003d6\n\nThe VM is based on termina-overaly, which looks like it\u0027s using kernel 5.4: http://cs/chromeos_public/src/overlays/project-termina/profiles/base/make.defaults?l\u003d21\n\nThe VM is still building and running fine, is there anyway I can check if the kernel config is breaking or not?",
+      "parentUuid": "84dbb45b_3f64787e",
+      "revId": "31fa4fb36a76190819c66e4e4dcfb67b1f66b76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

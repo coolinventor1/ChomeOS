@@ -2856,6 +2856,30 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_CAM_RAWB>;
 		};
 
+		remoteproc_ccd: remoteproc_ccd@16030000 {
+			compatible = "mediatek,ccd";
+			reg = <0 0x16030000 0 0x10000>;
+			iommus = <&iommu_vpp M4U_PORT_L16_CAM_IMGO_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_CQI_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_CQI_R2>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_BPCI_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_LSCI_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_RAWI_R2>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_RAWI_R3>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_UFDI_R2>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_UFDI_R3>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_RAWI_R4>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_RAWI_R5>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_AAI_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_FHO_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_AAO_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_TSFSO_R1>,
+			         <&iommu_vpp M4U_PORT_L16_CAM_FLKO_R1>;
+			msg_dev {
+				mtk,rpmsg-name = "mtk_ccd_msgdev";
+			};
+                };
+
 		camsys_rawa: syscon@1604f000 {
 			compatible = "mediatek,mt8195-camsys_rawa", "syscon";
 			reg = <0 0x1604f000 0 0x1000>;

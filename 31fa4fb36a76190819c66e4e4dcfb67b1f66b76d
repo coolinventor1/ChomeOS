@@ -34,6 +34,24 @@
       "parentUuid": "84dbb45b_3f64787e",
       "revId": "31fa4fb36a76190819c66e4e4dcfb67b1f66b76d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44022cb0_69eae64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-13T16:49:57Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll keep the file and just update the WERROR flag instead. The resulting image is somewhat unlikely to work with chromeos-5.10, but I\u0027ll leave that to those responsible for sludge to resolve.",
+      "parentUuid": "535d3674_97f11b4b",
+      "revId": "31fa4fb36a76190819c66e4e4dcfb67b1f66b76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

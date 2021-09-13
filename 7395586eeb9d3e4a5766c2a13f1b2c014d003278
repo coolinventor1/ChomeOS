@@ -86,6 +86,30 @@
       },
       "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b12598e_6f9c88c2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-09-13T02:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d055752_b1880e1e",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

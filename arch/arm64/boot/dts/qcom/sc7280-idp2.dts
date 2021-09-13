@@ -202,3 +202,10 @@ ap_h1_spi: &spi14 {};
 		backlight = <&backlight>;
 	};
 };
+
+&pcie1_default_state {
+        nvme-n {
+                pins = "gpio51";
+                bias-pull-up;
+        };
+};

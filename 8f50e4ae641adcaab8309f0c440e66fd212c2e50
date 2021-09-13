@@ -16,6 +16,23 @@
       "message": "Hi Stéphane, May I have your help to review this CL? Thanks!",
       "revId": "8f50e4ae641adcaab8309f0c440e66fd212c2e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3546dec3_838ae186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-09-13T19:49:00Z",
+      "side": 1,
+      "message": "\"TEST\u003dbuild\" is not sufficient for a late beta merge. Can you please firm this up?",
+      "revId": "8f50e4ae641adcaab8309f0c440e66fd212c2e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

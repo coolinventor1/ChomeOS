@@ -2,3 +2,5 @@
 
 subdir-ccflags-y += -Werror
 obj-$(CONFIG_VIDEO_MTK_ISP_7_CAMSYS) += camsys/
+obj-$(CONFIG_VIDEO_MTK_ISP_7_IMGSYS) += imgsys/
+obj-$(CONFIG_VIDEO_MTK_ISP_7_IMGSYS) += mtk-hcp/

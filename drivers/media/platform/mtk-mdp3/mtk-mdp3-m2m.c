@@ -91,6 +91,7 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 	ctx->curr_param.frame_no = ctx->frame_count++;
 }
 
+#define CMDQ_GET_TIME_US    (ktime_to_ns(ktime_get())/1000)
 static void mdp_m2m_worker(struct work_struct *work)
 {
 	struct mdp_m2m_ctx *ctx = container_of(work, struct mdp_m2m_ctx, work);
@@ -100,6 +101,15 @@ static void mdp_m2m_worker(struct work_struct *work)
 	struct mdp_cmdq_param task = {0};
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_ERROR;
 	int ret;
+	uint32_t yDataSize;
+	uint32_t yHeaderSize;
+	uintptr_t yDataAddr;
+	uintptr_t yHeaderAddr;
+	unsigned long data_frame;
+	void *va;
+	u32 time;
+
+	time = CMDQ_GET_TIME_US;
 
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_M2M_CTX_ERROR)) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
@@ -117,6 +127,20 @@ static void mdp_m2m_worker(struct work_struct *work)
 	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	mdp_set_src_config(&param.inputs[0], frame, &src_vb->vb2_buf);
 	mdp_set_scenario(&param, frame);
+
+
+	va = vb2_plane_vaddr(&src_vb->vb2_buf, 0);
+
+	yDataSize = ((((frame->format.fmt.pix_mp.width) + 63) >> 6) << 6) *
+		((((frame->format.fmt.pix_mp.height) + 63) >> 6) << 6);
+	yHeaderSize = yDataSize >> 6;
+	yDataAddr = (((uintptr_t)(va) + yHeaderSize + 4095) >> 12) << 12;
+	yHeaderAddr = yDataAddr - yHeaderSize;
+
+	data_frame = *((unsigned long*)((unsigned long)yHeaderAddr));
+	pr_info("MDP start time: %lld data : 0x%lx\n", time, data_frame);
+
+
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);

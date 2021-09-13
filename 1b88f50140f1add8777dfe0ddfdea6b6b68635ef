@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4402779b_cbb2a8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-13T20:18:16Z",
+      "side": 1,
+      "message": "FYI, you need to fix some stuff up in the next version:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3156257\n\nalso, I think 5.10 has no HW tests yet, so this could probably go in even without the HW lab",
+      "revId": "1b88f50140f1add8777dfe0ddfdea6b6b68635ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

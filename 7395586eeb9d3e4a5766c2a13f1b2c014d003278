@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637ed1a4_5aaf29be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-09-13T02:04:20Z",
+      "side": 1,
+      "message": "I think we should modify it in rev1",
+      "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22eeb834_7d7c4997",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-09-10T18:15:43Z",
       "side": 1,
       "message": "1024?\nPlease see: \nhttps://buganizer.corp.google.com/issues/198548221#comment18",
+      "range": {
+        "startLine": 17,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "7395586eeb9d3e4a5766c2a13f1b2c014d003278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7333edb8_d0882d1c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev0-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-09-13T02:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22eeb834_7d7c4997",
       "range": {
         "startLine": 17,
         "startChar": 39,

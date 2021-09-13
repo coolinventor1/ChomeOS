@@ -62,6 +62,29 @@
       },
       "revId": "ec8bff3928a41d6f16e652fbc607c15872cf3844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41fd527_9dd76dfa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-13T03:40:50Z",
+      "side": 1,
+      "message": "How about using a kernel config flag for this panel, instead of using the callback? And expose the panel_prepare_power() function into drm_panel.h (or another new file), so that mtk_dsi can all the function with the kernel config defined.",
+      "range": {
+        "startLine": 657,
+        "startChar": 1,
+        "endLine": 660,
+        "endChar": 2
+      },
+      "revId": "ec8bff3928a41d6f16e652fbc607c15872cf3844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -276,10 +276,35 @@ static int dp_parser_clock(struct dp_parser *parser)
 	return 0;
 }
 
+static int dp_parser_gpio(struct dp_parser *parser)
+{
+	struct device *dev = &parser->pdev->dev;
+	int ret;
+
+	parser->panel_bklt_gpio = devm_gpiod_get(dev, "panel-bklt",
+			GPIOD_OUT_HIGH);
+	if (IS_ERR(parser->panel_bklt_gpio)) {
+		ret = PTR_ERR(parser->panel_bklt_gpio);
+		parser->panel_bklt_gpio = NULL;
+		DRM_ERROR("%s: cannot get panel-bklt gpio, %d\n", __func__, ret);
+		goto fail;
+	}
+
+	parser->panel_pwm_gpio = devm_gpiod_get(dev, "panel-pwm", GPIOD_OUT_HIGH);
+	if (IS_ERR(parser->panel_pwm_gpio)) {
+		ret = PTR_ERR(parser->panel_pwm_gpio);
+		parser->panel_pwm_gpio = NULL;
+		DRM_ERROR("%s: cannot get panel-pwm gpio, %d\n", __func__, ret);
+		goto fail;
+	}
+
+	DRM_INFO("gpio on");
+fail:
+	return 0;
+}
+
 static int dp_parser_parse(struct dp_parser *parser)
 {
-	struct dss_io_data *io = &parser->io.dp_controller;
-	struct device *dev = &parser->pdev->dev;
 	int rc = 0;
 
 	if (!parser) {
@@ -299,31 +324,15 @@ static int dp_parser_parse(struct dp_parser *parser)
 	if (rc)
 		return rc;
 
+	rc = dp_parser_gpio(parser);
+	if (rc)
+		return rc;
+
 	/* Map the corresponding regulator information according to
 	 * version. Currently, since we only have one supported platform,
 	 * mapping the regulator directly.
 	 */
 	parser->regulator_cfg = &sdm845_dp_reg_cfg;
-
-	if (of_device_is_compatible(dev->of_node, "qcom,sc8180x-edp")) {
-		io->ahb = io->base + 0x0;
-		io->ahb_len = 0x200;
-		io->aux = io->base + 0x200;
-		io->aux_len = 0x200;
-		io->link = io->base + 0x400;
-		io->link_len = 0x600;
-		io->p0 = io->base + 0xa00;
-		io->p0_len = 0x400;
-	} else {
-		io->ahb = io->base + 0x0;
-		io->ahb_len = 0x200;
-		io->aux = io->base + 0x200;
-		io->aux_len = 0x200;
-		io->link = io->base + 0x400;
-		io->link_len = 0x600;
-		io->p0 = io->base + 0x1000;
-		io->p0_len = 0x400;
-	}
 
 	return 0;
 }

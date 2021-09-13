@@ -82,6 +82,13 @@
 	modem-init;
 };
 
+&pcie1_default_state {
+        nvme-n {
+                pins = "gpio19";
+                bias-pull-up;
+        };
+};
+
 &pm7325_gpios {
 	vbus_default: vbus-default {
 		pins = "gpio8";

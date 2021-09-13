@@ -443,11 +443,6 @@
 		drive-strength = <2>;
 		bias-pull-up;
 	};
-
-	nvme-n {
-		pins = "gpio19";
-		bias-pull-up;
-	};
 };
 
 &pm7325_gpios {

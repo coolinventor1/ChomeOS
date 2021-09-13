@@ -174,6 +174,7 @@ struct qcom_pcie_resources_2_7_0 {
 	struct clk *pipe_clk;
 	struct clk *gcc_pcie_1_pipe_clk_src;
 	struct clk *phy_pipe_clk;
+	struct clk *ref_clk_src;
 };
 
 union qcom_pcie_resources {
@@ -1184,6 +1185,10 @@ static int qcom_pcie_get_resources_2_7_0(struct qcom_pcie *pcie)
 		res->phy_pipe_clk = devm_clk_get(dev, "phy_pipe");
 		if (IS_ERR(res->phy_pipe_clk))
 			return PTR_ERR(res->phy_pipe_clk);
+
+		res->ref_clk_src = devm_clk_get(dev, "ref");
+		if (IS_ERR(res->ref_clk_src))
+			return PTR_ERR(res->ref_clk_src);
 	}
 
 	res->pipe_clk = devm_clk_get(dev, "pipe");

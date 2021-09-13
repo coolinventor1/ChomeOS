@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f03cc65_d21e88dc",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-13T07:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d83bb3_2e676018",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e20cefe5_66d85242",
@@ -141,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ea3c30_f0d8d242",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-13T07:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e78fc9_5433ce94",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "515f1915_3472e362",
@@ -172,6 +208,42 @@
       "side": 1,
       "message": "I add a new patch for your suggestion, please check, thanks https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3093011/1",
       "parentUuid": "515f1915_3472e362",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f16ec2_d26c9d46",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-13T07:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c62e8c32_3c5a7d8e",
+      "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54b5299_2ea278e2",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-13T07:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c7ee57_78f7168c",
       "revId": "1b53c0ea5198636aa1082a199d7628724e9e79f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

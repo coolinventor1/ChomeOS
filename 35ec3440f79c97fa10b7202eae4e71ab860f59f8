@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c004a0_5f8780e2",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-14T13:25:52Z",
+      "side": 1,
+      "message": "Feedback for Intel: according to the changes in btusb.c, SdP productid (0x0a2b) supported the HCI_QUIRK_VALID_LE_STATES but it seems like this change would have it unset.\n\nI\u0027m approving this patch for chromium anyway, but this is something that needs confirming upstream.",
+      "range": {
+        "startLine": 2336,
+        "startChar": 13,
+        "endLine": 2336,
+        "endChar": 22
+      },
+      "revId": "35ec3440f79c97fa10b7202eae4e71ab860f59f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

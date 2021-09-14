@@ -21,3 +21,6 @@ apu-objs += apusys_rv/apu_timesync.o
 apu-objs += apusys_rv/apu_deepidle.o
 apu-objs += apusys_rv/mt8192_plat.o
 
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/mt8192/
+apu-objs += apu-pwr-remote.o

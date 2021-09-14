@@ -467,7 +467,7 @@ static int dw9768_probe(struct i2c_client *client)
 	/* Initialize controls */
 	ret = dw9768_init_controls(dw9768);
 	if (ret)
-		goto err_free_handler;
+		goto err_cleanup;
 
 	/* Initialize subdev */
 	dw9768->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -475,35 +475,23 @@ static int dw9768_probe(struct i2c_client *client)
 
 	ret = media_entity_pads_init(&dw9768->sd.entity, 0, NULL);
 	if (ret < 0)
-		goto err_free_handler;
+		goto err_cleanup;
 
 	dw9768->sd.entity.function = MEDIA_ENT_F_LENS;
-
-	pm_runtime_enable(dev);
-	if (!pm_runtime_enabled(dev)) {
-		ret = dw9768_runtime_resume(dev);
-		if (ret < 0) {
-			dev_err(dev, "failed to power on: %d\n", ret);
-			goto err_clean_entity;
-		}
-	}
 
 	ret = v4l2_async_register_subdev(&dw9768->sd);
 	if (ret < 0) {
 		dev_err(dev, "failed to register V4L2 subdev: %d", ret);
-		goto err_power_off;
+		goto err_cleanup;
 	}
+	pm_runtime_set_active(&client->dev);
+	pm_runtime_enable(&client->dev);
+	pm_runtime_idle(&client->dev);
 
 	return 0;
 
-err_power_off:
-	if (pm_runtime_enabled(dev))
-		pm_runtime_disable(dev);
-	else
-		dw9768_runtime_suspend(dev);
-err_clean_entity:
+err_cleanup:
 	media_entity_cleanup(&dw9768->sd.entity);
-err_free_handler:
 	v4l2_ctrl_handler_free(&dw9768->ctrls);
 
 	return ret;

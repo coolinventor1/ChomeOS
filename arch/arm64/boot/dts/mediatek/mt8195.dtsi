@@ -2920,7 +2920,6 @@
 			reg = <0 0x18000000 0 0x1000>;		/* VDEC_SYS */
 			mediatek,scp = <&scp>;
 			iommus = <&iommu_vdo M4U_PORT_L21_VDEC_MC_EXT>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 		};
 
 		vcodec_lat_soc: vcodec_lat_soc@0x18002000 {
@@ -2936,7 +2935,6 @@
 				 assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D4>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDEC0>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 		};
 
 		vcodec_lat: vcodec_lat@0x18010000 {
@@ -2957,7 +2955,6 @@
 			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D4>;
 			power-domains =  <&spm MT8195_POWER_DOMAIN_VDEC0>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 		};
 
 		vcodec_core: vcodec_core@0x18025000 {
@@ -2982,7 +2979,6 @@
 			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D4>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDEC1>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 		};
 
 		vcodec_core1: vcodec_core1@0x18035000 {
@@ -3007,7 +3003,6 @@
 			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D4>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDEC2>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 		};
 
 		larb24: larb@1800d000 {

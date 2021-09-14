@@ -34,6 +34,24 @@
       "parentUuid": "ffc37918_5bf4e78d",
       "revId": "54ce6093a76b03ef90eca4f78bd3faacd9b6e2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d10a792_5391f0a7",
+        "filename": "sound/soc/qcom/lpass-cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-09-14T01:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd9c957_4355d370",
+      "revId": "54ce6093a76b03ef90eca4f78bd3faacd9b6e2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

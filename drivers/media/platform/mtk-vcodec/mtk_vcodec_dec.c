@@ -215,6 +215,9 @@ static int vidioc_vdec_qbuf(struct file *file, void *priv,
 		return -EIO;
 	}
 
+	if (ctx->time_count == 0) {
+		ctx->time[ctx->time_count] = mtk_vdec_get_time();
+	}
 	return v4l2_m2m_qbuf(file, ctx->m2m_ctx, buf);
 }
 

@@ -277,6 +277,8 @@ int vdec_msg_queue_core_thead(void *data)
 		mtk_vcodec_set_curr_ctx(dev, NULL, MTK_VDEC_CORE);
 		mtk_vcodec_dec_disable_hardware(ctx, MTK_VDEC_CORE);
 		vdec_msg_queue_buf_to_lat(lat_buf);
+		if(ctx->output_time_count < 1000)
+			ctx->output_time[ctx->output_time_count++] = mtk_vdec_get_time();
 	}
 
 	mtk_v4l2_debug(3, "Video Capture Thread End");

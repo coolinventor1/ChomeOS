@@ -24,3 +24,18 @@ apu-objs += apusys_rv/apu_timesync.o
 apu-objs += apusys_rv/apu_deepidle.o
 apu-objs += apusys_rv/mt8192_plat.o
 
+apu-objs += mdw_drv.o
+apu-objs += mdw_dev.o
+apu-objs += mdw_ioctl.o
+apu-objs += mdw_mem.o
+apu-objs += mdw_mem_dma.o
+apu-objs += mdw_cmd.o
+apu-objs += mdw_hs.o
+apu-objs += mdw_util.o
+apu-objs += mdw_mem_drv.o
+apu-objs += mdw_mem_rsc.o
+apu-objs += mdw_rv.o
+apu-objs += mdw_rv_cmd.o
+apu-objs += mdw_rv_dev.o
+apu-$(CONFIG_DEBUG_FS) += mdw_sysfs.o
+

@@ -412,7 +412,13 @@ config SND_SOC_INTEL_SOF_RT5682_MACH
 	depends on (SND_SOC_SOF_HDA_COMMON && MFD_INTEL_LPSS) ||\
 		   (SND_SOC_SOF_BAYTRAIL && X86_INTEL_LPSS)
 	select SND_SOC_RT1015
+<<<<<<< HEAD   (dc480c BACKPORT:FROMGIT: Input: elants_i2c - do not check Remark ID)
 	select SND_SOC_RT5682
+=======
+	select SND_SOC_RT1015P
+	select SND_SOC_RT5682_I2C
+	select SND_SOC_RT5682S
+>>>>>>> CHANGE (0ba604 FROMGIT: ASoC: Intel: sof_rt5682: support ALC5682I-VS codec)
 	select SND_SOC_DMIC
 	select SND_SOC_HDAC_HDMI
 	help

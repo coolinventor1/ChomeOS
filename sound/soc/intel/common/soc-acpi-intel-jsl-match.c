@@ -82,12 +82,21 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_jsl_machines[] = {
 		.sof_tplg_filename = "sof-jsl-rt5682-rt1015.tplg",
 	},
 	{
+<<<<<<< HEAD   (321417 UPSTREAM: ASoC: cs42l42: PLL must be running when changing M)
 		.id = "10134242",
 		.drv_name = "jsl_cs4242_mx98360a",
 		.sof_fw_filename = "sof-jsl.ri",
 		.machine_quirk = snd_soc_acpi_codec_list,
 		.quirk_data = &mx98360a_spk,
 		.sof_tplg_filename = "sof-jsl-cs42l42-mx98360a.tplg",
+=======
+		.id = "RTL5682",
+		.drv_name = "jsl_rt5682s_mx98360a",
+		.sof_fw_filename = "sof-jsl.ri",
+		.machine_quirk = snd_soc_acpi_codec_list,
+		.quirk_data = &mx98360a_spk,
+		.sof_tplg_filename = "sof-jsl-rt5682-mx98360a.tplg",
+>>>>>>> CHANGE (c339ab FROMGIT: ASoC: intel: sof_rt5682: support jsl_rt5682s_mx9836)
 	},
 	{},
 };

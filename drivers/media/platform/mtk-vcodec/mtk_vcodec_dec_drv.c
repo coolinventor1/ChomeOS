@@ -267,6 +267,10 @@ static int fops_vcodec_open(struct file *file)
 	if (!ctx)
 		return -ENOMEM;
 
+	if (ctx->time_count == 0) {
+		ctx->time[ctx->time_count] = mtk_vdec_get_time();
+	}
+
 	mutex_lock(&dev->dev_mutex);
 	ctx->id = dev->id_counter++;
 	v4l2_fh_init(&ctx->fh, video_devdata(file));
@@ -353,9 +357,25 @@ static int fops_vcodec_release(struct file *file)
 {
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
 	struct mtk_vcodec_ctx *ctx = fh_to_ctx(file->private_data);
+	int i;
 
-	mtk_v4l2_debug(0, "[%d] decoder", ctx->id);
+	mtk_v4l2_debug(0, "[%d] decoder %d %d %d", ctx->id,
+		ctx->data_count, ctx->time_count, ctx->output_time_count);
 	mutex_lock(&dev->dev_mutex);
+
+	for(i = 0; i < ctx->time_count; i++) {
+		mtk_v4l2_err("[%ld] %ld 0x%lx output %ld lat: %ld %ld %ld %ld core: %ld %ld %ld %ld",
+			i, ctx->time[i], ctx->data[i], ctx->output_time[i],
+			ctx->lat_time.time0[i], ctx->lat_time.time1[i], ctx->lat_time.time2[i], ctx->lat_time.time3[i],
+			ctx->core_time.time0[i], ctx->core_time.time1[i], ctx->core_time.time2[i], ctx->core_time.time3[i]);
+	}
+	mtk_v4l2_debug(0, "allocate buffer time 0: %ld", ctx->allocate_buffer_time);
+	mtk_v4l2_debug(0, "first pic time 0: %ld %ld %ld %ld %ld",
+		ctx->first_pic_time.time0,
+		ctx->first_pic_time.time1,
+		ctx->first_pic_time.time2,
+		ctx->first_pic_time.time3,
+		ctx->first_pic_time.time4);
 
 	/*
 	 * Call v4l2_m2m_ctx_release before mtk_vcodec_dec_release. First, it

@@ -241,6 +241,27 @@ struct vdec_pic_info {
 	unsigned int reserved;
 };
 
+struct vdec_time {
+	unsigned long time0[1000];
+	unsigned long time1[1000];
+	unsigned long time2[1000];
+	unsigned long time3[1000];
+	int time_count;
+};
+
+struct vdec_single_time {
+	unsigned long time0;
+	unsigned long time1;
+	unsigned long time2;
+	unsigned long time3;
+	unsigned long time4;
+	int time0_count;
+	int time1_count;
+	int time2_count;
+	int time3_count;
+	int time4_count;
+};
+
 /**
  * struct mtk_vcodec_ctx - Context (instance) private data.
  *
@@ -348,6 +369,21 @@ struct mtk_vcodec_ctx {
 	unsigned int max_width;
 	unsigned int max_height;
 	struct vdec_msg_queue msg_queue;
+
+	unsigned long time[1000];
+	unsigned long data[1000];
+	int data_count;
+	int time_count;
+	unsigned long output_time[1000];
+	int output_time_count;
+
+	struct vdec_time core_time;
+	struct vdec_time lat_time;
+
+	unsigned long allocate_buffer_time;
+
+	struct vdec_single_time first_pic_time;
+	int first_pic_time_count;
 };
 
 enum mtk_chip {

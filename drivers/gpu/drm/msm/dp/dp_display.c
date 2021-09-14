@@ -1272,6 +1272,7 @@ static int dp_display_probe(struct platform_device *pdev)
 
 	cfg = of_device_get_match_data(&pdev->dev);
 	dp->id = dp_display_get_id(pdev);
+	dev_info(&pdev->dev, "swboyd: get id for %px gives %d\n", &dp->dp_display, dp->id);
 	if (dp->id < 0)
 		return -EINVAL;
 	dp->dp_display.connector_type = cfg->desc[dp->id].connector_type;
@@ -1510,6 +1511,7 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 		return ret;
 	}
 
+	pr_info("swboyd: the encoder for %px is %px\n", dp_display, encoder);
 	dp_display->encoder = encoder;
 
 	dp_display->connector = dp_drm_connector_init(dp_display);

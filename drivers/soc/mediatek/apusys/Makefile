@@ -46,3 +46,12 @@ apu-objs += midware/2.0/rv/mdw_rv.o
 apu-objs += midware/2.0/rv/mdw_rv_cmd.o
 apu-objs += midware/2.0/rv/mdw_rv_dev.o
 apu-$(CONFIG_FTRACE) += util/apusys_trace.o
+
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_debug.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_main.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_mem.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_cfg.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_algo.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_hw.o
+apu-$(CONFIG_MTK_APU_VPU) += vpu/5.0/vpu_loadimage.o
+

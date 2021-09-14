@@ -2070,6 +2070,11 @@
 			#clock-cells = <1>;
 		};
 
+		apu_mem: apu_mem {
+			compatible = "mediatek, apu_mem";
+			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
+		};
+
 		apuspm: power-domain@190f0000 {
 			compatible = "mediatek,mt8192-apu-pm", "syscon";
 			reg = <0 0x190f0000 0 0x1000>;

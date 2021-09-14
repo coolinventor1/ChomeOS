@@ -12,6 +12,8 @@ struct apusys_core_info {
 /* declare init/exit func at other module */
 int sw_logger_init(struct apusys_core_info *info);
 void sw_logger_exit(void);
+int power_remote_init(struct apusys_core_info *info);
+void power_remote_exit(void);
 int apu_rproc_init(struct apusys_core_info *info);
 void apu_rproc_exit(void);
 
@@ -21,6 +23,7 @@ void apu_rproc_exit(void);
  */
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
 	sw_logger_init,
+	power_remote_init,
 	apu_rproc_init,
 };
 
@@ -30,6 +33,7 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_rproc_exit,
+	power_remote_exit,
 	sw_logger_exit,
 };
 #endif

@@ -22,3 +22,11 @@ mtk_apu_mdw-objs += mdw-rv-cmd.o
 mtk_apu_mdw-objs += mdw-rv-dev.o
 mtk_apu_mdw-$(CONFIG_DEBUG_FS) += mdw-sysfs.o
 
+obj-$(CONFIG_MTK_APU_VPU) += vpu.o
+vpu-objs += vpu/5.0/vpu_debug.o
+vpu-objs += vpu/5.0/vpu_main.o
+vpu-objs += vpu/5.0/vpu_mem.o
+vpu-objs += vpu/5.0/vpu_cfg.o
+vpu-objs += vpu/5.0/vpu_algo.o
+vpu-objs += vpu/5.0/vpu_hw.o
+vpu-objs += vpu/5.0/vpu_loadimage.o

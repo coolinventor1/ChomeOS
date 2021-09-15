@@ -658,7 +658,7 @@ static void imgsys_cmdq_timeout_cb_func(struct cmdq_cb_data data,
 
 	swork = vzalloc(sizeof(struct gce_timeout_work));
 	swork->req = req;
-	swork->req_sbuf_kva = frm_info_cb->req_sbuf_kva;
+	swork->req_sbuf_kva = (void *)(uintptr_t)frm_info_cb->req_sbuf_kva;
 	swork->pipe = frm_info_cb->pipe;
 	INIT_WORK(&swork->work, cmdq_cb_timeout_worker);
 	queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq,
@@ -875,7 +875,7 @@ static void imgsys_mdp_cb_func(struct cmdq_cb_data data)
 		gwork->req = req;
 		//memcpy((void *)(&(gwork->user_info)), (void *)(&(frm_info_cb->user_info)),
 		//	sizeof(struct img_swfrm_info));
-		gwork->req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
+		gwork->req_sbuf_kva = (void *)(uintptr_t)swfrminfo_cb->req_sbuf_kva;
 		gwork->pipe = swfrminfo_cb->pipe;
 		INIT_WORK(&gwork->work, cmdq_cb_done_worker);
 		queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq, &gwork->work);
@@ -1127,7 +1127,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	}
 
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
-	swfrm_info->req_sbuf_kva = mtk_hcp_get_reserve_mem_virt(
+	swfrm_info->req_sbuf_kva = *(uint32_t *)mtk_hcp_get_reserve_mem_virt(
 		IMG_MEM_G_ID) + (swbuf_data->offset);
 
 #if MTK_CM4_SUPPORT == 0

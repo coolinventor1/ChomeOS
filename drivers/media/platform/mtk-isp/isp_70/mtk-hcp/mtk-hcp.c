@@ -33,7 +33,6 @@
 
 #include "mtk-hcp.h"
 #include "mtk-hcp-support.h"
-#include "mtk-hcp_isp71.h"
 
 
 #ifdef CONFIG_MTK_IOMMU_V2
@@ -1771,7 +1770,7 @@ err_alloc:
 }
 
 static const struct of_device_id mtk_hcp_match[] = {
-	{.compatible = "mediatek,hcp", .data = (void *)&isp71_hcp_data},
+	{.compatible = "mediatek,hcp",},
 	{}
 };
 MODULE_DEVICE_TABLE(of, mtk_hcp_match);

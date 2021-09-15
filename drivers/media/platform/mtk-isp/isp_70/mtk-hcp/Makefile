@@ -33,5 +33,5 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat/$(MTK_PLATFORM)/
 obj-y += mem/hcp_videobuf2-memops.o
 obj-y += mem/hcp_videobuf2-vmalloc.o
 obj-y += mem/hcp_videobuf2-dma-contig.o
-obj-y += mtk-hcp_isp71.o
+#obj-y += mtk-hcp_isp71.o
 obj-y += mtk-hcp.o

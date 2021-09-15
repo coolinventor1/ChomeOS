@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07928528_62c2ef4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-15T18:17:40Z",
+      "side": 1,
+      "message": "Hold for the time being. We need to push some ebuild changes first.\n",
+      "revId": "d2202b0d7df371ba163ae298242dd1ad155a474a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

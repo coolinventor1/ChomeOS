@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0
+
+subdir-ccflags-y += -Werror
+obj-$(CONFIG_VIDEO_MTK_ISP_7_CAMSYS) += camsys/

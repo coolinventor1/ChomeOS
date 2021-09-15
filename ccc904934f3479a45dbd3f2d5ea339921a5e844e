@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac5140a_3217906c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-15T01:26:41Z",
+      "side": 1,
+      "message": "This patch was land on kernel 4.14 and 5.10 but not in 5.4 because of conflict on \"CHROMIUM: ASoC: cs42l42: Switch to SCLK in IRQ\" https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3160601.\nNow, the conflict was gone by reverted CL -Revert \"CHROMIUM: ASoC: cs42l42: Switch to SCLK in IRQ\" https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3060147, it is the reason to cherry-pick it back to 5.4.",
+      "revId": "ccc904934f3479a45dbd3f2d5ea339921a5e844e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

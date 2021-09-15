@@ -57,11 +57,13 @@ int ME_TranslationFault_callback(int port, unsigned long mva, void *data)
 
 void imgsys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 {
-#ifdef TF_DUMP
+#ifdef ME_CLK_CTRL
 	int ret;
+#endif
 
 	pr_info("%s: +\n", __func__);
 
+#ifdef ME_CLK_CTRL
 	pm_runtime_get_sync(me_dev->dev);
 	ret = clk_bulk_prepare_enable(me_dev->me_clk.clk_num, me_dev->me_clk.clks);
 	if (ret) {
@@ -76,6 +78,8 @@ void imgsys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 		dev_info(imgsys_dev->dev, "%s of_iomap fail, devnode(%s).\n",
 			__func__, imgsys_dev->dev->of_node->name);
 	}
+#endif
+#ifdef TF_DUMP
 	/* iomap registers */
 	mtk_iommu_register_fault_callback(M4U_PORT_L12_IMG_ME_RDMA,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,
@@ -90,11 +94,11 @@ void imgsys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 void imgsys_me_uninit(struct mtk_imgsys_dev *imgsys_dev)
 {
 	pr_info("%s: +\n", __func__);
-
-	iounmap(me_dev->regs);
+#ifdef ME_CLK_CTRL
+	//iounmap(me_dev->regs);
 	pm_runtime_put_sync(me_dev->dev);
 	clk_bulk_disable_unprepare(me_dev->me_clk.clk_num, me_dev->me_clk.clks);
-
+#endif
 	pr_info("%s: -\n", __func__);
 }
 

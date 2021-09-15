@@ -27,7 +27,7 @@
 #include "mtk_imgsys-hw.h"
 #include "mtk_imgsys-module.h"
 #include "mtkdip.h"
-//walter.hsiao 20210908 #include "mtk-interconnect.h"
+// #include "mtk-interconnect.h"
 
 
 #define MTK_IMGSYS_PIPE_ID_PREVIEW				0

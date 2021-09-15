@@ -38,7 +38,7 @@
 #ifdef CONFIG_MTK_IOMMU_V2
 #include "mtk_iommu_ext.h"
 #elif defined(CONFIG_MTK_IOMMU)
-//walter.hsiao 20210827 #include "mach/mt_iommu.h"
+//#include "mach/mt_iommu.h"
 #elif defined(CONFIG_MTK_M4U)
 #include "m4u.h"
 #endif

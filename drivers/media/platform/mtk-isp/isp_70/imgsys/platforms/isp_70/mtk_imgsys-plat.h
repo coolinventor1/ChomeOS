@@ -48,6 +48,9 @@ struct clk_bulk_data imgsys_isp7_clks[] = {
 	{   //walter.hsiao 20211007 hard code for pqdip,dip ut
 		.id = "DIP_CG_IMG_DIP_LARB10",
 	},
+	{   //walter.hsiao 20211007 hard code for pqdip,dip ut
+		.id = "WPE_CG_IMG_WPE_LARB11",
+	},
 };
 
 #define MTK_IMGSYS_CLK_NUM	ARRAY_SIZE(imgsys_isp7_clks)

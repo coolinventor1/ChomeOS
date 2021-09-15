@@ -15,7 +15,7 @@
 #include "mtk_imgsys-cmdq-plat.h"
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-trace.h"
-//walter.hsiao 20210908 #include "mtk-interconnect.h"
+// #include "mtk-interconnect.h"
 
 #if IS_ENABLED(CONFIG_MTK_CMDQ_MBOX_EXT)
 #include <cmdq-util.h>

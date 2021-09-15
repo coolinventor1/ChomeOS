@@ -16,6 +16,24 @@
       "message": "This is buggy, unfortunately, and duplicates the code in line 1729+. We\u0027ll need to check upstream for the correct location.",
       "revId": "9b993568a2ecded5efdbfdad268fc8a97399f41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5eed1d_0b601756",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-09-15T18:48:11Z",
+      "side": 1,
+      "message": "For learning purposes, how did you find this?  There were no conflicts and 256 files so what drew your attention to this file?",
+      "parentUuid": "1498dca7_89d2c971",
+      "revId": "9b993568a2ecded5efdbfdad268fc8a97399f41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

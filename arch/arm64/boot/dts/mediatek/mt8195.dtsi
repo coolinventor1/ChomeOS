@@ -2581,9 +2581,9 @@
 				/bits/ 16 <CMDQ_EVENT_WPE0_TNR_FRAME_DONE_P2_13>;
 			wpe_tnr_cq_thread14_frame_done =
 				/bits/ 16 <CMDQ_EVENT_WPE0_TNR_FRAME_DONE_P2_14>;
-#if 0
 			me_done =
 				/bits/ 16 <CMDQ_EVENT_IMGSYS_IPE_ME_DONE>;
+#if 0
 			wpe_eis_sync_token =
 				/bits/ 16 <CMDQ_SYNC_TOKEN_IMGSYS_WPE_EIS>;
 			wpe_tnr_sync_token =

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d6ad43_073f7558",
+        "filename": "drivers/remoteproc/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-15T14:00:13Z",
+      "side": 1,
+      "message": "So I guess this means:\n* If RPMSG_QCOM_SMD is a module then we must be a module too.\n* If RPMSG_QCOM_SMD is builtin then we could either be builtin or a module.\n* If RPMSG_QCOM_SMD is not compiled at all then we can be either builtin or a module\n\nIs that right? So the only reason this makes sense is the general Kconfig rule that if you depend on something and it\u0027s a module then you must be a module too?",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "ce7361aa5d1d7f92bb67bcd2793c56e382257425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

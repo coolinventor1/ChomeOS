@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a884aa0_252ba479",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1191834
+      },
+      "writtenOn": "2021-09-15T15:01:06Z",
+      "side": 1,
+      "message": "is it conflict with SOF_MAX98390_SPEAKER_AMP_PRESENT\tBIT(23) ?",
+      "revId": "e5a922e99aaf4d169b1a59d01b6e6eb04b57fb2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

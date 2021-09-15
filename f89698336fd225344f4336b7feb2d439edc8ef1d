@@ -16,6 +16,24 @@
       "message": "Hi Brent, should we add this one as well? UPSTREAM: ASoC: Intel: sof_cs42l42: use helper function to get bclk frequency -- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3060637/",
       "revId": "f89698336fd225344f4336b7feb2d439edc8ef1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb27ef8e_c663b35d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-15T07:41:06Z",
+      "side": 1,
+      "message": "oh, I see, for 5.10, it is ready on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139750.",
+      "parentUuid": "970cff23_2673ca27",
+      "revId": "f89698336fd225344f4336b7feb2d439edc8ef1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

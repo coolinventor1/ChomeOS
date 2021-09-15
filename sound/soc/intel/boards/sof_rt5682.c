@@ -202,6 +202,7 @@ static const struct dmi_system_id sof_rt5682_quirk_table[] = {
 		},
 		.driver_data = (void *)(SOF_RT5682_MCLK_EN |
 					SOF_RT5682_SSP_CODEC(0) |
+					SOF_RT5682S_HEADPHONE_CODEC_PRESENT |
 					SOF_SPEAKER_AMP_PRESENT |
 					SOF_MAX98390_SPEAKER_AMP_PRESENT |
 					SOF_MAX98390_TWEETER_SPEAKER_PRESENT |

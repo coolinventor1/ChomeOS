@@ -52,6 +52,23 @@
       "parentUuid": "23a92167_f8e9b49f",
       "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41316cf3_af8ba3ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-15T01:38:15Z",
+      "side": 1,
+      "message": "This patch was landed on gerrit 5.10 done , https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139752/. ",
+      "revId": "acd1ce8f34d50f4f33b0bd728ad53006ad2b3d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

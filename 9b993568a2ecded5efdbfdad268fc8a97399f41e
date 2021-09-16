@@ -52,6 +52,24 @@
       "parentUuid": "1f5eed1d_0b601756",
       "revId": "9b993568a2ecded5efdbfdad268fc8a97399f41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d9ad80_c0a2e332",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-09-16T00:36:53Z",
+      "side": 1,
+      "message": "Thanks Marty, I am thinking about the same question...",
+      "parentUuid": "cba2d7d6_071c6ff5",
+      "revId": "9b993568a2ecded5efdbfdad268fc8a97399f41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

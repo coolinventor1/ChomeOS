@@ -1539,6 +1539,8 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 		return -EINVAL;
 	}
 
+	pr_info("swboyd: enable %px\n", dp_display);
+
 	mutex_lock(&dp_display->event_mutex);
 
 	/* stop sentinel checking */

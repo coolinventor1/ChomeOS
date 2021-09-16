@@ -37,6 +37,7 @@ struct mtk_drm_private {
 	struct drm_device *drm;
 	struct device *dma_dev;
 	bool mtk_drm_bound;
+	bool drm_master;
 	struct device *dev;
 	struct device_node *mutex_node;
 	struct device *mutex_dev;

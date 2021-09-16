@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a67e69c3_7cd99ff8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1521558
+      },
+      "writtenOn": "2021-09-16T02:26:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b229a151_26fa1d9b",
+      "range": {
+        "startLine": 3155,
+        "startChar": 3,
+        "endLine": 3155,
+        "endChar": 30
+      },
+      "revId": "24c6da20b1bf134ddafd26d72fb3c6c773a1e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ef6a5e1_8b10c169",
         "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-15T03:44:48Z",
       "side": 1,
       "message": "dma-ranges \u003d \u003c0x2 0x0 0x0 0x40000000 0x1 0x0\u003e; /* 8G - 12G IOVA*/",
+      "revId": "24c6da20b1bf134ddafd26d72fb3c6c773a1e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c914191_c05dfc0f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1521558
+      },
+      "writtenOn": "2021-09-16T02:26:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "8ef6a5e1_8b10c169",
       "revId": "24c6da20b1bf134ddafd26d72fb3c6c773a1e785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

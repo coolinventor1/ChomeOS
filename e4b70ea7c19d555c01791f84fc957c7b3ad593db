@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada02ec0_e6a713f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-16T15:18:59Z",
+      "side": 1,
+      "message": "NOTE: this will probably cause problems for the next sandbox which I think was relying on the device tree structured like this.",
+      "revId": "e4b70ea7c19d555c01791f84fc957c7b3ad593db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

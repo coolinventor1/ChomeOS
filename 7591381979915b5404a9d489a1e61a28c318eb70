@@ -16,6 +16,24 @@
       "message": "i move the macro here and use bit 24 and 25",
       "revId": "7591381979915b5404a9d489a1e61a28c318eb70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c998a0b7_665f862b",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1192475
+      },
+      "writtenOn": "2021-09-16T10:15:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57c2cdac_af2d376e",
+      "revId": "7591381979915b5404a9d489a1e61a28c318eb70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

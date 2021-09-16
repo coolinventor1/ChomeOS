@@ -1,0 +1,736 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (c) 2021, MediaTek Inc.
+ * Copyright (c) 2021, Intel Corporation.
+ */
+
+#include <linux/acpi.h>
+#include <linux/bitfield.h>
+#include <linux/delay.h>
+#include <linux/device.h>
+
+#include "t7xx_isr.h"
+#include "t7xx_modem_ops.h"
+#include "t7xx_monitor.h"
+#include "t7xx_netdev.h"
+#include "t7xx_pci.h"
+#include "t7xx_pci_ats.h"
+#include "t7xx_port.h"
+#include "t7xx_port_proxy.h"
+
+static inline unsigned int get_interrupt_status(struct mtk_pci_dev *mtk_dev)
+{
+	return mhccif_read_sw_int_sts(mtk_dev) & D2H_SW_INT_MASK;
+}
+
+int mtk_pci_mhccif_isr(struct mtk_pci_dev *mtk_dev)
+{
+	struct ccci_modem *md = mtk_dev->md;
+	struct md_sys_info *md_info = md->md_info;
+	struct ccci_fsm_ctl *ctl = fsm_get_entry();
+	unsigned int int_sta;
+	unsigned long flags;
+	u32 mask;
+
+	if (!ctl) {
+		dev_err(&mtk_dev->pdev->dev, "Invalid Arguments. ccci_fsm_ctl is null");
+		return -EINVAL;
+	}
+
+	spin_lock_irqsave(&md_info->exp_spinlock, flags);
+	int_sta = get_interrupt_status(mtk_dev);
+	md_info->exp_id |= int_sta;
+
+	if (md_info->exp_id & D2H_INT_PORT_ENUM) {
+		md_info->exp_id &= ~D2H_INT_PORT_ENUM;
+		if (ctl->curr_state == CCCI_FSM_INIT ||
+		    ctl->curr_state == CCCI_FSM_PRE_STARTING ||
+		    ctl->curr_state == CCCI_FSM_STOPPED)
+			ccci_fsm_recv_md_interrupt(MD_IRQ_PORT_ENUM);
+	}
+
+	if (md_info->exp_id & D2H_INT_EXCEPTION_INIT) {
+		if (ctl->md_state == MD_STATE_INVALID /* Added for MD early EE */ ||
+		    ctl->md_state == MD_STATE_WAITING_FOR_HS1 ||
+		    ctl->md_state == MD_STATE_WAITING_FOR_HS2 ||
+		    ctl->md_state == MD_STATE_READY) {
+			md_info->exp_id &= ~D2H_INT_EXCEPTION_INIT;
+			ccci_fsm_recv_md_interrupt(MD_IRQ_CCIF_EX);
+		}
+	} else if (ctl->md_state == MD_STATE_WAITING_FOR_HS1) {
+		/* start handshake if MD not assert */
+		mask = mhccif_mask_get(mtk_dev);
+		if ((md_info->exp_id & D2H_INT_ASYNC_MD_HK) &&
+		    !(mask & D2H_INT_ASYNC_MD_HK)) {
+			md_info->exp_id &= ~D2H_INT_ASYNC_MD_HK;
+			queue_work(md->handshake_wq, &md->handshake_work);
+		}
+	}
+
+	spin_unlock_irqrestore(&md_info->exp_spinlock, flags);
+
+	return 0;
+}
+
+static void clr_device_irq_via_pcie(struct mtk_pci_dev *mtk_dev)
+{
+	struct mtk_addr_base *pbase_addr = &mtk_dev->base_addr;
+	void __iomem *rgu_pciesta_reg;
+
+	rgu_pciesta_reg = pbase_addr->pcie_ext_reg_base + TOPRGU_CH_PCIE_IRQ_STA -
+			  pbase_addr->pcie_dev_reg_trsl_addr;
+
+	/* clear RGU PCIe IRQ state */
+	iowrite32(ioread32(rgu_pciesta_reg), rgu_pciesta_reg);
+}
+
+void mtk_clear_rgu_irq(struct mtk_pci_dev *mtk_dev)
+{
+	/* clear L2 */
+	clr_device_irq_via_pcie(mtk_dev);
+	/* clear L1 */
+	mtk_clear_int_status(mtk_dev, SAP_RGU_INT);
+}
+
+static int mtk_acpi_reset(struct mtk_pci_dev *mtk_dev, char *fn_name)
+{
+#ifdef CONFIG_ACPI
+	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
+	struct device *dev = &mtk_dev->pdev->dev;
+	acpi_status acpi_ret;
+	acpi_handle handle;
+
+	if (acpi_disabled) {
+		dev_err(dev, "acpi function isn't enabled\n");
+		return -EFAULT;
+	}
+
+	handle = ACPI_HANDLE(dev);
+	if (!handle) {
+		dev_err(dev, "acpi handle isn't found\n");
+		return -EFAULT;
+	}
+
+	if (!acpi_has_method(handle, fn_name)) {
+		dev_err(dev, "%s method isn't found\n", fn_name);
+		return -EFAULT;
+	}
+
+	acpi_ret = acpi_evaluate_object(handle, fn_name, NULL, &buffer);
+	if (ACPI_FAILURE(acpi_ret)) {
+		dev_err(dev, "%s method fail: %s\n", fn_name,
+			acpi_format_exception(acpi_ret));
+		return -EFAULT;
+	}
+#endif
+	return 0;
+}
+
+int mtk_acpi_fldr_func(struct mtk_pci_dev *mtk_dev)
+{
+	return mtk_acpi_reset(mtk_dev, "_RST");
+}
+
+static void reset_device_via_pmic(struct mtk_pci_dev *mtk_dev)
+{
+	unsigned int val;
+
+	val = ioread32(IREG_BASE(mtk_dev) + PCIE_MISC_DEV_STATUS);
+
+	if (val & MISC_RESET_TYPE_PLDR)
+		mtk_acpi_reset(mtk_dev, "MRST._RST");
+	else if (val & MISC_RESET_TYPE_FLDR)
+		mtk_acpi_fldr_func(mtk_dev);
+}
+
+static irqreturn_t rgu_isr_thread(int irq, void *data)
+{
+	struct mtk_pci_dev *mtk_dev = data;
+	struct ccci_modem *modem = mtk_dev->md;
+
+	msleep(20);
+	reset_device_via_pmic(modem->mtk_dev);
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t rgu_isr_handler(int irq, void *data)
+{
+	struct mtk_pci_dev *mtk_dev = data;
+	struct ccci_modem *modem = mtk_dev->md;
+
+	mtk_clear_rgu_irq(mtk_dev);
+
+	if (atomic_read(&mtk_dev->rgu_pci_irq_en) == 0)
+		return IRQ_HANDLED;
+
+	atomic_set(&modem->rgu_irq_asserted, 1);
+	mtk_clear_set_int_type(mtk_dev, SAP_RGU_INT, true);
+	return IRQ_WAKE_THREAD;
+}
+
+static void mtk_pcie_register_rgu_isr(struct mtk_pci_dev *mtk_dev)
+{
+	/* registers RGU callback isr with PCIe driver */
+	mtk_clear_set_int_type(mtk_dev, SAP_RGU_INT, true);
+	mtk_clear_int_status(mtk_dev, SAP_RGU_INT);
+
+	mtk_dev->intr_handler[SAP_RGU_INT] = rgu_isr_handler;
+	mtk_dev->intr_thread[SAP_RGU_INT] = rgu_isr_thread;
+	mtk_dev->callback_param[SAP_RGU_INT] = mtk_dev;
+	mtk_clear_set_int_type(mtk_dev, SAP_RGU_INT, false);
+}
+
+static void md_exception(struct ccci_modem *md, enum hif_ex_stage stage)
+{
+	struct mtk_pci_dev *mtk_dev = md->mtk_dev;
+
+	if (stage == HIF_EX_CLEARQ_DONE) {
+		/* give DHL some time to flush data */
+		msleep(2000);
+		port_reset(&mtk_dev->pdev->dev);
+	}
+
+	ccci_cldma_exception(ID_CLDMA1, stage);
+
+	if (stage == HIF_EX_INIT)
+		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_EXCEPTION_ACK);
+	else if (stage == HIF_EX_CLEARQ_DONE)
+		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_EXCEPTION_CLEARQ_ACK);
+}
+
+static int wait_hif_ex_hk_event(struct ccci_modem *md, int event_id)
+{
+	struct md_sys_info *md_info = md->md_info;
+	int time_once = 10;
+	int cnt = 500; /* MD timeout is 5s */
+
+	while (cnt > 0) {
+		if (md_info->exp_id & event_id)
+			return 0;
+		msleep(time_once);
+		cnt--;
+	}
+	return -EFAULT;
+}
+
+static void md_sys_sw_init(struct mtk_pci_dev *mtk_dev)
+{
+	/* register the mhccif isr for md exception, port enum and
+	 * async handshake notifications
+	 */
+	mhccif_mask_set(mtk_dev, D2H_SW_INT_MASK);
+	mtk_dev->mhccif_bitmask = D2H_SW_INT_MASK;
+	mhccif_mask_clr(mtk_dev, D2H_INT_PORT_ENUM);
+
+	/* register rgu irq handler for sAP exception notification */
+	atomic_set(&mtk_dev->rgu_pci_irq_en, 1);
+	mtk_pcie_register_rgu_isr((void *)mtk_dev);
+}
+
+struct feature_query {
+	u32 head_pattern;
+	u8 feature_set[FEATURE_COUNT];
+	u32 tail_pattern;
+};
+
+static void prepare_host_rt_data_query(struct core_sys_info *core)
+{
+	struct ctrl_msg_header *ctrl_msg_h;
+	struct feature_query *ft_query;
+	struct ccci_header *ccci_h;
+	struct sk_buff *skb;
+	int packet_size;
+
+	packet_size = sizeof(struct ccci_header) +
+		      sizeof(struct ctrl_msg_header) +
+		      sizeof(struct feature_query);
+	skb = ccci_alloc_skb(packet_size, 1);
+	if (!skb)
+		return;
+	skb_put(skb, packet_size);
+	/* fill ccci header */
+	ccci_h = (struct ccci_header *)skb->data;
+	ccci_h->data[0] = 0;
+	ccci_h->data[1] = packet_size;
+	ccci_h->status &= ~HDR_FLD_CHN;
+	ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, core->ctl_port->tx_ch);
+	ccci_h->status &= ~HDR_FLD_SEQ;
+	ccci_h->status |= FIELD_PREP(HDR_FLD_SEQ, 0);
+	ccci_h->reserved = 0;
+	/* fill control message */
+	ctrl_msg_h = (struct ctrl_msg_header *)(skb->data +
+						sizeof(struct ccci_header));
+	ctrl_msg_h->ctrl_msg_id = CTL_ID_HS1_MSG;
+	ctrl_msg_h->reserved = 0;
+	ctrl_msg_h->data_length = sizeof(struct feature_query);
+	/* fill feature query */
+	ft_query = (struct feature_query *)(skb->data +
+					    sizeof(struct ccci_header) +
+					    sizeof(struct ctrl_msg_header));
+	ft_query->head_pattern = MD_FEATURE_QUERY_PATTERN;
+	memcpy(ft_query->feature_set, core->feature_set,
+	       sizeof(u8) * FEATURE_COUNT);
+	ft_query->tail_pattern = MD_FEATURE_QUERY_PATTERN;
+	/* send HS1 msg to device */
+	ccci_port_send_hif(core->ctl_port, skb, 0);
+}
+
+static int prepare_device_rt_data(struct core_sys_info *core, struct device *dev,
+				  void *data, int data_length)
+{
+	struct ccci_runtime_feature rt_feature;
+	struct ctrl_msg_header *ctrl_msg_h;
+	struct feature_query *md_feature;
+	struct ccci_header *ccci_h;
+	struct sk_buff *skb;
+	int packet_size = 0;
+	char *rt_data;
+	int i;
+
+	skb = ccci_alloc_skb(SKB_4K, 1);
+	if (!skb)
+		return -EFAULT;
+
+	/* fill ccci header */
+	ccci_h = (struct ccci_header *)skb->data;
+	ccci_h->data[0] = 0;
+	ccci_h->status &= ~HDR_FLD_CHN;
+	ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, core->ctl_port->tx_ch);
+	ccci_h->status &= ~HDR_FLD_SEQ;
+	ccci_h->status |= FIELD_PREP(HDR_FLD_SEQ, 0);
+	ccci_h->reserved = 0;
+	/* fill control message header */
+	ctrl_msg_h = (struct ctrl_msg_header *)
+				 (skb->data + sizeof(struct ccci_header));
+	ctrl_msg_h->ctrl_msg_id = CTL_ID_HS3_MSG;
+	ctrl_msg_h->reserved = 0;
+	rt_data = (skb->data + sizeof(struct ccci_header) +
+		   sizeof(struct ctrl_msg_header));
+
+	/* parse md runtime data query */
+	md_feature = (struct feature_query *)data;
+	if (md_feature->head_pattern != MD_FEATURE_QUERY_PATTERN ||
+	    md_feature->tail_pattern != MD_FEATURE_QUERY_PATTERN) {
+		dev_err(dev, "md_feature pattern is wrong: head 0x%x, tail 0x%x\n",
+			md_feature->head_pattern, md_feature->tail_pattern);
+		return -EINVAL;
+	}
+	/* fill runtime feature */
+	for (i = 0; i < FEATURE_COUNT; i++) {
+		u8 core_feature_version = FIELD_GET(FEATURE_VER, core->support_feature_set[i]);
+		u8 core_feature_mask = FIELD_GET(FEATURE_MSK, core->support_feature_set[i]);
+		u8 md_feature_version = FIELD_GET(FEATURE_VER, md_feature->feature_set[i]);
+		u8 md_feature_mask = FIELD_GET(FEATURE_MSK, md_feature->feature_set[i]);
+
+		memset(&rt_feature, 0, sizeof(rt_feature));
+		rt_feature.feature_id = i;
+		switch (md_feature_mask) {
+		case CCCI_FEATURE_NOT_EXIST:
+			rt_feature.support_info = md_feature->feature_set[i];
+			break;
+		case CCCI_FEATURE_MUST_SUPPORT:
+			rt_feature.support_info = md_feature->feature_set[i];
+			break;
+		case CCCI_FEATURE_OPTIONAL_SUPPORT:
+			if (md_feature_version == core_feature_version &&
+			    core_feature_mask >= CCCI_FEATURE_MUST_SUPPORT) {
+				rt_feature.support_info &= ~FEATURE_MSK;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_MSK,
+								      CCCI_FEATURE_MUST_SUPPORT);
+
+				rt_feature.support_info &= ~FEATURE_VER;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_VER,
+								      core_feature_version);
+			} else {
+				rt_feature.support_info &= ~FEATURE_MSK;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_MSK,
+								      CCCI_FEATURE_NOT_SUPPORT);
+
+				rt_feature.support_info &= ~FEATURE_VER;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_VER,
+								      core_feature_version);
+			}
+			break;
+		case CCCI_FEATURE_SUPPORT_BACKWARD_COMPAT:
+			if (md_feature_version >= core_feature_version) {
+				rt_feature.support_info &= ~FEATURE_MSK;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_MSK,
+								      CCCI_FEATURE_MUST_SUPPORT);
+
+				rt_feature.support_info &= ~FEATURE_VER;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_VER,
+								      core_feature_version);
+			} else {
+				rt_feature.support_info &= ~FEATURE_MSK;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_MSK,
+								      CCCI_FEATURE_NOT_SUPPORT);
+
+				rt_feature.support_info &= ~FEATURE_VER;
+				rt_feature.support_info |= FIELD_PREP(FEATURE_VER,
+								      core_feature_version);
+			}
+			break;
+		}
+
+		if (FIELD_GET(FEATURE_MSK, rt_feature.support_info) != CCCI_FEATURE_MUST_SUPPORT) {
+			rt_feature.data_len = 0;
+			memcpy(rt_data, &rt_feature, sizeof(struct ccci_runtime_feature));
+			rt_data += sizeof(struct ccci_runtime_feature);
+		}
+		packet_size += (sizeof(struct ccci_runtime_feature) + rt_feature.data_len);
+	}
+	ctrl_msg_h->data_length = packet_size;
+	ccci_h->data[1] = packet_size + sizeof(struct ctrl_msg_header) +
+			  sizeof(struct ccci_header);
+	skb_put(skb, ccci_h->data[1]);
+	/* send HS3 msg to device */
+	ccci_port_send_hif(core->ctl_port, skb, 0);
+	return 0;
+}
+
+static int parse_host_rt_data(struct core_sys_info *core, struct device *dev,
+			      void *data, int data_length)
+{
+	enum ccci_feature_support_type ft_spt_st, ft_spt_cfg, cur_ft_spt;
+	struct ccci_runtime_feature *rt_feature;
+	int i, offset;
+
+	offset = sizeof(struct feature_query);
+	for (i = 0; i < FEATURE_COUNT && offset < data_length; i++) {
+		rt_feature = (struct ccci_runtime_feature *)(data + offset);
+		ft_spt_st = FIELD_GET(FEATURE_MSK, rt_feature->support_info);
+		ft_spt_cfg = FIELD_GET(FEATURE_MSK, core->feature_set[i]);
+		offset += sizeof(struct ccci_runtime_feature) + rt_feature->data_len;
+
+		if (ft_spt_cfg == CCCI_FEATURE_NOT_EXIST ||
+		    ft_spt_cfg == CCCI_FEATURE_NOT_SUPPORT)
+			continue;
+
+		if (ft_spt_cfg == CCCI_FEATURE_OPTIONAL_SUPPORT) {
+			cur_ft_spt = ft_spt_cfg;
+		} else if (ft_spt_cfg == CCCI_FEATURE_MUST_SUPPORT ||
+			   ft_spt_cfg == CCCI_FEATURE_SUPPORT_BACKWARD_COMPAT) {
+			if (ft_spt_st != CCCI_FEATURE_MUST_SUPPORT) {
+				dev_err(dev, "mismatch: runtime feature%d (%d,%d)\n",
+					i, ft_spt_cfg, ft_spt_st);
+				return -EINVAL;
+			}
+			cur_ft_spt = CCCI_FEATURE_MUST_SUPPORT;
+		} else {
+			continue;
+		}
+
+		if (cur_ft_spt == CCCI_FEATURE_MUST_SUPPORT && i == RT_ID_MD_PORT_ENUM)
+			ccci_port_node_control(dev, (struct port_msg *)rt_feature->data);
+	}
+	return 0;
+}
+
+static void core_reset(struct ccci_modem *md)
+{
+	struct ccci_fsm_ctl *fsm_ctl;
+
+	atomic_set(&md->core_md.ready, 0);
+	fsm_ctl = fsm_get_entry();
+
+	if (!fsm_ctl) {
+		dev_err(&md->mtk_dev->pdev->dev, "fsm ctrl isn't initialized\n");
+		return;
+	}
+	/* Append HS2 EXIT event to exit the work "core_hk_handler" if the last
+	 * handshake wasn't done yet.
+	 * Remember to clear this event before entering the work "core_hk_handler".
+	 */
+	if (atomic_read(&md->core_md.handshake_ongoing))
+		fsm_append_event(fsm_ctl, CCCI_EVENT_MD_HS2_EXIT, NULL, 0);
+	atomic_set(&md->core_md.handshake_ongoing, 0);
+}
+
+static void core_hk_handler(struct ccci_modem *md,
+			    struct ccci_fsm_ctl *ctl, enum ccci_fsm_event_state event_id,
+			    enum ccci_fsm_event_state err_detect)
+{
+	struct core_sys_info *core_info = &md->core_md;
+	struct device *dev = &md->mtk_dev->pdev->dev;
+	struct ccci_fsm_event *event, *event_next;
+	unsigned long flags;
+	int ret;
+
+	prepare_host_rt_data_query(core_info);
+	while (!kthread_should_stop()) {
+		spin_lock_irqsave(&ctl->event_lock, flags);
+		list_for_each_entry_safe(event, event_next, &ctl->event_queue, entry) {
+			if (event->event_id == err_detect) {
+				list_del(&event->entry);
+				spin_unlock_irqrestore(&ctl->event_lock, flags);
+				dev_err(dev, "core handshake 2 exit\n");
+				goto exit;
+			}
+			if (event->event_id == event_id) {
+				list_del(&event->entry);
+				spin_unlock_irqrestore(&ctl->event_lock, flags);
+				goto received;
+			}
+		}
+		spin_unlock_irqrestore(&ctl->event_lock, flags);
+
+		wait_event_interruptible(ctl->event_wq,
+					 !list_empty(&ctl->event_queue) ||
+					 kthread_should_stop());
+		if (kthread_should_stop())
+			goto exit;
+	}
+received:
+	if (atomic_read(&ctl->exp_flg))
+		goto exit;
+
+	ret = parse_host_rt_data(core_info, dev, event->data, event->length);
+	if (ret) {
+		dev_err(dev, "core handshake 2 fail:%d\n", ret);
+		goto exit;
+	}
+	if (atomic_read(&ctl->exp_flg))
+		goto exit;
+
+	ret = prepare_device_rt_data(core_info, dev, event->data, event->length);
+	if (ret) {
+		dev_err(dev, "core: handshake 3 fail:%d", ret);
+		goto exit;
+	}
+
+	atomic_set(&core_info->ready, 1);
+	atomic_set(&core_info->handshake_ongoing, 0);
+	wake_up(&ctl->async_hk_wq);
+exit:
+	kfree(event);
+}
+
+static void md_hk_wq(struct work_struct *work)
+{
+	struct ccci_modem *md = container_of(work, struct ccci_modem, handshake_work);
+	struct ccci_fsm_ctl *ctl = fsm_get_entry();
+
+	if (!ctl) {
+		dev_err(&md->mtk_dev->pdev->dev, "Invalid Arguments. ccci_fsm_ctl is null");
+		return;
+	}
+
+	/* Clear the HS2 EXIT event appended in core_reset(). */
+	fsm_clear_event(ctl, CCCI_EVENT_MD_HS2_EXIT);
+	ccci_cldma_switch_cfg(ID_CLDMA1);
+	ccci_cldma_start(ID_CLDMA1);
+	fsm_broadcast_state(ctl, MD_STATE_WAITING_FOR_HS2);
+	atomic_set(&md->core_md.handshake_ongoing, 1);
+	core_hk_handler(md, ctl, CCCI_EVENT_MD_HS2, CCCI_EVENT_MD_HS2_EXIT);
+}
+
+int ccci_md_evt_notify(struct ccci_modem *md, enum md_event_id evt_id)
+{
+	struct ccci_fsm_ctl *ctl = fsm_get_entry();
+	struct md_sys_info *md_info = md->md_info;
+	void __iomem *mhccif_base;
+	unsigned long flags;
+	unsigned int int_sta;
+
+	switch (evt_id) {
+	case FSM_PRE_START:
+		mhccif_mask_clr(md->mtk_dev, D2H_INT_PORT_ENUM);
+		break;
+	case FSM_START:
+		mhccif_mask_set(md->mtk_dev, D2H_INT_PORT_ENUM);
+		spin_lock_irqsave(&md_info->exp_spinlock, flags);
+		int_sta = get_interrupt_status(md->mtk_dev);
+		md_info->exp_id |= int_sta;
+		if (md_info->exp_id & D2H_INT_EXCEPTION_INIT) {
+			atomic_set(&ctl->exp_flg, 1);
+			md_info->exp_id &= ~D2H_INT_EXCEPTION_INIT;
+			md_info->exp_id &= ~D2H_INT_ASYNC_MD_HK;
+
+		} else if (atomic_read(&ctl->exp_flg)) {
+			md_info->exp_id &= ~D2H_INT_ASYNC_MD_HK;
+
+		} else if (md_info->exp_id & D2H_INT_ASYNC_MD_HK) {
+			queue_work(md->handshake_wq, &md->handshake_work);
+			md_info->exp_id &= ~D2H_INT_ASYNC_MD_HK;
+			mhccif_base = md->mtk_dev->base_addr.mhccif_rc_base;
+			iowrite32(D2H_INT_ASYNC_MD_HK,
+				  mhccif_base + REG_EP2RC_SW_INT_ACK);
+			mhccif_mask_set(md->mtk_dev, D2H_INT_ASYNC_MD_HK);
+		} else {
+			/* unmask async handshake interrupt */
+			mhccif_mask_clr(md->mtk_dev, D2H_INT_ASYNC_MD_HK);
+		}
+
+		spin_unlock_irqrestore(&md_info->exp_spinlock, flags);
+		/* unmask exception interrupt */
+		mhccif_mask_clr(md->mtk_dev,
+				D2H_INT_EXCEPTION_INIT |
+				D2H_INT_EXCEPTION_INIT_DONE |
+				D2H_INT_EXCEPTION_CLEARQ_DONE |
+				D2H_INT_EXCEPTION_ALLQ_RESET);
+		break;
+	case FSM_READY:
+		/* mask async handshake interrupt */
+		mhccif_mask_set(md->mtk_dev, D2H_INT_ASYNC_MD_HK);
+		break;
+	}
+	return 0;
+}
+
+static void md_structure_reset(struct ccci_modem *md)
+{
+	struct md_sys_info *md_info;
+
+	/* initial modem private data */
+	md_info = md->md_info;
+	md_info->exp_id = 0;
+	spin_lock_init(&md_info->exp_spinlock);
+}
+
+void ccci_md_exception_handshake(struct ccci_modem *md, int timeout)
+{
+	struct mtk_pci_dev *mtk_dev = md->mtk_dev;
+	int ret;
+
+	md_exception(md, HIF_EX_INIT);
+	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_INIT_DONE);
+	if (ret)
+		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+			D2H_INT_EXCEPTION_INIT_DONE);
+
+	md_exception(md, HIF_EX_INIT_DONE);
+	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_CLEARQ_DONE);
+	if (ret)
+		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+			D2H_INT_EXCEPTION_CLEARQ_DONE);
+
+	md_exception(md, HIF_EX_CLEARQ_DONE);
+	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_ALLQ_RESET);
+	if (ret)
+		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+			D2H_INT_EXCEPTION_ALLQ_RESET);
+
+	md_exception(md, HIF_EX_ALLQ_RESET);
+}
+
+struct ccci_modem *ccci_md_alloc(struct mtk_pci_dev *mtk_dev)
+{
+	struct ccci_modem *md = devm_kzalloc(&mtk_dev->pdev->dev, sizeof(*md), GFP_KERNEL);
+
+	if (!md)
+		return NULL;
+
+	md->md_info = devm_kzalloc(&mtk_dev->pdev->dev, sizeof(*md->md_info), GFP_KERNEL);
+	if (!md->md_info)
+		return NULL;
+	md->mtk_dev = mtk_dev;
+	mtk_dev->md = md;
+	atomic_set(&md->core_md.ready, 0);
+	atomic_set(&md->core_md.handshake_ongoing, 0);
+	md->handshake_wq = alloc_workqueue("%s", WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_HIGHPRI,
+					   0, "md_hk_wq");
+	if (!md->handshake_wq)
+		return NULL;
+	INIT_WORK(&md->handshake_work, md_hk_wq);
+	md->core_md.feature_set[RT_ID_MD_PORT_ENUM] &= ~FEATURE_MSK;
+	md->core_md.feature_set[RT_ID_MD_PORT_ENUM] |= FIELD_PREP(FEATURE_MSK,
+								  CCCI_FEATURE_MUST_SUPPORT);
+	return md;
+}
+
+int ccci_modem_reset(struct mtk_pci_dev *mtk_dev)
+{
+	struct ccci_modem *md = mtk_dev->md;
+
+	md->md_init_finish = 0;
+	md_structure_reset(md);
+	ccci_fsm_reset();
+	ccci_cldma_reset(ID_CLDMA1);
+	port_reset(&mtk_dev->pdev->dev);
+	md->md_init_finish = 1;
+	core_reset(md);
+	return 0;
+}
+
+int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
+{
+	struct ccci_fsm_ctl *fsm_ctl;
+	struct ccci_modem *md;
+	int ret;
+
+	/* allocate and initialize md ctrl memory */
+	md = ccci_md_alloc(mtk_dev);
+	if (!md)
+		return -ENOMEM;
+
+	ret = ccci_cldma_alloc(ID_CLDMA1, mtk_dev);
+	if (ret)
+		goto err_md_alloc;
+
+	/* initialize md ctrl block */
+	md_structure_reset(md);
+
+	ret = ccci_fsm_init(md);
+	if (ret)
+		goto err_fsm_init;
+
+	/* init the data path */
+	ret = ccmni_init(mtk_dev);
+	if (ret)
+		goto err_ccmni_init;
+
+	ret = ccci_cldma_init(ID_CLDMA1);
+	if (ret)
+		goto err_cldma_init;
+
+	ret = ccci_port_init(mtk_dev->md);
+	if (ret)
+		goto err_port_init;
+
+	fsm_ctl = fsm_get_entry();
+	fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_START, 0);
+
+	md_sys_sw_init(mtk_dev);
+
+	md->md_init_finish = 1;
+	return 0;
+
+err_port_init:
+err_cldma_init:
+	ccmni_exit(mtk_dev);
+err_ccmni_init:
+	ccci_fsm_uninit();
+err_fsm_init:
+	ccci_cldma_exit(ID_CLDMA1);
+err_md_alloc:
+	destroy_workqueue(md->handshake_wq);
+
+	dev_err(&mtk_dev->pdev->dev, "modem init failed.\n");
+	return ret;
+}
+
+int ccci_modem_exit(struct mtk_pci_dev *mtk_dev)
+{
+	struct ccci_modem *md = mtk_dev->md;
+	struct ccci_fsm_ctl *fsm_ctl;
+
+	if (!md)
+		return 0;
+
+	mtk_clear_set_int_type(mtk_dev, SAP_RGU_INT, true);
+
+	if (md->md_init_finish) {
+		fsm_ctl = fsm_get_entry();
+		/* change fsm state, stopping will auto jump to stopped */
+		fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_STOP, 1);
+
+		ccci_port_uninit();
+		/* remove the data path */
+		ccmni_exit(mtk_dev);
+		ccci_fsm_uninit();
+		ccci_cldma_exit(ID_CLDMA1);
+		destroy_workqueue(md->handshake_wq);
+	}
+
+	return 0;
+}

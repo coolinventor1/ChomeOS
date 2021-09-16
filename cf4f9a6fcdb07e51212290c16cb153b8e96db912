@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab44d7cb_c9c0b66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507242
+      },
+      "writtenOn": "2021-09-16T05:35:35Z",
+      "side": 1,
+      "message": "Hi Curtis,\nThe build server might have some problems cause CQ+2 reset.\nCould you help to merge these 3 CLs, please?\nBased on project schedule, we need to get official version before 9/30 and verify.\nIt needs your help.\n\nThanks for being patient with me.",
+      "revId": "cf4f9a6fcdb07e51212290c16cb153b8e96db912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1616,9 +1616,6 @@ static void qcom_pcie_host_disable(struct device *dev)
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
 
-	int ret = 0;
-	int val;
-
 	qcom_ep_reset_assert(pcie);
 
 	/* Put PHY into POWER DOWN state: active low  */

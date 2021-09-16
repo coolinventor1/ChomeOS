@@ -587,8 +587,10 @@ struct btrtl_device_info *btrtl_initialize(struct hci_dev *hdev,
 	hci_rev = le16_to_cpu(resp->hci_rev);
 	lmp_subver = le16_to_cpu(resp->lmp_subver);
 
-	if (resp->hci_ver == 0x8 && le16_to_cpu(resp->hci_rev) == 0x826c &&
-	    resp->lmp_ver == 0x8 && le16_to_cpu(resp->lmp_subver) == 0xa99e)
+	if ((resp->hci_ver == 0x8 && le16_to_cpu(resp->hci_rev) == 0x826c &&
+	    resp->lmp_ver == 0x8 && le16_to_cpu(resp->lmp_subver) == 0xa99e) ||
+	    (resp->lmp_ver == 0xa && le16_to_cpu(resp->lmp_subver) != RTL_ROM_LMP_8822B
+				  && le16_to_cpu(resp->lmp_subver) != RTL_ROM_LMP_8761A))
 		btrtl_dev->drop_fw = true;
 
 	if (btrtl_dev->drop_fw) {

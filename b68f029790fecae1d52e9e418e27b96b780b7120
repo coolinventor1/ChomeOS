@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f04bb40a_28c65685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?\n#44: FILE: drivers/media/common/videobuf2/videobuf2-core.c:71:\n+#define call_ptr_memop(op, vb, args...)\t\t\t\t\t\\\n ({\t\t\t\t\t\t\t\t\t\\\n \tstruct vb2_queue *_q \u003d (vb)-\u003evb2_queue;\t\t\t\t\\\n \tvoid *ptr;\t\t\t\t\t\t\t\\\n \t\t\t\t\t\t\t\t\t\\\n \tlog_memop(vb, op);\t\t\t\t\t\t\\\n+\tptr \u003d _q-\u003emem_ops-\u003eop ? _q-\u003emem_ops-\u003eop(vb, args) : NULL;\t\\\n \tif (!IS_ERR_OR_NULL(ptr))\t\t\t\t\t\\\n \t\t(vb)-\u003ecnt_mem_ ## op++;\t\t\t\t\t\\\n \tptr;\t\t\t\t\t\t\t\t\\\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027vb\u0027 - possible side-effects?\n#44: FILE: drivers/media/common/videobuf2/videobuf2-core.c:71:\n+#define call_ptr_memop(op, vb, args...)\t\t\t\t\t\\\n ({\t\t\t\t\t\t\t\t\t\\\n \tstruct vb2_queue *_q \u003d (vb)-\u003evb2_queue;\t\t\t\t\\\n \tvoid *ptr;\t\t\t\t\t\t\t\\\n \t\t\t\t\t\t\t\t\t\\\n \tlog_memop(vb, op);\t\t\t\t\t\t\\\n+\tptr \u003d _q-\u003emem_ops-\u003eop ? _q-\u003emem_ops-\u003eop(vb, args) : NULL;\t\\\n \tif (!IS_ERR_OR_NULL(ptr))\t\t\t\t\t\\\n \t\t(vb)-\u003ecnt_mem_ ## op++;\t\t\t\t\t\\\n \tptr;\t\t\t\t\t\t\t\t\\\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?\n#60: FILE: drivers/media/common/videobuf2/videobuf2-core.c:147:\n+#define call_ptr_memop(op, vb, args...)\t\t\t\t\t\\\n \t((vb)-\u003evb2_queue-\u003emem_ops-\u003eop ?\t\t\t\t\t\\\n+\t\t(vb)-\u003evb2_queue-\u003emem_ops-\u003eop(vb, args) : NULL)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027op\u0027 may be better as \u0027(op)\u0027 to avoid precedence issues\n#60: FILE: drivers/media/common/videobuf2/videobuf2-core.c:147:\n+#define call_ptr_memop(op, vb, args...)\t\t\t\t\t\\\n \t((vb)-\u003evb2_queue-\u003emem_ops-\u003eop ?\t\t\t\t\t\\\n+\t\t(vb)-\u003evb2_queue-\u003emem_ops-\u003eop(vb, args) : NULL)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027vb\u0027 - possible side-effects?\n#60: FILE: drivers/media/common/videobuf2/videobuf2-core.c:147:\n+#define call_ptr_memop(op, vb, args...)\t\t\t\t\t\\\n \t((vb)-\u003evb2_queue-\u003emem_ops-\u003eop ?\t\t\t\t\t\\\n+\t\t(vb)-\u003evb2_queue-\u003emem_ops-\u003eop(vb, args) : NULL)\n\ntotal: 0 errors, 0 warnings, 5 checks, 454 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "858b5138_de30177d",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7b8f9f35_0a11efc8",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027vb\u0027 - possible side-effects?",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25c8ec9b_72c36998",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027vb\u0027 - possible side-effects?",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d59fab1_2ac76519",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027op\u0027 may be better as \u0027(op)\u0027 to avoid precedence issues",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "73b1b842_6f3884f4",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-16T11:10:45Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027op\u0027 - possible side-effects?",
+      "revId": "b68f029790fecae1d52e9e418e27b96b780b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

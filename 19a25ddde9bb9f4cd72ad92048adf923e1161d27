@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4044e93_0ee6154e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-09-16T23:32:34Z",
+      "side": 1,
+      "message": "Hi Mac,\n\nDo we need separate tplgs for max98390 2 speakers on SSP1 and max98390 4 speakers on SSP1?\n\nPierre still has some concerns about max_98390_spk_codec_init on the v2 patch upstream. Might be better to address that before landing",
+      "revId": "19a25ddde9bb9f4cd72ad92048adf923e1161d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

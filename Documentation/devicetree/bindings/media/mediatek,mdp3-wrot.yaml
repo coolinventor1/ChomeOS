@@ -17,6 +17,8 @@ properties:
   compatible:
     items:
       - enum:
+        - mediatek,mt8195-mdp3-wrot
+      - enum:
         - mediatek,mt8183-mdp3-wrot
 
   mediatek,mdp3-id:

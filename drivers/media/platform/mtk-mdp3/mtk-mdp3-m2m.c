@@ -111,6 +111,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 	param.type = ctx->curr_param.type;
 	param.num_inputs = 1;
 	param.num_outputs = 1;
+	param.frame_change = (ctx->frame_count == 0) ? true : false;
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
@@ -214,9 +215,6 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 			sizes[i] = pix_mp->plane_fmt[i].sizeimage;
 	}
 
-	dev_info(dev, "[%d] type:%d, planes:%u, buffers:%u, size:%u,%u,%u",
-		ctx->id, q->type, *num_planes, *num_buffers,
-		sizes[0], sizes[1], sizes[2]);
 	return 0;
 }
 
@@ -305,9 +303,6 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	pix_mp->ycbcr_enc = ctx->curr_param.ycbcr_enc;
 	pix_mp->quantization = ctx->curr_param.quant;
 
-	dev_info(dev, "[%d] type:%d, frame:%ux%u colorspace=%d", ctx->id, f->type,
-		 f->fmt.pix_mp.width, f->fmt.pix_mp.height,
-		 f->fmt.pix_mp.colorspace);
 	return 0;
 }
 
@@ -320,8 +315,6 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 	const struct mdp_format *fmt;
 	struct vb2_queue *vq;
 	struct device *dev = &ctx->mdp_dev->pdev->dev;
-
-	dev_info(dev, "[%d] type:%d", ctx->id, f->type);
 
 	fmt = mdp_try_fmt_mplane(f, &ctx->curr_param, ctx->id);
 	if (!fmt) {
@@ -351,6 +344,9 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 		ctx->curr_param.ycbcr_enc = f->fmt.pix_mp.ycbcr_enc;
 		ctx->curr_param.quant = f->fmt.pix_mp.quantization;
 		ctx->curr_param.xfer_func = f->fmt.pix_mp.xfer_func;
+
+		frame->stride.width = ((f->fmt.pix_mp.width + 63) >> 6) << 6;
+		frame->stride.height = ((f->fmt.pix_mp.height + 31) >> 5) << 5;
 	} else {
 		capture->compose.left = 0;
 		capture->compose.top = 0;
@@ -360,8 +356,6 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 
 	ctx->frame_count = 0;
 
-	dev_info(dev, "[%d] type:%d, frame:%ux%u", ctx->id, f->type,
-		 f->fmt.pix_mp.width, f->fmt.pix_mp.height);
 	return 0;
 }
 
@@ -719,7 +713,6 @@ static int mdp_m2m_release(struct file *file)
 	ida_free(&mdp->mdp_ida, ctx->id);
 	mutex_unlock(&mdp->m2m_lock);
 
-	dev_info(dev, "%s:[%d]", __func__, ctx->id);
 	kfree(ctx);
 
 	return 0;

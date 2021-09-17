@@ -861,6 +861,15 @@ ap_h1_i2c: &i2c12 {
 // 	status = "okay";
 // };
 //
+
+&mdp {
+	status = "okay";
+};
+
+&mdss {
+ 	status = "okay";
+};
+
 // &mdss_dp {
 // 	status = "okay";
 // 	pinctrl-names = "default";

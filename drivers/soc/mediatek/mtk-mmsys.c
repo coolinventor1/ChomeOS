@@ -98,6 +98,8 @@ static const struct mtk_mmsys_driver_data mt8186_mmsys_driver_data = {
 
 static const struct mtk_mmsys_driver_data mt8195_vppsys0_driver_data = {
 	.clk_driver = "clk-mt8195-vpp0",
+	.mdp_routes = mmsys_mt8195_mdp_routing_table,
+	.mdp_num_routes = ARRAY_SIZE(mmsys_mt8195_mdp_routing_table),
 	.mdp_mmsys_configs = mmsys_mt8195_mdp_vppsys_config_table,
 	.mdp_num_mmsys_configs = ARRAY_SIZE(mmsys_mt8195_mdp_vppsys_config_table),
 	.vppsys = true,
@@ -105,6 +107,8 @@ static const struct mtk_mmsys_driver_data mt8195_vppsys0_driver_data = {
 
 static const struct mtk_mmsys_driver_data mt8195_vppsys1_driver_data = {
 	.clk_driver = "clk-mt8195-vpp1",
+	.mdp_routes = mmsys_mt8195_mdp_routing_table,
+	.mdp_num_routes = ARRAY_SIZE(mmsys_mt8195_mdp_routing_table),
 	.mdp_mmsys_configs = mmsys_mt8195_mdp_vppsys_config_table,
 	.mdp_num_mmsys_configs = ARRAY_SIZE(mmsys_mt8195_mdp_vppsys_config_table),
 	.vppsys = true,
@@ -157,7 +161,6 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_disconnect);
 
-<<<<<<< HEAD
 void mtk_mmsys_mdp_connect(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			   enum mtk_mdp_comp_id cur,
 			   enum mtk_mdp_comp_id next)
@@ -195,8 +198,6 @@ void mtk_mmsys_mdp_disconnect(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_disconnect);
 
-=======
->>>>>>> 85e08309a4e1 (CHROMIUM: soc: mediatek: mmsys: discard MDP mux setting function with routing table)
 void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			    enum mtk_mdp_comp_id id)
 {
@@ -411,7 +412,7 @@ void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_config);
 
-void mtk_mmsys_mdp_write_config(struct device *dev,
+void mtk_mmsys_write_reg(struct device *dev,
 			 struct mmsys_cmdq_cmd *cmd,
 			 u32 alias_id, u32 value, u32 mask)
 {
@@ -421,7 +422,7 @@ void mtk_mmsys_mdp_write_config(struct device *dev,
 	cmdq_pkt_write_mask(cmd->pkt, mmsys->subsys_id,
 			    mmsys->addr + configs[alias_id], value, mask);
 }
-EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_write_config);
+EXPORT_SYMBOL_GPL(mtk_mmsys_write_reg);
 
 void mtk_mmsys_write_reg_by_cmdq(struct device *dev,
 			 struct mmsys_cmdq_cmd *cmd,
@@ -492,6 +493,9 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
 
+	if (mmsys->data->vppsys)
+		goto EXIT;
+
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(drm)) {
@@ -499,8 +503,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		return PTR_ERR(drm);
 	}
 
-	DRM_DEBUG_DRIVER("-");
-
+EXIT:
 	return 0;
 }
 
@@ -532,6 +535,26 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	{
 		.compatible = "mediatek,mt8183-mmsys",
 		.data = &mt8183_mmsys_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8192-mmsys",
+		.data = &mt8192_mmsys_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8195-vppsys0",
+		.data = &mt8195_vppsys0_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8195-vppsys1",
+		.data = &mt8195_vppsys1_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8195-vdosys0",
+		.data = &mt8195_vdosys0_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8195-vdosys1",
+		.data = &mt8195_vdosys1_driver_data,
 	},
 	{
 		.compatible = "mediatek,mt8365-mmsys",

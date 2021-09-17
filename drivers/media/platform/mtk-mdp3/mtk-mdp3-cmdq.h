@@ -39,6 +39,8 @@ struct mdp_cmdq_cb_param {
 	u8 num_comps;
 	void *mdp_ctx;
 	u32 cmdq_user;
+	bool finalize;
+	bool dualpipe;
 };
 
 struct mdp_dev;

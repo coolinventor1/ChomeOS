@@ -802,13 +802,13 @@ static const struct sof_topology_token led_tokens[] = {
 static const struct sof_topology_token afe_tokens[] = {
 	{SOF_TKN_MEDIATEK_AFE_RATE,
 		SND_SOC_TPLG_TUPLE_TYPE_WORD, get_token_u32,
-		offsetof(struct sof_ipc_dai_afe_params, rate), 0},
+		offsetof(struct sof_ipc_dai_mtk_afe_params, rate), 0},
 	{SOF_TKN_MEDIATEK_AFE_CH,
 		SND_SOC_TPLG_TUPLE_TYPE_WORD, get_token_u32,
-		offsetof(struct sof_ipc_dai_afe_params, channels), 0},
+		offsetof(struct sof_ipc_dai_mtk_afe_params, channels), 0},
 	{SOF_TKN_MEDIATEK_AFE_FORMAT,
 		SND_SOC_TPLG_TUPLE_TYPE_STRING, get_token_comp_format,
-		offsetof(struct sof_ipc_dai_afe_params, format), 0},
+		offsetof(struct sof_ipc_dai_mtk_afe_params, format), 0},
 };
 
 static int sof_parse_uuid_tokens(struct snd_soc_component *scomp,
@@ -3105,7 +3105,7 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 	sof_dai_set_format(hw_config, config);
 
 	/* init IPC */
-	memset(&config->afe, 0, sizeof(struct sof_ipc_dai_afe_params));
+	memset(&config->afe, 0, sizeof(struct sof_ipc_dai_mtk_afe_params));
 	config->hdr.size = size;
 
 	/* get any bespoke DAI tokens */
@@ -3113,7 +3113,7 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 			       ARRAY_SIZE(afe_tokens), private->array,
 			       le32_to_cpu(private->size));
 	if (ret != 0) {
-		dev_err(scomp->dev, "error: parse afe tokens failed %d\n",
+		dev_err(scomp->dev, "parse afe tokens failed %d\n",
 			le32_to_cpu(private->size));
 		return ret;
 	}
@@ -3123,7 +3123,7 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 
 	dai = snd_soc_find_dai(link->cpus);
 	if (!dai) {
-		dev_err(scomp->dev, "error: failed to find dai %s in %s",
+		dev_err(scomp->dev, "failed to find dai %s in %s",
 			link->cpus->dai_name, __func__);
 		return -EINVAL;
 	}
@@ -3132,8 +3132,7 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 
 	ret = sof_set_dai_config(sdev, size, link, config);
 	if (ret < 0)
-		dev_err(scomp->dev, "error: failed to process afe dai link %s",
-			link->name);
+		dev_err(scomp->dev, "failed to process afe dai link %s", link->name);
 
 	return ret;
 }

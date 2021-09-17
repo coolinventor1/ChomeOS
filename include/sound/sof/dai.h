@@ -84,7 +84,7 @@ struct sof_ipc_dai_config {
 		struct sof_ipc_dai_alh_params alh;
 		struct sof_ipc_dai_esai_params esai;
 		struct sof_ipc_dai_sai_params sai;
-		struct sof_ipc_dai_afe_params afe;
+		struct sof_ipc_dai_mtk_afe_params afe;
 	};
 } __packed;
 

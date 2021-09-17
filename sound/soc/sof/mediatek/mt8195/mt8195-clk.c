@@ -99,29 +99,6 @@ int adsp_enable_clock(struct device *dev)
 	return ret;
 }
 
-int adsp_sram_power_on(struct device *dev, bool val)
-{
-	void __iomem **va_dspsysreg;
-
-	va_dspsysreg = devm_ioremap(dev, ADSP_SRAM_POOL_CON, 0x4);
-
-	if (!va_dspsysreg) {
-		dev_err(dev, "error: failed to ioremap sram pool base 0x%x\n",
-			ADSP_SRAM_POOL_CON);
-		return -ENOMEM;
-	}
-
-	if (val) { /* Power on ADSP SRAM */
-		writel(readl(va_dspsysreg) & ~DSP_SRAM_POOL_PD_MASK,
-		       va_dspsysreg);
-	} else { /* Power down ADSP SRAM */
-		writel(readl(va_dspsysreg) | DSP_SRAM_POOL_PD_MASK,
-		       va_dspsysreg);
-	}
-
-	return 0;
-}
-
 void adsp_disable_clock(struct device *dev)
 {
 	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_H_SEL]);

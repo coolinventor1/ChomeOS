@@ -7,8 +7,6 @@
 #ifndef __ADSP_HELPER_H__
 #define __ADSP_HELPER_H__
 
-#include <linux/of_irq.h>
-#include <linux/platform_device.h>
 #include "adsp_pcm.h"
 #include "adsp_ipc.h"
 
@@ -42,10 +40,6 @@ struct adsp_priv {
 	struct mbox_controller *adsp_mbox;
 	struct mtk_adsp_ipi ipi[DSP_MBOX_NUM];
 
-	/* Power domain handling */
-	int num_domains;
-	struct device **pd_dev;
-	struct device_link **link;
 
 	struct adsp_chip_info *adsp;
 
@@ -56,5 +50,4 @@ struct adsp_priv {
 	void *private_data;
 };
 
-extern int g_dsp_wdt_irq_id;
 #endif

@@ -9,8 +9,6 @@
 #ifndef __MT8195_H
 #define __MT8195_H
 
-#define ADSP_USE_DRAM
-
 void __iomem *get_mbox_reg_base(u32 id);
 
 #define DSP_REG_BASE        0x10803000
@@ -25,7 +23,7 @@ void __iomem *get_mbox_reg_base(u32 id);
 #define DSP_ALTRESETVEC      (0x0004)
 #define DSP_PDEBUGDATA       (0x0008)
 #define DSP_PDEBUGBUS0       (0x000c)
-	#define PDEBUG_ENABLE		 0
+	#define PDEBUG_ENABLE	 BIT(0)
 #define DSP_PDEBUGBUS1       (0x0010)
 #define DSP_PDEBUGINST       (0x0014)
 #define DSP_PDEBUGLS0STAT    (0x0018)
@@ -133,18 +131,9 @@ void __iomem *get_mbox_reg_base(u32 id);
 #define DSP_EMI_MAP_ADDR		(DSP_SYSAO_BASE + 0x81c)
 
 /* DSP memories */
-#ifdef ADSP_USE_DRAM
-#define MBOX_OFFSET	0x800000 // DRAM
-#else
-#define MBOX_OFFSET	(0x23000  + 0x2000)// SRAM
-#endif
-#define MBOX_SIZE	0x1000 // memory.h in sof fw
-
-#ifdef ADSP_USE_DRAM
-#define DSP_DRAM_SIZE     0x1000000 /*16M*/
-#else
-#define DSP_DRAM_SIZE  0x0
-#endif
+#define MBOX_OFFSET	0x800000 /* DRAM */
+#define MBOX_SIZE	0x1000 /* consistent with which in memory.h of sof fw */
+#define DSP_DRAM_SIZE     0x1000000 /* 16M */
 
 #define DSP_REG_BAR	4
 
@@ -158,6 +147,10 @@ void __iomem *get_mbox_reg_base(u32 id);
 
 #define SRAM_PHYS_BASE_FROM_DSP_VIEW  (0x40000000) /* MT8195 DSP view */
 #define DRAM_PHYS_BASE_FROM_DSP_VIEW  (0x60000000) /* MT8195 DSP view */
+
+/*remap dram between AP and DSP view, 4KB aligned*/
+#define DRAM_REMAP_SHIFT	12
+#define DRAM_REMAP_MASK		(BIT(DRAM_REMAP_SHIFT) - 1)
 
 void hifixdsp_boot_sequence(void *pdev, u32 boot_addr);
 void hifixdsp_shutdown(void *pdev);

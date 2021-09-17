@@ -25,6 +25,7 @@ properties:
       - qcom,qcs404-cdsp-pas
       - qcom,qcs404-wcss-pas
       - qcom,sc7180-mpss-pas
+      - qcom,sc7280-mpss-pas
       - qcom,sc8180x-adsp-pas
       - qcom,sc8180x-cdsp-pas
       - qcom,sc8180x-mpss-pas
@@ -150,7 +151,8 @@ allOf:
               - qcom,msm8998-adsp-pas
               - qcom,qcs404-adsp-pas
               - qcom,qcs404-wcss-pas
-              - qcom,sc8180x-adsp-pas
+	      - qcom,sc7280-mpss-pas
+	      - qcom,sc8180x-adsp-pas
               - qcom,sc8180x-cdsp-pas
               - qcom,sc8180x-mpss-pas
               - qcom,sdm845-adsp-pas
@@ -227,7 +229,8 @@ allOf:
           contains:
             enum:
               - qcom,sc7180-mpss-pas
-    then:
+	      - qcom,sc7280-mpss-pas
+   then:
       properties:
         clocks:
           items:
@@ -295,6 +298,7 @@ allOf:
           contains:
             enum:
               - qcom,sc7180-mpss-pas
+	      - qcom,sc7280-mpss-pas
               - qcom,sc8180x-mpss-pas
               - qcom,sdx55-mpss-pas
               - qcom,sm8150-mpss-pas
@@ -368,6 +372,7 @@ allOf:
           contains:
             enum:
               - qcom,sc7180-mpss-pas
+	      - qcom,sc7280-mpss-pas
     then:
       properties:
         power-domains:

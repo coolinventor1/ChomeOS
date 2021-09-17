@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfaa6be8_fe4fb5fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2021-09-17T23:35:19Z",
+      "side": 1,
+      "message": "Please add a hashtag intel-core64 to this cl and future merge cls so that we can track the core drop across repos. This hashtag is currently used by https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3163758 .",
+      "revId": "34e2eb2497b697fa31b4324bff0cfedb3f6fd6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

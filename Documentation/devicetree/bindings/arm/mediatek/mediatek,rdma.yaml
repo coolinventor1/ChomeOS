@@ -23,10 +23,18 @@ properties:
   compatible:
     oneOf:
       - items:
-          - const: mediatek,mt8183-mdp3
-          - const: mediatek,mt8183-mdp3-rdma
+        - enum:
+          - mediatek,mt8183-mdp3
+          - mediatek,mt8195-mdp3
+        - enum:
+          - mediatek,mt8183-mdp3-rdma
+
       - items:
-          - const: mediatek,mt8183-mdp3-rdma
+          # read DMA
+        - enum:
+          - mediatek,mt8195-mdp3-rdma
+        - enum:
+          - mediatek,mt8183-mdp3-rdma
 
   mediatek,scp:
     $ref: /schemas/types.yaml#/definitions/phandle
@@ -55,6 +63,14 @@ properties:
           - mediatek,mt8183-mdp3-dl1
       - enum:
           - mediatek,mt8183-mdp3-dl2
+      - enum:
+          - mediatek,mt8195-mdp3-dl3
+      - enum:
+          - mediatek,mt8195-mdp3-dl4
+      - enum:
+          - mediatek,mt8195-mdp3-dl5
+      - enum:
+          - mediatek,mt8195-mdp3-dl6
       - enum:
           # MDP direct-link output path selection, create a
           # component for path connectedness of HW pipe control

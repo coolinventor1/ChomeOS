@@ -6,6 +6,7 @@
  * Copyright(c) 2021 Mediatek Corporation. All rights reserved.
  *
  * Author: Bo Pan <bo.pan@mediatek.com>
+ *		YC Hung <yc.hung@mediatek.com>
  */
 
 #ifndef __SOF_ADSP_PCM_H

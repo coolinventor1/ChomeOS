@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259f546e_7e4db5f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-17T17:26:00Z",
+      "side": 1,
+      "message": "This would be better. It feels like yet another bandaid on the code. This whole driver is a pile of bandages.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "7f7518ac9f7aed65887a796f5318c38482dde931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

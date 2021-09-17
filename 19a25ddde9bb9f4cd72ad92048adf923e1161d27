@@ -16,6 +16,24 @@
       "message": "Hi Mac,\n\nDo we need separate tplgs for max98390 2 speakers on SSP1 and max98390 4 speakers on SSP1?\n\nPierre still has some concerns about max_98390_spk_codec_init on the v2 patch upstream. Might be better to address that before landing",
       "revId": "19a25ddde9bb9f4cd72ad92048adf923e1161d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af65500_f81d7216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-17T03:38:44Z",
+      "side": 1,
+      "message": "Hi Ben,\n  From my understanding should be no Because 2/4 Speaker are both functional with this CL/tplg and verified by WST/Quanta team.\n  About the uprev concerns, according to schedule concerns in 3 ways meeting conclusion, WST team Anfernee will file another bug so that we can continue following up the upstream parts.",
+      "parentUuid": "e4044e93_0ee6154e",
+      "revId": "19a25ddde9bb9f4cd72ad92048adf923e1161d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

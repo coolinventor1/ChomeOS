@@ -5,15 +5,14 @@
 // The Mediatek ADSP PCM implementation
 //
 
-#include "adsp_pcm.h"
 #include "adsp_helper.h"
 
 int adsp_genpool_create(struct adsp_mem_pool *mem_pool,
 			struct adsp_mem *mem_info)
 {
-	int ret = 0;
 	unsigned long va_start;
 	size_t va_chunk;
+	int ret;
 
 	mem_pool->dram_pool = gen_pool_create(SOF_MIN_ADSP_SHIFT, -1);
 	if (!mem_pool->dram_pool)
@@ -51,12 +50,7 @@ int adsp_genpool_destroy(struct adsp_mem_pool *mem_pool)
 int adsp_genpool_alloc(struct adsp_mem_pool *mem_pool, unsigned char **vaddr,
 		       dma_addr_t *paddr, unsigned int size)
 {
-	*vaddr = NULL;
-
-	if (!mem_pool)
-		return -EINVAL;
-
-	if (!mem_pool->dram_pool)
+	if (!mem_pool || !mem_pool->dram_pool)
 		return -EINVAL;
 
 	*vaddr = (unsigned char *)gen_pool_dma_alloc(mem_pool->dram_pool,
@@ -71,12 +65,7 @@ int adsp_genpool_alloc_align(struct adsp_mem_pool *mem_pool,
 			     unsigned char **vaddr, dma_addr_t *paddr,
 			     unsigned int size, int align)
 {
-	*vaddr = NULL;
-
-	if (!mem_pool)
-		return -EINVAL;
-
-	if (!mem_pool->dram_pool)
+	if (!mem_pool || !mem_pool->dram_pool)
 		return -EINVAL;
 
 	*vaddr = (unsigned char *)gen_pool_dma_alloc_align(mem_pool->dram_pool,
@@ -90,17 +79,13 @@ int adsp_genpool_alloc_align(struct adsp_mem_pool *mem_pool,
 int adsp_genpool_free(struct adsp_mem_pool *mem_pool,
 		      unsigned char *vaddr, size_t size)
 {
-	if (!mem_pool)
-		return -EINVAL;
-
-	if (!mem_pool->dram_pool)
+	if (!mem_pool || !mem_pool->dram_pool)
 		return -EINVAL;
 
 	/* allocate VA with gen pool */
-	if (*vaddr) {
+	if (*vaddr)
 		gen_pool_free(mem_pool->dram_pool, (unsigned long)vaddr, size);
-		size = 0;
-	}
+
 	return 0;
 }
 
@@ -120,13 +105,13 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 	struct adsp_mem_pool *mem_pool = &priv->mem_pool;
 	size_t dma_bytes;
-	int ret = 0;
+	int ret;
 
 	dma_bytes = runtime->dma_bytes;
 
 	spcm = snd_sof_find_spcm_dai(scomp, rtd);
 	if (!spcm) {
-		dev_warn(sdev->dev, "%s warn: can't find PCM with DAI ID %d\n",
+		dev_err(sdev->dev, "%s : can't find PCM with DAI ID %d\n",
 			 __func__, rtd->dai_link->id);
 		return -EINVAL;
 	}
@@ -152,12 +137,9 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 		pg_table_backup->area = pg_table->area;
 		pg_table_backup->addr = pg_table->addr;
 		pg_table->private_data = pg_table_backup;
-
-		ret = adsp_genpool_alloc(mem_pool,
-					 &pg_table->area,
-					 &pg_table->addr,
-					 pg_table->bytes);
-		if (ret != 0)
+		ret = adsp_genpool_alloc(mem_pool, &pg_table->area,
+					 &pg_table->addr, pg_table->bytes);
+		if (ret)
 			goto out;
 
 		pg_table->addr = priv->ap2adsp_addr(pg_table->addr);
@@ -165,12 +147,9 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 		dmab->dev.dev = substream->pcm->card->dev;
 		dmab->bytes = dma_bytes;
 		/* allocate dma pages from dsp share buffer */
-		ret = adsp_genpool_alloc_align(mem_pool,
-					       &dmab->area,
-					       &dmab->addr,
-					       dma_bytes,
-					       PAGE_SIZE);
-		if (ret != 0)
+		ret = adsp_genpool_alloc_align(mem_pool, &dmab->area, &dmab->addr,
+					       dma_bytes, PAGE_SIZE);
+		if (ret)
 			goto out;
 
 		dmab->addr = priv->ap2adsp_addr(dmab->addr);
@@ -184,20 +163,19 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 
 	return 0;
 out:
-	if (dmab) {
-		if (dmab->area)
-			adsp_genpool_free(mem_pool, dmab->area, dmab->bytes);
+	if (dmab->area)
+		adsp_genpool_free(mem_pool, dmab->area, dmab->bytes);
 
-		if (pg_table_backup->area && pg_table->area) {
-			adsp_genpool_free(mem_pool, pg_table->area,
-					  pg_table->bytes);
-			pg_table->area = pg_table_backup->area;
-			pg_table->addr = pg_table_backup->addr;
-			pg_table->private_data = NULL;
-		}
-
-		kfree(dmab);
+	if (pg_table_backup->area && pg_table->area) {
+		adsp_genpool_free(mem_pool, pg_table->area,
+				  pg_table->bytes);
+		pg_table->area = pg_table_backup->area;
+		pg_table->addr = pg_table_backup->addr;
+		pg_table->private_data = NULL;
 	}
+
+	kfree(dmab);
+
 	return ret;
 }
 
@@ -215,13 +193,12 @@ int adsp_pcm_hw_free(struct snd_sof_dev *sdev,
 
 	spcm = snd_sof_find_spcm_dai(scomp, rtd);
 	if (!spcm) {
-		dev_warn(sdev->dev, "%s warn: can't find PCM with DAI ID %d\n",
+		dev_err(sdev->dev, "%s : can't find PCM with DAI ID %d\n",
 			 __func__, rtd->dai_link->id);
 		return -EINVAL;
 	}
 
 	pg_table = &spcm->stream[substream->stream].page_table;
-
 	if (substream->managed_buffer_alloc) {
 		pg_table_backup = pg_table->private_data;
 		dmab = snd_pcm_get_dma_buf(substream);

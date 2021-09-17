@@ -93,6 +93,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a791baf9_69808e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-17T16:04:40Z",
+      "side": 1,
+      "message": "Can you explain why a BACKPORT is needed here? If we pulled in more patches, could we make this a clean UPSTREAM pick?",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "407ea353_4e66caa6",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 15

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "663d9bee_8e683c6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-17T23:00:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259f546e_7e4db5f8",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "7f7518ac9f7aed65887a796f5318c38482dde931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61b53382_24674f95",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-17T17:45:53Z",
       "side": 1,
       "message": "Would it make sense to do something like\n\n  if (pm_runtime_get_if_in_use(...) \u003d\u003d 0) {\n     ret \u003d -EIO;\n     goto exit;\n  }\n",
+      "revId": "7f7518ac9f7aed65887a796f5318c38482dde931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e724e4_fd36cc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-17T23:00:15Z",
+      "side": 1,
+      "message": "\u003e Would it make sense to do something like\n\u003e \n\u003e   if (pm_runtime_get_if_in_use(...) \u003d\u003d 0) {\n\u003e      ret \u003d -EIO;\n\u003e      goto exit;\n\u003e   }\n\u003e \n\nIt would sorta work, but it\u0027s a little funny. This driver doesn\u0027t actually really use pm_runtime to power itself on. It seems to keep track of the powered on state using pm_runtime but a call to pm_runtime_get_sync() won\u0027t actually cause it to be powered nor will it ensure that it stays powered until a pm_runtime_put(). See dp_power_init().\n\nI decided I liked Stephen\u0027s suggestion better. What do you think?",
+      "parentUuid": "61b53382_24674f95",
       "revId": "7f7518ac9f7aed65887a796f5318c38482dde931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

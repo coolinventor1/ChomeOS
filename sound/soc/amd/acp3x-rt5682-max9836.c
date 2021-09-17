@@ -8,6 +8,7 @@
 #include <sound/soc.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
+#include <sound/rt5682s.h>
 #include <sound/soc-dapm.h>
 #include <sound/jack.h>
 #include <linux/clk.h>
@@ -21,6 +22,7 @@
 
 #include "raven/acp3x.h"
 #include "../codecs/rt5682.h"
+#include "../codecs/rt5682s.h"
 #include "../codecs/rt1015.h"
 
 #define PCO_PLAT_CLK 48000000
@@ -41,7 +43,7 @@ enum {
 
 static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 {
-	int ret;
+	int pll_id, pll_source, clk_id, ret;
 	struct snd_soc_card *card = rtd->card;
 	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
 	struct snd_soc_component *component = codec_dai->component;
@@ -58,8 +60,20 @@ static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 		return ret;
 	}
 
+	if (acpi_dev_present("RTL5682", NULL, -1)) {
+		/* for ALC5682I-VS*/
+		pll_id = RT5682S_PLL2;
+		pll_source = RT5682S_PLL_S_MCLK;
+		clk_id = RT5682S_SCLK_S_PLL2;
+	} else {
+		/* for ALC5682I-VD*/
+		pll_id = RT5682_PLL2;
+		pll_source = RT5682_PLL2_S_MCLK;
+		clk_id = RT5682_SCLK_S_PLL2;
+	}
+
 	/* set codec PLL */
-	ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL2, RT5682_PLL2_S_MCLK,
+	ret = snd_soc_dai_set_pll(codec_dai, pll_id, pll_source,
 				  PCO_PLAT_CLK, RT5682_PLL_FREQ);
 	if (ret < 0) {
 		dev_err(rtd->dev, "can't set rt5682 PLL: %d\n", ret);
@@ -67,7 +81,7 @@ static int acp3x_5682_init(struct snd_soc_pcm_runtime *rtd)
 	}
 
 	/* Set codec sysclk */
-	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL2,
+	ret = snd_soc_dai_set_sysclk(codec_dai, clk_id,
 			RT5682_PLL_FREQ, SND_SOC_CLOCK_IN);
 	if (ret < 0) {
 		dev_err(rtd->dev,
@@ -273,6 +287,8 @@ SND_SOC_DAILINK_DEF(acp3x_bt,
 
 SND_SOC_DAILINK_DEF(rt5682,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC5682:00", "rt5682-aif1")));
+SND_SOC_DAILINK_DEF(rt5682s,
+	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-RTL5682:00", "rt5682s-aif1")));
 SND_SOC_DAILINK_DEF(max,
 	DAILINK_COMP_ARRAY(COMP_CODEC("MX98357A:00", "HiFi")));
 SND_SOC_DAILINK_DEF(rt1015p,
@@ -471,6 +487,12 @@ void *soc_is_rltk_max(struct device *dev)
 static void card_spk_dai_link_present(struct snd_soc_dai_link *links,
 						const char *card_name)
 {
+	/* By default acp3x_dai[0] is configured for ALC5682I-VD */
+	if (acpi_dev_present("RTL5682", NULL, -1)) {
+		links[RT5682].codecs = rt5682s;
+		links[RT5682].num_codecs = ARRAY_SIZE(rt5682s);
+	}
+
 	if (!strcmp(card_name, "acp3xalc56821015")) {
 		links[1].codecs = rt1015;
 		links[1].num_codecs = ARRAY_SIZE(rt1015);

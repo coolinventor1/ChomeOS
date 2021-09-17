@@ -34,6 +34,24 @@
       "parentUuid": "e4044e93_0ee6154e",
       "revId": "19a25ddde9bb9f4cd72ad92048adf923e1161d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56a11a0_9b5639fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-17T20:16:48Z",
+      "side": 1,
+      "message": "we are doing channel separation in the codec correct? so both should expose the same channels (2), so it should be fine if my understanding is correct.",
+      "parentUuid": "4af65500_f81d7216",
+      "revId": "19a25ddde9bb9f4cd72ad92048adf923e1161d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

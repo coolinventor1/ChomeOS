@@ -9,28 +9,28 @@
  * Hardware interface for audio DSP on mt8195
  */
 
+#include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/of_platform.h>
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
-#include <linux/pm_domain.h>
-#include <linux/delay.h>
+#include <linux/of_platform.h>
 #include <linux/of_reserved_mem.h>
-
 #include <linux/module.h>
+#include <linux/pm_domain.h>
+
 #include <sound/sof.h>
 #include <sound/sof/xtensa.h>
-#include "mt8195-ipc.h"
-#include "../adsp_helper.h"
 #include "mt8195.h"
 #include "mt8195-clk.h"
+#include "mt8195-ipc.h"
+#include "../adsp_helper.h"
 #include "../../ops.h"
 #include "../../sof-audio.h"
 
 static struct adsp_chip_info *adsp_info;
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
-	.id = "819501",
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
 	.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg",
 };
@@ -44,11 +44,11 @@ void __iomem *get_mbox_reg_base(u32 id)
 {
 	struct adsp_chip_info *adsp;
 
-	adsp = get_adsp_chip_data();
-	if (!adsp)
+	if (id >= DSP_MBOX_NUM)
 		return NULL;
 
-	if (id >= DSP_MBOX_NUM)
+	adsp = get_adsp_chip_data();
+	if (!adsp)
 		return NULL;
 
 	return adsp->va_mboxreg[id];
@@ -92,73 +92,68 @@ static int mt8195_send_msg(struct snd_sof_dev *sdev,
 
 static int platform_parse_resource(struct platform_device *pdev, void *data)
 {
-	int ret = 0;
 	struct resource *res;
 	struct resource resource;
 	struct device_node *mem_region;
 	struct device *dev = &pdev->dev;
 	struct adsp_chip_info *adsp = data;
-	int i = 0;
+	int i, ret;
 
 	res = &resource;
 	mem_region = of_parse_phandle(dev->of_node, "memory-region", 0);
 	if (!mem_region) {
-		dev_info(dev, "no 'memory-region' phandle\n");
+		dev_err(dev, "no 'memory-region' phandle\n");
 		return -ENODEV;
 	}
 
 	ret = of_address_to_resource(mem_region, 0, res);
 	if (ret) {
-		dev_info(dev, "of_address_to_resource failed\n");
+		dev_err(dev, "of_address_to_resource failed\n");
 		return ret;
 	}
 
-	dev_info(dev, "[ADSP][DMA] pbase=0x%llx, size=0x%llx\n",
-		 (phys_addr_t)res->start,
-		 resource_size(res));
+	dev_dbg(dev, "[ADSP][DMA] pbase=0x%llx, size=0x%llx\n",
+		(phys_addr_t)res->start, resource_size(res));
 
 	ret = of_reserved_mem_device_init(dev);
-
 	if (ret) {
-		dev_info(dev, "of_reserved_mem_device_init failed\n");
+		dev_err(dev, "of_reserved_mem_device_init failed\n");
 		return ret;
 	}
 
 	mem_region = of_parse_phandle(dev->of_node, "memory-region", 1);
 	if (!mem_region) {
-		dev_info(dev, "no 'memory-region' phandle\n");
+		dev_err(dev, "no 'memory-region' phandle\n");
 		return -ENODEV;
 	}
 
 	ret = of_address_to_resource(mem_region, 0, res);
 	if (ret) {
-		dev_info(dev, "of_address_to_resource failed\n");
+		dev_err(dev, "of_address_to_resource failed\n");
 		return ret;
 	}
 
 	adsp->pa_dram = (phys_addr_t)res->start;
 	adsp->dramsize = (u32)resource_size(res);
-
-	if (((u32)adsp->pa_dram) & 0x1000) {
-		dev_info(dev, "adsp memory(0x%x) is not 4K-aligned\n",
+	if (((u32)adsp->pa_dram) & DRAM_REMAP_MASK) {
+		dev_err(dev, "adsp memory(0x%x) is not 4K-aligned\n",
 			 (u32)adsp->pa_dram);
 		return -EINVAL;
 	}
 
 	if (adsp->dramsize < TOTAL_SIZE_SHARED_DRAM_FROM_TAIL) {
-		dev_info(dev, "adsp memory(0x%x) is not enough for share\n",
+		dev_err(dev, "adsp memory(0x%x) is not enough for share\n",
 			 (u32)adsp->dramsize);
 		return -EINVAL;
 	}
 
-	dev_info(dev, "[ADSP] dram pbase=%pa, dramsize=0x%x\n",
-		 &adsp->pa_dram,
-		 adsp->dramsize);
+	dev_dbg(dev, "[ADSP] dram pbase=%pa, dramsize=0x%x\n",
+		&adsp->pa_dram, adsp->dramsize);
 
 	/* Parse CFG base */
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!res) {
-		dev_info(dev, "no ADSP-CFG register resource\n");
+		dev_err(dev, "no ADSP-CFG register resource\n");
 		return -ENXIO;
 	}
 	/* remap for DSP register accessing */
@@ -169,25 +164,25 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 	adsp->pa_cfgreg = (phys_addr_t)res->start;
 	adsp->cfgregsize = (u32)resource_size(res);
 
-	dev_info(dev, "[ADSP] cfgreg-vbase=%p, cfgregsize=0x%x\n",
+	dev_dbg(dev, "[ADSP] cfgreg-vbase=%p, cfgregsize=0x%x\n",
 		 adsp->va_cfgreg, adsp->cfgregsize);
 
 	/* Parse SRAM */
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
 	if (!res) {
-		dev_info(dev, "no SRAM resource\n");
+		dev_err(dev, "no SRAM resource\n");
 		return -ENXIO;
 	}
+
 	adsp->pa_sram = (phys_addr_t)res->start;
 	adsp->srammsize = (u32)resource_size(res);
 	if (adsp->srammsize < TOTAL_SIZE_SHARED_SRAM_FROM_TAIL) {
-		dev_info(dev, "adsp SRAM(0x%x) is not enough for share\n",
+		dev_err(dev, "adsp SRAM(0x%x) is not enough for share\n",
 			 (u32)adsp->srammsize);
 		return -EINVAL;
 	}
 
-	dev_info(dev, "[ADSP] sram pbase=%pa,0x%x\n", &adsp->pa_sram,
-		 adsp->srammsize);
+	dev_dbg(dev, "[ADSP] sram pbase=%pa,0x%x\n", &adsp->pa_sram, adsp->srammsize);
 
 	/* Parse MBOX base */
 	for (i = 0; i < DSP_MBOX_NUM; i++) {
@@ -202,26 +197,42 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 		if (IS_ERR(adsp->va_mboxreg[i]))
 			return PTR_ERR(adsp->va_mboxreg[i]);
 
-		dev_info(dev, "[ADSP]MBOX%d pa_mboxreg:%pa, va_mboxreg:%p\n",
+		dev_dbg(dev, "[ADSP]MBOX%d pa_mboxreg:%pa, va_mboxreg:%p\n",
 			 i, &adsp->pa_mboxreg[i], adsp->va_mboxreg[i]);
 	}
 
 	return ret;
 }
 
+static int adsp_sram_power_on(struct device *dev, bool val)
+{
+	void __iomem *va_dspsysreg;
+
+	va_dspsysreg = devm_ioremap(dev, ADSP_SRAM_POOL_CON, 0x4);
+	if (!va_dspsysreg) {
+		dev_err(dev, "error: failed to ioremap sram pool base 0x%x\n",
+			ADSP_SRAM_POOL_CON);
+		return -ENOMEM;
+	}
+
+	if (val)
+		writel(readl(va_dspsysreg) & ~DSP_SRAM_POOL_PD_MASK, va_dspsysreg);
+	else
+		writel(readl(va_dspsysreg) | DSP_SRAM_POOL_PD_MASK, va_dspsysreg);
+
+	return 0;
+}
+
 /*  Init the basic DSP DRAM address */
 static int adsp_memory_remap_init(struct device *dev)
 {
-	int err = 0;
 	void __iomem *vaddr_emi_map;
 	struct adsp_chip_info *adsp;
 	int offset;
 
 	adsp = get_adsp_chip_data();
-	dev_info(dev, "%s: 0x%llx\n", __func__, adsp->pa_dram);
-
 	if (!adsp)
-		return -EBUSY;
+		return -ENXIO;
 
 	vaddr_emi_map = devm_ioremap(dev, DSP_EMI_MAP_ADDR, 0x4);
 	if (!vaddr_emi_map) {
@@ -232,26 +243,24 @@ static int adsp_memory_remap_init(struct device *dev)
 
 	offset = adsp->pa_dram - DRAM_PHYS_BASE_FROM_DSP_VIEW;
 	adsp->dram_offset  =  offset;
-	offset >>= 12;
-	dev_info(dev, "adsp->pa_dram %llx, offset 0x%x\n", adsp->pa_dram,
-		 offset);
+	offset >>= DRAM_REMAP_SHIFT;
+	dev_dbg(dev, "adsp->pa_dram %llx, offset 0x%x\n", adsp->pa_dram, offset);
 	WARN_ON(offset < 0);
 	writel(offset, vaddr_emi_map);
-	dev_info(dev, "After vaddr_emi_map 0x%x\n", readl(vaddr_emi_map));
+	dev_dbg(dev, "After vaddr_emi_map 0x%x\n", readl(vaddr_emi_map));
 
-	return err;
+	return 0;
 }
 
 static int adsp_shared_base_ioremap(struct platform_device *pdev, void *data)
 {
-	int ret = 0;
-	u32 shared_size;
 	struct device *dev = &pdev->dev;
 	struct adsp_chip_info *adsp = data;
+	u32 shared_size;
+	int ret = 0;
 
 	/* remap shared-dram base to be non-cachable */
 	shared_size = TOTAL_SIZE_SHARED_DRAM_FROM_TAIL;
-	//adsp->pa_shared_dram = adsp->pa_dram + DSP_DRAM_SIZE ;
 	adsp->pa_shared_dram = adsp->pa_dram + adsp->dramsize - shared_size;
 	if (adsp->va_dram) {
 		adsp->shared_dram = adsp->va_dram + DSP_DRAM_SIZE - shared_size;
@@ -259,57 +268,55 @@ static int adsp_shared_base_ioremap(struct platform_device *pdev, void *data)
 		adsp->shared_dram = devm_ioremap(dev, adsp->pa_shared_dram,
 						 shared_size);
 		if (!adsp->shared_dram) {
-			dev_info(dev, "ioremap failed at line %d\n", __LINE__);
+			dev_err(dev, "ioremap failed at line %d\n", __LINE__);
 			ret = -ENOMEM;
-			goto tail;
+			goto err;
 		}
 	}
-	dev_info(dev, "[ADSP] shared-dram vbase=%p, phy addr :%llx,  size=0x%x\n",
+	dev_dbg(dev, "[ADSP] shared-dram vbase=%p, phy addr :%llx,  size=0x%x\n",
 		 adsp->shared_dram, adsp->pa_shared_dram, shared_size);
-tail:
+err:
 	return ret;
 }
 
 static int mt8195_run(struct snd_sof_dev *sdev)
 {
 	u32 adsp_bootup_addr;
-	int ret = 0;
 
 	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
 	dev_info(sdev->dev, "[ADSP] HIFIxDSP boot from base : 0x%08X\n",
 		adsp_bootup_addr);
 	hifixdsp_boot_sequence((void *)sdev, adsp_bootup_addr);
 
-	return ret;
+	return 0;
 }
 
 static u32 dram_remap_to_dsp(u32 dram_addr)
 {
-	struct adsp_chip_info *adsp = get_adsp_chip_data();
-	u32 dsp_dram_addr;
+       struct adsp_chip_info *adsp = get_adsp_chip_data();
+       u32 dsp_dram_addr;
 
-	dsp_dram_addr = dram_addr - adsp->dram_offset;
+       dsp_dram_addr = dram_addr - adsp->dram_offset;
 
-	return dsp_dram_addr;
+       return dsp_dram_addr;
 }
 
 static u32 dram_remap_to_ap(u32 dram_addr)
 {
-	struct adsp_chip_info *adsp = get_adsp_chip_data();
-	u32 dsp_dram_addr;
+       struct adsp_chip_info *adsp = get_adsp_chip_data();
+       u32 dsp_dram_addr;
 
-	dsp_dram_addr = dram_addr + adsp->dram_offset;
+       dsp_dram_addr = dram_addr + adsp->dram_offset;
 
-	return dsp_dram_addr;
-}
+       return dsp_dram_addr;
+ }
 
 static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 {
-	struct platform_device *pdev =
-		container_of(sdev->dev, struct platform_device, dev);
+	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv;
 	struct adsp_mem share_dram;
-	int ret = 0, mailbox_type;
+	int ret, mailbox_type;
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -319,19 +326,15 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	priv->dev = sdev->dev;
 	priv->sdev = sdev;
 
-	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct adsp_chip_info),
-				  GFP_KERNEL);
-
+	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct adsp_chip_info), GFP_KERNEL);
 	if (!priv->adsp)
 		return -ENOMEM;
 
 	adsp_info = priv->adsp;
 
 	ret = platform_parse_resource(pdev, adsp_info);
-	if (ret) {
-		dev_err(sdev->dev, "platform_parse_resource failed\n");
+	if (ret)
 		return ret;
-	}
 
 	ret = platform_parse_clock(&pdev->dev);
 	if (ret) {
@@ -378,7 +381,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		goto err_pm_disable;
 	}
 
-#ifdef ADSP_USE_DRAM
 	sdev->bar[SOF_FW_BLK_TYPE_SRAM] = devm_ioremap_wc(sdev->dev,
 							  priv->adsp->pa_dram,
 							  priv->adsp->dramsize);
@@ -390,9 +392,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	}
 	adsp_info->va_dram = sdev->bar[SOF_FW_BLK_TYPE_SRAM];
 	mailbox_type = SOF_FW_BLK_TYPE_SRAM;
-#else
-	mailbox_type = SOF_FW_BLK_TYPE_IRAM;
-#endif
 
 	ret = adsp_shared_base_ioremap(pdev, adsp_info);
 	if (ret) {
@@ -431,8 +430,7 @@ err_pm_disable:
 
 static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 {
-	struct platform_device *pdev =
-		container_of(sdev->dev, struct platform_device, dev);
+	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 
 	adsp_clock_off(&pdev->dev);
@@ -488,13 +486,9 @@ static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 	return ret;
 }
 
-/* mt8195 mapping between type and BAR idx */
+/* on mt8195 there is 1 to 1 match between type and BAR idx */
 static int mt8195_get_bar_index(struct snd_sof_dev *sdev, u32 type)
 {
-#ifndef ADSP_USE_DRAM
-	if (type == SOF_FW_BLK_TYPE_SRAM)
-		type = SOF_FW_BLK_TYPE_IRAM;
-#endif
 	return type;
 }
 
@@ -568,6 +562,7 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* probe and remove */
 	.probe		= mt8195_dsp_probe,
 	.remove		= mt8195_dsp_remove,
+
 	/* DSP core boot */
 	.run		= mt8195_run,
 

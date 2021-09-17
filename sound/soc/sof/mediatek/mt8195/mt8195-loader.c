@@ -1,21 +1,12 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright 2021 Mediatek
+// Copyright (c) 2021 Mediatek Corporation. All rights reserved.
 //
 // Author: YC Hung <yc.hung@mediatek.com>
 //
 // Hardware interface for mt8195 DSP code loader
 
-#include <linux/firmware.h>
-#include <linux/of_platform.h>
-#include <linux/of_address.h>
-#include <linux/of_irq.h>
-#include <linux/pm_domain.h>
-#include <linux/delay.h>
-
-#include <linux/module.h>
 #include <sound/sof.h>
-#include <sound/sof/xtensa.h>
 #include "mt8195.h"
 #include "../../ops.h"
 
@@ -34,7 +25,7 @@ void hifixdsp_boot_sequence(void *pdev, u32 boot_addr)
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
 				DSP_RESET_SW, DSP_RESET_SW);
 
-	/* toggle  Dreset & BReset */
+	/* toggle  DReset & BReset */
 	/* pull high DReset & BReset */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
 				BRESET_SW | DRESET_SW,

@@ -11,7 +11,7 @@
 //#include <linux/types.h>
 #include <sound/sof/header.h>
 
-struct sof_ipc_dai_afe_params {
+struct sof_ipc_dai_mtk_afe_params {
 	struct sof_ipc_hdr hdr;
 
 	u32 channels;

@@ -16,6 +16,24 @@
       "message": "was this an ABI change? do we care?",
       "revId": "429c1a685150ee29bc5d46697c64fc5a761aa940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218f4c5d_8dba5c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-17T17:45:05Z",
+      "side": 1,
+      "message": "(marking unresolved so Gerrit might highlight this better, just in case)",
+      "parentUuid": "88c98ec9_b1960ca4",
+      "revId": "429c1a685150ee29bc5d46697c64fc5a761aa940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

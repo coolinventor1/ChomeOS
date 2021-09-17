@@ -3520,7 +3520,7 @@
 				 <&pdc_reset PDC_WPSS_SYNC_RESET>;
 			reset-names = "restart", "pdc_sync";
 
-			qcom,halt-regs = <&tcsr 0x37000>;
+			qcom,halt-regs = <&tcsr_mutex 0x37000>;
 
 			status = "disabled";
 

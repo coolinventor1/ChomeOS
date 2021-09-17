@@ -853,15 +853,15 @@ ap_h1_i2c: &i2c12 {
 // 		reg = <LPASS_DP_RX>;
 // 	};
 // };
-// 
-// &mdp {
-// 	status = "okay";
-// };
-// 
-// &mdss {
-// 	status = "okay";
-// };
-// 
+
+&mdp {
+	status = "okay";
+};
+ 
+&mdss {
+ 	status = "okay";
+};
+
 // &mdss_dp {
 // 	status = "okay";
 // 	pinctrl-names = "default";
@@ -1071,6 +1071,7 @@ ap_spi_fp: &spi11 {
 
 &uart5 {
 	status = "okay";
+	compatible = "qcom,geni-debug-uart";
 };
 
 &uart7 {

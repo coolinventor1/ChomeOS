@@ -31,7 +31,6 @@
 		regulator-name = "vbus_usb";
 		pinctrl-names = "default";
 		pinctrl-0 = <&vbus_default>;
-		};
 	};
 };
 

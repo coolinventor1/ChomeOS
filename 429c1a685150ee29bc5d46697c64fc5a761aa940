@@ -52,6 +52,24 @@
       "parentUuid": "218f4c5d_8dba5c29",
       "revId": "429c1a685150ee29bc5d46697c64fc5a761aa940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d270b4e0_53a8f55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-09-17T19:02:32Z",
+      "side": 1,
+      "message": "Our kernel-headers show the latest version of the ABI. So we probably do not care.",
+      "parentUuid": "bc915100_3a655044",
+      "revId": "429c1a685150ee29bc5d46697c64fc5a761aa940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

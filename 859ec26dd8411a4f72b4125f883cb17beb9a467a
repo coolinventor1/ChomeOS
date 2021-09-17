@@ -16,6 +16,24 @@
       "message": "5.4 too?",
       "revId": "859ec26dd8411a4f72b4125f883cb17beb9a467a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143ba87d_0370385b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-09-17T00:22:50Z",
+      "side": 1,
+      "message": "Yes, will cherry-pick there too.",
+      "parentUuid": "5296c393_554345f9",
+      "revId": "859ec26dd8411a4f72b4125f883cb17beb9a467a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

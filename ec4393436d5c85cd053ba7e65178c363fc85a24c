@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d34d6fb_10b4e60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-18T08:29:41Z",
+      "side": 1,
+      "message": "It\u0027s for test only on branch 5.10 currently.",
+      "revId": "ec4393436d5c85cd053ba7e65178c363fc85a24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

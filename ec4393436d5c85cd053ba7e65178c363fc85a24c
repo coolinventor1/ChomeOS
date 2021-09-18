@@ -16,6 +16,24 @@
       "message": "It\u0027s for test only on branch 5.10 currently.",
       "revId": "ec4393436d5c85cd053ba7e65178c363fc85a24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc21986_06570f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-18T15:27:27Z",
+      "side": 1,
+      "message": "Do you mean should not enable it now?",
+      "parentUuid": "6d34d6fb_10b4e60e",
+      "revId": "ec4393436d5c85cd053ba7e65178c363fc85a24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

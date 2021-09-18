@@ -15,7 +15,10 @@ rtw88_core-y += main.o \
 	   ps.o \
 	   sec.o \
 	   bf.o \
+<<<<<<< HEAD   (ac888f UPSTREAM: drm/amd/display: Fix white screen page fault for g)
 	   vndcmd.o \
+=======
+>>>>>>> BRANCH (faf816 Linux 5.10.67)
 	   regd.o
 
 rtw88_core-$(CONFIG_PM) += wow.o

@@ -144,9 +144,12 @@ static void qfprom_disable_fuse_blowing(const struct qfprom_priv *priv,
 	writel(old->timer_val, priv->qfpconf + QFPROM_BLOW_TIMER_OFFSET);
 	writel(old->accel_val, priv->qfpconf + QFPROM_ACCEL_OFFSET);
 
+<<<<<<< HEAD   (ac888f UPSTREAM: drm/amd/display: Fix white screen page fault for g)
 	dev_pm_genpd_set_performance_state(priv->dev, 0);
 	pm_runtime_put(priv->dev);
 
+=======
+>>>>>>> BRANCH (faf816 Linux 5.10.67)
 	/*
 	 * This may be a shared rail and may be able to run at a lower rate
 	 * when we're not blowing fuses.  At the moment, the regulator framework

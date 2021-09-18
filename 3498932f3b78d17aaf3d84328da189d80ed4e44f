@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5e289e_ee795cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-09-18T23:36:30Z",
+      "side": 1,
+      "message": "Hey folks,\n\nMy teams members William and Guenter are OOO, so appreciate if you can\nnot just +1, but +2 these. I\u0027m roping you in because handled a CL that\ncreated one of the conflicts as noted in the merge notes below.\n\n\n\nreview notes:\ndrivers/net/wireless/realtek/rtw88/Makefile\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n     vndcmd.o \\\n||||||| 44a32dcb2fb5\n     wow.o \\\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.67\n\n\n\nupstream drops wow.o so drop, drop it for us. \n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/nvmem/qfprom.c\n\n\ndianders@ pulled in the patch that has the conflict so just add him to review.\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  writel(old-\u003etimer_val, priv-\u003eqfpconf + QFPROM_BLOW_TIMER_OFFSET);\n  writel(old-\u003eaccel_val, priv-\u003eqfpconf + QFPROM_ACCEL_OFFSET);\n\n  dev_pm_genpd_set_performance_state(priv-\u003edev, 0);\n  pm_runtime_put(priv-\u003edev);\n\n||||||| 44a32dcb2fb5\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  writel(old-\u003etimer_val, priv-\u003eqfpconf + QFPROM_BLOW_TIMER_OFFSET);\n  writel(old-\u003eaccel_val, priv-\u003eqfpconf + QFPROM_ACCEL_OFFSET);\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.67\n\n\nupstream adds the two writel\u0027s that we already have.  do nothing.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\napusaka@\n\n\nnet/bluetooth/sco.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  sco_pi(sk)-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len;\n\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n||||||| 44a32dcb2fb5\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.10.67\n\n\nupstream gets rid of those two hci_dev_* function so we get rid of them.\n\n",
+      "revId": "3498932f3b78d17aaf3d84328da189d80ed4e44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

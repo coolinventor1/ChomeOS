@@ -16,6 +16,23 @@
       "message": "The lab is undergoing planned maintenance, so we probably won\u0027t be able to land this for a few days.",
       "revId": "98e0880d63c0da83132958a4fa6731f120a78b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f231e381_ca4f6f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2021-09-20T22:53:57Z",
+      "side": 1,
+      "message": "There is a build error in here:\n\n\n```\n\n\n\ndrivers/net/wireless/iwl7000/iwlwifi/mvm/rs-fw.o\nchromeos-kernel-5_4-5.4.147-r2644: \u001b[1m/build/hatch-manatee/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.147-r2644/work/chromeos-kernel-5_4-5.4.147/drivers/thermal/intel/int340x_thermal/int340x_thermal_zone.c:159:3: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mfield designator \u0027critical\u0027 does not refer to any field in type \u0027struct thermal_zone_device_ops\u0027\u001b[0m\nchromeos-kernel-5_4-5.4.147-r2644:         .critical       \u003d int340x_thermal_critical,\nchromeos-kernel-5_4-5.4.147-r2644: \u001b[0;1;32m         ^\nchromeos-kernel-5_4-5.4.147-r2644: \u001b[0m1 error generated.\nchromeos-kernel-5_4-5.4.147-r2644: make[5]: *** [/build/hatch-manatee/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.147-r2644/work/chromeos-kernel-5_4-5.4.147/scripts/Makefile.build:261: drivers/thermal/intel/int340x_thermal/int340x_thermal_zone.o] Error 1\nchromeos-kernel-5_4-5.4.147-r2644:   CC      drivers/thermal/intel/int340x_thermal/int3402_thermal.o\n```",
+      "revId": "98e0880d63c0da83132958a4fa6731f120a78b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

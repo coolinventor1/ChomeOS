@@ -79,6 +79,14 @@ struct msft_rp_le_set_advertisement_filter_enable {
 	__u8 sub_opcode;
 } __packed;
 
+#define MSFT_EV_LE_MONITOR_DEVICE	0x02
+struct msft_ev_le_monitor_device {
+	__u8     addr_type;
+	bdaddr_t bdaddr;
+	__u8     monitor_handle;
+	__u8     monitor_state;
+} __packed;
+
 struct msft_monitor_advertisement_handle_data {
 	__u8  msft_handle;
 	__u16 mgmt_handle;
@@ -96,6 +104,8 @@ struct msft_data {
 	__u8 filter_enabled;
 };
 
+static struct msft_monitor_advertisement_handle_data *msft_find_handle_data
+			(struct hci_dev *hdev, u16 handle, bool is_mgmt);
 static int __msft_add_monitor_pattern(struct hci_dev *hdev,
 				      struct adv_monitor *monitor);
 
@@ -257,6 +267,8 @@ void msft_power_off(struct hci_dev *hdev)
 void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct msft_data *msft = hdev->msft_data;
+	struct msft_ev_le_monitor_device ev_monitor_device;
+	struct msft_monitor_advertisement_handle_data *handle_data;
 	u8 event;
 
 	if (!msft)
@@ -284,7 +296,39 @@ void msft_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	event = *skb->data;
 	skb_pull(skb, 1);
 
-	bt_dev_dbg(hdev, "MSFT vendor event %u", event);
+	switch (event) {
+	case MSFT_EV_LE_MONITOR_DEVICE:
+		if (skb->len < sizeof(ev_monitor_device)) {
+			bt_dev_err(hdev,
+				   "MSFT event %u: insufficient data (len: %u)",
+				   event, skb->len);
+			return;
+		}
+
+		memcpy(&ev_monitor_device, skb->data,
+		       sizeof(ev_monitor_device));
+		skb_pull(skb, sizeof(ev_monitor_device));
+
+		bt_dev_dbg(hdev,
+			   "MSFT event %u: handle 0x%04x state %d addr %pMR",
+			   event, ev_monitor_device.monitor_handle,
+			   ev_monitor_device.monitor_state,
+			   &ev_monitor_device.bdaddr);
+
+		handle_data = msft_find_handle_data
+			(hdev, ev_monitor_device.monitor_handle, false);
+
+		mgmt_adv_monitor_tracking(hdev,
+					  handle_data->mgmt_handle,
+					  ev_monitor_device.monitor_state,
+					  &ev_monitor_device.bdaddr,
+					  ev_monitor_device.addr_type);
+		break;
+
+	default:
+		bt_dev_dbg(hdev, "MSFT event %u", event);
+		break;
+	}
 }
 
 __u64 msft_get_features(struct hci_dev *hdev)

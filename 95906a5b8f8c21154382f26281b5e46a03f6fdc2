@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf479fd_be371c97",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:24:02Z",
+      "side": 1,
+      "message": "For adc-tm5-gen2 device, should one need to specify these properties \"qcom,avg-samples\" and \"qcom,decimation\" under the top level adc_tm device node as these properties seems to be per channel?",
+      "revId": "95906a5b8f8c21154382f26281b5e46a03f6fdc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d253d0c_6db64981",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:24:02Z",
+      "side": 1,
+      "message": "Please add another example for adc-tm5-gen2 device.",
+      "revId": "95906a5b8f8c21154382f26281b5e46a03f6fdc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

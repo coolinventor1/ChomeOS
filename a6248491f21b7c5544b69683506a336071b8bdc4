@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9791b1c0_2437e571",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986f8298_1b2a6184",
+      "range": {
+        "startLine": 338,
+        "startChar": 9,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0735872d_b5f3d890",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-14T16:01:43Z",
       "side": 1,
       "message": "return IRQ_HANDLED",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 344,
+        "endChar": 9
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd42c3d1_00ae5181",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0735872d_b5f3d890",
       "range": {
         "startLine": 344,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2c6dab_9e85b3b0",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac250cb7_e48f8275",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 3
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "217f039c_940625e2",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-14T16:01:43Z",
       "side": 1,
       "message": "print ret",
+      "range": {
+        "startLine": 468,
+        "startChar": 37,
+        "endLine": 468,
+        "endChar": 45
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232fa3de_7cf5b224",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "217f039c_940625e2",
       "range": {
         "startLine": 468,
         "startChar": 37,
@@ -110,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5679524e_d8992212",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d68c822_6b74c425",
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c36708_4f3cceda",
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bf6a4c_bc9b1496",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c36708_4f3cceda",
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b531ab_0e140e4a",
@@ -140,6 +272,24 @@
       "writtenOn": "2021-09-14T16:01:43Z",
       "side": 1,
       "message": "I wonder dont we need the mutex here as well ?",
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795e7351_b40b0d31",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "For PMIC5 ADC_TM, we have 4 sets of registers, one for each TM channel, so this won\u0027t be a problem as only one of the channels (and its set of registers) would be configured at a time. For PMIC5 Gen2, ADC_TM, we need a mutex, as it is a common set of registers shared between all TM channels.\n\nIt could be a problem here if there are multiple thermal zones mapped to same ADC_TM channel, but I have heard from Manaf that this does not happen upstream, only one thermal zone would be there for one registered sensor, so this is not a problem.",
+      "parentUuid": "c3b531ab_0e140e4a",
       "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9744f777_ed13d859",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad227ad_a809f02c",
+      "range": {
+        "startLine": 636,
+        "startChar": 53,
+        "endLine": 636,
+        "endChar": 54
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6bbdc6_e3b8fc53",
@@ -184,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8d082d_8dcf07cd",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6bbdc6_e3b8fc53",
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12366c60_fa8fce09",
@@ -197,6 +389,30 @@
       "writtenOn": "2021-09-14T16:01:43Z",
       "side": 1,
       "message": "how about we have an array of ops structure and have a enum to index into it, it would probably look cleaner. something like the below\n\nstatic const struct adc_tm_ops tm_ops[] \u003d {\n     [ADC_TM5] \u003d {\n           //ops\n     },\n     [ADC_TM_GEN2]  \u003d {\n           //ops\n     },\n};",
+      "range": {
+        "startLine": 961,
+        "startChar": 13,
+        "endLine": 961,
+        "endChar": 20
+      },
+      "revId": "a6248491f21b7c5544b69683506a336071b8bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6205377e_0c85b05b",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-20T13:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12366c60_fa8fce09",
       "range": {
         "startLine": 961,
         "startChar": 13,

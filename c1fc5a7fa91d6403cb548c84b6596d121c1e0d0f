@@ -22,6 +22,30 @@
       },
       "revId": "c1fc5a7fa91d6403cb548c84b6596d121c1e0d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdf69e0_fc06f8d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-20T21:57:22Z",
+      "side": 1,
+      "message": "\u003e I guess it works.\n\nI just recycled the same bug that was used for the patch this is Fixing. ;-)",
+      "parentUuid": "c1d0e11d_e45fc160",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "c1fc5a7fa91d6403cb548c84b6596d121c1e0d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,482 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a20fa22_267208ea",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Should this be under generic macros rather than in the middle of register definitions?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2582186c_bf16b880",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Using FIELD_PREP() would be better rather than having macros for SHIFT.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b669f8bd_cc27bbc0",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60200c1_673a0ac1",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "same as comment in line 90.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb6f50a_bfc1d6a0",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Keep it in descending order like definitions above.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031bc1e7_d972f9b1",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "same as comment in line 90.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b80f54_942e65e1",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Should there be a macro definition for mask as HW_SETTLE_DELAY can be configured only for bits 3:0?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1598cf_e9b35dd1",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 33
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e71ed0a_e7b5a526",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Should the other bits be defined for HIGH_THR_INT_EN and LOW_THR_INT_EN?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b928a65_8ae01c36",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "It would be better to define these macros close to where they\u0027re used (line 406).",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcd5200_c0f4ec74",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "You need to use a tab after \"struct\" following the convention.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88a7bd6_de4d663c",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Can all these (lines 185-187) be bool?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c3920c_4c53a9b0",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "It would be a bit confusing to have \"decimation\" and \"avg_samples\" here and per channel in lines 183-184.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c217ad_b729b649",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "nit..tabs after \"ops\" can be removed and just a space can be used following the indentation style below.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 5
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d968f2_013380ae",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282a62e3_e8301834",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "unlikely() can be removed.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2076fad4_d0c20a41",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "s/status low/status_low",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 34
+      },
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab9a48f_62416123",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "s/status high/status_high",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7f33a7_c027ff2d",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "minor..if this write can be made immediately after reading LOW_CLR, then same variable \"status\" can be used.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c733e089_682d9bb7",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "s/pr_err/dev_err everywhere",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e94a2f_78efcd5a",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Why this is outside mutex lock?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97f713f_749d823d",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Looks like FIELD_PREP can be used here and below.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c6e227_5eb1d4bf",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Comments doesn\u0027t match?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba59ed4_dca1e7ba",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Same as line 601.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a504f7_bb565f2f",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Would having a separate init function for adc_tm5_gen2 better?",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b9c202_852cfc48",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-20T19:17:11Z",
+      "side": 1,
+      "message": "Can these properties be read at the end? Also, these should be read only for ADC_TM5_GEN2.",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

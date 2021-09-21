@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c177433_d152d990",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-21T22:42:23Z",
+      "side": 1,
+      "message": "Sure.\nI plan to build a potentially working image with the current patch sets first, to unblock the upcoming build this week.\nLater, I\u0027ll optimize the patch sets following the way you are suggesting here.",
+      "parentUuid": "65852537_9f04de4e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55b97eaf_f8708587",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
         "patchSetId": 2

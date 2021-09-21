@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65852537_9f04de4e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "I suspect it would be preferable to actually make ps8640 a full class citizen. Any chance I could convince you to write patches to do it that way? That is:\n* Put the sn65dsi86 stuff in a mixin class too.\n* Include the sn65dsi86 mixin on all old dts files.\n* Ideally you\u0027d leave the sn65dsi86 _out_ on devices with MIPI panels, which actually would clean those device trees up a bit too.\n\nIt will be a bit ugly because the upstream version of that patch wouldn\u0027t be exactly the same as the downstream version (we have different dts files), but I don\u0027t think that would be the end of the world.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b97eaf_f8708587",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "You should have a pinctrl somewhere to set this GPIO up.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0651485_b4b8e107",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this one.",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfa5fc0_3d06f6cb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "In general you don\u0027t want pulls for output pins.",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b244369_69e054cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "Blank line between nodes.",
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcea5197_bffdd5cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "\"pd\" sorts before \"rst\"",
+      "range": {
+        "startLine": 92,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cecb0e_32ea37b8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this one.",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5614bcf_f7b86a0a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:28:34Z",
+      "side": 1,
+      "message": "In general you don\u0027t want pulls for output pins.",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

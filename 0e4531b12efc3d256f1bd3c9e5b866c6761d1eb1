@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f77e41_86a2aa6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-21T01:35:14Z",
+      "side": 1,
+      "message": "Note: This will need to be rebased on the recent ps8640 driver changes.",
+      "revId": "0e4531b12efc3d256f1bd3c9e5b866c6761d1eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

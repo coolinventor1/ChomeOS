@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61eba2d9_8883ae43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487763
+      },
+      "writtenOn": "2021-09-21T13:11:59Z",
+      "side": 1,
+      "message": "Hi Jora,\n\nthis is a patch adding I2C retries when probing devices.\nI am not sure it will help in case of https://buganizer.corp.google.com/issues/197877804, though it should not do any harm either.\n\nRegards,\nAngela",
+      "revId": "d58c82b36652dea75a414deb80ee9d618cf7085e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -148,6 +148,23 @@
       },
       "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3337ade8_bc715110",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T23:50:08Z",
+      "side": 1,
+      "message": "Needs\n```\npins \u003d \"gpio91\";\n```\nAfter CL:3174459",
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

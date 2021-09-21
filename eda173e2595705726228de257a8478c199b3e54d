@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3709e40a_9c890aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:56:32Z",
+      "side": 1,
+      "message": "This is the first two patches (the bugfixes) from the series:\n```\ngit show 839454801e08; git log --oneline 839454801e08^..839454801e08\n```\nLGTM to take.",
+      "revId": "eda173e2595705726228de257a8478c199b3e54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

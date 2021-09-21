@@ -16,6 +16,40 @@
       "message": "Hi Jora,\n\nthis is a patch adding I2C retries when probing devices.\nI am not sure it will help in case of https://buganizer.corp.google.com/issues/197877804, though it should not do any harm either.\n\nRegards,\nAngela",
       "revId": "d58c82b36652dea75a414deb80ee9d618cf7085e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482066b0_1934a250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-09-21T14:59:19Z",
+      "side": 1,
+      "message": "I propose to make request for stabilization branch for 2 reasons:\n- use official signed build to verify if this fix is actually helping for target platform\n- check the metrics for boot time from other platforms to see how big the influence of additional retry is on boot time on variety of platforms which use extensive list of alternative HW configs (touchpad alternatives) in their ACPI/DT",
+      "revId": "d58c82b36652dea75a414deb80ee9d618cf7085e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9faebc7_01d4deff",
+        "filename": "drivers/i2c/i2c-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-09-21T14:59:19Z",
+      "side": 1,
+      "message": "This will add 150ms to boot time which might not seem much but for some metrics is considered a lot (for instance we monitor boot time metrics during the kernel uprev process).\n\nFrom other hand this is 3rd platform which has exactly same problems and I think this patch is necessary. \nThe root cause for all of those cases is missing proper wake up synchronization by FW before returning to kernel from suspend.\n\nI propose to verify this patch on stabilization branch first to see if the benefits will overcome the cost of increased boot time. We also should check boot time metrics for other platforms from inftra to see if in case of many alternate HW configurations in ACPI/DT tables, the boot time will not be to increased beyond reasonable times.",
+      "revId": "d58c82b36652dea75a414deb80ee9d618cf7085e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

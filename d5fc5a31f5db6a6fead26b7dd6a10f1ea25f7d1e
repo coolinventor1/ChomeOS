@@ -128,6 +128,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55913380_e6c2d6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-22T14:56:23Z",
+      "side": 1,
+      "message": "Right, I saw that too when I tried to build the stack myself. That should be mentioned in the commit text for this pick. I commented on the top cl [1] with a sequence that would help avoid the other BACKPORT in this stack.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3062891/9",
+      "parentUuid": "9a40aeba_379c4c41",
+      "revId": "d5fc5a31f5db6a6fead26b7dd6a10f1ea25f7d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "407ea353_4e66caa6",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 15

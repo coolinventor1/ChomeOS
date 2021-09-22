@@ -2888,6 +2888,7 @@ ath10k_update_per_peer_tx_stats(struct ath10k *ar,
 	if (sgi)
 		arsta->txrate.flags |= RATE_INFO_FLAGS_SHORT_GI;
 
+<<<<<<< HEAD   (b59adb UPSTREAM: drm/msm/dpu: make dpu_hw_ctl_clear_all_blendstages)
 	switch (arsta->txrate.bw) {
 	case RATE_INFO_BW_40:
 		arsta->tx_info.status.rates[0].flags |=
@@ -2908,6 +2909,10 @@ ath10k_update_per_peer_tx_stats(struct ath10k *ar,
 	if (ath10k_debug_is_extd_tx_stats_enabled(ar))
 		ath10k_accumulate_per_peer_tx_stats(ar, arsta, peer_stats,
 						    rate_idx);
+=======
+	arsta->txrate.nss = txrate.nss;
+	arsta->txrate.bw = ath10k_bw_to_mac80211_bw(txrate.bw);
+>>>>>>> BRANCH (8ea4f7 Linux 4.14.247)
 }
 
 static void ath10k_htt_fetch_peer_stats(struct ath10k *ar,

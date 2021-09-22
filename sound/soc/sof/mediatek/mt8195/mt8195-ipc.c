@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright(c) 2021 Mediatek
+// Copyright(c) 2021 Mediatek Corporation. All rights reserved.
+//
+//Author: Allen-KH Cheng <allen-kh.cheng@mediatek.com>
 //
 // The Mediatek ADSP IPC implementation
 //
@@ -88,7 +90,13 @@ static void mt8195_dsp_handle_request(struct mtk_adsp_ipi *ipi)
 
 static void mt8195_dsp_handle_debug_message(struct mtk_adsp_ipi *ipi)
 {
-	trace_boot_event = *(u32 *)DSP_MBOX_OUT_MSG0(2);
+	struct mbox_chan *chan = ipi->chan;
+	struct adsp_mbox_ch_info *ch_info = chan->con_priv;
+	struct adsp_priv *priv = ch_info->priv;
+	struct snd_sof_dev *sdev = priv->sdev;
+
+	trace_boot_event = snd_sof_dsp_read(sdev, DSP_MBOX2_BAR,
+									   DSP_MBOX_OUT_MSG0);
 }
 
 static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_reply = {
@@ -107,10 +115,14 @@ static irqreturn_t mt8195_ipi_irq_handler(int irq, void *data)
 {
 	struct mbox_chan *ch = (struct mbox_chan *)data;
 	struct adsp_mbox_ch_info *ch_info = ch->con_priv;
-	u32 id = ch_info->id;
-	u32 op = *(u32 *)DSP_MBOX_OUT_CMD(id);
+	struct adsp_priv *priv = ch_info->priv;
+	struct snd_sof_dev *sdev = priv->sdev;
+	u32 op;
+	int dsp_mbox_bar = DSP_MBOX0_BAR + ch_info->id;
 
-	*(u32 *)DSP_MBOX_OUT_CMD_CLR(id) = op; /* clear DSP->CPU int */
+	op = snd_sof_dsp_read(sdev, dsp_mbox_bar, DSP_MBOX_OUT_CMD);
+	snd_sof_dsp_write(sdev, dsp_mbox_bar, DSP_MBOX_OUT_CMD_CLR, op);
+
 	return IRQ_WAKE_THREAD;
 }
 
@@ -168,8 +180,11 @@ static void mt8195_mbox_shutdown(struct mbox_chan *chan)
 static int mt8195_mbox_send_data(struct mbox_chan *chan, void *data)
 {
 	struct adsp_mbox_ch_info *ch_info = chan->con_priv;
+	struct adsp_priv *priv = ch_info->priv;
+	struct snd_sof_dev *sdev = priv->sdev;
+	int dsp_mbox_bar =  DSP_MBOX0_BAR + ch_info->id;
 
-	*(u32 *)DSP_MBOX_IN_CMD(ch_info->id) = ch_info->ipi_op_val;
+	snd_sof_dsp_write(sdev, dsp_mbox_bar, DSP_MBOX_IN_CMD, ch_info->ipi_op_val);
 
 	return 0;
 }
@@ -228,7 +243,7 @@ int mt8195_mbox_init(struct snd_sof_dev *sdev)
 		return ret;
 	}
 
-	// init value;
+	/* init value */
 	trace_boot_event = 0xffff;
 	adsp_ipi_request(sdev, 0, &mt8195_ipi_dsp_reply);
 	adsp_ipi_request(sdev, 1, &mt8195_ipi_dsp_request);

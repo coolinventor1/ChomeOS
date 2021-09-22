@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35025a2a_a03119cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-09-22T09:12:32Z",
+      "side": 1,
+      "message": "Update CL:3153510\n(reduce ipi log, fix idle state sync with uP)",
+      "revId": "52984f2dbd168365e4088a667b2fb21faaffb05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

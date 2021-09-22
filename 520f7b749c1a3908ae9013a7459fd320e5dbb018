@@ -34,6 +34,24 @@
       "parentUuid": "9e8d8b2b_4cf4d297",
       "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1629fbc_a6f488f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-22T09:17:55Z",
+      "side": 1,
+      "message": "But I do not have a device with cirrus cs42l42 codec on adl platform.",
+      "parentUuid": "a60919fe_8e01a7e6",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

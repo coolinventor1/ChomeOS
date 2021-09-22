@@ -46,7 +46,7 @@ static struct sof_dev_desc sof_of_imx8mp_desc = {
 };
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
-static struct sof_dev_desc sof_of_mt8195_desc = {
+static const struct sof_dev_desc sof_of_mt8195_desc = {
 	.no_ignore_machine = true,
 	.default_fw_path = "mediatek/sof",
 	.default_tplg_path = "mediatek/sof-tplg",

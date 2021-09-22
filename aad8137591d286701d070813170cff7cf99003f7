@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f1fb80_f3cb1168",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-22T15:04:14Z",
+      "side": 1,
+      "message": "I still don\u0027t see the pinctrl for this. It should be in this node. Like:\n\n```\npinctrl-names \u003d \"default\";\npinctrl-0 \u003d \u003c\u0026en_pp3300_edp_brij_ps8640\u003e;\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f719a54e_9fd336a5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-22T15:04:14Z",
+      "side": 1,
+      "message": "I wouldn\u0027t do it this way. There\u0027s pretty much no advantage of trying to \"take over\" the old \"edp_brij_irq\" and when we promote ti-sn65dsi86 to its own fragment then there won\u0027t be any node to \"take over\".",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

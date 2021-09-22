@@ -250,7 +250,7 @@
 			 <&topckgen CLK_TOP_UNIVPLL_D6_D16>,
 			 <&topckgen CLK_TOP_UNIVPLL_192M_D4>,
 			 <&topckgen CLK_TOP_UNIVPLL_D6_D8>,
-			 <&topckgen CLK_TOP_CAMTG_SEL>;
+			 <&topckgen CLK_TOP_CAMTG4_SEL>;
 		clock-names = "6", "12", "13", "24", "26", "48", "52", "mclk";
 		status = "okay";
 

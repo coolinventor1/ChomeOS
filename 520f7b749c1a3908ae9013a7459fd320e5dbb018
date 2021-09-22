@@ -52,6 +52,24 @@
       "parentUuid": "a60919fe_8e01a7e6",
       "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c01aee4_d7e3f198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-22T09:36:23Z",
+      "side": 1,
+      "message": "We need to make sure these patches do not impact current ADL devices. I\u0027ve checked the SOF source code and it looks ok but I don\u0027t have real ADL device to validate.",
+      "parentUuid": "b1629fbc_a6f488f6",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

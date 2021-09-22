@@ -19,7 +19,7 @@ struct adsp_chip_info {
 	phys_addr_t pa_shared_dram; /* adsp dram physical base */
 	phys_addr_t pa_cfgreg;
 	phys_addr_t pa_mboxreg[DSP_MBOX_NUM];
-	u32 srammsize;
+	u32 sramsize;
 	u32 dramsize;
 	u32 cfgregsize;
 	void __iomem *va_sram; /* corresponding to pa_sram */
@@ -43,8 +43,8 @@ struct adsp_priv {
 
 	struct adsp_chip_info *adsp;
 
-	u32 (*ap2adsp_addr)(u32 addr);
-	u32 (*adsp2ap_addr)(u32 addr);
+	u32 (*ap2adsp_addr)(u32 addr, void *data);
+	u32 (*adsp2ap_addr)(u32 addr, void *data);
 	struct adsp_mem_pool mem_pool;
 
 	void *private_data;

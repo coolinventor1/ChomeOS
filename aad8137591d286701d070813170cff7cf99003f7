@@ -93,6 +93,30 @@
       },
       "revId": "aad8137591d286701d070813170cff7cf99003f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22718130_5db61d52",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-22T21:20:57Z",
+      "side": 1,
+      "message": "No, it won\u0027t conflict. If nobody refers to a pinctrl node then it doesn\u0027t do anything, so both can coexist peacefully.",
+      "parentUuid": "f5659cf9_4d0adf39",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

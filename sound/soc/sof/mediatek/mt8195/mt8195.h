@@ -9,10 +9,7 @@
 #ifndef __MT8195_H
 #define __MT8195_H
 
-void __iomem *get_mbox_reg_base(u32 id);
-
 #define DSP_REG_BASE        0x10803000
-#define DSP_MBOX_REG_BASE(x)     (get_mbox_reg_base(x))
 #define SCP_CFGREG_BASE  0x10724000
 #define DSP_SYSAO_BASE  0x1080C000
 
@@ -111,19 +108,15 @@ void __iomem *get_mbox_reg_base(u32 id);
 #define DSP_RESERVED_0       (0x03F0)
 #define DSP_RESERVED_1       (0x03F4)
 
-/* dsp wdt */
-#define DSP_WDT_MODE         (0x0400)
-
 /* dsp mbox */
-#define DSP_MBOX_IN_CMD(x)		(DSP_MBOX_REG_BASE(x) + 0x0)
-#define DSP_MBOX_IN_CMD_CLR(x)		(DSP_MBOX_REG_BASE(x) + 0x04)
-#define DSP_MBOX_OUT_CMD(x)		(DSP_MBOX_REG_BASE(x) + 0x1c)
-#define DSP_MBOX_OUT_CMD_CLR(x)		(DSP_MBOX_REG_BASE(x) + 0x20)
-
-#define DSP_MBOX_IN_MSG0(x)		(DSP_MBOX_REG_BASE(x) + 0x08)
-#define DSP_MBOX_IN_MSG1(x)		(DSP_MBOX_REG_BASE(x) + 0x0C)
-#define DSP_MBOX_OUT_MSG0(x)		(DSP_MBOX_REG_BASE(x) + 0x24)
-#define DSP_MBOX_OUT_MSG1(x)		(DSP_MBOX_REG_BASE(x) + 0x28)
+#define DSP_MBOX_IN_CMD			(0x00)
+#define DSP_MBOX_IN_CMD_CLR		(0x04)
+#define DSP_MBOX_OUT_CMD		(0x1c)
+#define DSP_MBOX_OUT_CMD_CLR		(0x20)
+#define DSP_MBOX_IN_MSG0		(0x08)
+#define DSP_MBOX_IN_MSG1		(0x0C)
+#define DSP_MBOX_OUT_MSG0		(0x24)
+#define DSP_MBOX_OUT_MSG1		(0x28)
 
 /*dsp sys ao*/
 #define ADSP_SRAM_POOL_CON   (DSP_SYSAO_BASE + 0x30)
@@ -136,6 +129,9 @@ void __iomem *get_mbox_reg_base(u32 id);
 #define DSP_DRAM_SIZE     0x1000000 /* 16M */
 
 #define DSP_REG_BAR	4
+#define DSP_MBOX0_BAR	5
+#define DSP_MBOX1_BAR	6
+#define DSP_MBOX2_BAR	7
 
 #define TOTAL_SIZE_SHARED_SRAM_FROM_TAIL  0x0
 

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc69915b_4e1e164b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-22T17:35:05Z",
+      "side": 1,
+      "message": "Thanks - I see what you\u0027re saying.\nWill fix it.",
+      "parentUuid": "a3f1fb80_f3cb1168",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f719a54e_9fd336a5",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-22T15:04:14Z",
       "side": 1,
       "message": "I wouldn\u0027t do it this way. There\u0027s pretty much no advantage of trying to \"take over\" the old \"edp_brij_irq\" and when we promote ti-sn65dsi86 to its own fragment then there won\u0027t be any node to \"take over\".",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5659cf9_4d0adf39",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-22T17:35:05Z",
+      "side": 1,
+      "message": "Sure, when we promote ti-sn65dsi86 to its own fragment, we\u0027ll define this node individually.\n\nBefore we factor out ti-sn65dsi86 fragment, is there a better way to handle edp_brij_ps8640_rst? If we just define this pin config node separately under tlmm, it will conflict with edp_brij_irq, right?",
+      "parentUuid": "f719a54e_9fd336a5",
       "range": {
         "startLine": 93,
         "startChar": 0,

@@ -22,6 +22,30 @@
       },
       "revId": "081b89cf8ade2090d77df191ba4f9cdee37c0c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7dfe8e_dc407ce4",
+        "filename": "include/linux/cpufreq.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1302337
+      },
+      "writtenOn": "2021-09-22T05:15:06Z",
+      "side": 1,
+      "message": "using pcpu instead of cpu should be a mistake, will ask author to discuss with maintainer for this",
+      "parentUuid": "9227f3a8_8f89bef3",
+      "range": {
+        "startLine": 1046,
+        "startChar": 26,
+        "endLine": 1046,
+        "endChar": 29
+      },
+      "revId": "081b89cf8ade2090d77df191ba4f9cdee37c0c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

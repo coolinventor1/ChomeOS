@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9227f3a8_8f89bef3",
+        "filename": "include/linux/cpufreq.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-22T03:47:12Z",
+      "side": 1,
+      "message": "The upstream version, this is pcpu, if the upstream version is wrong, please send a fixup.",
+      "range": {
+        "startLine": 1046,
+        "startChar": 26,
+        "endLine": 1046,
+        "endChar": 29
+      },
+      "revId": "081b89cf8ade2090d77df191ba4f9cdee37c0c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

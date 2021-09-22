@@ -70,6 +70,24 @@
       "parentUuid": "b1629fbc_a6f488f6",
       "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a73d8d_1e7c7767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-22T09:46:28Z",
+      "side": 1,
+      "message": "ok, I will verify it on my brya project, it is rt5682+max98357 in adl (i2s),",
+      "parentUuid": "4c01aee4_d7e3f198",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

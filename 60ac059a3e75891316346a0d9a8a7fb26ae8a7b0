@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96051999_59e809d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505104
+      },
+      "writtenOn": "2021-09-22T01:42:38Z",
+      "side": 1,
+      "message": "Hi Henry,\nM94 merge request has been approved on\nhttps://partnerissuetracker.corp.google.com/issues/193623380#comment71\n\nThanks!",
+      "revId": "60ac059a3e75891316346a0d9a8a7fb26ae8a7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8d8b2b_4cf4d297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-22T08:34:04Z",
+      "side": 1,
+      "message": "Hi Brent, \nI build brya\u0027s linux kernel with the relation chain, and replace the kernel 5.10 into Forest Creek (it\u0027s kernel is 4.14, glk). Also sync sof github to build sof-fw and tplg files for it. And add a sub-folder \"community\",i.e, /lib/firmware/intel/sof/community/ because of lacking \"community\" folder in FC glk.\n\nThen I upprev FC\u0027s kernel, and the headphone/headset mic are working fine.",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

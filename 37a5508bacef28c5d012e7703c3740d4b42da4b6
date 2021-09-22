@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95818515_106854df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-09-22T14:38:09Z",
+      "side": 1,
+      "message": "Passing this for stabilization branch to get the boot-time metrics as explained in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3171022",
+      "revId": "37a5508bacef28c5d012e7703c3740d4b42da4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

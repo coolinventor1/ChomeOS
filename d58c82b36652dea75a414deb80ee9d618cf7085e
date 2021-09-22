@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e2ba16_ec5d08ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-09-22T17:05:55Z",
+      "side": 1,
+      "message": "Closing the loop here, mergo to stabilization branch for which we will kick the tryjob builds is here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3172565\n\nAngela will pick up most worst cases (platforms with biggest list of alternative i2c devices) and next step is to get boot-time metrics for those build and compare them against baseline (for each platform separately).\n",
+      "revId": "d58c82b36652dea75a414deb80ee9d618cf7085e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9faebc7_01d4deff",

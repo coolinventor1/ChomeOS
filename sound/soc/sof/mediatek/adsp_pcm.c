@@ -142,7 +142,7 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 		if (ret)
 			goto out;
 
-		pg_table->addr = priv->ap2adsp_addr(pg_table->addr);
+		pg_table->addr = priv->ap2adsp_addr(pg_table->addr, priv->adsp);
 		dmab->dev.type = SNDRV_DMA_TYPE_DEV;
 		dmab->dev.dev = substream->pcm->card->dev;
 		dmab->bytes = dma_bytes;
@@ -152,7 +152,7 @@ int adsp_pcm_hw_params(struct snd_sof_dev *sdev,
 		if (ret)
 			goto out;
 
-		dmab->addr = priv->ap2adsp_addr(dmab->addr);
+		dmab->addr = priv->ap2adsp_addr(dmab->addr, priv->adsp);
 		snd_pcm_set_runtime_buffer(substream, dmab);
 		snd_sof_create_page_table(dev, dmab,
 					  pg_table->area, dma_bytes);

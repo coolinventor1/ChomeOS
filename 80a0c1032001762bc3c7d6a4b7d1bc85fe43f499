@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29add50_e3777f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-09-22T15:35:09Z",
+      "side": 1,
+      "message": "Merge notes:\n\nnet/bluetooth/sco.c\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  sco_pi(sk)-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len;\n\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n||||||| b172b44fcb17\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.207\n\n\n\nkeep sco_pi(sk)-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len;\nand discard done: and 2 lines after\n\n",
+      "revId": "80a0c1032001762bc3c7d6a4b7d1bc85fe43f499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

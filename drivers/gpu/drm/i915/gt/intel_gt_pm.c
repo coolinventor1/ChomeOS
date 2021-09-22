@@ -327,6 +327,7 @@ void intel_gt_suspend_late(struct intel_gt *gt)
 	GEM_BUG_ON(gt->awake);
 
 	intel_pxp_suspend(&gt->pxp);
+	intel_uc_suspend(&gt->uc);
 
 	/*
 	 * On disabling the device, we want to turn off HW access to memory

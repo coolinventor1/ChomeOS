@@ -52,6 +52,24 @@
       "parentUuid": "7dbbc206_1d1285e2",
       "revId": "95bb2f883f306f3579cb52433ac591b7996abdb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909b0f03_0eac2197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-22T03:06:30Z",
+      "side": 1,
+      "message": "I understand your concern. In this case having it upfront makes it easier to test each following commit for build breaks (and bisectability). And since the hardware hadn\u0027t been enabled before in the 5.10 branch, nothing should break as a result.",
+      "parentUuid": "6f7a3faa_8375f3ba",
+      "revId": "95bb2f883f306f3579cb52433ac591b7996abdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

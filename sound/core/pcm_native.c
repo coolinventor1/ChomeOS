@@ -668,7 +668,8 @@ static int snd_pcm_hw_params_choose(struct snd_pcm_substream *pcm,
 }
 
 static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
-			     struct snd_pcm_hw_params *params)
+			     struct snd_pcm_hw_params *params,
+			     bool check_mmap)
 {
 	struct snd_pcm_runtime *runtime;
 	int err, usecs;
@@ -692,7 +693,7 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
 #if IS_ENABLED(CONFIG_SND_PCM_OSS)
 	if (!substream->oss.oss)
 #endif
-		if (atomic_read(&substream->mmap_count))
+		if (check_mmap && atomic_read(&substream->mmap_count))
 			return -EBADFD;
 
 	snd_pcm_sync_stop(substream, true);
@@ -812,7 +813,7 @@ static int snd_pcm_hw_params_user(struct snd_pcm_substream *substream,
 	if (IS_ERR(params))
 		return PTR_ERR(params);
 
-	err = snd_pcm_hw_params(substream, params);
+	err = snd_pcm_hw_params(substream, params, true);
 	if (err < 0)
 		goto end;
 
@@ -835,7 +836,7 @@ static int do_hw_free(struct snd_pcm_substream *substream)
 	return result;
 }
 
-static int snd_pcm_hw_free(struct snd_pcm_substream *substream)
+static int snd_pcm_hw_free(struct snd_pcm_substream *substream, bool check_mmap)
 {
 	struct snd_pcm_runtime *runtime;
 	int result;
@@ -853,7 +854,7 @@ static int snd_pcm_hw_free(struct snd_pcm_substream *substream)
 		return -EBADFD;
 	}
 	snd_pcm_stream_unlock_irq(substream);
-	if (atomic_read(&substream->mmap_count))
+	if (check_mmap && atomic_read(&substream->mmap_count))
 		return -EBADFD;
 	result = do_hw_free(substream);
 	snd_pcm_set_state(substream, SNDRV_PCM_STATE_OPEN);
@@ -1818,7 +1819,7 @@ int snd_pcm_extended_suspend_all(struct snd_pcm *pcm)
 			if (err < 0 && err != -EBUSY)
 				return err;
 
-			err = snd_pcm_hw_free(substream);
+			err = snd_pcm_hw_free(substream, false);
 			if (err < 0 && err != -EBUSY)
 				return err;
 		}
@@ -1858,7 +1859,7 @@ int snd_pcm_extended_resume_all(struct snd_pcm *pcm)
 				continue;
 
 			/* restore saved hw_params */
-			err = snd_pcm_hw_params(substream, NULL);
+			err = snd_pcm_hw_params(substream, NULL, false);
 			if (err < 0 && err != -EBUSY)
 				return err;
 
@@ -3339,7 +3340,7 @@ static int snd_pcm_common_ioctl(struct file *file,
 	case SNDRV_PCM_IOCTL_HW_PARAMS:
 		return snd_pcm_hw_params_user(substream, arg);
 	case SNDRV_PCM_IOCTL_HW_FREE:
-		return snd_pcm_hw_free(substream);
+		return snd_pcm_hw_free(substream, true);
 	case SNDRV_PCM_IOCTL_SW_PARAMS:
 		return snd_pcm_sw_params_user(substream, arg);
 	case SNDRV_PCM_IOCTL_STATUS32:
@@ -3452,7 +3453,7 @@ int snd_pcm_kernel_ioctl(struct snd_pcm_substream *substream,
 		return result < 0 ? result : 0;
 	}
 	case SNDRV_PCM_IOCTL_HW_PARAMS:
-		return snd_pcm_hw_params(substream, arg);
+		return snd_pcm_hw_params(substream, arg, true);
 	case SNDRV_PCM_IOCTL_SW_PARAMS:
 		return snd_pcm_sw_params(substream, arg);
 	case SNDRV_PCM_IOCTL_PREPARE:
@@ -4085,7 +4086,7 @@ static int snd_pcm_hw_params_old_user(struct snd_pcm_substream *substream,
 	}
 
 	snd_pcm_hw_convert_from_old_params(params, oparams);
-	err = snd_pcm_hw_params(substream, params);
+	err = snd_pcm_hw_params(substream, params, true);
 	if (err < 0)
 		goto out_old;
 

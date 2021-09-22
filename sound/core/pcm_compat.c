@@ -255,7 +255,7 @@ static int snd_pcm_ioctl_hw_params_compat(struct snd_pcm_substream *substream,
 	if (refine)
 		err = snd_pcm_hw_refine(substream, data);
 	else
-		err = snd_pcm_hw_params(substream, data);
+		err = snd_pcm_hw_params(substream, data, true);
 	if (err < 0)
 		goto error;
 	if (copy_to_user(data32, data, sizeof(*data32)) ||

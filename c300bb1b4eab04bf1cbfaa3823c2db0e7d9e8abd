@@ -304,6 +304,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd4c385d_43e9ceb1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-23T22:12:25Z",
+      "side": 1,
+      "message": "This is my regulator node\n\n```\n        pp3300_fp:\n        pp3300_fp_ls:\n        pp3300_mcu: pp3300-fp-regulator {\n                compatible \u003d \"regulator-fixed\";\n                regulator-name \u003d \"pp3300_fp\";\n\n                regulator-min-microvolt \u003d \u003c3300000\u003e;\n                regulator-max-microvolt \u003d \u003c3300000\u003e;\n\n                regulator-boot-on;\n                regulator-always-on;\n\n                pinctrl-names \u003d \"default\";\n                pinctrl-0 \u003d \u003c\u0026en_fp_rails\u003e;\n\n                vin-supply \u003d \u003c\u0026pp3300_z1\u003e;\n        };\n```\n\nNote that there isn\u0027t any gpio property.\n\nLater on I have this pinctrl properties\n\n```\n        en_fp_rails: en-fp-rails {\n                pins \u003d \"gpio42\";\n                drive-strength \u003d \u003c2\u003e;\n                output-high;\n                bias-disable;\n        };\n```\n\nwhich will match what the BIOS sets this pin to, i.e. enabled out of boot. We never turn it off, except for when the userspace flashing script wants to toggle the gpio because things have gone terribly wrong and the MCU isn\u0027t responding anymore.\n\nI also have this for the other fpmcu gpios\n\n```\n        fpmcu_boot0: fpmcu-boot0 {\n                pins \u003d \"gpio77\";\n                function \u003d \"gpio\";\n                output-low;\n                bias-disable;\n        };\n\n        fp_rst_l: fp-rst-l {\n                pins \u003d \"gpio78\";\n                function \u003d \"gpio\";\n                output-high;\n                bias-disable;\n        };\n```\n\nwhich again matches the gpio state out of the bios. Userspace can still control all these pins as long as a kernel driver isn\u0027t claiming the actual gpio. So we can have pinctrl set some sane default values and then userspace can do whatever it wants later.",
+      "parentUuid": "58479fa0_bacb3698",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26ae95d_66b5d56a",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 16

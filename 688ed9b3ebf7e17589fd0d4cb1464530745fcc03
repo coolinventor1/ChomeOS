@@ -16,6 +16,24 @@
       "message": "Do the three lines need to be removed?",
       "revId": "688ed9b3ebf7e17589fd0d4cb1464530745fcc03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370a1f93_30df34e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-23T09:39:58Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e23c0c3a_96058820",
+      "revId": "688ed9b3ebf7e17589fd0d4cb1464530745fcc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

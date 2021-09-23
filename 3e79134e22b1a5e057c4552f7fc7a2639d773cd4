@@ -22,6 +22,30 @@
       },
       "revId": "3e79134e22b1a5e057c4552f7fc7a2639d773cd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135ca3d9_ddcea0da",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-23T17:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5dad87_957d57bd",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "3e79134e22b1a5e057c4552f7fc7a2639d773cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

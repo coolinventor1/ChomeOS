@@ -850,6 +850,16 @@ static u16 skl_get_module_param_size(struct skl_dev *skl,
 
 	case SKL_MODULE_TYPE_MIXER:
 	case SKL_MODULE_TYPE_KPB:
+<<<<<<< HEAD   (2aaef1 CHROMIUM: Bluetooth: Fix for LE mouse lag issue on StP)
+=======
+		return sizeof(struct skl_base_cfg);
+
+	default:
+		/*
+		 * return only base cfg when no specific module type is
+		 * specified
+		 */
+>>>>>>> BRANCH (07e5f2 Linux 5.4.148)
 		return sizeof(struct skl_base_cfg);
 
 	case SKL_MODULE_TYPE_ALGO:
@@ -909,6 +919,13 @@ static int skl_set_module_format(struct skl_dev *skl,
 
 	case SKL_MODULE_TYPE_MIXER:
 	case SKL_MODULE_TYPE_KPB:
+<<<<<<< HEAD   (2aaef1 CHROMIUM: Bluetooth: Fix for LE mouse lag issue on StP)
+=======
+		skl_set_base_module_format(skl, module_config, *param_data);
+		break;
+
+	default:
+>>>>>>> BRANCH (07e5f2 Linux 5.4.148)
 		skl_set_base_module_format(skl, module_config, *param_data);
 		break;
 

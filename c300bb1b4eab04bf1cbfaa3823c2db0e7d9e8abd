@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6899325d_9b91d69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:54:15Z",
+      "side": 1,
+      "message": "I didn\u0027t fix all of them, but I picked the low hanging fruits.",
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3febfec_f2b344c3",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe825271_10be3f93",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3febfec_f2b344c3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fbef8fb_ae4edc55",
@@ -37,6 +78,30 @@
       "writtenOn": "2021-09-16T00:04:20Z",
       "side": 1,
       "message": "should be uart7? I\u0027ll also note that this is sort of a crazy design. We can have at most 3 serial aliases in DT and then the driver complains. Why does it have an array of ports (see qcom_geni_uart_ports[])",
+      "range": {
+        "startLine": 77,
+        "startChar": 13,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ee9698_791da287",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fbef8fb_ae4edc55",
       "range": {
         "startLine": 77,
         "startChar": 13,
@@ -83,6 +148,30 @@
       "writtenOn": "2021-09-01T05:18:53Z",
       "side": 1,
       "message": "The BIOS is going to be the one that enables this regulator by driving the GPIO high pretty early in the boot sequence. Due to how the fingerprint team wants to toggle this regulator on/off during flashing, we actually need to remove control from the regulator here. Removing these two lines will achieve that. Similarly we shouldn\u0027t control this gpio from the pp1800_fp regulator either.\n\nI think modeling it as a fixed regulator that\u0027s always on and boot enabled is actually better though and improves on coachz (where we essentially ignored it). It matches the bootloader state and we can look at the DTS and know what gpio enables the regulator and bias the pin properly. So please add the two properties to indicate this regulator is always on and enabled in the bootloader. Also, please add output-high to the pinctrl node `en_fp_rails` so that the gpio is for certain high when this regulator is probed. That should help us make sure the regulator is enabled even if the BIOS isn\u0027t doing it. When the BIOS starts doing it it will be a no-op. \n\nWe can ignore the fact that userspace is going to drive it low when it is flashed  by the flash_fp_mcu script. That happens rarely, but we don\u0027t have a way to expose regulator control to userspace.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dbc5f0_a6cb39a1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:54:15Z",
+      "side": 1,
+      "message": "Can userspace still access this GPIO and override the regulator? I thought that the pinctrl subsystem didn\u0027t allow that?\n\nIf we consider this line to be something only userspace knows about then I think the best we can do is make the name an ABI like AP_FLASH_WP_L and then we _don\u0027t_ model the regulator at all.",
+      "parentUuid": "9912e57f_029943e3",
       "range": {
         "startLine": 176,
         "startChar": 0,
@@ -186,6 +275,24 @@
       "writtenOn": "2021-09-21T23:50:08Z",
       "side": 1,
       "message": "Needs\n```\npins \u003d \"gpio91\";\n```\nAfter CL:3174459",
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d048eafa_52909d93",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3337ade8_bc715110",
       "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -280,6 +280,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58479fa0_bacb3698",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-23T21:28:13Z",
+      "side": 1,
+      "message": "Right. Make the regulator not hold the pins, but still have the pinctrl and then treat it as an always on regulator. That\u0027s the idea. Let me quadruple confirm.",
+      "parentUuid": "06c4e187_533dbb11",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26ae95d_66b5d56a",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 16

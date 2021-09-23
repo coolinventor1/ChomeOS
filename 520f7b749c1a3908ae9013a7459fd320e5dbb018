@@ -106,6 +106,24 @@
       "parentUuid": "25a73d8d_1e7c7767",
       "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8f83bb_0bea722e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-23T03:12:05Z",
+      "side": 1,
+      "message": "continue previous, I use \"CHROMIUM: config: enable sof-cs42l42 as module\" https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3168977 \n instead of \"enable cs42l42 support on jsl\"\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3168975/1.",
+      "parentUuid": "f495b31f_072395aa",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

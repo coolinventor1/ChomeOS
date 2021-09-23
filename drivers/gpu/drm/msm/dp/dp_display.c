@@ -10,6 +10,7 @@
 #include <linux/component.h>
 #include <linux/of_irq.h>
 #include <linux/delay.h>
+#include <drm/drm_panel.h>
 
 #include "msm_drv.h"
 #include "msm_kms.h"
@@ -118,41 +119,43 @@ struct dp_display_private {
 	struct dp_audio *audio;
 };
 
+struct msm_dp_config_desc {
+	phys_addr_t io_start;
+	unsigned int connector_type;
+};
+
 struct msm_dp_config {
-	phys_addr_t io_start[3];
+	struct msm_dp_config_desc desc[3];
 	size_t num_dp;
 };
 
 static const struct msm_dp_config sc7180_dp_cfg = {
-	.io_start = { 0x0ae90000 },
+	.desc = { { 0x0ae90000, DRM_MODE_CONNECTOR_DisplayPort } },
 	.num_dp = 1,
 };
 
 static const struct msm_dp_config sc8180x_dp_cfg = {
-	.io_start = { 0xae90000, 0xae98000, 0 },
+	.desc = {
+		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
+		{ 0xae98000, DRM_MODE_CONNECTOR_DisplayPort },
+		{ 0xae9a000, DRM_MODE_CONNECTOR_eDP },
+	},
 	.num_dp = 3,
 };
 
-static const struct msm_dp_config sc8180x_edp_cfg = {
-	.io_start = { 0, 0, 0xae9a000 },
-	.num_dp = 3,
-};
-
-static const struct msm_dp_config sc7280_edp_cfg = {
-	.io_start = { 0xaea0000, 0 },
-	.num_dp = 2,
-};
-
-static const struct msm_dp_config sc7280_dp_cfg = { 
-	.io_start = { 0, 0xae90000 },
+static const struct msm_dp_config sc7280_dp_cfg = {
+	.desc = {
+		{ 0xaea0000, DRM_MODE_CONNECTOR_eDP },
+		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
+	},
 	.num_dp = 2,
 };
 
 static const struct of_device_id dp_dt_match[] = {
 	{ .compatible = "qcom,sc7180-dp", .data = &sc7180_dp_cfg },
 	{ .compatible = "qcom,sc8180x-dp", .data = &sc8180x_dp_cfg },
-	{ .compatible = "qcom,sc8180x-edp", .data = &sc8180x_edp_cfg },
-	{ .compatible = "qcom,sc7280-edp", .data = &sc7280_edp_cfg },
+	{ .compatible = "qcom,sc8180x-edp", .data = &sc8180x_dp_cfg },
+	{ .compatible = "qcom,sc7280-edp", .data = &sc7280_dp_cfg },
 	{ .compatible = "qcom,sc7280-dp", .data = &sc7280_dp_cfg },
 	{}
 };
@@ -256,6 +259,7 @@ static int dp_display_bind(struct device *dev, struct device *master,
 		goto end;
 	}
 
+	dp->dp_display.drm_panel = dp->parser->drm_panel;
 	dp->aux->drm_dev = drm;
 	rc = dp_aux_register(dp->aux);
 	if (rc) {
@@ -420,7 +424,7 @@ static int dp_display_usbpd_configure_cb(struct device *dev)
 {
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
 
-	dp_display_host_init(dp, false);
+	dp_display_host_init(dp, true);
 
 	return dp_display_process_hpd_high(dp);
 }
@@ -844,8 +848,10 @@ static int dp_display_set_mode(struct msm_dp *dp_display,
 	return 0;
 }
 
-static int dp_display_prepare(struct msm_dp *dp)
+static int dp_display_prepare(struct msm_dp *dp_display)
 {
+	drm_panel_prepare(dp_display->drm_panel);
+
 	return 0;
 }
 
@@ -864,6 +870,8 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 	rc = dp_ctrl_on_stream(dp->ctrl);
 	if (!rc)
 		dp_display->power_on = true;
+
+	drm_panel_enable(dp_display->drm_panel);
 
 	return rc;
 }
@@ -894,6 +902,8 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 	if (!dp_display->power_on)
 		return 0;
 
+	drm_panel_disable(dp_display->drm_panel);
+
 	/* wait only if audio was enabled */
 	if (dp_display->audio_enabled) {
 		/* signal the disconnect event */
@@ -919,8 +929,10 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 	return 0;
 }
 
-static int dp_display_unprepare(struct msm_dp *dp)
+static int dp_display_unprepare(struct msm_dp *dp_display)
 {
+	drm_panel_unprepare(dp_display->drm_panel);
+
 	return 0;
 }
 
@@ -1161,7 +1173,7 @@ static irqreturn_t dp_display_irq_handler(int irq, void *dev_id)
 
 	hpd_isr_status = dp_catalog_hpd_get_intr_status(dp->catalog);
 
-	DRM_DEBUG_DP("hpd isr status=%#x\n", hpd_isr_status);
+	pr_info("DOUG: hpd isr status=%#08x\n", hpd_isr_status);
 	if (hpd_isr_status & 0x0F) {
 		/* hpd related interrupts */
 		if (hpd_isr_status & DP_DP_HPD_PLUG_INT_MASK)
@@ -1235,7 +1247,7 @@ static int dp_display_get_id(struct platform_device *pdev)
 		return -EINVAL;
 
 	for (i = 0; i < cfg->num_dp; i++) {
-		if (cfg->io_start[i] == res->start)
+		if (cfg->desc[i].io_start == res->start)
 			return i;
 	}
 
@@ -1247,6 +1259,7 @@ static int dp_display_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 	struct dp_display_private *dp;
+	const struct msm_dp_config *cfg;
 
 	if (!pdev || !pdev->dev.of_node) {
 		DRM_ERROR("pdev not found\n");
@@ -1257,9 +1270,12 @@ static int dp_display_probe(struct platform_device *pdev)
 	if (!dp)
 		return -ENOMEM;
 
+	cfg = of_device_get_match_data(&pdev->dev);
 	dp->id = dp_display_get_id(pdev);
+	dev_info(&pdev->dev, "swboyd: get id for %px gives %d\n", &dp->dp_display, dp->id);
 	if (dp->id < 0)
 		return -EINVAL;
+	dp->dp_display.connector_type = cfg->desc[dp->id].connector_type;
 
 	dp->pdev = pdev;
 	dp->name = "drm_dp";
@@ -1443,9 +1459,16 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
+	// Need to run the kthread regardless of hpd being anything beyond a
+	// simple high/low
 	dp_hpd_event_setup(dp);
 
-	dp_add_event(dp, EV_HPD_INIT_SETUP, 0, dp->id * 10);
+	if (of_property_read_bool(dp->pdev->dev.of_node, "no-hpd")) {
+		enable_irq(dp->irq);
+		dp_hpd_connect(dp->usbpd, true);
+	} else {
+		dp_add_event(dp, EV_HPD_INIT_SETUP, 0, dp->id * 10);
+	}
 }
 
 void msm_dp_debugfs_init(struct msm_dp *dp_display, struct drm_minor *minor)
@@ -1488,6 +1511,7 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 		return ret;
 	}
 
+	pr_info("swboyd: the encoder for %px is %px\n", dp_display, encoder);
 	dp_display->encoder = encoder;
 
 	dp_display->connector = dp_drm_connector_init(dp_display);
@@ -1514,6 +1538,8 @@ int msm_dp_display_enable(struct msm_dp *dp, struct drm_encoder *encoder)
 		DRM_ERROR("invalid params\n");
 		return -EINVAL;
 	}
+
+	pr_info("swboyd: enable %px\n", dp_display);
 
 	mutex_lock(&dp_display->event_mutex);
 

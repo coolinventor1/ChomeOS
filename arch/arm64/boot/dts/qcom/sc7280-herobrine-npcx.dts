@@ -19,6 +19,7 @@
 
 &edp_panel {
 	compatible = "boe,nv133fhm-n62";
+	no-hpd;
 };
 
 ap_ts_pen: &i2c13 {
@@ -41,8 +42,14 @@ ap_ts_pen: &i2c13 {
 	};
 };
 
+&msm_dp {
+	status = "okay";
+	no-hpd;
+};
+
 &msm_edp {
 	status = "okay";
+	no-hpd;
 };
 
 &sdhc_2 {

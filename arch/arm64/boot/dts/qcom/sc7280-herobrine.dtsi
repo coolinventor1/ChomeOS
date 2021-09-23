@@ -116,7 +116,6 @@
 		vin-supply = <&ppvar_sys>;
 	};
 
-	pp3300_sensor:
 	pp3300_z1: pp3300-z1-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_z1";
@@ -161,6 +160,7 @@
 		pinctrl-0 = <&en_pp3300_dx_edp>;
 
 		vin-supply = <&pp3300_z1>;
+		regulator-always-on;
 	};
 
 	pp3300_fp:
@@ -172,8 +172,9 @@
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 
-		gpio = <&tlmm 42 GPIO_ACTIVE_HIGH>;
-		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+
 		pinctrl-names = "default";
 		pinctrl-0 = <&en_fp_rails>;
 
@@ -596,6 +597,7 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		pp3300_sensor:
 		pp3300_sar:
 		vreg_l3c: ldo3 {
 			regulator-min-microvolt = <2800000>;
@@ -707,6 +709,10 @@
 };
 */
 
+&edp_phy {
+	status = "okay";
+};
+
 /* TODO: display stuff */
 
 &gpi_dma0 {
@@ -762,6 +768,7 @@ ap_tp_i2c: &i2c1 {
 };
 
 ap_sar_sensor_i2c: &i2c2 {
+	status = "okay";
 	clock-frequency = <400000>;
 
 	ap_sar_sensor: proximity@28 {
@@ -777,6 +784,7 @@ ap_sar_sensor_i2c: &i2c2 {
 		vdd-supply = <&pp3300_sensor>;
 		svdd-supply = <&pp1800_prox>;
 
+		status = "okay";
 		label = "proximity-wifi";
 	};
 };
@@ -798,13 +806,7 @@ ap_h1_i2c: &i2c12 {
 };
 
 &msm_edp {
-	// HACK: sc7280.dtsi is crap
-	/delete-property/panel-en-gpio;
-
-	panel-hpd-gpio = <&tlmm 18 GPIO_PULL_DOWN>;
-	panel-bklt-gpio = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>;
-	panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
-
+	data-lanes = <0 1>;
 	ports {
 		port@1 {
 			reg = <1>;
@@ -860,6 +862,15 @@ ap_h1_i2c: &i2c12 {
 // 	status = "okay";
 // };
 //
+
+&mdp {
+	status = "okay";
+};
+
+&mdss {
+ 	status = "okay";
+};
+
 // &mdss_dp {
 // 	status = "okay";
 // 	pinctrl-names = "default";
@@ -868,6 +879,12 @@ ap_h1_i2c: &i2c12 {
 // 	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
 // 	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
 // };
+
+&msm_dp {
+ 	data-lanes = <0 1>;
+ 	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
+ 	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+};
 
 &pcie1 {
         status = "okay";
@@ -944,7 +961,7 @@ ap_h1_i2c: &i2c12 {
 };
 
 &remoteproc_mpss {
-	status = "okay"; // TODO: LTE only?
+	status = "disabled"; // TODO: LTE only?
 	compatible = "qcom,sc7280-mss-pil";
 	iommus = <&apps_smmu 0x488 0x7>, <&apps_smmu 0x124 0x0>;
 	memory-region = <&mba_mem &mpss_mem>;
@@ -1029,7 +1046,8 @@ ap_ec_spi: &spi8 {
 };
 
 ap_spi_fp: &spi11 {
-	pinctrl-0 = <&qup_spi11_cs_gpio_init_high>, <&qup_spi11_cs_gpio>;
+	status = "okay";
+	pinctrl-0 = <&qup_spi11_cs_gpio_init_high>, <&qup_spi11_data_clk>, <&qup_spi11_cs_gpio>;
 	cs-gpios = <&tlmm 47 GPIO_ACTIVE_LOW>;
 
 	cros_ec_fp: ec@0 {
@@ -1038,7 +1056,7 @@ ap_spi_fp: &spi11 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <61 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&fp_to_ap_irq_l>;
+		pinctrl-0 = <&fp_to_ap_irq_l>, <&fp_rst_l>, <&fpmcu_boot0>;
 		spi-max-frequency = <3000000>;
 	};
 };
@@ -1383,6 +1401,7 @@ ap_spi_fp: &spi11 {
 	en_fp_rails: en-fp-rails {
 		pins = "gpio42";
 		drive-strength = <2>;
+		output-high;
 		bias-disable;
 	};
 
@@ -1405,6 +1424,20 @@ ap_spi_fp: &spi11 {
 		function = "gpio";
 		drive-strength = <2>;
 		/* Has external pulldown */
+		bias-disable;
+	};
+
+	fpmcu_boot0: fpmcu-boot0 {
+		pins = "gpio77";
+		function = "gpio";
+		output-low;
+		bias-disable;
+	};
+
+	fp_rst_l: fp-rst-l {
+		pins = "gpio78";
+		function = "gpio";
+		output-high;
 		bias-disable;
 	};
 

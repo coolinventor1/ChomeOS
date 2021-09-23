@@ -88,6 +88,24 @@
       "parentUuid": "4c01aee4_d7e3f198",
       "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f495b31f_072395aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-09-23T03:09:46Z",
+      "side": 1,
+      "message": "I verified brya rt5682+max98357 in adl (i2s) , the audio sound works fine in youtube playing , UI audio record, commands:arecord /aplay , cras_test_clinet, evtest check headset plug in/out status,",
+      "parentUuid": "25a73d8d_1e7c7767",
+      "revId": "520f7b749c1a3908ae9013a7459fd320e5dbb018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

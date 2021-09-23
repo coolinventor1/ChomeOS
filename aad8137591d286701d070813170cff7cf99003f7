@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a311075_aea122c3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-23T01:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc69915b_4e1e164b",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f719a54e_9fd336a5",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "OK, thanks.\nI\u0027ll just define this pin config node separately.",
       "parentUuid": "22718130_5db61d52",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "aad8137591d286701d070813170cff7cf99003f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c235d064_ac007cdd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-23T01:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09df4686_ce5735d9",
       "range": {
         "startLine": 93,
         "startChar": 0,

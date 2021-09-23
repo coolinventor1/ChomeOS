@@ -328,6 +328,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7c23bae_a292f858",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T22:18:03Z",
+      "side": 1,
+      "message": "Ah, OK. I see what you\u0027re saying. It\u0027s a little awkward, but I guess I don\u0027t have a better solution. Please at least put a big WARNING comment in the dts explaining why the gpio isn\u0027t listed there because otherwise someone later is going to think it\u0027s an oversight and going to add it back in.",
+      "parentUuid": "dd4c385d_43e9ceb1",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26ae95d_66b5d56a",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 16

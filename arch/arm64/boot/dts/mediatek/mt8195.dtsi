@@ -28,6 +28,7 @@
 		dpi1 = &disp_dpi1;
 		dp-intf0 = &dp_intf0;
 		dp-intf1 = &dp_intf1;
+		ethdr0 = &ethdr0;
 		gce0 = &gce0;
 		gce1 = &gce1;
 		mutex0 = &mutex;
@@ -3486,7 +3487,7 @@
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE3_DL_ASYNC>;
 		};
 
-		merge5: disp_vpp_merge5@1c110000 {
+		merge5: disp_vpp_merge@1c110000 {
 			compatible = "mediatek,mt8195-disp-merge";
 			reg = <0 0x1c110000 0 0x1000>;
 			interrupts = <GIC_SPI 507 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -3499,7 +3500,7 @@
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE4_DL_ASYNC>;
 		};
 
-		disp_ethdr@1c114000 {
+		ethdr0: disp_ethdr@1c114000 {
 			compatible = "mediatek,mt8195-disp-ethdr";
 			reg = <0 0x1c114000 0 0x1000>,
 			      <0 0x1c115000 0 0x1000>,

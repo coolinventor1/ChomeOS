@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4ea3e6_f5634553",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T21:09:09Z",
+      "side": 1,
+      "message": "No need to specify `pins`",
+      "range": {
+        "startLine": 1241,
+        "startChar": 0,
+        "endLine": 1241,
+        "endChar": 17
+      },
+      "revId": "2d56eb5fd24a714ca9201b8b4bdfb01bf31efd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70022dd7_91d250e3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T21:09:09Z",
+      "side": 1,
+      "message": "No need to specify `pins`",
+      "range": {
+        "startLine": 1247,
+        "startChar": 0,
+        "endLine": 1247,
+        "endChar": 17
+      },
+      "revId": "2d56eb5fd24a714ca9201b8b4bdfb01bf31efd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

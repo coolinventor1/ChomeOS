@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b89de2e3_3f7c3ea4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-23T21:09:13Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Can userspace still access this GPIO and override the regulator? I thought that the pinctrl subsystem didn\u0027t allow that?\n\u003e \u003e \n\u003e \u003e It worked for me a couple weeks ago. You can try it by toggling the gpio from userspace to triple confirm.\n\u003e \n\u003e ```\n\u003e localhost ~ # gpioinfo gpiochip0 | grep \u0027line *42\u0027\n\u003e         line  42: \"EN_FP_RAILS\" \"pp3300-fp-regulator\" output active-high [used]\n\u003e localhost ~ # gpioset gpiochip0 42\u003d0\n\u003e gpioset: error setting the GPIO line values: Device or resource busy\n\u003e localhost ~ # gpioset gpiochip0 42\u003d1\n\u003e gpioset: error setting the GPIO line values: Device or resource busy\n\u003e ```\n\u003e \n\u003e Time for quadruple confirm, or did I do something dumb?\n\u003e \n\nOk let me quadruple confirm. Do I use the latest version of this CL?",
+      "parentUuid": "8c822cb7_fbea9181",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "c300bb1b4eab04bf1cbfaa3823c2db0e7d9e8abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26ae95d_66b5d56a",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 16

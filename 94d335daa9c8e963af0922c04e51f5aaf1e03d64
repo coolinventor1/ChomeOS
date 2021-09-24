@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ace8eb_c3438967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1484568
+      },
+      "writtenOn": "2021-09-24T02:52:29Z",
+      "side": 1,
+      "message": "seperate dtsi, cherry-dtsi, flavour.config to independent patches",
+      "revId": "94d335daa9c8e963af0922c04e51f5aaf1e03d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

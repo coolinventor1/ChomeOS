@@ -69,6 +69,23 @@
       "parentUuid": "9d9d3ba9_8940191c",
       "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fb970a_869c0d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505104
+      },
+      "writtenOn": "2021-09-24T10:02:04Z",
+      "side": 1,
+      "message": "As the discussion with Evan and Edward, this change is already landed in TOT, it should be ok not to land in R94 for end user.\n\nHi Derek, please help abandon this CL. Thanks!",
+      "revId": "96b7bd2e468ba4e3b80deb09d24f9872452f8a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

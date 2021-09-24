@@ -34,7 +34,11 @@
 #include <linux/fb.h>
 #include <linux/fbcon.h>
 #include <linux/mem_encrypt.h>
+<<<<<<< HEAD   (b59adb UPSTREAM: drm/msm/dpu: make dpu_hw_ctl_clear_all_blendstages)
 #include <linux/pci.h>
+=======
+#include <linux/overflow.h>
+>>>>>>> BRANCH (8ea4f7 Linux 4.14.247)
 
 #include <asm/fb.h>
 
@@ -984,6 +988,7 @@ fb_set_var(struct fb_info *info, struct fb_var_screeninfo *var)
 	if ((var->activate & FB_ACTIVATE_FORCE) ||
 	    memcmp(&info->var, var, sizeof(struct fb_var_screeninfo))) {
 		u32 activate = var->activate;
+		u32 unused;
 
 		/* When using FOURCC mode, make sure the red, green, blue and
 		 * transp fields are set to 0.
@@ -1006,6 +1011,11 @@ fb_set_var(struct fb_info *info, struct fb_var_screeninfo *var)
 
 		/* bitfill_aligned() assumes that it's at least 8x8 */
 		if (var->xres < 8 || var->yres < 8)
+			return -EINVAL;
+
+		/* Too huge resolution causes multiplication overflow. */
+		if (check_mul_overflow(var->xres, var->yres, &unused) ||
+		    check_mul_overflow(var->xres_virtual, var->yres_virtual, &unused))
 			return -EINVAL;
 
 		ret = info->fbops->fb_check_var(var, info);

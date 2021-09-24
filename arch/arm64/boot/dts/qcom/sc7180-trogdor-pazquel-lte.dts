@@ -7,6 +7,7 @@
 
 #include "sc7180-trogdor-pazquel.dts"
 #include "sc7180-trogdor-lte-sku.dtsi"
+#include "sc7180-trogdor-ti-sn65dsi86.dtsi"
 
 / {
 	model = "Google Pazquel with LTE";

@@ -7,6 +7,7 @@
 
 #include "sc7180-trogdor-r1.dts"
 #include "sc7180-trogdor-lte-sku.dtsi"
+#include "sc7180-trogdor-ti-sn65dsi86.dtsi"
 
 / {
 	model = "Google Trogdor (rev1) with LTE";

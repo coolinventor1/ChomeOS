@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb43f2b_2dfaf6e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2021-09-24T21:54:46Z",
+      "side": 1,
+      "message": "Taking fix (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3182628) rather than revert.",
+      "revId": "b2d98c2c4fb29d5e9a59ee35a9b51803f7961c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

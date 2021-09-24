@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "382c4b6c_9a51cc38",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-24T02:21:07Z",
+      "side": 1,
+      "message": "Please take a look at CL:3180481. I\u0027m not sure if there is a better way to properly refactor sn65dsi86 stuff.",
+      "parentUuid": "6c177433_d152d990",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55b97eaf_f8708587",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
         "patchSetId": 2

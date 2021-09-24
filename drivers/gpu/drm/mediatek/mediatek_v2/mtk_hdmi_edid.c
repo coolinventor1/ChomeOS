@@ -12,13 +12,13 @@ unsigned char mtk_edid_log = 1;
 
 #define HDMI_EDID_LOG(fmt, arg...) \
 	do {	if (mtk_edid_log) { \
-		pr_info("[HDMI][EDID] %s,%d "fmt, __func__, __LINE__, ##arg); \
+		pr_debug("[HDMI][EDID] %s,%d "fmt, __func__, __LINE__, ##arg); \
 		} \
 	} while (0)
 
 #define HDMI_EDID_FUNC()	\
 	do {	if (mtk_edid_log) \
-		pr_info("[HDMI][EDID] %s\n", __func__); \
+		pr_debug("[HDMI][EDID] %s\n", __func__); \
 	} while (0)
 
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6307b87_2c0ecf7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2021-09-24T21:54:59Z",
+      "side": 1,
+      "message": "LGTM. Given the test board is under development, failures should not be blocker for core64.",
+      "revId": "e02736b6f105629bdedf3c3c973f6317db22a5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

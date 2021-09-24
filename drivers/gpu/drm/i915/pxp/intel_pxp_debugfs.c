@@ -6,7 +6,7 @@
 #include <linux/debugfs.h>
 #include <drm/drm_print.h>
 
-#include "gt/debugfs_gt.h"
+#include "gt/intel_gt_debugfs.h"
 #include "pxp/intel_pxp.h"
 #include "pxp/intel_pxp_irq.h"
 #include "i915_drv.h"
@@ -27,7 +27,7 @@ static int pxp_info_show(struct seq_file *m, void *data)
 
 	return 0;
 }
-DEFINE_GT_DEBUGFS_ATTRIBUTE(pxp_info);
+DEFINE_INTEL_GT_DEBUGFS_ATTRIBUTE(pxp_info);
 
 static int pxp_terminate_get(void *data, u64 *val)
 {
@@ -58,7 +58,7 @@ static int pxp_terminate_set(void *data, u64 val)
 DEFINE_SIMPLE_ATTRIBUTE(pxp_terminate_fops, pxp_terminate_get, pxp_terminate_set, "%llx\n");
 void intel_pxp_debugfs_register(struct intel_pxp *pxp, struct dentry *gt_root)
 {
-	static const struct debugfs_gt_file files[] = {
+	static const struct intel_gt_debugfs_file files[] = {
 		{ "info", &pxp_info_fops, NULL },
 		{ "terminate_state", &pxp_terminate_fops, NULL },
 	};

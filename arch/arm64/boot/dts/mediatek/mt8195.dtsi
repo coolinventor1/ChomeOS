@@ -2643,7 +2643,7 @@
 			clock-names = "apb", "smi", "gals0";
 			mediatek,smi = <&smi_common_vpp>;
 			mediatek,smi_sub_common;
-			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_IMG>;
 		};
 
 		smi_sub_common_img1_3x1: smi@15003000 {
@@ -2655,7 +2655,7 @@
 			clock-names = "apb", "smi", "gals0";
 			mediatek,smi = <&smi_common_vdo>;
 			mediatek,smi_sub_common;
-			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_IMG>;
 		};
 
 		imgsys1_dip_top: syscon@15110000 {

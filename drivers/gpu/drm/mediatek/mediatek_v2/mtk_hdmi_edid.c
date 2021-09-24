@@ -8,7 +8,7 @@
 #include "mtk_hdmi_edid.h"
 #include "mtk_hdmi_hdcp.h"
 
-unsigned char mtk_edid_log = 1;
+unsigned char mtk_edid_log = 0;
 
 #define HDMI_EDID_LOG(fmt, arg...) \
 	do {	if (mtk_edid_log) { \

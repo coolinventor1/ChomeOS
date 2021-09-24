@@ -42,6 +42,8 @@
 #include <linux/dma-buf.h>
 #include <linux/sizes.h>
 
+#include <drm/drm_drv.h>
+
 #include <drm/ttm/ttm_bo_api.h>
 #include <drm/ttm/ttm_bo_driver.h>
 #include <drm/ttm/ttm_placement.h>
@@ -73,6 +75,27 @@ static int amdgpu_ttm_init_on_chip(struct amdgpu_device *adev,
 {
 	return ttm_range_man_init(&adev->mman.bdev, type,
 				  false, size_in_page);
+}
+
+static const struct vm_operations_struct amdgpu_ttm_vm_ops = {
+	.fault = ttm_bo_vm_fault, // amdgpu_ttm_fault,
+	.open = ttm_bo_vm_open,
+	.close = ttm_bo_vm_close,
+	.access = ttm_bo_vm_access
+};
+
+int amdgpu_mmap(struct file *filp, struct vm_area_struct *vma)
+{
+	struct drm_file *file_priv = filp->private_data;
+	struct amdgpu_device *adev = drm_to_adev(file_priv->minor->dev);
+	int r;
+
+	r = ttm_bo_mmap(filp, vma, &adev->mman.bdev);
+	if (unlikely(r != 0))
+		return r;
+
+	vma->vm_ops = &amdgpu_ttm_vm_ops;
+	return 0;
 }
 
 /**

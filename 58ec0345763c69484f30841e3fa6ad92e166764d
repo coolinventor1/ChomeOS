@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ca1efe_418517d5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-24T04:40:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "382c4b6c_9a51cc38",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "58ec0345763c69484f30841e3fa6ad92e166764d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55b97eaf_f8708587",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
         "patchSetId": 2

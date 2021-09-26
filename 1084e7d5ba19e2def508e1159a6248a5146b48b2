@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70244d25_a229ad7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-26T22:08:11Z",
+      "side": 1,
+      "message": "bug id seems to be completely wrong ???",
+      "revId": "1084e7d5ba19e2def508e1159a6248a5146b48b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

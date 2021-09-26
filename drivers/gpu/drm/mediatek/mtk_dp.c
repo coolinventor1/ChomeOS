@@ -31,6 +31,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
 #include <drm/drm_dp_helper.h>
+#include <drm/drm_dp_mst_helper.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/mediatek_drm.h>
@@ -1700,7 +1701,7 @@ static void mtk_dp_update_plugged_status(struct mtk_dp *mtk_dp)
 	bool connected;
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
-	connected = mhal_DPTx_GetHPDPinLevel(mtk_dp);
+	connected = mtk_dp->enabled ? mhal_DPTx_GetHPDPinLevel(mtk_dp) : false;
 	if (mtk_dp->plugged_cb && mtk_dp->codec_dev)
 		mtk_dp->plugged_cb(mtk_dp->codec_dev, connected);
 	mutex_unlock(&mtk_dp->update_plugged_status_lock);
@@ -1786,17 +1787,32 @@ static enum drm_connector_status mtk_dp_conn_detect(struct drm_connector *conn,
 static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
-	enum drm_connector_status ret;
+	int ret;
+	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+	enum drm_connector_status hw_status;
 
-	ret = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected :
-			connector_status_disconnected;
-
-	dev_info(mtk_dp->dev, "%s \n", __func__, (ret == 1) ? "connected" : "disconnected");
+	hw_status = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected : connector_status_disconnected;
 
 	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
 		return connector_status_connected;
-	else
-		return ret;
+
+	if (hw_status == connector_status_connected) {
+		ret = drm_dp_read_dpcd_caps(&mtk_dp->aux, dpcd);
+		if (ret < 0)
+			return connector_status_disconnected;
+
+		if (drm_dp_read_mst_cap(&mtk_dp->aux, dpcd)) {
+			if ((dpcd[DP_DPCD_REV] >= DP_DPCD_REV_11) &&
+				(dpcd[DP_DOWNSTREAMPORT_PRESENT] & DP_DWN_STRM_PORT_PRESENT)) {
+				ret = drm_dp_read_sink_count(&mtk_dp->aux);
+
+				if (ret <= 0)
+					return connector_status_disconnected;
+			}
+		}
+	}
+
+	return hw_status;
 }
 
 static void mtk_dp_conn_destroy(struct drm_connector *conn)

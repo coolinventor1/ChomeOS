@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dff51c_b02cbb64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-27T06:34:13Z",
+      "side": 1,
+      "message": "nit: returned",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "8d23a5099e3b76e0b2eaeced2931246510dfd30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1392eeae_a7797cc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-27T06:34:13Z",
+      "side": 1,
+      "message": "nit: is enabled",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "8d23a5099e3b76e0b2eaeced2931246510dfd30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59b8ed7_13eb9d10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-27T06:34:13Z",
+      "side": 1,
+      "message": "nit: present",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "8d23a5099e3b76e0b2eaeced2931246510dfd30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e70c400_d4db7c5a",
@@ -14,6 +83,23 @@
       "writtenOn": "2021-09-27T06:15:48Z",
       "side": 1,
       "message": "Hi reviewers,\n\nThis is a small typo but it blocks all future MGMT commands because MGMT waits for the status of read_adv_features/remove_adv forever.\n\nPlease take a look, thanks.",
+      "revId": "8d23a5099e3b76e0b2eaeced2931246510dfd30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deacdf80_ae8c812e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-27T06:34:13Z",
+      "side": 1,
+      "message": "LGTM, nice catch!",
       "revId": "8d23a5099e3b76e0b2eaeced2931246510dfd30f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

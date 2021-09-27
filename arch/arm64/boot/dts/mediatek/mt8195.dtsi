@@ -856,8 +856,8 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_AUDIO>;
 			interrupts = <GIC_SPI 822 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>,
-				<&topckgen CLK_TOP_APLL1>,
-				<&topckgen CLK_TOP_APLL2>,
+				<&apmixedsys CLK_APMIXED_APLL1>,
+				<&apmixedsys CLK_APMIXED_APLL2>,
 				<&topckgen CLK_TOP_APLL12_DIV0>,
 				<&topckgen CLK_TOP_APLL12_DIV1>,
 				<&topckgen CLK_TOP_APLL12_DIV2>,

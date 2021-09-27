@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "141a1564_a1783e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Sure, I posted an upstream version here:\nhttps://lore.kernel.org/all/20210924165322.1.Ib7e63ae17e827ce0636a09d5dec9796043e4f80a@changeid/",
+      "parentUuid": "ea76f4ea_143cc32d",
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd336045_576dbf13",
@@ -31,6 +49,54 @@
       "writtenOn": "2021-09-24T17:03:39Z",
       "side": 1,
       "message": "You don\u0027t need this. We actually include the _dts_ above and that\u0027s already got it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0ce828_ffc59c09",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Removed in upstream.",
+      "parentUuid": "dd336045_576dbf13",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ad27d7_fbd62adb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd336045_576dbf13",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -64,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98426c4_854f8193",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-r1-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Removed in upstream.",
+      "parentUuid": "7f76a024_9fd9be7b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08c4887_ff2b1d6a",
@@ -87,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d20ac0_ab952ee4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-ti-sn65dsi86.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Right, I fixed this in upstream.",
+      "parentUuid": "b08c4887_ff2b1d6a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e926a8_de0e7a22",
@@ -100,6 +214,30 @@
       "writtenOn": "2021-09-24T17:03:39Z",
       "side": 1,
       "message": "Keep the old name. It\u0027s supposed to match the schematics and in old schematics it didn\u0027t have sn65dsi86 in the name.",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "e14806bde11d5b1db6dda3ddfa312d61430801db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff67e9a0_923c33cf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-ti-sn65dsi86.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-27T16:28:38Z",
+      "side": 1,
+      "message": "Fixed in upstream.",
+      "parentUuid": "76e926a8_de0e7a22",
       "range": {
         "startLine": 75,
         "startChar": 10,

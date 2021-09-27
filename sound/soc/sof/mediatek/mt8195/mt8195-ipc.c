@@ -72,6 +72,7 @@ static void mt8195_dsp_handle_request(struct mtk_adsp_ipi *ipi)
 {
 	struct adsp_priv *priv = adsp_ipi_get_data(ipi);
 	u32 p; /* panic code */
+	int ret;
 
 	/* Read the message from the debug box. */
 	sof_mailbox_read(priv->sdev, priv->sdev->debug_box.offset + 4,
@@ -84,7 +85,9 @@ static void mt8195_dsp_handle_request(struct mtk_adsp_ipi *ipi)
 		snd_sof_ipc_msgs_rx(priv->sdev);
 
 		/* tell DSP cmd is done */
-		adsp_ipi_send(priv->sdev, ADSP_IPI_MBOX_RSP, ADSP_IPI_OP_RSP);
+		ret = adsp_ipi_send(priv->sdev, ADSP_IPI_MBOX_RSP, ADSP_IPI_OP_RSP);
+		if (ret)
+			dev_err(priv->dev, "request send ipi failed");
 	}
 }
 
@@ -95,8 +98,7 @@ static void mt8195_dsp_handle_debug_message(struct mtk_adsp_ipi *ipi)
 	struct adsp_priv *priv = ch_info->priv;
 	struct snd_sof_dev *sdev = priv->sdev;
 
-	trace_boot_event = snd_sof_dsp_read(sdev, DSP_MBOX2_BAR,
-									   DSP_MBOX_OUT_MSG0);
+	trace_boot_event = snd_sof_dsp_read(sdev, DSP_MBOX2_BAR, DSP_MBOX_OUT_MSG0);
 }
 
 static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_reply = {
@@ -150,17 +152,23 @@ static int mt8195_mbox_startup(struct mbox_chan *chan)
 	struct platform_device *pdev;
 	int ret;
 	int irq;
-	char name[6] = {'m', 'b', 'o', 'x', ' ', 0};
+	char *name;
 
 	sdev = ch_info->priv->sdev;
 	pdev = container_of(sdev->dev, struct platform_device, dev);
 
-	name[4] = '0' + ch_info->id;
-
+	name = kasprintf(GFP_KERNEL, "mbox%d", ch_info->id);
+	dev_err(sdev->dev, "mt8195_mbox_startup mbox%d\n %s failed\n", ch_info->id, name);
+	if (!name) {
+	/* YC_TEST*/
+		dev_err(sdev->dev, "mt8195_mbox_startup mbox%d\n %s failed\n", ch_info->id, name);
+		return -ENOMEM;
+	}
 	irq = platform_get_irq_byname(pdev, name);
 	if (irq < 0) {
 		dev_err(sdev->dev, "Failed to get ipc irq\n");
-		return -ENODEV;
+		ret = -ENODEV;
+		goto err_name_free;
 	}
 
 	ret = devm_request_threaded_irq(dev, irq,
@@ -170,9 +178,12 @@ static int mt8195_mbox_startup(struct mbox_chan *chan)
 	if (ret < 0)
 		dev_err(dev, "failed to request irq %d\n", irq);
 
+err_name_free:
+	kfree(name);
 	return ret;
 }
 
+/* TODO:: implement later , cuurently no use*/
 static void mt8195_mbox_shutdown(struct mbox_chan *chan)
 {
 }
@@ -185,7 +196,6 @@ static int mt8195_mbox_send_data(struct mbox_chan *chan, void *data)
 	int dsp_mbox_bar =  DSP_MBOX0_BAR + ch_info->id;
 
 	snd_sof_dsp_write(sdev, dsp_mbox_bar, DSP_MBOX_IN_CMD, ch_info->ipi_op_val);
-
 	return 0;
 }
 

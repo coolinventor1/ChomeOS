@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright(c) 2021 Mediatek
+// Copyright(c) 2021 Mediatek Corporation. All rights reserved.
+//
+//Author: Allen-KH Cheng <allen-kh.cheng@mediatek.com>
 //
 // The Mediatek ADSP IPC implementation
 //
@@ -26,13 +28,20 @@ static void adsp_ipi_recv(struct mbox_client *c, void *mssg)
 		ipi->ops->handle_recv(ipi);
 }
 
-void adsp_ipi_send(struct snd_sof_dev *sdev, int idx, uint32_t op)
+int adsp_ipi_send(struct snd_sof_dev *sdev, int idx, uint32_t op)
 {
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 	struct adsp_mbox_ch_info *ch_info = priv->ipi[idx].chan->con_priv;
+	int ret;
 
 	ch_info->ipi_op_val = op;
-	mbox_send_message(priv->ipi[idx].chan, NULL);
+	ret = mbox_send_message(priv->ipi[idx].chan, NULL);
+	if (ret < 0) {
+		dev_err(sdev->dev, "failed to send message via mbox: %d\n", ret);
+		return ret;
+	}
+
+	return 0;
 }
 
 void adsp_ipi_request(struct snd_sof_dev *sdev, int idx, struct mtk_adsp_ipi_ops *ops)

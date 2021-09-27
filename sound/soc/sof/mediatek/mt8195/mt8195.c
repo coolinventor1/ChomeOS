@@ -45,16 +45,7 @@ static int mt8195_get_window_offset(struct snd_sof_dev *sdev, u32 id)
 
 static int mt8195_ipi_init(struct snd_sof_dev *sdev)
 {
-	int ret;
-
-	ret = mt8195_mbox_init(sdev);
-	if (ret < 0) {
-		dev_err(sdev->dev, "error: failed to init adsp ipi device:%d\n",
-			ret);
-		return ret;
-	}
-
-	return ret;
+	return mt8195_mbox_init(sdev);
 }
 
 static int mt8195_send_msg(struct snd_sof_dev *sdev,
@@ -63,9 +54,7 @@ static int mt8195_send_msg(struct snd_sof_dev *sdev,
 	sof_mailbox_write(sdev, sdev->host_box.offset, msg->msg_data,
 			  msg->msg_size);
 
-	adsp_ipi_send(sdev, ADSP_IPI_MBOX_REQ, ADSP_IPI_OP_REQ);
-
-	return 0;
+	return adsp_ipi_send(sdev, ADSP_IPI_MBOX_REQ, ADSP_IPI_OP_REQ);;
 }
 
 static int platform_parse_resource(struct platform_device *pdev, void *data)
@@ -175,7 +164,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 			return PTR_ERR(adsp->va_mboxreg[i]);
 
 		dev_dbg(dev, "[ADSP]MBOX%d pa_mboxreg:%pa, va_mboxreg:%p\n",
-			 i, &adsp->pa_mboxreg[i], adsp->va_mboxreg[i]);
+			i, &adsp->pa_mboxreg[i], adsp->va_mboxreg[i]);
 	}
 
 	return ret;
@@ -183,8 +172,8 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 
 static int adsp_sram_power_on(struct device *dev, bool val)
 {
-         void __iomem *va_dspsysreg;
-	 u32 srampool_con;
+	void __iomem *va_dspsysreg;
+	u32 srampool_con;
 
 	va_dspsysreg = devm_ioremap(dev, ADSP_SRAM_POOL_CON, 0x4);
 	if (!va_dspsysreg) {
@@ -412,15 +401,14 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 
 	adsp_clock_off(&pdev->dev);
 	adsp_sram_power_on(&pdev->dev, false);
-	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
 	adsp_genpool_destroy(&priv->mem_pool);
 	return 0;
 }
 
 static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
-	struct platform_device *pdev =
-		container_of(sdev->dev, struct platform_device, dev);
+	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 
 	/*stall and reset dsp*/
 	hifixdsp_shutdown(sdev);
@@ -439,26 +427,20 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 
 static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 {
-	struct platform_device *pdev =
-		container_of(sdev->dev, struct platform_device, dev);
-	int ret = 0;
-
-	/* power on DSP */
-	pm_runtime_get_sync(&pdev->dev);
+	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
+	int ret;
 
 	/*turn on adsp clock*/
 	ret = adsp_clock_on(&pdev->dev);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_clock_on fail!\n");
-		return -EINVAL;
+		return ret;
 	}
 
 	/*power on adsp sram*/
 	ret = adsp_sram_power_on(sdev->dev, true);
-	if (ret) {
+	if (ret)
 		dev_err(sdev->dev, "[ADSP] adsp_sram_power_on fail!\n");
-		return -EINVAL;
-	}
 
 	return ret;
 }
@@ -490,7 +472,7 @@ static void mt8195_machine_select(struct snd_sof_dev *sdev)
 
 	mach = &sof_mt8195_mach;
 	if (!mach) {
-		dev_warn(sdev->dev, "warning: No matching ASoC machine driver found\n");
+		dev_warn(sdev->dev, "No matching ASoC machine driver found\n");
 		return;
 	}
 
@@ -500,7 +482,7 @@ static void mt8195_machine_select(struct snd_sof_dev *sdev)
 	/* get machine node and save it to mach->pdata */
 	mach->pdata = of_get_child_by_name(sdev->dev->of_node, "sound");
 	if (!mach->pdata)
-		dev_warn(sdev->dev, "warning: get child machine node \"sound\" failed\n");
+		dev_warn(sdev->dev, "get child machine node \"sound\" failed\n");
 }
 
 static struct snd_soc_dai_driver mt8195_dai[] = {

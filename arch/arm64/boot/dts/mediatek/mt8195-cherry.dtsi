@@ -750,8 +750,8 @@
 
 	i2c1_pin: i2c1_pin {
 		pins_bus {
-			pinmux = <PINMUX_GPIO10__FUNC_SDA1>,
-				 <PINMUX_GPIO11__FUNC_SCL1>;
+			pinmux = <PINMUX_GPIO10__FUNC_ADSP_URXD0>,
+				 <PINMUX_GPIO11__FUNC_ADSP_UTXD0>;
 			bias-pull-up;
 			mediatek,rsel = <7>;
 			mediatek,drive-strength-adv = <7>;

@@ -28,9 +28,9 @@
 #define DSP_PDEBUGPC		(0x0020)
 #define DSP_RESET_SW		(0x0024)
 /*reset sw*/
-#define BRESET_SW		BIT(0)
-#define DRESET_SW		BIT(1)
-#define RUNSTALL		BIT(3)
+#define ADSP_BRESET_SW	 BIT(0)
+#define ADSP_DRESET_SW	 BIT(1)
+#define ADSP_RUNSTALL	 BIT(3)
 #define STATVECTOR_SEL		BIT(4)
 #define DSP_PFAULTBUS        (0x0028)
 #define DSP_PFAULTINFO       (0x002c)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8d8332_ff871624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-09-27T14:11:31Z",
+      "side": 1,
+      "message": "merge notes:\n\nnet/bluetooth/hci_event.c\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n    if (hdev-\u003eadv_addr_type !\u003d ADDR_LE_DEV_RANDOM)\n      goto cleanup_instance;\n||||||| b172b44fcb17\n    if (hdev-\u003eadv_addr_type !\u003d ADDR_LE_DEV_RANDOM)\n      return;\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    if (hdev-\u003eadv_addr_type !\u003d ADDR_LE_DEV_RANDOM ||\n        bacmp(\u0026conn-\u003eresp_addr, BDADDR_ANY))\n      return;\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.208\n\n\nupstream adds in logic for BDADDR_ANY, so add that to ours.\n\n\n\n\n\n\nnet/bluetooth/sco.c\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  sco_pi(sk)-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len;\n\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n||||||| b172b44fcb17\ndone:\n  hci_dev_unlock(hdev);\n  hci_dev_put(hdev);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.208\n\nupstream removes done: label and cleanup, so remove from ours.\n~                                                                                      ",
+      "revId": "472e2705dcc75d371236a46c8164b0c7bd73495e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

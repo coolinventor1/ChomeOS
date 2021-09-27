@@ -10,16 +10,14 @@
 #include "mt8195.h"
 #include "../../ops.h"
 
-void hifixdsp_boot_sequence(void *pdev, u32 boot_addr)
+void sof_hifixdsp_boot_sequence(struct snd_sof_dev *sdev, u32 boot_addr)
 {
-	struct snd_sof_dev *sdev = pdev;
-
 	/* ADSP bootup base */
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_ALTRESETVEC, boot_addr);
 
 	/* pull high RunStall (set bit3 to 1) */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
-				RUNSTALL, RUNSTALL);
+				ADSP_RUNSTALL, ADSP_RUNSTALL);
 
 	/* pull high StatVectorSel to use AltResetVec (set bit4 to 1) */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
@@ -28,12 +26,12 @@ void hifixdsp_boot_sequence(void *pdev, u32 boot_addr)
 	/* toggle  DReset & BReset */
 	/* pull high DReset & BReset */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
-				BRESET_SW | DRESET_SW,
-				BRESET_SW | DRESET_SW);
+				ADSP_BRESET_SW | ADSP_DRESET_SW,
+				ADSP_BRESET_SW | ADSP_DRESET_SW);
 
 	/* pull low DReset & BReset */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
-				BRESET_SW | DRESET_SW,
+				ADSP_BRESET_SW | ADSP_DRESET_SW,
 				0);
 
 	/* Enable PDebug */
@@ -43,18 +41,16 @@ void hifixdsp_boot_sequence(void *pdev, u32 boot_addr)
 
 	/* release RunStall (set bit3 to 0) */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
-				RUNSTALL, 0);
+				ADSP_RUNSTALL, 0);
 }
 
-void hifixdsp_shutdown(void *pdev)
+void sof_hifixdsp_shutdown(struct snd_sof_dev *sdev)
 {
-	struct snd_sof_dev *sdev = pdev;
-
 	/* Clear to 0 firstly */
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_RESET_SW, 0x0);
 
 	/* RUN_STALL pull high again to reset */
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
-				RUNSTALL, RUNSTALL);
+				ADSP_RUNSTALL, ADSP_RUNSTALL);
 }
 

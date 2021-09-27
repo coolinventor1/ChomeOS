@@ -2997,7 +2997,6 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 	sof_dai_set_format(hw_config, config);
 
 	/* init IPC */
-	memset(&config->afe, 0, sizeof(struct sof_ipc_dai_mtk_afe_params));
 	config->hdr.size = size;
 
 	/* get any bespoke DAI tokens */
@@ -3010,8 +3009,8 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 		return ret;
 	}
 
-	dev_info(scomp->dev, "AFE config rate %d channels %d format:%d\n",
-		 config->afe.rate, config->afe.channels, config->afe.format);
+	dev_dbg(scomp->dev, "AFE config rate %d channels %d format:%d\n",
+		config->afe.rate, config->afe.channels, config->afe.format);
 
 	dai = snd_soc_find_dai(link->cpus);
 	if (!dai) {

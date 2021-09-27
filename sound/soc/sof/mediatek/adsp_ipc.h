@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0+ */
 /*
- * Copyright 2021 Mediatek
+ * Copyright (c) 2021 Mediatek Corporation. All rights reserved.
  *
  * Header file for the DSP IPC implementation
  */
@@ -43,5 +43,5 @@ struct adsp_mbox_ch_info {
 
 void adsp_ipi_request(struct snd_sof_dev *sdev, int idx, struct mtk_adsp_ipi_ops *ops);
 void *adsp_ipi_get_data(struct mtk_adsp_ipi *ipi);
-void adsp_ipi_send(struct snd_sof_dev *sdev, int idx, uint32_t op);
+int adsp_ipi_send(struct snd_sof_dev *sdev, int idx, uint32_t op);
 #endif /* ADSP_IPC_H */

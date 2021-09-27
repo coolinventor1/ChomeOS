@@ -16,42 +16,40 @@ struct clk *clk_handle[ADSP_CLK_NUM];
 
 int platform_parse_clock(struct device *dev)
 {
-	clk_handle[CLK_TOP_DSP_SEL] = devm_clk_get(dev, "dsp_sel");
-	if (IS_ERR(clk_handle[CLK_TOP_DSP_SEL])) {
-		dev_info(dev, "clk_get(\"dsp_sel\") failed\n");
-		return PTR_ERR(clk_handle[CLK_TOP_DSP_SEL]);
+	clk_handle[CLK_TOP_ADSP] = devm_clk_get(dev, "adsp_sel");
+	if (IS_ERR(clk_handle[CLK_TOP_ADSP])) {
+		dev_err(dev, "clk_get(\"adsp_sel\") failed\n");
+		return PTR_ERR(clk_handle[CLK_TOP_ADSP]);
 	}
 
 	clk_handle[CLK_TOP_CLK26M] = devm_clk_get(dev, "clk26m_ck");
 	if (IS_ERR(clk_handle[CLK_TOP_CLK26M])) {
-		dev_info(dev, "clk_get(\"clk26m_ck\") failed\n");
+		dev_err(dev, "clk_get(\"clk26m_ck\") failed\n");
 		return PTR_ERR(clk_handle[CLK_TOP_CLK26M]);
 	}
 
-	clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL] = devm_clk_get(dev,
-							       "audio_local_bus");
-	if (IS_ERR(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL])) {
-		dev_info(dev, "clk_get(\"audio_local_bus\") failed\n");
-		return PTR_ERR(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL]);
+	clk_handle[CLK_TOP_AUDIO_LOCAL_BUS] = devm_clk_get(dev, "audio_local_bus");
+	if (IS_ERR(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS])) {
+		dev_err(dev, "clk_get(\"audio_local_bus\") failed\n");
+		return PTR_ERR(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS]);
 	}
 
 	clk_handle[CLK_TOP_MAINPLL_D7_D2] = devm_clk_get(dev, "mainpll_d7_d2");
 	if (IS_ERR(clk_handle[CLK_TOP_MAINPLL_D7_D2])) {
-		dev_info(dev, "clk_get(\"mainpll_d7_d2\") failed\n");
+		dev_err(dev, "clk_get(\"mainpll_d7_d2\") failed\n");
 		return PTR_ERR(clk_handle[CLK_TOP_MAINPLL_D7_D2]);
 	}
 
-	clk_handle[CLK_SCP_ADSP_AUDIODSP] = devm_clk_get(dev,
-							 "scp_adsp_audiodsp");
+	clk_handle[CLK_SCP_ADSP_AUDIODSP] = devm_clk_get(dev, "scp_adsp_audiodsp");
 	if (IS_ERR(clk_handle[CLK_SCP_ADSP_AUDIODSP])) {
-		dev_info(dev, "clk_get(\"scp_adsp_audiodsp\") failed\n");
+		dev_err(dev, "clk_get(\"scp_adsp_audiodsp\") failed\n");
 		return PTR_ERR(clk_handle[CLK_SCP_ADSP_AUDIODSP]);
 	}
 
-	clk_handle[CLK_TOP_AUDIO_H_SEL] = devm_clk_get(dev, "audio_h_sel");
-	if (IS_ERR(clk_handle[CLK_TOP_AUDIO_H_SEL])) {
-		dev_info(dev, "clk_get(\"audio_h_sel\") failed\n");
-		return PTR_ERR(clk_handle[CLK_TOP_AUDIO_H_SEL]);
+	clk_handle[CLK_TOP_AUDIO_H] = devm_clk_get(dev, "audio_h");
+	if (IS_ERR(clk_handle[CLK_TOP_AUDIO_H])) {
+		dev_err(dev, "clk_get(\"audio_h_sel\") failed\n");
+		return PTR_ERR(clk_handle[CLK_TOP_AUDIO_H]);
 	}
 
 	return 0;
@@ -59,52 +57,63 @@ int platform_parse_clock(struct device *dev)
 
 int adsp_enable_clock(struct device *dev)
 {
-	int ret = 0;
+	int ret;
 
 	ret = clk_prepare_enable(clk_handle[CLK_TOP_MAINPLL_D7_D2]);
 	if (ret) {
-		dev_info(dev, "%s clk_prepare_enable(mainpll_d7_d2) fail %d\n",
-			 __func__, ret);
+		dev_err(dev, "%s clk_prepare_enable(mainpll_d7_d2) fail %d\n",
+			__func__, ret);
 		return ret;
 	}
 
-	ret = clk_prepare_enable(clk_handle[CLK_TOP_DSP_SEL]);
+	ret = clk_prepare_enable(clk_handle[CLK_TOP_ADSP]);
 	if (ret) {
-		dev_info(dev, "%s clk_prepare_enable(dsp_sel) fail %d\n",
-			 __func__, ret);
-		return ret;
+		dev_err(dev, "%s clk_prepare_enable(adsp_sel) fail %d\n",
+			__func__, ret);
+		goto disable_mainpll_d7_d2_clk;
 	}
 
-	ret = clk_prepare_enable(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL]);
+	ret = clk_prepare_enable(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS]);
 	if (ret) {
-		dev_info(dev, "%s clk_prepare_enable(audio_local_bus) fail %d\n",
-			 __func__, ret);
-		return ret;
+		dev_err(dev, "%s clk_prepare_enable(audio_local_bus) fail %d\n",
+			__func__, ret);
+		goto disable_dsp_sel_clk;
 	}
 
 	ret = clk_prepare_enable(clk_handle[CLK_SCP_ADSP_AUDIODSP]);
 	if (ret) {
-		dev_info(dev, "%s clk_prepare_enable(scp_adsp_audiodsp) fail %d\n",
-			 __func__, ret);
-		return ret;
+		dev_err(dev, "%s clk_prepare_enable(scp_adsp_audiodsp) fail %d\n",
+			__func__, ret);
+		goto disable_audio_local_bus_clk;
 	}
 
-	ret = clk_prepare_enable(clk_handle[CLK_TOP_AUDIO_H_SEL]);
+	ret = clk_prepare_enable(clk_handle[CLK_TOP_AUDIO_H]);
 	if (ret) {
-		dev_info(dev, "%s clk_prepare_enable(audio_h_sel) fail %d\n",
-			 __func__, ret);
-		return ret;
+		dev_err(dev, "%s clk_prepare_enable(audio_h) fail %d\n",
+			__func__, ret);
+		goto disable_scp_adsp_audiodsp_clk;
 	}
+
+	return 0;
+
+disable_scp_adsp_audiodsp_clk:
+	clk_disable_unprepare(clk_handle[CLK_SCP_ADSP_AUDIODSP]);
+disable_audio_local_bus_clk:
+	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS]);
+disable_dsp_sel_clk:
+	clk_disable_unprepare(clk_handle[CLK_TOP_ADSP]);
+disable_mainpll_d7_d2_clk:
+	clk_disable_unprepare(clk_handle[CLK_TOP_MAINPLL_D7_D2]);
 
 	return ret;
 }
 
 void adsp_disable_clock(struct device *dev)
 {
-	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_H_SEL]);
+	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_H]);
 	clk_disable_unprepare(clk_handle[CLK_SCP_ADSP_AUDIODSP]);
-	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL]);
-	clk_disable_unprepare(clk_handle[CLK_TOP_DSP_SEL]);
+	clk_disable_unprepare(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS]);
+	clk_disable_unprepare(clk_handle[CLK_TOP_ADSP]);
 	clk_disable_unprepare(clk_handle[CLK_TOP_MAINPLL_D7_D2]);
 }
 
@@ -112,64 +121,44 @@ int adsp_default_clk_init(struct device *dev, int enable)
 {
 	int ret = 0;
 
-	dev_info(dev, "%s: %s\n", __func__, enable ? "on" : "off");
+	dev_dbg(dev, "%s: %s\n", __func__, enable ? "on" : "off");
 
 	if (enable) {
-		ret = clk_set_parent(clk_handle[CLK_TOP_DSP_SEL],
+		ret = clk_set_parent(clk_handle[CLK_TOP_ADSP],
 				     clk_handle[CLK_TOP_CLK26M]);
 		if (ret) {
-			dev_info(dev, "failed to set dsp_sel to clk26m: %d\n",
-				 ret);
-			goto TAIL;
+			dev_err(dev, "failed to set dsp_sel to clk26m: %d\n", ret);
+			return ret;
 		}
 
-		ret = clk_set_parent(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS_SEL],
+		ret = clk_set_parent(clk_handle[CLK_TOP_AUDIO_LOCAL_BUS],
 				     clk_handle[CLK_TOP_MAINPLL_D7_D2]);
 		if (ret) {
-			dev_info(dev, "set audio_local_bus failed %d\n", ret);
-			goto TAIL;
+			dev_err(dev, "set audio_local_bus failed %d\n", ret);
+			return ret;
 		}
 
 		ret = adsp_enable_clock(dev);
-		if (ret) {
-			dev_info(dev, "failed to adsp_enable_clock: %d\n", ret);
-			goto TAIL;
-		}
-	} else {
-		adsp_disable_clock(dev);
+		if (ret)
+			dev_err(dev, "failed to adsp_enable_clock: %d\n", ret);
+
+		return ret;
 	}
 
-TAIL:
+	adsp_disable_clock(dev);
+
 	return ret;
 }
 
 int adsp_clock_on(struct device *dev)
 {
-	int ret = 0;
-
 	/* Open ADSP clock */
-	ret = adsp_default_clk_init(dev, 1);
-	if (ret) {
-		dev_err(dev, "%s [ADSP] adsp_default_clk_init fail ret : %d\n",
-			__func__, ret);
-		return ret;
-	}
-
-	return ret;
+	return adsp_default_clk_init(dev, 1);
 }
 
 int adsp_clock_off(struct device *dev)
 {
-	int ret = 0;
-
 	/* Close ADSP clock */
-	ret = adsp_default_clk_init(dev, 0);
-	if (ret) {
-		dev_err(dev, "%s [ADSP] adsp_default_clk_init fail ret : %d\n",
-			__func__, ret);
-		return ret;
-	}
-
-	return ret;
+	return adsp_default_clk_init(dev, 0);
 }
 

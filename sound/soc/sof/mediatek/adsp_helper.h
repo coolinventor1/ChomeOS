@@ -4,8 +4,8 @@
  * Copyright (c) 2021 MediaTek Corporation. All rights reserved.
  */
 
-#ifndef __ADSP_HELPER_H__
-#define __ADSP_HELPER_H__
+#ifndef __MTK_ADSP_HELPER_H__
+#define __MTK_ADSP_HELPER_H__
 
 #include "adsp_pcm.h"
 #include "adsp_ipc.h"
@@ -13,7 +13,7 @@
 /*
  * Global important adsp data structure.
  */
-struct adsp_chip_info {
+struct mtk_adsp_chip_info {
 	phys_addr_t pa_sram;
 	phys_addr_t pa_dram; /* adsp dram physical base */
 	phys_addr_t pa_shared_dram; /* adsp dram physical base */
@@ -41,7 +41,7 @@ struct adsp_priv {
 	struct mtk_adsp_ipi ipi[DSP_MBOX_NUM];
 
 
-	struct adsp_chip_info *adsp;
+	struct mtk_adsp_chip_info *adsp;
 
 	u32 (*ap2adsp_addr)(u32 addr, void *data);
 	u32 (*adsp2ap_addr)(u32 addr, void *data);

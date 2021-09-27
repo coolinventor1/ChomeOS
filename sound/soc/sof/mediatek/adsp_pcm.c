@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright(c) 2021 Mediatek
+// Copyright(c) 2021 Mediatek Corporation. All rights reserved.
+//
+// Author: Bo Pan <bo.pan@mediatek.com>
+//		YC Hung <yc.hung@mediatek.com>
 //
 // The Mediatek ADSP PCM implementation
 //

@@ -890,26 +890,11 @@ static int lvts_remove(struct platform_device *pdev)
 
 static int lvts_suspend(struct platform_device *pdev, pm_message_t state)
 {
-	struct lvts_data *lvts_data;
-
-	lvts_data = (struct lvts_data *)platform_get_drvdata(pdev);
-
-	lvts_close(lvts_data);
-
 	return 0;
 }
 
 static int lvts_resume(struct platform_device *pdev)
 {
-	int ret;
-	struct lvts_data *lvts_data;
-
-	lvts_data = (struct lvts_data *)platform_get_drvdata(pdev);
-
-	ret = lvts_init(lvts_data);
-	if (ret)
-		return ret;
-
 	return 0;
 }
 

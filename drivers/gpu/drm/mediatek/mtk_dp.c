@@ -1756,6 +1756,17 @@ struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp)
 	return drm_get_edid(connector, &mtk_dp->aux.ddc);
 }
 
+static void mtk_dp_update_plugged_status(struct mtk_dp *mtk_dp)
+{
+	bool connected;
+
+	mutex_lock(&mtk_dp->update_plugged_status_lock);
+	connected = mhal_DPTx_GetHPDPinLevel(mtk_dp);
+	if (mtk_dp->plugged_cb && mtk_dp->codec_dev)
+		mtk_dp->plugged_cb(mtk_dp->codec_dev, connected);
+	mutex_unlock(&mtk_dp->update_plugged_status_lock);
+}
+
 static void mtk_dp_work_func(struct work_struct *work)
 {
 	int event;
@@ -1773,6 +1784,9 @@ static void mtk_dp_work_func(struct work_struct *work)
 		dev_info(mtk_dp->dev, "%s event = %d \n", __func__, event);
 		drm_helper_hpd_irq_event(mtk_dp->bridge.dev);
 	}
+
+	if (event == connector_status_disconnected)
+		mtk_dp_update_plugged_status(mtk_dp);
 
 	if (mtk_dp->training_info.usPHY_STS & HPD_INT_EVNET) {
 		dev_info(mtk_dp->dev, "HPD_INT_EVNET\n");
@@ -1828,17 +1842,6 @@ static enum drm_connector_status mtk_dp_conn_detect(struct drm_connector *conn,
 
 	return ((mhal_DPTx_GetHPDPinLevel(mtk_dp)) ? connector_status_connected :
 		connector_status_disconnected);
-}
-
-static void mtk_dp_update_plugged_status(struct mtk_dp *mtk_dp)
-{
-	bool connected;
-
-	mutex_lock(&mtk_dp->update_plugged_status_lock);
-	connected = mhal_DPTx_GetHPDPinLevel(mtk_dp);
-	if (mtk_dp->plugged_cb && mtk_dp->codec_dev)
-		mtk_dp->plugged_cb(mtk_dp->codec_dev, connected);
-	mutex_unlock(&mtk_dp->update_plugged_status_lock);
 }
 
 static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)

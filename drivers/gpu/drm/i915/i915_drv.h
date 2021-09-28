@@ -973,7 +973,7 @@ struct drm_i915_private {
 	struct workqueue_struct *flip_wq;
 
 	/* display pll funcs */
-	struct intel_dpll_funcs dpll_funcs;
+	const struct intel_dpll_funcs *dpll_funcs;
 
 	/* Display functions */
 	struct drm_i915_display_funcs display;

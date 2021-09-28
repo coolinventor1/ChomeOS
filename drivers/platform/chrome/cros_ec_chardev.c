@@ -168,6 +168,7 @@ static int cros_ec_chardev_open(struct inode *inode, struct file *filp)
 	if (!priv)
 		return -ENOMEM;
 
+	pr_info("%s %d\n", __func__, __LINE__);
 	priv->ec_dev = ec_dev;
 	filp->private_data = priv;
 	INIT_LIST_HEAD(&priv->events);
@@ -206,6 +207,8 @@ static ssize_t cros_ec_chardev_read(struct file *filp, char __user *buffer,
 	struct cros_ec_dev *ec_dev = priv->ec_dev;
 	size_t count;
 	int ret;
+
+	pr_info("%s %d %x\n", __func__, __LINE__, priv->event_mask);
 
 	if (priv->event_mask) { /* queued MKBP event */
 		struct ec_event *event;
@@ -381,6 +384,8 @@ static int cros_ec_chardev_probe(struct platform_device *pdev)
 	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
+
+	pr_info("%s %d %s\n", __func__, __LINE__, ec_platform->ec_name);
 
 	data->ec_dev = ec_dev;
 	data->misc.minor = MISC_DYNAMIC_MINOR;

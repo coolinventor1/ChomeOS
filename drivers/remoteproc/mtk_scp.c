@@ -836,6 +836,7 @@ static int scp_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
+	dev_err(dev, "rproc_add\n");
 	ret = rproc_add(rproc);
 	if (ret)
 		goto remove_subdev;

@@ -2032,7 +2032,9 @@ int rproc_add(struct rproc *rproc)
 
 	/* if rproc is marked always-on, request it to boot */
 	if (rproc->auto_boot) {
+		pr_info("%s %d rproc_trigger_auto_boot\n", __func__, __LINE__);
 		ret = rproc_trigger_auto_boot(rproc);
+		pr_info("%s %d rproc_trigger_auto_boot\n", __func__, __LINE__);
 		if (ret < 0)
 			return ret;
 	}

@@ -91,6 +91,8 @@ static int cros_ec_pkt_xfer_rpmsg(struct cros_ec_device *ec_dev,
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
 
+	pr_info("%s %d\n", __func__, __LINE__);
+
 	reinit_completion(&ec_rpmsg->xfer_ack);
 	ret = rpmsg_send(ec_rpmsg->ept, ec_dev->dout, len);
 	if (ret) {
@@ -172,6 +174,7 @@ static int cros_ec_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 	resp = data;
 	len -= offsetof(struct cros_ec_rpmsg_response, data);
 	if (resp->type == HOST_COMMAND_MARK) {
+	pr_info("%s %d HOST_COMMAND_MARK\n", __func__, __LINE__);
 		if (len > ec_dev->din_size) {
 			dev_warn(ec_dev->dev,
 				 "received length %d > din_size %d, truncating",
@@ -182,6 +185,7 @@ static int cros_ec_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 		memcpy(ec_dev->din, resp->data, len);
 		complete(&ec_rpmsg->xfer_ack);
 	} else if (resp->type == HOST_EVENT_MARK) {
+	pr_info("%s %d HOST_EVENT_MARK\n", __func__, __LINE__);
 		/*
 		 * If the host event is sent before cros_ec_register is
 		 * finished, queue the host event.
@@ -204,6 +208,8 @@ cros_ec_rpmsg_create_ept(struct rpmsg_device *rpdev)
 {
 	struct rpmsg_channel_info chinfo = {};
 
+	pr_info("%s %d %s %d\n", __func__, __LINE__, rpdev->id.name, rpdev->src);
+
 	strscpy(chinfo.name, rpdev->id.name, RPMSG_NAME_SIZE);
 	chinfo.src = rpdev->src;
 	chinfo.dst = RPMSG_ADDR_ANY;
@@ -217,6 +223,8 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct cros_ec_rpmsg *ec_rpmsg;
 	struct cros_ec_device *ec_dev;
 	int ret;
+
+	dev_err(dev, "%s %d\n", __func__, __LINE__);
 
 	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
 	if (!ec_dev)

@@ -75,6 +75,8 @@ static void mtk_rpmsg_ipi_handler(void *data, unsigned int len, void *priv)
 	struct rpmsg_endpoint *ept = &mept->ept;
 	int ret;
 
+	pr_info("%s %d rx\n", __func__, __LINE__);
+
 	ret = (*ept->cb)(ept->rpdev, data, len, ept->priv, ept->addr);
 	if (ret)
 		dev_warn(&ept->rpdev->dev, "rpmsg handler return error = %d",
@@ -90,6 +92,8 @@ __mtk_create_ept(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	struct rpmsg_endpoint *ept;
 	struct platform_device *pdev = mtk_subdev->pdev;
 	int ret;
+
+	pr_info("%s %d ipi id\n", __func__, __LINE__, id);
 
 	mept = kzalloc(sizeof(*mept), GFP_KERNEL);
 	if (!mept)
@@ -139,6 +143,8 @@ static int mtk_rpmsg_send(struct rpmsg_endpoint *ept, void *data, int len)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
 		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
+
+	pr_info("%s %d\n", __func__, __LINE__);
 
 	return mtk_subdev->info->send_ipi(mtk_subdev->pdev, ept->addr, data,
 					  len, 0);
@@ -213,6 +219,9 @@ static int mtk_rpmsg_register_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	rpdev->dst = info->dst;
 	strscpy(rpdev->id.name, info->name, RPMSG_NAME_SIZE);
 
+	dev_err(&pdev->dev, "%s name %s src %x dst %x\n", __func__, rpdev->id.name,
+	rpdev->src, rpdev->dst);
+
 	rpdev->dev.of_node =
 		mtk_rpmsg_match_device_subnode(pdev->dev.of_node, info->name);
 	rpdev->dev.parent = &pdev->dev;
@@ -253,6 +262,8 @@ static int mtk_rpmsg_create_device(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 	info = kzalloc(sizeof(*info), GFP_KERNEL);
 	if (!info)
 		return -ENOMEM;
+
+	pr_info("%s %d %s %u\n", __func__, __LINE__, name, addr);
 
 	strscpy(info->info.name, name, RPMSG_NAME_SIZE);
 	info->info.src = addr;
@@ -308,6 +319,8 @@ static int mtk_rpmsg_prepare(struct rproc_subdev *subdev)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
 
+	pr_info("%s %d %d\n", __func__, __LINE__, mtk_subdev->info->ns_ipi_id);
+
 	/* a dedicated endpoint handles the name service msgs */
 	if (mtk_subdev->info->ns_ipi_id >= 0) {
 		mtk_subdev->ns_ept =
@@ -327,6 +340,8 @@ static int mtk_rpmsg_prepare(struct rproc_subdev *subdev)
 static void mtk_rpmsg_unprepare(struct rproc_subdev *subdev)
 {
 	struct mtk_rpmsg_rproc_subdev *mtk_subdev = to_mtk_subdev(subdev);
+
+	pr_info("%s %d\n", __func__, __LINE__);
 
 	if (mtk_subdev->ns_ept) {
 		mtk_rpmsg_destroy_ept(mtk_subdev->ns_ept);
@@ -382,6 +397,8 @@ mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
 	if (!mtk_subdev)
 		return NULL;
 
+	pr_info("%s %d\n", __func__, __LINE__);
+
 	mtk_subdev->pdev = pdev;
 	mtk_subdev->subdev.prepare = mtk_rpmsg_prepare;
 	mtk_subdev->subdev.stop = mtk_rpmsg_stop;
@@ -390,6 +407,9 @@ mtk_rpmsg_create_rproc_subdev(struct platform_device *pdev,
 	INIT_LIST_HEAD(&mtk_subdev->channels);
 	INIT_WORK(&mtk_subdev->register_work,
 		  mtk_register_device_work_function);
+
+	pr_info("%s %d\n", __func__, __LINE__);
+
 	mutex_init(&mtk_subdev->channels_lock);
 
 	return &mtk_subdev->subdev;

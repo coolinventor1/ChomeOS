@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bee17e_92c70cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-09-28T21:36:56Z",
+      "side": 1,
+      "message": "Not required. Superseded by crrev/c/3180496.",
+      "revId": "3f31ca69b166409cd48d5587a3622ba16abbfc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1001,16 +1001,16 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 
 	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00000, bTempBuffer, 0x10);
 
-	mtk_dp->training_info.bSinkEXTCAP_En = (bTempBuffer[0x0E]&BIT7) ?
-		true : false;
+	mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
+	dev_info(mtk_dp->dev, "SINK DPCD version:0x%x\n", mtk_dp->training_info.ubDPCD_REV);
 
 	mtk_dp->training_info.bSinkEXTCAP_En = false;
+	if ((mtk_dp->training_info.ubDPCD_REV >= 0x14) && (!(mtk_dp->driver_data && mtk_dp->driver_data->is_edp)))
+		mtk_dp->training_info.bSinkEXTCAP_En = (bTempBuffer[0x0E]&BIT7) ?
+			true : false;
 
 	if (mtk_dp->training_info.bSinkEXTCAP_En)
 		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02200, bTempBuffer, 0x10);
-
-	mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
-	dev_info(mtk_dp->dev, "SINK DPCD version:0x%x\n", mtk_dp->training_info.ubDPCD_REV);
 
 	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
 	mtk_dp->rx_cap[0xe] &= 0x7F;

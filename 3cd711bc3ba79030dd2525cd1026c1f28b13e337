@@ -16,6 +16,24 @@
       "message": "Alvin, could you test this patch as well and mark V+1?",
       "revId": "3cd711bc3ba79030dd2525cd1026c1f28b13e337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96d700d_dc0d4720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-29T05:43:04Z",
+      "side": 1,
+      "message": "RTL8153-DD and servo v4 works fine after applying this CL.",
+      "parentUuid": "3c34ae0c_5a4ff7c1",
+      "revId": "3cd711bc3ba79030dd2525cd1026c1f28b13e337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

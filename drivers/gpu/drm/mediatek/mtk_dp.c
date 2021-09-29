@@ -2045,6 +2045,11 @@ static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 
 	msWrite2Byte(mtk_dp, TOP_OFFSET, 0x2); /* config only aux */
 
+	/* for change resolution retraining */
+	mtk_dp->training_state = DPTX_NTSTATE_STARTUP;
+	mtk_dp->training_state_pre = DPTX_NTSTATE_STARTUP;
+	mtk_dp->state = DPTXSTATE_INITIAL;
+	mtk_dp->state_pre = DPTXSTATE_INITIAL;
 	mtk_dp->enabled = false;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06131bce_8e049560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-09-29T12:37:17Z",
+      "side": 1,
+      "message": "Pick CL(update power driver)\nCL:3193986 WIP: soc: mediatek: apu: Add apu power driver\nCL:3193987 WIP: arm64: dts: mt8192: Add apu power nodes\n\nDrop CL (old power driver in dev)\nCL:3159897\nCL:3159898\nCL:3159902\n",
+      "revId": "d2b20496e25cb92207c007dcaf796ef71e748f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

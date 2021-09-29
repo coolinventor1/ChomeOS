@@ -94,6 +94,30 @@
       },
       "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1b5ec3_f364dc7e",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-29T20:05:33Z",
+      "side": 1,
+      "message": "Yes, the file exists but start disabled by default. xhci-plat.c calls device_set_wakeup_capable(\u0026pdev-\u003edev, true) unconditionally, and doesn\u0027t query anything about its parent devices.\n\nIMO, this feels like all part of the same awkwardness about their being 3 different \"platform devices\" that represent the same host controller (dwc3-${glue}, dwc3, xhci-hcd). It\u0027s pretty difficult for dwc3-${glue} to figure out how to affect the state of its grandchild device, so even if it knew precisely what the platform supported, it wouldn\u0027t easily know how to communicate that.",
+      "parentUuid": "fe54d21a_d028dc78",
+      "range": {
+        "startLine": 1735,
+        "startChar": 25,
+        "endLine": 1735,
+        "endChar": 33
+      },
+      "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

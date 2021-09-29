@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c665390f_8796ac3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-29T20:40:15Z",
+      "side": 1,
+      "message": "IIUC, [1] should resolve CQ issues. YOLO.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/infra/recipes/+/3193294",
+      "revId": "40b2428226d286ab60cdfb5ac521d9a76f7832c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -142,6 +142,30 @@
       },
       "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c15502_297f6221",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-29T20:40:15Z",
+      "side": 1,
+      "message": "Yes, a familiar problem. My sympathies :(\n\nIf one could do it all over again, it seems like the current DT representation would be considered Totally Wrong(TM), and it would just be a single node which would naturally give rise to only a single platform device too. We could probably retain DTB compatibility and still hack that today, but it wouldn\u0027t be trivial...\n\nAnyway, I guess I\u0027ll call this thread resolved.",
+      "parentUuid": "78cc4c40_4e4e7b7b",
+      "range": {
+        "startLine": 1735,
+        "startChar": 25,
+        "endLine": 1735,
+        "endChar": 33
+      },
+      "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d35c0fc_53a9e85f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-29T18:40:52Z",
+      "side": 1,
+      "message": "Is this binding somewhere? See https://lore.kernel.org/r/1631886935-14691-2-git-send-email-sibis@codeaurora.org and pick those patches too?",
+      "range": {
+        "startLine": 1777,
+        "startChar": 17,
+        "endLine": 1777,
+        "endChar": 37
+      },
+      "revId": "b877ce7cd4b3a68dc3438fb530b79f737319c436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

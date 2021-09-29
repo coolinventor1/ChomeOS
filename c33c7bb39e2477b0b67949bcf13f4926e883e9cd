@@ -46,6 +46,30 @@
       },
       "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc282147_6878d416",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-29T01:33:33Z",
+      "side": 1,
+      "message": "Judging by [1], I guess maybe you did mean \u0026dwc-\u003exhci-\u003edev.\n\nBut it still feels odd that user space can easily bork things, with something like:\n\n  echo enabled \u003e /sys/bus/platform/drivers/xhci-hcd/xhci-hcd.14.auto/power/wakeup\n\n\nDoes that just mean the PM framework / drivers are sloppy?\n\n[1] https://source.chromium.org/chromium/chromiumos/overlays/board-overlays/+/HEAD:baseboard-trogdor/chromeos-base/chromeos-bsp-baseboard-trogdor/files/99-usb-wakeup.rules",
+      "parentUuid": "fbfcafbc_3e3e123a",
+      "range": {
+        "startLine": 1735,
+        "startChar": 25,
+        "endLine": 1735,
+        "endChar": 33
+      },
+      "revId": "c33c7bb39e2477b0b67949bcf13f4926e883e9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

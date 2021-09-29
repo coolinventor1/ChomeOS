@@ -288,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a56626d_ab48c714",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-29T19:04:55Z",
+      "side": 1,
+      "message": "I have added the mask for HW_SETTLE_DELAY",
+      "parentUuid": "70bf82c0_2844977c",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1598cf_e9b35dd1",
@@ -524,6 +542,24 @@
       "side": 1,
       "message": "Sure, my point is having \"decimation\" and \"avg_samples\" repeated in a top-level struct like adc_tm5_chip and per channel struct would be confusing. Maybe it would be good to re-use per-channel struct for adc_tm5 gen1 as well with same values.",
       "parentUuid": "e4b76202_66b8d741",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb1428f_bc7bb9cc",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-29T19:04:55Z",
+      "side": 1,
+      "message": "I think it would be better to leave this unchanged, as the decimation and avg_samples properties are actually top-level properties for the gen1 ADC_TM peripheral and they are written to some common registers (not channel-specific) in adc_tm5_init along with other chip-level properties, not along with other channel-specific properties. I\u0027ll update the existing comments further to clarify they apply for all channels on gen1 ADC_TM.",
+      "parentUuid": "7269f83f_c385a3cc",
       "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -272,6 +272,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70bf82c0_2844977c",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-29T04:32:20Z",
+      "side": 1,
+      "message": "Typically, we don\u0027t write to the bits that are not used. Because, there is no guarantee that the remaining bits can be left unused in the future chipsets.",
+      "parentUuid": "d774fca3_6e425b22",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b1598cf_e9b35dd1",
         "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
         "patchSetId": 2
@@ -488,6 +506,24 @@
       "side": 1,
       "message": "I\u0027ll add a comment at lines 183-184 to mention those properties are only for Gen2 ADC_TM.",
       "parentUuid": "91c3920c_4c53a9b0",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7269f83f_c385a3cc",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-29T04:32:20Z",
+      "side": 1,
+      "message": "Sure, my point is having \"decimation\" and \"avg_samples\" repeated in a top-level struct like adc_tm5_chip and per channel struct would be confusing. Maybe it would be good to re-use per-channel struct for adc_tm5 gen1 as well with same values.",
+      "parentUuid": "e4b76202_66b8d741",
       "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

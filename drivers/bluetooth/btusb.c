@@ -2297,8 +2297,8 @@ static int btusb_mtk_submit_wmt_recv_urb(struct hci_dev *hdev)
 
 	dr = kmalloc(sizeof(*dr), GFP_KERNEL);
 	if (!dr) {
-		usb_free_urb(urb);
-		return -ENOMEM;
+		err = -ENOMEM;
+		goto err_free_urb;
 	}
 
 	dr->bRequestType = USB_TYPE_VENDOR | USB_DIR_IN;
@@ -2309,9 +2309,8 @@ static int btusb_mtk_submit_wmt_recv_urb(struct hci_dev *hdev)
 
 	buf = kmalloc(size, GFP_KERNEL);
 	if (!buf) {
-		kfree(dr);
-		usb_free_urb(urb);
-		return -ENOMEM;
+		err = -ENOMEM;
+		goto err_free_dr;
 	}
 
 	pipe = usb_rcvctrlpipe(data->udev, 0);
@@ -2330,6 +2329,9 @@ static int btusb_mtk_submit_wmt_recv_urb(struct hci_dev *hdev)
 		usb_unanchor_urb(urb);
 	}
 
+err_free_dr:
+	kfree(dr);
+err_free_urb:
 	usb_free_urb(urb);
 
 	return err;

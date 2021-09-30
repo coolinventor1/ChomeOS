@@ -2330,6 +2330,7 @@ static int btusb_mtk_submit_wmt_recv_urb(struct hci_dev *hdev)
 		usb_unanchor_urb(urb);
 	}
 
+	kfree(dr);
 	usb_free_urb(urb);
 
 	return err;

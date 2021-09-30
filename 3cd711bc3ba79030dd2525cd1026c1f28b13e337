@@ -51,6 +51,23 @@
       "message": "Thanks Alvin!",
       "revId": "3cd711bc3ba79030dd2525cd1026c1f28b13e337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34d7da9_3254bba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-30T12:12:32Z",
+      "side": 1,
+      "message": "Hi Evan,\n\ncommit-queue +2 was removed, could you help to check it? Thanks!",
+      "revId": "3cd711bc3ba79030dd2525cd1026c1f28b13e337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

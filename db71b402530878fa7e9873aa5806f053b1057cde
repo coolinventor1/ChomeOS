@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab6c0d4_6208bf75",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "Similar to line 105, can this be \n\nNot applicable for Gen2 ADC_TM peripheral.\n\n?",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40033062_ec11c298",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14562b74_aad5a365",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "qcom,spmi-adc7-pmk8350.h",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a77485_44c10abc",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "qcom,spmi-adc7-pm8350.h",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a741e095_ec0a501d",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "s/pmk8350_vadc/pmk8350-vadc",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8ddad5_c35d1829",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "s/propreties/properties",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438d1275_2f74fdd9",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "Should it be xo-therm@?",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31dd3ea0_0f885048",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "s/pmk8350_adc_tm/pmk8350-adc-tm\n\ns/3500/3400?",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060c75cc_881ea3d6",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "s/pmk8350_xo_therm/pmk8350-xo-therm@0",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 12
+      },
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f511db5a_f7792367",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:06:30Z",
+      "side": 1,
+      "message": "conn-therm@1",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -564,6 +564,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a8a0d0_04876b0b",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:10:19Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "ddb1428f_bc7bb9cc",
+      "revId": "078ed5ece592ac5a730af179403f35b9f08a95ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c217ad_b729b649",

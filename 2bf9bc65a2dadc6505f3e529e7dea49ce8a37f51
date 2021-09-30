@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebe482d_5cf4dac5",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:10:19Z",
+      "side": 1,
+      "message": "Thanks for fixing the indentation. I had a doubt before but usually I see that with my gerrit so couldn\u0027t differentiate.",
+      "revId": "2bf9bc65a2dadc6505f3e529e7dea49ce8a37f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78be2355_59d832e2",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-09-30T00:10:19Z",
+      "side": 1,
+      "message": "Please remove the tab after * here and in lines 194-195",
+      "revId": "2bf9bc65a2dadc6505f3e529e7dea49ce8a37f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

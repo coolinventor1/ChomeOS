@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07aca3cd_3b1eb219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-30T08:45:22Z",
+      "side": 1,
+      "message": "Hi Evan, Hayes,\n\ncould you help to check my stack? we would like to kernel v4.19 support Realtek RTL8153-DD IC.",
+      "revId": "48dcd50441c3c5c4b5b5c195b12abb806a4bc500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

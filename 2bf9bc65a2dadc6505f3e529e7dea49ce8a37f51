@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0c40c8_977be6d0",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ebe482d_5cf4dac5",
+      "revId": "2bf9bc65a2dadc6505f3e529e7dea49ce8a37f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78be2355_59d832e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-30T00:10:19Z",
       "side": 1,
       "message": "Please remove the tab after * here and in lines 194-195",
+      "revId": "2bf9bc65a2dadc6505f3e529e7dea49ce8a37f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8738e0_0f5695c2",
+        "filename": "drivers/thermal/qcom/qcom-spmi-adc-tm5.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78be2355_59d832e2",
       "revId": "2bf9bc65a2dadc6505f3e529e7dea49ce8a37f51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29f986c_f017a577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2021-09-30T21:55:59Z",
+      "side": 1,
+      "message": "This seems to just result in a crash when attempting to boot on Broadwell-U graphics. I\u0027m attaching the UI log to the bug.",
+      "revId": "8f8738bf6e02e2f2afad434feada9957707b45ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

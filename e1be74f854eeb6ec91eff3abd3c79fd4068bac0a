@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0569f88a_18ef572b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-09-30T20:39:27Z",
+      "side": 1,
+      "message": "It would be great if this could be split into something that we can land now so the builder can start generating images that boot to serial console with USB. Maybe also upstream that first part that boots to a serial console and then we can layer on the extra bits like display, pcie later.",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

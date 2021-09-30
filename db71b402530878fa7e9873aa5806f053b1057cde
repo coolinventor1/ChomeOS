@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56b5df3_1f8e8ebf",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab6c0d4_6208bf75",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40033062_ec11c298",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-30T00:06:30Z",
       "side": 1,
       "message": "same as above",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6091ce4c_2dcca6c5",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40033062_ec11c298",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "001a7f55_4b40a354",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14562b74_aad5a365",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a77485_44c10abc",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-09-30T00:06:30Z",
       "side": 1,
       "message": "qcom,spmi-adc7-pm8350.h",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a296bf7_2f4887a7",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a77485_44c10abc",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c006ca8_b98feab9",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "As pmk8350_vadc is a phandle and not node name, I think the convention is to use underscore for phandles.",
+      "parentUuid": "a741e095_ec0a501d",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d8ddad5_c35d1829",
         "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
         "patchSetId": 2
@@ -105,6 +201,24 @@
       "writtenOn": "2021-09-30T00:06:30Z",
       "side": 1,
       "message": "s/propreties/properties",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9255ef0_5e16d819",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8ddad5_c35d1829",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea46f01_55546bad",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "It is a virtual channel number here, with SID possibly variable...I can make it xo-therm@44, for the individual ADC channel number alone.",
+      "parentUuid": "438d1275_2f74fdd9",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31dd3ea0_0f885048",
@@ -139,6 +271,24 @@
       "writtenOn": "2021-09-30T00:06:30Z",
       "side": 1,
       "message": "s/pmk8350_adc_tm/pmk8350-adc-tm\n\ns/3500/3400?",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6615df53_196e519e",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "I think the phandle should use underscores, I could see that in some other files. Corrected address.",
+      "parentUuid": "31dd3ea0_0f885048",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b602ab_8e2e9c48",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060c75cc_881ea3d6",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 12
+      },
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f511db5a_f7792367",
@@ -179,6 +353,24 @@
       "writtenOn": "2021-09-30T00:06:30Z",
       "side": 1,
       "message": "conn-therm@1",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f19d27_19f6aa68",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1519642
+      },
+      "writtenOn": "2021-09-30T15:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f511db5a_f7792367",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -141,6 +141,10 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&pmk8350_rtc {
+        status = "disabled";
+};
+
 &soc {
 	backlight_power: backlight_power {
 		compatible = "regulator-fixed";

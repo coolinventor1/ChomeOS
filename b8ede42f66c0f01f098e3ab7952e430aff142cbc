@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e0e260_d907f7ed",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-09-30T10:13:56Z",
+      "side": 1,
+      "message": "clear_bit() is also needed if I understand correctly:\n\n  if (err \u003c 0) {\n    clear_bit(BTUSB_TX_WAIT_VND_EVT, \u0026data-\u003eflags);\n    goto err_free_wc;\n  }",
+      "revId": "b8ede42f66c0f01f098e3ab7952e430aff142cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

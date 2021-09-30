@@ -16,6 +16,57 @@
       "message": "It would be great if this could be split into something that we can land now so the builder can start generating images that boot to serial console with USB. Maybe also upstream that first part that boots to a serial console and then we can layer on the extra bits like display, pcie later.",
       "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2224b58e_f770e1f8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-30T23:40:04Z",
+      "side": 1,
+      "message": "```\n/* b/197825925 */\nno-hpd;\n```",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bca80c6_0155c0e5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-30T23:40:04Z",
+      "side": 1,
+      "message": "```\n\u0026edp_phy {\n  status \u003d \"okay\";\n};\n```",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cbe93e_d2d8bcdf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-30T23:40:04Z",
+      "side": 1,
+      "message": "```\n/* b/197825925 */\nno-hpd;\n```",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

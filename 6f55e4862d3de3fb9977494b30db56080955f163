@@ -34,6 +34,24 @@
       "parentUuid": "a8573b74_7fcbe7d9",
       "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14490e82_2765d685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-01T05:48:27Z",
+      "side": 1,
+      "message": "I think it adds something like 2k instructions to relatively hot path. Probably not a huge issue.",
+      "parentUuid": "4308a4ed_1e091a89",
+      "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

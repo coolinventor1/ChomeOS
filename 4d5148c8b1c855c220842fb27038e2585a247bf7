@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t we do phy_exit here?",
       "revId": "4d5148c8b1c855c220842fb27038e2585a247bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bd257c_22f7d232",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-01T18:15:05Z",
+      "side": 1,
+      "message": "oh wow, is that to say you had yet another bug in here?\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2352633/4/drivers/usb/dwc3/core.c#b1616\n\nI think you\u0027re right. I\u0027ll give that a spin and push another CHROMIUM patch.\n\nIIUC, you\u0027ve already fixed this by refactoring in later versions on the mailing list [1]. It seems like it might be a good idea to refresh these patches (revert and reapply a working mailing list post) sometime...\n\n[1] https://lore.kernel.org/all/1624882097-23265-4-git-send-email-sanm@codeaurora.org/",
+      "parentUuid": "4b3be2cf_f49c7b5c",
+      "revId": "4d5148c8b1c855c220842fb27038e2585a247bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

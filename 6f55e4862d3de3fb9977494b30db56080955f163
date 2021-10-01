@@ -52,6 +52,24 @@
       "parentUuid": "4308a4ed_1e091a89",
       "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1cdbf4_4c0429e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-01T06:21:43Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to measure any difference in iTBL misses before and after this series.\n\nThe reason I think is there is only one hot path, which is the allocation path. Others like activation, deactivation, lazy free, etc. are not really hot path. For the allocation path, it\u0027s either page fault or buffered i/o access. Both have a lot higher cost, and therefore the bloat isn\u0027t measurable in terms of iTLB misses.\n\nI do have a series to reverse the bloat though: https://lore.kernel.org/linux-mm/20210226091718.2927291-1-yuzhao@google.com/#t",
+      "parentUuid": "14490e82_2765d685",
+      "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

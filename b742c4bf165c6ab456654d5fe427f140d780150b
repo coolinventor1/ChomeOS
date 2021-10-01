@@ -51,6 +51,24 @@
       "parentUuid": "234dba28_aea3f89f",
       "revId": "b742c4bf165c6ab456654d5fe427f140d780150b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852b6c0d_dcf2b246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-10-01T01:56:48Z",
+      "side": 1,
+      "message": "Hi Sean,\nIf no concern for this patch, could you please merge it. Thanks,",
+      "parentUuid": "84795948_fb8926a1",
+      "revId": "b742c4bf165c6ab456654d5fe427f140d780150b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

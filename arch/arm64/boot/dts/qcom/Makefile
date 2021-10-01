@@ -74,11 +74,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sc7180-trogdor-pompom-r3.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7180-trogdor-pompom-r3-lte.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7180-trogdor-r1.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7180-trogdor-r1-lte.dtb
-<<<<<<< HEAD
-=======
-dtb-$(CONFIG_ARCH_QCOM)	+= sc7180-trogdor-r2.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7280-herobrine-npcx.dtb
->>>>>>> 5d566c85ffc1 (WIP: arm64: dts: sc7280: Add device tree for Herobrine)
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7280-idp.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sc7280-idp2.dtb
 dtb-$(CONFIG_ARCH_QCOM)	+= sdm630-sony-xperia-ganges-kirin.dtb

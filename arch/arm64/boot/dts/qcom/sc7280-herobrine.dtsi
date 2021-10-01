@@ -74,7 +74,6 @@
 		bluetooth0 = &bluetooth;
 		serial0 = &uart5;
 		serial1 = &uart7;
-		wifi0 = &wifi;
 	};
 
 	chosen {
@@ -354,37 +353,6 @@
 
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
-	backlight: backlight {
-		compatible = "pwm-backlight";
-
-		/* The panels don't seem to like anything below ~ 5% */
-		brightness-levels = <
-			196 256 324 400 484 576 676 784 900 1024 1156 1296
-			1444 1600 1764 1936 2116 2304 2500 2704 2916 3136
-			3364 3600 3844 4096
-		>;
-		num-interpolated-steps = <64>;
-		default-brightness-level = <951>;
-
-		pwms = <&cros_ec_pwm 1>;
-		enable-gpios = <&pm8350c_gpios 4 GPIO_ACTIVE_HIGH>; // TODO: also used by msm_edp
-		power-supply = <&ppvar_sys>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ap_bl_en>;
-	};
-
-	edp_panel: edp-panel {
-		/* Compatible will be filled in per-board */
-		power-supply = <&pp3300_edp>;
-		backlight = <&backlight>;
-
-		port {
-			edp_panel_in: endpoint {
-				remote-endpoint = <&edp_out>;
-			};
-		};
-	};
-
 	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 		status = "disabled";
@@ -420,61 +388,6 @@
 			pwms = <&cros_ec_pwm 0>;
 			max-brightness = <1023>;
 		};
-	};
-
-	// TODO: lpass mising
-	// sound: sound {
-	// 	// TODO: compatible/model?
-	// 	compatible = "google,sc7180-trogdor";
-	// 	model = "sc7180-rt5682-max98357a-1mic";
-	//
-	// 	audio-routing =
-	// 		"Headphone Jack", "HPOL",
-	// 		"Headphone Jack", "HPOR";
-	//
-	// 	#address-cells = <1>;
-	// 	#size-cells = <0>;
-	//
-	// 	dai-link@0 {
-	// 		link-name = "MultiMedia0";
-	// 		reg = <MI2S_PRIMARY>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu MI2S_PRIMARY>;
-	// 		};
-	//
-	// 		sound_multimedia0_codec: codec {
-	// 			sound-dai = <&alc5682 0 /* aif1 */>;
-	// 		};
-	// 	};
-	//
-	// 	dai-link@1 {
-	// 		link-name = "MultiMedia1";
-	// 		reg = <MI2S_SECONDARY>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu MI2S_SECONDARY>;
-	// 		};
-	//
-	// 		sound_multimedia1_codec: codec {
-	// 			sound-dai = <&max98360a>;
-	// 		};
-	// 	};
-	//
-	// 	dai-link@5 {
-	// 		link-name = "MultiMedia2";
-	// 		reg = <LPASS_DP_RX>;
-	// 		cpu {
-	// 			sound-dai = <&lpass_cpu LPASS_DP_RX>;
-	// 		};
-	//
-	// 		sound_multimedia2_codec: codec {
-	// 			sound-dai = <&mdss_dp>;
-	// 		};
-	// 	};
-	// };
-
-	usb_hub: usb-hub {
-		compatible = "realtek,rts5411", "onboard-usb-hub";
-		vdd-supply = <&pp3300_hub>;
 	};
 };
 
@@ -715,22 +628,6 @@
 	};
 };
 
-/* TODO
-&camcc {
-	status = "disabled";
-};
-*/
-
-/* TODO: display stuff */
-
-&gpi_dma0 {
-	status = "disabled";
-};
-
-&gpi_dma1 {
-	status = "disabled";
-};
-
 hp_i2c: &i2c0 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -811,97 +708,8 @@ ap_h1_i2c: &i2c12 {
 	};
 };
 
-&msm_edp {
-	// HACK: sc7280.dtsi is crap
-	/delete-property/panel-en-gpio;
-
-	panel-hpd-gpio = <&tlmm 18 GPIO_PULL_DOWN>;
-	panel-bklt-gpio = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>;
-	panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
-
-	ports {
-		port@1 {
-			reg = <1>;
-
-			edp_out: endpoint {
-				remote-endpoint = <&edp_panel_in>;
-			};
-		};
-	};
-};
-
-// &ipa {
-// 	status = "okay";
-//
-// 	/*
-// 	 * Trogdor doesn't have QHEE (Qualcomm's EL2 blob), so the
-// 	 * modem needs to cover certain init steps (GSI init), and
-// 	 * the AP needs to wait for it.
-// 	 */
-// 	modem-init;
-// };
-//
-// &lpass_cpu {
-// 	status = "okay";
-//
-// 	pinctrl-names = "default";
-// 	pinctrl-0 = <&sec_mi2s_active>, <&pri_mi2s_active>, <&pri_mi2s_mclk_active>;
-//
-// 	#address-cells = <1>;
-// 	#size-cells = <0>;
-//
-// 	mi2s@0 {
-// 		reg = <MI2S_PRIMARY>;
-// 		qcom,playback-sd-lines = <1>;
-// 		qcom,capture-sd-lines = <0>;
-// 	};
-//
-// 	mi2s@1 {
-// 		reg = <MI2S_SECONDARY>;
-// 		qcom,playback-sd-lines = <0>;
-// 	};
-//
-// 	hdmi@5 {
-// 		reg = <LPASS_DP_RX>;
-// 	};
-// };
-//
-// &mdp {
-// 	status = "okay";
-// };
-//
-// &mdss {
-// 	status = "okay";
-// };
-//
-// &mdss_dp {
-// 	status = "okay";
-// 	pinctrl-names = "default";
-// 	pinctrl-0 = <&dp_hot_plug_det>;
-// 	data-lanes = <0 1>;
-// 	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
-// 	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
-// };
-
-&pcie1 {
-        status = "okay";
-
-        vdda-supply = <&vdda_pcie1_core>;
-};
-
-&pcie1_phy {
-        status = "okay";
-
-        vdda-phy-supply = <&vdda_pcie1_core>;
-        vdda-pll-supply = <&vdda_pcie1_1p2>;
-};
-
 &pm7325_gpios {
 	status = "disabled"; /* No GPIOs are connected */
-};
-
-&pmk8350_adc_tm {
-	// TODO: thermistors
 };
 
 &pmk8350_gpios {
@@ -954,18 +762,6 @@ ap_h1_i2c: &i2c12 {
 };
 
 &qupv3_id_1 {
-	status = "okay";
-};
-
-&remoteproc_mpss {
-	status = "okay"; // TODO: LTE only?
-	compatible = "qcom,sc7280-mss-pil";
-	iommus = <&apps_smmu 0x488 0x7>, <&apps_smmu 0x124 0x0>;
-	memory-region = <&mba_mem &mpss_mem>;
-	firmware-name = "mba.mbn", "qdsp6sw.mbn";
-};
-
-&remoteproc_wpss {
 	status = "okay";
 };
 
@@ -1130,22 +926,6 @@ ap_spi_fp: &spi11 {
 
 &usb_1_dwc3 {
 	dr_mode = "host";
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	/* 2.0 hub on port 1 */
-	hub@1 {
-		compatible = "usbbda,5411";
-		reg = <1>;
-		hub = <&usb_hub>;
-	};
-
-	/* 3.0 hub on port 2 */
-	hub@2 {
-		compatible = "usbbda,411";
-		reg = <2>;
-		hub = <&usb_hub>;
-	};
 };
 
 &usb_1_hsphy {
@@ -1179,41 +959,7 @@ ap_spi_fp: &spi11 {
 	vdda18-supply = <&vdda_usb_hs0_1p8>;
 };
 
-&wifi {
-	status = "okay";
-
-	wifi-firmware {
-		iommus = <&apps_smmu 0x1c02 0x1>;
-	};
-};
-
 /* PINCTRL - additions to nodes defined in sc7280.dtsi */
-
-&pcie1_default_state {
-	clkreq {
-		bias-pull-up;
-	};
-
-	reset-n {
-		pins = "gpio87";
-		function = "gpio";
-
-		drive-strength = <16>;
-		output-low;
-		bias-disable;
-	};
-
-	wake-n {
-		drive-strength = <2>;
-		bias-pull-up;
-	};
-
-	nvme-n {
-		// TODO
-		// pins = "gpio19";
-		bias-pull-up;
-	};
-};
 
 &qspi_cs0 {
 	bias-disable;

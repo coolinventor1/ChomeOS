@@ -17,17 +17,6 @@
 		     "qcom,sc7280";
 };
 
-&edp_panel {
-	compatible = "boe,nv133fhm-n62";
-
-	/* b/197825925 */
-	no-hpd;
-};
-
-&edp_phy {
-	status = "okay";
-};
-
 ap_ts_pen: &i2c13 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -46,13 +35,6 @@ ap_ts_pen: &i2c13 {
 
 		vdd-supply = <&pp3300_ts>;
 	};
-};
-
-&msm_edp {
-	status = "okay";
-
-	/* b/197825925 */
-	no-hpd;
 };
 
 &sdhc_2 {

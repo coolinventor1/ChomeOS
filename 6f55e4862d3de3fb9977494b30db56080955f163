@@ -16,6 +16,24 @@
       "message": "So we take the .text bloat or is this being addressed later in the patch series?",
       "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4308a4ed_1e091a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-10-01T05:31:59Z",
+      "side": 1,
+      "message": "Is .text bloat an actual issue?",
+      "parentUuid": "a8573b74_7fcbe7d9",
+      "revId": "6f55e4862d3de3fb9977494b30db56080955f163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

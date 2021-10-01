@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fd287a_05dcc024",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4582,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-01T18:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0589ff64_b9baa51d",
+      "range": {
+        "startLine": 4582,
+        "startChar": 5,
+        "endLine": 4582,
+        "endChar": 14
+      },
+      "revId": "b5bc8a941c53841b73abc2d3a59001661e06255f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2dca8b_c11cf3ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-01T09:00:28Z",
       "side": 1,
       "message": "`jiffies` wrap around?",
+      "range": {
+        "startLine": 4746,
+        "startChar": 10,
+        "endLine": 4746,
+        "endChar": 73
+      },
+      "revId": "b5bc8a941c53841b73abc2d3a59001661e06255f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8ccf43_a723c6b2",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4746,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-01T18:32:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter in this case because we are calculating the difference.",
+      "parentUuid": "ec2dca8b_c11cf3ce",
       "range": {
         "startLine": 4746,
         "startChar": 10,

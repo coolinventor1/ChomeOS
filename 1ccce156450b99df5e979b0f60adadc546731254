@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3454e29_d6f9c41c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-parade-ps8640.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-01T13:42:54Z",
+      "side": 1,
+      "message": "enable-active-high;",
+      "revId": "1ccce156450b99df5e979b0f60adadc546731254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d5308b_92fde78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185945
+      },
+      "writtenOn": "2021-10-01T09:11:36Z",
+      "side": 1,
+      "message": "Dear Lance,\nThose machine code look OK to emerge to v5.4, but Audio still can\u0027t direct run with tplg file..",
+      "revId": "f6fe5016e2407a27404ffa69143ab7efcd3e229c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

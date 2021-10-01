@@ -16,6 +16,24 @@
       "message": "Just try...",
       "revId": "7bd40439b393224844d58297b1a50e1b6ac47dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ff6be4_8d4a5661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-10-01T14:00:27Z",
+      "side": 1,
+      "message": "Hi TH,\nYou can follow these modification of thread with 4 patches.\n3120241: ASoC: Intel: add sof-nau8825 machine driver | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3120241\nAlthough my previous patches can work, but its exist some difference.",
+      "parentUuid": "73ea2182_673c7971",
+      "revId": "7bd40439b393224844d58297b1a50e1b6ac47dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

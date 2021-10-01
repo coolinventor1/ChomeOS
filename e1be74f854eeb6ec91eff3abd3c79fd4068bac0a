@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d49922_6da69832",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-01T17:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2224b58e_f770e1f8",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bca80c6_0155c0e5",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d155a205_22f5fd2e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-01T17:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bca80c6_0155c0e5",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0cbe93e_d2d8bcdf",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-30T23:40:04Z",
       "side": 1,
       "message": "```\n/* b/197825925 */\nno-hpd;\n```",
+      "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc522730_0e9a7551",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-npcx.dts",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-01T17:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0cbe93e_d2d8bcdf",
       "revId": "e1be74f854eeb6ec91eff3abd3c79fd4068bac0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

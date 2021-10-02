@@ -16,6 +16,29 @@
       "message": "CC some wifi folks in case anyone wants to take a look.",
       "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89aa14d_83294403",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-10-02T02:40:12Z",
+      "side": 1,
+      "message": "Would it make sense to also |test_bit(RTW_FLAG_RESTART_TRIGGERING)| here?",
+      "range": {
+        "startLine": 925,
+        "startChar": 1,
+        "endLine": 925,
+        "endChar": 50
+      },
+      "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

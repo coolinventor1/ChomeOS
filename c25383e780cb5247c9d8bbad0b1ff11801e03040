@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a371eb50_d468d747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-10-02T07:28:59Z",
+      "side": 1,
+      "message": "Fail: USE\u003dbuildtest emerge-arm64-generic chromeos-kernel-4_14\nAll cros_ec_trace symbols get:\n\"relocation R_AARCH64_MOVW_UABS_G3 cannot be used against local symbol; recompile with -fPIC\"\nThe problem is they are defined twice, in the kernel and in cros_ec_sensorhub kernel module. If I compile cros_ec_trace.c in either one of these, the compilation works.\nSplitting the cros_ec_trace.h should also work.",
+      "revId": "c25383e780cb5247c9d8bbad0b1ff11801e03040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -176,6 +176,8 @@ static ssize_t force_prevent_wake_write(struct file *file,
 	if (data->prevent_wake == enable)
 		return -EALREADY;
 
+	data->wakeup = enable;
+
 	return count;
 }
 

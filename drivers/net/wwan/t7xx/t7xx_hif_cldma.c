@@ -19,6 +19,8 @@
 #include "t7xx_modem_ops.h"
 #include "t7xx_monitor.h"
 #include "t7xx_pcie_mac.h"
+#include "t7xx_port.h"
+#include "t7xx_port_proxy.h"
 #include "t7xx_skb_util.h"
 
 #define MAX_TX_BUDGET			16
@@ -178,9 +180,11 @@ static int cldma_gpd_rx_from_queue(struct cldma_queue *queue, int budget, bool *
 		skb_reset_tail_pointer(skb);
 		skb_put(skb, rgpd->data_buff_len);
 
-		/* TODO: upload skb */
-		ccci_free_skb(skb);
-		ret = -ENETDOWN;
+		/* upload skb */
+		if (queue->q_type == CLDMA_SHARED_Q)
+			ret = port_proxy_dispatch_recv_skb(md_ctrl->hif_id, skb);
+		else if (queue->q_type == CLDMA_DEDICATED_Q)
+			ret = port_proxy_recv_skb_from_q(md_ctrl->hif_id, queue->index, skb);
 
 		new_skb = NULL;
 		if (ret >= 0 || ret == -ENETDOWN)

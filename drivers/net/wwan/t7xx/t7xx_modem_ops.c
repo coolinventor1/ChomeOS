@@ -15,6 +15,8 @@
 #include "t7xx_monitor.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
+#include "t7xx_port.h"
+#include "t7xx_port_proxy.h"
 
 #define RGU_RESET_DELAY_US	20
 #define PORT_RESET_DELAY_US	2000
@@ -184,9 +186,11 @@ static void md_exception(struct ccci_modem *md, enum hif_ex_stage stage)
 {
 	struct mtk_pci_dev *mtk_dev = md->mtk_dev;
 
-	if (stage == HIF_EX_CLEARQ_DONE)
+	if (stage == HIF_EX_CLEARQ_DONE) {
 		/* give DHL some time to flush data */
 		msleep(PORT_RESET_DELAY_US);
+		port_proxy_reset(&mtk_dev->pdev->dev);
+	}
 
 	cldma_exception(ID_CLDMA1, stage);
 
@@ -358,6 +362,7 @@ int ccci_modem_reset(struct mtk_pci_dev *mtk_dev)
 	md_structure_reset(md);
 	ccci_fsm_reset();
 	cldma_reset(ID_CLDMA1);
+	port_proxy_reset(&mtk_dev->pdev->dev);
 	md->md_init_finish = 1;
 	return 0;
 }
@@ -388,6 +393,10 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 	if (ret)
 		goto err_cldma_init;
 
+	ret = port_proxy_init(mtk_dev->md);
+	if (ret)
+		goto err_port_init;
+
 	fsm_ctl = fsm_get_entry();
 	fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_START, 0);
 
@@ -396,6 +405,7 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 	md->md_init_finish = 1;
 	return 0;
 
+err_port_init:
 err_cldma_init:
 	ccci_fsm_uninit();
 err_fsm_init:
@@ -419,6 +429,7 @@ void ccci_modem_exit(struct mtk_pci_dev *mtk_dev)
 		/* change fsm state, will auto jump to stopped */
 		fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_STOP, 1);
 
+		port_proxy_uninit();
 		ccci_fsm_uninit();
 		cldma_exit(ID_CLDMA1);
 		destroy_workqueue(md->handshake_wq);

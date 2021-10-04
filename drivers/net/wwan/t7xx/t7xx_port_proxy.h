@@ -32,6 +32,7 @@ struct port_proxy {
 	unsigned int		major;
 	unsigned int		minor_base;
 	struct t7xx_port	*ports;
+	struct t7xx_port	*ctl_port;
 	struct t7xx_port	*dedicated_ports[CLDMA_NUM][MTK_MAX_QUEUE_NUM];
 	/* port list of each Rx channel, for Rx dispatching */
 	struct list_head	rx_ch_ports[CCCI_MAX_CH_ID];
@@ -66,6 +67,9 @@ struct port_msg {
 #define PORT_ENUM_HEAD_PATTERN 0x5a5a5a5a
 #define PORT_ENUM_TAIL_PATTERN 0xa5a5a5a5
 #define PORT_ENUM_VER_MISMATCH 0x00657272
+
+/* port ops mapping */
+extern struct port_ops ctl_port_ops;
 
 int port_proxy_recv_skb_from_q(enum cldma_id hif_id, unsigned char qno, struct sk_buff *skb);
 int port_proxy_send_skb(struct t7xx_port *port, struct sk_buff *skb, bool from_pool);

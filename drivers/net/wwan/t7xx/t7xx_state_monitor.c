@@ -10,6 +10,7 @@
 #include <linux/kthread.h>
 #include <linux/list.h>
 
+#include "t7xx_hif_cldma.h"
 #include "t7xx_mhccif.h"
 #include "t7xx_modem_ops.h"
 #include "t7xx_monitor.h"
@@ -233,6 +234,8 @@ static void fsm_routine_stopping(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comma
 	ctl->curr_state = CCCI_FSM_STOPPING;
 
 	fsm_broadcast_state(ctl, MD_STATE_WAITING_TO_STOP);
+	/* stop hw */
+	cldma_stop(ID_CLDMA1);
 
 	if (atomic_read(&ctl->md->rgu_irq_asserted) == 0) {
 		/* disable DRM before FLDR */
@@ -318,6 +321,7 @@ static void fsm_routine_pre_start(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
 		return;
 	}
 
+	cldma_hif_hw_init(ID_CLDMA1);
 	fsm_routine_starting(ctl);
 	fsm_finish_command(ctl, cmd, FSM_CMD_RESULT_OK);
 }

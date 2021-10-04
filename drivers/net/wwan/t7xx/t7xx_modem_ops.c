@@ -9,6 +9,7 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 
+#include "t7xx_hif_cldma.h"
 #include "t7xx_mhccif.h"
 #include "t7xx_modem_ops.h"
 #include "t7xx_monitor.h"
@@ -187,6 +188,8 @@ static void md_exception(struct ccci_modem *md, enum hif_ex_stage stage)
 		/* give DHL some time to flush data */
 		msleep(PORT_RESET_DELAY_US);
 
+	cldma_exception(ID_CLDMA1, stage);
+
 	if (stage == HIF_EX_INIT)
 		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_EXCEPTION_ACK);
 	else if (stage == HIF_EX_CLEARQ_DONE)
@@ -227,7 +230,8 @@ static void md_hk_wq(struct work_struct *work)
 	struct ccci_modem *md = container_of(work, struct ccci_modem, handshake_work);
 	struct ccci_fsm_ctl *ctl = fsm_get_entry();
 
-	/* TODO: CLDMA initialization */
+	cldma_switch_cfg(ID_CLDMA1);
+	cldma_start(ID_CLDMA1);
 	fsm_broadcast_state(ctl, MD_STATE_WAITING_FOR_HS2);
 	atomic_set(&md->core_md.ready, 1);
 	wake_up(&ctl->async_hk_wq);
@@ -353,6 +357,7 @@ int ccci_modem_reset(struct mtk_pci_dev *mtk_dev)
 	md->md_init_finish = 0;
 	md_structure_reset(md);
 	ccci_fsm_reset();
+	cldma_reset(ID_CLDMA1);
 	md->md_init_finish = 1;
 	return 0;
 }
@@ -368,12 +373,20 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 	if (!md)
 		return -ENOMEM;
 
+	ret = cldma_alloc(ID_CLDMA1, mtk_dev);
+	if (ret)
+		goto err_md_alloc;
+
 	/* initialize md ctrl block */
 	md_structure_reset(md);
 
 	ret = ccci_fsm_init(md);
 	if (ret)
 		goto err_fsm_init;
+
+	ret = cldma_init(ID_CLDMA1);
+	if (ret)
+		goto err_cldma_init;
 
 	fsm_ctl = fsm_get_entry();
 	fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_START, 0);
@@ -383,7 +396,11 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 	md->md_init_finish = 1;
 	return 0;
 
+err_cldma_init:
+	ccci_fsm_uninit();
 err_fsm_init:
+	cldma_exit(ID_CLDMA1);
+err_md_alloc:
 	destroy_workqueue(md->handshake_wq);
 
 	dev_err(&mtk_dev->pdev->dev, "modem init failed\n");
@@ -403,6 +420,7 @@ void ccci_modem_exit(struct mtk_pci_dev *mtk_dev)
 		fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_STOP, 1);
 
 		ccci_fsm_uninit();
+		cldma_exit(ID_CLDMA1);
 		destroy_workqueue(md->handshake_wq);
 	}
 }

@@ -16,6 +16,7 @@
 #include "t7xx_modem_ops.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
+#include "t7xx_skb_util.h"
 
 #define RT_IDLE_DELAY 20
 #define PM_ACK_TIMEOUT 1500
@@ -291,13 +292,24 @@ static struct pci_driver mtk_pci_driver = {
 
 static int __init mtk_pci_init(void)
 {
-	return pci_register_driver(&mtk_pci_driver);
+	int ret;
+
+	ret = ccci_skb_pool_alloc();
+	if (ret)
+		return ret;
+
+	ret = pci_register_driver(&mtk_pci_driver);
+	if (ret)
+		ccci_skb_pool_free();
+
+	return ret;
 }
 module_init(mtk_pci_init);
 
 static void __exit mtk_pci_cleanup(void)
 {
 	pci_unregister_driver(&mtk_pci_driver);
+	ccci_skb_pool_free();
 }
 module_exit(mtk_pci_cleanup);
 

@@ -7,4 +7,5 @@ mtk_t7xx-y:=	t7xx_pci.o \
 		t7xx_pcie_mac.o \
 		t7xx_mhccif.o \
 		t7xx_state_monitor.o  \
-		t7xx_modem_ops.o
+		t7xx_modem_ops.o \
+		t7xx_skb_util.o

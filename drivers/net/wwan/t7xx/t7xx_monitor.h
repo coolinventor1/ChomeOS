@@ -14,6 +14,7 @@
 #include "t7xx_common.h"
 #include "t7xx_modem_ops.h"
 #include "t7xx_monitor.h"
+#include "t7xx_skb_util.h"
 
 enum ccci_fsm_state {
 	CCCI_FSM_INIT = 0,
@@ -84,6 +85,7 @@ enum FSM_CMD_RESULT {
 struct ccci_fsm_monitor {
 	dev_t dev_n;
 	wait_queue_head_t rx_wq;
+	struct ccci_skb_queue rx_skb_list;
 };
 
 struct ccci_fsm_ctl {

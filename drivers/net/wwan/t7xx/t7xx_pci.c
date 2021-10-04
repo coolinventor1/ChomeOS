@@ -12,6 +12,7 @@
 #include <linux/pci.h>
 #include <linux/spinlock.h>
 
+#include "t7xx_mhccif.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
 
@@ -239,12 +240,14 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 
 	mtk_pcie_mac_atr_init(mtk_dev);
 	mtk_pci_infracfg_ao_calc(mtk_dev);
+	mhccif_init(mtk_dev);
 
 	mtk_pcie_mac_interrupts_dis(mtk_dev);
 	ret = mtk_interrupt_init(mtk_dev);
 	if (ret)
 		return ret;
 
+	mtk_pcie_mac_set_int(mtk_dev, MHCCIF_INT);
 	mtk_pcie_mac_interrupts_en(mtk_dev);
 	pci_set_master(pdev);
 

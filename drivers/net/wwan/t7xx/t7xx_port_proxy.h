@@ -69,6 +69,7 @@ struct port_msg {
 #define PORT_ENUM_VER_MISMATCH 0x00657272
 
 /* port ops mapping */
+extern struct port_ops wwan_sub_port_ops;
 extern struct port_ops ctl_port_ops;
 
 int port_proxy_recv_skb_from_q(enum cldma_id hif_id, unsigned char qno, struct sk_buff *skb);

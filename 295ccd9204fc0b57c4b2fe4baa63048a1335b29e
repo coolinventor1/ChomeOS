@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1efc99_0a959dff",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-04T10:30:02Z",
+      "side": 1,
+      "message": "A nit: all of these can be under CONFIG_DEBUG_FS?",
+      "range": {
+        "startLine": 4605,
+        "startChar": 0,
+        "endLine": 4608,
+        "endChar": 0
+      },
+      "revId": "295ccd9204fc0b57c4b2fe4baa63048a1335b29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "fb64684dcb813e8b051d2172be5e4bd889f677a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb500452_18bec234",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-04T18:54:32Z",
+      "side": 1,
+      "message": "It\u0027s only required with the changes to workingset.c in this patch. IOW, the existing code doesn\u0027t need it. The existing code uses target_memcg instead; the new code uses page_memcg() in workingset.c.",
+      "parentUuid": "33e6a55c_f2434f11",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 33
+      },
+      "revId": "fb64684dcb813e8b051d2172be5e4bd889f677a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

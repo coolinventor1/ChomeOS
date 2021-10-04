@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d58f63_378fb6e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "FROMLIST: ....",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c67ef06_0d997d77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "BUG\u003db/182507501\n\nFor TEST\u003d given that with this CL it\u0027s probably the first time you can make the board work, this needs to be pretty detailed (build invocations, where the kernel goes on sd card, etc). It should have at least answered my .config question from 182507501#comment12.\n\nSee https://b.corp.google.com/issues/182507501#comment10 for inspiration of what to have as a TEST\u003d, almost the whole message is applicable.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21fada4_2fca8e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "please use fromupstream.py and include the links to the upstream discussion.\n\nFor now I guess this link of https://lore.kernel.org/linux-devicetree/YUyxuIVcjS5h+3cT@robh.at.kernel.org/ has to suffice for now, but that has to change when you respin the mailing list patch.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e64b90_515ad8da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "There was already a copy of this CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3161449\nI hope you saw it.\n\nIt\u0027s already too late for this one, but in the future feel free to take over a CL by reusing the same change id (in this case it would have been I0107b5c358e3402e0714e0123de80d10ca1033d4).",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b25a344_461387c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "Please also send upstream again.\n\nI would have included a lot of my relevant non-gerrit related comments there, but I never got CCd.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4488682_48bdba75",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t this depend on the sku of the enclustra module?\n\nCan we do a little better where we can autodetect based on uboot?\nUboot already needs to do different things depending on the ram size, it would be ashamed to also hardcode the dts based on it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfa2f5f_c994b133",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "Does this work? I never got it to work and it should, see https://b.corp.google.com/issues/194398068",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c48536_4873242a",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "I think these nodes are supposed to be alphabetical.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5240dd8_0dc23521",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "Please include the gpio controller too and make sure it works (see https://b.corp.google.com/issues/194397412). I don\u0027t think it\u0027s good to have a device tree for the enclustra module without it when it\u0027s essentially guaranteed that it\u0027ll have a gpio controller attached in any qsys incantation.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776831c5_c1ac96f0",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-04T21:37:50Z",
+      "side": 1,
+      "message": "Heh, you removed the qspi node so you don\u0027t have to fix https://lore.kernel.org/linux-devicetree/20210923185902.6wgkuz4jcelcawrq@ti.com/ ?\n\nI guess for chameleon it\u0027s not a big deal (I don\u0027t think we\u0027ll ever use it), but see what upstream says.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

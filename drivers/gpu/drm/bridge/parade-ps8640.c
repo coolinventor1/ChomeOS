@@ -102,7 +102,7 @@ struct ps8640 {
 	struct regulator_bulk_data supplies[2];
 	struct gpio_desc *gpio_reset;
 	struct gpio_desc *gpio_powerdown;
-	bool powered;
+	bool pre_enabled;
 };
 
 static const struct regmap_config ps8640_regmap_config[] = {
@@ -150,6 +150,25 @@ static inline struct ps8640 *aux_to_ps8640(struct drm_dp_aux *aux)
 	return container_of(aux, struct ps8640, aux);
 }
 
+static void ps8640_ensure_hpd(struct ps8640 *ps_bridge)
+{
+	struct regmap *map = ps_bridge->regmap[PAGE2_TOP_CNTL];
+	struct drm_device *drm_dev = ps_bridge->bridge.dev;
+	int status;
+	int ret;
+
+	/*
+	 * Apparently something about the firmware in the chip signals that
+	 * HPD goes high by reporting GPIO9 as high (even though HPD isn't
+	 * actually connected to GPIO9).
+	 */
+	ret = regmap_read_poll_timeout(map, PAGE2_GPIO_H, status,
+				       status & PS_GPIO9, 20 * 1000, 200 * 1000);
+
+	if (ret < 0)
+		drm_warn(drm_dev, "HPD didn't go high: %d", ret);
+}
+
 static ssize_t ps8640_aux_transfer(struct drm_dp_aux *aux,
 				   struct drm_dp_aux_msg *msg)
 {
@@ -174,6 +193,14 @@ static ssize_t ps8640_aux_transfer(struct drm_dp_aux *aux,
 		return -EINVAL;
 
 	pm_runtime_get_sync(dev);
+	ps8640_ensure_hpd(ps_bridge);
+
+	/*
+	 * TODO: Parade seemed to suggest that we needed 50 ms after GPIO9
+	 * went high before doing an AUX transfer, but it's unclear exactly
+	 * why and it's hard to fit into the model here. For now, we'll skip
+	 * it and only do the 50 ms delay in pre-enable.
+	 */
 
 	switch (request) {
 	case DP_AUX_NATIVE_WRITE:
@@ -287,38 +314,33 @@ exit:
 	return len;
 }
 
-static int ps8640_bridge_vdo_control(struct ps8640 *ps_bridge,
-				     const enum ps8640_vdo_control ctrl)
+static void ps8640_bridge_vdo_control(struct ps8640 *ps_bridge,
+				      const enum ps8640_vdo_control ctrl)
 {
 	struct regmap *map = ps_bridge->regmap[PAGE3_DSI_CNTL1];
+	struct drm_device *drm_dev = ps_bridge->bridge.dev;
 	u8 vdo_ctrl_buf[] = { VDO_CTL_ADD, ctrl };
 	int ret;
 
 	ret = regmap_bulk_write(map, PAGE3_SET_ADD,
 				vdo_ctrl_buf, sizeof(vdo_ctrl_buf));
 
-	if (ret < 0) {
-		DRM_ERROR("failed to %sable VDO: %d\n",
-			  ctrl == ENABLE ? "en" : "dis", ret);
-		return ret;
-	}
-
-	return 0;
+	if (ret < 0)
+		drm_warn(drm_dev, "failed to %sable VDO: %d\n",
+			 ctrl == ENABLE ? "en" : "dis", ret);
 }
 
-static void ps8640_bridge_poweron(struct ps8640 *ps_bridge)
+static int __maybe_unused ps8640_resume(struct device *dev)
 {
-	struct regmap *map = ps_bridge->regmap[PAGE2_TOP_CNTL];
-	int ret, status;
-
-	if (ps_bridge->powered)
-		return;
+	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
+	struct drm_device *drm_dev = ps_bridge->bridge.dev;
+	int ret;
 
 	ret = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
 				    ps_bridge->supplies);
 	if (ret < 0) {
-		DRM_ERROR("cannot enable regulators %d\n", ret);
-		return;
+		drm_err(drm_dev, "cannot enable regulators %d\n", ret);
+		return ret;
 	}
 
 	gpiod_set_value(ps_bridge->gpio_powerdown, 0);
@@ -329,82 +351,28 @@ static void ps8640_bridge_poweron(struct ps8640 *ps_bridge)
 	/*
 	 * Wait for the ps8640 embedded MCU to be ready
 	 * First wait 200ms and then check the MCU ready flag every 20ms
+	 *
+	 * TODO: Can this be any shorter? Is this only if we have SPI flash?
 	 */
 	msleep(200);
-
-	ret = regmap_read_poll_timeout(map, PAGE2_GPIO_H, status,
-				       status & PS_GPIO9, 20 * 1000, 200 * 1000);
-
-	if (ret < 0) {
-		DRM_ERROR("failed read PAGE2_GPIO_H: %d\n", ret);
-		goto err_regulators_disable;
-	}
-
-	msleep(50);
-
-	/*
-	 * The Manufacturer Command Set (MCS) is a device dependent interface
-	 * intended for factory programming of the display module default
-	 * parameters. Once the display module is configured, the MCS shall be
-	 * disabled by the manufacturer. Once disabled, all MCS commands are
-	 * ignored by the display interface.
-	 */
-
-	ret = regmap_update_bits(map, PAGE2_MCS_EN, MCS_EN, 0);
-	if (ret < 0) {
-		DRM_ERROR("failed write PAGE2_MCS_EN: %d\n", ret);
-		goto err_regulators_disable;
-	}
-
-	/* Switch access edp panel's edid through i2c */
-	ret = regmap_write(map, PAGE2_I2C_BYPASS, I2C_BYPASS_EN);
-	if (ret < 0) {
-		DRM_ERROR("failed write PAGE2_I2C_BYPASS: %d\n", ret);
-		goto err_regulators_disable;
-	}
-
-	ps_bridge->powered = true;
-
-	return;
-
-err_regulators_disable:
-	regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
-			       ps_bridge->supplies);
-}
-
-static int __maybe_unused ps8640_resume(struct device *dev)
-{
-	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
-
-	ps8640_bridge_poweron(ps_bridge);
 
 	return 0;
 }
 
-static void ps8640_bridge_poweroff(struct ps8640 *ps_bridge)
+static int __maybe_unused ps8640_suspend(struct device *dev)
 {
+	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
+	struct drm_device *drm_dev = ps_bridge->bridge.dev;
 	int ret;
-
-	if (!ps_bridge->powered)
-		return;
 
 	gpiod_set_value(ps_bridge->gpio_reset, 1);
 	gpiod_set_value(ps_bridge->gpio_powerdown, 1);
 	ret = regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
 				     ps_bridge->supplies);
 	if (ret < 0)
-		DRM_ERROR("cannot disable regulators %d\n", ret);
+		drm_err(drm_dev, "cannot disable regulators %d\n", ret);
 
-	ps_bridge->powered = false;
-}
-
-static int __maybe_unused ps8640_suspend(struct device *dev)
-{
-	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
-
-	ps8640_bridge_poweroff(ps_bridge);
-
-	return 0;
+	return ret;
 }
 
 static const struct dev_pm_ops ps8640_pm_ops = {
@@ -416,21 +384,46 @@ static const struct dev_pm_ops ps8640_pm_ops = {
 static void ps8640_pre_enable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	struct regmap *map = ps_bridge->regmap[PAGE2_TOP_CNTL];
 	struct device *dev = &ps_bridge->page[PAGE0_DP_CNTL]->dev;
+	struct drm_device *drm_dev = ps_bridge->bridge.dev;
 	int ret;
 
 	pm_runtime_get_sync(dev);
+	ps8640_ensure_hpd(ps_bridge);
 
-	ret = ps8640_bridge_vdo_control(ps_bridge, ENABLE);
-	if (ret < 0) {
-		pm_runtime_put_noidle(dev);
-		pm_runtime_set_suspended(dev);
-	}
+	/*
+	 * TODO: Mystery delay. Can it be removed?
+	 */
+	msleep(50);
+
+	/*
+	 * The Manufacturer Command Set (MCS) is a device dependent interface
+	 * intended for factory programming of the display module default
+	 * parameters. Once the display module is configured, the MCS shall be
+	 * disabled by the manufacturer. Once disabled, all MCS commands are
+	 * ignored by the display interface.
+	 */
+
+	ret = regmap_update_bits(map, PAGE2_MCS_EN, MCS_EN, 0);
+	if (ret < 0)
+		drm_warn(drm_dev, "failed write PAGE2_MCS_EN: %d\n", ret);
+
+	/* Switch access edp panel's edid through i2c */
+	ret = regmap_write(map, PAGE2_I2C_BYPASS, I2C_BYPASS_EN);
+	if (ret < 0)
+		drm_warn(drm_dev, "failed write PAGE2_MCS_EN: %d\n", ret);
+
+	ps8640_bridge_vdo_control(ps_bridge, ENABLE);
+
+	ps_bridge->pre_enabled = true;
 }
 
 static void ps8640_post_disable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+
+	ps_bridge->pre_enabled = false;
 
 	ps8640_bridge_vdo_control(ps_bridge, DISABLE);
 	pm_runtime_put_sync(&ps_bridge->page[PAGE0_DP_CNTL]->dev);
@@ -514,7 +507,7 @@ static struct edid *ps8640_bridge_get_edid(struct drm_bridge *bridge,
 					   struct drm_connector *connector)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
-	bool poweroff = !ps_bridge->powered;
+	bool poweroff = !ps_bridge->pre_enabled;
 	struct edid *edid;
 
 	/*
@@ -528,6 +521,17 @@ static struct edid *ps8640_bridge_get_edid(struct drm_bridge *bridge,
 	 * We need to make sure that what we need is enabled before reading
 	 * EDID, for this chip, we need to do a full poweron, otherwise it will
 	 * fail.
+	 */
+	/* TODO: shouldn't we check "poweroff" before doing this? */
+	/*
+	 * TODO: is this racy? What if we try to get the EDID at the same
+	 * time that the normal pre_enable() is happening? Does DRM already
+	 * protect against that?
+	 */
+	/*
+	 * TODO: If our panel was probed via the AUX bus, maybe we don't want
+	 * to implement get_edit() at all and it'll all be handled through
+	 * normal AUX transfers (initiated by the panel driver).
 	 */
 	drm_bridge_chain_pre_enable(bridge);
 

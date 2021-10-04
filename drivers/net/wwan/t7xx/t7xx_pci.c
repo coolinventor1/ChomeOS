@@ -13,6 +13,7 @@
 #include <linux/spinlock.h>
 
 #include "t7xx_mhccif.h"
+#include "t7xx_modem_ops.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
 
@@ -242,6 +243,10 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	mtk_pci_infracfg_ao_calc(mtk_dev);
 	mhccif_init(mtk_dev);
 
+	ret = ccci_modem_init(mtk_dev);
+	if (ret)
+		return ret;
+
 	mtk_pcie_mac_interrupts_dis(mtk_dev);
 	ret = mtk_interrupt_init(mtk_dev);
 	if (ret)
@@ -259,6 +264,8 @@ static void mtk_pci_remove(struct pci_dev *pdev)
 {
 	struct mtk_pci_dev *mtk_dev = pci_get_drvdata(pdev);
 	int i;
+
+	ccci_modem_exit(mtk_dev);
 
 	for (i = 0; i < MTK_IRQ_COUNT; i++) {
 		if (!mtk_dev->intr_handler[i])

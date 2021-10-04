@@ -57,6 +57,85 @@ struct dpmaif_dl_hwq {
 	unsigned int		chk_frg_num;
 };
 
+/* Structure of DL BAT */
+struct dpmaif_cur_rx_skb_info {
+	bool			msg_pit_received;
+	struct sk_buff		*cur_skb;
+	unsigned int		cur_chn_idx;
+	unsigned int		check_sum;
+	unsigned int		pit_dp;
+	int			err_payload;
+};
+
+struct dpmaif_bat {
+	unsigned int		p_buffer_addr;
+	unsigned int		buffer_addr_ext;
+};
+
+struct dpmaif_bat_skb {
+	struct sk_buff		*skb;
+	dma_addr_t		data_bus_addr;
+	unsigned int		data_len;
+};
+
+struct dpmaif_bat_page {
+	struct page		*page;
+	dma_addr_t		data_bus_addr;
+	unsigned int		offset;
+	unsigned int		data_len;
+};
+
+enum bat_type {
+	BAT_TYPE_NORMAL = 0,
+	BAT_TYPE_FRAG = 1,
+};
+
+struct dpmaif_bat_request {
+	void			*bat_base;
+	dma_addr_t		bat_bus_addr;
+	unsigned int		bat_size_cnt;
+	unsigned short		bat_wr_idx;
+	unsigned short		bat_release_rd_idx;
+	void			*bat_skb_ptr;
+	unsigned int		skb_pkt_cnt;
+	unsigned int		pkt_buf_sz;
+	unsigned char		*bat_mask;
+	atomic_t		refcnt;
+	enum bat_type		type;
+};
+
+struct dpmaif_rx_queue {
+	unsigned char		index;
+	bool			que_started;
+	unsigned short		budget;
+
+	void			*pit_base;
+	dma_addr_t		pit_bus_addr;
+	unsigned int		pit_size_cnt;
+
+	unsigned short		pit_rd_idx;
+	unsigned short		pit_wr_idx;
+	unsigned short		pit_release_rd_idx;
+
+	struct dpmaif_bat_request *bat_req;
+	struct dpmaif_bat_request *bat_frag;
+
+	wait_queue_head_t	rx_wq;
+	struct task_struct	*rx_thread;
+	struct ccci_skb_queue	skb_queue;
+
+	struct tasklet_struct	dpmaif_rxq_task;
+	struct workqueue_struct	*worker;
+	struct work_struct	dpmaif_rxq_work;
+
+	atomic_t		rx_processing;
+
+	struct md_dpmaif_ctrl	*dpmaif_ctrl;
+	unsigned int		expect_pit_seq;
+	unsigned int		pit_remain_release_cnt;
+	struct dpmaif_cur_rx_skb_info rx_data_info;
+};
+
 struct dpmaif_tx_queue {
 	unsigned char		index;
 	bool			que_started;
@@ -83,6 +162,33 @@ struct dpmaif_tx_queue {
 	unsigned int		tx_list_max_len;
 	unsigned int		tx_skb_stat;
 	bool			drb_lack;
+};
+
+/* data path skb pool */
+struct dpmaif_map_skb {
+	struct list_head	head;
+	u32			qlen;
+	spinlock_t		lock; /* protects skb queue*/
+};
+
+struct dpmaif_skb_info {
+	struct list_head	entry;
+	struct sk_buff		*skb;
+	unsigned int		data_len;
+	dma_addr_t		data_bus_addr;
+};
+
+struct dpmaif_skb_queue {
+	struct dpmaif_map_skb	skb_list;
+	unsigned int		size;
+	unsigned int		max_len;
+};
+
+struct dpmaif_skb_pool {
+	struct dpmaif_skb_queue	queue[DPMA_SKB_QUEUE_CNT];
+	struct workqueue_struct	*pool_reload_work_queue;
+	struct work_struct	reload_work;
+	unsigned int		queue_cnt;
 };
 
 struct dpmaif_isr_para {
@@ -121,10 +227,19 @@ struct md_dpmaif_ctrl {
 	bool				dpmaif_sw_init_done;
 	struct dpmaif_hw_info		hif_hw_info;
 	struct dpmaif_tx_queue		txq[DPMAIF_TXQ_NUM];
+	struct dpmaif_rx_queue		rxq[DPMAIF_RXQ_NUM];
 
 	atomic_t			dpmaif_irq_enabled;
 	unsigned char			rxq_int_mapping[DPMAIF_RXQ_NUM];
 	struct dpmaif_isr_para		isr_para[DPMAIF_RXQ_NUM];
+
+	spinlock_t			bat_release_lock; /* protects bat_req->mask */
+	spinlock_t			frag_bat_release_lock; /* protects bat_frag->mask */
+	struct dpmaif_bat_request	bat_req;
+	struct dpmaif_bat_request	bat_frag;
+	struct workqueue_struct		*bat_release_work_queue;
+	struct work_struct		bat_release_work;
+	struct dpmaif_skb_pool		skb_pool;
 
 	wait_queue_head_t		tx_wq;
 	struct task_struct		*tx_thread;

@@ -17,6 +17,7 @@
 #include "t7xx_common.h"
 #include "t7xx_dpmaif.h"
 #include "t7xx_hif_dpmaif.h"
+#include "t7xx_hif_dpmaif_rx.h"
 #include "t7xx_hif_dpmaif_tx.h"
 #include "t7xx_pcie_mac.h"
 
@@ -130,6 +131,7 @@ static void dpmaif_irq_cb(struct dpmaif_isr_para *isr_para)
 		case DPF_INTR_DL_DONE:
 		case DPF_INTR_DL_DLQ0_DONE:
 		case DPF_INTR_DL_DLQ1_DONE:
+			dpmaif_irq_rx_done(dpmaif_ctrl, intr_status.intr_queues[i]);
 			break;
 
 		default:
@@ -198,11 +200,54 @@ static void dpmaif_platform_irq_init(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	}
 }
 
+static void dpmaif_skb_pool_free(struct md_dpmaif_ctrl *dpmaif_ctrl)
+{
+	struct dpmaif_skb_pool *pool = &dpmaif_ctrl->skb_pool;
+	unsigned int i;
+
+	flush_work(&pool->reload_work);
+
+	if (pool->pool_reload_work_queue) {
+		destroy_workqueue(pool->pool_reload_work_queue);
+		pool->pool_reload_work_queue = NULL;
+	}
+
+	for (i = 0; i < DPMA_SKB_QUEUE_CNT; i++)
+		dpmaif_skb_queue_free(dpmaif_ctrl, i);
+}
+
 /* we put initializations which takes too much time here: SW init only */
 static int dpmaif_sw_init(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
+	struct dpmaif_rx_queue *rx_q;
 	struct dpmaif_tx_queue *tx_q;
 	int ret, i, j;
+
+	/* RX normal bat table init */
+	ret = dpmaif_bat_alloc(dpmaif_ctrl, &dpmaif_ctrl->bat_req, BAT_TYPE_NORMAL);
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "normal BAT table init fail, %d!\n", ret);
+		return ret;
+	}
+	spin_lock_init(&dpmaif_ctrl->bat_release_lock);
+
+	/* RX frag bat table init */
+	ret = dpmaif_bat_alloc(dpmaif_ctrl, &dpmaif_ctrl->bat_frag, BAT_TYPE_FRAG);
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "frag BAT table init fail, %d!\n", ret);
+		goto bat_frag_err;
+	}
+	spin_lock_init(&dpmaif_ctrl->frag_bat_release_lock);
+
+	/* dpmaif RXQ resource init */
+	for (i = 0; i < DPMAIF_RXQ_NUM; i++) {
+		rx_q = &dpmaif_ctrl->rxq[i];
+		rx_q->index = i;
+		rx_q->dpmaif_ctrl = dpmaif_ctrl;
+		ret = dpmaif_rxq_alloc(rx_q);
+		if (ret)
+			goto rxq_init_err;
+	}
 
 	/* dpmaif TXQ resource init */
 	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
@@ -219,8 +264,22 @@ static int dpmaif_sw_init(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	if (ret)
 		goto tx_thread_err;
 
+	/* Init the RX skb pool */
+	ret = dpmaif_skb_pool_init(dpmaif_ctrl);
+	if (ret)
+		goto pool_init_err;
+
+	/* Init bat rel workqueue */
+	ret = dpmaif_bat_release_work_alloc(dpmaif_ctrl);
+	if (ret)
+		goto bat_work_init_err;
+
 	return 0;
 
+bat_work_init_err:
+	dpmaif_skb_pool_free(dpmaif_ctrl);
+pool_init_err:
+	dpmaif_tx_thread_release(dpmaif_ctrl);
 tx_thread_err:
 	i = DPMAIF_TXQ_NUM;
 txq_init_err:
@@ -228,34 +287,92 @@ txq_init_err:
 		tx_q = &dpmaif_ctrl->txq[j];
 		dpmaif_txq_free(tx_q);
 	}
+	i = DPMAIF_RXQ_NUM;
+rxq_init_err:
+	for (j = 0; j < i; j++) {
+		rx_q = &dpmaif_ctrl->rxq[j];
+		dpmaif_rxq_free(rx_q);
+	}
+	dpmaif_bat_free(dpmaif_ctrl, &dpmaif_ctrl->bat_frag);
+bat_frag_err:
+	dpmaif_bat_free(dpmaif_ctrl, &dpmaif_ctrl->bat_req);
 
 	return ret;
 }
 
 static void dpmaif_sw_release(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
+	struct dpmaif_rx_queue *rx_q;
 	struct dpmaif_tx_queue *tx_q;
 	int i;
 
 	/* release the tx thread */
 	dpmaif_tx_thread_release(dpmaif_ctrl);
 
+	/* release the bat release workqueue */
+	dpmaif_bat_release_work_free(dpmaif_ctrl);
+
 	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
 		tx_q = &dpmaif_ctrl->txq[i];
 		dpmaif_txq_free(tx_q);
 	}
+
+	for (i = 0; i < DPMAIF_RXQ_NUM; i++) {
+		rx_q = &dpmaif_ctrl->rxq[i];
+		dpmaif_rxq_free(rx_q);
+	}
+
+	/* release the skb pool */
+	dpmaif_skb_pool_free(dpmaif_ctrl);
 }
 
 static int dpmaif_start(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
 	struct dpmaif_hw_params hw_init_para;
+	struct dpmaif_rx_queue *rxq;
 	struct dpmaif_tx_queue *txq;
+	unsigned int buf_cnt;
 	int i, ret = 0;
 
 	if (dpmaif_ctrl->dpmaif_state == HIFDPMAIF_STATE_PWRON)
 		return -EFAULT;
 
 	memset(&hw_init_para, 0, sizeof(hw_init_para));
+
+	/* rx */
+	for (i = 0; i < DPMAIF_RXQ_NUM; i++) {
+		rxq = &dpmaif_ctrl->rxq[i];
+		rxq->que_started = true;
+		rxq->index = i;
+		rxq->budget = rxq->bat_req->bat_size_cnt - 1;
+
+		/* DPMAIF HW RX queue init parameter */
+		hw_init_para.pkt_bat_base_addr[i] = rxq->bat_req->bat_bus_addr;
+		hw_init_para.pkt_bat_size_cnt[i] = rxq->bat_req->bat_size_cnt;
+		hw_init_para.pit_base_addr[i] = rxq->pit_bus_addr;
+		hw_init_para.pit_size_cnt[i] = rxq->pit_size_cnt;
+		hw_init_para.frg_bat_base_addr[i] = rxq->bat_frag->bat_bus_addr;
+		hw_init_para.frg_bat_size_cnt[i] = rxq->bat_frag->bat_size_cnt;
+	}
+
+	/* rx normal bat mask init */
+	memset(dpmaif_ctrl->bat_req.bat_mask, 0,
+	       dpmaif_ctrl->bat_req.bat_size_cnt * sizeof(unsigned char));
+	/* normal bat - skb buffer and submit bat */
+	buf_cnt = dpmaif_ctrl->bat_req.bat_size_cnt - 1;
+	ret = dpmaif_rx_buf_alloc(dpmaif_ctrl, &dpmaif_ctrl->bat_req, 0, buf_cnt, true);
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "dpmaif_rx_buf_alloc fail, ret:%d\n", ret);
+		return ret;
+	}
+
+	/* frag bat - page buffer init */
+	buf_cnt = dpmaif_ctrl->bat_frag.bat_size_cnt - 1;
+	ret = dpmaif_rx_frag_alloc(dpmaif_ctrl, &dpmaif_ctrl->bat_frag, 0, buf_cnt, true);
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "dpmaif_rx_frag_alloc fail, ret:%d\n", ret);
+		goto err_bat;
+	}
 
 	/* tx */
 	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
@@ -270,8 +387,16 @@ static int dpmaif_start(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	ret = dpmaif_hw_init(dpmaif_ctrl, &hw_init_para);
 	if (ret) {
 		dev_err(dpmaif_ctrl->dev, "dpmaif_hw_init fail, ret:%d\n", ret);
-		return ret;
+		goto err_frag;
 	}
+
+	/* notifies DPMAIF HW for available BAT count */
+	ret = dpmaif_dl_add_bat_cnt(dpmaif_ctrl, 0, rxq->bat_req->bat_size_cnt - 1);
+	if (ret)
+		goto err_frag;
+	ret = dpmaif_dl_add_frg_cnt(dpmaif_ctrl, 0, rxq->bat_frag->bat_size_cnt - 1);
+	if (ret)
+		goto err_frag;
 
 	dpmaif_clr_ul_all_interrupt(&dpmaif_ctrl->hif_hw_info);
 	dpmaif_clr_dl_all_interrupt(&dpmaif_ctrl->hif_hw_info);
@@ -282,16 +407,23 @@ static int dpmaif_start(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	/* wake up the dpmaif tx thread */
 	wake_up(&dpmaif_ctrl->tx_wq);
 	return 0;
+err_frag:
+	dpmaif_bat_free(rxq->dpmaif_ctrl, rxq->bat_frag);
+err_bat:
+	dpmaif_bat_free(rxq->dpmaif_ctrl, rxq->bat_req);
+	return ret;
 }
 
 static void dpmaif_pos_stop_hw(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
 	dpmaif_suspend_tx_sw_stop(dpmaif_ctrl);
+	dpmaif_suspend_rx_sw_stop(dpmaif_ctrl);
 }
 
 static void dpmaif_stop_hw(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
 	dpmaif_hw_stop_tx_queue(dpmaif_ctrl);
+	dpmaif_hw_stop_rx_queue(dpmaif_ctrl);
 }
 
 static int dpmaif_stop(struct md_dpmaif_ctrl *dpmaif_ctrl)
@@ -307,7 +439,9 @@ static int dpmaif_stop(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	dpmaif_disable_irq(dpmaif_ctrl);
 	dpmaif_ctrl->dpmaif_state = HIFDPMAIF_STATE_PWROFF;
 	dpmaif_pos_stop_hw(dpmaif_ctrl);
+	flush_work(&dpmaif_ctrl->skb_pool.reload_work);
 	dpmaif_stop_tx_sw(dpmaif_ctrl);
+	dpmaif_stop_rx_sw(dpmaif_ctrl);
 	return 0;
 }
 

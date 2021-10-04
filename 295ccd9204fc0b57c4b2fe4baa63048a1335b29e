@@ -46,6 +46,30 @@
       },
       "revId": "295ccd9204fc0b57c4b2fe4baa63048a1335b29e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf518d6c_33a5da9d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-10-04T18:49:00Z",
+      "side": 1,
+      "message": "I usually let the complier do the job -- without CONFIG_DEBUG_FS, nothing from this section will be emitted because all bits are static and unreferenced within this file.\n\nRegarding lru_gen_seq_write(), I\u0027d love to move it to sysfs. But sysfs doesn\u0027t let us overwrite members in file_operations.",
+      "parentUuid": "03950b8a_f05f5e95",
+      "range": {
+        "startLine": 4605,
+        "startChar": 0,
+        "endLine": 4608,
+        "endChar": 0
+      },
+      "revId": "295ccd9204fc0b57c4b2fe4baa63048a1335b29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

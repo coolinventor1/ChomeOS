@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e6a55c_f2434f11",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-04T14:28:07Z",
+      "side": 1,
+      "message": "Quick question: is this part supposed to be a separate patch?",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 33
+      },
+      "revId": "fb64684dcb813e8b051d2172be5e4bd889f677a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -63,6 +63,30 @@
       },
       "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f594ab4_efc93cd0",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-04T23:43:57Z",
+      "side": 1,
+      "message": "If I\u0027m reading correctly, something could be queued (rtw_fw_recovery() ran) but not started the recovery yet (i.e., didn\u0027t get to rtw_fw_recovery_work()), and we\u0027ll start another reset. Is that desired?\n\nBut I guess if the test is \"doing the right thing\" (by checking the debugfs flags), then that won\u0027t happen. It still feels like a somewhat suboptimal behavior though.",
+      "parentUuid": "9438d190_a600581a",
+      "range": {
+        "startLine": 925,
+        "startChar": 1,
+        "endLine": 925,
+        "endChar": 50
+      },
+      "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

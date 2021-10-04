@@ -172,25 +172,20 @@ static int receive_n_bytes(struct cros_ec_device *ec_dev, u8 *buf, int n)
 }
 
 /**
- * cros_ec_spi_receive_packet - Receive a packet from the EC.
+ * cros_ec_spi_read_preamble - Read the preamble bytes of a SPI message.
  *
- * This function has two phases: reading the preamble bytes (since if we read
- * data from the EC before it is ready to send, we just get preamble) and
- * reading the actual message.
- *
+ * Read the preamble bytes of a SPI message, and return the address of the header byte.
  * The received data is placed into ec_dev->din.
  *
  * @ec_dev: ChromeOS EC device
- * @need_len: Number of message bytes we need to read
+ *
+ * Return: header byte address on success, or error pointer.
  */
-static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
-				      int need_len)
+static u8* cros_ec_spi_read_preamble(struct cros_ec_device *ec_dev)
 {
-	struct ec_host_response *response;
-	u8 *ptr, *end;
-	int ret;
 	unsigned long deadline;
-	int todo;
+	u8 *end, *ptr = NULL;
+	int ret;
 
 	BUG_ON(ec_dev->din_size < EC_MSG_PREAMBLE_COUNT);
 
@@ -203,7 +198,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 				      ec_dev->din,
 				      EC_MSG_PREAMBLE_COUNT);
 		if (ret < 0)
-			return ret;
+			return ERR_PTR(ret);
 
 		ptr = ec_dev->din;
 		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
@@ -223,15 +218,43 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		 */
 		if (time_after(start_jiffies, deadline)) {
 			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
-			return -ETIMEDOUT;
+			return ERR_PTR(-ETIMEDOUT);
 		}
 	}
+
+	return ptr;
+}
+
+/**
+ * cros_ec_spi_receive_packet - Receive a packet from the EC.
+ *
+ * This function has two phases: reading the preamble bytes (since if we read
+ * data from the EC before it is ready to send, we just get preamble) and
+ * reading the actual message.
+ *
+ * The received data is placed into ec_dev->din.
+ *
+ * @ec_dev: ChromeOS EC device
+ * @need_len: Number of message bytes we need to read
+ */
+static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
+				      int need_len)
+{
+	struct ec_host_response *response;
+	u8 *ptr;
+	int ret;
+	int todo, bytes_read;
+
+	ptr = cros_ec_spi_read_preamble(ec_dev);
+	if (IS_ERR(ptr))
+		return PTR_ERR(ptr);
 
 	/*
 	 * ptr now points to the header byte. Copy any valid data to the
 	 * start of our buffer
 	 */
-	todo = end - ++ptr;
+	bytes_read = ++ptr - ec_dev->din;
+	todo = EC_MSG_PREAMBLE_COUNT - bytes_read;
 	BUG_ON(todo < 0 || todo > ec_dev->din_size);
 	todo = min(todo, need_len);
 	memmove(ec_dev->din, ptr, todo);
@@ -295,51 +318,20 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 					int need_len)
 {
-	u8 *ptr, *end;
+	u8 *ptr;
 	int ret;
-	unsigned long deadline;
-	int todo;
+	int todo, bytes_read;
 
-	BUG_ON(ec_dev->din_size < EC_MSG_PREAMBLE_COUNT);
-
-	/* Receive data until we see the header byte */
-	deadline = jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);
-	while (true) {
-		unsigned long start_jiffies = jiffies;
-
-		ret = receive_n_bytes(ec_dev,
-				      ec_dev->din,
-				      EC_MSG_PREAMBLE_COUNT);
-		if (ret < 0)
-			return ret;
-
-		ptr = ec_dev->din;
-		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
-			if (*ptr == EC_SPI_FRAME_START) {
-				dev_dbg(ec_dev->dev, "msg found at %zd\n",
-					ptr - ec_dev->din);
-				break;
-			}
-		}
-		if (ptr != end)
-			break;
-
-		/*
-		 * Use the time at the start of the loop as a timeout.  This
-		 * gives us one last shot at getting the transfer and is useful
-		 * in case we got context switched out for a while.
-		 */
-		if (time_after(start_jiffies, deadline)) {
-			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
-			return -ETIMEDOUT;
-		}
-	}
+	ptr = cros_ec_spi_read_preamble(ec_dev);
+	if (IS_ERR(ptr))
+		return PTR_ERR(ptr);
 
 	/*
 	 * ptr now points to the header byte. Copy any valid data to the
 	 * start of our buffer
 	 */
-	todo = end - ++ptr;
+	bytes_read = ++ptr - ec_dev->din;
+	todo = EC_MSG_PREAMBLE_COUNT - bytes_read;
 	BUG_ON(todo < 0 || todo > ec_dev->din_size);
 	todo = min(todo, need_len);
 	memmove(ec_dev->din, ptr, todo);

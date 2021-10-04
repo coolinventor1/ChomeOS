@@ -15,6 +15,7 @@
 #include "t7xx_dpmaif.h"
 #include "t7xx_hif_dpmaif.h"
 #include "t7xx_hif_dpmaif_tx.h"
+#include "t7xx_netdev.h"
 
 #define DPMAIF_SKB_TX_BURST_CNT	5
 #define DPMAIF_DRB_ENTRY_SIZE	6144
@@ -104,6 +105,10 @@ static unsigned short dpmaif_release_tx_buffer(struct md_dpmaif_ctrl *dpmaif_ctr
 		txq->drb_release_rd_idx = cur_idx;
 		atomic_inc(&txq->tx_budget);
 		spin_unlock_irqrestore(&txq->tx_lock, flags);
+
+		if ((dpmaif_ctrl->ctlb->capability & NIC_CAP_TXBUSY_STOP) &&
+		    (atomic_read(&txq->tx_budget) > txq->drb_size_cnt / 8))
+			ccmni_queue_state_notify(dpmaif_ctrl->ctlb, HIF_TXQ_STATE_IRQ, txq->index);
 	}
 	if (FIELD_GET(DRB_PD_CONT, cur_drb->header))
 		dev_err(dpmaif_ctrl->dev, "txq%u: DRB not marked as the last one\n", q_num);
@@ -568,6 +573,11 @@ int dpmaif_tx_send_skb(struct md_dpmaif_ctrl *dpmaif_ctrl, int qno, struct sk_bu
 		txq->tx_submit_skb_cnt++;
 		spin_unlock_irqrestore(&txq->tx_event_lock, flags);
 	} else {
+		/* notify to ccmni layer, ccmni should carry off the net device tx queue. */
+		if (dpmaif_ctrl->ctlb->capability & NIC_CAP_TXBUSY_STOP) {
+			ccmni_queue_state_notify(dpmaif_ctrl->ctlb, HIF_TXQ_STATE_FULL, qno);
+			dev_crit(dpmaif_ctrl->dev, "TX FULL!\n");
+		}
 		ret = -EBUSY;
 	}
 

@@ -13,6 +13,7 @@
 #include "t7xx_mhccif.h"
 #include "t7xx_modem_ops.h"
 #include "t7xx_monitor.h"
+#include "t7xx_netdev.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
 #include "t7xx_port.h"
@@ -634,6 +635,11 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 	if (ret)
 		goto err_fsm_init;
 
+	/* init the data path */
+	ret = ccmni_init(mtk_dev);
+	if (ret)
+		goto err_ccmni_init;
+
 	ret = cldma_init(ID_CLDMA1);
 	if (ret)
 		goto err_cldma_init;
@@ -652,6 +658,8 @@ int ccci_modem_init(struct mtk_pci_dev *mtk_dev)
 
 err_port_init:
 err_cldma_init:
+	ccmni_exit(mtk_dev);
+err_ccmni_init:
 	ccci_fsm_uninit();
 err_fsm_init:
 	cldma_exit(ID_CLDMA1);
@@ -675,6 +683,8 @@ void ccci_modem_exit(struct mtk_pci_dev *mtk_dev)
 		fsm_append_command(fsm_ctl, CCCI_COMMAND_PRE_STOP, 1);
 
 		port_proxy_uninit();
+		/* remove the data path */
+		ccmni_exit(mtk_dev);
 		ccci_fsm_uninit();
 		cldma_exit(ID_CLDMA1);
 		destroy_workqueue(md->handshake_wq);

@@ -33,6 +33,7 @@ struct mtk_pci_dev {
 	struct mtk_addr_base	base_addr;
 	struct ccci_modem	*md;
 
+	struct ccmni_ctl_block	*ccmni_ctlb;
 	atomic_t		rgu_pci_irq_en;
 };
 

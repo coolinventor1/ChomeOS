@@ -223,6 +223,7 @@ struct dpmaif_hw_info {
 struct md_dpmaif_ctrl {
 	struct device			*dev;
 	struct mtk_pci_dev		*mtk_dev;
+	struct ccmni_ctl_block		*ctlb;
 	enum hifdpmaif_state		dpmaif_state;
 	bool				dpmaif_sw_init_done;
 	struct dpmaif_hw_info		hif_hw_info;
@@ -246,8 +247,8 @@ struct md_dpmaif_ctrl {
 	unsigned char			txq_select_times;
 };
 
-int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev);
-void dpmaif_hif_exit(struct md_dpmaif_ctrl *dpmaif_ctrl);
+int dpmaif_hif_init(struct ccmni_ctl_block *ctlb);
+void dpmaif_hif_exit(struct ccmni_ctl_block *ctlb);
 int dpmaif_md_state_callback(struct md_dpmaif_ctrl *dpmaif_ctrl, unsigned char state);
 unsigned int ring_buf_get_next_wrdx(unsigned int buf_len, unsigned int buf_idx);
 unsigned int ring_buf_read_write_count(unsigned int total_cnt, unsigned int rd_idx,

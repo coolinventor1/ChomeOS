@@ -15,6 +15,7 @@
 #include "t7xx_dpmaif.h"
 #include "t7xx_hif_dpmaif.h"
 #include "t7xx_hif_dpmaif_rx.h"
+#include "t7xx_netdev.h"
 
 #define DPMAIF_BAT_COUNT		8192
 #define DPMAIF_FRG_COUNT		4814
@@ -60,9 +61,12 @@ static void dpmaif_set_skb_cs_type(const unsigned int cs_result, struct sk_buff 
 static int dpmaif_net_rx_push_thread(void *arg)
 {
 	struct dpmaif_rx_queue *q = arg;
+	struct md_dpmaif_ctrl *hif_ctrl;
 	struct sk_buff *skb;
 	u32 *lhif_header;
+	int netif_id;
 
+	hif_ctrl = q->dpmaif_ctrl;
 	while (!kthread_should_stop()) {
 		if (skb_queue_empty(&q->skb_queue.skb_list)) {
 			if (wait_event_interruptible(q->rx_wq,
@@ -78,9 +82,9 @@ static int dpmaif_net_rx_push_thread(void *arg)
 			continue;
 
 		lhif_header = (u32 *)skb->data;
+		netif_id = FIELD_GET(LHIF_HEADER_NETIF, *lhif_header);
 		skb_pull(skb, sizeof(*lhif_header));
-		/* TODO: Post skb to the network framework */
-		dev_kfree_skb(skb);
+		ccmni_rx_callback(hif_ctrl->ctlb, netif_id, skb);
 		cond_resched();
 	}
 	return 0;

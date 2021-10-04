@@ -19,6 +19,7 @@
 #include "t7xx_hif_dpmaif.h"
 #include "t7xx_hif_dpmaif_rx.h"
 #include "t7xx_hif_dpmaif_tx.h"
+#include "t7xx_netdev.h"
 #include "t7xx_pcie_mac.h"
 
 unsigned int ring_buf_get_next_wrdx(unsigned int buf_len, unsigned int buf_idx)
@@ -473,8 +474,9 @@ int dpmaif_md_state_callback(struct md_dpmaif_ctrl *dpmaif_ctrl, unsigned char s
 	return ret;
 }
 
-int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev)
+int dpmaif_hif_init(struct ccmni_ctl_block *ctlb)
 {
+	struct mtk_pci_dev *mtk_dev = ctlb->mtk_dev;
 	struct md_dpmaif_ctrl *dpmaif_ctrl;
 	int ret;
 
@@ -483,6 +485,8 @@ int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev)
 	if (!dpmaif_ctrl)
 		return -ENOMEM;
 
+	ctlb->hif_ctrl = dpmaif_ctrl;
+	dpmaif_ctrl->ctlb = ctlb;
 	dpmaif_ctrl->mtk_dev = mtk_dev;
 	dpmaif_ctrl->dev = &mtk_dev->pdev->dev;
 	dpmaif_ctrl->dpmaif_sw_init_done = false;
@@ -508,8 +512,12 @@ int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev)
 	return 0;
 }
 
-void dpmaif_hif_exit(struct md_dpmaif_ctrl *dpmaif_ctrl)
+void dpmaif_hif_exit(struct ccmni_ctl_block *ctlb)
 {
+	struct md_dpmaif_ctrl *dpmaif_ctrl;
+
+	dpmaif_ctrl = ctlb->hif_ctrl;
+
 	if (dpmaif_ctrl->dpmaif_sw_init_done) {
 		dpmaif_stop(dpmaif_ctrl);
 		dpmaif_sw_release(dpmaif_ctrl);

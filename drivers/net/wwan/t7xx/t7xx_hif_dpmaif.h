@@ -224,6 +224,7 @@ struct md_dpmaif_ctrl {
 	struct device			*dev;
 	struct mtk_pci_dev		*mtk_dev;
 	struct ccmni_ctl_block		*ctlb;
+	struct md_pm_entity		dpmaif_pm_entity;
 	enum hifdpmaif_state		dpmaif_state;
 	bool				dpmaif_sw_init_done;
 	struct dpmaif_hw_info		hif_hw_info;

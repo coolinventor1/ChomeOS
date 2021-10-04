@@ -11,6 +11,24 @@
 
 #include "t7xx_reg.h"
 
+enum mtk_pm_resume_state {
+	PM_RESUME_REG_STATE_L3,
+	PM_RESUME_REG_STATE_L1,
+	PM_RESUME_REG_STATE_INIT,
+	PM_RESUME_REG_STATE_EXP,
+	PM_RESUME_REG_STATE_L2,
+	PM_RESUME_REG_STATE_L2_EXP
+};
+
+enum mtk_pm_id {
+	PM_ENTITY_ID_CTRL1,
+	PM_ENTITY_ID_CTRL2,
+	PM_ENTITY_ID_DATA
+};
+
+#define PM_RESUME_HEADER	0x52450000
+#define PM_SUSPEND_HEADER	0x53550000
+
 #define MSIX_MSK_SET_ALL	GENMASK(31, 24)
 
 struct mtk_addr_base {
@@ -33,8 +51,43 @@ struct mtk_pci_dev {
 	struct mtk_addr_base	base_addr;
 	struct ccci_modem	*md;
 
+	/* Low Power Items */
+	struct list_head	md_pm_entities;
+	struct mutex		md_pm_entity_mtx;	/* protects md_pm_entities list */
+	struct completion	pm_suspend_ack;		/* MD suspend work completion */
+	struct completion	pm_resume_ack;		/* MD resume work completion */
+	struct completion	pm_suspend_ack_sap;	/* sAP suspend work completion */
+	struct completion	pm_resume_ack_sap;	/* sAP resume work completion */
+	atomic_t		md_pm_init_done;
+	atomic_t		md_pm_resumed;
+	atomic_t		pm_counter;
+
 	struct ccmni_ctl_block	*ccmni_ctlb;
 	atomic_t		rgu_pci_irq_en;
 };
+
+/* struct md_pm_entity - device power management entity
+ * @entity: list of PM Entities
+ * @suspend: callback invoked before sending D3 request to device
+ * @suspend_late: callback invoked after getting D3 ACK from device
+ * @resume_early: callback invoked before sending the resume request to device
+ * @resume: callback invoked after getting resume ACK from device
+ * @id: unique PM entity identifier
+ * @entity_param: parameter passed to the registered callbacks
+ */
+struct md_pm_entity {
+	struct list_head	entity;
+	int (*suspend)(struct mtk_pci_dev *mtk_dev, void *entity_param);
+	int (*suspend_late)(struct mtk_pci_dev *mtk_dev, void *entity_param);
+	int (*resume_early)(struct mtk_pci_dev *mtk_dev, void *entity_param);
+	int (*resume)(struct mtk_pci_dev *mtk_dev, void *entity_param);
+	enum mtk_pm_id		id;
+	void			*entity_param;
+};
+
+int mtk_pci_pm_entity_register(struct mtk_pci_dev *mtk_dev, struct md_pm_entity *pm_entity);
+int mtk_pci_pm_entity_unregister(struct mtk_pci_dev *mtk_dev, struct md_pm_entity *pm_entity);
+void mtk_pci_pm_init_late(struct mtk_pci_dev *mtk_dev);
+void mtk_pci_pm_exp_detected(struct mtk_pci_dev *mtk_dev);
 
 #endif /* __T7XX_PCI_H__ */

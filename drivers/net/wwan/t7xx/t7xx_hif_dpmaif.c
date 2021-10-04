@@ -17,6 +17,7 @@
 #include "t7xx_common.h"
 #include "t7xx_dpmaif.h"
 #include "t7xx_hif_dpmaif.h"
+#include "t7xx_hif_dpmaif_tx.h"
 #include "t7xx_pcie_mac.h"
 
 unsigned int ring_buf_get_next_wrdx(unsigned int buf_len, unsigned int buf_idx)
@@ -94,6 +95,10 @@ static void dpmaif_irq_cb(struct dpmaif_isr_para *isr_para)
 	/* handles interrupts */
 	for (i = 0; i < intr_status.intr_cnt; i++) {
 		switch (intr_status.intr_types[i]) {
+		case DPF_INTR_UL_DONE:
+			dpmaif_irq_tx_done(dpmaif_ctrl, intr_status.intr_queues[i]);
+			break;
+
 		case DPF_INTR_UL_DRB_EMPTY:
 		case DPF_INTR_UL_MD_NOTREADY:
 		case DPF_INTR_UL_MD_PWR_NOTREADY:
@@ -193,17 +198,95 @@ static void dpmaif_platform_irq_init(struct md_dpmaif_ctrl *dpmaif_ctrl)
 	}
 }
 
+/* we put initializations which takes too much time here: SW init only */
+static int dpmaif_sw_init(struct md_dpmaif_ctrl *dpmaif_ctrl)
+{
+	struct dpmaif_tx_queue *tx_q;
+	int ret, i, j;
+
+	/* dpmaif TXQ resource init */
+	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
+		tx_q = &dpmaif_ctrl->txq[i];
+		tx_q->index = i;
+		tx_q->dpmaif_ctrl = dpmaif_ctrl;
+		ret = dpmaif_txq_init(tx_q);
+		if (ret)
+			goto txq_init_err;
+	}
+
+	/* Init TX thread: send skb data to dpmaif HW */
+	ret = dpmaif_tx_thread_init(dpmaif_ctrl);
+	if (ret)
+		goto tx_thread_err;
+
+	return 0;
+
+tx_thread_err:
+	i = DPMAIF_TXQ_NUM;
+txq_init_err:
+	for (j = 0; j < i; j++) {
+		tx_q = &dpmaif_ctrl->txq[j];
+		dpmaif_txq_free(tx_q);
+	}
+
+	return ret;
+}
+
+static void dpmaif_sw_release(struct md_dpmaif_ctrl *dpmaif_ctrl)
+{
+	struct dpmaif_tx_queue *tx_q;
+	int i;
+
+	/* release the tx thread */
+	dpmaif_tx_thread_release(dpmaif_ctrl);
+
+	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
+		tx_q = &dpmaif_ctrl->txq[i];
+		dpmaif_txq_free(tx_q);
+	}
+}
+
 static int dpmaif_start(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
+	struct dpmaif_hw_params hw_init_para;
+	struct dpmaif_tx_queue *txq;
+	int i, ret = 0;
+
 	if (dpmaif_ctrl->dpmaif_state == HIFDPMAIF_STATE_PWRON)
 		return -EFAULT;
+
+	memset(&hw_init_para, 0, sizeof(hw_init_para));
+
+	/* tx */
+	for (i = 0; i < DPMAIF_TXQ_NUM; i++) {
+		txq = &dpmaif_ctrl->txq[i];
+		txq->que_started = true;
+
+		/* DPMAIF HW TX queue init parameter */
+		hw_init_para.drb_base_addr[i] = txq->drb_bus_addr;
+		hw_init_para.drb_size_cnt[i] = txq->drb_size_cnt;
+	}
+
+	ret = dpmaif_hw_init(dpmaif_ctrl, &hw_init_para);
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "dpmaif_hw_init fail, ret:%d\n", ret);
+		return ret;
+	}
 
 	dpmaif_clr_ul_all_interrupt(&dpmaif_ctrl->hif_hw_info);
 	dpmaif_clr_dl_all_interrupt(&dpmaif_ctrl->hif_hw_info);
 
 	dpmaif_ctrl->dpmaif_state = HIFDPMAIF_STATE_PWRON;
 	dpmaif_enable_irq(dpmaif_ctrl);
+
+	/* wake up the dpmaif tx thread */
+	wake_up(&dpmaif_ctrl->tx_wq);
 	return 0;
+}
+
+static void dpmaif_pos_stop_hw(struct md_dpmaif_ctrl *dpmaif_ctrl)
+{
+	dpmaif_suspend_tx_sw_stop(dpmaif_ctrl);
 }
 
 static void dpmaif_stop_hw(struct md_dpmaif_ctrl *dpmaif_ctrl)
@@ -223,6 +306,8 @@ static int dpmaif_stop(struct md_dpmaif_ctrl *dpmaif_ctrl)
 
 	dpmaif_disable_irq(dpmaif_ctrl);
 	dpmaif_ctrl->dpmaif_state = HIFDPMAIF_STATE_PWROFF;
+	dpmaif_pos_stop_hw(dpmaif_ctrl);
+	dpmaif_stop_tx_sw(dpmaif_ctrl);
 	return 0;
 }
 
@@ -257,6 +342,7 @@ int dpmaif_md_state_callback(struct md_dpmaif_ctrl *dpmaif_ctrl, unsigned char s
 int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev)
 {
 	struct md_dpmaif_ctrl *dpmaif_ctrl;
+	int ret;
 
 	/* allocates memory for md_dpmaif_ctrl */
 	dpmaif_ctrl = devm_kzalloc(&mtk_dev->pdev->dev, sizeof(*dpmaif_ctrl), GFP_KERNEL);
@@ -277,6 +363,13 @@ int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev)
 	atomic_set(&dpmaif_ctrl->dpmaif_irq_enabled, 1);
 	dpmaif_disable_irq(dpmaif_ctrl);
 
+	/* Alloc TX/RX resource */
+	ret = dpmaif_sw_init(dpmaif_ctrl);
+	if (ret) {
+		dev_err(&mtk_dev->pdev->dev, "DPMAIF SW initialization fail! %d\n", ret);
+		return ret;
+	}
+
 	dpmaif_ctrl->dpmaif_sw_init_done = true;
 	return 0;
 }
@@ -285,6 +378,7 @@ void dpmaif_hif_exit(struct md_dpmaif_ctrl *dpmaif_ctrl)
 {
 	if (dpmaif_ctrl->dpmaif_sw_init_done) {
 		dpmaif_stop(dpmaif_ctrl);
+		dpmaif_sw_release(dpmaif_ctrl);
 		dpmaif_ctrl->dpmaif_sw_init_done = false;
 	}
 }

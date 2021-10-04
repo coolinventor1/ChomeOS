@@ -57,10 +57,45 @@ struct dpmaif_dl_hwq {
 	unsigned int		chk_frg_num;
 };
 
+struct dpmaif_tx_queue {
+	unsigned char		index;
+	bool			que_started;
+	atomic_t		tx_budget;
+	void			*drb_base;
+	dma_addr_t		drb_bus_addr;
+	unsigned int		drb_size_cnt;
+	unsigned short		drb_wr_idx;
+	unsigned short		drb_rd_idx;
+	unsigned short		drb_release_rd_idx;
+	unsigned short		last_ch_id;
+	void			*drb_skb_base;
+	wait_queue_head_t	req_wq;
+	struct workqueue_struct	*worker;
+	struct work_struct	dpmaif_tx_work;
+	spinlock_t		tx_lock; /* protects txq drb */
+	atomic_t		tx_processing;
+
+	struct md_dpmaif_ctrl	*dpmaif_ctrl;
+	/* tx thread skb_list */
+	spinlock_t		tx_event_lock;
+	struct list_head	tx_event_queue;
+	unsigned int		tx_submit_skb_cnt;
+	unsigned int		tx_list_max_len;
+	unsigned int		tx_skb_stat;
+	bool			drb_lack;
+};
+
 struct dpmaif_isr_para {
 	struct md_dpmaif_ctrl	*dpmaif_ctrl;
 	unsigned char		pcie_int;
 	unsigned char		dlq_id;
+};
+
+struct dpmaif_tx_event {
+	struct list_head	entry;
+	int			qno;
+	struct sk_buff		*skb;
+	unsigned int		drb_cnt;
 };
 
 enum hifdpmaif_state {
@@ -85,10 +120,15 @@ struct md_dpmaif_ctrl {
 	enum hifdpmaif_state		dpmaif_state;
 	bool				dpmaif_sw_init_done;
 	struct dpmaif_hw_info		hif_hw_info;
+	struct dpmaif_tx_queue		txq[DPMAIF_TXQ_NUM];
 
 	atomic_t			dpmaif_irq_enabled;
 	unsigned char			rxq_int_mapping[DPMAIF_RXQ_NUM];
 	struct dpmaif_isr_para		isr_para[DPMAIF_RXQ_NUM];
+
+	wait_queue_head_t		tx_wq;
+	struct task_struct		*tx_thread;
+	unsigned char			txq_select_times;
 };
 
 int dpmaif_hif_init(struct mtk_pci_dev *mtk_dev);

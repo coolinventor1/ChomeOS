@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bc99c0_da7c9b28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-10-04T16:33:54Z",
+      "side": 1,
+      "message": "Unfortunately the upstream maintainer\u0027s are a little slow on reviewing these patches. I am uploading them as FROMLIST, since we\u0027re close to branch, and may need to use the FROMLIST versions in the interim.",
+      "revId": "37455b0ef2202bad883625605874d4282ae683fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

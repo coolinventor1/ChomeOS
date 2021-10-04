@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997fd2c7_41ec99f2",
+        "filename": "include/sound/sof/dai-intel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-10-04T17:55:32Z",
+      "side": 1,
+      "message": "why are we landing this if we have no CL to actually use it, or are these CLs out of order?",
+      "revId": "2b722ddb65f53939d8c110194312c037c0178617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

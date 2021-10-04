@@ -179,6 +179,14 @@ static int mhi_fw_load_amss(struct mhi_controller *mhi_cntrl,
 	rwlock_t *pm_lock = &mhi_cntrl->pm_lock;
 	u32 tx_status, sequence_id;
 	int ret;
+	void *dummy_buf;
+	dma_addr_t dummy_dma_addr;
+	int j;
+
+	for (j = 0; j < 64; j++) {
+		dummy_buf = mhi_alloc_coherent(mhi_cntrl, 512 * 1024,
+				               &dummy_dma_addr, GFP_KERNEL);
+	}
 
 	read_lock_bh(pm_lock);
 	if (!MHI_REG_ACCESS_VALID(mhi_cntrl->pm_state)) {

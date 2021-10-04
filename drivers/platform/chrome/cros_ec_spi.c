@@ -225,6 +225,45 @@ static u8* cros_ec_spi_read_preamble(struct cros_ec_device *ec_dev)
 	return ptr;
 }
 
+/* cros_ec_spi_read_data - Read SPI message bytes into provided buffer.
+ *
+ * Reads the specified number of bytes from the SPI message into the provided buffer.
+ * Assumes ptr is a pointer into the ec_dev->din buffer.
+ *
+ * @ec_dev: ChromeOS EC device
+ * @num_bytes: Number of bytes to read.
+ * @ptr: Buffer into which bytes have to be read.
+ *
+ * Return: 0 on success, else error number.
+ */
+static int cros_ec_spi_read_spi_data(struct cros_ec_device *ec_dev, int num_bytes, u8 *ptr)
+{
+	int todo, ret;
+
+	while (num_bytes > 0) {
+		/*
+		 * We can't support transfers larger than the SPI FIFO size
+		 * unless we have DMA. We don't have DMA on the ISP SPI ports
+		 * for Exynos. We need a way of asking SPI driver for
+		 * maximum-supported transfer size.
+		 */
+		todo = min(num_bytes, 256);
+		dev_dbg(ec_dev->dev, "loop, todo=%d, num_bytes=%d, ptr=%zd\n",
+			todo, num_bytes, ptr - ec_dev->din);
+
+		ret = receive_n_bytes(ec_dev, ptr, todo);
+		if (ret < 0)
+			return ret;
+
+		ptr += todo;
+		num_bytes -= todo;
+	}
+
+	dev_dbg(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
+
+	return 0;
+}
+
 /**
  * cros_ec_spi_receive_packet - Receive a packet from the EC.
  *
@@ -279,28 +318,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		return -EMSGSIZE;
 
 	/* Receive data until we have it all */
-	while (need_len > 0) {
-		/*
-		 * We can't support transfers larger than the SPI FIFO size
-		 * unless we have DMA. We don't have DMA on the ISP SPI ports
-		 * for Exynos. We need a way of asking SPI driver for
-		 * maximum-supported transfer size.
-		 */
-		todo = min(need_len, 256);
-		dev_dbg(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
-			todo, need_len, ptr - ec_dev->din);
-
-		ret = receive_n_bytes(ec_dev, ptr, todo);
-		if (ret < 0)
-			return ret;
-
-		ptr += todo;
-		need_len -= todo;
-	}
-
-	dev_dbg(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
-
-	return 0;
+	return cros_ec_spi_read_spi_data(ec_dev, need_len, ptr);
 }
 
 /**
@@ -319,7 +337,6 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 					int need_len)
 {
 	u8 *ptr;
-	int ret;
 	int todo, bytes_read;
 
 	ptr = cros_ec_spi_read_preamble(ec_dev);
@@ -341,29 +358,7 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 	need_len -= todo;
 
 	/* Receive data until we have it all */
-	while (need_len > 0) {
-		/*
-		 * We can't support transfers larger than the SPI FIFO size
-		 * unless we have DMA. We don't have DMA on the ISP SPI ports
-		 * for Exynos. We need a way of asking SPI driver for
-		 * maximum-supported transfer size.
-		 */
-		todo = min(need_len, 256);
-		dev_dbg(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
-			todo, need_len, ptr - ec_dev->din);
-
-		ret = receive_n_bytes(ec_dev, ptr, todo);
-		if (ret < 0)
-			return ret;
-
-		debug_packet(ec_dev->dev, "interim", ptr, todo);
-		ptr += todo;
-		need_len -= todo;
-	}
-
-	dev_dbg(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
-
-	return 0;
+	return cros_ec_spi_read_spi_data(ec_dev, need_len, ptr);
 }
 
 /**

@@ -15,6 +15,7 @@
 		regulator-max-microvolt = <3300000>;
 
 		gpio = <&tlmm 32 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&en_pp3300_edp_brij_ps8640>;

@@ -14,11 +14,15 @@
 
 #include "mdp-platform.h"
 #include "mmsys_mutex.h"
+#include <linux/ktime.h>
 
 #define DISP_MUTEX_MDP_FIRST	(5)
 #define DISP_MUTEX_MDP_COUNT	(5)
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
+
+extern ktime_t fps_start;
+extern ktime_t fps_duration;
 
 struct mdp_path {
 	struct mdp_dev		*mdp_dev;
@@ -399,6 +403,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	ktime_t time_diff;
 
 	if (!data.data) {
 		mdp_err("%s:no callback data\n", __func__);
@@ -446,6 +451,12 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 			wake_up(&mdp->callback_wq);
 		}
 	}
+
+	if (cb_param->finalize && fps_start != 0) {
+		fps_duration = ktime_get();
+		time_diff = ktime_sub(fps_duration, fps_start);
+		pr_err("[MDP time]Total cost %lld us, FPS %d\n", ktime_to_us(time_diff), (1000ULL) / ktime_to_ms(time_diff));
+	}
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
@@ -456,6 +467,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_comp *comps[MDP_DUAL_PIPE] = {0};
 	enum mdp_stream_type scenario = param->param->type;
 	int i, ret, id, pipe_num = 1;
+	ktime_t time_diff = 0;
 
 	if (atomic_read(&mdp->suspended))
 		return -ECANCELED;
@@ -564,6 +576,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 				mdp_err("%s:%d cmdq_pkt_flush_async fail!\n", __func__, id);
 				atomic_dec(&mdp->cmdq_count);
 				goto err_clock_off;
+			}
+			if (id == 0 && fps_start != 0) {
+				fps_duration = ktime_get();
+				time_diff = ktime_sub(fps_duration, fps_start);
+				pr_err("[MDP time]internal cost %lld us, FPS %d\n", ktime_to_us(time_diff), (1000ULL) / ktime_to_ms(time_diff));
 			}
 		}
 	}

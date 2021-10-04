@@ -10,6 +10,10 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-m2m.h"
 #include "mdp-platform.h"
+#include <linux/ktime.h>
+
+ktime_t fps_start = 0;
+ktime_t fps_duration = 0;
 
 static inline struct mdp_m2m_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
@@ -101,11 +105,19 @@ static void mdp_m2m_worker(struct work_struct *work)
 	struct mdp_cmdq_param task = {0};
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_ERROR;
 	int ret;
+	ktime_t time_diff;
 
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_M2M_CTX_ERROR)) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"mdp_m2m_ctx is in error state\n");
 		goto worker_end;
+	}
+
+	if (fps_start != 0) {
+		fps_duration = ktime_get();
+		time_diff = ktime_sub(fps_duration, fps_start);
+		pr_err("[MDP time]work_q duration %lld ms, FPS %d\n", ktime_to_ms(time_diff), (1000ULL) / ktime_to_ms(time_diff));
+		fps_start = fps_duration;
 	}
 
 	param.frame_no = ctx->curr_param.frame_no;
@@ -127,11 +139,16 @@ static void mdp_m2m_worker(struct work_struct *work)
 	dst_vb->vb2_buf.timestamp = src_vb->vb2_buf.timestamp;
 	param.timestamp = src_vb->vb2_buf.timestamp;
 
+	fps_duration = ktime_get();
 	ret = mdp_vpu_process(&ctx->vpu, &param);
 	if (ret) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"VPU MDP process failed: %d\n", ret);
 		goto worker_end;
+	}
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), fps_duration);
+		pr_err("[MDP time]SCP only for path calculation cost %lld us\n", ktime_to_us(time_diff));
 	}
 
 	task.config = ctx->vpu.config;
@@ -142,11 +159,16 @@ static void mdp_m2m_worker(struct work_struct *work)
 	task.cb_data = NULL;
 	task.mdp_ctx = ctx;
 
+	fps_duration = ktime_get();
 	ret = mdp_cmdq_send(ctx->mdp_dev, &task);
 	if (ret) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"CMDQ sendtask failed: %d\n", ret);
 		goto worker_end;
+	}
+	if (fps_start != 0) {
+		time_diff = ktime_sub(ktime_get(), fps_duration);
+		pr_err("[MDP time]path via CMDQ prepare cost %lld us\n", ktime_to_us(time_diff));
 	}
 
 	return;
@@ -665,6 +687,8 @@ static int mdp_m2m_open(struct file *file)
 	}
 	ctx->fh.m2m_ctx = ctx->m2m_ctx;
 
+	fps_start = ktime_get();
+	printk("moudy debug start %lld \n", fps_start);
 	INIT_WORK(&ctx->work, mdp_m2m_worker);
 
 	ret = mdp_frameparam_init(&ctx->curr_param);
@@ -724,6 +748,9 @@ static int mdp_m2m_release(struct file *file)
 
 	mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 	kfree(ctx);
+
+	fps_start = 0;
+	fps_duration = 0;
 
 	return 0;
 }

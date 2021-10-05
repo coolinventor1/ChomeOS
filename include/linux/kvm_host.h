@@ -605,6 +605,7 @@ struct kvm {
 	u64 suspend_time_ns;
 	spinlock_t suspend_time_ns_lock;
 	u64 base_offs_boot_ns;
+	struct gfn_to_hva_cache suspend_time_ghc;
 #endif
 };
 
@@ -1709,6 +1710,19 @@ static inline void kvm_handle_signal_exit(struct kvm_vcpu *vcpu)
 	vcpu->stat.signal_exits++;
 }
 #endif /* CONFIG_KVM_XFER_TO_GUEST_WORK */
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+void kvm_write_suspend_time(struct kvm *kvm);
+int kvm_init_suspend_time_ghc(struct kvm *kvm, gpa_t gpa);
+#else
+static inline void kvm_write_suspend_time(struct kvm *kvm)
+{
+}
+static inline int kvm_init_suspend_time_ghc(struct kvm *kvm, gpa_t gpa)
+{
+	return 1;
+}
+#endif /* CONFIG_HAVE_KVM_VCPU_RUN_PID_CHANGE */
 
 /*
  * This defines how many reserved entries we want to keep before we

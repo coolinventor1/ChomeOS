@@ -242,6 +242,19 @@ int vpu_set_init_info(struct mtk_apu *apu)
 #endif
 EXPORT_SYMBOL(vpu_set_init_info);
 
+int vpu_init_info_remove(struct mtk_apu *apu)
+{
+	int i;
+	struct vpu_probe_info *p;
+
+	for (i = 0; i < VPU_NUM_MAX; i++) {
+		p = &probe_info[i];
+		p->bound = 0;
+	}
+	return 0;
+}
+EXPORT_SYMBOL(vpu_init_info_remove);
+
 static struct vpu_device *vpu_alloc(struct platform_device *pdev)
 {
 	struct vpu_device *vd;
@@ -601,7 +614,7 @@ static int vpu_remove(struct platform_device *pdev)
 {
 	struct vpu_device *vd = platform_get_drvdata(pdev);
 
-	apu_power_device_unregister(vd->pd.dev_type);
+	apu_power_device_unregister(vd->pd.dev_type, pdev);
 	vpu_exit_dev_debug(pdev, vd);
 	vpu_exit_dev_algo(pdev, vd);
 	vpu_exit_dev_mem(pdev, vd);

@@ -1573,6 +1573,7 @@ void __init console_on_rootfs(void)
 
 	if (IS_ERR(file)) {
 		pr_err("Warning: unable to open an initial console.\n");
+		kgdb_breakpoint();
 		return;
 	}
 	init_dup(file);

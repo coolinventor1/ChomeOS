@@ -33,6 +33,23 @@
       "message": "verified on redrix",
       "revId": "b63fda7677361a4f7c1c92085f099d9f96b99995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd93e347_411f8ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1422826
+      },
+      "writtenOn": "2021-10-05T08:14:28Z",
+      "side": 1,
+      "message": "I have verified this patch on Gimble EVT MB, audio function can be used.",
+      "revId": "b63fda7677361a4f7c1c92085f099d9f96b99995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Hi Evan, Hayes,\n\ncould you help to check my stack? we would like to kernel v4.19 support Realtek RTL8153-DD IC.",
       "revId": "48dcd50441c3c5c4b5b5c195b12abb806a4bc500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5964047_ae5985af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-05T00:46:35Z",
+      "side": 1,
+      "message": "LGTM.\n\nFTR: I\u0027ve started a spreadsheet to track the r8152 changes in each Chrome OS kernel release:\nhttps://docs.google.com/spreadsheets/d/1OH38e6HI1lq33iZZDGy40_cYl_pZWxghU2006Os4KUk/edit?usp\u003dsharing\u0026resourcekey\u003d0-cVeA-ikJQFL8mna1LCpFSg\n\nUnfortunately, non-google viewers probably won\u0027t be able to access this. :(",
+      "revId": "48dcd50441c3c5c4b5b5c195b12abb806a4bc500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

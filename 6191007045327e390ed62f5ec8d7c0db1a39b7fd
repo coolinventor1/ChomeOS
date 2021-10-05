@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff716d2_f4359310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-05T01:10:43Z",
+      "side": 1,
+      "message": "Once the previous patch is dropped, this needs to be \"fixed up\" to apply to a different context.",
+      "revId": "6191007045327e390ed62f5ec8d7c0db1a39b7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

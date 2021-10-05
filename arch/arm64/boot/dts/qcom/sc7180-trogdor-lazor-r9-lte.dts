@@ -30,3 +30,7 @@
 &keyboard_backlight {
 	status = "okay";
 };
+
+&panel {
+	compatible = "boe,nv133fhm-n62";
+};

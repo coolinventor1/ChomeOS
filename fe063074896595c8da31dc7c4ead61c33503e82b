@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e004317b_26bc3278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-05T17:28:48Z",
+      "side": 1,
+      "message": "Thanks for the full explanation. That makes plenty of sense to me. FROMLIST is definitely useful as a start, and then we get to decide if we want to accept it now or later. For Anand\u0027s case, I guess he preferred to land so we test in our lab. But, he\u0027s not responsible for this driver, so his opinion only goes so far :)\n\nAnyway, it\u0027s in the maintainer tree now, so might as well take it FROMGIT and be done:\nhttps://patchwork.kernel.org/project/linux-wireless/patch/20211001082301.4805-1-pkshih@realtek.com/",
+      "parentUuid": "b1edfd70_6e9e8bc3",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a134f0ab_3e05bbe9",

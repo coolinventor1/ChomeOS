@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t this change be a no-op? It looks like the BREAK_TO_DEBUGGER macro reduces to a WARN_ON() anyways (unless CONFIG_DEBUG_KERNEL_DC is enabled):\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/HEAD/drivers/gpu/drm/amd/display/dc/os_types.h#81\n\nRegardless, this change does not address the root cause of the issue.",
       "revId": "3e473b14700ead23a2e841bb3d08adeb48a3ad09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f70fe2_b6ae2e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2021-10-05T03:12:03Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e Regardless, this change does not address the root cause of the issue.\nFor this comment, the warning: \"p-state change\", is printed out for 2 cases:\nCase 1: Only be seen once for a while (single shot). This is expected to happen. Should be no harm.\nCase 2: Spam over the log (burst). This should be failure case. Need watch and debug.\nHowever, Chromebook behaves to send feedback report if ONE WARN happens. That brings problem to clarify if there is a problem or not. But the warning does not trigger Linux to do bug report.\nTherefore, we have to change debug level on Chromebook.",
+      "parentUuid": "9e471f80_0b688070",
+      "revId": "3e473b14700ead23a2e841bb3d08adeb48a3ad09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

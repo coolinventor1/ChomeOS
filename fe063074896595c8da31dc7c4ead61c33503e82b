@@ -33,6 +33,41 @@
       "message": "anyway, this looks OK I think, pending some other questions",
       "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2449370_b1904b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-10-05T01:25:48Z",
+      "side": 1,
+      "message": "I also have the same question. In particular, why is it that wifi.Reset.80211n_ch48 fails without this change but wifi.Reset doesn\u0027t? Is there some kind of timing issue with 5GHz channels?",
+      "parentUuid": "1e999f1b_9b22419f",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86f8746_72f979c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-10-05T01:25:48Z",
+      "side": 1,
+      "message": "Does this need a cherry-pick to 5.4 for zork?",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -184,7 +184,8 @@ static int receive_n_bytes(struct cros_ec_device *ec_dev, u8 *buf, int n)
 static u8* cros_ec_spi_read_preamble(struct cros_ec_device *ec_dev)
 {
 	unsigned long deadline;
-	u8 *end, *ptr = NULL;
+	u8 *ptr = ec_dev->din;
+	ssize_t i;
 	int ret;
 
 	BUG_ON(ec_dev->din_size < EC_MSG_PREAMBLE_COUNT);
@@ -200,16 +201,12 @@ static u8* cros_ec_spi_read_preamble(struct cros_ec_device *ec_dev)
 		if (ret < 0)
 			return ERR_PTR(ret);
 
-		ptr = ec_dev->din;
-		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
-			if (*ptr == EC_SPI_FRAME_START) {
-				dev_dbg(ec_dev->dev, "msg found at %zd\n",
-					ptr - ec_dev->din);
-				break;
+		for (i = 0; i < EC_MSG_PREAMBLE_COUNT; i++) {
+			if (*(ptr + i) == EC_SPI_FRAME_START) {
+				dev_dbg(ec_dev->dev, "msg found at %zd\n", i);
+				return ptr + i;
 			}
 		}
-		if (ptr != end)
-			break;
 
 		/*
 		 * Use the time at the start of the loop as a timeout.  This
@@ -222,7 +219,7 @@ static u8* cros_ec_spi_read_preamble(struct cros_ec_device *ec_dev)
 		}
 	}
 
-	return ptr;
+	return ptr + i;
 }
 
 /**

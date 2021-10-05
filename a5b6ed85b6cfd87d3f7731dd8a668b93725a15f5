@@ -16,6 +16,23 @@
       "message": "(NB: I haven\u0027t tested this at all on 5.4 yet. Will do before landing anything.)\n\nDoes this make sense to land here? I\u0027m not 100% sure either of these bugs make any real effect on qcom.",
       "revId": "a5b6ed85b6cfd87d3f7731dd8a668b93725a15f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb53e9f1_db54868b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-05T23:35:34Z",
+      "side": 1,
+      "message": "tested trogdor in the lab a bit, and things seem OK",
+      "revId": "a5b6ed85b6cfd87d3f7731dd8a668b93725a15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

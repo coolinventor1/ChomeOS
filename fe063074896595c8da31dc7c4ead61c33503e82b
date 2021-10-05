@@ -104,6 +104,46 @@
       "parentUuid": "b2449370_b1904b8d",
       "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a134f0ab_3e05bbe9",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-05T17:20:28Z",
+      "side": 1,
+      "message": "What will be the FW behavior if the this function trigger in quick successions (before the RTW_FLAG_RESTARTING flag gets set) ? Will the FW drop the subsequents requests ?",
+      "range": {
+        "startLine": 905,
+        "startChar": 15,
+        "endLine": 905,
+        "endChar": 39
+      },
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac49e7d9_1a8740fb",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-05T17:20:28Z",
+      "side": 1,
+      "message": "I see there is subtle difference b/w RTW_FLAG_RESTART_TRIGGERING and RTW_FLAG_RESTARTING flag. The RTW_FLAG_RESTARTING flag is set in fw_recovery , one solution could be to set that flag here in rtw_debugfs_set_fw_crash() and then we don\u0027t even need RTW_FLAG_RESTART_TRIGGERING.",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2174,6 +2174,12 @@ static void kvm_write_system_time(struct kvm_vcpu *vcpu, gpa_t system_time,
 	return;
 }
 
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+static bool virt_suspend_time_enabled(struct kvm *kvm) {
+	return kvm->arch.msr_suspend_time & KVM_MSR_ENABLED;
+}
+#endif
+
 static uint32_t div_frac(uint32_t dividend, uint32_t divisor)
 {
 	do_shl32_div32(dividend, divisor);
@@ -5841,6 +5847,11 @@ static int kvm_arch_suspend_notifier(struct kvm *kvm)
 				vcpu->vcpu_id, ret);
 			break;
 		}
+		if (virt_suspend_time_enabled(kvm)) {
+			pr_notice("hikalium: %s: request KVM_REQ_SUSPEND_TIME_ADJUSTMENT for vcpu %px\n",
+				__func__, vcpu);
+			kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
+		}
 	}
 	mutex_unlock(&kvm->lock);
 
@@ -9437,6 +9448,70 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	}
 
 	if (kvm_request_pending(vcpu)) {
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+		if (kvm_check_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu)) {
+			u64 suspend_time_ns = ktime_get_offs_boot_ns() - vcpu->kvm->base_offs_boot_ns;
+			struct kvm_lapic_irq irq = {
+				.delivery_mode = APIC_DM_FIXED,
+				.vector = VIRT_SUSPEND_TIMING_VECTOR
+			};
+			u64 vcpu_last_suspend_time_ns;
+			s64 adj;
+
+			pr_notice("hikalium: KVM_REQ_SUSPEND_TIME_ADJUSTMENT for vcpu %px. suspend time = %llu\n", vcpu, suspend_time_ns);
+
+			/* Do per-vcpu adjustment (tsc) */
+			/* tsc_offset_adjustment is in host's TSC rate so use cpu_tsc_khz. */
+			vcpu_last_suspend_time_ns = suspend_time_ns - vcpu->arch.suspend_time_ns;
+			if(vcpu_last_suspend_time_ns == 0) {
+				/* It looks like the suspend is not happened yet. Retry. */
+				pr_notice("hikalium: vcpu=%px: retry per-vcpu suspend injection.\n");
+				kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
+			} else {
+				vcpu->arch.suspend_time_ns = suspend_time_ns;
+				adj = __this_cpu_read(cpu_tsc_khz) * (vcpu_last_suspend_time_ns / 1000000);
+
+				//vcpu->arch.tsc_offset_adjustment -= adj;
+
+				adjust_tsc_offset_host(vcpu, -adj);
+
+				/* This request will be processed before entering the guest. */
+				kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+				pr_notice("hikalium: vcpu=%px: per-vcpu suspend injection: %llu ns", vcpu, vcpu_last_suspend_time_ns);
+				pr_notice("hikalium: vcpu=%px: TSC adjustment: adj= %llu\n", vcpu, adj);
+				pr_notice("hikalium: vcpu=%px: __this_cpu_read(cpu_tsc_khz)= %llu\n", vcpu, __this_cpu_read(cpu_tsc_khz));
+				kvm_write_suspend_time(vcpu->kvm);
+				if(!kvm_apic_set_irq(vcpu, &irq, NULL)){
+					pr_notice("hikalium: vcpu=%px: intr injection failed\n", vcpu);
+				} else {
+					pr_notice("hikalium: vcpu=%px: intr injection done\n", vcpu);
+				}
+			}
+
+			/* Do kvm-wide adjustment (kvm-clock) */
+			spin_lock(&vcpu->kvm->suspend_time_ns_lock);
+			if(vcpu->kvm->suspend_time_ns < suspend_time_ns) {
+				u64 last_suspend_duration = suspend_time_ns - vcpu->kvm->suspend_time_ns;
+				pr_notice("hikalium: kvm-wide suspend injection: %llu ns", last_suspend_duration);
+				/*
+				 * Move the offset of kvm_clock here as if it is stopped
+				 * during the suspension.
+				 */
+				vcpu->kvm->arch.kvmclock_offset -= last_suspend_duration;
+
+				/* suspend_time is accumulated per VM. */
+				vcpu->kvm->suspend_time_ns += last_suspend_duration;
+				/*
+				 * This adjustment will be reflected to the struct provided
+				 * from the guest via MSR_KVM_HOST_SUSPEND_TIME before
+				 * the notification interrupt is injected.
+				 */
+				kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_CLOCK_UPDATE);
+			}
+			spin_unlock(&vcpu->kvm->suspend_time_ns_lock);
+
+		}
+#endif
 		if (kvm_check_request(KVM_REQ_GET_NESTED_STATE_PAGES, vcpu)) {
 			if (unlikely(!kvm_x86_ops.nested_ops->get_nested_state_pages(vcpu))) {
 				r = 0;

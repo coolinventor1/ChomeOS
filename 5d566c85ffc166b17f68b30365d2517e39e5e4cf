@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad8fe29_798254e3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-05T21:43:08Z",
+      "side": 1,
+      "message": "status \u003d \"okay\";",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8634541_cea26600",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-05T21:43:08Z",
+      "side": 1,
+      "message": "status \u003d \"okay\";",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e161ee14_eebe63cd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-05T21:43:08Z",
+      "side": 1,
+      "message": "pinctrl-0 \u003d \u003c\u0026fp_to_ap_irq_l\u003e, \u003c\u0026fp_rst_l\u003e, \u003c\u0026fpmcu_boot0\u003e;",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf7797b_bbe5ed5e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-05T21:43:08Z",
+      "side": 1,
+      "message": "And\n\n       fpmcu_boot0: fpmcu-boot0 {\n               pins \u003d \"gpio77\";\n               function \u003d \"gpio\";\n               output-low;\n               bias-disable;\n       };\n\n       fp_rst_l: fp-rst-l {\n               pins \u003d \"gpio78\";\n               function \u003d \"gpio\";\n               output-high;\n               bias-disable;\n       };",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

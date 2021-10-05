@@ -16,6 +16,24 @@
       "message": "why are we landing this if we have no CL to actually use it, or are these CLs out of order?",
       "revId": "2b722ddb65f53939d8c110194312c037c0178617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38ab6a4_3188d662",
+        "filename": "include/sound/sof/dai-intel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2021-10-05T00:49:09Z",
+      "side": 1,
+      "message": "just to align the header file in SOF FW source tree. or for debug print purpose.",
+      "parentUuid": "997fd2c7_41ec99f2",
+      "revId": "2b722ddb65f53939d8c110194312c037c0178617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

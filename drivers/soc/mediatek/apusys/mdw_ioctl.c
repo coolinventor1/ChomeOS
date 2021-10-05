@@ -7,7 +7,7 @@
 #include <linux/uaccess.h>
 
 #include "mdw_ioctl.h"
-#include "mdw_cmn.h"
+#include "mdw.h"
 
 long mdw_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
@@ -16,12 +16,11 @@ long mdw_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	void *kdata = NULL;
 	struct mdw_fpriv *mpriv = filp->private_data;
 
-	/* allocate for user data */
 	usize = _IOC_SIZE(cmd);
 	kdata = kzalloc(usize, GFP_KERNEL);
 	if (!kdata)
 		return -ENOMEM;
-	/* copy from user data */
+
 	if (cmd & IOC_IN) {
 		if (copy_from_user(kdata, (void __user *)arg, usize)) {
 			ret = -EFAULT;

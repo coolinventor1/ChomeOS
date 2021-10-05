@@ -12,14 +12,6 @@
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 #include "mdw_mem_rsc.h"
-#include "mdw_trace.h"
-
-#define mdw_mem_show(m) \
-	mdw_mem_debug("mem(0x%llx/0x%llx/%d/0x%llx/0x%x/0x%llx/%u/0x%llx/%d" \
-	"/%d/%p)(%d)\n", \
-	(uint64_t) m->mpriv, (uint64_t) m, m->handle, (uint64_t)m->vaddr, m->size, \
-	m->device_va, m->align, m->flags, m->type, \
-	kref_read(&m->map_ref), m->priv, current->pid)
 
 struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle)
 {
@@ -31,22 +23,15 @@ void mdw_mem_all_print(struct mdw_fpriv *mpriv)
 	struct list_head *tmp = NULL, *list_ptr = NULL;
 	struct mdw_mem *m = NULL;
 
-	mdw_mem_debug("---list--\n");
 	mutex_lock(&mpriv->mtx);
-	list_for_each_safe(list_ptr, tmp, &mpriv->mems) {
+	list_for_each_safe(list_ptr, tmp, &mpriv->mems)
 		m = list_entry(list_ptr, struct mdw_mem, u_item);
-		mdw_mem_show(m);
-	}
 	mutex_unlock(&mpriv->mtx);
-	mdw_mem_debug("---list--\n");
 }
-
 
 static void mdw_mem_delete(struct mdw_mem *m)
 {
 	struct mdw_fpriv *mpriv = m->mpriv;
-
-	mdw_mem_show(m);
 
 	switch (m->type) {
 	case MDW_MEM_TYPE_ALLOC:
@@ -73,7 +58,6 @@ static struct mdw_mem *mdw_mem_create(struct mdw_fpriv *mpriv)
 	if (m) {
 		m->mpriv = mpriv;
 		m->release = mdw_mem_delete;
-		mdw_mem_show(m);
 		mpriv->get(mpriv);
 	}
 
@@ -85,39 +69,31 @@ static void mdw_mem_map_release(struct kref *ref)
 	struct mdw_mem *m =
 			container_of(ref, struct mdw_mem, map_ref);
 
-	mdw_mem_show(m);
 	switch (m->type) {
 	case MDW_MEM_TYPE_INTERNAL:
-		mdw_mem_debug("internal buffer unmap\n");
 		mdw_mem_dma_unmap(m);
 		break;
 
 	case MDW_MEM_TYPE_ALLOC:
-		mdw_mem_debug("alloced buffer unmap\n");
 		mdw_mem_dma_unmap(m);
 		break;
 
 	case MDW_MEM_TYPE_IMPORT:
-		mdw_mem_debug("release buffer unmap\n");
 		mdw_mem_dma_unimport(m);
 		mdw_mem_delete(m);
 		break;
 
 	default:
-		mdw_drv_err("unknown type(%d)\n", m->type);
 		break;
 	}
 }
 
-
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
-	uint32_t align, uint64_t flags, enum mdw_mem_type type)
+			      u32 align, uint64_t flags,
+			      enum mdw_mem_type type)
 {
 	struct mdw_mem *m = NULL;
 	int ret = 0;
-
-	mdw_trace_begin("%s|size(%u) align(%u)",
-		__func__, size, align);
 
 	m = mdw_mem_create(mpriv);
 	if (!m)
@@ -132,58 +108,40 @@ struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
 	m->flags = flags;
 	ret = mdw_mem_dma_alloc(m);
 	if (ret) {
-		mdw_drv_err("mdw_mem_dma_alloc Fail (%d)\n", ret);
+		dev_err(mpriv->mdev->dev, "mdw_mem_dma_alloc Fail (%d)\n", ret);
 		goto free_mem;
 	}
 	m->type = type;
 
-	mdw_mem_show(m);
 	goto out;
 
 free_mem:
 	mdw_mem_delete(m);
 	m = NULL;
 out:
-	mdw_trace_end("%s|size(%u) align(%u)",
-		__func__, size, align);
 	return m;
 }
 
 int mdw_mem_free(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 {
-	int ret = 0;
-
-	mdw_mem_show(m);
-
-	mdw_trace_begin("%s|size(%u) align(%u)",
-		__func__, m->size, m->align);
-
-	ret = mdw_mem_dma_free(m);
-
-	mdw_trace_end("%s|size(%u) align(%u)",
-		__func__, m->size, m->align);
-
-
-	return ret;
+	return mdw_mem_dma_free(m);
 }
 
 int mdw_mem_map(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 {
 	int ret = 0;
 
-	/* Already exit*/
 	if (kref_read(&m->map_ref)) {
 		kref_get(&m->map_ref);
 		ret = 0;
 	} else {
 		ret = mdw_mem_dma_map(m);
 		if (ret) {
-			mdw_drv_err("map fail %d\n", ret);
+			dev_err(mpriv->mdev->dev, "map fail %d\n", ret);
 			goto out;
 		}
 		kref_init(&m->map_ref);
 	}
-	mdw_mem_show(m);
 out:
 	return ret;
 }
@@ -191,10 +149,9 @@ out:
 int mdw_mem_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 {
 	if (!kref_read(&m->map_ref)) {
-		mdw_drv_warn("can't unmap mem\n");
+		dev_warn(mpriv->mdev->dev, "can't unmap mem\n");
 		return -EINVAL;
 	}
-	mdw_mem_show(m);
 	kref_put(&m->map_ref, mdw_mem_map_release);
 
 	return 0;
@@ -206,12 +163,10 @@ int mdw_mem_flush(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 
 	ret = mdw_mem_dma_flush(m);
 	if (ret) {
-		mdw_drv_err("Flush Fail\n");
+		dev_err(mpriv->mdev->dev, "Flush Fail\n");
 		ret = -EINVAL;
 		goto out;
 	}
-
-	mdw_mem_show(m);
 out:
 	return ret;
 }
@@ -222,18 +177,16 @@ int mdw_mem_invalidate(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 
 	ret = mdw_mem_dma_invalidate(m);
 	if (ret) {
-		mdw_drv_err("Invalidate Fail\n");
+		dev_err(mpriv->mdev->dev, "Invalidate Fail\n");
 		ret = -EINVAL;
 		goto out;
 	}
-
-	mdw_mem_show(m);
 out:
 	return ret;
 }
 
 static struct mdw_mem *mdw_mem_import(struct mdw_fpriv *mpriv,
-	uint64_t handle, uint32_t size)
+				      u64 handle, uint32_t size)
 {
 	struct mdw_mem *m = NULL;
 
@@ -244,14 +197,13 @@ static struct mdw_mem *mdw_mem_import(struct mdw_fpriv *mpriv,
 	m->size = size;
 	m->handle = handle;
 	if (mdw_mem_dma_import(m)) {
-		mdw_drv_err("import fail\n");
+		dev_err(mpriv->mdev->dev, "import fail\n");
 		goto free_mem;
 	}
 
 	m->type = MDW_MEM_TYPE_IMPORT;
 	kref_init(&m->map_ref);
 	list_add_tail(&m->u_item, &mpriv->mems);
-	mdw_mem_show(m);
 
 	goto out;
 
@@ -275,28 +227,26 @@ void mdw_mem_mpriv_release(struct mdw_fpriv *mpriv)
 }
 
 static int mdw_mem_ioctl_alloc(struct mdw_fpriv *mpriv,
-	union mdw_mem_args *args)
+			       union mdw_mem_args *args)
 {
 	struct mdw_mem_in *in = (struct mdw_mem_in *)args;
 	struct mdw_mem *m = NULL;
 	int ret = 0;
 
 	if (!in->alloc.size) {
-		mdw_drv_err("invalid size(%u)\n", in->alloc.size);
+		dev_err(mpriv->mdev->dev, "invalid size(%u)\n", in->alloc.size);
 		return -EINVAL;
 	}
 
-	m = mdw_mem_alloc(mpriv, in->alloc.size,
-		in->alloc.align, in->alloc.flags, MDW_MEM_TYPE_ALLOC);
+	m = mdw_mem_alloc(mpriv, in->alloc.size, in->alloc.align,
+			  in->alloc.flags, MDW_MEM_TYPE_ALLOC);
 	memset(args, 0, sizeof(*args));
 	if (!m) {
-		mdw_drv_err("mdw_mem_alloc fail\n");
+		dev_err(mpriv->mdev->dev, "mdw_mem_alloc fail\n");
 		return -ENOMEM;
 	}
 
 	args->out.alloc.handle = m->handle;
-
-	mdw_mem_show(m);
 
 	mutex_lock(&mpriv->mtx);
 	list_add_tail(&m->u_item, &mpriv->mems);
@@ -306,12 +256,12 @@ static int mdw_mem_ioctl_alloc(struct mdw_fpriv *mpriv,
 }
 
 static int mdw_mem_ioctl_map(struct mdw_fpriv *mpriv,
-	union mdw_mem_args *args)
+			     union mdw_mem_args *args)
 {
 	struct mdw_mem_in *in = (struct mdw_mem_in *)args;
 	struct mdw_mem *m = NULL;
 	int ret = -ENOMEM, handle = (int)in->map.handle;
-	uint32_t size = in->map.size;
+	u32 size = in->map.size;
 
 	memset(args, 0, sizeof(*args));
 
@@ -328,10 +278,7 @@ static int mdw_mem_ioctl_map(struct mdw_fpriv *mpriv,
 	/* already exist */
 	ret = mdw_mem_map(mpriv, m);
 	if (ret)
-		mdw_drv_err("map fail\n");
-
-
-	mdw_mem_show(m);
+		dev_err(mpriv->mdev->dev, "map fail\n");
 
 out:
 	if (m)
@@ -342,7 +289,7 @@ out:
 }
 
 static int mdw_mem_ioctl_unmap(struct mdw_fpriv *mpriv,
-	union mdw_mem_args *args)
+			       union mdw_mem_args *args)
 {
 	struct mdw_mem_in *in = (struct mdw_mem_in *)args;
 	struct mdw_mem *m = NULL;
@@ -355,7 +302,6 @@ static int mdw_mem_ioctl_unmap(struct mdw_fpriv *mpriv,
 	if (!m)
 		goto out;
 
-	mdw_mem_show(m);
 	ret = mdw_mem_unmap(mpriv, m);
 
 out:
@@ -365,7 +311,7 @@ out:
 }
 
 static int mdw_mem_ioctl_flush(struct mdw_fpriv *mpriv,
-	union mdw_mem_args *args)
+			       union mdw_mem_args *args)
 {
 	struct mdw_mem_in *in = (struct mdw_mem_in *)args;
 	struct mdw_mem *m = NULL;
@@ -379,14 +325,13 @@ static int mdw_mem_ioctl_flush(struct mdw_fpriv *mpriv,
 		goto out;
 
 	ret = mdw_mem_flush(mpriv, m);
-	mdw_mem_show(m);
 out:
 	mutex_unlock(&mpriv->mtx);
 	return ret;
 }
 
 static int mdw_mem_ioctl_invalidate(struct mdw_fpriv *mpriv,
-	union mdw_mem_args *args)
+				    union mdw_mem_args *args)
 {
 	struct mdw_mem_in *in = (struct mdw_mem_in *)args;
 	struct mdw_mem *m = NULL;
@@ -400,7 +345,6 @@ static int mdw_mem_ioctl_invalidate(struct mdw_fpriv *mpriv,
 		goto out;
 
 	ret = mdw_mem_invalidate(mpriv, m);
-	mdw_mem_show(m);
 out:
 	mutex_unlock(&mpriv->mtx);
 	return ret;
@@ -411,7 +355,6 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 	union mdw_mem_args *args = (union mdw_mem_args *)data;
 	int ret = 0;
 
-	mdw_flw_debug("op::%d\n", args->in.op);
 	switch (args->in.op) {
 	case MDW_MEM_IOCTL_ALLOC:
 		ret = mdw_mem_ioctl_alloc(mpriv, args);
@@ -422,7 +365,7 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 		break;
 
 	case MDW_MEM_IOCTL_FREE:
-		mdw_drv_warn("not suppot free\n");
+		pr_warn("not suppot free\n");
 		ret = -EFAULT;
 		break;
 
@@ -448,12 +391,7 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data)
 
 int mdw_mem_init(struct mdw_device *mdev)
 {
-	int ret = 0;
-
-	mdw_mem_dma_init();
-	mdw_drv_info("set mem done\n");
-
-	return ret;
+	return mdw_mem_dma_init();
 }
 
 void mdw_mem_deinit(struct mdw_device *mdev)
@@ -478,13 +416,12 @@ int apusys_mem_flush_kva(void *kva, uint32_t size)
 
 	m = mdw_mem_dma_query_mem((uint64_t)kva);
 	if (!m) {
-		mdw_drv_err("No Mem\n");
+		pr_err("No Mem\n");
 		ret = -ENOMEM;
 		goto out;
 	}
 
 	ret = mdw_mem_flush(m->mpriv, m);
-	mdw_mem_debug("flush kva 0x%llx\n", (uint64_t)kva);
 
 out:
 	return ret;
@@ -497,14 +434,12 @@ int apusys_mem_invalidate_kva(void *kva, uint32_t size)
 
 	m = mdw_mem_dma_query_mem((uint64_t)kva);
 	if (!m) {
-		mdw_drv_err("No Mem\n");
+		pr_err("No Mem\n");
 		ret = -ENOMEM;
 		goto out;
 	}
 
 	ret = mdw_mem_invalidate(m->mpriv, m);
-
-	mdw_mem_debug("invalidate kva 0x%llx\n", (uint64_t)kva);
 out:
 	return ret;
 }

@@ -21,7 +21,6 @@
 #include "apu-core.h"
 #include "apu-device.h"
 #include "mdw_ioctl.h"
-#include "mdw_import.h"
 
 #define MDW_NAME "apusys"
 #define MDW_DEV_MAX (APUSYS_DEVICE_MAX)
@@ -86,21 +85,13 @@ struct mdw_dinfo {
 	uint8_t meta[MDW_DEV_META_SIZE];
 };
 
-enum mdw_driver_type {
-	MDW_DRIVER_TYPE_PLATFORM,
-	MDW_DRIVER_TYPE_RPMSG,
-};
-
 struct mdw_device {
-	enum mdw_driver_type driver_type;
-	union {
-		struct platform_device *pdev;
-		struct rpmsg_device *rpdev;
-	};
+	struct rpmsg_device *rpdev;
 	struct device *dev;
-	struct miscdevice *misc_dev;
+	struct miscdevice misc_dev;
 
 	bool inited;
+	atomic_t sw_inited;
 
 	uint64_t vlm_start;
 	uint32_t vlm_size;
@@ -197,8 +188,6 @@ struct mdw_dev_func {
 	void (*sw_deinit)(struct mdw_device *mdev);
 
 	int (*run_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
-	int (*lock)(struct mdw_device *mdev);
-	int (*unlock)(struct mdw_device *mdev);
 	int (*set_power)(struct mdw_device *mdev, uint32_t type, uint32_t idx, uint32_t boost);
 	int (*ucmd)(struct mdw_device *mdev, uint32_t type, void *vaddr, uint32_t size);
 	int (*set_param)(struct mdw_device *mdev, enum mdw_info_type type, uint32_t val);
@@ -216,7 +205,6 @@ int mdw_mem_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_cmd_ioctl(struct mdw_fpriv *mpriv, void *data);
 int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 
-void mdw_cmd_mpriv_release(struct mdw_fpriv *mpriv);
 void mdw_mem_mpriv_release(struct mdw_fpriv *mpriv);
 
 void mdw_mem_all_print(struct mdw_fpriv *mpriv);
@@ -232,9 +220,6 @@ int mdw_mem_invalidate(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);
-
-int mdw_dbg_init(struct apusys_core_info *info);
-void mdw_dbg_deinit(void);
 
 int mdw_dev_init(struct mdw_device *mdev);
 void mdw_dev_deinit(struct mdw_device *mdev);

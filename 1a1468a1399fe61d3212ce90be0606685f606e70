@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521a7ce2_cc443e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2021-10-05T12:26:18Z",
+      "side": 1,
+      "message": "Hi Shawn,\n\nI updated the device tree configuration which is currently used by mt8183+mt7921-sdio proto board and I verified it works as expected. I deliberately set verified to -1 because I don\u0027t think we can merge it as is.\n\nI assume we need to create a new device tree config for mt8183+mt7921-sdio based on arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet.dts.\n\nDo you know is there any guide/doc which describes how to do add a new dt config for a board revision and how to coordinate it with firmware ?\n\nThanks,\nLukasz",
+      "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

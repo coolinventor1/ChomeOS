@@ -68,6 +68,42 @@
       "message": "Does this need a cherry-pick to 5.4 for zork?",
       "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33337b73_00323605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-05T06:34:42Z",
+      "side": 1,
+      "message": "Yes, I will handle later.\nThere will be FROMGIT cherry-pick to v5.4, v4.14.\nThe detail is mentioned in another comment.",
+      "parentUuid": "c86f8746_72f979c0",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1edfd70_6e9e8bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-05T06:34:42Z",
+      "side": 1,
+      "message": "About this FROMLIST, it\u0027s because Anand told me in bugtracker that he needs a more formal patch than WIP to get a statistically significant result. So, I uploaded a FROMLIST to v5.10 for that. After result is all right, I will upload FROMGIT, which seems available now, to v4.14, v5.4, v5.10. I think this FROMLIST one has no need to be merged urgently.\n\nCurrently, the content described in the commit message is the only problem I saw on wifi.Reset.80211n_ch48. FW things, such as calibration, have different operating times under different connection types, and it makes the reaction time of simulation a bit different. This patch takes reaction time into consideration and works for me. Therefore, I asked Anand to help verify if it also valid on your side.",
+      "parentUuid": "b2449370_b1904b8d",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

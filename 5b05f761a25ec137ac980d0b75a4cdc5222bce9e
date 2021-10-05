@@ -87,6 +87,30 @@
       },
       "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ba7ec5_61fcfba2",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-05T06:34:42Z",
+      "side": 1,
+      "message": "From the driver\u0027s point of view, you are right. This seems to be a corner case.\nHowever, in reality, FW cannot handle the second trigger when it has crashed.\nTherefore, there won\u0027t be multiple notification before driver restart is done.\nSo, I believe this case might not happen.",
+      "parentUuid": "7f594ab4_efc93cd0",
+      "range": {
+        "startLine": 925,
+        "startChar": 1,
+        "endLine": 925,
+        "endChar": 50
+      },
+      "revId": "5b05f761a25ec137ac980d0b75a4cdc5222bce9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

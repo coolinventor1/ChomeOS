@@ -1355,9 +1355,7 @@ static const u32 emulated_msrs_all[] = {
 
 	MSR_KVM_ASYNC_PF_EN, MSR_KVM_STEAL_TIME,
 	MSR_KVM_PV_EOI_EN, MSR_KVM_ASYNC_PF_INT, MSR_KVM_ASYNC_PF_ACK,
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
 	MSR_KVM_HOST_SUSPEND_TIME,
-#endif
 
 	MSR_IA32_TSC_ADJUST,
 	MSR_IA32_TSC_DEADLINE,
@@ -2173,6 +2171,13 @@ static void kvm_write_system_time(struct kvm_vcpu *vcpu, gpa_t system_time,
 
 	return;
 }
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+static bool virt_suspend_time_enabled(struct kvm *kvm)
+{
+	return kvm->arch.msr_suspend_time & KVM_MSR_ENABLED;
+}
+#endif
 
 static uint32_t div_frac(uint32_t dividend, uint32_t divisor)
 {
@@ -3268,6 +3273,11 @@ static int set_suspend_time_struct(struct kvm_vcpu *vcpu, u64 data)
 	vcpu->kvm->arch.msr_suspend_time = data;
 	return 0;
 }
+#else
+static inline int set_suspend_time_struct(struct kvm_vcpu *vcpu, u64 data)
+{
+	return 0;
+}
 #endif
 
 int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
@@ -3484,13 +3494,11 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 		vcpu->arch.msr_kvm_poll_control = data;
 		break;
 
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
 	case MSR_KVM_HOST_SUSPEND_TIME:
 		if (!guest_pv_has(vcpu, KVM_FEATURE_HOST_SUSPEND_TIME))
 			return 1;
 
 		return set_suspend_time_struct(vcpu, data);
-#endif
 
 	case MSR_IA32_MCG_CTL:
 	case MSR_IA32_MCG_STATUS:
@@ -3810,14 +3818,12 @@ int kvm_get_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 
 		msr_info->data = vcpu->arch.msr_kvm_poll_control;
 		break;
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
 	case MSR_KVM_HOST_SUSPEND_TIME:
 		if (!guest_pv_has(vcpu, KVM_FEATURE_HOST_SUSPEND_TIME))
 			return 1;
 
 		msr_info->data = vcpu->kvm->arch.msr_suspend_time;
 		break;
-#endif
 	case MSR_IA32_P5_MC_ADDR:
 	case MSR_IA32_P5_MC_TYPE:
 	case MSR_IA32_MCG_CAP:
@@ -5841,6 +5847,8 @@ static int kvm_arch_suspend_notifier(struct kvm *kvm)
 				vcpu->vcpu_id, ret);
 			break;
 		}
+		if (virt_suspend_time_enabled(kvm))
+			kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
 	}
 	mutex_unlock(&kvm->lock);
 
@@ -9413,6 +9421,69 @@ void __kvm_request_immediate_exit(struct kvm_vcpu *vcpu)
 EXPORT_SYMBOL_GPL(__kvm_request_immediate_exit);
 
 /*
+ * Do per-vcpu suspend time adjustment (tsc) and
+ * make an interrupt to notify it.
+ */
+static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
+					    u64 total_ns)
+{
+	struct kvm_lapic_irq irq = {
+		.delivery_mode = APIC_DM_FIXED,
+		.vector = VIRT_SUSPEND_TIMING_VECTOR
+	};
+	u64 last_suspend_time_ns;
+	s64 adj;
+
+	last_suspend_time_ns = total_ns - vcpu->arch.suspend_time_ns;
+	if (last_suspend_time_ns == 0) {
+		/* It looks like the suspend is not happened yet. Retry. */
+		kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
+		return;
+	}
+
+	vcpu->arch.suspend_time_ns = total_ns;
+
+	/* tsc_offset_adjustment is in host's TSC rate so use cpu_tsc_khz. */
+	adj = __this_cpu_read(cpu_tsc_khz) * (last_suspend_time_ns / 1000000);
+	adjust_tsc_offset_host(vcpu, -adj);
+
+	/*
+	 * This request should be processed before the first vmenter
+	 * after resume to avoid that the unadjusted TSC value is observed.
+	 */
+	kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+	kvm_write_suspend_time(vcpu->kvm);
+	if (!kvm_apic_set_irq(vcpu, &irq, NULL))
+		pr_err("kvm: failed to make an irq to inject suspend time.\n");
+}
+
+/*
+ * Do kvm-wide suspend time adjustment (kvm-clock).
+ */
+static void kvm_do_suspend_time_adjustment(struct kvm *kvm, u64 total_ns)
+{
+	spin_lock(&kvm->suspend_time_ns_lock);
+	if (kvm->suspend_time_ns < total_ns) {
+		u64 last_suspend_duration = total_ns - kvm->suspend_time_ns;
+		/*
+		 * Move the offset of kvm_clock here as if it is stopped
+		 * during the suspension.
+		 */
+		kvm->arch.kvmclock_offset -= last_suspend_duration;
+
+		/* suspend_time is accumulated per VM. */
+		kvm->suspend_time_ns += last_suspend_duration;
+		/*
+		 * This adjustment will be reflected to the struct provided
+		 * from the guest via MSR_KVM_HOST_SUSPEND_TIME before
+		 * the notification interrupt is injected.
+		 */
+		kvm_make_all_cpus_request(kvm, KVM_REQ_CLOCK_UPDATE);
+	}
+	spin_unlock(&kvm->suspend_time_ns_lock);
+}
+
+/*
  * Returns 1 to let vcpu_run() continue the guest execution loop without
  * exiting to the userspace.  Otherwise, the value will be returned to the
  * userspace.
@@ -9437,6 +9508,16 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	}
 
 	if (kvm_request_pending(vcpu)) {
+		if (kvm_check_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu)) {
+			u64 total_ns =
+				ktime_get_offs_boot_ns() -
+				vcpu->kvm->base_offs_boot_ns;
+			/* Do per-vcpu adjustment (tsc) */
+			vcpu_do_suspend_time_adjustment(vcpu, total_ns);
+			/* Do kvm-wide adjustment (kvm-clock) */
+			kvm_do_suspend_time_adjustment(vcpu->kvm, total_ns);
+
+		}
 		if (kvm_check_request(KVM_REQ_GET_NESTED_STATE_PAGES, vcpu)) {
 			if (unlikely(!kvm_x86_ops.nested_ops->get_nested_state_pages(vcpu))) {
 				r = 0;

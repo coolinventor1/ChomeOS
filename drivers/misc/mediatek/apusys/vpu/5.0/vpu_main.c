@@ -55,6 +55,7 @@ int vpu_set_init_info(struct mtk_apu *apu)
 	info = (struct vpu_init_info *)
 		get_apu_config_user_ptr(apu->conf_buf, eVPU_INIT_INFO);
 
+
 	for (i = 0; i < VPU_NUM_MAX; i++) {
 		p = &probe_info[i];
 
@@ -96,12 +97,14 @@ int vpu_set_init_info(struct mtk_apu *apu)
 		info->log_size[i]  = vd->iova_work.m.length;
 		p->bound = 1;
 	}
-
 	info->vpu_num = i;
 
 	if (!info->cfg_addr) {
+
 		misc = (void *)vpu_drv->iova_cfg.m.va;
+	
 		memset(misc, 0, sizeof(*misc));
+		
 		misc->ulog_lv = 0x3;
 		misc->pwr_off_delay = VPU_PWR_OFF_LATENCY;
 		vpu_iova_sync_for_device(vd->dev, &vpu_drv->iova_cfg);
@@ -241,6 +244,19 @@ int vpu_set_init_info(struct mtk_apu *apu)
 }
 #endif
 EXPORT_SYMBOL(vpu_set_init_info);
+
+int vpu_init_info_remove(struct mtk_apu *apu)
+{
+	int i;
+	struct vpu_probe_info *p;
+
+	for (i = 0; i < VPU_NUM_MAX; i++) {
+		p = &probe_info[i];
+		p->bound = 0;
+	}
+	return 0;
+}
+EXPORT_SYMBOL(vpu_init_info_remove);
 
 static struct vpu_device *vpu_alloc(struct platform_device *pdev)
 {
@@ -601,7 +617,7 @@ static int vpu_remove(struct platform_device *pdev)
 {
 	struct vpu_device *vd = platform_get_drvdata(pdev);
 
-	apu_power_device_unregister(vd->pd.dev_type);
+	apu_power_device_unregister(vd->pd.dev_type, pdev);
 	vpu_exit_dev_debug(pdev, vd);
 	vpu_exit_dev_algo(pdev, vd);
 	vpu_exit_dev_mem(pdev, vd);

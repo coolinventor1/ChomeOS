@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9c770c_376dd64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512989
+      },
+      "writtenOn": "2021-10-05T10:07:17Z",
+      "side": 1,
+      "message": "Due to kernel will build fail by jsl_da7219_rt1015.c line 293 unuse error, we add unused attribute to make it build pass.\nDon\u0027t know it is a issue or not, please help to review.\nThanks!",
+      "revId": "0a6c3271a861205912da811815d7487816f4004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

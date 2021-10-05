@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08e96964_64256150",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-05T22:50:26Z",
+      "side": 1,
+      "message": "These aren\u0027t enabled anymore by default so might as well uncomment this section.",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 5
+      },
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8634541_cea26600",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 19

@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49a9ed23_cc94b6f1",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-10-05T01:07:23Z",
+      "side": 1,
+      "message": "Sure. I\u0027ve seen comments in the upstream to use hyphens instead of underscores. Let us see.",
+      "parentUuid": "6c006ca8_b98feab9",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d8ddad5_c35d1829",
         "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
         "patchSetId": 2
@@ -289,6 +307,24 @@
       "side": 1,
       "message": "I think the phandle should use underscores, I could see that in some other files. Corrected address.",
       "parentUuid": "31dd3ea0_0f885048",
+      "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451cead9_c7ee7d7d",
+        "filename": "Documentation/devicetree/bindings/thermal/qcom-spmi-adc-tm5.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1522846
+      },
+      "writtenOn": "2021-10-05T01:07:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6615df53_196e519e",
       "revId": "db71b402530878fa7e9873aa5806f053b1057cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

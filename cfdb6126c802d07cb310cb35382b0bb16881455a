@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f93654_9cdd110b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470932
+      },
+      "writtenOn": "2021-10-06T08:23:46Z",
+      "side": 1,
+      "message": "please seperate dtsi to another patch",
+      "revId": "cfdb6126c802d07cb310cb35382b0bb16881455a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -357,27 +357,22 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		return -EINVAL;
 	}
 
-	pm_runtime_enable(&pdev->dev);
-	pm_runtime_get_sync(&pdev->dev);
-
 	ret = adsp_clock_on(&pdev->dev);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_clock_on fail!\n");
-		goto err_pm_disable;
+		goto exit_clk_disable;
 	}
 
 	ret = adsp_sram_power_on(sdev->dev, true);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
-		ret = -EINVAL;
-		goto err_pm_disable;
+		goto exit_sram_disable;
 	}
 
 	ret = adsp_memory_remap_init(&pdev->dev, priv->adsp);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_memory_remap_init fail!\n");
-		ret = -EINVAL;
-		goto err_pm_disable;
+		goto exit_sram_disable;
 	}
 
 	priv->ipc_dev = platform_device_register_data(&pdev->dev, "mtk-adsp-ipc",
@@ -387,7 +382,7 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (IS_ERR(priv->ipc_dev)) {
 		ret = PTR_ERR(priv->ipc_dev);
 		dev_err(sdev->dev, "Failed to register ipc device\n");
-		goto err_pm_disable;
+		goto exit_sram_disable;
 	}
 
 	priv->dsp_ipc = dev_get_drvdata(&priv->ipc_dev->dev);
@@ -409,7 +404,7 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_sram, priv->adsp->sramsize);
 		ret = -EINVAL;
-		goto err_pm_disable;
+		goto exit_pdev_unregister;
 	}
 
 	sdev->bar[SOF_FW_BLK_TYPE_SRAM] = devm_ioremap_wc(sdev->dev,
@@ -420,7 +415,7 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_dram, priv->adsp->dramsize);
 		ret = -EINVAL;
-		goto err_pm_disable;
+		goto exit_pdev_unregister;
 	}
 
 	priv->adsp->va_dram = sdev->bar[SOF_FW_BLK_TYPE_SRAM];
@@ -429,7 +424,7 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (ret) {
 		dev_err(sdev->dev, "adsp_shared_base_ioremap fail!\n");
 		ret = -EINVAL;
-		goto err_pm_disable;
+		goto exit_pdev_unregister;
 	}
 
 	sdev->bar[DSP_REG_BAR] = priv->adsp->va_cfgreg;
@@ -451,15 +446,17 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	if (ret) {
 		dev_err(sdev->dev, "adsp_genpool_create fail!\n");
 		ret = -ENOMEM;
-		goto err_pm_disable;
+		goto exit_pdev_unregister;
 	}
 
 	return 0;
 
 exit_pdev_unregister:
 	platform_device_unregister(priv->ipc_dev);
-err_pm_disable:
-	pm_runtime_disable(&pdev->dev);
+exit_sram_disable:
+	adsp_sram_power_on(&pdev->dev, false);
+exit_clk_disable:
+	adsp_clock_off(&pdev->dev);
 
 	return ret;
 }
@@ -476,7 +473,7 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 	return 0;
 }
 
-static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
+static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 
@@ -489,13 +486,10 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	/*power down adsp sram*/
 	adsp_sram_power_on(&pdev->dev, false);
 
-	/* power down DSP */
-	pm_runtime_put_sync(&pdev->dev);
-
 	return 0;
 }
 
-static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
+static int mt8195_dsp_runtime_resume(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
@@ -513,6 +507,16 @@ static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 		dev_err(sdev->dev, "[ADSP] adsp_sram_power_on fail!\n");
 
 	return ret;
+}
+
+static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
+{
+	return mt8195_dsp_runtime_suspend(sdev);
+}
+
+static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
+{
+	return mt8195_dsp_runtime_resume(sdev);
 }
 
 /* on mt8195 there is 1 to 1 match between type and BAR idx */
@@ -641,6 +645,8 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* PM */
 	.suspend		= mt8195_dsp_suspend,
 	.resume			= mt8195_dsp_resume,
+	.runtime_suspend		= mt8195_dsp_runtime_suspend,
+	.runtime_resume			= mt8195_dsp_runtime_resume,
 
 	/* ALSA HW info flags */
 	.hw_info =	SNDRV_PCM_INFO_MMAP |

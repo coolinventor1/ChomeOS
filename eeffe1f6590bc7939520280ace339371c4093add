@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82f45625_66846ed0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:36:19Z",
+      "side": 1,
+      "message": "The upstream reset controller code isn\u0027t an actual platform driver, but rather a bit of code run from arch/arm/mach-socfpga/socfpga.c. Normally that\u0027s fine, but the commit:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/of/property.c?id\u003d6b2117ad65f1bca9ece6d4b1ee784b42701a2d86\nadds a \"resets\" - \"#reset-cells\" device node dependency, meaning that any periphs that have a \"resets\" property need to wait for the reset manager to probe first, which never happens in our case, because it\u0027s not an actual platform driver. The result is that almost nothing probes and we don\u0027t even get a boot log.\n\nThis dependency is understandable, so there remain two ways to fix the problem: either make the reset controller driver an actual platform driver, or add a fake one that calls an empty probe function (which I did). I asked the maintainer about why is the reset controller driver that way, and they said that one of the SP timers need to be set up early (I don\u0027t know where they got that from, but I won\u0027t argue with it).",
+      "parentUuid": "bbc80826_aa1fba2e",
+      "revId": "eeffe1f6590bc7939520280ace339371c4093add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a24fd5f_058a877c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

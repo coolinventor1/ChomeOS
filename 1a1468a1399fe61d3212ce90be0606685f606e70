@@ -33,6 +33,24 @@
       "message": "Add tzungbi to chime in ",
       "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f38f477_b88c3b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-06T02:41:30Z",
+      "side": 1,
+      "message": "You could take a look on arch/arm64/boot/dts/mediatek/mt8183-* in CrOS kernel 4.19.\n\nAnd yes, if it is a new burnet version, it should separate from the original DTS.\n\nE.g.\narch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet-revX.dts \u003d\u003e for original version\narch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet-revY.dts \u003d\u003e for the latest version",
+      "parentUuid": "521a7ce2_cc443e8a",
+      "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

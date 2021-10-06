@@ -257,6 +257,24 @@
       "parentUuid": "ac49e7d9_1a8740fb",
       "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d145f01_e22cd25f",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-06T16:41:53Z",
+      "side": 1,
+      "message": "As Brian mentioned, it is already accepted in Git upstream, so we don\u0027t have to change anything.",
+      "parentUuid": "6c68bb14_b392c032",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

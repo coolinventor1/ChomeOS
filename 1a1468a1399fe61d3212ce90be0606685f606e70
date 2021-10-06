@@ -51,6 +51,24 @@
       "parentUuid": "521a7ce2_cc443e8a",
       "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893b2b9d_1f34334a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2021-10-06T13:27:55Z",
+      "side": 1,
+      "message": "Thanks for the clarification but there is still one thing which puzzles me.\nI can see that depthcharge builds compatible string based on sku and board revision, for example this is compatible string build by depthcharge for spherion\nCompat preference: google,spherion-rev2-sku6 google,spherion-rev2 google,spherion-sku6 google,spherion\n\nCurrently compatible in arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet.dts is\ncompatible \u003d \"google,burnet\", \"mediatek,mt8183\";\n\nIf I rename current dts for burnet to \narch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet-revX.dts\nwith compatible set to\ncompatible \u003d \"google,burnet-revX\", \"google,burnet\", \"mediatek,mt8183\";\nthen where can I get revX for the current burnet. Is it documentented\nsomewhere or do I need to read it from the current burnet board.\n\nOr is that revision increases by 1 starting from 0 and I can\nassume that current burned has revision 0 and burnet with mt7921-sdio will have\nrevision 1 ?",
+      "parentUuid": "7f38f477_b88c3b5e",
+      "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

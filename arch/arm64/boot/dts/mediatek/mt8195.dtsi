@@ -1831,9 +1831,7 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>,
 							<&spm MT8195_POWER_DOMAIN_VPPSYS1>;
 			iommus = <&iommu_vpp M4U_PORT_L4_MDP_RDMA>,
-				 <&iommu_vpp M4U_PORT_L4_MDP_WROT>,
-				 <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_RDMA>,
-				 <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_WROT>;
+				 <&iommu_vpp M4U_PORT_L4_MDP_WROT>;
 			clocks = <&vppsys0 CLK_VPP0_MDP_RDMA>;
 			clock-names = "MDP_RDMA0";
 			mediatek,mmsys2 = <&vppsys1>;
@@ -2321,7 +2319,7 @@
 		};
 
 		svpp3_mdp_rdma: svpp3_mdp_rdma@14f0a000 {
-			compatible = "mediatek,mt8195-mdp-rdma";
+			compatible = "mediatek,mt8195-mdp-rdma", "mediatek,mt8195-mdp3";
 			mediatek,mdp-id = <3>;
 			reg = <0 0x14f0a000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce0 SUBSYS_14f0XXXX 0xa000 0x1000>;

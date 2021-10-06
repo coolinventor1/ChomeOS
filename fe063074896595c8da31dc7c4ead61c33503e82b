@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5a40c349_4116bff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-06T05:22:31Z",
+      "side": 1,
+      "message": "It\u0027s because RTW_FLAG_USE_LOWEST_RATE is not accepted on upstream yet and cause a contextual conflict.\n\nI will mention it in commit message.",
+      "parentUuid": "4ca49321_51098a01",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e999f1b_9b22419f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -164,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4251598_92c8fe59",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-06T05:22:31Z",
+      "side": 1,
+      "message": "FW can handle only one simulation request and then it will crash until driver restart process is done.\nIf multiple requests are able to be sent in very quick successions, FW will still crash just once.",
+      "parentUuid": "a134f0ab_3e05bbe9",
+      "range": {
+        "startLine": 905,
+        "startChar": 15,
+        "endLine": 905,
+        "endChar": 39
+      },
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac49e7d9_1a8740fb",
@@ -177,6 +219,24 @@
       "writtenOn": "2021-10-05T17:20:28Z",
       "side": 1,
       "message": "I see there is subtle difference b/w RTW_FLAG_RESTART_TRIGGERING and RTW_FLAG_RESTARTING flag. The RTW_FLAG_RESTARTING flag is set in fw_recovery , one solution could be to set that flag here in rtw_debugfs_set_fw_crash() and then we don\u0027t even need RTW_FLAG_RESTART_TRIGGERING.",
+      "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c68bb14_b392c032",
+        "filename": "drivers/net/wireless/realtek/rtw88/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-10-06T05:22:31Z",
+      "side": 1,
+      "message": "FW crash may not only happen in simulation, but also in the field.\nSo, RTW_FLAG_RESTARTING is still required for core part of driver restart process.\nAnd RTW_FLAG_RESTART_TRIGGERING is added to consider simulation triggering to make tests for simulation crash/restart more safe.",
+      "parentUuid": "ac49e7d9_1a8740fb",
       "revId": "fe063074896595c8da31dc7c4ead61c33503e82b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

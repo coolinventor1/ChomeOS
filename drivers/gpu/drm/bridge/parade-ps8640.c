@@ -558,6 +558,7 @@ static const struct drm_bridge_funcs ps8640_bridge_funcs = {
 
 static void ps8640_runtime_disable(void *data)
 {
+	pm_runtime_dont_use_autosuspend(data);
 	pm_runtime_disable(data);
 }
 
@@ -626,13 +627,11 @@ static int ps8640_probe(struct i2c_client *client)
 	drm_dp_aux_init(&ps_bridge->aux);
 
 	pm_runtime_enable(dev);
-
+	pm_runtime_set_autosuspend_delay(dev, 500);
+	pm_runtime_use_autosuspend(dev);
 	ret = devm_add_action_or_reset(dev, ps8640_runtime_disable, dev);
 	if (ret)
 		return ret;
-
-	pm_runtime_set_autosuspend_delay(dev, 500);
-	pm_runtime_use_autosuspend(dev);
 
 	devm_of_dp_aux_populate_ep_devices(&ps_bridge->aux);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e75df6_bb42fab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-06T01:10:45Z",
+      "side": 1,
+      "message": "drop CL:3159903 CL:3159904 (old mdw driver, replace by CL:3204414)\nPick CL:3204414 (WIP: soc: mediatek: apu: upstream middleware)",
+      "revId": "553117d97db037474f55fd8d90d147cb63220c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

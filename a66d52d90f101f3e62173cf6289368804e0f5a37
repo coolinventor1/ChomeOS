@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb1a556_c7636f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-06T16:29:56Z",
+      "side": 1,
+      "message": "I think this CL is about ready (maybe fix Seanbot), let\u0027s wait for some positive signs of life upstream about it.",
+      "revId": "a66d52d90f101f3e62173cf6289368804e0f5a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

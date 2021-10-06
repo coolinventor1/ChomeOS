@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b3c891d_fedb377e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-06T16:28:30Z",
+      "side": 1,
+      "message": "The first version might have been, but you\u0027re doing extensive modifications anyway (which are needed) so at this point you might as well be the author.\n\nThe thing that matters here is FROMLIST (or maybe FROMUPSTREAM), since that\u0027s the source of truth. Once we make Arnd Bergmann happy FROMGIT/FROMUPSTREAM is hopefully what will happen.",
+      "parentUuid": "99db7404_52b10ef2",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c67ef06_0d997d77",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -341,6 +359,24 @@
       "side": 1,
       "message": "I removed it because I couldn\u0027t get the flash to work, and because we probably won\u0027t need it, we decided to remove it.",
       "parentUuid": "776831c5_c1ac96f0",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4dc26b_9e500f64",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-06T16:28:30Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "73017ee0_9ccb49c0",
       "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

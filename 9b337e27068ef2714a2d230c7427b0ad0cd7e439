@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bd25b6_81e3c4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-06T16:28:30Z",
+      "side": 1,
+      "message": "Perfect, this is exactly what I\u0027m looking for, but please don\u0027t make modifications to the CL between the list and here. If you want to do so, that means you should respin the upstream patch first. The only allowed modification in this case would be in a BACKPORT scenario, but that\u0027s not why you did here.\n\nThanks\n\n\u003e Your commit message is missing the following required field(s):\n\nI guess you could ignore this warning, but it\u0027s rather annoying. The problem is that the owner field to the git commit and your sign off tag differs.",
+      "revId": "9b337e27068ef2714a2d230c7427b0ad0cd7e439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2dbd0bf_e5b63e49",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-06T16:28:30Z",
+      "side": 1,
+      "message": "This is actually different from what you posted upstream.\n\nYes, it\u0027s the direction we want to go in, but it has to match that exact patch, or else you\u0027re essentially hiding a small change that will never get caught in a few years.",
+      "revId": "9b337e27068ef2714a2d230c7427b0ad0cd7e439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

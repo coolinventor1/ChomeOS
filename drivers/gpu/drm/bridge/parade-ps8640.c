@@ -635,7 +635,6 @@ static int ps8640_probe(struct i2c_client *client)
 	pm_runtime_use_autosuspend(dev);
 
 	devm_of_dp_aux_populate_ep_devices(&ps_bridge->aux);
-	wait_for_device_probe();
 
 	/* port@1 is ps8640 output port */
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);

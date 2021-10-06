@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99db7404_52b10ef2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "The devicetree is from enclustra\u0027s repository: https://github.com/enclustra-bsp/altera-linux/commit/edacc02c83d01ce9d0c4ade856386b0dde7a99d7\nWhich tag should I use in the commit message? The Chromium OS document talks about upstream, maintainer trees, and mailing lists, but not about cases like this one.",
+      "parentUuid": "39d58f63_378fb6e6",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c67ef06_0d997d77",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327b5b5e_81fc8b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "I\u0027ll add that in next revision",
+      "parentUuid": "7c67ef06_0d997d77",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e21fada4_2fca8e99",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-04T21:37:50Z",
       "side": 1,
       "message": "please use fromupstream.py and include the links to the upstream discussion.\n\nFor now I guess this link of https://lore.kernel.org/linux-devicetree/YUyxuIVcjS5h+3cT@robh.at.kernel.org/ has to suffice for now, but that has to change when you respin the mailing list patch.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371cce73_12907a34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "The devicetree is from enclustra\u0027s repository: https://github.com/enclustra-bsp/altera-linux/commit/edacc02c83d01ce9d0c4ade856386b0dde7a99d7",
+      "parentUuid": "e21fada4_2fca8e99",
       "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b326a4ee_2ab8ce71",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about that, I can look into it though",
+      "parentUuid": "a4488682_48bdba75",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfa2f5f_c994b133",
         "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
         "patchSetId": 1
@@ -128,6 +206,24 @@
       "writtenOn": "2021-10-04T21:37:50Z",
       "side": 1,
       "message": "Does this work? I never got it to work and it should, see https://b.corp.google.com/issues/194398068",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3c101c_61912e92",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "I haven\u0027t tested it",
+      "parentUuid": "edfa2f5f_c994b133",
       "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c647b9f8_ca7a4d0b",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c48536_4873242a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5240dd8_0dc23521",
@@ -172,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c4f887_559c82c2",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5240dd8_0dc23521",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "776831c5_c1ac96f0",
@@ -185,6 +323,24 @@
       "writtenOn": "2021-10-04T21:37:50Z",
       "side": 1,
       "message": "Heh, you removed the qspi node so you don\u0027t have to fix https://lore.kernel.org/linux-devicetree/20210923185902.6wgkuz4jcelcawrq@ti.com/ ?\n\nI guess for chameleon it\u0027s not a big deal (I don\u0027t think we\u0027ll ever use it), but see what upstream says.",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73017ee0_9ccb49c0",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-06T07:37:38Z",
+      "side": 1,
+      "message": "I removed it because I couldn\u0027t get the flash to work, and because we probably won\u0027t need it, we decided to remove it.",
+      "parentUuid": "776831c5_c1ac96f0",
       "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

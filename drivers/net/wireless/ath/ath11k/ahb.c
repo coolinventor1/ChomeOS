@@ -1181,7 +1181,6 @@ static int ath11k_ahb_remove(struct platform_device *pdev)
 qmi_fail:
 	ath11k_ahb_free_irq(ab);
 	ath11k_ahb_fw_resource_deinit(ab);
-	ath11k_hal_srng_deinit(ab);
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);
@@ -1202,12 +1201,16 @@ static void ath11k_ahb_shutdown(struct platform_device *pdev)
 	if (!ab_ahb->fw.init_done)
 		return;
 
+	if (!(test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags)))
+		return;
+
+	set_bit(ATH11K_FLAG_UNREGISTERING, &ab->dev_flags);
 	cancel_work_sync(&ab->restart_work);
+
 	ath11k_core_deinit(ab);
 
 	ath11k_ahb_free_irq(ab);
 	ath11k_ahb_fw_resource_deinit(ab);
-	ath11k_hal_srng_deinit(ab);
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);

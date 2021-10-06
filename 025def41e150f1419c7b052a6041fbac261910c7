@@ -192,6 +192,23 @@
       "message": "@Alex we discussed in call about this CL.",
       "revId": "025def41e150f1419c7b052a6041fbac261910c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545522d8_bd5c07cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2021-10-06T18:53:03Z",
+      "side": 1,
+      "message": "Trying again as CQ fails seems unrelated to 5.10 kernel. ",
+      "revId": "025def41e150f1419c7b052a6041fbac261910c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

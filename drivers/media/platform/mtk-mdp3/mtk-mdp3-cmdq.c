@@ -763,12 +763,10 @@ static void mdp_auto_release_work(struct work_struct *work)
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
 	int i = 0;
-	bool finalize;
 
 	cb_param = container_of(work, struct mdp_cmdq_cb_param,
 				auto_release_work);
 	mdp = cb_param->mdp;
-	finalize = cb_param->finalize;
 
 	if (cb_param->comps && cb_param->num_comps) {
 		for (i = 0; i < cb_param->num_comps; i++)
@@ -776,7 +774,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 					   &cb_param->comps[i]);
 	}
 
-	if (finalize) {
+	if (cb_param->finalize) {
 		mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
 		mdp_comp_clock_off(&mdp->pdev->dev, &mdp->vpp_mutex);
 
@@ -788,7 +786,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 	kfree(cb_param->comps);
 	kfree(cb_param);
 
-	if (finalize) {
+	if (cb_param->finalize) {
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
 	}

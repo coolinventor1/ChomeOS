@@ -18,7 +18,7 @@
 #include "mtk-mdp3-vpu.h"
 
 #define MDP_MODULE_NAME	"mtk-mdp3"
-#define MDP_RDMA1_NODE		(1)
+#define MDP_RDMA0_NODE		(0)
 #define MDP_PWR_DOMAIN_MAX	(2)
 
 enum mdp_buffer_usage {
@@ -66,9 +66,9 @@ struct mdp_dev {
 	struct mdp_comp		vppsys;
 	struct mdp_comp		vpp_mutex;
 	struct device		*pwr_devs[MDP_PWR_DOMAIN_MAX];
-	u32         pwr_domain_num;
+	u32					pwr_domain_num;
 	struct cmdq_client	*cmdq_s_clt;
-	atomic_t		cmdq_count;
+	atomic_t			cmdq_count;
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

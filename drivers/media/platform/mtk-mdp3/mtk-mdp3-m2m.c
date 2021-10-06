@@ -138,6 +138,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 			"VPU MDP process failed: %d\n", ret);
 		goto worker_end;
 	}
+	goto worker_end;
 
 	task.config = ctx->vpu.config;
 	task.param = &param;

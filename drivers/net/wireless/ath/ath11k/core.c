@@ -812,7 +812,10 @@ err_pdev_debug:
 
 static void ath11k_core_pdev_destroy(struct ath11k_base *ab)
 {
+	ath11k_thermal_unregister(ab);
 	ath11k_mac_unregister(ab);
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+		ath11k_core_halt_device(ab);
 	ath11k_debugfs_pdev_destroy(ab);
 }
 
@@ -1023,7 +1026,6 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 	int ret;
 
 	mutex_lock(&ab->core_lock);
-	ath11k_thermal_unregister(ab);
 	ath11k_hif_irq_disable(ab);
 	ath11k_dp_pdev_free(ab);
 	ath11k_spectral_deinit(ab);
@@ -1272,20 +1274,19 @@ EXPORT_SYMBOL(ath11k_core_alloc);
 
 void ath11k_core_halt_device(struct ath11k_base *ab)
 {
-	if (ath11k_ftm_mode)
-		return;
-
-	if (ab->hw_params.is_qdss_support && ath11k_enable_qdss)
+	if ((ath11k_ftm_mode ||
+	    (ab->hw_params.is_qdss_support && ath11k_enable_qdss)) &&
+	    !test_bit(ATH11K_FLAG_UNREGISTERING, &ab->dev_flags))
 		return;
 
 	ath11k_hif_irq_disable(ab);
 	ath11k_core_stop(ab);
 	ath11k_spectral_deinit(ab);
-	ath11k_thermal_unregister(ab);
 	ath11k_dbg(ab, ATH11K_DBG_CRASH,
-				"Before pdev free ab:%p ar:%p",ab->pdevs[0].ar);
+		   "Before pdev free ab:%p ar:%p",ab->pdevs[0].ar);
 	ath11k_dp_pdev_free(ab);
 	ath11k_dp_free(ab);
+
 	ath11k_hal_srng_deinit(ab);
 	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 }

@@ -51,6 +51,23 @@
       "message": "Trying for CQ DRY RUN  to check for any kind of build error.",
       "revId": "db9e23c8d1bc84507e65d913f930fd69421859ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09557d9_93d86273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-10-06T22:21:26Z",
+      "side": 1,
+      "message": "5.10 seems to fail with the same missing .critical member:\n\nchromeos-kernel-5_10-5.10.70_p1-r609: \u001b[1m/build/brya/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.70_p1-r609/work/chromeos-kernel-5_10-5.10.70_p1/drivers/thermal/intel/int340x_thermal/int340x_thermal_zone.c:160:3: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mfield designator \u0027critical\u0027 does not refer to any field in type \u0027struct thermal_zone_device_ops\u0027\u001b[0m\nchromeos-kernel-5_10-5.10.70_p1-r609:         .critical       \u003d int340x_thermal_critical,\nchromeos-kernel-5_10-5.10.70_p1-r609: \u001b[0;1;32m         ^\nchromeos-kernel-5_10-5.10.70_p1-r609: \u001b[0m1 error generated.\nchromeos-kernel-5_10-5.10.70_p1-r609: make[5]: *** [/build/brya/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.70_p1-r609/work/chromeos-kernel-5_10-5.10.70_p1/scripts/Makefile.build:280: drivers/thermal/intel/int340x_thermal/int340x_thermal_zone.o] Error 1\nchromeos-kernel-5_10-5.10.70_p1-r609:   CC      drivers/thermal/intel/int340x_thermal/int3403_thermal.o",
+      "revId": "db9e23c8d1bc84507e65d913f930fd69421859ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

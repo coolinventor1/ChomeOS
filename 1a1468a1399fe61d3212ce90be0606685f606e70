@@ -69,6 +69,24 @@
       "parentUuid": "7f38f477_b88c3b5e",
       "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77d1537_8612ea2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-07T06:13:48Z",
+      "side": 1,
+      "message": "Hi,\n\nConsulted to some people and just realized this is a HACK on burnet for MT7921.\n\nWe think you won\u0027t need to land the CL.",
+      "parentUuid": "893b2b9d_1f34334a",
+      "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

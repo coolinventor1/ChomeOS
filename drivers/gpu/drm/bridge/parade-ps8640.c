@@ -103,6 +103,9 @@ struct ps8640 {
 	struct gpio_desc *gpio_reset;
 	struct gpio_desc *gpio_powerdown;
 	bool pre_enabled;
+
+	struct mutex hpd_mutex;
+	bool saw_hpd;
 };
 
 static const struct regmap_config ps8640_regmap_config[] = {
@@ -157,6 +160,9 @@ static void ps8640_ensure_hpd(struct ps8640 *ps_bridge)
 	int status;
 	int ret;
 
+	if (ps_bridge->saw_hpd)
+		return;
+
 	/*
 	 * Apparently something about the firmware in the chip signals that
 	 * HPD goes high by reporting GPIO9 as high (even though HPD isn't
@@ -167,6 +173,13 @@ static void ps8640_ensure_hpd(struct ps8640 *ps_bridge)
 
 	if (ret < 0)
 		drm_warn(drm_dev, "HPD didn't go high: %d", ret);
+
+	/*
+	 * TODO: Mystery delay. Can it be removed?
+	 */
+	msleep(50);
+
+	ps_bridge->saw_hpd = true;
 }
 
 static ssize_t ps8640_aux_transfer(struct drm_dp_aux *aux,
@@ -193,6 +206,7 @@ static ssize_t ps8640_aux_transfer(struct drm_dp_aux *aux,
 		return -EINVAL;
 
 	pm_runtime_get_sync(dev);
+	mutex_lock(&ps_bridge->hpd_mutex);
 	ps8640_ensure_hpd(ps_bridge);
 
 	/*
@@ -306,6 +320,7 @@ static ssize_t ps8640_aux_transfer(struct drm_dp_aux *aux,
 	}
 
 exit:
+	mutex_unlock(&ps_bridge->hpd_mutex);
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
 
@@ -372,6 +387,10 @@ static int __maybe_unused ps8640_suspend(struct device *dev)
 	if (ret < 0)
 		drm_err(drm_dev, "cannot disable regulators %d\n", ret);
 
+	mutex_lock(&ps_bridge->hpd_mutex);
+	ps_bridge->saw_hpd = false;
+	mutex_unlock(&ps_bridge->hpd_mutex);
+
 	return ret;
 }
 
@@ -390,12 +409,9 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	int ret;
 
 	pm_runtime_get_sync(dev);
-	ps8640_ensure_hpd(ps_bridge);
+	mutex_lock(&ps_bridge->hpd_mutex);
 
-	/*
-	 * TODO: Mystery delay. Can it be removed?
-	 */
-	msleep(50);
+	ps8640_ensure_hpd(ps_bridge);
 
 	/*
 	 * The Manufacturer Command Set (MCS) is a device dependent interface
@@ -417,6 +433,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	ps8640_bridge_vdo_control(ps_bridge, ENABLE);
 
 	ps_bridge->pre_enabled = true;
+	mutex_unlock(&ps_bridge->hpd_mutex);
 }
 
 static void ps8640_post_disable(struct drm_bridge *bridge)
@@ -574,6 +591,8 @@ static int ps8640_probe(struct i2c_client *client)
 	ps_bridge = devm_kzalloc(dev, sizeof(*ps_bridge), GFP_KERNEL);
 	if (!ps_bridge)
 		return -ENOMEM;
+
+	mutex_init(&ps_bridge->hpd_mutex);
 
 	ps_bridge->supplies[0].supply = "vdd33";
 	ps_bridge->supplies[1].supply = "vdd12";

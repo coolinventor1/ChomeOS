@@ -87,6 +87,24 @@
       "parentUuid": "893b2b9d_1f34334a",
       "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d09b239_4a48efcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-10-07T14:02:54Z",
+      "side": 1,
+      "message": "Yes, this is just placeholder.\nAlso as this touches sensitive material I propose to move discussion to email thread or internal repo.",
+      "parentUuid": "f77d1537_8612ea2d",
+      "revId": "1a1468a1399fe61d3212ce90be0606685f606e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

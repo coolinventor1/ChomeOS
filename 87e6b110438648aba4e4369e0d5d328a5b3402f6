@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dd3b1c_53cbd4d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-10-07T22:00:23Z",
+      "side": 1,
+      "message": "please note in your message that you normalized after for reviewers verification",
+      "revId": "87e6b110438648aba4e4369e0d5d328a5b3402f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

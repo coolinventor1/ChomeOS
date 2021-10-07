@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8fdceb41_71faa40a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:18:01Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   sound/soc/mediatek/common/mtk-afe-fe-dai.c\n  CC      sound/soc/mediatek/common/mtk-afe-fe-dai.o\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  LD      sound/soc/mediatek/common/snd-soc-mtk-common.o\n  LD      sound/soc/mediatek/common/built-in.o\n  LD      sound/soc/mediatek/built-in.o\n  LD      sound/soc/built-in.o\n  LD      sound/built-in.o\n  LINK    vmlinux\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  LD      init/built-in.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 210 modules\n",
+      "revId": "656fcb65e7537d1de1834244c32e3b6a0daf036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dfd09b99_729ad2af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:18:01Z",
+      "side": 1,
+      "message": "stderr:\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from sound/soc/mediatek/common/mtk-afe-fe-dai.c:17:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from include/sound/soc.h:26,\n                 from sound/soc/mediatek/common/mtk-afe-fe-dai.c:20:\ninclude/sound/pcm.h: In function ‘snd_pcm_chmap_substream’:\ninclude/sound/pcm.h:1372:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n 1372 |   if (s-\u003enumber \u003d\u003d idx)\n      |                 ^~\nsound/soc/mediatek/common/mtk-afe-fe-dai.c: In function ‘mtk_afe_dai_suspend’:\nsound/soc/mediatek/common/mtk-afe-fe-dai.c:344:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  344 |   for (i \u003d 0; i \u003c afe-\u003ereg_back_up_list_num; i++)\n      |                 ^\nsound/soc/mediatek/common/mtk-afe-fe-dai.c: In function ‘mtk_afe_dai_resume’:\nsound/soc/mediatek/common/mtk-afe-fe-dai.c:370:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  370 |   for (i \u003d 0; i \u003c afe-\u003ereg_back_up_list_num; i++)\n      |                 ^\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from init/version.c:10:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "656fcb65e7537d1de1834244c32e3b6a0daf036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "578f5c54_ec921854",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:18:01Z",
+      "side": 1,
+      "message": "sound/soc/mediatek/common/mtk-afe-fe-dai.c:344:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  344 |   for (i \u003d 0; i \u003c afe-\u003ereg_back_up_list_num; i++)\n      |                 ^\nsound/soc/mediatek/common/mtk-afe-fe-dai.c: In function ‘mtk_afe_dai_resume’:\n",
+      "revId": "656fcb65e7537d1de1834244c32e3b6a0daf036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bb35e3a9_ef3047db",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:18:01Z",
+      "side": 1,
+      "message": "sound/soc/mediatek/common/mtk-afe-fe-dai.c:370:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  370 |   for (i \u003d 0; i \u003c afe-\u003ereg_back_up_list_num; i++)\n      |                 ^\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from init/version.c:10:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "656fcb65e7537d1de1834244c32e3b6a0daf036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

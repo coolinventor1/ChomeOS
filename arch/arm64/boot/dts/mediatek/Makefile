@@ -50,3 +50,4 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8195-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8195-cherry.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8195-tomato-rev1.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8195-tomato-rev2.dtb

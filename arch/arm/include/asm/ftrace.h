@@ -16,6 +16,15 @@ extern void __gnu_mcount_nc(void);
 
 #ifdef CONFIG_DYNAMIC_FTRACE
 struct dyn_arch_ftrace {
+<<<<<<< HEAD   (fff285 UPSTREAM: lib/timerqueue: Rely on rbtree semantics for next )
+=======
+#ifdef CONFIG_OLD_MCOUNT
+	bool	old_mcount;
+#endif
+#ifdef CONFIG_ARM_MODULE_PLTS
+	struct module *mod;
+#endif
+>>>>>>> BRANCH (6db10b Linux 4.19.209)
 };
 
 static inline unsigned long ftrace_call_adjust(unsigned long addr)

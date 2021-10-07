@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1dd4ea_b0d6c09d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-07T18:08:25Z",
+      "side": 1,
+      "message": "I\u0027m finding that there are some eDP link-training (?) issues in some cases after this patch series, and that in certain link-training failures, other parts of the display stack get into a deadlock. (esp, when running graphics_GLBench; I think it brings display up/down in between many of its subtests.)\n\nIf I can\u0027t figure out what\u0027s going on here quickly, I\u0027ll dump some info on a bug. In the meantime, I guess I\u0027ll mark V-1.",
+      "revId": "562745b1d2565abf60960ac6a55dc5b8d806d4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

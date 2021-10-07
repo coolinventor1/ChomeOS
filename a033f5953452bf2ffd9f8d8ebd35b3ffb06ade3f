@@ -16,6 +16,24 @@
       "message": "The crosreview.com URL no longer works. Maybe try to update it or mark it as dead?",
       "revId": "a033f5953452bf2ffd9f8d8ebd35b3ffb06ade3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f6417a_05c374c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-07T18:08:25Z",
+      "side": 1,
+      "message": "Huh, dunno why crosreview decided to die. But crrev works... https://crrev.com/c/371641. Fixed.",
+      "parentUuid": "39004d8a_d8acdb95",
+      "revId": "a033f5953452bf2ffd9f8d8ebd35b3ffb06ade3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

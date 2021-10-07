@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e432952b_c26f0fe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-07T07:16:43Z",
+      "side": 1,
+      "message": "Nevermind, Done.",
+      "parentUuid": "99db7404_52b10ef2",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c67ef06_0d997d77",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4af572_4a917771",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-07T07:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327b5b5e_81fc8b6f",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21fada4_2fca8e99",
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "The devicetree is from enclustra\u0027s repository: https://github.com/enclustra-bsp/altera-linux/commit/edacc02c83d01ce9d0c4ade856386b0dde7a99d7",
       "parentUuid": "e21fada4_2fca8e99",
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d48f9b_87332ff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-07T07:16:43Z",
+      "side": 1,
+      "message": "Nevermind, Done.",
+      "parentUuid": "371cce73_12907a34",
       "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ee6e84_4c273f9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-07T23:43:54Z",
+      "side": 1,
+      "message": "this isn\u0027t the usual prefixing for this type of file. CL:489816 has it more or less right, as does the kevin CL.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "e1c5071b0d4bd89575bffcb696d00a650bd1ef36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ada92f3_d46f6dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-10-07T23:43:54Z",
+      "side": 1,
+      "message": "FTR, this was a fun manual test to do too:\n\ntrace-cmd record -p function_graph -g mwifiex_vendor_set_tx_power_limt -l \u0027mwifiex*\u0027 \u0026\n## to get a live printing of the trace-cmd:\ncat /sys/kernel/debug/tracing/trace_pipe \u0026\n## alternatively, kill the trace-cmd and run `trace-cmd report`\n\nThat way you can observe that we\u0027re *really* sending TX power commands to the firmware.\n\nAnyway, I tested Bob.",
+      "revId": "e1c5071b0d4bd89575bffcb696d00a650bd1ef36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

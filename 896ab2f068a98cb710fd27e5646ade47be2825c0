@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d58a901_5bb33581",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:13:45Z",
+      "side": 1,
+      "message": "stderr:\nfs/verity/enable.c: note: in included file (through include/linux/uaccess.h, include/linux/crypto.h, include/crypto/hash.h):\n./arch/arm64/include/asm/uaccess.h:79:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:79:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:79:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:79:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:79:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:79:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:79:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:79:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:79:24:    got unsigned long addr\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/rhashtable.h:26,\n                 from ./include/linux/ipc.h:7,\n                 from ./include/uapi/linux/sem.h:5,\n                 from ./include/linux/sem.h:9,\n                 from ./include/linux/sched.h:15,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from ./include/linux/stat.h:6,\n                 from ./include/linux/fs.h:10,\n                 from ./include/linux/fsverity.h:14,\n                 from fs/verity/fsverity_private.h:18,\n                 from fs/verity/enable.c:8:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/rhashtable.h:26,\n                 from ./include/linux/ipc.h:7,\n                 from ./include/uapi/linux/sem.h:5,\n                 from ./include/linux/sem.h:9,\n                 from ./include/linux/sched.h:15,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from ./include/linux/stat.h:6,\n                 from ./include/linux/fs.h:10,\n                 from ./include/linux/fsverity.h:14,\n                 from fs/verity/fsverity_private.h:18,\n                 from fs/verity/open.c:8:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/rhashtable.h:26,\n                 from ./include/linux/ipc.h:7,\n                 from ./include/uapi/linux/sem.h:5,\n                 from ./include/linux/sem.h:9,\n                 from ./include/linux/sched.h:15,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from ./include/linux/stat.h:6,\n                 from ./include/linux/module.h:10,\n                 from init/version.c:10:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\n",
+      "revId": "896ab2f068a98cb710fd27e5646ade47be2825c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1fd5ab39_92698fbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-07T19:13:45Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   fs/verity/enable.c\n  CHECK   fs/verity/open.c\n  CC      fs/verity/enable.o\n  CC      fs/verity/open.o\n  AR      fs/verity/built-in.o\n  AR      fs/built-in.o\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.o\n  AR      built-in.o\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 222 modules\n",
+      "revId": "896ab2f068a98cb710fd27e5646ade47be2825c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

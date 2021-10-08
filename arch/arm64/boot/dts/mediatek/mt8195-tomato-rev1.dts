@@ -10,3 +10,7 @@
 	model = "MediaTek Tomato board";
 	compatible = "google,tomato-rev1", "google,tomato", "mediatek,mt8195";
 };
+
+&hdmi0 {
+	status = "okay";
+};

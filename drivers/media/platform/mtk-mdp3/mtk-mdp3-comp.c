@@ -517,7 +517,6 @@ static int init_rsz(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 		     0x00000001);
 
 	if (mdp_cfg && mdp_cfg->mdp_version_8195) {
-		enum mdp_comp_id id = ctx->comp->id;
 		const struct mtk_mdp_driver_data *data = ctx->comp->mdp_dev->mdp_data;
 
 		value = (1 << 25);
@@ -2137,7 +2136,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 	struct device_node *node, *parent;
 	struct platform_device *pdev;
 	u32 alias_id;
-	int i, ret;
+	int ret;
 
 	memcpy(&comp_list, mdp->mdp_data->comp_list, sizeof(struct mdp_comp_list));
 	parent = dev->of_node->parent;

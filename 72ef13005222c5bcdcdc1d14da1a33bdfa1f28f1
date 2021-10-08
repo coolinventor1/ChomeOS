@@ -16,6 +16,24 @@
       "message": "Trevor,\n\nI failed to find the patch in our Cherry kernel ToT.  Will you pick the patch?  Or do we just pick the CL into our the kernel ToT?",
       "revId": "72ef13005222c5bcdcdc1d14da1a33bdfa1f28f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd883305_6cbbe334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2021-10-08T07:29:33Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi,\n\nI didn\u0027t pick the patch to TOT.\nI plan to pick all changes related to machine driver after ALC1011 machine driver is accepted.\nShould I pick this patch to TOT first?",
+      "parentUuid": "48f29d93_347057da",
+      "revId": "72ef13005222c5bcdcdc1d14da1a33bdfa1f28f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

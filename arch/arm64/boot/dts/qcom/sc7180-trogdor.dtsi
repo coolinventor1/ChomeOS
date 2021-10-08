@@ -605,15 +605,6 @@
 &dsi0 {
 	status = "okay";
 	vdda-supply = <&vdda_mipi_dsi0_1p2>;
-
-	ports {
-		port@1 {
-			endpoint {
-				remote-endpoint = <&sn65dsi86_in>;
-				data-lanes = <0 1 2 3>;
-			};
-		};
-	};
 };
 
 &dsi_phy {
@@ -621,6 +612,7 @@
 	vdds-supply = <&vdda_mipi_dsi0_pll>;
 };
 
+<<<<<<< HEAD
 edp_brij_i2c: &i2c2 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -685,6 +677,8 @@ edp_brij_i2c: &i2c2 {
 	};
 };
 
+=======
+>>>>>>> 0257b049f7ad (BACKPORT: FROMGIT: arm64: dts: sc7180: Factor out ti-sn65dsi86 support)
 ap_sar_sensor_i2c: &i2c5 {
 	clock-frequency = <400000>;
 
@@ -1261,19 +1255,6 @@ ap_spi_fp: &spi10 {
 			pins = "gpio104";
 			drive-strength = <2>;
 			bias-disable;
-		};
-	};
-
-	edp_brij_irq: edp-brij-irq {
-		pinmux {
-			pins = "gpio11";
-			function = "gpio";
-		};
-
-		pinconf {
-			pins = "gpio11";
-			drive-strength = <2>;
-			bias-pull-down;
 		};
 	};
 

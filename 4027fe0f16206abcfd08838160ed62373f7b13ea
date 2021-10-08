@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f90f34_f4cbd42d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-08T14:49:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I marked that correctly, but this patch was added to the maintainer\u0027s tree:\nhttps://git.pengutronix.de/cgit/pza/linux/commit/?h\u003dreset/fixes\u0026id\u003d3ad60b4b3570937f3278509fe6797a5093ce53f8",
+      "revId": "4027fe0f16206abcfd08838160ed62373f7b13ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

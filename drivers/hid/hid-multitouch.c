@@ -1932,6 +1932,55 @@ static int hid_mt_ff_playback(struct input_dev *dev, int effect_id, int value)
 	return 0;
 }
 
+static void ff_hid_effect_default(struct ff_effect *effect)
+{
+	effect->type = FF_HID;
+	effect->id = -1;
+	effect->u.hid.hid_usage = HID_HP_WAVEFORMNONE & HID_USAGE;
+	effect->u.hid.intensity = 50;
+	effect->u.hid.retrigger_period = 0;
+	effect->u.hid.repeat_count = 0;
+}
+
+static int hid_mt_ff_erase(struct input_dev *dev, int effect_id)
+{
+	struct mt_haptic_device *haptic = dev->ff->private;
+	struct ff_effect effect;
+	int ordinal;
+
+	ff_hid_effect_default(&effect);
+	switch (effect_id) {
+	case RELEASE_HID_EFFECT_ID:
+		ordinal = haptic->release_ordinal_orig;
+		if (!ordinal)
+			ordinal = HID_MT_FF_ORDINAL_WAVEFORMNONE;
+		else
+			effect.u.hid.hid_usage = HID_HP_WAVEFORMRELEASE &
+				HID_USAGE;
+		mt_ff_fill_effect_buf(haptic->manual_trigger_report,
+				      &effect.u.hid,
+				      haptic->effect[effect_id].report_buf,
+				      ordinal);
+		break;
+	case PRESS_HID_EFFECT_ID:
+		ordinal = haptic->press_ordinal_orig;
+		if (!ordinal)
+			ordinal = HID_MT_FF_ORDINAL_WAVEFORMNONE;
+		else
+			effect.u.hid.hid_usage = HID_HP_WAVEFORMPRESS &
+				HID_USAGE;
+		mt_ff_fill_effect_buf(haptic->manual_trigger_report,
+				      &effect.u.hid,
+				      haptic->effect[effect_id].report_buf,
+				      ordinal);
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
 static void hid_mt_ff_destroy(struct ff_device *ff)
 {
 	struct mt_haptic_device *haptic = ff->private;
@@ -1967,6 +2016,7 @@ static int mt_ff_init(struct hid_device *hdev)
 	struct ff_hid_effect stop_effect = {
 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
 	};
+	struct ff_effect release_effect, press_effect;
 
 	if  (!td->is_haptic_touchpad)
 		return 0;
@@ -2058,10 +2108,46 @@ static int mt_ff_init(struct hid_device *hdev)
 	ff->private = haptic;
 	ff->upload = hid_mt_ff_upload_effect;
 	ff->playback = hid_mt_ff_playback;
+	ff->erase = hid_mt_ff_erase;
 	ff->destroy = hid_mt_ff_destroy;
+
+	/* Allocate effect for the release id */
+	ff_hid_effect_default(&release_effect);
+	if (haptic->release_ordinal_orig)
+		release_effect.u.hid.hid_usage = HID_HP_WAVEFORMRELEASE &
+			HID_USAGE;
+	ret = input_ff_upload(dev, &release_effect, (struct file *)UINTPTR_MAX);
+	if (ret || release_effect.id != RELEASE_HID_EFFECT_ID) {
+		if (!ret) {
+			ret = -EACCES;
+			input_ff_erase(dev, release_effect.id,
+				       (struct file *)UINTPTR_MAX);
+		}
+		dev_err(&hdev->dev,
+			"Failed to allocate id 0 for release effect.\n");
+		goto input_free;
+	}
+	ff_hid_effect_default(&press_effect);
+	if (haptic->press_ordinal_orig)
+		press_effect.u.hid.hid_usage = HID_HP_WAVEFORMPRESS & HID_USAGE;
+	ret = input_ff_upload(dev, &press_effect, (struct file *)UINTPTR_MAX);
+	if (ret || press_effect.id != PRESS_HID_EFFECT_ID) {
+		if (!ret) {
+			ret = -EACCES;
+			input_ff_erase(dev, press_effect.id,
+				       (struct file *)UINTPTR_MAX);
+		}
+		dev_err(&hdev->dev,
+			"Failed to allocate id 1 for press effect.\n");
+		goto release_free;
+	}
 
 	return 0;
 
+release_free:
+	input_ff_erase(dev, release_effect.id, (struct file *)UINTPTR_MAX);
+input_free:
+	input_ff_destroy(dev);
 stop_buffer_free:
 	kfree(haptic->stop_effect_buf);
 buffer_free:

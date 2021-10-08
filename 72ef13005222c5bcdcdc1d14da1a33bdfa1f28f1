@@ -34,6 +34,24 @@
       "parentUuid": "48f29d93_347057da",
       "revId": "72ef13005222c5bcdcdc1d14da1a33bdfa1f28f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c06e39c_27617d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-08T09:15:45Z",
+      "side": 1,
+      "message": "Trevor, either way is fine.  Presumably, we don\u0027t need HDMITX for now.  Pick it later is okay.",
+      "parentUuid": "cd883305_6cbbe334",
+      "revId": "72ef13005222c5bcdcdc1d14da1a33bdfa1f28f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

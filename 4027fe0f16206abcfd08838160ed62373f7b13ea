@@ -16,6 +16,41 @@
       "message": "I\u0027m not sure if I marked that correctly, but this patch was added to the maintainer\u0027s tree:\nhttps://git.pengutronix.de/cgit/pza/linux/commit/?h\u003dreset/fixes\u0026id\u003d3ad60b4b3570937f3278509fe6797a5093ce53f8",
       "revId": "4027fe0f16206abcfd08838160ed62373f7b13ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4f5b4d_4c608b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-08T16:57:01Z",
+      "side": 1,
+      "message": "Looks good! I didn\u0027t know it already landed.\n\nAh, found it: https://lore.kernel.org/linux-devicetree/6993ccdaf8f3f248f4ff1c739445e0f798ee0efa.camel@pengutronix.de/",
+      "parentUuid": "46f90f34_f4cbd42d",
+      "revId": "4027fe0f16206abcfd08838160ed62373f7b13ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b62f1b9_4cff2df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-08T16:57:01Z",
+      "side": 1,
+      "message": "Alright, please set the Verified +1, it generally means you tested it and know it works. It\u0027s one of the last pieces required to land a CL. For this CL I expect it this was the case a while ago, but understand it\u0027s quite annoying to do verified +1 for every version. (I guess I forgot this part in my guide).",
+      "revId": "4027fe0f16206abcfd08838160ed62373f7b13ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

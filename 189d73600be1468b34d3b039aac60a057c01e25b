@@ -69,6 +69,24 @@
       "parentUuid": "cb6bf6bd_cdba0d05",
       "revId": "189d73600be1468b34d3b039aac60a057c01e25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907995bc_0e34a35d",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5796,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T19:50:49Z",
+      "side": 1,
+      "message": "This branch includes baf33d7a7564. We have to include it. It was submitted ignoring all other pending changes to this driver:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3195359\n\nThe original patch to \"fix\" this was submitted and reverted at my request:\n  https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3140057\n  https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3207636\n\nThanks for fixing up my error. I\u0027ll do look it over one more time and then submit today.",
+      "parentUuid": "312dc828_d85d31b6",
+      "revId": "189d73600be1468b34d3b039aac60a057c01e25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

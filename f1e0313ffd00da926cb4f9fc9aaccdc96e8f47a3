@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a501cb_1997d97a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-08T09:18:59Z",
+      "side": 1,
+      "message": "Please use BUG\u003db:188609311 for this and the following patches.",
+      "revId": "f1e0313ffd00da926cb4f9fc9aaccdc96e8f47a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

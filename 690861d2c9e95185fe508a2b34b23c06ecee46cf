@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7be096ce_6e53570a",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1331721
+      },
+      "writtenOn": "2021-10-08T16:37:27Z",
+      "side": 1,
+      "message": "Comment removed by: Josip Sokcevic; Reason: https://crbug.com/1258130",
+      "parentUuid": "72e25d3d_ad5fee1f",
+      "range": {
+        "startLine": 19,
+        "startChar": 29,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "690861d2c9e95185fe508a2b34b23c06ecee46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edfa2f5f_c994b133",
         "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
         "patchSetId": 1

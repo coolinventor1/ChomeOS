@@ -20,3 +20,7 @@
 &rt1019p {
 	status = "okay";
 };
+
+&hdmi0 {
+	status = "okay";
+};

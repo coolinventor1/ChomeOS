@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bced83c2_40f88564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-10-08T08:47:27Z",
+      "side": 1,
+      "message": "I update the patch.\nPlease check it.\nThanks.",
+      "revId": "50a685e0a00efbc5fbd2f76b5b1592221b148d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

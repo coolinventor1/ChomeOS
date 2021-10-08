@@ -51,6 +51,24 @@
       "message": "It seems this patch includes\n\n    baf33d7a7564 r8152: avoid to resubmit rx immediately\n\nHowever, the line 5796 ~ 5800 should be in rtl_work_func_t() rather than rtl8153c_up().",
       "revId": "189d73600be1468b34d3b039aac60a057c01e25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312dc828_d85d31b6",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5796,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-10-08T08:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6bf6bd_cdba0d05",
+      "revId": "189d73600be1468b34d3b039aac60a057c01e25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

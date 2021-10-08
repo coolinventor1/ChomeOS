@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9b8744_474d759f",
+        "filename": "drivers/misc/mediatek/apusys/vpu/5.0/vpu_hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-08T13:05:02Z",
+      "side": 1,
+      "message": "update to compatible with cros 5.10 kernel",
+      "range": {
+        "startLine": 176,
+        "startChar": 36,
+        "endLine": 176,
+        "endChar": 42
+      },
+      "revId": "13381fb9cdd3935ec175258b6f6d278b871c4adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e143de1_8a4330bf",
+        "filename": "drivers/misc/mediatek/apusys/vpu/5.0/vpu_mem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-08T13:05:02Z",
+      "side": 1,
+      "message": "update to compatible with cros 5.10 kernel",
+      "range": {
+        "startLine": 185,
+        "startChar": 36,
+        "endLine": 185,
+        "endChar": 42
+      },
+      "revId": "13381fb9cdd3935ec175258b6f6d278b871c4adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

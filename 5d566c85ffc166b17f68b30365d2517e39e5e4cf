@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4fec74_afe9a924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "next step: rebase this on the FROMLIST patch: https://patchwork.kernel.org/project/linux-arm-msm/patch/20211007140854.1.I70615769f27bbaf7e480419d0f660f802b1fea43@changeid/",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad8fe29_798254e3",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-10-05T21:43:08Z",
       "side": 1,
       "message": "status \u003d \"okay\";",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083f0751_f8019e47",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad8fe29_798254e3",
       "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -41,6 +76,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feba2a97_02fc7973",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done\n\nIIRC these were commented because the nodes didn\u0027t exist in the earlier sandboxes.",
+      "parentUuid": "08e96964_64256150",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 5
+      },
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63995dce_8ccf4bc2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08e96964_64256150",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 5
+      },
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8634541_cea26600",
@@ -54,6 +137,24 @@
       "writtenOn": "2021-10-05T21:43:08Z",
       "side": 1,
       "message": "status \u003d \"okay\";",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c55982b_4b81bcc6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8634541_cea26600",
       "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29318528_5eec5f33",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e161ee14_eebe63cd",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf7797b_bbe5ed5e",
@@ -88,6 +207,24 @@
       "writtenOn": "2021-10-05T21:43:08Z",
       "side": 1,
       "message": "And\n\n       fpmcu_boot0: fpmcu-boot0 {\n               pins \u003d \"gpio77\";\n               function \u003d \"gpio\";\n               output-low;\n               bias-disable;\n       };\n\n       fp_rst_l: fp-rst-l {\n               pins \u003d \"gpio78\";\n               function \u003d \"gpio\";\n               output-high;\n               bias-disable;\n       };",
+      "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef50a96c_daf01a67",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-10-08T16:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf7797b_bbe5ed5e",
       "revId": "5d566c85ffc166b17f68b30365d2517e39e5e4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -209,7 +209,6 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
 	struct v4l2_pix_format_mplane *pix_mp;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	u32 i;
 
 	pix_mp = &ctx_get_frame(ctx, q->type)->format.fmt.pix_mp;
@@ -305,7 +304,6 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 	struct mdp_frame *frame;
 	struct v4l2_pix_format_mplane *pix_mp;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
 
 	frame = ctx_get_frame(ctx, f->type);
 	*f = frame->format;
@@ -710,7 +708,6 @@ static int mdp_m2m_release(struct file *file)
 {
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(file->private_data);
 	struct mdp_dev *mdp = video_drvdata(file);
-	struct device *dev = &mdp->pdev->dev;
 
 	mutex_lock(&mdp->m2m_lock);
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442aa05a_4e2219bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-08T01:16:05Z",
+      "side": 1,
+      "message": "When using meld to compare upstream and this patch, meld is flagging the mutex_lock() call in rtl_hw_phy_work_func_t() as being added as part of the hunk. The original patch didn\u0027t show this as being added. Can you please double check this is correct?\n\nI have the feeling I\u0027m missing something on this one.",
+      "revId": "189d73600be1468b34d3b039aac60a057c01e25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

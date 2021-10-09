@@ -139,6 +139,7 @@ static int mtk_disp_postmask_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_disp_postmask_driver_dt_match[] = {
+	{ .compatible = "mediatek,mt8186-disp-postmask"},
 	{ .compatible = "mediatek,mt8192-disp-postmask"},
 	{},
 };

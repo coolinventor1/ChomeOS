@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8add1e23_c8e01966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-10-09T16:34:26Z",
+      "side": 1,
+      "message": "The \u0027chromeos-kernel-auto-merge\u0027 seems to have no permission to start dry-run..",
+      "revId": "ba2eca03f6db482642402bd8914e97873ac66596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

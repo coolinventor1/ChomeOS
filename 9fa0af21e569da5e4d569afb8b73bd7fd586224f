@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14561a4_7dadadcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-09T09:37:43Z",
+      "side": 1,
+      "message": "Hi Tinghan,\n\nPlease help put the SMI part in the TOT.\nThis is FROMGIT. I think it is possible to merge.",
+      "revId": "9fa0af21e569da5e4d569afb8b73bd7fd586224f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

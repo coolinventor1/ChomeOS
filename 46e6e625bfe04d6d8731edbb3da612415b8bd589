@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a8e69f_c7fe672c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-10T18:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3848de7_bd087825",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "46e6e625bfe04d6d8731edbb3da612415b8bd589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf77d26f_0b2049ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-08T02:15:45Z",
       "side": 1,
       "message": "different context: ARCH_ZONE_DMA_BITS vs. zone_dma_bits",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "46e6e625bfe04d6d8731edbb3da612415b8bd589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b03211_7e452c9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-10T18:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf77d26f_0b2049ff",
       "range": {
         "startLine": 22,
         "startChar": 11,

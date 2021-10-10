@@ -33,6 +33,24 @@
       "message": "Only 1 reminder from seanbot:\n\n\u003e\u003e\u003e\u003e\u003e\u003e Feedback 1\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n !!       you haven\u0027t already, consider backporting the following patch[es]:\n !!  659ab7a49cbe drm: Use USB controller\u0027s DMA mask when importing dmabufs\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \n \nCould it also apply the 659ab7a49cbe without conflict?",
       "revId": "96094f1925c103fd254e51e0b3b2ed9a8b94dc49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae6304f_06a29b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-10T18:52:25Z",
+      "side": 1,
+      "message": "With conflict but seems I think it can apply the patch in: \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216767\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3216768",
+      "parentUuid": "241ccf7f_e78bd52a",
+      "revId": "96094f1925c103fd254e51e0b3b2ed9a8b94dc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

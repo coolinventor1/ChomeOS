@@ -39,6 +39,7 @@
 #include "squashfs_fs_sb.h"
 #include "squashfs_fs_i.h"
 #include "squashfs.h"
+#include "page_actor.h"
 
 /*
  * Locate cache slot in range [offset, index] for specified inode.  If
@@ -494,7 +495,79 @@ out:
 	return 0;
 }
 
+static void squashfs_readahead(struct readahead_control *ractl)
+{
+	struct inode *inode = ractl->mapping->host;
+	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+	size_t mask = (1UL << msblk->block_log) - 1;
+	size_t shift = msblk->block_log - PAGE_SHIFT;
+	loff_t start = readahead_pos(ractl) &~ mask;
+	size_t len = readahead_length(ractl) + readahead_pos(ractl) - start;
+	struct squashfs_page_actor *actor;
+	unsigned int nr_pages = 0;
+	struct page **pages;
+	u64 block = 0;
+	int bsize, res, i, index;
+	int file_end = i_size_read(inode) >> msblk->block_log;
+	int max_pages = 1UL << shift;
+
+	readahead_expand(ractl, start, (len | mask) + 1);
+
+	for (;;) {
+		nr_pages = readahead_count(ractl) - nr_pages;
+		if (nr_pages > max_pages)
+			nr_pages = max_pages;
+		if (nr_pages == 0)
+			break;
+
+		pages = kmalloc_array(nr_pages, sizeof(void *), GFP_KERNEL);
+		if (!pages)
+			return;
+
+		actor = squashfs_page_actor_init_special(pages, nr_pages, 0);
+		if (actor == NULL) {
+			kfree(pages);
+			continue;
+		}
+
+		__readahead_batch(ractl, pages, nr_pages);
+
+		index = pages[0]->index >> shift;
+		if (pages[0]->index >= ((i_size_read(inode) + PAGE_SIZE - 1) >>
+						PAGE_SHIFT))
+			goto out;
+
+		if (file_end == 0 || nr_pages < max_pages)
+			goto out;
+
+		bsize = read_blocklist(inode, index, &block);
+		res = squashfs_read_data(inode->i_sb, block, bsize, NULL,
+					 actor);
+
+		if (res >=0 && (pages[nr_pages - 1]->index >> shift) == index)
+			for (i = 0; i < nr_pages; i++)
+				SetPageUptodate(pages[i]);
+
+		for (i = 0; i < nr_pages; i++) {
+			unlock_page(pages[i]);
+			put_page(pages[i]);
+		}
+		kfree(actor);
+		kfree(pages);
+	}
+
+	return;
+
+out:
+	for (i = 0; i < nr_pages; i++){
+		unlock_page(pages[i]);
+		put_page(pages[i]);
+	}
+	kfree(actor);
+	kfree(pages);
+}
 
 const struct address_space_operations squashfs_aops = {
-	.readpage = squashfs_readpage
+	.readpage = squashfs_readpage,
+	.readahead = squashfs_readahead
 };

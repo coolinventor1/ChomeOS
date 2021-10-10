@@ -210,9 +210,9 @@ irqreturn_t cam_jpeg_enc_irq(int irq_num, void *data)
 				CAM_ERR(CAM_JPEG, "unexpected done, no cb");
 			}
 		} else {
+			core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
 			CAM_ERR(CAM_JPEG, "unexpected done irq");
 		}
-		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
 		spin_unlock(&jpeg_enc_dev->hw_lock);
 	}
 	if (CAM_JPEG_HW_IRQ_IS_RESET_ACK(irq_status, hw_info)) {
@@ -404,8 +404,13 @@ int cam_jpeg_enc_stop_hw(void *data,
 		CAM_JPEG_ENC_RESET_TIMEOUT);
 	if (!rem_jiffies) {
 		CAM_ERR(CAM_JPEG, "error Reset Timeout");
+		spin_lock(&jpeg_enc_dev->hw_lock);
 		core_info->core_state = CAM_JPEG_ENC_CORE_NOT_READY;
+		spin_unlock(&jpeg_enc_dev->hw_lock);
 	}
+	spin_lock(&jpeg_enc_dev->hw_lock);
+	core_info->core_state = CAM_JPEG_ENC_CORE_READY;
+	spin_unlock(&jpeg_enc_dev->hw_lock);
 
 	mutex_unlock(&core_info->core_mutex);
 	return 0;
@@ -464,6 +469,81 @@ static int cam_jpeg_enc_hw_dump(struct cam_hw_info *jpeg_enc_dev,
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_jpeg_hw_dump_header);
 	CAM_DBG(CAM_JPEG, "offset %lld", dump_args->offset);
+
+	return 0;
+}
+
+int cam_jpeg_enc_read(void *hw_priv, void *read_args, uint32_t args_count)
+{
+	struct cam_hw_info *jpeg_enc_dev = hw_priv;
+	struct cam_jpeg_enc_device_core_info *core_info;
+	struct cam_jpeg_enc_device_hw_info *hw_info;
+	struct cam_hw_soc_info *soc_info;
+	void __iomem *mem_base;
+	struct cam_jpeg_rw_pair *rd_data = read_args;
+
+	if (!jpeg_enc_dev) {
+		CAM_ERR(CAM_JPEG, "Invalid args");
+		return -EINVAL;
+	}
+
+	spin_lock(&jpeg_enc_dev->hw_lock);
+	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
+		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		spin_unlock(&jpeg_enc_dev->hw_lock);
+		return -EINVAL;
+	}
+	spin_unlock(&jpeg_enc_dev->hw_lock);
+
+	soc_info = &jpeg_enc_dev->soc_info;
+	core_info = jpeg_enc_dev->core_info;
+	hw_info = core_info->jpeg_enc_hw_info;
+	mem_base = soc_info->reg_map[0].mem_base;
+
+	while (args_count--) {
+		rd_data->val = cam_io_r_mb(mem_base + rd_data->off);
+		rd_data++;
+	}
+
+	return 0;
+}
+
+int cam_jpeg_enc_write(void *hw_priv, void *write_args, uint32_t args_count)
+{
+	struct cam_hw_info *jpeg_enc_dev = hw_priv;
+	struct cam_jpeg_enc_device_core_info *core_info;
+	struct cam_jpeg_enc_device_hw_info *hw_info;
+	struct cam_hw_soc_info *soc_info;
+	void __iomem *mem_base;
+	struct cam_jpeg_rw_pair *wr_data = write_args;
+
+	if (!jpeg_enc_dev) {
+		CAM_ERR(CAM_JPEG, "Invalid args");
+		return -EINVAL;
+	}
+
+	soc_info = &jpeg_enc_dev->soc_info;
+	core_info = jpeg_enc_dev->core_info;
+	hw_info = core_info->jpeg_enc_hw_info;
+	mem_base = soc_info->reg_map[0].mem_base;
+
+	spin_lock(&jpeg_enc_dev->hw_lock);
+	if (jpeg_enc_dev->hw_state == CAM_HW_STATE_POWER_DOWN) {
+		CAM_ERR(CAM_JPEG, "JPEG HW is in off state");
+		spin_unlock(&jpeg_enc_dev->hw_lock);
+		return -EINVAL;
+	}
+	if (core_info->core_state != CAM_JPEG_ENC_CORE_READY) {
+		CAM_ERR(CAM_JPEG, "Error not ready");
+		spin_unlock(&jpeg_enc_dev->hw_lock);
+		return -EINVAL;
+	}
+	spin_unlock(&jpeg_enc_dev->hw_lock);
+
+	while (args_count--) {
+		cam_io_w_mb(wr_data->val, mem_base + wr_data->off);
+		wr_data++;
+	}
 
 	return 0;
 }

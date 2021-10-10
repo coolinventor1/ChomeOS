@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "61c91e90_23d0318b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-10T01:04:50Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "fcf707e965b59f9777f417b6a140d1da0d42c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e554451_b5ff55f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-10T01:04:50Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/usb/class/cdc-acm.o\n  CHECK   drivers/usb/class/cdc-acm.c\n  AR      drivers/usb/class/built-in.a\n  AR      drivers/usb/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "fcf707e965b59f9777f417b6a140d1da0d42c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c8d4b4_d913407b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-11T07:50:47Z",
+      "side": 1,
+      "message": "Update mdw https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3204414/3",
+      "revId": "1fa42d184b86b45c9d45399092a486497d4b976e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

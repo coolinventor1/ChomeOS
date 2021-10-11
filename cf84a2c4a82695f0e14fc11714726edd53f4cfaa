@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "787eb4f0_3df36b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-11T06:57:38Z",
+      "side": 1,
+      "message": "zong, has this been verified ? This patch along with upstream fix needs to be verified together.",
+      "revId": "cf84a2c4a82695f0e14fc11714726edd53f4cfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

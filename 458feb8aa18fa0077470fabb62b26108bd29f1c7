@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e06569_ba4daef0",
+        "filename": "include/dt-bindings/memory/mt8192-larb-port.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-11T07:26:15Z",
+      "side": 1,
+      "message": "Remove this.\n\nAnd use a new patch for this header file.\n\nRename this to below if send upstream.\n#define  IOMMU_PORT_APU_DATA MTK_M4U_ID(0, 0)\n#define  IOMMU_PORT_APU_VLM   MTK_M4U_ID(0, 1)\n#define  IOMMU_PORT_APU_VPU    MTK_M4U_ID(0, 2)",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 17
+      },
+      "revId": "458feb8aa18fa0077470fabb62b26108bd29f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

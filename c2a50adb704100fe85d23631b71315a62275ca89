@@ -16,6 +16,41 @@
       "message": "Joe, I think it\u0027s worth trying this cherry-pick on M92 to see if it resolves the issue. Let me know what you think.",
       "revId": "c2a50adb704100fe85d23631b71315a62275ca89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f47de3_2f1c26fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2021-10-11T22:55:12Z",
+      "side": 1,
+      "message": "Should probably get a +2 from kernel folks. This is _only_ in our CfM M92 branch and will not affect other ChromeOS boards.",
+      "revId": "c2a50adb704100fe85d23631b71315a62275ca89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c7bcd2_530f43e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2021-10-11T22:55:12Z",
+      "side": 1,
+      "message": "+1 I agree, especially since there\u0027s no clear root cause to related issue (b/197992264)",
+      "parentUuid": "879f569d_377ea717",
+      "revId": "c2a50adb704100fe85d23631b71315a62275ca89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5bcd8d_301d3200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-11T09:20:36Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-mediatek/7703076927822fc31d1af37f8fd3bfe5e0513d29.camel@mediatek.com/T/#mf253265783dde42372ed747f782a64affaf2318d",
+      "revId": "92506f5a9115d98f4748db50e49bae0cf13f89e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

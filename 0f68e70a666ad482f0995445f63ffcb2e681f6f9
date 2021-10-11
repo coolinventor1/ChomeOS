@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3252aa39_23996032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-11T09:34:43Z",
+      "side": 1,
+      "message": "rollback to  use mdw patchset 2\n https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3204414/2",
+      "revId": "0f68e70a666ad482f0995445f63ffcb2e681f6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

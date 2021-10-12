@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8262c15_bd71cb47",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T07:16:39Z",
+      "side": 1,
+      "message": "move this hunk into arch independent patch",
+      "revId": "2ccc3ef6283a0662fe00bd894518ff33c2f34358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf09c6bd_c2e11094",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T07:16:39Z",
+      "side": 1,
+      "message": "separate this hunk from this patch? (since this is not a part of MSR thing)",
+      "revId": "2ccc3ef6283a0662fe00bd894518ff33c2f34358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

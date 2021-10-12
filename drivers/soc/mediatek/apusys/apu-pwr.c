@@ -10,9 +10,11 @@
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/regulator/consumer.h>
 #include <linux/pm_runtime.h>
+#include <linux/regmap.h>
 #include <linux/slab.h>
 
 #include "apu-core.h"
@@ -45,6 +47,13 @@ static const char *mt8192_apu_clks[CLK_NUM] = {
 	[CLK_TOP_NPUPLL] = "clk_top_npupll_ck",
 	[CLK_APMIXED_APUPLL] = "clk_apmixed_apupll_rate",
 	[CLK_APMIXED_NPUPLL] = "clk_apmixed_npupll_rate",
+};
+
+static const char *mt8195_apu_clks[MT8195_CLK_NUM] = {
+	[MT8195_CLK_PLL_APUPLL] = "clk_apupll_apupll",
+	[MT8195_CLK_PLL_NPUPLL] = "clk_apupll_npupll",
+	[MT8195_CLK_PLL_APUPLL1] = "clk_apupll_apupll1",
+	[MT8195_CLK_PLL_APUPLL2] = "clk_apupll_apupll2",
 };
 
 /* power reg */
@@ -365,6 +374,53 @@ static int mt8192_apu_set_clk_freq(struct device *dev,
 	return -1;
 }
 
+static int mt8195_apu_clock_init(struct device *dev)
+{
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+	int i = 0;
+	int ret;
+
+	apupwr->clk = devm_kcalloc(dev, MT8195_CLK_NUM,
+				   sizeof(*apupwr->clk), GFP_KERNEL);
+	if (!apupwr->clk)
+		return -ENOMEM;
+
+	for (i = 0; i < MT8195_CLK_NUM; i++) {
+		apupwr->clk[i] = devm_clk_get(dev, mt8195_apu_clks[i]);
+		if (IS_ERR(apupwr->clk[i])) {
+			apupwr->clk[i] = NULL;
+			ret = PTR_ERR(apupwr->clk[i]);
+			dev_warn(dev, "%s devm_clk_get %s fail, ret %ld\n",
+				 __func__,
+				 mt8195_apu_clks[i],
+				 ret);
+			return ret;
+		}
+	}
+
+	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL1]);
+	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL2]);
+	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_NPUPLL]);
+	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL]);
+
+	/* Deault ACC will raise APU_ DIV_2 */
+	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL1],
+		     (MT8195_VCONN_DOMAIN_DEFAULT_FREQ * 2) * 1000);
+	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL2],
+		     (MT8195_VCONN_DOMAIN_DEFAULT_FREQ * 2) * 1000);
+	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_NPUPLL],
+		     (MT8195_VVPU_DOMAIN_DEFAULT_FREQ  * 2) * 1000);
+	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL],
+		     (MT8195_VMDLA_DOMAIN_DEFAULT_FREQ * 2) * 1000);
+
+	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL]);
+	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_NPUPLL]);
+	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL2]);
+	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL1]);
+
+	return 0;
+}
+
 static int apu_clock_init(struct device *dev)
 {
 	struct apu_power *apupwr = dev_get_drvdata(dev);
@@ -543,6 +599,10 @@ static int apu_power_probe(struct platform_device *pdev)
 		goto err_exit;
 	}
 
+	ret = devm_of_platform_populate(&pdev->dev);
+	if (ret  < 0)
+		dev_err(&pdev->dev, "Fail to populate child nodes: %d\n", ret);
+
 	pm_runtime_enable(dev);
 
 	return 0;
@@ -593,10 +653,34 @@ static struct apupwr_plat_data mt8192_apu_power_data = {
 	.ops = &mt8192_pwr_ops,
 };
 
+static const struct apupwr_plat_reg mt8195_pwr_reg = {
+	.opp_user = 0x40,
+	.opp_thermal = 0x44,
+	.opp_curr = 0x48,
+	.opp_mask = 0xF,
+};
+
+static struct apupwr_plat_ops mt8195_pwr_ops = {
+	.clock_init = mt8195_apu_clock_init,
+	.enable_dev_clksrc = NULL,
+	.disable_dev_clksrc = NULL,
+	.set_clk_freq = NULL,
+	.set_vcore = NULL,
+};
+
+static struct apupwr_plat_data mt8195_apu_power_data = {
+	.dvfs_user = MDLA1,
+	.plat_regs = &mt8195_pwr_reg,
+	.ops = &mt8195_pwr_ops,
+};
+
 static const struct of_device_id apu_power_of_match[] = {
 	{
 		.compatible = "mediatek,mt8192-apu-power",
 		.data = &mt8192_apu_power_data
+	}, {
+		.compatible = "mediatek,mt8195-apu-power",
+		.data = &mt8195_apu_power_data
 	}, {
 		/* Terminator */
 	},
@@ -612,15 +696,34 @@ static struct platform_driver apu_power_driver = {
 	},
 };
 
+static const struct of_device_id apu_combo_iommu[] = {
+	{ .compatible = "mediatek,apu_combo_iommu0"},
+	{ .compatible = "mediatek,apu_combo_iommu1"},
+	{},
+};
+
+MODULE_DEVICE_TABLE(of, apu_combo_iommu);
+
+static struct platform_driver apu_combo_iommu_driver = {
+	.probe = NULL,
+	.remove = NULL,
+	.driver = {
+		.name = "apu_combo_iommu",
+		.of_match_table = of_match_ptr(apu_combo_iommu),
+	},
+};
+
 int apu_power_drv_init(struct apusys_core_info *info)
 {
 	platform_driver_register(&apu_power_driver);
+	platform_driver_register(&apu_combo_iommu_driver);
 	return 0;
 }
 
 void apu_power_drv_exit(void)
 {
 	platform_driver_unregister(&apu_power_driver);
+	platform_driver_unregister(&apu_combo_iommu_driver);
 }
 
 MODULE_LICENSE("GPL v2");

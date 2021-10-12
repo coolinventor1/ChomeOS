@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51b1b23_03509790",
+        "filename": "arch/x86/kernel/kvmclock.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T08:20:54Z",
+      "side": 1,
+      "message": "move this into IRQ part",
+      "revId": "82807447a48708cf8a209c0001e78a19eac3c4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

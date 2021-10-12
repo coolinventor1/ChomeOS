@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3963b8f9_ca740d66",
+        "filename": "arch/x86/kvm/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T07:13:15Z",
+      "side": 1,
+      "message": "update the description",
+      "revId": "6b5e709094d8ab479733b4eacb673fa8f84c1885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

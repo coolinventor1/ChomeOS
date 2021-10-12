@@ -145,6 +145,13 @@
 			reg = <0 0x60D80000 0 0x0100000>;
 			no-map;
 		};
+
+		vpu_reserve_memory: vpu_reserve_memory {
+			compatible = "mediatek,vpu_reserve_memory";
+			size = <0 0x1400000>; /* 20 MB */
+			alignment = <0 0x10000>;
+			reg = <0 0x53000000 0 0x1400000>;
+                };
 	};
 
 	rt1019p: rt1019p {
@@ -310,6 +317,14 @@
         apu_top: power-domain@0 {
                 domain-supply = <&mt6359_vproc1_buck_reg>;
         };
+};
+
+&vpu_core0 {
+	memory-region = <&vpu_reserve_memory>;
+};
+
+&vpu_core1 {
+	memory-region = <&vpu_reserve_memory>;
 };
 
 &apusys_power {

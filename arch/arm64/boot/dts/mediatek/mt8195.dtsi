@@ -3118,6 +3118,34 @@
 			};
 		};
 
+		apusys_power: apusys_power@190f1000 {
+			compatible = "mediatek,apusys-power",
+				     "mediatek,mt8195-apu-power";
+			reg = <0 0x190f1000 0 0x1000>,
+			      <0 0x19000600 0 0x100>;
+			reg-names = "apu_pcu",
+				    "apu_spare";
+			power-domains = <&apuspm 0>;
+			clocks = <&apusys_pll CLK_APUSYS_PLL_APUPLL>,
+				 <&apusys_pll CLK_APUSYS_PLL_NPUPLL>,
+				 <&apusys_pll CLK_APUSYS_PLL_APUPLL1>,
+				 <&apusys_pll CLK_APUSYS_PLL_APUPLL2>;
+			clock-names = "clk_apupll_apupll",
+				      "clk_apupll_npupll",
+				      "clk_apupll_apupll1",
+				      "clk_apupll_apupll2";
+
+			apu_combo_iommu0 {
+				compatible = "mediatek,apu_combo_iommu0";
+				iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
+			};
+
+			apu_combo_iommu1 {
+				compatible = "mediatek,apu_combo_iommu1";
+				iommus = <&iommu_apu1 IOMMU_PORT_APU_DATA>;
+			};
+		};
+
 		apu_ao_ctrl: syscon@190f2000 {
 			compatible = "mediatek,mt8195-apu_ao-ctrl", "syscon";
 			reg = <0 0x190f2000 0 0x1000>;

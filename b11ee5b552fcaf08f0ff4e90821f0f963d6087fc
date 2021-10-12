@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5169541e_e4547c15",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-12T23:11:31Z",
+      "side": 1,
+      "message": "To avoid get_edid() from interacting with the aux-bus-based, panel-triggered edid access, does it make sense if we turn on DRM_BRIDGE_OP_EDID only when the panel is not put under the aux-bus from the bridge?",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 46
+      },
+      "revId": "b11ee5b552fcaf08f0ff4e90821f0f963d6087fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

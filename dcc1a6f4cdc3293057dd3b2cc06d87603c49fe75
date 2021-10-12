@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96a7a65_68d7eadc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-12T08:53:42Z",
+      "side": 1,
+      "message": "Pick more iommu range dependency patches:\nCL:3218183 UPSTREAM: driver core: add deferring probe reason to devices_deferred property\nCL:3218712 UPSTREAM: driver core: clear deferred probe reason on probe retry",
+      "revId": "dcc1a6f4cdc3293057dd3b2cc06d87603c49fe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

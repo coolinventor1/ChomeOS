@@ -52,6 +52,23 @@
       "parentUuid": "e17cce42_dce0a3e2",
       "revId": "b9458027e3d0b056527ba2578b6485c086705e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298ae185_8dbf3151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-10-12T11:41:07Z",
+      "side": 1,
+      "message": "Hi Bibby, should we set allow_cache_hints in mtk_fd_40?",
+      "revId": "b9458027e3d0b056527ba2578b6485c086705e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

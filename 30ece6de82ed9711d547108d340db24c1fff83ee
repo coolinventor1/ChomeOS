@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b12e03c_05c34ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-10-12T23:28:31Z",
+      "side": 1,
+      "message": "CQ failure was just fixed  in https://crrev.com/c/3218251. So giving this another spin.",
+      "revId": "30ece6de82ed9711d547108d340db24c1fff83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

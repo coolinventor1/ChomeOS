@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af13d744_b0d6109b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-10-12T08:39:29Z",
+      "side": 1,
+      "message": "Could you modify the commit so that we can merge it as Chromium change?",
+      "revId": "f6d3307186611d98e9919f57d34a180f97c4cf4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc2fdcc_9f388225",
+        "filename": "include/asm-generic/kvm_para.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T07:22:48Z",
+      "side": 1,
+      "message": "move this hunk in another patch (before implementing kvm_get_suspend_time for x86)",
+      "revId": "e2bcc5f138ff84eef35938e45a7c0a380017c808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

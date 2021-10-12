@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a87c9c_65ae3731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-12T01:54:06Z",
+      "side": 1,
+      "message": "Please help to split dts and driver into two change lists",
+      "revId": "13381fb9cdd3935ec175258b6f6d278b871c4adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e9b8744_474d759f",

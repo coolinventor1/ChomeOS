@@ -16,6 +16,23 @@
       "message": "Pick more iommu range dependency patches:\nCL:3218183 UPSTREAM: driver core: add deferring probe reason to devices_deferred property\nCL:3218712 UPSTREAM: driver core: clear deferred probe reason on probe retry",
       "revId": "dcc1a6f4cdc3293057dd3b2cc06d87603c49fe75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2c30df_cea14945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-12T09:15:43Z",
+      "side": 1,
+      "message": "Some of your Verified+1 has disappeared",
+      "revId": "dcc1a6f4cdc3293057dd3b2cc06d87603c49fe75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

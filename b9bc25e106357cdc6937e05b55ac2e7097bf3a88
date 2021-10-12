@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42305ab2_64327a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-10-12T02:55:44Z",
+      "side": 1,
+      "message": "I verified done and the result is well. \nI build 5.10 kernel with your the 18 relation patches chain and push built kernel into Cret’s project (model withcs42l42 codec) to verify audio functions.\n\n1.\tPlaying Youtube on speaker , and headphone.\n2.\tRecord on UI with internal-mic and headset-mic.\n3.\t$record -fS16_LE -r48000 -c2 -d 5 /tmp/test.wav\n4.\t$aplay /tmp/test.wav\n5.\tHot plug in/out headset audio jack during playing Youtube a lots time to make sure the audio functions are still workable.\n6.\tHDMI audio.\n\nthanks\n",
+      "revId": "b9bc25e106357cdc6937e05b55ac2e7097bf3a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

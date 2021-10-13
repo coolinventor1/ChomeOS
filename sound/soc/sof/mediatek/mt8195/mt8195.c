@@ -332,7 +332,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv;
-	struct adsp_mem share_dram;
 	int ret;
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
@@ -439,17 +438,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 
 	priv->adsp2ap_addr = dram_remap_to_ap;
 	priv->ap2adsp_addr = dram_remap_to_dsp;
-	share_dram.phy_addr = priv->adsp->pa_shared_dram;
-	share_dram.va_addr = (unsigned long long)priv->adsp->shared_dram;
-	share_dram.vir_addr = (unsigned char *)priv->adsp->shared_dram;
-	share_dram.size = SIZE_SHARED_DRAM_UL + SIZE_SHARED_DRAM_DL;
-
-	ret = adsp_genpool_create(&priv->mem_pool, &share_dram);
-	if (ret) {
-		dev_err(sdev->dev, "adsp_genpool_create fail!\n");
-		ret = -ENOMEM;
-		goto exit_pdev_unregister;
-	}
 
 	return 0;
 
@@ -466,12 +454,10 @@ exit_clk_disable:
 static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
-	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 
 	adsp_clock_off(&pdev->dev);
 	adsp_sram_power_on(&pdev->dev, false);
 	pm_runtime_disable(&pdev->dev);
-	adsp_genpool_destroy(&priv->mem_pool);
 	return 0;
 }
 
@@ -633,10 +619,6 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* Debug information */
 	//.dbg_dump = mt8195_dump,
-
-	/* stream callbacks */
-	.pcm_hw_params	= adsp_pcm_hw_params,
-	.pcm_hw_free	= adsp_pcm_hw_free,
 
 	/* Firmware ops */
 	.arch_ops = &sof_xtensa_arch_ops,

@@ -7,7 +7,6 @@
 #ifndef __MTK_ADSP_HELPER_H__
 #define __MTK_ADSP_HELPER_H__
 
-#include "adsp_pcm.h"
 #include <linux/firmware/mediatek/mtk-adsp-ipc.h>
 
 /*
@@ -39,7 +38,6 @@ struct adsp_priv {
 
 	u32 (*ap2adsp_addr)(u32 addr, void *data);
 	u32 (*adsp2ap_addr)(u32 addr, void *data);
-	struct adsp_mem_pool mem_pool;
 	void *private_data;
 };
 

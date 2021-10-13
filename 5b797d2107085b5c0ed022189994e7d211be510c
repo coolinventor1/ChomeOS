@@ -16,6 +16,144 @@
       "message": "suleiman@, can you take a look at this when you get the chance?",
       "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c4fac9_69c7599c",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "A nit: seems that this is usually called \"base\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488f29fc_c11bdf56",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "A nit: static?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 61
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324ec79e_c721f6f7",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "A nit: static?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 46
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7964f2bc_fbf9042f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "May I ask why does this use a delayed work?",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 40
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795294c0_121bd3ad",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "A nit: static?",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 47
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38580b2f_08714200",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T02:50:17Z",
+      "side": 1,
+      "message": "I somehow don\u0027t see where is this getting kfree()-d. Am I missing something?",
+      "range": {
+        "startLine": 1399,
+        "startChar": 3,
+        "endLine": 1399,
+        "endChar": 47
+      },
+      "revId": "5b797d2107085b5c0ed022189994e7d211be510c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

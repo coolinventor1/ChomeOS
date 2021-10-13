@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baaaa488_b340d9c3",
+        "filename": "arch/x86/kvm/cpuid.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T01:22:25Z",
+      "side": 1,
+      "message": "Open question: is there a scenario under which one would not want to have reliable suspend/resume timekeeping? Maybe that config is not needed?",
+      "range": {
+        "startLine": 914,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 37
+      },
+      "revId": "2ccc3ef6283a0662fe00bd894518ff33c2f34358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8262c15_bd71cb47",
         "filename": "include/linux/kvm_host.h",
         "patchSetId": 7

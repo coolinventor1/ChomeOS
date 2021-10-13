@@ -22,6 +22,30 @@
       },
       "revId": "b11ee5b552fcaf08f0ff4e90821f0f963d6087fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f65244_841df1c1",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-13T13:36:15Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s probably a reasonable way to do it.",
+      "parentUuid": "5169541e_e4547c15",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 46
+      },
+      "revId": "b11ee5b552fcaf08f0ff4e90821f0f963d6087fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

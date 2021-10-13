@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3c032c_547c984f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-13T13:26:45Z",
+      "side": 1,
+      "message": "Fix the backport: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2747530",
+      "revId": "2f2b70e3817cb1469b865948576886d19a8c3294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

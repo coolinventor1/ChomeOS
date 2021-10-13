@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23cf8c56_18a1cf63",
+        "filename": "drivers/acpi/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-10-13T07:20:48Z",
+      "side": 1,
+      "message": "This should be _DSC, need v12 😊",
+      "range": {
+        "startLine": 997,
+        "startChar": 40,
+        "endLine": 997,
+        "endChar": 44
+      },
+      "revId": "0a312b80507a4e1cba45c0d1f7a7b554fa4cebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

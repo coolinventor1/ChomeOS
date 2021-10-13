@@ -2203,9 +2203,9 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 	u32 rx_linkrate;
 
-	rx_linkrate = (u32)mtk_dp->training_info.ubLinkRate * 270000;
+	rx_linkrate = (u32)mtk_dp->training_info.ubLinkRate * 27000;
 
-	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24 / 3)
+	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24 / 8)
 		return MODE_CLOCK_HIGH;
 
 	if (mode->clock > 600000)

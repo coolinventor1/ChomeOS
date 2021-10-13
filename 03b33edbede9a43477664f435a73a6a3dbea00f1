@@ -16,6 +16,23 @@
       "message": "We could land this, or just abandon it. There are no 32-bit ARM devices on 4.14 and there are no plans for them at this point, right?",
       "revId": "03b33edbede9a43477664f435a73a6a3dbea00f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e8ccd2_afaf845e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-13T14:47:59Z",
+      "side": 1,
+      "message": "Seems highly unlikely that anyone will compile arm32 on 4.14, but sure.",
+      "revId": "03b33edbede9a43477664f435a73a6a3dbea00f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

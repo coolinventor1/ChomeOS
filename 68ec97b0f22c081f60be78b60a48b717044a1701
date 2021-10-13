@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8840cbe2_bbd94b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-10-13T22:40:21Z",
+      "side": 1,
+      "message": "Please fetch the latest ChromeOS 5.10 ToT and rebase your changes onto it to resolve the merge conflict. Thanks!",
+      "revId": "68ec97b0f22c081f60be78b60a48b717044a1701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

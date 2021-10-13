@@ -42,7 +42,7 @@
 #define EDID_SIZE 0x200
 #define ENABLE_DPTX_SSC_FORCEON		0
 #define ENABLE_DPTX_FIX_LRLC		0
-#define ENABLE_DPTX_SSC_OUTPUT		1
+#define ENABLE_DPTX_SSC_OUTPUT		0
 #define ENABLE_DPTX_FIX_TPS2		0
 #define AUX_WRITE_READ_WAIT_TIME        20 //us
 #define DPTX_SUPPORT_DSC                0

@@ -74,6 +74,36 @@ struct intel_guc {
 	 * @contexts_lock: protects guc_ids, guc_id_list, ce->guc_id.id, and
 	 * ce->guc_id.ref when transitioning in and out of zero
 	 */
+<<<<<<< PATCH SET (c254be UPSTREAM: drm/i915/guc: Take GT PM ref when deregistering co)
+	struct {
+		/**
+		 * @lock: protects everything in submission_state,
+		 * ce->guc_id.id, and ce->guc_id.ref when transitioning in and
+		 * out of zero
+		 */
+		spinlock_t lock;
+		/**
+		 * @guc_ids: used to allocate new guc_ids
+		 */
+		struct ida guc_ids;
+		/**
+		 * @guc_id_list: list of intel_context with valid guc_ids but no
+		 * refs
+		 */
+		struct list_head guc_id_list;
+		/**
+		 * @destroyed_contexts: list of contexts waiting to be destroyed
+		 * (deregistered with the GuC)
+		 */
+		struct list_head destroyed_contexts;
+		/**
+		 * @destroyed_worker: worker to deregister contexts, need as we
+		 * need to take a GT PM reference and can't from destroy
+		 * function as it might be in an atomic context (no sleeping)
+		 */
+		struct work_struct destroyed_worker;
+	} submission_state;
+=======
 	spinlock_t contexts_lock;
 	/** @guc_ids: used to allocate unique ce->guc_id.id values */
 	struct ida guc_ids;
@@ -81,6 +111,7 @@ struct intel_guc {
 	 * @guc_id_list: list of intel_context with valid guc_ids but no refs
 	 */
 	struct list_head guc_id_list;
+>>>>>>> BASE      (aacf48 CHROMIUM: security: DM LSM to check uuid instead of name)
 
 	/**
 	 * @submission_supported: tracks whether we support GuC submission on

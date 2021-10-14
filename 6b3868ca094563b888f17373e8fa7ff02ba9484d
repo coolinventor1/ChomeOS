@@ -34,6 +34,23 @@
       "parentUuid": "af62a3be_6708cc56",
       "revId": "6b3868ca094563b888f17373e8fa7ff02ba9484d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2aa206_cb49f522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-14T06:47:20Z",
+      "side": 1,
+      "message": "Same as the other CL, it would be better to push this along with BDF change or we might later miss to upgrade the BDF file and we might end up silently using incorrect BDF config.",
+      "revId": "6b3868ca094563b888f17373e8fa7ff02ba9484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

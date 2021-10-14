@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83d22498_516e74f1",
+        "filename": "arch/x86/kvm/cpuid.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-14T08:07:29Z",
+      "side": 1,
+      "message": "Ah right, maybe we don\u0027t need the host side config since we can turn it off from the guest side config... (let\u0027s see how upstream folks say...)",
+      "parentUuid": "baaaa488_b340d9c3",
+      "range": {
+        "startLine": 914,
+        "startChar": 0,
+        "endLine": 914,
+        "endChar": 37
+      },
+      "revId": "2ccc3ef6283a0662fe00bd894518ff33c2f34358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8262c15_bd71cb47",
         "filename": "include/linux/kvm_host.h",
         "patchSetId": 7

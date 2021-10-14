@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4801efde_580e6229",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-10-14T23:34:02Z",
+      "side": 1,
+      "message": "TODO? Is there a bug that we can reference here?",
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

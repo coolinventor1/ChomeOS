@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fc66fb_89b8b3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-14T06:49:30Z",
+      "side": 1,
+      "message": "Update mdw to patchset 2\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3222383/2\n",
+      "revId": "c8fa2802171f0f77b103f09ca499e5c18ee3b6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

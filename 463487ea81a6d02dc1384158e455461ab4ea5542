@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9a1c4e_f3c7050b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2021-10-14T02:02:32Z",
+      "side": 1,
+      "message": "Reland for the M96 branch. PTAL.",
+      "revId": "463487ea81a6d02dc1384158e455461ab4ea5542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

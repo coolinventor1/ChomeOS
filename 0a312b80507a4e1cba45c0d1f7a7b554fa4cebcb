@@ -46,6 +46,30 @@
       },
       "revId": "0a312b80507a4e1cba45c0d1f7a7b554fa4cebcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a13fb3b_7ff3c54a",
+        "filename": "drivers/acpi/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-10-14T06:22:28Z",
+      "side": 1,
+      "message": "No, I suppose Sakari is working on that.",
+      "parentUuid": "177a7224_0867d3fb",
+      "range": {
+        "startLine": 997,
+        "startChar": 40,
+        "endLine": 997,
+        "endChar": 44
+      },
+      "revId": "0a312b80507a4e1cba45c0d1f7a7b554fa4cebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

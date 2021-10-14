@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7767c6_79f03788",
+        "filename": "drivers/soc/mediatek/apusys/mdw_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-14T06:44:32Z",
+      "side": 1,
+      "message": "fix assert when \"modprobe -r apu\"",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "261d11747efb695888aa7ba451dda59015631471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

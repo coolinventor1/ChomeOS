@@ -16,6 +16,29 @@
       "message": "Due to kernel will build fail by jsl_da7219_rt1015.c line 293 unuse error, we add unused attribute to make it build pass.\nDon\u0027t know it is a issue or not, please help to review.\nThanks!",
       "revId": "0a6c3271a861205912da811815d7487816f4004a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab243b6f_5d22fef9",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1512989
+      },
+      "writtenOn": "2021-10-14T02:39:27Z",
+      "side": 1,
+      "message": "sof_tplg_filename mismatch with real tplg filename.\nThe real filename is \"sof-jsl-da7219-rt1015.tplg\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "0a6c3271a861205912da811815d7487816f4004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

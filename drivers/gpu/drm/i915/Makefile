@@ -224,6 +224,7 @@ i915-y += \
 	display/intel_hdcp.o \
 	display/intel_hotplug.o \
 	display/intel_lpe_audio.o \
+	display/intel_pch_refclk.o \
 	display/intel_overlay.o \
 	display/intel_psr.o \
 	display/intel_quirks.o \

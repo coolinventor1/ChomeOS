@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768ac4e9_99196912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447356
+      },
+      "writtenOn": "2021-10-15T01:18:56Z",
+      "side": 1,
+      "message": "Hi Google team,\n\nMerged approved for R96. Please help to process the merge request. Thank you!\nhttps://partnerissuetracker.corp.google.com/issues/193694180#comment63",
+      "revId": "c2f9a5479b377dea9b6875f7a094e64b0fdf802f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "712f6239_7b53e862",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-15T16:37:18Z",
+      "side": 1,
+      "message": "If all kingoftown devices are LTE then this can go in the kingoftown.dtsi file? If not then I guess you need a LTE vs. non-LTE SKU dts file? ...or maybe -rev0 was all LTE and -rev1+ will have SKUs?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4801efde_580e6229",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
         "patchSetId": 2
@@ -32,6 +55,47 @@
       "side": 1,
       "message": "Yes, b/201723045, I\u0027ll add a TODO later.",
       "parentUuid": "4801efde_580e6229",
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330f6ca6_a0b9e897",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-15T16:37:18Z",
+      "side": 1,
+      "message": "If it\u0027s known that this is going to be fixed in -rev1+, then I\u0027d create the second device tree file at the same time. So this will only match -rev0 and you\u0027ll also have one to match -rev1 and newer that doesn\u0027t have this hack.",
+      "parentUuid": "9bb329f2_c67e46f0",
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c47ed1_81082307",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-15T16:37:18Z",
+      "side": 1,
+      "message": "There\u0027s really a pin called \"L\"?",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 9
+      },
       "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

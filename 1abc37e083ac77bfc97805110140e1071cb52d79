@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c80c62d_38de402a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-10-15T01:52:57Z",
+      "side": 1,
+      "message": "Hi Evan, Grant,\n\nCQ +2 was removed, I sync codebase to latest and apply stacks to rebuild kernel, but I didn\u0027t hit build failed. could you help to CQ+2 again? Thanks.",
+      "revId": "1abc37e083ac77bfc97805110140e1071cb52d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

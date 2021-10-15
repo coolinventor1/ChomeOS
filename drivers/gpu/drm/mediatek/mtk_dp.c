@@ -2211,6 +2211,9 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	if (mode->clock > 600000)
 		return MODE_CLOCK_HIGH;
 
+	if ((mode->clock * 1000) / (mode->htotal * mode->vtotal) > 62)
+		return MODE_CLOCK_HIGH;
+
 	return MODE_OK;
 }
 

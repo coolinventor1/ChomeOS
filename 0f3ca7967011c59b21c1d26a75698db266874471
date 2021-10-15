@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a705ec_580d556c",
+        "filename": "sound/soc/intel/boards/jsl_da7219_rt1015.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-10-15T06:48:58Z",
+      "side": 1,
+      "message": "remove dpcm_capture, because it\u0027s for smart amp usage. topology won\u0027t add capture pipe for 1015.",
+      "revId": "0f3ca7967011c59b21c1d26a75698db266874471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5497e240_6aa7ef55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-15T16:34:59Z",
+      "side": 1,
+      "message": "This failed in the \"pointless build check\" (AYFKM?!!) with:\n 2021/10/13 16:20:53 Error with repo tool call\nfailed to open and read default.xml: failed to open and read default.xml: rpc error: code \u003d ResourceExhausted desc \u003d insufficient Gitiles quota\n\nThis is not a problem with this patch series. :(\nPlease resubmit the series.",
+      "revId": "3648a0dce9795f4c0501f43a289947d2217da0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

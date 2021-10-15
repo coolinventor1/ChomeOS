@@ -39,6 +39,30 @@
       },
       "revId": "0a6c3271a861205912da811815d7487816f4004a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1e5336_6514f7e1",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-jsl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1512989
+      },
+      "writtenOn": "2021-10-15T10:00:52Z",
+      "side": 1,
+      "message": "Done. Correct filename.",
+      "parentUuid": "ab243b6f_5d22fef9",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "0a6c3271a861205912da811815d7487816f4004a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

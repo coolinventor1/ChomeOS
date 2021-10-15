@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5af994c0_5a39e261",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-15T20:46:59Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHECK   fs/verity/enable.c\n  CHECK   fs/verity/open.c\n  CC      fs/verity/enable.o\n  CC      fs/verity/open.o\n.\n  AR      fs/verity/built-in.a\n  AR      fs/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  AR      built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 258 modules\n",
+      "revId": "aba1acccbeef4fedc37d7110e28838570e198c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6399094_aa10a976",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-15T20:46:59Z",
+      "side": 1,
+      "message": "stderr:\nfs/verity/open.c:346: warning: Function parameter or member \u0027inode\u0027 not described in \u0027fsverity_cleanup_inode\u0027\nfs/verity/enable.c:339: warning: Function parameter or member \u0027filp\u0027 not described in \u0027fsverity_ioctl_enable\u0027\nfs/verity/enable.c:339: warning: Function parameter or member \u0027uarg\u0027 not described in \u0027fsverity_ioctl_enable\u0027\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\naarch64-linux-gnu-ld: warning: -z norelro ignored\n",
+      "revId": "aba1acccbeef4fedc37d7110e28838570e198c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "016ee2c8_39058f7b",
+        "filename": "fs/verity/enable.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-15T20:46:59Z",
+      "side": 1,
+      "message": "fs/verity/enable.c:339: warning: Function parameter or member \u0027filp\u0027 not described in \u0027fsverity_ioctl_enable\u0027\nfs/verity/enable.c:339: warning: Function parameter or member \u0027uarg\u0027 not described in \u0027fsverity_ioctl_enable\u0027\n",
+      "revId": "aba1acccbeef4fedc37d7110e28838570e198c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5449b461_a17d93da",
+        "filename": "fs/verity/open.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-15T20:46:59Z",
+      "side": 1,
+      "message": "fs/verity/open.c:346: warning: Function parameter or member \u0027inode\u0027 not described in \u0027fsverity_cleanup_inode\u0027\n",
+      "revId": "aba1acccbeef4fedc37d7110e28838570e198c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

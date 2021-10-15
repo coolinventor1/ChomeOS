@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f105487_6e55e04b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-15T16:54:43Z",
+      "side": 1,
+      "message": "There will be no Wifi-only SKU for Kingoftown. So I\u0027ll move it to .dtsi file.",
+      "parentUuid": "712f6239_7b53e862",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4801efde_580e6229",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "If it\u0027s known that this is going to be fixed in -rev1+, then I\u0027d create the second device tree file at the same time. So this will only match -rev0 and you\u0027ll also have one to match -rev1 and newer that doesn\u0027t have this hack.",
       "parentUuid": "9bb329f2_c67e46f0",
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e6c197_49af6ecc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-15T16:54:43Z",
+      "side": 1,
+      "message": "Sure, but I\u0027m mot sure whether it\u0027ll be fixed in rev1+ or rev2+.\nI\u0027m trying to clarify in b/201723045.",
+      "parentUuid": "330f6ca6_a0b9e897",
       "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -15,6 +15,8 @@
 #include "intel_dmc.h"
 #include "intel_dpio_phy.h"
 #include "intel_hotplug.h"
+#include "intel_pch_refclk.h"
+#include "intel_pcode.h"
 #include "intel_pm.h"
 #include "intel_pps.h"
 #include "intel_sideband.h"

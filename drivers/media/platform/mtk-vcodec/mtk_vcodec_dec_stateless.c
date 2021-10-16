@@ -474,6 +474,9 @@ static void mtk_init_vdec_params(struct mtk_vcodec_ctx *ctx)
 			MTK_VDEC_FORMAT_H264_SLICE | MTK_VDEC_FORMAT_MM21;
 	mtk_vcodec_get_supported_formats(ctx);
 
+	if (ctx->dev->dec_capability & MTK_VCODEC_INNER_RACING)
+		ctx->dev->vdec_is_inner_racing = true;
+
 	/* Support request api for output plane */
 	src_vq->supports_requests = true;
 	src_vq->requires_requests = true;

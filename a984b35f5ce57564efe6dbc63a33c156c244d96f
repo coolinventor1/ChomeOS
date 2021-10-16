@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84578b60_717ef387",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-16T01:35:42Z",
+      "side": 1,
+      "message": "A nit: if we put\n\n```\nu32 expected_crc \u003d zram_get_crc(zram, index);\n```\n\nhere, then we can remove the #ifdef block on line 1254.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 0,
+        "endLine": 1270,
+        "endChar": 0
+      },
+      "revId": "a984b35f5ce57564efe6dbc63a33c156c244d96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b548e3_4797edfd",
+        "filename": "drivers/block/zram/zram_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-16T01:35:42Z",
+      "side": 1,
+      "message": "A nit: can we re-purpose .element for this?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "a984b35f5ce57564efe6dbc63a33c156c244d96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -37,6 +37,7 @@
 #define VDEC_LAT_ARCH(hw_arch) ((hw_arch) >= MTK_VDEC_LAT_SINGLE_CORE)
 
 #define MTK_VCODEC_INTER_IN_SCP BIT(16)
+#define MTK_VCODEC_INNER_RACING BIT(17)
 
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
@@ -552,7 +553,12 @@ struct mtk_vcodec_dev {
 	int num_core;
 
 	int vdec_inter_in_scp;
+	int vdec_is_inner_racing;
 	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
+
+	atomic_t dec_active_cnt;
+	__u32 vdec_racing_info[68];
+	struct mutex dec_racing_info_mutex;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

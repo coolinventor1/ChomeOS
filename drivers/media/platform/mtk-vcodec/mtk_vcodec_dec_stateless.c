@@ -478,6 +478,9 @@ static void mtk_init_vdec_params(struct mtk_vcodec_ctx *ctx)
 	if (ctx->dev->dec_capability & MTK_VCODEC_INTER_IN_SCP)
 		ctx->dev->vdec_inter_in_scp = true;
 
+	if (ctx->dev->dec_capability & MTK_VCODEC_INNER_RACING)
+		ctx->dev->vdec_is_inner_racing = true;
+
 	mtk_v4l2_debug(3, "vdec_inter_in_scp:%d dec_capability: 0x%x",
 		ctx->dev->vdec_inter_in_scp,
 		ctx->dev->dec_capability);

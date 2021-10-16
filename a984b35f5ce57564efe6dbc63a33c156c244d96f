@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "126dc07a_a2cbfaad",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-16T01:48:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we recalculate and update the \"expected\" crc32 here?",
+      "range": {
+        "startLine": 1483,
+        "startChar": 0,
+        "endLine": 1500,
+        "endChar": 21
+      },
+      "revId": "a984b35f5ce57564efe6dbc63a33c156c244d96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5b548e3_4797edfd",
         "filename": "drivers/block/zram/zram_drv.h",
         "patchSetId": 2

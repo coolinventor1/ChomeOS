@@ -3077,11 +3077,36 @@
 			status = "disabled";
 		};
 
-		apusys_pll: clock-controller@190f3000 {
-			compatible = "mediatek,mt8195-apusys_pll";
-			reg = <0 0x190f3000 0 0x1000>;
-			#clock-cells = <1>;
+		apu_conn: syscon@19020000 {
+			compatible = "mediatek,mt8195-apu-conn", "syscon";
+			reg = <0 0x19020000 0 0x1000>;
 		};
+
+		apu_conn1: syscon@19024000 {
+			compatible = "mediatek,mt8195-apu-conn1", "syscon";
+			reg = <0 0x19024000 0 0x1000>;
+		};
+
+		apu_vcore: syscon@19029000 {
+			compatible = "mediatek,mt8195-apu-vcore", "syscon";
+			reg = <0 0x19029000 0 0x1000>;
+		};
+
+		apu_ao_ctrl: syscon@190f2000 {
+			compatible = "mediatek,mt8195-apu_ao-ctrl", "syscon";
+			reg = <0 0x190f2000 0 0x1000>;
+		};
+
+                apusys_pll: clock-controller@190f3000 {
+                        compatible = "mediatek,mt8195-apusys_pll";
+                        reg = <0 0x190f3000 0 0x1000>;
+                        #clock-cells = <1>;
+                };
+
+                apu_acc: syscon@190f4000 {
+                        compatible = "mediatek,mt8195-apu-acc", "syscon";
+                        reg = <0 0x190f4000 0 0x100>;
+                };
 
 		vencsys: clock-controller@1a000000 {
 			compatible = "mediatek,mt8195-vencsys";

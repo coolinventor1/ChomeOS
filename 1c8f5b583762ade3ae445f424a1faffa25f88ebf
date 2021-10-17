@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a526158_1e5b9099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-10-17T23:46:07Z",
+      "side": 1,
+      "message": "This is great, thank you! Completely agree that relying on calculated refresh is the way to go.",
+      "revId": "1c8f5b583762ade3ae445f424a1faffa25f88ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

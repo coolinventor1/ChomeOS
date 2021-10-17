@@ -18,7 +18,7 @@ u32 mtk_dp_read(struct mtk_dp *mtk_dp, u32 offset)
 	u32 read_val = 0;
 
 	if (offset > 0x8000) {
-		pr_err("dptx %s, error reg 0x%p, offset 0x%x\n",
+		DPTXERR("dptx %s, error reg 0x%p, offset 0x%x\n",
 			__func__, mtk_dp->regs, offset);
 		return 0;
 	}
@@ -32,7 +32,7 @@ u32 mtk_dp_read(struct mtk_dp *mtk_dp, u32 offset)
 void mtk_dp_write(struct mtk_dp *mtk_dp, u32 offset, u32 val)
 {
 	if ((offset % 4 != 0) || (offset > 0x8000)) {
-		pr_err("dptx %s, error reg 0x%p, offset 0x%x, value 0x%x\n",
+		DPTXERR("dptx %s, error reg 0x%p, offset 0x%x, value 0x%x\n",
 			__func__, mtk_dp->regs, offset, val);
 		return;
 	}
@@ -46,7 +46,7 @@ void mtk_dp_mask(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask)
 	u32 tmp;
 
 	if ((offset % 4 != 0) || (offset > 0x8000)) {
-		pr_err("dptx %s, error reg 0x%p, offset 0x%x, value 0x%x\n",
+		DPTXERR("dptx %s, error reg 0x%p, offset 0x%x, value 0x%x\n",
 			__func__, mtk_dp->regs, offset, val);
 		return;
 	}
@@ -98,7 +98,7 @@ void mhal_dump_reg(struct mtk_dp *mtk_dp)
 		val[1] = msRead4Byte(mtk_dp, reg + 4);
 		val[2] = msRead4Byte(mtk_dp, reg + 8);
 		val[3] = msRead4Byte(mtk_dp, reg + 12);
-		pr_info("aux reg[0x%x] = 0x%x 0x%x 0x%x 0x%x",
+		DPTXMSG("aux reg[0x%x] = 0x%x 0x%x 0x%x 0x%x",
 			reg, val[0], val[1], val[2], val[3]);
 	}
 }
@@ -113,7 +113,7 @@ void mhal_DPTx_Verify_Clock(struct mtk_dp *mtk_dp)
 	Ls_clk *= 27;
 
 	pix_clk = m * Ls_clk / n;
-	pr_info("DPTX calc pixel clock = %d MHz, dp_intf clock = %dMHz\n",
+	DPTXMSG("DPTX calc pixel clock = %d MHz, dp_intf clock = %dMHz\n",
 		pix_clk, pix_clk/4);
 }
 
@@ -158,7 +158,7 @@ void mhal_DPTx_Set_Efuse_Value(struct mtk_dp *mtk_dp)
 #if 0
 	u32 efuse = get_devinfo_with_index(114);
 
-	pr_info("DPTX Efuse(0x11C101B8) = 0x%x\n", efuse);
+	DPTXMSG("DPTX Efuse(0x11C101B8) = 0x%x\n", efuse);
 
 	if (efuse) {
 		msWrite4ByteMask(mtk_dp, 0x0008, efuse >> 1, BITMASK(23 : 20));
@@ -178,13 +178,13 @@ void mhal_DPTx_Set_VideoInterlance(struct mtk_dp *mtk_dp, bool bENABLE)
 			BIT6|BIT5, BIT6|BIT5);
 		msWriteByteMask(mtk_dp, REG_3368_DP_ENCODER1_P0 + 1,
 			0, BIT5|BIT4);
-		pr_info("DPTX imode force-ov\n");
+		DPTXMSG("DPTX imode force-ov\n");
 	} else {
 		msWriteByteMask(mtk_dp, REG_3030_DP_ENCODER0_P0 + 1,
 			BIT6, BIT6|BIT5);
 		msWriteByteMask(mtk_dp, REG_3368_DP_ENCODER1_P0 + 1,
 			BIT4, BIT5|BIT4);
-		pr_info("DPTX pmode force-ov\n");
+		DPTXMSG("DPTX pmode force-ov\n");
 	}
 }
 
@@ -236,7 +236,7 @@ void mhal_DPTx_SetMSA(struct mtk_dp *mtk_dp)
 		DPTX_TBL->Vbp + DPTX_TBL->Vsw);
 	msWrite2Byte(mtk_dp, REG_3178_DP_ENCODER0_P0, DPTX_TBL->Vde);
 
-	pr_info("MSA:Htt=%d Vtt=%d Hact=%d Vact=%d, fps=%d\n",
+	DPTXMSG("MSA:Htt=%d Vtt=%d Hact=%d Vact=%d, fps=%d\n",
 			DPTX_TBL->Htt, DPTX_TBL->Vtt,
 			DPTX_TBL->Hde, DPTX_TBL->Vde, DPTX_TBL->FrameRate);
 }
@@ -412,7 +412,7 @@ BYTE mhal_DPTx_GetColorBpp(struct mtk_dp *mtk_dp)
 		break;
 	default:
 		ColorBpp = 24;
-		pr_info("Set Wrong Bpp = %d\n", ColorBpp);
+		DPTXMSG("Set Wrong Bpp = %d\n", ColorBpp);
 		break;
 	}
 
@@ -821,7 +821,7 @@ void mhal_DPTx_Audio_PG_EN(struct mtk_dp *mtk_dp, BYTE Channel,
 		msWrite2ByteMask(mtk_dp, REG_3324_DP_ENCODER1_P0,
 			0, AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK);
 	}
-	pr_info("fs = %d, ch = %d\n", Fs, Channel);
+	DPTXMSG("fs = %d, ch = %d\n", Fs, Channel);
 
 	//audio channel count change reset
 	msWriteByteMask(mtk_dp, REG_33F4_DP_ENCODER1_P0 + 1, BIT1, BIT1);
@@ -1024,7 +1024,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 						+ bRegIndex;
 
 					msWriteByte(mtk_dp, addr, pHB[pOffset]);
-					pr_info("W Reg addr: %x, index %d\n",
+					DPTXMSG("W Reg addr: %x, index %d\n",
 						addr, pOffset);
 				}
 		else if (ucSDPType >= DPTx_SDPTYP_PPS0
@@ -1039,7 +1039,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 						+ bRegIndex;
 
 					msWriteByte(mtk_dp, addr, pHB[pOffset]);
-					pr_info("W H1 Reg addr:%x,index:%d\n",
+					DPTXMSG("W H1 Reg addr:%x,index:%d\n",
 						addr, pOffset);
 				}
 		} else {
@@ -1054,7 +1054,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 						+ bRegIndex;
 
 					msWriteByte(mtk_dp, addr, pHB[pOffset]);
-					pr_info("W H2 Reg addr: %x,index %d\n",
+					DPTXMSG("W H2 Reg addr: %x,index %d\n",
 						addr, pOffset);
 				}
 		}
@@ -1072,7 +1072,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30B4_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE ACM\n");
+			DPTXMSG("SENT SDP TYPE ACM\n");
 		}
 		break;
 	case DPTx_SDPTYP_ISRC:
@@ -1091,7 +1091,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30B4_DP_ENCODER0_P0 + 1, 0x05);
-			pr_info("SENT SDP TYPE ISRC\n");
+			DPTXMSG("SENT SDP TYPE ISRC\n");
 		}
 		break;
 	case DPTx_SDPTYP_AVI:
@@ -1102,7 +1102,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30A4_DP_ENCODER0_P0 + 1, 0x05);
-			pr_info("SENT SDP TYPE AVI\n");
+			DPTXMSG("SENT SDP TYPE AVI\n");
 		}
 		break;
 	case DPTx_SDPTYP_AUI:
@@ -1113,7 +1113,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30A8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE AUI\n");
+			DPTXMSG("SENT SDP TYPE AUI\n");
 		}
 		break;
 	case DPTx_SDPTYP_SPD:
@@ -1124,7 +1124,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30A8_DP_ENCODER0_P0 + 1, 0x05);
-			pr_info("SENT SDP TYPE SPD\n");
+			DPTXMSG("SENT SDP TYPE SPD\n");
 		}
 		break;
 	case DPTx_SDPTYP_MPEG:
@@ -1135,7 +1135,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30AC_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE MPEG\n");
+			DPTXMSG("SENT SDP TYPE MPEG\n");
 		}
 		break;
 	case DPTx_SDPTYP_NTSC:
@@ -1146,7 +1146,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30AC_DP_ENCODER0_P0 + 1, 0x05);
-			pr_info("SENT SDP TYPE NTSC\n");
+			DPTXMSG("SENT SDP TYPE NTSC\n");
 		}
 		break;
 	case DPTx_SDPTYP_VSP:
@@ -1157,7 +1157,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30B0_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE VSP\n");
+			DPTXMSG("SENT SDP TYPE VSP\n");
 		}
 		break;
 	case DPTx_SDPTYP_VSC:
@@ -1168,7 +1168,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30B8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE VSC\n");
+			DPTXMSG("SENT SDP TYPE VSC\n");
 		}
 		break;
 	case DPTx_SDPTYP_EXT:
@@ -1179,7 +1179,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_30B0_DP_ENCODER0_P0 + 1, 0x05);
-			pr_info("SENT SDP TYPE EXT\n");
+			DPTXMSG("SENT SDP TYPE EXT\n");
 		}
 		break;
 
@@ -1191,7 +1191,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_31E8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE PPS0\n");
+			DPTXMSG("SENT SDP TYPE PPS0\n");
 		}
 	break;
 
@@ -1203,7 +1203,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_31E8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE PPS1\n");
+			DPTXMSG("SENT SDP TYPE PPS1\n");
 		}
 	break;
 
@@ -1215,7 +1215,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_31E8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE PPS2\n");
+			DPTXMSG("SENT SDP TYPE PPS2\n");
 		}
 	break;
 
@@ -1227,7 +1227,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_31E8_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE PPS3\n");
+			DPTXMSG("SENT SDP TYPE PPS3\n");
 		}
 	break;
 
@@ -1245,7 +1245,7 @@ void mhal_DPTx_SPKG_SDP(struct mtk_dp *mtk_dp, bool bEnable, BYTE ucSDPType,
 			msWriteByteMask(mtk_dp, REG_3280_DP_ENCODER1_P0,
 				BIT5, BIT5);
 			msWriteByte(mtk_dp, REG_31DC_DP_ENCODER0_P0, 0x05);
-			pr_info("SENT SDP TYPE DRM\n");
+			DPTXMSG("SENT SDP TYPE DRM\n");
 		}
 	break;
 	default:
@@ -1427,21 +1427,21 @@ bool mhal_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, BYTE ubCmd,
 		}
 
 		if (uAuxIrqStatus & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
-			pr_info("(AUX Read)HW Timeout 400us irq");
+			DPTXMSG("(AUX Read)HW Timeout 400us irq");
 			break;
 		}
 	}
 
 	ubReplyCmd = msReadByte(mtk_dp, REG_3624_AUX_TX_P0) & 0x0F;
 	if (ubReplyCmd)
-		pr_info("ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
+		DPTXMSG("ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
 
 	if ((WaitReplyCount == 0x0) || ubReplyCmd) {
 		BYTE phyStatus = 0x00;
 
 		phyStatus = msReadByte(mtk_dp, REG_3628_AUX_TX_P0);
 		if (phyStatus != 0x01)
-			pr_err("Aux R:Aux hang,need SW reset\n");
+			DPTXERR("Aux R:Aux hang,need SW reset\n");
 
 		msWrite2ByteMask(mtk_dp, REG_3650_AUX_TX_P0,
 			0x01 << MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_FLDMASK_POS,
@@ -1449,7 +1449,7 @@ bool mhal_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, BYTE ubCmd,
 		msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
 
 		udelay(AUX_WRITE_READ_WAIT_TIME);
-		pr_info("WaitReplyCount =%x TimeOut", WaitReplyCount);
+		DPTXMSG("WaitReplyCount =%x TimeOut", WaitReplyCount);
 		return false;
 	}
 
@@ -1479,7 +1479,7 @@ bool mhal_DPTx_AuxRead_Bytes(struct mtk_dp *mtk_dp, BYTE ubCmd,
 						REG_3620_AUX_TX_P0);
 			}
 		} else
-			pr_info("Read TimeOut 0x%lx\n", usDPCDADDR);
+			DPTXMSG("Read TimeOut 0x%lx\n", usDPCDADDR);
 	}
 
 	msWrite2ByteMask(mtk_dp, REG_3650_AUX_TX_P0,
@@ -1544,7 +1544,7 @@ bool mhal_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp,
 		}
 
 		if (uAuxIrqStatus & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_FLDMASK) {
-			pr_info("HW TO irq (Write) %lld ns\n",
+			DPTXMSG("HW TO irq (Write) %lld ns\n",
 				sched_clock() - cStart);
 			break;
 		}
@@ -1552,21 +1552,21 @@ bool mhal_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp,
 
 	ubReplyCmd = msReadByte(mtk_dp, REG_3624_AUX_TX_P0) & 0x0F;
 	if (ubReplyCmd)
-		pr_info("ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
+		DPTXMSG("ubReplyCmd =%x NACK or Defer\n", ubReplyCmd);
 
 	if ((WaitReplyCount == 0x0) || ubReplyCmd) {
 		BYTE phyStatus = 0x00;
 
 		phyStatus = msReadByte(mtk_dp, REG_3628_AUX_TX_P0);
 		if (phyStatus != 0x01)
-			pr_err("Aux Write: Aux hang, need SW reset!\n");
+			DPTXERR("Aux Write: Aux hang, need SW reset!\n");
 
 		msWriteByte(mtk_dp, REG_3650_AUX_TX_P0 + 1, 0x01);
 		msWriteByte(mtk_dp, REG_3640_AUX_TX_P0, 0x7F);
 
 		udelay(AUX_WRITE_READ_WAIT_TIME);
 
-		pr_info("ubReplyCmd = 0x%x WaitReplyCount = %d\n",
+		DPTXMSG("ubReplyCmd = 0x%x WaitReplyCount = %d\n",
 			ubReplyCmd, WaitReplyCount);
 		return false;
 	}
@@ -1585,7 +1585,7 @@ bool mhal_DPTx_AuxWrite_Bytes(struct mtk_dp *mtk_dp,
 bool mhal_DPTx_SetSwingtPreEmphasis(struct mtk_dp *mtk_dp, int lane_num,
 	int swingValue, int preEmphasis)
 {
-	pr_info("lane%d, set Swing = %x, Emp =%x\n", lane_num,
+	DPTXMSG("lane%d, set Swing = %x, Emp =%x\n", lane_num,
 		swingValue, preEmphasis);
 
 	switch (lane_num) {
@@ -1630,7 +1630,7 @@ bool mhal_DPTx_SetSwingtPreEmphasis(struct mtk_dp *mtk_dp, int lane_num,
 			DP_TX3_PRE_EMPH_FLDMASK);
 		break;
 	default:
-		pr_err("lane number is error\n");
+		DPTXERR("lane number is error\n");
 		return false;
 	}
 
@@ -1686,7 +1686,7 @@ void mhal_DPTx_ISR(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_EnableFEC(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("enable = %d\n", bENABLE);
+	DPTXFUNC("enable = %d\n", bENABLE);
 	if (bENABLE)
 		msWriteByteMask(mtk_dp,
 			REG_3540_DP_TRANS_P0, BIT0, BIT0); // [0] : FEC Enable
@@ -1697,7 +1697,7 @@ void mhal_DPTx_EnableFEC(struct mtk_dp *mtk_dp, bool bENABLE)
 
 void mhal_DPTx_EnableDSC(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("DSC enable=%d\n", bENABLE);
+	DPTXFUNC("DSC enable=%d\n", bENABLE);
 	if (bENABLE) {
 		msWriteByteMask(mtk_dp,
 			REG_336C_DP_ENCODER1_P0,
@@ -1822,7 +1822,7 @@ void mhal_DPTx_USBC_HPD(struct mtk_dp *mtk_dp, bool conn)
 			0,
 			HPD_SET_DP_TRANS_P0_FLDMASK);
 
-	pr_info("REG3414 = 0x%x\n", msReadByte(mtk_dp, REG_3414_DP_TRANS_P0));
+	DPTXFUNC("REG3414 = 0x%x\n", msReadByte(mtk_dp, REG_3414_DP_TRANS_P0));
 }
 
 WORD mhal_DPTx_GetSWIRQStatus(struct mtk_dp *mtk_dp)
@@ -1837,7 +1837,7 @@ void mhal_DPTx_SWInterruptSet(struct mtk_dp *mtk_dp, WORD bstatus)
 }
 void mhal_DPTx_SWInterruptClr(struct mtk_dp *mtk_dp, WORD bstatus)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 	msWrite2Byte(mtk_dp, REG_35C8_DP_TRANS_P0, bstatus);
 	msWrite2Byte(mtk_dp, REG_35C8_DP_TRANS_P0, 0);
 }
@@ -1857,7 +1857,7 @@ BYTE mhal_DPTx_GetHPDIRQStatus(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_HPDInterruptClr(struct mtk_dp *mtk_dp, BYTE bstatus)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 	msWriteByteMask(mtk_dp,
 		REG_3418_DP_TRANS_P0,
 		bstatus,
@@ -1870,7 +1870,7 @@ void mhal_DPTx_HPDInterruptClr(struct mtk_dp *mtk_dp, BYTE bstatus)
 
 void mhal_DPTx_HPDInterruptEnable(struct mtk_dp *mtk_dp, bool enable)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 	// [7]:int[6]:Con[5]DisCon[4]No-Use:UnMASK HPD Port
 	if (enable)
 		msWriteByteMask(mtk_dp,
@@ -1946,11 +1946,11 @@ void mhal_DPTx_PHYSetting(struct mtk_dp *mtk_dp)
 	msWrite4Byte(mtk_dp, 0x134C, 0x00000008);
 	msWrite4Byte(mtk_dp, 0x144C, 0x00000008);
 
-	pr_info("%s", __func__);
-	pr_info("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1138, mtk_dp_read(mtk_dp, 0x1138));
-	pr_info("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1238, mtk_dp_read(mtk_dp, 0x1238));
-	pr_info("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1338, mtk_dp_read(mtk_dp, 0x1338));
-	pr_info("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1438, mtk_dp_read(mtk_dp, 0x1438));
+	DPTXFUNC();
+	DPTXMSG("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1138, mtk_dp_read(mtk_dp, 0x1138));
+	DPTXMSG("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1238, mtk_dp_read(mtk_dp, 0x1238));
+	DPTXMSG("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1338, mtk_dp_read(mtk_dp, 0x1338));
+	DPTXMSG("mtk_dp_read[0x%04X] = 0x%08X\n", 0x1438, mtk_dp_read(mtk_dp, 0x1438));
 
 	msWrite4ByteMask(mtk_dp, 0x3690, BIT8, BIT8);
 }
@@ -1960,7 +1960,7 @@ void mhal_DPTx_AdjustPHYSetting(struct mtk_dp *mtk_dp, BYTE c0, BYTE cp1)
 	uint32_t reg = 0;
 	BYTE temp = 0;
 
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	temp = c0 & 0x3F;
 	reg = temp | (temp << 8) | (temp << 16) | (temp << 24);
@@ -2001,7 +2001,7 @@ void mhal_DPTx_AdjustPHYSetting(struct mtk_dp *mtk_dp, BYTE c0, BYTE cp1)
 
 void mhal_DPTx_SSCOnOffSetting(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("SSC enable = %d\n", bENABLE);
+	DPTXMSG("SSC enable = %d\n", bENABLE);
 
 	msWrite4ByteMask(mtk_dp, 0x2000, BIT(0), BITMASK(0:1));
 
@@ -2042,7 +2042,7 @@ void mhal_DPTx_AuxSetting(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_DigitalSetting(struct mtk_dp *mtk_dp)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	msWriteByteMask(mtk_dp,
 		REG_304C_DP_ENCODER0_P0,
@@ -2068,7 +2068,7 @@ void mhal_DPTx_DigitalSetting(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_DigitalSwReset(struct mtk_dp *mtk_dp)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	msWriteByteMask(mtk_dp, REG_340C_DP_TRANS_P0 + 1, BIT5, BIT5);
 	mdelay(1);
@@ -2094,7 +2094,7 @@ void mhal_DPTx_PHYD_Reset(struct mtk_dp *mtk_dp)
 
 void mhal_DPTx_SetTxLane(struct mtk_dp *mtk_dp, int  Value)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	if (Value == 0)
 		msWriteByteMask(mtk_dp,
@@ -2121,7 +2121,7 @@ void mhal_DPTx_SetTxLane(struct mtk_dp *mtk_dp, int  Value)
 
 void mhal_DPTx_SetTxRate(struct mtk_dp *mtk_dp, int Value)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	msWrite4Byte(mtk_dp, 0x2000, 0x00000001); // power off TPLL and Lane;
 	/// Set gear : 0x0 : RBR, 0x1 : HBR, 0x2 : HBR2, 0x3 : HBR3
@@ -2158,7 +2158,7 @@ void mhal_DPTx_SetTxRate(struct mtk_dp *mtk_dp, int Value)
 
 void mhal_DPTx_SetTxTrainingPattern(struct mtk_dp *mtk_dp, int  Value)
 {
-	pr_info("Set Train Pattern =0x%x\n ", Value);
+	DPTXMSG("Set Train Pattern =0x%x\n ", Value);
 
 	if (Value == BIT4) // if Set TPS1
 		mhal_DPTx_PHY_SetIdlePattern(mtk_dp, false);
@@ -2188,7 +2188,7 @@ void mhal_DPTx_PHY_SetIdlePattern(struct mtk_dp *mtk_dp, bool bENABLE)
 
 void mhal_DPTx_SetFreeSync(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 	if (bENABLE)//mtk_dp, REG_bs2bs_mode, [13 : 12]  = 11 freesync on
 		msWriteByteMask(mtk_dp,
 			REG_3368_DP_ENCODER1_P0 + 1,
@@ -2251,7 +2251,7 @@ void mhal_DPTx_SetScramble_Type(struct mtk_dp *mtk_dp, bool bSelType)
 
 void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("enable = %d\n", bENABLE);
+	DPTXFUNC("enable = %d\n", bENABLE);
 
 	if (bENABLE) {
 		msWriteByteMask(mtk_dp,
@@ -2272,12 +2272,12 @@ void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 
 		mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 0);
 	}
-	pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
+	DPTXFUNC("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
 }
 
 void mhal_DPTx_VideoMuteSW(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("enable = %d\n", bENABLE);
+	DPTXFUNC("enable = %d\n", bENABLE);
 	if (bENABLE)
 		msWriteByteMask(mtk_dp,
 			REG_304C_DP_ENCODER0_P0,
@@ -2293,7 +2293,7 @@ void mhal_DPTx_VideoMuteSW(struct mtk_dp *mtk_dp, bool bENABLE)
 
 void mhal_DPTx_AudioMute(struct mtk_dp *mtk_dp, bool bENABLE)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 	if (bENABLE) {
 		msWrite2ByteMask(mtk_dp,
 			REG_3030_DP_ENCODER0_P0,
@@ -2328,9 +2328,83 @@ void mhal_DPTx_AudioMute(struct mtk_dp *mtk_dp, bool bENABLE)
 	}
 }
 
+#if (DPTX_AutoTest_ENABLE == 0x1) && (DPTX_PHY_TEST_PATTERN_EN == 0x1)
+
+void mhal_DPTx_PHY_ResetPattern(struct mtk_dp *mtk_dp)
+{
+	DPTXFUNC();
+	//reset pattern
+	mhal_DPTx_SetTxLane(mtk_dp, DPTx_LANE_4);
+	mhal_DPTx_ProgramPatternEnable(mtk_dp, false);
+	mhal_DPTx_PatternSelect(mtk_dp, 0x00);
+	mhal_DPTx_PRBSEnable(mtk_dp, false);
+	mhal_DPTx_ComplianceEyeEnSetting(mtk_dp, false);
+}
+
+
+void mhal_DPTx_PRBSEnable(struct mtk_dp *mtk_dp, bool bENABLE)
+{
+	DPTXFUNC();
+	if (bENABLE)
+		msWriteByteMask(mtk_dp, REG_3444_DP_TRANS_P0, (BIT3), BIT3);
+	else
+		msWriteByteMask(mtk_dp, REG_3444_DP_TRANS_P0, (0), BIT3);
+}
+
+void mhal_DPTx_ProgramPatternEnable(struct mtk_dp *mtk_dp, bool bENABLE)
+{
+	DPTXFUNC();
+	if (bENABLE)
+		msWriteByteMask(mtk_dp,
+			REG_3440_DP_TRANS_P0,
+			0x0F,
+			MASKBIT(3 : 0));
+	else
+		msWriteByteMask(mtk_dp,
+			REG_3440_DP_TRANS_P0,
+			0,
+			MASKBIT(3 : 0));
+}
+
+void mhal_DPTx_PatternSelect(struct mtk_dp *mtk_dp, int Value)
+{
+	DPTXFUNC();
+	msWriteByteMask(mtk_dp,
+		REG_3440_DP_TRANS_P0, (Value << 4), MASKBIT(6 : 4));
+	msWriteByteMask(mtk_dp,
+		REG_3440_DP_TRANS_P0 + 1, (Value), MASKBIT(2 : 0));
+	msWriteByteMask(mtk_dp,
+		REG_3440_DP_TRANS_P0 + 1, (Value << 4), MASKBIT(6 : 4));
+	msWriteByteMask(mtk_dp,
+		REG_3444_DP_TRANS_P0, (Value), MASKBIT(2 : 0));
+}
+
+void mhal_DPTx_SetProgramPattern(struct mtk_dp *mtk_dp,
+	BYTE Value, BYTE  *usData)
+{
+	DPTXFUNC();
+	//16bit RG need *2
+	msWriteByte(mtk_dp, REG_3448_DP_TRANS_P0 + Value*6*2, usData[0]);
+	msWriteByte(mtk_dp, REG_3448_DP_TRANS_P0 + 1 + Value*6*2, usData[1]);
+	msWriteByte(mtk_dp, REG_344C_DP_TRANS_P0 + Value*6*2, usData[2]);
+	msWriteByte(mtk_dp, REG_344C_DP_TRANS_P0 + 1 + Value*6*2, usData[3]);
+	msWriteByte(mtk_dp, REG_3450_DP_TRANS_P0 + Value*6*2, usData[4]);
+	msWriteByte(mtk_dp, REG_3450_DP_TRANS_P0 + 1 + Value*6*2, 0x00);
+}
+
+void mhal_DPTx_ComplianceEyeEnSetting(struct mtk_dp *mtk_dp, bool bENABLE)
+{
+	DPTXFUNC();
+	if (bENABLE)
+		msWriteByteMask(mtk_dp, REG_3478_DP_TRANS_P0, (BIT0), BIT0);
+	else
+		msWriteByteMask(mtk_dp, REG_3478_DP_TRANS_P0, (0), BIT0);
+}
+#endif
+
 void mhal_DPTx_ShutDownDPTxPort(struct mtk_dp *mtk_dp)
 {
-	pr_info("%s", __func__);
+	DPTXFUNC();
 
 	//Power Down Tx Aux
 	msWriteByteMask(mtk_dp, REG_367C_AUX_TX_P0 + 1, 0, BIT4);

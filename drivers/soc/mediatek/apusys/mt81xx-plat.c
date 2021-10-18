@@ -83,6 +83,68 @@ static const struct apu_ipi mt81xx_ipi_attrs[APU_IPI_MAX] = {
 		   },
 };
 
+static void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns,
+			    int domain)
+{
+	/*Setup IOMMU */
+	iowrite32(boundary, apu->apu_sctrl_reviser + 0x100);
+	iowrite32(boundary, apu->apu_sctrl_reviser + 0x104);
+	iowrite32((ns << 4) | domain, apu->apu_ao_ctl + 0x10);
+}
+
+static void apu_reset_mp(struct mtk_apu *apu)
+{
+	/* reset uP */
+	iowrite32(0, apu->md32_sysctrl);
+	mdelay(100);
+	/* Enable IOMMU only(iommu_tr_en = 1/acp_en = 0) */
+	iowrite32(0xEA9, apu->md32_sysctrl);
+}
+
+static void apu_setup_boot(struct mtk_apu *apu)
+{
+	int boot_from_tcm;
+
+	if (TCM_OFFSET == 0)
+		boot_from_tcm = 1;
+	else
+		boot_from_tcm = 0;
+
+	/* Set uP boot addr to DRAM.
+	 * If boot from tcm == 1, boot addr will always map to
+	 * 0x1d700000 no matter what value boot_addr is
+	 */
+	iowrite32((u32)CODE_BUF_DA | boot_from_tcm, apu->apu_ao_ctl + 0x4);
+
+	/* set predefined MPU region for cache access */
+	iowrite32(0xAB, apu->apu_ao_ctl);
+}
+
+static void apu_start_mp(struct mtk_apu *apu)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
+	/* Release runstall */
+	iowrite32(0x0, apu->apu_ao_ctl + 0x8);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
+}
+
+static void apu_stop_mp(struct mtk_apu *apu)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
+	/* disable apu wdt */
+	iowrite32(ioread32(apu->apu_wdt + 4) &
+		(~(0x1U << 31)), apu->apu_wdt + 4);
+	/* clear wdt interrupt */
+	iowrite32(0x1, apu->apu_wdt);
+	/* Hold runstall */
+	iowrite32(0x1, apu->apu_ao_ctl + 0x8);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
+}
+
 static void apu_reset_mcu(struct mtk_apu *apu)
 {
 	u32 reg;
@@ -150,6 +212,43 @@ static int mt8192_rproc_stop(struct mtk_apu *apu)
 
 	/* Hold runstall */
 	apu_stop_mcu(apu);
+	return 0;
+}
+
+static int mt8195_rproc_start(struct mtk_apu *apu)
+{
+	int ns = 1; /* Non Secure */
+	int domain = 0;
+	int boundary = (u32)upper_32_bits(apu->code_da);
+
+	/*Setup IOMMU */
+	apu_setup_iommu(apu, boundary, ns, domain);
+	apu_reset_mp(apu);
+	apu_setup_boot(apu);
+	apu_start_mp(apu);
+
+	return 0;
+}
+
+static int mt8195_rproc_resume(struct mtk_apu *apu)
+{
+	int ns = 1; /* Non Secure */
+	int domain = 0;
+	int boundary = (u32)upper_32_bits(apu->code_da);
+
+	iowrite32(0xEA9, apu->md32_sysctrl);
+	apu_setup_iommu(apu, boundary, ns, domain);
+
+	apu_setup_boot(apu);
+	apu_start_mp(apu);
+
+	return 0;
+}
+
+static int mt8195_rproc_stop(struct mtk_apu *apu)
+{
+	/* Hold runstall */
+	apu_stop_mp(apu);
 	return 0;
 }
 
@@ -299,6 +398,84 @@ static void mt8192_apu_memmap_remove(struct mtk_apu *apu)
 	iounmap(apu->apu_mbox);
 }
 
+int mt8195_apu_memmap_init(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	struct platform_device *pdev = to_platform_device(dev);
+	struct resource *res;
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_mbox");
+	if (!res) {
+		dev_info(dev, "%s: apu_mbox get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->apu_mbox = ioremap(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->apu_mbox)) {
+		dev_info(dev, "%s: apu_mbox remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	res = platform_get_resource_byname(pdev,
+					   IORESOURCE_MEM, "md32_sysctrl");
+	if (!res) {
+		dev_info(dev, "%s: md32_sysctrl get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->md32_sysctrl = ioremap(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->md32_sysctrl)) {
+		dev_info(dev, "%s: md32_sysctrl remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_wdt");
+	if (!res) {
+		dev_info(dev, "%s: apu_wdt get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->apu_wdt = ioremap(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->apu_wdt)) {
+		dev_info(dev, "%s: apu_wdt remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	res = platform_get_resource_byname(pdev,
+					   IORESOURCE_MEM,
+					   "apu_sctrl_reviser");
+	if (!res) {
+		dev_info(dev, "%s: apu_sctrl_reviser get resource fail\n",
+			 __func__);
+		return -ENODEV;
+	}
+	apu->apu_sctrl_reviser = ioremap(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->apu_sctrl_reviser)) {
+		dev_info(dev, "%s: apu_sctrl_reviser remap base fail\n",
+			 __func__);
+		return -ENOMEM;
+	}
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_ao_ctl");
+	if (!res) {
+		dev_info(dev, "%s: apu_ao_ctl get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->apu_ao_ctl = ioremap(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->apu_ao_ctl)) {
+		dev_info(dev, "%s: apu_ao_ctl remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	return 0;
+}
+
+static void mt8195_apu_memmap_remove(struct mtk_apu *apu)
+{
+	iounmap(apu->apu_ao_ctl);
+	iounmap(apu->apu_sctrl_reviser);
+	iounmap(apu->apu_wdt);
+	iounmap(apu->md32_sysctrl);
+	iounmap(apu->apu_mbox);
+}
+
 const struct mtk_apu_platdata mt8192_platdata = {
 	.flags		= F_AUTO_BOOT,
 	.ipi_attrs = mt81xx_ipi_attrs,
@@ -310,6 +487,26 @@ const struct mtk_apu_platdata mt8192_platdata = {
 		.resume	= mt8192_rproc_resume,
 		.apu_memmap_init = mt8192_apu_memmap_init,
 		.apu_memmap_remove = mt8192_apu_memmap_remove,
+		.cg_gating = NULL,
+		.cg_ungating = NULL,
+		.rv_cachedump = NULL,
+		.power_init = mt81xx_apu_power_init,
+		.power_on = mt81xx_apu_power_on,
+		.power_off = mt81xx_apu_power_off,
+	},
+};
+
+const struct mtk_apu_platdata mt8195_platdata = {
+	.flags		= F_AUTO_BOOT,
+	.ipi_attrs = mt81xx_ipi_attrs,
+	.ops		= {
+		.init	= NULL,
+		.exit	= NULL,
+		.start	= mt8195_rproc_start,
+		.stop	= mt8195_rproc_stop,
+		.resume	= mt8195_rproc_resume,
+		.apu_memmap_init = mt8195_apu_memmap_init,
+		.apu_memmap_remove = mt8195_apu_memmap_remove,
 		.cg_gating = NULL,
 		.cg_ungating = NULL,
 		.rv_cachedump = NULL,

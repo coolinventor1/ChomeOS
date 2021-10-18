@@ -79,6 +79,13 @@ union v4l2_ctrl_ptr {
 	struct v4l2_ctrl_hevc_pps *p_hevc_pps;
 	struct v4l2_ctrl_hevc_slice_params *p_hevc_slice_params;
 	struct v4l2_area *p_area;
+	
+	struct v4l2_ctrl_av1_sequence *p_av1_sequence;
+	struct v4l2_ctrl_av1_tile_group *p_av1_tile_group;
+	struct v4l2_ctrl_av1_tile_group_entry *p_av1_tile_group_entry;
+	struct v4l2_ctrl_av1_tile_list *p_av1_tile_list;
+	struct v4l2_ctrl_av1_tile_list_entry *p_av1_tile_list_entry;
+	struct v4l2_ctrl_av1_frame_header *p_av1_frame_header;
 	void *p;
 	const void *p_const;
 };

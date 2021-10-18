@@ -190,7 +190,24 @@ struct mtk_apu {
 	bool boot_done;
 	struct work_struct pwr_work;
 	bool top_genpd;
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	/* exception and coredump */
+	void __iomem *md32_tcm;
+	void __iomem *md32_debug_apb;
+	void *coredump_buf;
+	dma_addr_t coredump_da;
+	struct work_struct coredump_work;
+#endif
 };
+
+struct apu_coredump {
+	char tcmdump[TCM_SIZE];
+	char ramdump[DRAM_DUMP_SIZE];
+	char regdump[REG_SIZE];
+	char tbufdump[TBUF_SIZE];
+	u32 cachedump[CACHE_DUMP_SIZE / sizeof(u32)];
+} __packed;
 
 int apu_ipi_config_init(struct mtk_apu *apu);
 void apu_ipi_config_remove(struct mtk_apu *apu);
@@ -212,6 +229,13 @@ void sw_logger_config_remove(void);
 #else
 static inline int sw_logger_config_init(struct config_v1 *conf) { return 0; }
 static inline void sw_logger_config_remove(void) { }
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+int apu_procfs_init(struct platform_device *pdev);
+void apu_procfs_remove(struct platform_device *pdev);
+int apu_coredump_init(struct mtk_apu *apu);
+void apu_coredump_remove(struct mtk_apu *apu);
 #endif
 
 #endif /* APU_H */

@@ -17,3 +17,7 @@ mtk_apu_mdw-objs += mdw-rv.o
 mtk_apu_mdw-objs += mdw-rv-cmd.o
 mtk_apu_mdw-objs += mdw-rv-dev.o
 mtk_apu_mdw-$(CONFIG_DEBUG_FS) += mdw-sysfs.o
+
+obj-$(CONFIG_MTK_APU_DEBUG) += apu-excep.o
+obj-$(CONFIG_MTK_APU_DEBUG) += apu-procfs.o
+

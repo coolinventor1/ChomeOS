@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57026785_3a4b8a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-10-18T19:27:58Z",
+      "side": 1,
+      "message": "I didn\u0027t check against the schematics or anything, but this looks reasonable to me.",
+      "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

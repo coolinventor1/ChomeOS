@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e2450b_b34a353e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-10-18T15:13:12Z",
+      "side": 1,
+      "message": "Always use CQ+2 after infra failures. Yes, that isn\u0027t entirely what we prefer, but otherwise retries are not counted in the CQ statistics.\n",
+      "revId": "f5caa093ec6edbe9f13b56de3c570552d2bb5418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

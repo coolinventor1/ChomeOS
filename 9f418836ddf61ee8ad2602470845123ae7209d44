@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22132fdc_bea46f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 90
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T02:20:00Z",
+      "side": 1,
+      "message": "Switch to \nUpstream refactor code ToT:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3159905\n+ \nWorking patches: \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3159910/10",
+      "revId": "9f418836ddf61ee8ad2602470845123ae7209d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

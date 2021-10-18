@@ -161,6 +161,8 @@ struct mtk_apu {
 	void __iomem *apu_mbox;
 	void __iomem *md32_sysctrl;
 	void __iomem *apu_wdt;
+	void __iomem *apu_sctrl_reviser;
+	void *apu_ao_ctl;
 	int mbox0_irq_number;
 	int wdt_irq_number;
 	spinlock_t reg_lock; /* register r/w lock */

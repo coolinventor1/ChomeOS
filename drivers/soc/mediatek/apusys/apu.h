@@ -218,6 +218,15 @@ struct mtk_apu {
 	spinlock_t sw_logger_spinlock; /* logger status update lock */
 	struct sw_logger_seq_data pseqdata_lock;
 	struct sw_logger_seq_data *pseqdata;
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	/* exception and coredump */
+	void __iomem *md32_tcm;
+	void __iomem *md32_debug_apb;
+	void *coredump_buf;
+	dma_addr_t coredump_da;
+	struct work_struct coredump_work;
+#endif
 };
 
 struct apu_coredump {

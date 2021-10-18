@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf0d7a0_aefe49ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-10-18T00:51:03Z",
+      "side": 1,
+      "message": "yeah, shouldn\u0027t be necessary, but won\u0027t hurt if it\u0027s using the calculated value.",
+      "revId": "0f8cddcb10fc48eb4e1470794acbc3a8c6ebc07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

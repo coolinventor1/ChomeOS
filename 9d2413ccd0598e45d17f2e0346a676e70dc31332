@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcb9bd6_a83d6971",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-18T17:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e6c197_49af6ecc",
+      "revId": "9d2413ccd0598e45d17f2e0346a676e70dc31332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c47ed1_81082307",

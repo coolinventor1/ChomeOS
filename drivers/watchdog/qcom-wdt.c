@@ -10,6 +10,7 @@
 #include <linux/io.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/nmi.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/pm.h>
@@ -129,12 +130,7 @@ static int qcom_wdt_set_pretimeout(struct watchdog_device *wdd,
 
 static void qcom_prepare_wdt_trigger(void)
 {
-	pr_emerg("\n");
-	pr_emerg("**********************************************************\n");
-	pr_emerg("** Replaying console for crash                          **\n");
-	pr_emerg("**                                                      **\n");
-	pr_emerg("**********************************************************\n");
-	console_flush_on_panic(CONSOLE_REPLAY_ALL);
+	trigger_all_cpu_backtrace();
 	flush_cache_all();
 	mb();
 	mdelay(3000);

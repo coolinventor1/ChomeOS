@@ -115,6 +115,8 @@ struct mt_application {
 
 	__s32 *raw_cc;			/* contact count in the report */
 	int left_button_state;		/* left button state */
+	int pressed_state;		/* haptic pressed state */
+	__s32 pressure_sum;		/* haptic pressure/force sum */
 	unsigned int mt_flags;		/* flags to pass to input-mt */
 
 	unsigned long *pending_palm_slots;	/* slots where we reported palm
@@ -895,6 +897,13 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			case 0x0101:
 			case 0xe111:
 				td->is_haptic_touchpad = true;
+				td->haptic.force_logical_minimum =
+					field->logical_minimum;
+				td->haptic.force_physical_minimum =
+					field->physical_minimum;
+				td->haptic.force_resolution =
+					input_abs_get_res(hi->input,
+							ABS_MT_PRESSURE);
 				break;
 			default:
 				break;
@@ -1005,6 +1014,8 @@ static void mt_release_pending_palms(struct mt_device *td,
 	}
 }
 
+static int hid_mt_ff_playback(struct input_dev *dev, int effect_id, int value);
+
 /*
  * this function is called when a whole packet has been received and processed,
  * so that it can decide what to send to the input layer.
@@ -1012,8 +1023,34 @@ static void mt_release_pending_palms(struct mt_device *td,
 static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 			  struct input_dev *input)
 {
-	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS)
-		input_event(input, EV_KEY, BTN_LEFT, app->left_button_state);
+	struct mt_haptic_device *haptic = &td->haptic;
+	int prev_pressed_state = app->pressed_state;
+
+	if (td->is_haptic_touchpad) {
+		if (app->pressure_sum > haptic->press_threshold)
+			app->pressed_state = 1;
+		else if (app->pressure_sum < haptic->release_threshold)
+			app->pressed_state = 0;
+		if (!prev_pressed_state && app->pressed_state &&
+		    haptic->mode == MT_HAPTIC_MODE_KERNEL)
+			hid_mt_ff_playback(input, PRESS_HID_EFFECT_ID, 1);
+		if (prev_pressed_state && !app->pressed_state &&
+		    haptic->mode == MT_HAPTIC_MODE_KERNEL)
+			hid_mt_ff_playback(input, RELEASE_HID_EFFECT_ID, 1);
+	}
+
+	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS) {
+		if (td->is_haptic_touchpad &&
+		    haptic->mode == MT_HAPTIC_MODE_KERNEL) {
+			input_event(input, EV_KEY, BTN_LEFT,
+				    app->pressed_state);
+			input_event(input, EV_ABS, ABS_PRESSURE,
+				    app->pressure_sum);
+		} else {
+			input_event(input, EV_KEY, BTN_LEFT,
+				    app->left_button_state);
+		}
+	}
 
 	input_mt_sync_frame(input);
 	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
@@ -1023,6 +1060,7 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 
 	app->num_received = 0;
 	app->left_button_state = 0;
+	app->pressure_sum = 0;
 
 	if (test_bit(MT_IO_FLAGS_ACTIVE_SLOTS, &td->mt_io_flags))
 		set_bit(MT_IO_FLAGS_PENDING_SLOTS, &td->mt_io_flags);
@@ -1171,6 +1209,9 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 			major = major >> 1;
 			minor = minor >> 1;
 		}
+
+		if (td->is_haptic_touchpad)
+			app->pressure_sum += *slot->p;
 
 		input_event(input, EV_ABS, ABS_MT_POSITION_X, *slot->x);
 		input_event(input, EV_ABS, ABS_MT_POSITION_Y, *slot->y);
@@ -2005,6 +2046,13 @@ static void hid_mt_ff_destroy(struct ff_device *ff)
 	ff->private = NULL;
 }
 
+static __u32 convert_force_to_logical(struct mt_haptic_device *haptic,
+					 __u32 value)
+{
+	return (value - haptic->force_physical_minimum) *
+		haptic->force_resolution + haptic->force_logical_minimum;
+}
+
 static int mt_ff_init(struct hid_device *hdev)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
@@ -2085,6 +2133,15 @@ static int mt_ff_init(struct hid_device *hdev)
 	mt_ff_fill_effect_buf(haptic->manual_trigger_report,
 			      &stop_effect, haptic->stop_effect_buf,
 			      HID_MT_FF_ORDINAL_WAVEFORMSTOP);
+
+
+	/* switch to kernel mode? */
+	haptic->mode = MT_HAPTIC_MODE_DEVICE;
+	/* convert units... */
+	haptic->press_threshold = convert_force_to_logical(haptic,
+							   MT_HAPTIC_PRESS_THRESH);
+	haptic->release_threshold = convert_force_to_logical(haptic,
+							     MT_HAPTIC_RELEASE_THRESH);
 
 	list_for_each_entry(hidinput, &hdev->inputs, list)
 		if (hidinput->application == HID_DG_TOUCHPAD)

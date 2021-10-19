@@ -362,6 +362,9 @@ static int xhci_plat_probe(struct platform_device *pdev)
 	 */
 	pm_runtime_forbid(&pdev->dev);
 
+	dev_info(&pdev->dev, "DOUG: stashing irq %d\n");
+	xhci->doug_irq = irq;
+
 	return 0;
 
 

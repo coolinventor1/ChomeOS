@@ -537,6 +537,22 @@ static void xhci_debugfs_create_ports(struct xhci_hcd *xhci,
 	}
 }
 
+static int write_pause(void *data, u64 val)
+{
+	struct xhci_hcd *xhci = data;
+	int ms = val;
+
+	pr_info("Will pause irq for %d ms\n", ms);
+	disable_irq(xhci->doug_irq);
+	msleep(ms);
+	pr_info("Will resume irq\n");
+	enable_irq(xhci->doug_irq);
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(pause_fops, NULL, write_pause, "%llu\n");
+
 void xhci_debugfs_init(struct xhci_hcd *xhci)
 {
 	struct device		*dev = xhci_to_hcd(xhci)->self.controller;
@@ -545,6 +561,8 @@ void xhci_debugfs_init(struct xhci_hcd *xhci)
 						xhci_debugfs_root);
 
 	INIT_LIST_HEAD(&xhci->regset_list);
+
+	debugfs_create_file("pause-xhci", 0600, xhci->debugfs_root, xhci, &pause_fops);
 
 	xhci_debugfs_regset(xhci,
 			    0,

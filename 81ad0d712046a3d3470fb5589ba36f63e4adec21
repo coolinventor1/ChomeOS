@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a1e444_60548d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-10-19T07:23:18Z",
+      "side": 1,
+      "message": "For future reference, this CL got rebased upstream to\n\n298d8e8f7bcf media: rkvdec: Do not override sizeimage for output format\n",
+      "revId": "81ad0d712046a3d3470fb5589ba36f63e4adec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

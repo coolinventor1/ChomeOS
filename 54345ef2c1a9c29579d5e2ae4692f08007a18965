@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb47eae9_1b0e8b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-10-19T11:05:47Z",
+      "side": 1,
+      "message": "Tested that with this CL, we can pass camera.HAL3Frame and camera.HAL3StillCapture",
+      "revId": "54345ef2c1a9c29579d5e2ae4692f08007a18965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

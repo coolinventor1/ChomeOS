@@ -528,6 +528,18 @@ static void mt_feature_mapping(struct hid_device *hdev,
 			td->is_buttonpad = true;
 
 		break;
+	case HID_HP_AUTOTRIGGER:
+		if (usage->usage_index >= field->report_count) {
+			dev_err(&hdev->dev,
+				"HID_HP_AUTOTRIGGER out of range\n");
+			break;
+		}
+
+		mt_get_feature(hdev, field->report);
+		td->haptic.default_auto_trigger =
+			field->value[usage->usage_index];
+		td->haptic.auto_trigger_report = field->report;
+		break;
 	case 0xff0000c5:
 		/* Retrieve the Win8 blob once to enable some devices */
 		if (usage->usage_index == 0)
@@ -863,6 +875,14 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 		case HID_DG_TIPPRESSURE:
 			set_abs(hi->input, ABS_MT_PRESSURE, field,
 				cls->sn_pressure);
+			switch (field->unit) {
+			case 0x0101:
+			case 0xe111:
+				td->is_haptic_touchpad = true;
+				break;
+			default:
+				break;
+			}
 			MT_STORE_FIELD(p);
 			return 1;
 		case HID_DG_SCANTIME:
@@ -1407,6 +1427,12 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 	if (field->physical == HID_DG_STYLUS)
 		hi->application = HID_DG_STYLUS;
 
+	if (usage->hid == HID_HP_MANUALTRIGGER) {
+		td->haptic.manual_trigger_report = field->report;
+		/* we don't really want to map these fields */
+		return -1;
+	}
+
 	/* let hid-core decide for the others */
 	return 0;
 }
@@ -1593,6 +1619,7 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app)
 static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
+	struct mt_haptic_device *haptic = &td->haptic;
 	char *name;
 	const char *suffix = NULL;
 	struct mt_report_data *rdata;
@@ -1655,6 +1682,18 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
 			sprintf(name, "%s %s", hdev->name, suffix);
 			hi->input->name = name;
 		}
+	}
+
+	if (hi->application == HID_DG_TOUCHPAD) {
+		if (td->is_haptic_touchpad &&
+		    (td->mtclass.name == MT_CLS_WIN_8 ||
+		     td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT) &&
+		    haptic->auto_trigger_report &&
+		    haptic->manual_trigger_report)
+			__set_bit(INPUT_PROP_HAPTIC_TOUCHPAD,
+				  hi->input->propbit);
+		else
+			td->is_haptic_touchpad = false;
 	}
 
 	return 0;

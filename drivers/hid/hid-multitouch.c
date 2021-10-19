@@ -155,14 +155,64 @@ struct mt_report_data {
 	bool is_mt_collection;
 };
 
+#define HID_MT_FF_ORDINAL_WAVEFORMNONE 1
+#define HID_MT_FF_ORDINAL_WAVEFORMSTOP 2
+
+#define MT_HAPTIC_PRESS_THRESH 200
+#define MT_HAPTIC_RELEASE_THRESH 180
+
+#define MT_HAPTIC_MODE_DEVICE 0
+#define MT_HAPTIC_MODE_KERNEL 1
+
+struct mt_haptic_effect {
+	__u8 *report_buf;
+	struct list_head control;
+	spinlock_t control_lock;
+};
+
+struct mt_haptic_effect_node {
+	struct list_head node;
+	struct file *file;
+};
+
+struct mt_haptic_device {
+	struct input_dev *input_dev;
+	struct hid_report *auto_trigger_report;
+	struct hid_report *manual_trigger_report;
+	size_t manual_trigger_report_len;
+	__s32 force_logical_minimum;
+	__s32 force_physical_minimum;
+	__s32 force_resolution;
+	__u32 press_threshold;
+	__u32 release_threshold;
+	__u32 mode;
+	__u32 default_auto_trigger;
+	__u32 vendor_page;
+	__u32 vendor_id;
+	__u32 max_waveform_id;
+	__u32 max_duration_id;
+	__u16 *hid_usage_map;
+	__u32 *duration_map;
+	__u16 press_ordinal_orig;
+	__u16 press_ordinal_cur;
+	__u16 release_ordinal_orig;
+	__u16 release_ordinal_cur;
+#define RELEASE_HID_EFFECT_ID 0
+#define PRESS_HID_EFFECT_ID 1
+	struct mt_haptic_effect *effect;
+	__u8 *stop_effect_buf;
+};
+
 struct mt_device {
 	struct mt_class mtclass;	/* our mt device class */
 	struct timer_list release_timer;	/* to release sticky fingers */
+	struct mt_haptic_device haptic;	/* haptic related configuration */
 	struct hid_device *hdev;	/* hid_device we're attached to */
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_*) */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
+	bool is_haptic_touchpad;	/* is this device a haptic touchpad? */
 	bool serial_maybe;	/* need to check for serial protocol */
 
 	struct list_head applications;

@@ -501,6 +501,7 @@ static void mt_feature_mapping(struct hid_device *hdev,
 		struct hid_field *field, struct hid_usage *usage)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
+	u16 usage_hid;
 
 	switch (usage->hid) {
 	case HID_DG_CONTACTMAX:
@@ -543,6 +544,23 @@ static void mt_feature_mapping(struct hid_device *hdev,
 		if (usage->usage_index == 0)
 			mt_get_feature(hdev, field->report);
 		break;
+	}
+
+	if ((usage->hid & HID_USAGE_PAGE) == HID_UP_ORDINAL) {
+		usage_hid = usage->hid & HID_USAGE;
+		switch (field->logical) {
+		case HID_HP_WAVEFORMLIST:
+			if (usage_hid > td->haptic.max_waveform_id)
+				td->haptic.max_waveform_id = usage_hid;
+			break;
+		case HID_HP_DURATIONLIST:
+			if (usage_hid > td->haptic.max_duration_id)
+				/* Somehow ignore continuous waveforms? */
+				td->haptic.max_duration_id = usage_hid;
+			break;
+		default:
+			break;
+		}
 	}
 }
 
@@ -1767,6 +1785,300 @@ static void mt_expired_timeout(struct timer_list *t)
 	clear_bit(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
 }
 
+static void mt_parse_auto_trigger_field(struct mt_haptic_device *haptic,
+					struct hid_field *field)
+{
+	int count = field->report_count;
+	int n;
+	u16 usage_hid;
+
+	for (n = 0; n < count; n++) {
+		switch (field->usage[n].hid & HID_USAGE_PAGE) {
+		case HID_UP_ORDINAL:
+			usage_hid = field->usage[n].hid & HID_USAGE;
+			switch (field->logical) {
+			case HID_HP_WAVEFORMLIST:
+				haptic->hid_usage_map[usage_hid] = field->value[n];
+				if (field->value[n] == HID_HP_WAVEFORMPRESS) {
+					haptic->press_ordinal_orig = usage_hid;
+					haptic->press_ordinal_cur = usage_hid;
+				} else if (field->value[n] ==
+					   HID_HP_WAVEFORMRELEASE) {
+					haptic->release_ordinal_orig = usage_hid;
+					haptic->release_ordinal_cur = usage_hid;
+				}
+				break;
+			case HID_HP_DURATIONLIST:
+				haptic->duration_map[usage_hid] =
+					field->value[n];
+				break;
+			default:
+				break;
+			}
+			break;
+		case HID_UP_HAPTIC:
+			switch (field->usage[n].hid) {
+			case HID_HP_WAVEFORMVENDORID:
+				haptic->vendor_id = field->value[n];
+				break;
+			case HID_HP_WAVEFORMVENDORPAGE:
+				haptic->vendor_page = field->value[n];
+				break;
+			default:
+				break;
+			}
+			break;
+		default:
+			/* Should not really happen */
+			break;
+		}
+	}
+}
+
+static void mt_ff_fill_effect_buf(struct hid_report *rep,
+				  struct ff_hid_effect *effect, u8 *buf,
+				  int waveform_ordinal)
+{
+	struct hid_usage *usage;
+	struct hid_field *field;
+	s32 value;
+	int i, j;
+
+	for (i = 0; i < rep->maxfield; i++) {
+		field = rep->field[i];
+		/* Ignore if report count is out of bounds. */
+		if (field->report_count < 1)
+			continue;
+
+		for (j = 0; j < field->maxusage; j++) {
+			usage = &field->usage[j];
+
+			switch (usage->hid) {
+			case HID_HP_INTENSITY:
+				if (effect->intensity > 100) {
+					value = field->logical_maximum;
+				} else {
+					value = field->logical_minimum +
+						effect->intensity *
+						(field->logical_maximum -
+						 field->logical_minimum) / 100;
+				}
+				break;
+			case HID_HP_REPEATCOUNT:
+				value = effect->repeat_count;
+				break;
+			case HID_HP_RETRIGGERPERIOD:
+				value = effect->retrigger_period;
+				break;
+			case HID_HP_MANUALTRIGGER:
+				value = waveform_ordinal;
+				break;
+			default:
+				break;
+			}
+
+			field->value[j] = value;
+		}
+	}
+
+	hid_output_report(rep, buf);
+}
+
+static int hid_mt_ff_upload_effect(struct input_dev *dev,
+				   struct ff_effect *effect,
+				   struct ff_effect *old)
+{
+	struct ff_device *ff = dev->ff;
+	struct mt_haptic_device *haptic = ff->private;
+	int i, ordinal = 0;
+
+	/* If vendor range, check vendor id and page */
+	if (effect->u.hid.hid_usage >= (HID_HP_VENDORWAVEFORMMIN & HID_USAGE) &&
+	    effect->u.hid.hid_usage <= (HID_HP_VENDORWAVEFORMMAX & HID_USAGE) &&
+	    (effect->u.hid.vendor_id != haptic->vendor_id ||
+	     effect->u.hid.vendor_waveform_page != haptic->vendor_page))
+		return -EINVAL;
+
+	/* Check hid_usage */
+	for (i = 1; i < haptic->max_waveform_id; i++)
+		if (haptic->hid_usage_map[i] == effect->u.hid.hid_usage)
+			ordinal = i;
+	if (i < 1)
+		return -EINVAL;
+
+	/* Fill the buffer for the efect id */
+	mt_ff_fill_effect_buf(haptic->manual_trigger_report, &effect->u.hid,
+			      haptic->effect[effect->id].report_buf, ordinal);
+
+	return 0;
+}
+
+static int hid_mt_ff_playback(struct input_dev *dev, int effect_id, int value)
+{
+	struct hid_device *hdev = input_get_drvdata(dev);
+	struct mt_haptic_device *haptic = dev->ff->private;
+	int ret;
+
+	ret = hid_hw_output_report(hdev, haptic->stop_effect_buf,
+				   haptic->manual_trigger_report_len);
+	if (ret)
+		return ret;
+
+	if (value)
+		return hid_hw_output_report(hdev,
+					    haptic->effect[effect_id].report_buf,
+					    haptic->manual_trigger_report_len);
+
+	return 0;
+}
+
+static void hid_mt_ff_destroy(struct ff_device *ff)
+{
+	struct mt_haptic_device *haptic = ff->private;
+	int r;
+
+	kfree(haptic->stop_effect_buf);
+	haptic->stop_effect_buf = NULL;
+
+	if (haptic->effect) {
+		for (r = 0; r < ff->max_effects; r++)
+			kfree(haptic->effect[r].report_buf);
+		kfree(haptic->effect);
+	}
+	haptic->effect = NULL;
+
+	kfree(haptic->duration_map);
+	haptic->duration_map = NULL;
+
+	kfree(haptic->hid_usage_map);
+	haptic->hid_usage_map = NULL;
+	/* Private was not allocated, do not free then. */
+	ff->private = NULL;
+}
+
+static int mt_ff_init(struct hid_device *hdev)
+{
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct mt_haptic_device *haptic = &td->haptic;
+	struct input_dev *dev = NULL;
+	struct hid_input *hidinput;
+	struct ff_device *ff;
+	int ret = 0, r;
+	struct ff_hid_effect stop_effect = {
+		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
+	};
+
+	if  (!td->is_haptic_touchpad)
+		return 0;
+	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
+	haptic->max_duration_id = max(2u, haptic->max_duration_id);
+
+	haptic->hid_usage_map = kcalloc(haptic->max_waveform_id + 1,
+					sizeof(__u16), GFP_KERNEL);
+	if (!haptic->hid_usage_map) {
+		ret = -ENOMEM;
+		goto exit;
+	}
+	haptic->duration_map = kcalloc(haptic->max_duration_id + 1,
+				       sizeof(__u32), GFP_KERNEL);
+	if (!haptic->duration_map) {
+		ret = -ENOMEM;
+		goto usage_map;
+	}
+
+	if (haptic->max_waveform_id != haptic->max_duration_id)
+		dev_warn(&hdev->dev,
+			 "Haptic duration and waveform lists have different max id (%u and %u).\n",
+			 haptic->max_duration_id, haptic->max_waveform_id);
+
+	haptic->hid_usage_map[HID_MT_FF_ORDINAL_WAVEFORMNONE] =
+		HID_HP_WAVEFORMNONE & HID_USAGE;
+	haptic->hid_usage_map[HID_MT_FF_ORDINAL_WAVEFORMSTOP] =
+		HID_HP_WAVEFORMSTOP & HID_USAGE;
+
+	for (r = 0; r < haptic->auto_trigger_report->maxfield; r++) {
+		mt_parse_auto_trigger_field(haptic,
+					    haptic->auto_trigger_report->field[r]);
+	}
+	/* Create the ff device */
+	/* Preallocate buffers for all effect ids?
+	 * Or perhaps just create the buffer for stopping the effect?
+	 */
+	haptic->manual_trigger_report_len =
+		hid_report_len(haptic->manual_trigger_report);
+	haptic->effect = kcalloc(FF_MAX_EFFECTS,
+				 sizeof(struct mt_haptic_effect), GFP_KERNEL);
+	if (!haptic->effect) {
+		ret = -ENOMEM;
+		goto duration_map;
+	}
+	for (r = 0; r < FF_MAX_EFFECTS; r++) {
+		haptic->effect[r].report_buf =
+			hid_alloc_report_buf(haptic->manual_trigger_report,
+					     GFP_KERNEL);
+		if (!haptic->effect[r].report_buf) {
+			dev_err(&hdev->dev,
+				"Failed to allocate a buffer for an effect.\n");
+			ret = -ENOMEM;
+			goto buffer_free;
+		}
+	}
+	haptic->stop_effect_buf =
+		hid_alloc_report_buf(haptic->manual_trigger_report,
+				     GFP_KERNEL);
+	if (!haptic->stop_effect_buf) {
+		dev_err(&hdev->dev,
+			"Failed to allocate a buffer for stop effect.\n");
+		ret = -ENOMEM;
+		goto buffer_free;
+	}
+	mt_ff_fill_effect_buf(haptic->manual_trigger_report,
+			      &stop_effect, haptic->stop_effect_buf,
+			      HID_MT_FF_ORDINAL_WAVEFORMSTOP);
+
+	list_for_each_entry(hidinput, &hdev->inputs, list)
+		if (hidinput->application == HID_DG_TOUCHPAD)
+			dev = hidinput->input;
+
+	if (!dev) {
+		dev_err(&hdev->dev, "Failed to find the input device\n");
+		ret = -ENODEV;
+		goto stop_buffer_free;
+	}
+
+	input_set_capability(dev, EV_FF, FF_HID);
+
+	ret = input_ff_create(dev, FF_MAX_EFFECTS);
+	if (ret) {
+		dev_err(&hdev->dev, "Failed to create ff device.\n");
+		goto stop_buffer_free;
+	}
+
+	ff = dev->ff;
+	ff->private = haptic;
+	ff->upload = hid_mt_ff_upload_effect;
+	ff->playback = hid_mt_ff_playback;
+	ff->destroy = hid_mt_ff_destroy;
+
+	return 0;
+
+stop_buffer_free:
+	kfree(haptic->stop_effect_buf);
+buffer_free:
+	while (--r >= 0)
+		kfree(haptic->effect[r].report_buf);
+	kfree(haptic->effect);
+	haptic->effect = NULL;
+duration_map:
+	kfree(haptic->duration_map);
+	haptic->duration_map = NULL;
+usage_map:
+	kfree(haptic->hid_usage_map);
+	haptic->hid_usage_map = NULL;
+exit:
+	return ret;
+}
+
 static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 {
 	int ret, i;
@@ -1836,6 +2148,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 
+	mt_ff_init(hdev);
 	return 0;
 }
 

@@ -1126,13 +1126,23 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pin>;
 
-	rt5682@1a {
+	rt5682: rt5682@1a {
                compatible = "realtek,rt5682i";
                reg = <0x1a>;
                interrupt-parent = <&pio>;
                interrupts = <89 IRQ_TYPE_EDGE_BOTH>;
                realtek,jd-src = <1>;
                realtek,btndet-delay = <16>;
+               status = "disabled";
+	};
+
+	rt5682s: rt5682s@1a {
+               compatible = "realtek,rt5682s";
+               reg = <0x1a>;
+               interrupt-parent = <&pio>;
+               interrupts = <89 IRQ_TYPE_EDGE_BOTH>;
+               realtek,jd-src = <1>;
+               status = "disabled";
 	};
 
 	rt1011_l: rt1011@38 {

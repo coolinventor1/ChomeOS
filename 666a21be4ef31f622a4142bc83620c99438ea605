@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace875a8_6cef18a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-10-19T07:23:55Z",
+      "side": 1,
+      "message": "For future reference, this CL got rebased upstream to\n\n0887e9e152ef media: rkvdec: Support dynamic resolution changes",
+      "revId": "666a21be4ef31f622a4142bc83620c99438ea605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

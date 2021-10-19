@@ -52,6 +52,41 @@
       "parentUuid": "ad05add2_e431398a",
       "revId": "1abc37e083ac77bfc97805110140e1071cb52d79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e28339b_75d16008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-19T20:13:30Z",
+      "side": 1,
+      "message": "Oh! You are right! Sorry... will catch this on the next round if necessary. Thanks!",
+      "parentUuid": "b9ed60a9_b1c2ae22",
+      "revId": "1abc37e083ac77bfc97805110140e1071cb52d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c3a8b0_a7f09920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-10-19T20:13:30Z",
+      "side": 1,
+      "message": "So many errors are reported in the logs for the drallion360 (chromeos6-row1-rack12-host7) that I can\u0027t determine exactly which one caused the \"downloading private bundles\" to fail. My guess is another infrastructure problem since I\u0027m not seeing a problem related to this series of r8152 driver changes.\n\nhttps://stainless.corp.google.com/logview/chromeos-test-logs/test-runner/prod/2021-10-18/30eba2d1-2be9-4ca9-9796-55bd31ead76b\n\nThe first two iterations (client.0 and client.1) passed. On last iteration it looks like r8152 driver/device were assigned an IP address (via DHCP) - so that was working.",
+      "revId": "1abc37e083ac77bfc97805110140e1071cb52d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

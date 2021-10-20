@@ -23,6 +23,9 @@
 #include "ipu-buttress.h"
 #include "ipu-platform-buttress-regs.h"
 #include "ipu-cpd.h"
+#define CREATE_TRACE_POINTS
+#define IPU_PERF_REG_TRACE
+#include "ipu-trace-event.h"
 
 #define BOOTLOADER_STATUS_OFFSET       0x15c
 
@@ -376,6 +379,10 @@ irqreturn_t ipu_buttress_isr(int irq, void *isp_ptr)
 		return IRQ_HANDLED;
 	}
 
+	trace_ipu_perf_reg(BUTTRESS_REG_IS_FREQ_CTL,
+			   readl(isp->base + BUTTRESS_REG_IS_FREQ_CTL));
+	trace_ipu_perf_reg(BUTTRESS_REG_PS_FREQ_CTL,
+			   readl(isp->base + BUTTRESS_REG_PS_FREQ_CTL));
 	irq_status = readl(isp->base + reg_irq_sts);
 	if (!irq_status) {
 		pm_runtime_put(&isp->pdev->dev);
@@ -512,6 +519,10 @@ int ipu_buttress_power(struct device *dev,
 
 	ctrl->started = !ret && on;
 
+	trace_ipu_perf_reg(BUTTRESS_REG_IS_FREQ_CTL,
+			   readl(isp->base + BUTTRESS_REG_IS_FREQ_CTL));
+	trace_ipu_perf_reg(BUTTRESS_REG_PS_FREQ_CTL,
+			   readl(isp->base + BUTTRESS_REG_PS_FREQ_CTL));
 	mutex_unlock(&isp->buttress.power_mutex);
 
 	return ret;

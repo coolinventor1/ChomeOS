@@ -1284,6 +1284,8 @@ static int ipu_psys_probe(struct ipu_bus_device *adev)
 	unsigned int minor;
 	int i, rval = -E2BIG;
 
+	trace_printk("B|%d|TMWK\n", current->pid);
+
 	rval = ipu_mmu_hw_init(adev->mmu);
 	if (rval)
 		return rval;
@@ -1430,6 +1432,7 @@ static int ipu_psys_probe(struct ipu_bus_device *adev)
 
 	ipu_mmu_hw_cleanup(adev->mmu);
 
+	trace_printk("E|%d|TMWK\n", rval);
 	return 0;
 
 out_release_fw_com:
@@ -1456,6 +1459,7 @@ out_unlock:
 
 	ipu_mmu_hw_cleanup(adev->mmu);
 
+	trace_printk("E|%d|TMWK\n", rval);
 	return rval;
 }
 

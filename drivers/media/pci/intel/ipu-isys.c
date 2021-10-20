@@ -1034,6 +1034,8 @@ static int isys_probe(struct ipu_bus_device *adev)
 	const struct firmware *fw;
 	int rval = 0;
 
+	trace_printk("B|%d|TMWK\n", current->pid);
+
 	isys = devm_kzalloc(&adev->dev, sizeof(*isys), GFP_KERNEL);
 	if (!isys)
 		return -ENOMEM;
@@ -1156,6 +1158,7 @@ static int isys_probe(struct ipu_bus_device *adev)
 
 	ipu_mmu_hw_cleanup(adev->mmu);
 
+	trace_printk("E|%d|TMWK\n", rval);
 	return 0;
 
 out_unregister_devices:
@@ -1173,6 +1176,8 @@ release_firmware:
 	if (!isp->secure_mode)
 		release_firmware(isys->fw);
 	ipu_trace_uninit(&adev->dev);
+
+	trace_printk("E|%d|TMWK\n", rval);
 
 	mutex_destroy(&isys->mutex);
 	mutex_destroy(&isys->stream_mutex);

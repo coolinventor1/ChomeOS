@@ -6,7 +6,7 @@ srcpath := $(srctree)
 endif
 
 ccflags-y += -DIPU_TPG_FRAME_SYNC -DIPU_PSYS_GPC \
-		-DIPU_ISYS_GPC
+		-DIPU_ISYS_GPC -DIPU_TRACE_EVENT
 
 intel-ipu6-objs				+= ../ipu.o \
 					   ../ipu-bus.o \

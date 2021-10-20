@@ -19,6 +19,9 @@
 #include "ipu6-ppg.h"
 #include "ipu-platform-regs.h"
 #include "ipu-trace.h"
+#define CREATE_TRACE_POINTS
+#define IPU_PG_KCMD_TRACE
+#include "ipu-trace-event.h"
 
 static bool early_pg_transfer;
 module_param(early_pg_transfer, bool, 0664);
@@ -450,6 +453,15 @@ void ipu_psys_kcmd_complete(struct ipu_psys_ppg *kppg,
 	struct ipu_psys_fh *fh = kcmd->fh;
 	struct ipu_psys *psys = fh->psys;
 
+	trace_ipu_pg_kcmd(__func__, kcmd->user_token, kcmd->issue_id,
+			  kcmd->priority,
+			  ipu_fw_psys_pg_get_id(kcmd),
+			  ipu_fw_psys_pg_load_cycles(kcmd),
+			  ipu_fw_psys_pg_init_cycles(kcmd),
+			  ipu_fw_psys_pg_server_init_cycles(kcmd),
+			  ipu_fw_psys_pg_next_frame_init_cycles(kcmd),
+			  ipu_fw_psys_pg_complete_cycles(kcmd),
+			  ipu_fw_psys_pg_processing_cycles(kcmd));
 	kcmd->ev.type = IPU_PSYS_EVENT_TYPE_CMD_COMPLETE;
 	kcmd->ev.user_token = kcmd->user_token;
 	kcmd->ev.issue_id = kcmd->issue_id;
@@ -647,6 +659,16 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 		mutex_lock(&kppg->mutex);
 		list_add_tail(&kcmd->list, &kppg->kcmds_new_list);
 		mutex_unlock(&kppg->mutex);
+		trace_ipu_pg_kcmd(__func__, kcmd->user_token,
+				  kcmd->issue_id,
+				  kcmd->priority,
+				  ipu_fw_psys_pg_get_id(kcmd),
+				  ipu_fw_psys_pg_load_cycles(kcmd),
+				  ipu_fw_psys_pg_init_cycles(kcmd),
+				  ipu_fw_psys_pg_server_init_cycles(kcmd),
+				  ipu_fw_psys_pg_next_frame_init_cycles(kcmd),
+				  ipu_fw_psys_pg_complete_cycles(kcmd),
+				  ipu_fw_psys_pg_processing_cycles(kcmd));
 	}
 
 	if (resche) {

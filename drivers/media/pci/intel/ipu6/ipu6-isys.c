@@ -12,6 +12,9 @@
 #include "ipu-isys-tpg.h"
 #endif
 #include "ipu-platform-isys-csi2-reg.h"
+#define IPU_SOF_SEQID_TRACE
+#define IPU_EOF_SEQID_TRACE
+#include "../ipu-trace-event.h"
 
 const struct ipu_isys_pixelformat ipu_isys_pfmts[] = {
 	{V4L2_PIX_FMT_SBGGR12, 16, 12, 0, MEDIA_BUS_FMT_SBGGR12_1X12,
@@ -209,6 +212,7 @@ void ipu_isys_tpg_sof_event(struct ipu_isys_tpg *tpg)
 
 	v4l2_event_queue(vdev, &ev);
 
+	trace_ipu_sof_seqid(ev.u.frame_sync.frame_sequence, tpg->index, 0);
 	dev_dbg(&tpg->isys->adev->dev,
 		"sof_event::tpg-%i sequence: %i\n",
 		tpg->index, ev.u.frame_sync.frame_sequence);
@@ -242,6 +246,7 @@ void ipu_isys_tpg_eof_event(struct ipu_isys_tpg *tpg)
 
 	spin_unlock_irqrestore(&tpg->isys->lock, flags);
 
+	trace_ipu_eof_seqid(frame_sequence, tpg->index, 0);
 	dev_dbg(&tpg->isys->adev->dev,
 		"eof_event::tpg-%i sequence: %i\n",
 		tpg->index, frame_sequence);

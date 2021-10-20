@@ -33,6 +33,24 @@
       "message": "Dear Philip,\nSorry for disturb you.\nWe cherry-pick this CL and find that some error when we emerge trogdor kernel.\n\nError: /mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtsi:46.1-7 Label or path panel not found\nFATAL ERROR: Syntax error parsing input tree\nmake[3]: *** [scripts/Makefile.lib:285: arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r1.dtb] Error 1\nError: /mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtsi:46.1-7 Label or path panel not found\nFATAL ERROR: Syntax error parsing input tree\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r0-lte.dtb\nmake[3]: *** [scripts/Makefile.lib:285: arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dtb] Error 1\n\nCould you help to check this issue ~ Thank you ~",
       "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca8d4b8_44c32384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-10-20T17:01:24Z",
+      "side": 1,
+      "message": "Oh, it was broken by CL:3229850.\nWe\u0027ll need to rebase...\n\nCan you try patch set #4?",
+      "parentUuid": "d9c7d450_29de9ec1",
+      "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

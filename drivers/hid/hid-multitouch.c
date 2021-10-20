@@ -33,6 +33,7 @@
 
 #include <linux/device.h>
 #include <linux/hid.h>
+#include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/input/mt.h>
@@ -1037,13 +1038,15 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 		else if (app->pressure_sum < haptic->release_threshold)
 			app->pressed_state = 0;
 		if (!prev_pressed_state && app->pressed_state &&
-		    haptic->mode == MT_HAPTIC_MODE_KERNEL) {
+		    haptic->mode == MT_HAPTIC_MODE_KERNEL &&
+		    list_empty(&haptic->effect[PRESS_HID_EFFECT_ID].control)) {
 			spin_lock_irqsave(&input->event_lock, flags);
 			input->ff->playback(input, PRESS_HID_EFFECT_ID, 1);
 			spin_unlock_irqrestore(&input->event_lock, flags);
 		}
 		if (prev_pressed_state && !app->pressed_state &&
-		    haptic->mode == MT_HAPTIC_MODE_KERNEL) {
+		    haptic->mode == MT_HAPTIC_MODE_KERNEL &&
+		    list_empty(&haptic->effect[RELEASE_HID_EFFECT_ID].control)) {
 			spin_lock_irqsave(&input->event_lock, flags);
 			input->ff->playback(input, RELEASE_HID_EFFECT_ID, 1);
 			spin_unlock_irqrestore(&input->event_lock, flags);
@@ -2073,6 +2076,47 @@ static int hid_mt_ff_playback(struct input_dev *dev, int effect_id, int value)
 	return 0;
 }
 
+static int hid_mt_ff_change_control(struct input_dev *dev, int effect_id,
+				    struct file *file, int take)
+{
+	struct hid_device *hdev = input_get_drvdata(dev);
+	struct mt_haptic_device *haptic = dev->ff->private;
+	struct mt_haptic_effect_node *effect_node;
+	struct mt_haptic_effect *effect;
+	bool found = false;
+	int ret = 0;
+
+	effect = &haptic->effect[effect_id];
+	mutex_lock(&effect->control_mutex);
+	list_for_each_entry(effect_node, &effect->control, node) {
+		if (effect_node->file == file) {
+			found = true;
+			break;
+		}
+	}
+	if (take) {
+		if (!found) {
+			effect_node = kvzalloc(sizeof(struct mt_haptic_effect),
+					       GFP_KERNEL);
+			if (!effect_node) {
+				ret = -ENOMEM;
+				goto exit;
+			}
+			effect_node->file = file;
+			list_add(&effect_node->node, &effect->control);
+		}
+	} else {
+		if (found) {
+			list_del(&effect_node->node);
+			kvfree(effect_node);
+		}
+	}
+exit:
+	mutex_unlock(&effect->control_mutex);
+
+	return ret;
+}
+
 static void ff_hid_effect_default(struct ff_effect *effect)
 {
 	effect->type = FF_HID;
@@ -2249,6 +2293,8 @@ static int mt_ff_init(struct hid_device *hdev)
 		}
 		haptic->effect[r].input_dev = dev;
 		INIT_WORK(&haptic->effect[r].work, mt_hid_work_handler);
+		INIT_LIST_HEAD(&haptic->effect[r].control);
+		mutex_init(&haptic->effect[r].control_mutex);
 	}
 	haptic->stop_effect.report_buf =
 		hid_alloc_report_buf(haptic->manual_trigger_report,
@@ -2283,6 +2329,7 @@ static int mt_ff_init(struct hid_device *hdev)
 	ff->private = haptic;
 	ff->upload = hid_mt_ff_upload_effect;
 	ff->playback = hid_mt_ff_playback;
+	ff->change_control = hid_mt_ff_change_control;
 	ff->erase = hid_mt_ff_erase;
 	ff->destroy = hid_mt_ff_destroy;
 

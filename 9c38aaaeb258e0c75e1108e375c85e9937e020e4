@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2d3861_d3f16543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 92
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-20T02:12:30Z",
+      "side": 1,
+      "message": "Update patch:\nCL:3204414 update mdw\nCL:3159901 fix logger resource release if it is never allocated\nCL:2823460 fix coding style",
+      "revId": "9c38aaaeb258e0c75e1108e375c85e9937e020e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "I didn\u0027t check against the schematics or anything, but this looks reasonable to me.",
       "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c7d450_29de9ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296850
+      },
+      "writtenOn": "2021-10-20T09:27:36Z",
+      "side": 1,
+      "message": "Dear Philip,\nSorry for disturb you.\nWe cherry-pick this CL and find that some error when we emerge trogdor kernel.\n\nError: /mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtsi:46.1-7 Label or path panel not found\nFATAL ERROR: Syntax error parsing input tree\nmake[3]: *** [scripts/Makefile.lib:285: arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r1.dtb] Error 1\nError: /mnt/host/source/src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dtsi:46.1-7 Label or path panel not found\nFATAL ERROR: Syntax error parsing input tree\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r0-lte.dtb\nmake[3]: *** [scripts/Makefile.lib:285: arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown-r0.dtb] Error 1\n\nCould you help to check this issue ~ Thank you ~",
+      "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -158,6 +158,20 @@ enum dp_aud_mclk {
 	MCLK_1152FS,
 };
 
+struct dp_cal_data {
+	unsigned int glb_bias_trim;
+	unsigned int clktx_impse;
+
+	unsigned int ln0_tx_impsel_pmos;
+	unsigned int ln0_tx_impsel_nmos;
+	unsigned int ln1_tx_impsel_pmos;
+	unsigned int ln1_tx_impsel_nmos;
+	unsigned int ln2_tx_impsel_pmos;
+	unsigned int ln2_tx_impsel_nmos;
+	unsigned int ln3_tx_impsel_pmos;
+	unsigned int ln3_tx_impsel_nmos;
+};
+
 struct mtk_dp {
 	struct device *dev;
 	struct mtk_ddp_comp ddp_comp;
@@ -215,6 +229,7 @@ struct mtk_dp {
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 	struct mutex update_plugged_status_lock;
+	struct dp_cal_data cal_data;
 };
 #endif /*__DRTX_TYPE_H__*/
 

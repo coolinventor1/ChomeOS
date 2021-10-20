@@ -155,20 +155,18 @@ void mhal_DPTx_DataLanePNSwap(struct mtk_dp *mtk_dp, bool bENABLE)
 
 void mhal_DPTx_Set_Efuse_Value(struct mtk_dp *mtk_dp)
 {
-#if 0
-	u32 efuse = get_devinfo_with_index(114);
+	struct dp_cal_data *cal_data = &mtk_dp->cal_data;
 
-	dev_info(mtk_dp->dev,"DPTX Efuse(0x11C101B8) = 0x%x\n", efuse);
-
-	if (efuse) {
-		msWrite4ByteMask(mtk_dp, 0x0008, efuse >> 1, BITMASK(23 : 20));
-		msWrite4ByteMask(mtk_dp, 0x0000, efuse, BITMASK(20 : 16));
-		msWrite4ByteMask(mtk_dp, 0x0104, efuse, BITMASK(15 : 12));
-		msWrite4ByteMask(mtk_dp, 0x0104, efuse << 8, BITMASK(19 : 16));
-		msWrite4ByteMask(mtk_dp, 0x0204, efuse << 8, BITMASK(15 : 12));
-		msWrite4ByteMask(mtk_dp, 0x0204, efuse << 16, BITMASK(19 : 16));
-	}
-#endif
+	msWrite4ByteMask(mtk_dp, 0x0008, cal_data->clktx_impse << 20, BITMASK(23 : 20));
+	msWrite4ByteMask(mtk_dp, 0x0000, cal_data->glb_bias_trim << 16, BITMASK(20 : 16));
+	msWrite4ByteMask(mtk_dp, 0x0104, cal_data->ln0_tx_impsel_pmos << 12, BITMASK(15 : 12));
+	msWrite4ByteMask(mtk_dp, 0x0104, cal_data->ln0_tx_impsel_nmos << 16, BITMASK(19 : 16));
+	msWrite4ByteMask(mtk_dp, 0x0204, cal_data->ln1_tx_impsel_pmos << 12, BITMASK(15 : 12));
+	msWrite4ByteMask(mtk_dp, 0x0204, cal_data->ln1_tx_impsel_nmos << 16, BITMASK(19 : 16));
+	msWrite4ByteMask(mtk_dp, 0x0304, cal_data->ln2_tx_impsel_pmos << 12, BITMASK(15 : 12));
+	msWrite4ByteMask(mtk_dp, 0x0304, cal_data->ln2_tx_impsel_nmos << 16, BITMASK(19 : 16));
+	msWrite4ByteMask(mtk_dp, 0x0404, cal_data->ln3_tx_impsel_pmos << 12, BITMASK(15 : 12));
+	msWrite4ByteMask(mtk_dp, 0x0404, cal_data->ln3_tx_impsel_nmos << 16, BITMASK(19 : 16));
 }
 
 void mhal_DPTx_Set_VideoInterlance(struct mtk_dp *mtk_dp, bool bENABLE)

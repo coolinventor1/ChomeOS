@@ -1023,8 +1023,6 @@ err_dp_free:
 
 static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 {
-	int ret;
-
 	mutex_lock(&ab->core_lock);
 	ath11k_hif_irq_disable(ab);
 	ath11k_dp_pdev_free(ab);
@@ -1036,26 +1034,11 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 
 	ath11k_dp_free(ab);
 	ath11k_hal_srng_deinit(ab);
+	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 
 	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS)) - 1;
 
-	ret = ath11k_hal_srng_init(ab);
-	if (ret)
-		return ret;
-
-	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
-
-	ret = ath11k_core_qmi_firmware_ready(ab);
-	if (ret)
-		goto err_hal_srng_deinit;
-
-	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
-
 	return 0;
-
-err_hal_srng_deinit:
-	ath11k_hal_srng_deinit(ab);
-	return ret;
 }
 
 void ath11k_core_halt(struct ath11k *ar)
@@ -1298,7 +1281,8 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 	struct ath11k_pdev *pdev;
 	struct ath11k *ar;
 
-	if (ab->hw_params.is_qdss_support && ath11k_enable_qdss)
+	if ((ab->hw_params.is_qdss_support && ath11k_enable_qdss) &&
+	    !test_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags))
 		return ret;
 
 	for (i = 0; i < ab->num_radios; i++) {
@@ -1307,8 +1291,7 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 		if (!ar)
 			continue;
 
-		if (ar->state == ATH11K_STATE_ON ||
-		    ar->state == ATH11K_STATE_RESTARTING)
+		if (ar->state == ATH11K_STATE_ON)
 			break;
 	}
 
@@ -1322,11 +1305,15 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 			return ret;
 		}
 
+		clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+
 		ret = ath11k_core_qmi_firmware_ready(ab);
 		if (ret) {
 			ath11k_err(ab, "failed to init core: %d\n", ret);
 			return ret;
 		}
+
+		clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
 		clear_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 	}
 

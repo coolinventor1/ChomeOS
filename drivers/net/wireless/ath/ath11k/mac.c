@@ -2316,8 +2316,9 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
 		   arvif->vdev_id, bss_conf->bssid, bss_conf->aid);
 
 	spin_lock_bh(&ar->ab->base_lock);
-
 	peer = ath11k_peer_find(ar->ab, arvif->vdev_id, arvif->bssid);
+	spin_unlock_bh(&ar->ab->base_lock);
+
 	if (peer && peer->is_authorized) {
 		ret = ath11k_wmi_set_peer_param(ar, arvif->bssid,
 						arvif->vdev_id,
@@ -2326,8 +2327,6 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
 		if (ret)
 			ath11k_warn(ar->ab, "Unable to authorize BSS peer: %d\n", ret);
 	}
-
-	spin_unlock_bh(&ar->ab->base_lock);
 
 	ret = ath11k_wmi_send_obss_spr_cmd(ar, arvif->vdev_id,
 					   &bss_conf->he_obss_pd);

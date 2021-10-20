@@ -16,6 +16,24 @@
       "message": "Hi, please review this CL~!\n\nThis is a fix for an upstream CL which is CP\u0027d into v5.15 but not the prior kernel versions because we use CHROMIUM patches there.\n\nSince I don\u0027t want to disturb the kernel/upstream directory and potentially causing somebody upset, I decided to use v5.10 instead. \nHowever, the amount of reverts in order to make this work is tremendous, so I chose to use R89 branch instead where conveniently there is no conflict at all.\n\nHopefully it can be merged upstream and the continuous uprev can catch this CL and merge it to v5.15 and resolve the original issue. ",
       "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdc18af_f154030d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-20T09:24:36Z",
+      "side": 1,
+      "message": "For reference, here is the\nUpstream CL : crrev/c/3234262\nCHROMIUM CL we used in lieu of the upstream CL : crrev/c/2733175",
+      "parentUuid": "a532d7c8_90dc374f",
+      "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

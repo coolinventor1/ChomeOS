@@ -12,8 +12,6 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk-img-ipi.h"
 
-#define MDP_CMDQ_PKT_SIZE	(2)
-
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 
 int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
@@ -42,16 +40,8 @@ struct mdp_cmdq_cb_param {
 	bool finalize;
 };
 
-struct mdp_cmdq_pkt_pool {
-	struct cmdq_client *clt;
-	bool occupied[MDP_CMDQ_PKT_SIZE];
-	struct cmdq_pkt * pkt[MDP_CMDQ_PKT_SIZE];
-};
-
 struct mdp_dev;
 
-int mdp_cmdq_pkt_create(struct mdp_dev *mdp);
-void mdp_cmdq_pkt_destroy(void);
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param);
 
 #endif  /* __MTK_MDP3_CMDQ_H__ */

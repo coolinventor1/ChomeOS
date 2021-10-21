@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6de59a1_ea2688c1",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-21T00:57:21Z",
+      "side": 1,
+      "message": "-ENODEV;  when there is no this device.\n\nsomething like:\n\tif (!apudev) {\n\t  of_node_put(apupower_node);\n\t  return -ENODEV;\n\t}\n\tif (!apudev-\u003edev.driver) {\n\t   of_node_put(apupower_node);\n\t   return -EPROBE_DEFER;\n\t}",
+      "range": {
+        "startLine": 994,
+        "startChar": 10,
+        "endLine": 994,
+        "endChar": 22
+      },
+      "revId": "560bfe620dc65dbe613b65e501c925c4b240146a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9060dc24_aaf58d0e",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-21T00:57:21Z",
+      "side": 1,
+      "message": "remove this log when upstream.",
+      "revId": "560bfe620dc65dbe613b65e501c925c4b240146a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244efd0c_777c1e76",
+        "filename": "include/dt-bindings/memory/mt8195-memory-port.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-21T00:57:21Z",
+      "side": 1,
+      "message": "also add a comments:\n/* APU IOMMU iommu ports */\n\nand this file should be a independent patch when upstream.",
+      "revId": "560bfe620dc65dbe613b65e501c925c4b240146a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

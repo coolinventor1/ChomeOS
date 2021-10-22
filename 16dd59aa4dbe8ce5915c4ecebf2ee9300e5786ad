@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1745bf8_f5fed856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296850
+      },
+      "writtenOn": "2021-10-22T08:45:51Z",
+      "side": 1,
+      "message": "Sorry for correct.\nDear Philip,\nThank you for the patch.\nI’ve build it and installed successfully.\nHowever, we’re using it for testing. Thank you.",
+      "revId": "16dd59aa4dbe8ce5915c4ecebf2ee9300e5786ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

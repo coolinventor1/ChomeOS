@@ -69,6 +69,24 @@
       "parentUuid": "dca8d4b8_44c32384",
       "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54d248a_b60f146c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296850
+      },
+      "writtenOn": "2021-10-22T04:02:12Z",
+      "side": 1,
+      "message": "Dear Edward,\nThank you for the patch.\nI’ve build it and installed successfully.\nHowever, we’re using it for testing. Thank you.",
+      "parentUuid": "b383e94c_47ef7629",
+      "revId": "d9cd3707dda15407e17a6c81fbbee017ab5a3ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

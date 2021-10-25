@@ -461,8 +461,7 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 	return 0;
 }
 
-
-static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
+static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 
@@ -478,10 +477,15 @@ static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
 	return 0;
 }
 
-static int mt8195_dsp_runtime_resume(struct snd_sof_dev *sdev)
+static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
+
+	/*power on adsp sram*/
+	ret = adsp_sram_power_on(sdev->dev, true);
+	if (ret)
+		dev_err(sdev->dev, "[ADSP] adsp_sram_power_on fail!\n");
 
 	/*turn on adsp clock*/
 	ret = adsp_clock_on(&pdev->dev);
@@ -490,22 +494,7 @@ static int mt8195_dsp_runtime_resume(struct snd_sof_dev *sdev)
 		return ret;
 	}
 
-	/*power on adsp sram*/
-	ret = adsp_sram_power_on(sdev->dev, true);
-	if (ret)
-		dev_err(sdev->dev, "[ADSP] adsp_sram_power_on fail!\n");
-
 	return ret;
-}
-
-static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
-{
-	return mt8195_dsp_runtime_suspend(sdev);
-}
-
-static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
-{
-	return mt8195_dsp_runtime_resume(sdev);
 }
 
 /* on mt8195 there is 1 to 1 match between type and BAR idx */
@@ -630,8 +619,6 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* PM */
 	.suspend	= mt8195_dsp_suspend,
 	.resume 	= mt8195_dsp_resume,
-	.runtime_suspend		= mt8195_dsp_runtime_suspend,
-	.runtime_resume			= mt8195_dsp_runtime_resume,
 
 	/* ALSA HW info flags */
 	.hw_info =	SNDRV_PCM_INFO_MMAP |

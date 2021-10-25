@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c82a3c_972487a9",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-10-25T18:42:35Z",
+      "side": 1,
+      "message": "Is there a hard limit on the duration?\nCan we print a debug log here?",
+      "range": {
+        "startLine": 2076,
+        "startChar": 2,
+        "endLine": 2076,
+        "endChar": 37
+      },
+      "revId": "6b9a000d088f8a3c9877b6ea9bbf8b63300692d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

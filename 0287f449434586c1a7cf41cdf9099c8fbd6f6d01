@@ -16,6 +16,24 @@
       "message": "This patch was applied to soc/soc.git (for-next)\nby Arnd Bergmann \u003carnd@arndb.de\u003e",
       "revId": "0287f449434586c1a7cf41cdf9099c8fbd6f6d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518607f0_9ce908cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-10-25T15:45:15Z",
+      "side": 1,
+      "message": "https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/commit/?id\u003d8f0450c51148",
+      "parentUuid": "85469ca2_2e4423b2",
+      "revId": "0287f449434586c1a7cf41cdf9099c8fbd6f6d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Will upstream soon, only for test purpose.",
       "revId": "e87a7d9bd5691e09bb91a15b5868bd03147393db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c48b234_0748b2b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-10-25T21:16:09Z",
+      "side": 1,
+      "message": "Why are all these patches CHROMIUM? Why not send them to mailing list and FROMLIST them?",
+      "revId": "e87a7d9bd5691e09bb91a15b5868bd03147393db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

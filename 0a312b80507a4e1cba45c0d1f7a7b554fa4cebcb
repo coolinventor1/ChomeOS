@@ -94,6 +94,30 @@
       },
       "revId": "0a312b80507a4e1cba45c0d1f7a7b554fa4cebcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e905f1fd_26386d5d",
+        "filename": "drivers/acpi/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-10-25T09:59:55Z",
+      "side": 1,
+      "message": "I updated this patch to the latest one(v4), and Sakari thought it is ready to merge to Linux-next.",
+      "parentUuid": "ab27b7d1_a638af1c",
+      "range": {
+        "startLine": 997,
+        "startChar": 40,
+        "endLine": 997,
+        "endChar": 44
+      },
+      "revId": "0a312b80507a4e1cba45c0d1f7a7b554fa4cebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

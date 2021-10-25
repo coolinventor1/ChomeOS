@@ -28,6 +28,11 @@
 #include "mt8195.h"
 #include "mt8195-clk.h"
 
+static struct snd_soc_acpi_mach sof_mt8195_mach = {
+	.drv_name = "mt8195_mt6359_rt1019_rt5682",
+	.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg",
+};
+
 static int mt8195_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
 	return MBOX_OFFSET;
@@ -478,6 +483,23 @@ static int mt8195_get_bar_index(struct snd_sof_dev *sdev, u32 type)
 	return type;
 }
 
+static struct snd_soc_acpi_mach *mt8195_machine_select(struct snd_sof_dev *sdev)
+{
+	struct snd_sof_pdata *sof_pdata = sdev->pdata;
+	struct snd_soc_acpi_mach *mach;
+
+	mach = &sof_mt8195_mach;
+
+	sof_pdata->tplg_filename = mach->sof_tplg_filename;
+	sof_pdata->machine = mach;
+
+	mach->pdata = sdev->dev->of_node;
+	if (!mach->pdata)
+		dev_warn(sdev->dev, "get of node failed\n");
+
+	return mach;
+}
+
 static int mt8195_ipc_msg_data(struct snd_sof_dev *sdev,
 			       struct snd_pcm_substream *substream,
 			       void *p, size_t sz)
@@ -546,6 +568,9 @@ static struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* misc */
 	.get_bar_index	= mt8195_get_bar_index,
+
+	/* machine driver */
+	.machine_select = mt8195_machine_select,
 
 	/* firmware loading */
 	.load_firmware	= snd_sof_load_firmware_memcpy,

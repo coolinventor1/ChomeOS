@@ -947,6 +947,7 @@ static struct attribute *tpm_tis_attrs[] = {
 };
 
 static const struct attribute_group tpm_tis_group = {
+	.name = "tis",
 	.attrs = tpm_tis_attrs,
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0654d5_7f59d76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-10-26T14:35:06Z",
+      "side": 1,
+      "message": "A test build with \"make ARCH\u003di386\" suggests that this patch is no longer necessary after the FROMLIST patches have been applied. It should be dropped.\n",
+      "revId": "8df1bcfb7be367b3fedba5854ea324560bd9cb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

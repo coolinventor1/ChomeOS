@@ -83,6 +83,7 @@ int vdec_msg_queue_init(
 
 		lat_buf->ctx = ctx;
 		lat_buf->core_decode = core_decode;
+		lat_buf->core_is_done = 0;
 		vdec_msg_queue_buf_to_lat(lat_buf);
 	}
 

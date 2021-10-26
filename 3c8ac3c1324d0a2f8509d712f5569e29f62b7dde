@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488c5246_c98021e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2021-10-26T19:41:52Z",
+      "side": 1,
+      "message": "Tested with tryjob built with Core64SP, builds successfully and fixes bug from http://issuetracker.google.com/196867609.",
+      "revId": "3c8ac3c1324d0a2f8509d712f5569e29f62b7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -429,6 +429,8 @@ struct vdec_vp9_slice_instance {
 
 	unsigned int show_frame;
 
+	bool is_inner_racing;
+
 	/* maintain vp9 reference frame state */
 	struct vdec_vp9_slice_ref dpb[VB2_MAX_FRAME];
 
@@ -446,6 +448,8 @@ struct vdec_vp9_slice_instance {
 	/* 4 prob tables */
 	struct vdec_vp9_slice_frame_ctx frame_ctx[4];
 	unsigned char dirty[4];
+
+	struct vdec_vp9_slice_vsi local_vsi;
 
 	/* MicroP vsi */
 	union {
@@ -1563,15 +1567,10 @@ static int vdec_vp9_slice_update_prob(
 static int vdec_vp9_slice_update_lat(
 	struct vdec_vp9_slice_instance *instance,
 	struct vdec_lat_buf *lat_buf,
-	struct vdec_vp9_slice_pfc *pfc)
+	struct vdec_vp9_slice_vsi *vsi)
 {
-	struct vdec_vp9_slice_vsi *vsi;
-
-	vsi = &pfc->vsi;
-	memcpy(&pfc->state[0], &vsi->state, sizeof(vsi->state));
-
-	mtk_vcodec_debug(instance,
-		"Frame %u LAT CRC 0x%08x\n", pfc->seq, vsi->state.crc[0]);
+	mtk_vcodec_err(instance,
+		"Frame %u LAT CRC 0x%08x\n", instance->seq, vsi->state.crc[0]);
 
 	/* buffer full, need to re-decode */
 	if (vsi->state.full) {
@@ -1728,11 +1727,11 @@ static int vdec_vp9_slice_update_core(
 	vsi = &pfc->vsi;
 	memcpy(&pfc->state[1], &vsi->state, sizeof(vsi->state));
 
-	mtk_vcodec_debug(instance, "Frame %u Y_CRC %08x %08x %08x %08x\n",
+	mtk_vcodec_err(instance, "Frame %u Y_CRC %08x %08x %08x %08x\n",
 		pfc->seq,
 		vsi->state.crc[0], vsi->state.crc[1],
 		vsi->state.crc[2], vsi->state.crc[3]);
-	mtk_vcodec_debug(instance, "Frame %u C_CRC %08x %08x %08x %08x\n",
+	mtk_vcodec_err(instance, "Frame %u C_CRC %08x %08x %08x %08x\n",
 		pfc->seq,
 		vsi->state.crc[4], vsi->state.crc[5],
 		vsi->state.crc[6], vsi->state.crc[7]);
@@ -1789,6 +1788,8 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_ctx *ctx)
 	if (ret)
 		goto error_default_frame_ctx;
 
+	instance->is_inner_racing = true;
+	mtk_vcodec_err(instance, "is_inner_racing = %d \n", instance->is_inner_racing);
 	ctx->drv_handle = instance;
 	instance->irq = !ctx->dev->vdec_inter_in_scp;
 
@@ -1950,6 +1951,14 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec,
 		return ret;
 	}
 
+	#if 1
+	if (instance->is_inner_racing) {
+		vdec_vp9_slice_vsi_from_remote(vsi, instance->vsi, 0);
+		memcpy(&instance->local_vsi, vsi, sizeof(*vsi));
+		vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
+		vsi = &instance->local_vsi;
+	}
+	#endif
 	if (instance->irq) {
 		ret = mtk_vcodec_wait_for_comp_done_ctx(ctx,
 			MTK_INST_IRQ_RECEIVED,
@@ -1961,35 +1970,50 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec,
 			writel(1, &instance->vsi->state.timeout);
 		}
 		vpu_dec_end(&instance->vpu);
+
+		//lat_dec_end = 1;
 	}
 
 	vdec_vp9_slice_vsi_from_remote(vsi, instance->vsi, 0);
-	ret = vdec_vp9_slice_update_lat(instance, lat_buf, pfc);
+	ret = vdec_vp9_slice_update_lat(instance, lat_buf, vsi);
 
-	/* LAT trans full, re-decode */
-	if (ret == -EAGAIN) {
-		mtk_vcodec_err(instance, "VP9 trans full\n");
-		vdec_msg_queue_buf_to_lat(lat_buf);
-		return 0;
+	if (!instance->is_inner_racing) {
+		/* LAT trans full, re-decode */
+		if (ret == -EAGAIN) {
+			mtk_vcodec_err(instance, "VP9 trans full\n");
+			vdec_msg_queue_buf_to_lat(lat_buf);
+			return 0;
+		}
+
+		/*
+		 * LAT trans full, no more UBE
+		 * decode timeout
+		 */
+		if (ret == -ENOMEM || vsi->state.timeout) {
+			mtk_vcodec_err(instance,
+				"VP9 insufficient buffer or timeout\n");
+			vdec_msg_queue_buf_to_lat(lat_buf);
+			return -EBUSY;
+		}
 	}
 
-	/*
-	 * LAT trans full, no more UBE
-	 * decode timeout
-	 */
-	if (ret == -ENOMEM || vsi->state.timeout) {
-		mtk_vcodec_err(instance,
-			"VP9 insufficient buffer or timeout\n");
-		vdec_msg_queue_buf_to_lat(lat_buf);
-		return -EBUSY;
+#if 1
+	if (!instance->is_inner_racing) {
+		vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
+			vsi->trans.dma_addr_end  + ctx->msg_queue.wdma_addr.dma_addr);
+		vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
+	} else {
+		vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
+			vsi->trans.dma_addr_end  + ctx->msg_queue.wdma_addr.dma_addr);
 	}
-
-	mtk_vcodec_debug(instance, "lat dma 1 0x%lx 0x%lx\n",
-		pfc->vsi.trans.dma_addr, pfc->vsi.trans.dma_addr_end);
-
+	lat_buf->read_ptr = vsi->trans.dma_addr_end  + ctx->msg_queue.wdma_addr.dma_addr;
+	lat_buf->core_is_done = 1;
+#endif
+	#if 0
 	vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
 		vsi->trans.dma_addr_end  + ctx->msg_queue.wdma_addr.dma_addr);
 	vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
+	#endif
 
 	return 0;
 }
@@ -2056,8 +2080,21 @@ static int vdec_vp9_slice_core_decode(
 	pfc->vsi.trans.dma_addr_end += ctx->msg_queue.wdma_addr.dma_addr;
 	mtk_vcodec_debug(instance, "core dma_addr_end 0x%lx\n",
 		pfc->vsi.trans.dma_addr_end);
+	#if 1
+	if (lat_buf->core_is_done) {
+		lat_buf->core_is_done = 0;
+		vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
+			lat_buf->read_ptr);
+	} else {
+		vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
+			pfc->vsi.trans.dma_addr_end);
+	}
+	#endif
+
+	#if 0
 	vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
-		pfc->vsi.trans.dma_addr_end);
+			pfc->vsi.trans.dma_addr_end);
+	#endif
 	ctx->dev->vdec_pdata->cap_to_disp(ctx, fb, 0);
 
 	return 0;

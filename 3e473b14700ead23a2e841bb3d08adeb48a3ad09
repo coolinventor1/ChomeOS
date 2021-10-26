@@ -34,6 +34,24 @@
       "parentUuid": "9e471f80_0b688070",
       "revId": "3e473b14700ead23a2e841bb3d08adeb48a3ad09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d213aec9_533ac5a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518912
+      },
+      "writtenOn": "2021-10-26T02:51:50Z",
+      "side": 1,
+      "message": "Indeed, it looks the same if CONFIG_DEBUG_KERNEL_DC is not defined. If there is only warning print, how come chrome crash-reporter can get it without any kernel panic ?",
+      "parentUuid": "48f70fe2_b6ae2e64",
+      "revId": "3e473b14700ead23a2e841bb3d08adeb48a3ad09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

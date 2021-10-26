@@ -33,6 +33,24 @@
       "message": "Why are all these patches CHROMIUM? Why not send them to mailing list and FROMLIST them?",
       "revId": "e87a7d9bd5691e09bb91a15b5868bd03147393db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db169ab_411a8973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-10-26T00:17:00Z",
+      "side": 1,
+      "message": "Yes, we can and will. \nPer my comment, I will upstream once the change is verified on Brya and Sakari\u0027s changes are accepted.",
+      "parentUuid": "3c48b234_0748b2b5",
+      "revId": "e87a7d9bd5691e09bb91a15b5868bd03147393db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

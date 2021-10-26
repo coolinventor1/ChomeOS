@@ -34,6 +34,23 @@
       "parentUuid": "85469ca2_2e4423b2",
       "revId": "0287f449434586c1a7cf41cdf9099c8fbd6f6d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49251da_fae03993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-10-26T02:23:27Z",
+      "side": 1,
+      "message": "This looks good to me (FROMGIT is awesome!)\n\nCould you make Seanbot happy? It might just be a matter of how your \"cherry picked from commit\" string is formatted, was this done using fromupstream.py?",
+      "revId": "0287f449434586c1a7cf41cdf9099c8fbd6f6d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

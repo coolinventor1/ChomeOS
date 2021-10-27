@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fc02bc_a0786677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-10-27T12:23:09Z",
+      "side": 1,
+      "message": "Add Wifi pmu pin changed, We will try to verify with rework board.",
+      "revId": "104ac67609a9a245403fd6f699787af556c83cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

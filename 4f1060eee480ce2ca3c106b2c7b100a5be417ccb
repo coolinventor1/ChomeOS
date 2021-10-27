@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d121f477_569080ad",
+        "filename": "sound/soc/intel/boards/jsl_da7219_rt1015.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1128529
+      },
+      "writtenOn": "2021-10-27T09:50:07Z",
+      "side": 1,
+      "message": "ret was not referenced, feel free to remove it(){} section.",
+      "revId": "4f1060eee480ce2ca3c106b2c7b100a5be417ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

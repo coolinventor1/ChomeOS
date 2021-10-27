@@ -16,6 +16,52 @@
       "message": "Please test on a reworked board",
       "revId": "289baea98c2bece0649ec70d90ed0cac95aaddf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b64ec5_d9ecd3ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico6.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-10-27T01:51:21Z",
+      "side": 1,
+      "message": "Is pico6 an Icarus (ITE EC) project like pico?\nIf yes, please include mt8183-kukui-icarus.dtsi and remove i2c_tunnel below.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "289baea98c2bece0649ec70d90ed0cac95aaddf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5c4d21_0853c6dc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico6.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-10-27T01:51:21Z",
+      "side": 1,
+      "message": "We are not using qca_wifi in pico6. Please remove this and verify if it can work.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "289baea98c2bece0649ec70d90ed0cac95aaddf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

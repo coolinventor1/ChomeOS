@@ -6,10 +6,6 @@
 #ifndef __MTK_MMSYS_H
 #define __MTK_MMSYS_H
 
-#include <linux/mailbox_controller.h>
-#include <linux/mailbox/mtk-cmdq-mailbox.h>
-#include <linux/soc/mediatek/mtk-cmdq.h>
-
 struct mmsys_cmdq_cmd {
 	struct cmdq_pkt *pkt;
 	s32 *event;
@@ -27,30 +23,19 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_COLOR0,
 	DDP_COMPONENT_COLOR1,
 	DDP_COMPONENT_DITHER,
-	DDP_COMPONENT_DP_INTF0,
-	DDP_COMPONENT_DP_INTF1,
 	DDP_COMPONENT_DPI0,
 	DDP_COMPONENT_DPI1,
 	DDP_COMPONENT_DPTX,
-	DDP_COMPONENT_DSC0,
-	DDP_COMPONENT_DSC1,
 	DDP_COMPONENT_DSI0,
 	DDP_COMPONENT_DSI1,
 	DDP_COMPONENT_DSI2,
 	DDP_COMPONENT_DSI3,
 	DDP_COMPONENT_GAMMA,
-	DDP_COMPONENT_MERGE0,
-	DDP_COMPONENT_MERGE1,
-	DDP_COMPONENT_MERGE2,
-	DDP_COMPONENT_MERGE3,
-	DDP_COMPONENT_MERGE4,
-	DDP_COMPONENT_MERGE5,
 	DDP_COMPONENT_OD0,
 	DDP_COMPONENT_OD1,
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_OVL_2L0,
 	DDP_COMPONENT_OVL_2L1,
-	DDP_COMPONENT_OVL_ADAPTOR,
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_PWM0,
 	DDP_COMPONENT_PWM1,
@@ -62,19 +47,6 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_WDMA0,
 	DDP_COMPONENT_WDMA1,
 	DDP_COMPONENT_ID_MAX,
-};
-
-enum mtk_mmsys_config_type {
-	MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
-	MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
-	MMSYS_CONFIG_HDR_BE_ASYNC_WIDTH,
-	MMSYS_CONFIG_HDR_BE_ASYNC_HEIGHT,
-	MMSYS_CONFIG_HDR_ALPHA_SEL,
-	MMSYS_CONFIG_MIXER_IN_ALPHA_ODD,
-	MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN,
-	MMSYS_CONFIG_MIXER_IN_CH_SWAP,
-	MMSYS_CONFIG_MIXER_IN_MODE,
-	MMSYS_CONFIG_MIXER_IN_BIWIDTH,
 };
 
 enum mtk_mdp_comp_id {
@@ -193,9 +165,6 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 void mtk_mmsys_ddp_disconnect(struct device *dev,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next);
-
-void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
-			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
 
 void mtk_mmsys_mdp_connect(struct device *dev,
 			   struct mmsys_cmdq_cmd *cmd,

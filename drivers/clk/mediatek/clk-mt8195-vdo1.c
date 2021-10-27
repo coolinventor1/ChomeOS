@@ -104,7 +104,7 @@ static const struct mtk_gate vdo1_clks[] = {
 	/* VDO1_3 */
 	GATE_VDO1_3(CLK_VDO1_26M_SLOW, "vdo1_26m_slow", "clk26m", 8),
 };
-
+/*
 static int clk_mt8195_vdo1_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -137,4 +137,26 @@ static struct platform_driver clk_mt8195_vdo1_drv = {
 		.name = "clk-mt8195-vdo1",
 	},
 };
+*/
+static const struct mtk_clk_desc vdo1_desc = {
+	.clks = vdo1_clks,
+	.num_clks = ARRAY_SIZE(vdo1_clks),
+};
+
+static const struct of_device_id of_match_clk_mt8195_vdo1[] = {
+	{
+			.compatible = "mediatek,mt8195-vdosys1",
+			.data = &vdo1_desc,
+	}, {
+			/* sentinel */
+	}
+};
+static struct platform_driver clk_mt8195_vdo1_drv = {
+	.probe = mtk_clk_simple_probe,
+	.driver = {
+		.name = "clk-mt8195-vdo1",
+		.of_match_table = of_match_clk_mt8195_vdo1,
+	},
+};
+
 builtin_platform_driver(clk_mt8195_vdo1_drv);

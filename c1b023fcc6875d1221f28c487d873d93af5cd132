@@ -51,6 +51,24 @@
       "message": "~gentle ping~",
       "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a8d1c3_22023274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-10-27T18:16:54Z",
+      "side": 1,
+      "message": "Thanks for the explanation. If it helps, we can also use our bluetooth-next branch (https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/bluetooth-next) for this kind of PRE-UPSTREAM review. We can keep that branch in sync with upstream\u0027s bluetooth-next similar to our bluez/upstream branch. But this our bluetooth-next branch is not checked out with repo but it\u0027s not hard to manually git clone it and git push for code review.",
+      "parentUuid": "5bdc18af_f154030d",
+      "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

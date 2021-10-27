@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea1dc4f_ba469332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128529
+      },
+      "writtenOn": "2021-10-27T07:11:04Z",
+      "side": 1,
+      "message": "Tyler, a few sections need to be modified, please be informed.",
+      "revId": "a55cea0f514691ec9eddf90a33a7c0343d36a311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddf1ef6_c98f7936",
+        "filename": "sound/soc/intel/boards/jsl_da7219_rt1015.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128529
+      },
+      "writtenOn": "2021-10-27T07:11:04Z",
+      "side": 1,
+      "message": "Please move below section in sof_da7219_hw_params()\nto here. as 7219 requires to configure sysclk earlier.\n\n\t/* Configure codec sysclk */\n\tret \u003d snd_soc_dai_set_sysclk(codec_dai,\n\t\t\t\t     DA7219_CLKSRC_MCLK, /* clk_id */\n\t\t\t\t     24000000, /* freq */\n\t\t\t\t     SND_SOC_CLOCK_IN); /* dir */\n\tif (ret) {\n\t\tdev_err(codec_dai-\u003edev, \"fail to set sysclk, ret %d\\n\", ret);\n\t\treturn ret;\n\t}",
+      "revId": "a55cea0f514691ec9eddf90a33a7c0343d36a311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41adb433_3f78400e",
+        "filename": "sound/soc/intel/boards/jsl_da7219_rt1015.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128529
+      },
+      "writtenOn": "2021-10-27T07:11:04Z",
+      "side": 1,
+      "message": "Change snd_soc_component_set_jack()\nto\n\tda7219_aad_jack_det(component, jack);",
+      "revId": "a55cea0f514691ec9eddf90a33a7c0343d36a311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

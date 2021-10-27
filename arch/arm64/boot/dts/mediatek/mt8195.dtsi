@@ -3228,8 +3228,8 @@
 				<&vdosys0 CLK_VDO0_DP_INTF0_DP_INTF>,
 				<&topckgen CLK_TOP_EDP>,
 				<&apmixedsys CLK_APMIXED_TVDPLL1>;
-			clock-names = "hf_fmm",
-				      "hf_fdp",
+			clock-names = "engine",
+				      "ck_cg",
 				      "pixel",
 				      "pll";
 		};
@@ -3513,8 +3513,8 @@
 				 <&vdosys1 CLK_VDO1_DPINTF>,
 				 <&topckgen CLK_TOP_DP>,
 				 <&apmixedsys CLK_APMIXED_TVDPLL2>;
-			clock-names = "hf_fmm",
-				      "hf_fdp",
+			clock-names = "engine",
+				      "ck_cg",
 				      "pixel",
 				      "pll";
 			status = "disabled";
@@ -3594,14 +3594,14 @@
 
 		edp_tx: edp_tx@1c500000 {
 			status = "disabled";
-			compatible = "mediatek,mt8195-edp_tx";
+			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c500000 0 0x8000>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_EPD_TX>;
 			interrupts = <GIC_SPI 676 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
 		dp_tx: dp_tx@1c600000 {
-			compatible = "mediatek,mt8195-dp_tx";
+			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c600000 0 0x8000>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_DP_TX>;
 			interrupts = <GIC_SPI 458 IRQ_TYPE_LEVEL_HIGH 0>;

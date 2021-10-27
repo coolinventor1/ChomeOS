@@ -165,6 +165,10 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_drm_cmdq_pkt_destroy(&mtk_crtc->cmdq_handle);
 
+	if (mtk_crtc->cmdq_client.chan)
+		mbox_free_channel(mtk_crtc->cmdq_client.chan);
+				  mtk_crtc->cmdq_client.chan = NULL;
+
 	device_link_remove(mtk_crtc->drm_dev,
 			   mtk_crtc->cmdq_client.chan->mbox->dev);
 #endif

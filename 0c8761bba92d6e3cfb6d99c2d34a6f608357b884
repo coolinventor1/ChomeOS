@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910f1e26_df808e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2021-10-27T19:56:34Z",
+      "side": 1,
+      "message": "+2, defer to hikalium\n\n",
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd0dc9a_d9dd074b",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2021-10-27T19:56:34Z",
+      "side": 1,
+      "message": "ARM is still on 5.4-arcvm IIRC",
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

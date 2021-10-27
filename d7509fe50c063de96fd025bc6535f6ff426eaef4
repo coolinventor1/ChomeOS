@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6454452_bbf6cad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-27T10:00:57Z",
+      "side": 1,
+      "message": "This part is no longer true for this CL, since I\u0027d assume the previous CHROMIUM patch causing this issue is already reverted.",
+      "range": {
+        "startLine": 31,
+        "startChar": 56,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "d7509fe50c063de96fd025bc6535f6ff426eaef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f211cbbd_39e35358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-27T10:00:57Z",
+      "side": 1,
+      "message": "This is also wrong",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "d7509fe50c063de96fd025bc6535f6ff426eaef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2046a44c_2445986b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-27T10:00:57Z",
+      "side": 1,
+      "message": "This CL alone LGTM, but I\u0027m not sure about the whole series.\n\nAt the very least, we found a bug in advertisement due to removing one adv somehow managed to remove all adv. Please refer to crrev.com/c/3234263.\n\nAlso, CHROMIUM code has |ext_directed_advertising|, is it ok to just throw that variable?\n",
+      "revId": "d7509fe50c063de96fd025bc6535f6ff426eaef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

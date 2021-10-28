@@ -140,6 +140,30 @@
       },
       "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c36ede9_3e47806e",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-28T02:49:36Z",
+      "side": 1,
+      "message": "`make savedefconfig \u0026\u0026 mv defconfig arch/${ARCH}/configs/${ARCH}_arcvm_defconfig` is an easiest way to format a defconfig file correctly. For more details, see this section in the doc:\nhttps://docs.google.com/document/d/1PzPNHSf8LKBHQhzyRRnrUUxgdyuZ8b0TWtK7rzzxj_g/edit#bookmark\u003did.hg64vr59fxyh",
+      "parentUuid": "e6e54abc_ac50a431",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 23
+      },
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

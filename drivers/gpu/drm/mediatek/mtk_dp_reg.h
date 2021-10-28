@@ -437,7 +437,7 @@
 #define MTK_DP_AUX_P0_3628              (AUX_OFFSET + 0x028)
 # define AUX_RX_PHY_STATE_AUX_TX_P0_MASK                                     0x3ff
 # define AUX_RX_PHY_STATE_AUX_TX_P0_SHIFT                                    0
-# define AUX_RX_PHY_STATE_AUX_TX_P0_RX_IDLE                                  (BIT(1) << AUX_RX_PHY_STATE_AUX_TX_P0_SHIFT)
+# define AUX_RX_PHY_STATE_AUX_TX_P0_RX_IDLE                                  (BIT(0) << AUX_RX_PHY_STATE_AUX_TX_P0_SHIFT)
 
 #define MTK_DP_AUX_P0_362C              (AUX_OFFSET + 0x02C)
 # define AUX_NO_LENGTH_AUX_TX_P0_MASK                                        0x1

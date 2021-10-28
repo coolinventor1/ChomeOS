@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45431cfd_6c5e4864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-10-28T06:24:10Z",
+      "side": 1,
+      "message": "This one is for Kracko stbilize branch, more context: b/202342151.\nPending on merge approval now.",
+      "revId": "40a40a11f36eed720aaefcc4c381eacd5cf4448a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

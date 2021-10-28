@@ -125,6 +125,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 		param.frame_change = (ctx->frame_count == 0)? true : false;
 	}
 
+		param.frame_change = true;
 	if (param.frame_change)
 		dev_info(&ctx->mdp_dev->pdev->dev,
 			 "MDP Scenario: %d\n", param.type);

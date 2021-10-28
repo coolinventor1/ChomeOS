@@ -16,6 +16,24 @@
       "message": "this series is making jacuzzi-kernelnext crash :( ",
       "revId": "7b578ea54e5d0380b33fd0f56936a2e924e96687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b1303b_6ba69a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-10-28T06:01:38Z",
+      "side": 1,
+      "message": "oh. I get the report today and send a fix patch just now:\n\nhttps://lore.kernel.org/linux-mediatek/20211028055056.26378-1-yong.wu@mediatek.com/",
+      "parentUuid": "4cf5095d_24acbf3f",
+      "revId": "7b578ea54e5d0380b33fd0f56936a2e924e96687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

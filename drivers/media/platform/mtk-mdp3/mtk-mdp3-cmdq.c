@@ -476,13 +476,13 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	ret = mdp_path_ctx_init(mdp, &path);
 	if (ret) {
 		pr_info("%s mdp_path_ctx_init error\n", __func__);
-		goto err_destory_pkt;
+		goto err_destroy_pkt;
 	}
 
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret) {
 		pr_info("%s mdp_path_config error\n", __func__);
-		goto err_destory_pkt;
+		goto err_destroy_pkt;
 	}
 
 	if (param->wait) {
@@ -492,11 +492,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
 		ret = cmdq_pkt_flush(cmd.pkt);
 #ifdef MDP_DEBUG
-        if (ret) {
-	        struct mdp_func_struct *p_func = mdp_get_func();
+		if (ret) {
+			struct mdp_func_struct *p_func = mdp_get_func();
 
-	        p_func->mdp_dump_mmsys_config();
-	        mdp_dump_info(~0, 1);
+			p_func->mdp_dump_mmsys_config();
+			mdp_dump_info(~0, 1);
 		}
 #endif
 		if (!ret) { /* error handle in mdp_m2m_worker */
@@ -508,15 +508,14 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
 		if (!cb_param) {
 			ret = -ENOMEM;
-			goto err_destory_pkt;
+			goto err_destroy_pkt;
 		}
 
 		comps = kcalloc(param->config->num_components, sizeof(*comps),
 				GFP_KERNEL);
 		if (!comps) {
-			mdp_err("%s:comps alloc fail!\n", __func__);
 			ret = -ENOMEM;
-			goto err_destory_pkt;
+			goto err_destroy_pkt;
 		}
 
 		for (i = 0; i < param->config->num_components; i++)
@@ -552,19 +551,17 @@ err_clock_off:
 		mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
 	} else {
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-					    cb_param->num_comps);
+				    cb_param->num_comps);
 		mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
 	}
 	pm_runtime_put_sync(&mdp->pdev->dev);
-err_destory_pkt:
+err_destroy_pkt:
 	cmdq_pkt_destroy(cmd.pkt);
 	atomic_dec(&mdp->job_count);
 	if (param->wait)
 		wake_up(&mdp->callback_wq);
-	if (comps)
-		kfree(comps);
-	if (cb_param)
-		kfree(cb_param);
+	kfree(comps);
+	kfree(cb_param);
 
 	return ret;
 }

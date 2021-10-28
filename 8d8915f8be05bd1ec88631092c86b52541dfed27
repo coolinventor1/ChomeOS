@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fb1d10_b79a73f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512989
+      },
+      "writtenOn": "2021-10-28T05:23:06Z",
+      "side": 1,
+      "message": "Remove error report code, due to variable \"ret\" is not referenced.",
+      "revId": "8d8915f8be05bd1ec88631092c86b52541dfed27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -51,6 +51,29 @@
       "parentUuid": "8cd0dc9a_d9dd074b",
       "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75aefeba_0c5afdb6",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2021-10-28T01:42:13Z",
+      "side": 1,
+      "message": "Are these necessary?\nThese configs are enabled by default.\nhttps://android.googlesource.com/kernel/common/+/refs/heads/android-mainline/fs/erofs/Kconfig\n\nAlso the GKI defconfig has CONFIG_EROFS_FS\u003dy only.\nhttps://android.googlesource.com/kernel/common/+/refs/heads/android-mainline/arch/x86/configs/gki_defconfig",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 23
+      },
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

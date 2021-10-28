@@ -683,7 +683,7 @@ static void mtk_dp_disable_sdp(struct mtk_dp *mtk_dp,
 		return;
 
 	// Disable periodic send
-	mtk_dp_update_bits(mtk_dp, mtk_dp_sdp_type_to_reg[type], 0, 0xFF);
+	mtk_dp_update_bits(mtk_dp, mtk_dp_sdp_type_to_reg[type] & 0xfffc, 0, 0xFF << ((mtk_dp_sdp_type_to_reg[type] & 3) * 8));
 }
 
 static void mtk_dp_setup_sdp(struct mtk_dp *mtk_dp,
@@ -740,8 +740,8 @@ static void mtk_dp_setup_sdp(struct mtk_dp *mtk_dp,
 	case MTK_DP_SDP_PPS3:
 		mtk_dp_sdp_trigger_packet(mtk_dp, packet->type);
 		// Enable periodic sending
-		mtk_dp_update_bits(mtk_dp, mtk_dp_sdp_type_to_reg[packet->type],
-				   0x05, 0xff);
+		mtk_dp_update_bits(mtk_dp, mtk_dp_sdp_type_to_reg[packet->type] & 0xfffc,
+				   0x05 << ((mtk_dp_sdp_type_to_reg[packet->type] & 3) * 8), 0xff << ((mtk_dp_sdp_type_to_reg[packet->type] & 3) * 8));
 		break;
 	default:
 		break;

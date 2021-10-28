@@ -69,6 +69,41 @@
       "parentUuid": "5bdc18af_f154030d",
       "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fbd670_3e867855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-28T06:00:45Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790a7217_4b298a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-28T06:00:45Z",
+      "side": 1,
+      "message": "Thanks Sonny for the tips!\nI was not aware we have the bluetooth-next branch, and even so, I was not aware that we can just git push it for code review.",
+      "parentUuid": "c1a8d1c3_22023274",
+      "revId": "c1b023fcc6875d1221f28c487d873d93af5cd132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
